@@ -1,0 +1,19 @@
+{
+  "id": "recipe-001",
+  "slug": "titolo-maschera-stagger-uscita",
+  "name": "Titolo con maschera, stagger e uscita",
+  "version": "1.0.0",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "durationInFrames": 80,
+  "background": "#0b0909",
+  "layers": [
+    {"id": "riga1", "label": "MOTION (maschera)", "offsetY": -110, "segments": [
+      {"technique": "masked-text-reveal", "start": 0, "params": {"text": "MOTION", "durationInFrames": 24, "background": "transparent"}},
+      {"technique": "masked-text-reveal", "start": 64, "params": {"text": "MOTION", "durationInFrames": 14, "phase": "out", "direction": "down", "background": "transparent"}}
+    ]},
+    {"id": "riga2", "label": "DESIGN (lettere)", "offsetY": 110, "segments": [
+      {"technique": "character-stagger", "start": 10, "params": {"text": "DESIGN", "durationInFrames": 22, "staggerFrames": 2, "background": "transparent"}},
+      {"technique": "character-stagger", "start": 62, "params": {"text": "DESIGN", "durationInFrames": 14, "staggerFrames": 1, "phase": "out", "direction": "down", "background": "transparent"}}
+    ]}
+  ]
+}

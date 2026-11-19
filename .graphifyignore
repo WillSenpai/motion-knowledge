@@ -1,0 +1,12 @@
+# Generati o pesanti: non devono entrare nel grafo del vault
+graphify-out/
+.obsidian/
+build/
+library/techniques/*/hyperframes/
+**/.hyperframes/
+**/previews/
+*.png
+*.jpg
+*.mp4
+index.json
+templates/

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "motionspec.schema.json",
+  "title": "MotionSpec 1.0",
+  "description": "Descrizione di un'animazione indipendente dal motore (Remotion, HyperFrames). Validata da scripts/valida.mjs, che applica questo schema (sottoinsieme: type, required, properties, additionalProperties, enum, const, minimum, maximum, pattern, items, minItems) e poi i controlli semantici.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "slug", "name", "category", "version", "canvas", "duration", "parameters", "elements", "tracks"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "schemaVersion": {"const": "1.0"},
+    "id": {"type": "string", "pattern": "^motion-[0-9]{3,}$"},
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "name": {"type": "string"},
+    "category": {"type": "string"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "description": {"type": "string"},
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height", "fps"],
+      "additionalProperties": false,
+      "properties": {
+        "width": {"type": "integer", "minimum": 16},
+        "height": {"type": "integer", "minimum": 16},
+        "fps": {"type": "integer", "minimum": 1, "maximum": 240},
+        "aspectRatio": {"type": "string", "pattern": "^[0-9]+:[0-9]+$"}
+      }
+    },
+    "duration": {"description": "Fotogrammi interi o riferimento {param} a un parametro integer"},
+    "units": {"type": "object"},
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type", "default"],
+        "properties": {
+          "type": {"enum": ["string", "integer", "number", "boolean", "enum", "color", "easing"]},
+          "label": {"type": "string"},
+          "unit": {"type": "string"},
+          "options": {"type": "array", "minItems": 1},
+          "suggested": {"type": "array"},
+          "min": {"type": "number"},
+          "max": {"type": "number"},
+          "step": {"type": "number"}
+        }
+      }
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"enum": ["frame", "mask", "text", "text-split", "shape", "group"]},
+          "parent": {"type": "string"},
+          "split": {"enum": ["chars", "words"]},
+          "style": {"type": "object"}
+        }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["element", "property", "keyframes"],
+        "additionalProperties": false,
+        "properties": {
+          "element": {"type": "string"},
+          "property": {"enum": ["translate", "opacity", "scale", "rotate", "blur"]},
+          "unit": {"enum": ["%", "px", "deg", ""]},
+          "enabledBy": {"type": "string"},
+          "stagger": {},
+          "keyframes": {
+            "type": "array",
+            "minItems": 2,
+            "items": {"type": "object", "required": ["t", "value"], "properties": {"t": {}, "value": {}, "easing": {}}}
+          }
+        }
+      }
+    },
+    "playback": {"type": "object"},
+    "states": {"type": "object"},
+    "constraints": {"type": "array", "items": {"type": "string"}},
+    "requires": {"type": "array", "items": {"type": "string"}},
+    "validation": {"type": "object"}
+  }
+}

@@ -1,0 +1,74 @@
+// Adapter Remotion: disegna una MotionSpec risolta campionando il motore condiviso a ogni fotogramma.
+// Deterministico: dipende solo da useCurrentFrame() e dai parametri (nessun tempo reale, nessun Math.random).
+import React from 'react';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {risolviSpec, statoElemento, statoInCss, stileBase} from '../shared/motionspec.mjs';
+
+type Spec = any;
+type Risolta = ReturnType<typeof risolviSpec>;
+
+/** Disegna l'albero di elementi di una spec risolta al fotogramma locale `f`. */
+export const AlberoSpec: React.FC<{R: Risolta; f: number}> = ({R, f}) => {
+  const figliDi = (id: string | undefined) => R.elementi.filter((e: any) => e.parent === id);
+  const disegna = (el: any): React.ReactNode => {
+    const stile = {...stileBase(el)} as React.CSSProperties;
+    if (el.type === 'text-split') {
+      return (
+        <div key={el.id} style={{...stile, display: 'inline-flex'}}>
+          {el.figli.map((c: string, i: number) => (
+            <span key={i} style={{display: 'inline-block', whiteSpace: 'pre', ...statoInCss(statoElemento(R, el.id, f, i))}}>{c}</span>
+          ))}
+        </div>
+      );
+    }
+    const anim = statoInCss(statoElemento(R, el.id, f));
+    return (
+      <div key={el.id} style={{...stile, ...anim}}>
+        {el.testo}
+        {figliDi(el.id).map(disegna)}
+      </div>
+    );
+  };
+  return <>{figliDi(undefined).map(disegna)}</>;
+};
+
+/** Composizione per una singola tecnica: props = {spec, params}. */
+export const MotionSpecComposition: React.FC<{spec: Spec; params?: Record<string, unknown>}> = ({spec, params = {}}) => {
+  const f = useCurrentFrame();
+  const R = React.useMemo(() => risolviSpec(spec, params), [spec, params]);
+  return (
+    <AbsoluteFill>
+      <AlberoSpec R={R} f={f} />
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * Composizione per una Motion Recipe. Ogni livello è un elemento persistente; i suoi segmenti
+ * (stessa tecnica, fasi diverse) si susseguono sulla timeline senza sovrapporsi.
+ */
+export const RecipeComposition: React.FC<{ricetta: any; specs: Record<string, Spec>}> = ({ricetta, specs}) => {
+  const f = useCurrentFrame();
+  const livelli = React.useMemo(
+    () => ricetta.layers.map((l: any) => ({
+      ...l,
+      segmenti: l.segments.map((s: any) => ({...s, R: risolviSpec(specs[s.technique], s.params || {})})),
+    })),
+    [ricetta, specs],
+  );
+  return (
+    <AbsoluteFill style={{background: ricetta.background}}>
+      {livelli.map((l: any) => {
+        // segmento attivo: l'ultimo iniziato; prima del primo, il primo al fotogramma 0 (stato iniziale)
+        const attivi = l.segmenti.filter((s: any) => s.start <= f);
+        const seg = attivi.length ? attivi[attivi.length - 1] : l.segmenti[0];
+        const locale = Math.max(0, f - seg.start);
+        return (
+          <AbsoluteFill key={l.id} style={{transform: `translateY(${l.offsetY || 0}px)`}}>
+            <AlberoSpec R={seg.R} f={locale} />
+          </AbsoluteFill>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};

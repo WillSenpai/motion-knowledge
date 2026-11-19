@@ -1,0 +1,11 @@
+{
+  "userIgnoreFilters": [
+    "build/",
+    "graphify-out/",
+    "library/techniques/character-stagger/hyperframes/lib/",
+    "library/techniques/masked-text-reveal/hyperframes/lib/"
+  ],
+  "newFileLocation": "folder",
+  "newFileFolderPath": "techniques",
+  "alwaysUpdateLinks": true
+}

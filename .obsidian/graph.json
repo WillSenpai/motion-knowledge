@@ -1,0 +1,8 @@
+{
+  "search": "-path:templates",
+  "colorGroups": [
+    {"query": "path:techniques", "color": {"a": 1, "rgb": 14251863}},
+    {"query": "path:knowledge", "color": {"a": 1, "rgb": 6591981}},
+    {"query": "path:recipes", "color": {"a": 1, "rgb": 15912770}}
+  ]
+}

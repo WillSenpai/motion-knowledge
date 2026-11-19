@@ -1,0 +1,41 @@
+[
+  {
+    "domanda": "Trova un'animazione di testo che utilizza una maschera e un easing in uscita",
+    "atteso": "masked-text-reveal"
+  },
+  {
+    "domanda": "lettere in sequenza",
+    "atteso": "character-stagger"
+  },
+  {
+    "domanda": "particelle logo 3D",
+    "atteso": "smaterializzazione-logo-3d"
+  },
+  {
+    "domanda": "titolo con stagger e uscita",
+    "atteso": "titolo-maschera-stagger-uscita"
+  },
+  {
+    "domanda": "transizione con sfocatura di movimento",
+    "atteso": "testo-scorrimento-sfocatura"
+  },
+  {
+    "domanda": "casella dietro al testo",
+    "atteso": "testo-casella-adattiva"
+  },
+  {
+    "domanda": "parola che sale da sotto un bordo invisibile",
+    "atteso": "masked-text-reveal",
+    "parafrasi": true
+  },
+  {
+    "domanda": "scritta che compare una lettera alla volta",
+    "atteso": "character-stagger",
+    "parafrasi": true
+  },
+  {
+    "domanda": "raggi che esplodono attorno a una parola per darle enfasi",
+    "atteso": "testo-burst-pop",
+    "parafrasi": true
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "compId": "recipe--titolo-maschera-stagger-uscita",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 8,
+      "secondi": 0.2667,
+      "ssim": 0.998376
+    },
+    {
+      "frame": 16,
+      "secondi": 0.5333,
+      "ssim": 0.998109
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.997483
+    },
+    {
+      "frame": 40,
+      "secondi": 1.3333,
+      "ssim": 0.997718
+    },
+    {
+      "frame": 66,
+      "secondi": 2.2,
+      "ssim": 0.997829
+    },
+    {
+      "frame": 72,
+      "secondi": 2.4,
+      "ssim": 0.996765
+    },
+    {
+      "frame": 79,
+      "secondi": 2.6333,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-19T19:52:02.615Z",
+  "ssimMinimo": 0.996765
+}

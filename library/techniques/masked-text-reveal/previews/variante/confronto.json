@@ -1,0 +1,33 @@
+{
+  "compId": "masked-text-reveal--variante",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999753
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999593
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.99954
+    },
+    {
+      "frame": 17,
+      "secondi": 0.5667,
+      "ssim": 0.99954
+    }
+  ],
+  "creato": "2026-11-19T19:50:34.160Z",
+  "ssimMinimo": 0.99954
+}

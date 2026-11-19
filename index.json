@@ -1,0 +1,591 @@
+{
+  "generato": "2026-11-19T20:45:31.554Z",
+  "schema": "motion-knowledge-index/1",
+  "voci": [
+    {
+      "id": "motion-002",
+      "slug": "character-stagger",
+      "name": "Character Stagger",
+      "type": "technique",
+      "category": "kinetic-typography",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "lettere",
+        "caratteri",
+        "stagger",
+        "sequenza",
+        "ritardo",
+        "parola",
+        "character",
+        "letters",
+        "kinetic typography"
+      ],
+      "tags": [
+        "motion-design",
+        "kinetic-typography"
+      ],
+      "note": "techniques/character-stagger.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "masked-text-reveal"
+        ],
+        "COMPOSABLE_WITH": [
+          "masked-text-reveal"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/character-stagger/previews/default/confronto.json",
+          "library/techniques/character-stagger/previews/uscita/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/character-stagger/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "character-stagger",
+            "character-stagger--uscita"
+          ]
+        },
+        "hyperframes": "library/techniques/character-stagger/hyperframes",
+        "test": [
+          "library/techniques/character-stagger/tests/uscita.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/character-stagger/previews/default/foglio.jpg",
+          "library/techniques/character-stagger/previews/uscita/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-001",
+      "slug": "masked-text-reveal",
+      "name": "Masked Text Reveal",
+      "type": "technique",
+      "category": "kinetic-typography",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.1",
+      "keywords": [
+        "testo",
+        "maschera",
+        "reveal",
+        "rivelazione",
+        "easing in uscita",
+        "ease-out",
+        "entrata",
+        "uscita",
+        "mask",
+        "text",
+        "title",
+        "titolo"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "kinetic-typography"
+      ],
+      "note": "techniques/masked-text-reveal.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves",
+          "masking"
+        ],
+        "RELATED_TO": [
+          "character-stagger",
+          "testo-scorrimento-sfocatura"
+        ],
+        "COMPOSABLE_WITH": [
+          "character-stagger"
+        ],
+        "ALTERNATIVE_TO": [
+          "testo-scorrimento-sfocatura"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/masked-text-reveal/previews/default/confronto.json",
+          "library/techniques/masked-text-reveal/previews/discendenti/confronto.json",
+          "library/techniques/masked-text-reveal/previews/uscita/confronto.json",
+          "library/techniques/masked-text-reveal/previews/variante/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/masked-text-reveal/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "masked-text-reveal",
+            "masked-text-reveal--discendenti",
+            "masked-text-reveal--uscita",
+            "masked-text-reveal--variante"
+          ]
+        },
+        "hyperframes": "library/techniques/masked-text-reveal/hyperframes",
+        "test": [
+          "library/techniques/masked-text-reveal/tests/discendenti.params.json",
+          "library/techniques/masked-text-reveal/tests/uscita.params.json",
+          "library/techniques/masked-text-reveal/tests/variante.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/masked-text-reveal/previews/default/foglio.jpg",
+          "library/techniques/masked-text-reveal/previews/discendenti/foglio.jpg",
+          "library/techniques/masked-text-reveal/previews/uscita/foglio.jpg",
+          "library/techniques/masked-text-reveal/previews/variante/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-101",
+      "slug": "smaterializzazione-logo-3d",
+      "name": "Smaterializzazione logo 3D",
+      "type": "technique",
+      "category": "logo-animation",
+      "status_remotion": "not_implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": true,
+      "version": "1.0.0",
+      "keywords": [
+        "logo",
+        "3D",
+        "particelle",
+        "dissoluzione",
+        "smaterializzazione",
+        "three.js",
+        "hyperframes",
+        "3d",
+        "particles",
+        "dissolve",
+        "disintegration"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "preset-esistente"
+      ],
+      "note": "techniques/smaterializzazione-logo-3d.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "IMPLEMENTED_IN": [
+          "hyperframes"
+        ]
+      },
+      "file": {
+        "preset": "../produzione/preset-motion/smaterializzazione-logo-3d/"
+      }
+    },
+    {
+      "id": "motion-102",
+      "slug": "testo-burst-pop",
+      "name": "Burst pop su una parola",
+      "type": "technique",
+      "category": "kinetic-typography",
+      "status_remotion": "not_implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": true,
+      "version": "1.0.0",
+      "keywords": [
+        "testo",
+        "burst",
+        "pop",
+        "enfasi",
+        "raggi",
+        "hyperframes",
+        "rays",
+        "emphasis",
+        "word"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "preset-esistente"
+      ],
+      "note": "techniques/testo-burst-pop.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "IMPLEMENTED_IN": [
+          "hyperframes"
+        ]
+      },
+      "file": {
+        "preset": "../produzione/preset-motion/testo-burst-pop/"
+      }
+    },
+    {
+      "id": "motion-103",
+      "slug": "testo-casella-adattiva",
+      "name": "Casella di testo adattiva",
+      "type": "technique",
+      "category": "kinetic-typography",
+      "status_remotion": "not_implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": true,
+      "version": "1.0.0",
+      "keywords": [
+        "testo",
+        "casella",
+        "box",
+        "padding",
+        "angoli",
+        "hyperframes",
+        "text box",
+        "background box",
+        "label",
+        "adaptive"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "preset-esistente"
+      ],
+      "note": "techniques/testo-casella-adattiva.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "IMPLEMENTED_IN": [
+          "hyperframes"
+        ]
+      },
+      "file": {
+        "preset": "../produzione/preset-motion/testo-casella-adattiva/"
+      }
+    },
+    {
+      "id": "motion-104",
+      "slug": "testo-particelle-wipe",
+      "name": "Testo in particelle con wipe",
+      "type": "technique",
+      "category": "kinetic-typography",
+      "status_remotion": "not_implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": true,
+      "version": "1.0.0",
+      "keywords": [
+        "testo",
+        "particelle",
+        "wipe",
+        "dissoluzione",
+        "three.js",
+        "hyperframes",
+        "text",
+        "particles",
+        "dissolve"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "preset-esistente"
+      ],
+      "note": "techniques/testo-particelle-wipe.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "IMPLEMENTED_IN": [
+          "hyperframes"
+        ]
+      },
+      "file": {
+        "preset": "../produzione/preset-motion/testo-particelle-wipe/"
+      }
+    },
+    {
+      "id": "motion-105",
+      "slug": "testo-scorrimento-sfocatura",
+      "name": "Scorrimento con sfocatura direzionale",
+      "type": "technique",
+      "category": "kinetic-typography",
+      "status_remotion": "not_implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": true,
+      "version": "1.0.0",
+      "keywords": [
+        "testo",
+        "transizione",
+        "scorrimento",
+        "sfocatura",
+        "offset",
+        "hyperframes",
+        "slide",
+        "transition",
+        "motion blur",
+        "push"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "preset-esistente"
+      ],
+      "note": "techniques/testo-scorrimento-sfocatura.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "IMPLEMENTED_IN": [
+          "hyperframes"
+        ]
+      },
+      "file": {
+        "preset": "../produzione/preset-motion/testo-scorrimento-sfocatura/"
+      }
+    },
+    {
+      "id": "knowledge-easing",
+      "slug": "easing-curves",
+      "name": "Curve di easing",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "easing",
+        "curve",
+        "velocità",
+        "ease-in",
+        "ease-out",
+        "ease-in-out",
+        "cubic-bezier",
+        "spring",
+        "molla",
+        "overshoot",
+        "bounce",
+        "easy ease",
+        "influenza"
+      ],
+      "tags": [],
+      "note": "knowledge/easing-curves.md",
+      "updated": "2026-11-19",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-masking",
+      "slug": "masking",
+      "name": "Maschere e matte",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "maschera",
+        "mask",
+        "matte",
+        "track matte",
+        "clipping",
+        "ritaglio",
+        "overflow",
+        "clip-path",
+        "alpha matte",
+        "luma matte"
+      ],
+      "tags": [],
+      "note": "knowledge/masking.md",
+      "updated": "2026-11-19",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "recipe-001",
+      "slug": "titolo-maschera-stagger-uscita",
+      "name": "Titolo con maschera, stagger e uscita",
+      "type": "recipe",
+      "category": "recipe",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "titolo",
+        "maschera",
+        "lettere",
+        "stagger",
+        "uscita",
+        "apertura",
+        "title",
+        "mask",
+        "letters",
+        "exit",
+        "opener"
+      ],
+      "tags": [],
+      "note": "recipes/titolo-maschera-stagger-uscita.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "COMPOSED_OF": [
+          "masked-text-reveal",
+          "character-stagger"
+        ]
+      },
+      "file": {
+        "ricetta": "recipes/titolo-maschera-stagger-uscita.recipe.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "recipe--titolo-maschera-stagger-uscita"
+          ]
+        },
+        "hyperframes": "build/hyperframes/recipe--titolo-maschera-stagger-uscita",
+        "anteprime": [
+          "recipes/previews/titolo-maschera-stagger-uscita/foglio.jpg"
+        ]
+      }
+    }
+  ],
+  "relazioni": [
+    {
+      "da": "character-stagger",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "character-stagger",
+      "tipo": "RELATED_TO",
+      "a": "masked-text-reveal"
+    },
+    {
+      "da": "character-stagger",
+      "tipo": "COMPOSABLE_WITH",
+      "a": "masked-text-reveal"
+    },
+    {
+      "da": "character-stagger",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "character-stagger",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "character-stagger",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "character-stagger",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/character-stagger/previews/default/confronto.json"
+    },
+    {
+      "da": "character-stagger",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/character-stagger/previews/uscita/confronto.json"
+    },
+    {
+      "da": "masked-text-reveal",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "masked-text-reveal",
+      "tipo": "REQUIRES",
+      "a": "masking"
+    },
+    {
+      "da": "masked-text-reveal",
+      "tipo": "RELATED_TO",
+      "a": "character-stagger"
+    },
+    {
+      "da": "masked-text-reveal",
+      "tipo": "RELATED_TO",
+      "a": "testo-scorrimento-sfocatura"
+    },
+    {
+      "da": "masked-text-reveal",
+      "tipo": "COMPOSABLE_WITH",
+      "a": "character-stagger"
+    },
+    {
+      "da": "masked-text-reveal",
+      "tipo": "ALTERNATIVE_TO",
+      "a": "testo-scorrimento-sfocatura"
+    },
+    {
+      "da": "masked-text-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "masked-text-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "masked-text-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "masked-text-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/masked-text-reveal/previews/default/confronto.json"
+    },
+    {
+      "da": "masked-text-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/masked-text-reveal/previews/discendenti/confronto.json"
+    },
+    {
+      "da": "masked-text-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/masked-text-reveal/previews/uscita/confronto.json"
+    },
+    {
+      "da": "masked-text-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/masked-text-reveal/previews/variante/confronto.json"
+    },
+    {
+      "da": "smaterializzazione-logo-3d",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "testo-burst-pop",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "testo-casella-adattiva",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "testo-particelle-wipe",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "testo-scorrimento-sfocatura",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "titolo-maschera-stagger-uscita",
+      "tipo": "COMPOSED_OF",
+      "a": "masked-text-reveal"
+    },
+    {
+      "da": "titolo-maschera-stagger-uscita",
+      "tipo": "COMPOSED_OF",
+      "a": "character-stagger"
+    }
+  ]
+}

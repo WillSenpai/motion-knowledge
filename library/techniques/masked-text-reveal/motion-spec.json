@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-001",
+  "slug": "masked-text-reveal",
+  "name": "Masked Text Reveal",
+  "category": "kinetic-typography",
+  "version": "1.0.1",
+  "description": "Una riga di testo entra (o esce) scorrendo dietro una maschera rettangolare che la ritaglia; la maschera resta ferma, il testo si muove. Easing in uscita (ease-out) all'entrata, ease-in all'uscita.",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "duration": {"param": "durationInFrames"},
+  "units": {"time": "fotogrammi interi", "translate": "% del box del testo", "fontSize": "px"},
+  "parameters": {
+    "text": {"type": "string", "default": "MOTION", "label": "Testo"},
+    "durationInFrames": {"type": "integer", "default": 30, "min": 4, "max": 600, "label": "Durata (fotogrammi)"},
+    "direction": {"type": "enum", "options": ["up", "down", "left", "right"], "default": "up", "label": "Direzione di entrata (up = sale dal basso)"},
+    "distance": {"type": "number", "default": 110, "min": 0, "max": 300, "step": 1, "unit": "%", "label": "Distanza (% del box del testo; ≥100 parte nascosto)"},
+    "easing": {"type": "easing", "default": "expo.out", "suggested": ["expo.out", "power4.out", "power3.out", "circ.out", "back.out(1.4)", "spring(0.8)", "cubic-bezier(0.16, 1, 0.3, 1)"], "label": "Easing di entrata"},
+    "fade": {"type": "boolean", "default": true, "label": "Dissolvenza di opacità insieme al reveal"},
+    "fadePortion": {"type": "number", "default": 0.5, "min": 0.05, "max": 1, "step": 0.05, "label": "Quota della durata occupata dalla dissolvenza"},
+    "phase": {"type": "enum", "options": ["in", "out"], "default": "in", "label": "Fase: entrata o uscita"},
+    "exitEasing": {"type": "easing", "default": "power3.in", "suggested": ["power3.in", "power4.in", "expo.in", "circ.in"], "label": "Easing di uscita (fase out)"},
+    "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+    "fontSize": {"type": "number", "default": 170, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+    "color": {"type": "color", "default": "#f4efe6", "label": "Colore del testo"},
+    "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+  },
+  "elements": [
+    {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+    {"id": "mask", "type": "mask", "parent": "frame", "style": {"padding": "0.1em 0.06em", "fontSize": {"param": "fontSize", "unit": "px"}}},
+    {"id": "text", "type": "text", "parent": "mask", "text": {"param": "text"},
+     "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}, "lineHeight": 1.25}}
+  ],
+  "tracks": [
+    {"element": "text", "property": "translate", "unit": "%",
+     "keyframes": [
+       {"t": 0, "value": {"param": "distance", "direction": "direction"}},
+       {"t": 1, "value": [0, 0], "easing": {"param": "easing"}}
+     ]},
+    {"element": "text", "property": "opacity", "enabledBy": "fade",
+     "keyframes": [
+       {"t": 0, "value": 0},
+       {"t": {"param": "fadePortion"}, "value": 1, "easing": "power2.out"}
+     ]}
+  ],
+  "playback": {"reverseWhen": {"param": "phase", "equals": "out"}, "reverseEasing": {"param": "exitEasing"}},
+  "states": {
+    "initial": "Fase in: testo spostato di `distance` verso `direction` (nascosto dalla maschera se ≥100%), opacità 0 se fade.",
+    "final": "Fase in: testo a riposo (0,0), opacità 1. La fase out è l'esatto inverso temporale con exitEasing."
+  },
+  "constraints": [
+    "Interlinea del testo 1,25 e padding verticale della maschera 0,1 em: con 1,1 e 0,04 em i discendenti (g j p q y) di Arial Black venivano tagliati a riposo (provato con tests/discendenti, v1.0.0).",
+    "Il testo deve stare in una riga: lunghezza × fontSize compatibili con la larghezza del quadro.",
+    "Uscite 40-50% più corte delle entrate (motion-doctrine)."
+  ],
+  "requires": ["easing-curves", "masking"],
+  "validation": {
+    "checks": [
+      {"frame": 0, "element": "text", "property": "opacity", "equals": 0, "when": {"fade": true, "phase": "in"}},
+      {"frame": 0, "element": "text", "property": "translate", "equals": [0, 110], "when": {"phase": "in", "direction": "up", "distance": 110}},
+      {"frame": "end", "element": "text", "property": "translate", "equals": [0, 0], "when": {"phase": "in"}},
+      {"frame": "end", "element": "text", "property": "opacity", "equals": 1, "when": {"phase": "in", "fade": true}},
+      {"frame": 0, "element": "text", "property": "translate", "equals": [0, 0], "when": {"phase": "out"}}
+    ]
+  }
+}

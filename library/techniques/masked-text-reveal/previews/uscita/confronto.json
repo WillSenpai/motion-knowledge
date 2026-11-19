@@ -1,0 +1,33 @@
+{
+  "compId": "masked-text-reveal--uscita",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998511
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.998598
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.99873
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.997821
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-19T19:51:00.862Z",
+  "ssimMinimo": 0.997821
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "character-stagger--uscita",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998835
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.998803
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.998754
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.998769
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-19T19:48:02.376Z",
+  "ssimMinimo": 0.998754
+}

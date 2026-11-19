@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-002",
+  "slug": "character-stagger",
+  "name": "Character Stagger",
+  "category": "kinetic-typography",
+  "version": "1.0.0",
+  "description": "Le lettere di una parola entrano una dopo l'altra (o escono, fase out) con spostamento verticale e opacità; ritardo costante in fotogrammi tra una lettera e la successiva.",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "duration": {"param": "durationInFrames"},
+  "units": {"time": "fotogrammi interi (durata totale, stagger incluso)", "translate": "% del box della lettera", "fontSize": "px"},
+  "parameters": {
+    "text": {"type": "string", "default": "DESIGN", "label": "Testo"},
+    "durationInFrames": {"type": "integer", "default": 24, "min": 2, "max": 600, "label": "Durata totale (fotogrammi)"},
+    "staggerFrames": {"type": "integer", "default": 2, "min": 0, "max": 30, "label": "Ritardo tra lettere (fotogrammi)"},
+    "direction": {"type": "enum", "options": ["up", "down", "left", "right"], "default": "up", "label": "Direzione di entrata"},
+    "distance": {"type": "number", "default": 60, "min": 0, "max": 300, "step": 1, "unit": "%", "label": "Distanza (% della lettera)"},
+    "easing": {"type": "easing", "default": "power4.out", "suggested": ["power4.out", "expo.out", "power3.out", "back.out(1.4)", "spring(0.75)"], "label": "Easing di entrata"},
+    "phase": {"type": "enum", "options": ["in", "out"], "default": "in", "label": "Fase: entrata o uscita"},
+    "exitEasing": {"type": "easing", "default": "power3.in", "suggested": ["power3.in", "power4.in", "expo.in"], "label": "Easing di uscita (fase out)"},
+    "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+    "fontSize": {"type": "number", "default": 170, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+    "color": {"type": "color", "default": "#d97757", "label": "Colore del testo"},
+    "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+  },
+  "elements": [
+    {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+    {"id": "chars", "type": "text-split", "parent": "frame", "split": "chars", "text": {"param": "text"},
+     "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}}
+  ],
+  "tracks": [
+    {"element": "chars", "property": "translate", "unit": "%", "stagger": {"param": "staggerFrames"},
+     "keyframes": [
+       {"t": 0, "value": {"param": "distance", "direction": "direction"}},
+       {"t": 1, "value": [0, 0], "easing": {"param": "easing"}}
+     ]},
+    {"element": "chars", "property": "opacity", "stagger": {"param": "staggerFrames"},
+     "keyframes": [
+       {"t": 0, "value": 0},
+       {"t": 0.6, "value": 1, "easing": "power2.out"}
+     ]}
+  ],
+  "playback": {"reverseWhen": {"param": "phase", "equals": "out"}, "reverseEasing": {"param": "exitEasing"}},
+  "states": {
+    "initial": "Fase in: ogni lettera spostata di `distance` verso `direction`, opacità 0.",
+    "final": "Fase in: tutte le lettere a riposo, opacità 1. Fase out: inverso temporale con exitEasing, stesso ordine delle lettere."
+  },
+  "constraints": [
+    "durationInFrames - staggerFrames × (lettere - 1) ≥ 2: altrimenti la spec non si risolve.",
+    "Lettere singole solo se motivate (AGENTS.md, kinetic-typography): parole brevi, titoli.",
+    "Stagger consigliato per lettere: 1 fotogramma a 30 fps (HyperFrames) - 20-40 ms (kinetic-typography)."
+  ],
+  "requires": ["easing-curves"],
+  "validation": {
+    "checks": [
+      {"frame": 0, "element": "chars", "child": 0, "property": "opacity", "equals": 0, "when": {"phase": "in"}},
+      {"frame": "end", "element": "chars", "child": "last", "property": "translate", "equals": [0, 0], "when": {"phase": "in"}},
+      {"frame": "end", "element": "chars", "child": "last", "property": "opacity", "equals": 1, "when": {"phase": "in"}}
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+# Generati: si ricreano con scripts/aggiorna.mjs --hf e scripts/anteprime.mjs
+build/
+graphify-out/
+library/techniques/*/hyperframes/
+**/.hyperframes/
+# Anteprime: si versionano foglio.jpg e confronto.json, non i PNG dei singoli fotogrammi
+**/previews/**/*.png
+# Stato dell'interfaccia di Obsidian (cambia a ogni apertura)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
