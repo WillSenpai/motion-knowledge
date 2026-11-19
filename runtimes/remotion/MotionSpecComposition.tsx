@@ -12,6 +12,18 @@ export const AlberoSpec: React.FC<{R: Risolta; f: number}> = ({R, f}) => {
   const figliDi = (id: string | undefined) => R.elementi.filter((e: any) => e.parent === id);
   const disegna = (el: any): React.ReactNode => {
     const stile = {...stileBase(el)} as React.CSSProperties;
+    if (el.type === 'svg') {
+      const {viewBox, ...altri} = el.attributi;
+      return (
+        <svg key={el.id} viewBox={viewBox} {...altri} style={{...stile, ...statoInCss(statoElemento(R, el.id, f))}}>
+          {figliDi(el.id).map(disegna)}
+        </svg>
+      );
+    }
+    if (el.type === 'path') {
+      // pathLength=1: le proprietà trim lavorano in frazioni della lunghezza del tracciato
+      return <path key={el.id} pathLength={1} {...el.attributi} style={{...stile, ...statoInCss(statoElemento(R, el.id, f))} as React.CSSProperties} />;
+    }
     if (el.type === 'text-split') {
       return (
         <div key={el.id} style={{...stile, display: 'inline-flex'}}>

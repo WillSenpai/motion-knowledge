@@ -43,6 +43,13 @@ export function validaSpec(spec, {slugNoti = null} = {}) {
   const P = spec.parameters;
   // riferimenti a parametri esistenti
   for (const r of refs({d: spec.duration, e: spec.elements, t: spec.tracks, p: spec.playback})) if (!(r in P)) err.push(`riferimento a parametro inesistente "${r}"`);
+  // ogni {param, map} deve riferirsi a un enum e coprirne tutte le opzioni
+  const mappe = (o, out = []) => { if (o && typeof o === 'object') { if (o.map && typeof o.param === 'string') out.push(o); for (const x of Object.values(o)) mappe(x, out); } return out; };
+  for (const m of mappe({e: spec.elements, t: spec.tracks})) {
+    const p = P[m.param];
+    if (p?.type !== 'enum') err.push(`map su "${m.param}": il parametro deve essere enum`);
+    else for (const o of p.options) if (!(o in m.map)) err.push(`map su "${m.param}": manca l'opzione "${o}"`);
+  }
   if (typeof spec.duration === 'number' && !Number.isInteger(spec.duration)) err.push('duration: deve essere un intero di fotogrammi');
   if (spec.duration?.param && P[spec.duration.param]?.type !== 'integer') err.push('duration: il parametro deve essere integer');
   for (const [id, p] of Object.entries(P)) {
@@ -56,6 +63,17 @@ export function validaSpec(spec, {slugNoti = null} = {}) {
   for (const [i, tr] of spec.tracks.entries()) {
     if (!ids.has(tr.element)) err.push(`tracks[${i}]: elemento "${tr.element}" inesistente`);
     if (tr.enabledBy && P[tr.enabledBy]?.type !== 'boolean') err.push(`tracks[${i}]: enabledBy deve puntare a un boolean`);
+    const tipoEl = spec.elements.find((e) => e.id === tr.element)?.type;
+    // GSAP applica le trasformazioni agli elementi SVG interni in modo diverso dal CSS del browser: i movimenti vanno sull'<svg>
+    if (tipoEl === 'path' && !['trim', 'opacity'].includes(tr.property)) err.push(`tracks[${i}]: su un path sono ammessi solo trim e opacity (sposta il movimento sull'elemento svg)`);
+    if (tr.property === 'trim' && tipoEl !== 'path') err.push(`tracks[${i}]: trim si applica solo a elementi path`);
+    if (tr.property === 'trim') {
+      // il tratteggio riparte a ogni sotto-tracciato: con più "M" i pezzi si disegnerebbero insieme, non in sequenza
+      const d = spec.elements.find((e) => e.id === tr.element)?.attrs?.d;
+      const tutti = typeof d === 'string' ? [d] : d?.map ? Object.values(d.map) : [];
+      for (const x of tutti) if ((String(x).match(/[Mm]/g) || []).length > 1) err.push(`tracks[${i}]: il path animato con trim deve avere un solo sotto-tracciato (un solo M): "${String(x).slice(0, 40)}…"`);
+    }
+    if (tr.property === 'trim') for (const k of tr.keyframes) if (Array.isArray(k.value) && !(k.value.length === 2 && k.value.every((x) => x >= 0 && x <= 1) && k.value[0] <= k.value[1])) err.push(`tracks[${i}]: trim vuole [inizio, fine] in 0..1 con inizio ≤ fine`);
     const ts = tr.keyframes.map((k) => (typeof k.t === 'number' ? k.t : P[k.t?.param]?.default));
     if (ts.some((t) => !(t >= 0 && t <= 1))) err.push(`tracks[${i}]: t dei keyframe deve stare in [0,1]`);
     if (ts.some((t, j) => j && t < ts[j - 1])) err.push(`tracks[${i}]: keyframe non ordinati`);

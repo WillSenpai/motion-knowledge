@@ -53,10 +53,11 @@
         "required": ["id", "type"],
         "properties": {
           "id": {"type": "string"},
-          "type": {"enum": ["frame", "mask", "text", "text-split", "shape", "group"]},
+          "type": {"enum": ["frame", "mask", "text", "text-split", "shape", "svg", "path"]},
           "parent": {"type": "string"},
           "split": {"enum": ["chars", "words"]},
-          "style": {"type": "object"}
+          "style": {"type": "object"},
+          "attrs": {"type": "object", "description": "Attributi SVG (d, viewBox, stroke, strokeWidth, fill, strokeLinecap…), valori o {param, map}"}
         }
       }
     },
@@ -68,7 +69,7 @@
         "additionalProperties": false,
         "properties": {
           "element": {"type": "string"},
-          "property": {"enum": ["translate", "opacity", "scale", "rotate", "blur"]},
+          "property": {"enum": ["translate", "opacity", "scale", "rotate", "blur", "trim"]},
           "unit": {"enum": ["%", "px", "deg", ""]},
           "enabledBy": {"type": "string"},
           "stagger": {},

@@ -24,6 +24,22 @@
     "atteso": "testo-casella-adattiva"
   },
   {
+    "domanda": "linea che si disegna sotto una parola",
+    "atteso": [
+      "trim-path-draw",
+      "parola-sottolineata"
+    ],
+    "nota": "entrambe corrette: la ricetta è una linea disegnata sotto una parola"
+  },
+  {
+    "domanda": "forma che compare con effetto molla",
+    "atteso": "shape-pop"
+  },
+  {
+    "domanda": "parola sottolineata per dare enfasi",
+    "atteso": "parola-sottolineata"
+  },
+  {
     "domanda": "parola che sale da sotto un bordo invisibile",
     "atteso": "masked-text-reveal",
     "parafrasi": true

@@ -1,0 +1,33 @@
+{
+  "compId": "shape-pop--uscita",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999987
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.999982
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999944
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.99998
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-19T21:18:09.492Z",
+  "ssimMinimo": 0.999944
+}

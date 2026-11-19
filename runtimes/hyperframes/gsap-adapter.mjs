@@ -2,7 +2,9 @@
 // su una timeline in pausa (seek deterministico, come richiede HyperFrames).
 // Gli easing sono funzioni del motore condiviso: GSAP accetta `ease: (t) => ...`, quindi la curva è identica a Remotion.
 // Nei progetti generati questo file sta in lib/ accanto a motionspec.mjs ed easing.mjs (import riscritti dal builder).
-import {risolviSpec, stileBase} from '../shared/motionspec.mjs';
+import {risolviSpec, stileBase, trimInCss} from '../shared/motionspec.mjs';
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const kebab = (k) => k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
 const applicaStile = (el, stile) => {
@@ -14,9 +16,15 @@ export function costruisciDom(R, contenitore) {
   const nodi = {};
   const crea = (parentId, host) => {
     for (const e of R.elementi.filter((x) => x.parent === parentId)) {
-      const el = document.createElement('div');
-      el.dataset.elemento = e.id;
+      const svg = e.type === 'svg' || e.type === 'path';
+      const el = svg ? document.createElementNS(SVG_NS, e.type) : document.createElement('div');
+      el.setAttribute('data-elemento', e.id);
       applicaStile(el, stileBase(e));
+      if (svg) {
+        // viewBox è sensibile alle maiuscole; gli altri attributi SVG sono in kebab-case (strokeWidth → stroke-width)
+        for (const [k, v] of Object.entries(e.attributi || {})) el.setAttribute(k === 'viewBox' ? k : kebab(k), String(v));
+        if (e.type === 'path') el.setAttribute('pathLength', '1');
+      }
       if (e.type === 'text-split') {
         el.style.display = 'inline-flex';
         nodi[e.id] = e.figli.map((c) => {
@@ -47,6 +55,12 @@ function propsGsap(proprieta, unita, v) {
     case 'scale': return {scale: v};
     case 'rotate': return {rotation: v};
     case 'blur': return {filter: `blur(${v}px)`};
+    case 'trim': {
+      // Attributi SVG (plugin attr del core GSAP), non proprietà CSS: con strokeDashoffset come CSS GSAP non applicava
+      // l'offset negativo e il tratto si accorciava dalla fine invece che dall'inizio (trovato con trim-path-draw--cancella).
+      const c = trimInCss(v);
+      return {attr: {'stroke-dasharray': c.strokeDasharray, 'stroke-dashoffset': Number(c.strokeDashoffset)}};
+    }
     default: throw new Error(`proprietà non supportata: ${proprieta}`);
   }
 }

@@ -10,6 +10,8 @@ Archivio di tecniche di motion design ispirate ad After Effects, tradotte in cod
 |---|---|---|---|
 | motion-001 | [[masked-text-reveal]] | validated | validated |
 | motion-002 | [[character-stagger]] | validated | validated |
+| motion-003 | [[trim-path-draw]] | implemented | implemented |
+| motion-004 | [[shape-pop]] | implemented | implemented |
 | motion-101 | [[smaterializzazione-logo-3d]] (preset) | — | implemented |
 | motion-102 | [[testo-burst-pop]] (preset) | — | implemented |
 | motion-103 | [[testo-casella-adattiva]] (preset) | — | implemented |
@@ -20,6 +22,7 @@ Lo stato aggiornato di ogni voce è in `index.json`, rigenerato da `scripts/aggi
 
 ## Ricette
 - [[titolo-maschera-stagger-uscita]]
+- [[parola-sottolineata]]
 
 ## Conoscenza
 - [[easing-curves]]

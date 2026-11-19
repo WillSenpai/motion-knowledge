@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-004",
+  "slug": "shape-pop",
+  "name": "Shape Pop",
+  "category": "shape-animation",
+  "version": "1.0.0",
+  "description": "Una forma geometrica (rettangolo, cerchio, pillola) compare crescendo da 0 con una molla e una rotazione che si raddrizza; fase out: si richiude accelerando. In After Effects: Shape Layer con Scale e Rotation, easing a molla.",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "duration": {"param": "durationInFrames"},
+  "units": {"time": "fotogrammi interi", "size": "px", "rotate": "gradi"},
+  "parameters": {
+    "forma": {"type": "enum", "options": ["rettangolo", "cerchio", "pillola"], "default": "rettangolo", "label": "Forma"},
+    "width": {"type": "number", "default": 420, "min": 4, "max": 1920, "step": 1, "unit": "px", "label": "Larghezza (px)"},
+    "height": {"type": "number", "default": 420, "min": 4, "max": 1920, "step": 1, "unit": "px", "label": "Altezza (px)"},
+    "color": {"type": "color", "default": "#d97757", "label": "Colore"},
+    "durationInFrames": {"type": "integer", "default": 24, "min": 4, "max": 600, "label": "Durata (fotogrammi)"},
+    "easing": {"type": "easing", "default": "spring(0.6)", "suggested": ["spring(0.6)", "spring(0.75)", "spring(1)", "back.out(1.6)", "expo.out"], "label": "Easing della scala (molla: 0,4-0,6 giocosa, 0,7-0,85 premium)"},
+    "rotation": {"type": "number", "default": -45, "min": -360, "max": 360, "step": 1, "unit": "deg", "label": "Rotazione iniziale (gradi)"},
+    "phase": {"type": "enum", "options": ["in", "out"], "default": "in", "label": "Fase: entrata o uscita"},
+    "exitEasing": {"type": "easing", "default": "power3.in", "suggested": ["power3.in", "power4.in", "back.in(1.4)"], "label": "Easing di uscita (fase out)"},
+    "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+  },
+  "elements": [
+    {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+    {"id": "forma", "type": "shape", "parent": "frame",
+     "style": {
+       "width": {"param": "width", "unit": "px"},
+       "height": {"param": "height", "unit": "px"},
+       "background": {"param": "color"},
+       "borderRadius": {"param": "forma", "map": {"rettangolo": "6%", "cerchio": "50%", "pillola": "9999px"}}
+     }}
+  ],
+  "tracks": [
+    {"element": "forma", "property": "scale",
+     "keyframes": [{"t": 0, "value": 0}, {"t": 1, "value": 1, "easing": {"param": "easing"}}]},
+    {"element": "forma", "property": "rotate", "unit": "deg",
+     "keyframes": [{"t": 0, "value": {"param": "rotation"}}, {"t": 1, "value": 0, "easing": "power3.out"}]},
+    {"element": "forma", "property": "opacity",
+     "keyframes": [{"t": 0, "value": 0}, {"t": 0.2, "value": 1, "easing": "power2.out"}]}
+  ],
+  "playback": {"reverseWhen": {"param": "phase", "equals": "out"}, "reverseEasing": {"param": "exitEasing"}},
+  "states": {
+    "initial": "Fase in: scala 0, ruotata di `rotation` gradi, opacità 0.",
+    "final": "Fase in: scala 1, rotazione 0, opacità 1 (la molla può superare 1 a metà: la scala sì, l'opacità mai, come vuole la dottrina)."
+  },
+  "constraints": [
+    "La molla si applica a scala e posizione, mai a opacità e colore (motion-doctrine).",
+    "bounce.out ed elastic.out sono sconsigliati: per un rimbalzo usare spring(0.4-0.6) o back.out(1.4-1.7)."
+  ],
+  "requires": ["easing-curves"],
+  "validation": {
+    "checks": [
+      {"frame": 0, "element": "forma", "property": "scale", "equals": 0, "when": {"phase": "in"}},
+      {"frame": "end", "element": "forma", "property": "scale", "equals": 1, "when": {"phase": "in"}},
+      {"frame": "end", "element": "forma", "property": "rotate", "equals": 0, "when": {"phase": "in"}},
+      {"frame": "end", "element": "forma", "property": "scale", "equals": 0, "when": {"phase": "out"}}
+    ]
+  }
+}

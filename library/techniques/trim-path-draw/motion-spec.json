@@ -1,0 +1,77 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-003",
+  "slug": "trim-path-draw",
+  "name": "Trim Path Draw",
+  "category": "shape-animation",
+  "version": "1.0.0",
+  "description": "Equivalente di Trim Paths di After Effects: un tracciato SVG si disegna dall'inizio alla fine (modo disegna) o si cancella dall'inizio verso la fine (modo cancella). Forme pronte: sottolineatura ondulata, cerchio a mano libera, spunta, freccia.",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "duration": {"param": "durationInFrames"},
+  "units": {"time": "fotogrammi interi", "trim": "frazione 0..1 della lunghezza del tracciato (pathLength = 1)", "size": "px", "strokeWidth": "unità del viewBox 400×400"},
+  "parameters": {
+    "forma": {"type": "enum", "options": ["sottolineatura", "cerchio", "spunta", "freccia"], "default": "sottolineatura", "label": "Forma"},
+    "modo": {"type": "enum", "options": ["disegna", "cancella"], "default": "disegna", "label": "Disegna (Trim End 0→100%) o cancella (Trim Start 0→100%)"},
+    "durationInFrames": {"type": "integer", "default": 24, "min": 4, "max": 600, "label": "Durata (fotogrammi)"},
+    "easing": {"type": "easing", "default": "power2.inOut", "suggested": ["power2.inOut", "power3.inOut", "power3.out", "expo.out", "sine.inOut", "cubic-bezier(0.8, 0, 0.2, 1)"], "label": "Easing del tratto"},
+    "color": {"type": "color", "default": "#d97757", "label": "Colore del tratto"},
+    "strokeWidth": {"type": "number", "default": 16, "min": 1, "max": 80, "step": 1, "label": "Spessore (unità del viewBox 400×400)"},
+    "size": {"type": "number", "default": 720, "min": 40, "max": 1920, "step": 1, "unit": "px", "label": "Dimensione del riquadro SVG (px)"},
+    "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+  },
+  "elements": [
+    {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+    {"id": "svg", "type": "svg", "parent": "frame",
+     "attrs": {"viewBox": "0 0 400 400"},
+     "style": {"width": {"param": "size", "unit": "px"}, "height": {"param": "size", "unit": "px"}}},
+    {"id": "tratto", "type": "path", "parent": "svg",
+     "attrs": {
+       "d": {"param": "forma", "map": {
+         "sottolineatura": "M 30 220 C 100 185 160 255 220 215 C 280 175 330 240 370 205",
+         "cerchio": "M 330 200 C 330 118 270 68 198 68 C 118 68 60 122 60 202 C 60 286 126 336 206 334 C 286 332 342 278 336 192 C 333 150 302 110 258 94",
+         "spunta": "M 92 212 L 170 290 L 318 120",
+         "freccia": "M 62 300 C 150 300 262 262 300 132 L 246 168 L 300 132 L 330 192"
+       }},
+       "fill": "none",
+       "stroke": {"param": "color"},
+       "strokeWidth": {"param": "strokeWidth"},
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round"
+     }}
+  ],
+  "tracks": [
+    {"element": "tratto", "property": "trim",
+     "keyframes": [
+       {"t": 0, "value": {"param": "modo", "map": {"disegna": [0, 0], "cancella": [0, 1]}}},
+       {"t": 1, "value": {"param": "modo", "map": {"disegna": [0, 1], "cancella": [1, 1]}}, "easing": {"param": "easing"}}
+     ]},
+    {"element": "tratto", "property": "opacity",
+     "keyframes": [
+       {"t": 0, "value": {"param": "modo", "map": {"disegna": 0, "cancella": 1}}},
+       {"t": 0.06, "value": 1},
+       {"t": 0.94, "value": 1},
+       {"t": 1, "value": {"param": "modo", "map": {"disegna": 1, "cancella": 0}}}
+     ]}
+  ],
+  "states": {
+    "initial": "disegna: tracciato vuoto e invisibile (con estremità arrotondate un tratto di lunghezza 0 sarebbe un punto: l'opacità lo nasconde). cancella: tracciato intero.",
+    "final": "disegna: tracciato intero. cancella: tracciato vuoto e invisibile."
+  },
+  "constraints": [
+    "Trasformazioni (translate, scale, rotate) solo sull'elemento svg, mai sul path: GSAP tratta le trasformazioni degli elementi SVG interni in modo diverso dal CSS del browser.",
+    "Il tracciato viene normalizzato a lunghezza 1 (pathLength). Un solo sotto-tracciato (un solo M): il tratteggio riparte a ogni M, quindi più sotto-tracciati si disegnerebbero insieme e mostrerebbero puntini con estremità arrotondate. Per forme spezzate ripercorrere i segmenti (la freccia torna sulla punta).",
+    "Per far uscire il tratto usa un secondo segmento con modo = cancella, non phase out."
+  ],
+  "requires": ["easing-curves"],
+  "validation": {
+    "checks": [
+      {"frame": 0, "element": "tratto", "property": "trim", "equals": [0, 0], "when": {"modo": "disegna"}},
+      {"frame": 0, "element": "tratto", "property": "opacity", "equals": 0, "when": {"modo": "disegna"}},
+      {"frame": "end", "element": "tratto", "property": "trim", "equals": [0, 1], "when": {"modo": "disegna"}},
+      {"frame": 0, "element": "tratto", "property": "trim", "equals": [0, 1], "when": {"modo": "cancella"}},
+      {"frame": "end", "element": "tratto", "property": "trim", "equals": [1, 1], "when": {"modo": "cancella"}},
+      {"frame": "end", "element": "tratto", "property": "opacity", "equals": 0, "when": {"modo": "cancella"}}
+    ]
+  }
+}

@@ -29,7 +29,7 @@ function copiaLib(dest) {
   fs.mkdirSync(lib, {recursive: true});
   fs.copyFileSync(GSAP, path.join(lib, 'gsap.min.js'));
   for (const f of ['easing.mjs', 'motionspec.mjs']) fs.copyFileSync(path.join(VAULT, 'runtimes/shared', f), path.join(lib, f));
-  const ad = fs.readFileSync(path.join(VAULT, 'runtimes/hyperframes/gsap-adapter.mjs'), 'utf8').replace("'../shared/motionspec.mjs'", "'./motionspec.mjs'");
+  const ad = fs.readFileSync(path.join(VAULT, 'runtimes/hyperframes/gsap-adapter.mjs'), 'utf8').replaceAll("'../shared/motionspec.mjs'", "'./motionspec.mjs'");
   fs.writeFileSync(path.join(lib, 'gsap-adapter.mjs'), ad);
 }
 

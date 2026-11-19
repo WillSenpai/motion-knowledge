@@ -1,0 +1,33 @@
+{
+  "compId": "trim-path-draw--spunta",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999995
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999992
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999973
+    },
+    {
+      "frame": 17,
+      "secondi": 0.5667,
+      "ssim": 0.999968
+    }
+  ],
+  "creato": "2026-11-19T21:21:47.400Z",
+  "ssimMinimo": 0.999968
+}

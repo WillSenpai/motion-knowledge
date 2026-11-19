@@ -63,7 +63,7 @@ Il riepilogo deve mostrare tutti ✓, compresa la prova di recupero «6/6 domand
 - La ricerca non trova una tecnica: migliora il titolo `## Ricerca · …` della nota (parole italiane e inglesi), poi esegui `aggiorna.mjs`.
 
 - **Note dei preset:** le note con `generated_by: importa-preset` nel frontmatter vengono riscritte a ogni `aggiorna.mjs`. Prima di arricchirne una a mano (relazioni, commenti), cancella quella riga: da quel momento la nota è tua e non viene più toccata.
-- **Ricerche con parole tue:** la ricerca confronta parole, non significati (parafrasi senza parole chiave trovate in 1 caso su 3). Se non trova, riformula con termini tecnici (maschera, reveal, stagger, sfocatura…): Claude lo fa da solo seguendo la skill.
+- **Ricerche con parole tue:** la ricerca confronta parole, non significati (parafrasi senza parole chiave trovate in 0-1 casi su 3). Se non trova, riformula con termini tecnici (maschera, reveal, stagger, sfocatura…): Claude lo fa da solo seguendo la skill.
 
 ## 13. Backup
 - Il workspace non è un repository git. Per versionare il solo vault: `cd motion-knowledge && git init` (le cartelle `build/`, `graphify-out/`, `previews/` vanno in `.gitignore`).

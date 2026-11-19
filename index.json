@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-19T20:45:31.554Z",
+  "generato": "2026-11-19T21:25:11.533Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -148,6 +148,83 @@
           "library/techniques/masked-text-reveal/previews/discendenti/foglio.jpg",
           "library/techniques/masked-text-reveal/previews/uscita/foglio.jpg",
           "library/techniques/masked-text-reveal/previews/variante/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-004",
+      "slug": "shape-pop",
+      "name": "Shape Pop",
+      "type": "technique",
+      "category": "shape-animation",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "forma",
+        "quadrato",
+        "rettangolo",
+        "cerchio",
+        "pillola",
+        "molla",
+        "rimbalzo",
+        "comparsa",
+        "scala",
+        "shape",
+        "pop",
+        "spring",
+        "bounce",
+        "scale"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "shape-animation"
+      ],
+      "note": "techniques/shape-pop.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "trim-path-draw"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/shape-pop/previews/cerchio/confronto.json",
+          "library/techniques/shape-pop/previews/default/confronto.json",
+          "library/techniques/shape-pop/previews/pillola/confronto.json",
+          "library/techniques/shape-pop/previews/uscita/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/shape-pop/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "shape-pop",
+            "shape-pop--cerchio",
+            "shape-pop--pillola",
+            "shape-pop--uscita"
+          ]
+        },
+        "hyperframes": "library/techniques/shape-pop/hyperframes",
+        "test": [
+          "library/techniques/shape-pop/tests/cerchio.params.json",
+          "library/techniques/shape-pop/tests/pillola.params.json",
+          "library/techniques/shape-pop/tests/uscita.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/shape-pop/previews/cerchio/foglio.jpg",
+          "library/techniques/shape-pop/previews/default/foglio.jpg",
+          "library/techniques/shape-pop/previews/pillola/foglio.jpg",
+          "library/techniques/shape-pop/previews/uscita/foglio.jpg"
         ]
       }
     },
@@ -341,6 +418,91 @@
       }
     },
     {
+      "id": "motion-003",
+      "slug": "trim-path-draw",
+      "name": "Trim Path Draw",
+      "type": "technique",
+      "category": "shape-animation",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "linea",
+        "tratto",
+        "disegno",
+        "sottolineatura",
+        "cerchio",
+        "spunta",
+        "freccia",
+        "trim paths",
+        "svg",
+        "draw",
+        "stroke",
+        "path",
+        "underline",
+        "arrow",
+        "check"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "shape-animation"
+      ],
+      "note": "techniques/trim-path-draw.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "shape-pop"
+        ],
+        "COMPOSABLE_WITH": [
+          "masked-text-reveal"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/trim-path-draw/previews/cancella/confronto.json",
+          "library/techniques/trim-path-draw/previews/cerchio/confronto.json",
+          "library/techniques/trim-path-draw/previews/default/confronto.json",
+          "library/techniques/trim-path-draw/previews/freccia/confronto.json",
+          "library/techniques/trim-path-draw/previews/spunta/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/trim-path-draw/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "trim-path-draw",
+            "trim-path-draw--cancella",
+            "trim-path-draw--cerchio",
+            "trim-path-draw--freccia",
+            "trim-path-draw--spunta"
+          ]
+        },
+        "hyperframes": "library/techniques/trim-path-draw/hyperframes",
+        "test": [
+          "library/techniques/trim-path-draw/tests/cancella.params.json",
+          "library/techniques/trim-path-draw/tests/cerchio.params.json",
+          "library/techniques/trim-path-draw/tests/freccia.params.json",
+          "library/techniques/trim-path-draw/tests/spunta.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/trim-path-draw/previews/cancella/foglio.jpg",
+          "library/techniques/trim-path-draw/previews/cerchio/foglio.jpg",
+          "library/techniques/trim-path-draw/previews/default/foglio.jpg",
+          "library/techniques/trim-path-draw/previews/freccia/foglio.jpg",
+          "library/techniques/trim-path-draw/previews/spunta/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "knowledge-easing",
       "slug": "easing-curves",
       "name": "Curve di easing",
@@ -398,6 +560,51 @@
       "updated": "2026-11-19",
       "relazioni": {},
       "file": {}
+    },
+    {
+      "id": "recipe-002",
+      "slug": "parola-sottolineata",
+      "name": "Parola rivelata e sottolineata",
+      "type": "recipe",
+      "category": "recipe",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "parola",
+        "sottolineatura",
+        "enfasi",
+        "evidenziare",
+        "maschera",
+        "tratto",
+        "word",
+        "underline",
+        "emphasis",
+        "highlight"
+      ],
+      "tags": [],
+      "note": "recipes/parola-sottolineata.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "COMPOSED_OF": [
+          "masked-text-reveal",
+          "trim-path-draw"
+        ]
+      },
+      "file": {
+        "ricetta": "recipes/parola-sottolineata.recipe.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "recipe--parola-sottolineata"
+          ]
+        },
+        "hyperframes": "build/hyperframes/recipe--parola-sottolineata",
+        "anteprime": [
+          "recipes/previews/parola-sottolineata/foglio.jpg"
+        ]
+      }
     },
     {
       "id": "recipe-001",
@@ -553,6 +760,51 @@
       "a": "library/techniques/masked-text-reveal/previews/variante/confronto.json"
     },
     {
+      "da": "shape-pop",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "shape-pop",
+      "tipo": "RELATED_TO",
+      "a": "trim-path-draw"
+    },
+    {
+      "da": "shape-pop",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "shape-pop",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "shape-pop",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "shape-pop",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/shape-pop/previews/cerchio/confronto.json"
+    },
+    {
+      "da": "shape-pop",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/shape-pop/previews/default/confronto.json"
+    },
+    {
+      "da": "shape-pop",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/shape-pop/previews/pillola/confronto.json"
+    },
+    {
+      "da": "shape-pop",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/shape-pop/previews/uscita/confronto.json"
+    },
+    {
       "da": "smaterializzazione-logo-3d",
       "tipo": "IMPLEMENTED_IN",
       "a": "hyperframes"
@@ -576,6 +828,71 @@
       "da": "testo-scorrimento-sfocatura",
       "tipo": "IMPLEMENTED_IN",
       "a": "hyperframes"
+    },
+    {
+      "da": "trim-path-draw",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "trim-path-draw",
+      "tipo": "RELATED_TO",
+      "a": "shape-pop"
+    },
+    {
+      "da": "trim-path-draw",
+      "tipo": "COMPOSABLE_WITH",
+      "a": "masked-text-reveal"
+    },
+    {
+      "da": "trim-path-draw",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "trim-path-draw",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "trim-path-draw",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "trim-path-draw",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/trim-path-draw/previews/cancella/confronto.json"
+    },
+    {
+      "da": "trim-path-draw",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/trim-path-draw/previews/cerchio/confronto.json"
+    },
+    {
+      "da": "trim-path-draw",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/trim-path-draw/previews/default/confronto.json"
+    },
+    {
+      "da": "trim-path-draw",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/trim-path-draw/previews/freccia/confronto.json"
+    },
+    {
+      "da": "trim-path-draw",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/trim-path-draw/previews/spunta/confronto.json"
+    },
+    {
+      "da": "parola-sottolineata",
+      "tipo": "COMPOSED_OF",
+      "a": "masked-text-reveal"
+    },
+    {
+      "da": "parola-sottolineata",
+      "tipo": "COMPOSED_OF",
+      "a": "trim-path-draw"
     },
     {
       "da": "titolo-maschera-stagger-uscita",

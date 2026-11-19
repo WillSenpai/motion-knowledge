@@ -1,0 +1,53 @@
+{
+  "compId": "recipe--parola-sottolineata",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 8,
+      "secondi": 0.2667,
+      "ssim": 0.998376
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.997371
+    },
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 0.998128
+    },
+    {
+      "frame": 31,
+      "secondi": 1.0333,
+      "ssim": 0.998679
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.998679
+    },
+    {
+      "frame": 62,
+      "secondi": 2.0667,
+      "ssim": 0.998679
+    },
+    {
+      "frame": 68,
+      "secondi": 2.2667,
+      "ssim": 0.998783
+    },
+    {
+      "frame": 79,
+      "secondi": 2.6333,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-19T21:23:02.452Z",
+  "ssimMinimo": 0.997371
+}

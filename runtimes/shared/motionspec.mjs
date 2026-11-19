@@ -33,10 +33,11 @@ export function risolviParametri(spec, override = {}) {
   return {valori, errori};
 }
 
-/** Risolve un valore: numero, array, {param, scale?, direction?, unit?} o stringa. */
+/** Risolve un valore: numero, array, {param, scale?, direction?, unit?, map?} o stringa. */
 export function risolviValore(v, P) {
   if (!isRef(v)) return v;
   let x = P[v.param];
+  if (v.map) return v.map[x]; // es. {"param": "forma", "map": {"cerchio": "M…", "spunta": "M…"}}
   if (v.scale !== undefined) x = x * v.scale;
   if (v.direction) { const d = DIREZIONI[P[v.direction]] || [0, 0]; return [d[0] * x, d[1] * x]; }
   if (v.unit) return `${x}${v.unit}`;
@@ -61,7 +62,9 @@ export function risolviSpec(spec, override = {}) {
     const stile = Object.fromEntries(Object.entries(e.style || {}).map(([k, v]) => [k, risolviValore(v, P)]));
     const testo = e.text !== undefined ? String(risolviValore(e.text, P)) : undefined;
     const figli = e.type === 'text-split' ? [...testo] : null; // un figlio per carattere
-    return {...e, stile, testo, figli};
+    // attributi SVG (d, viewBox, stroke, strokeWidth, fill, strokeLinecap…): valori o riferimenti a parametri
+    const attributi = Object.fromEntries(Object.entries(e.attrs || {}).map(([k, v]) => [k, risolviValore(v, P)]));
+    return {...e, stile, testo, figli, attributi};
   });
 
   const tracce = [];
@@ -133,7 +136,19 @@ export function statoInCss(s) {
   if (tf.length) css.transform = tf.join(' ');
   if (s.opacity) css.opacity = s.opacity.valore;
   if (s.blur) css.filter = `blur(${s.blur.valore}px)`;
+  if (s.trim) Object.assign(css, trimInCss(s.trim.valore));
   return css;
+}
+
+/**
+ * Trim Paths di After Effects su un <path pathLength="1">: [inizio, fine] in 0..1.
+ * Tratteggio "(fine-inizio) 2" con offset -inizio: il trattino copre esattamente [inizio, fine], il vuoto (2) il resto.
+ * Entrambi i valori sono lineari in inizio e fine, quindi GSAP che interpola queste stringhe con lo stesso easing
+ * della traccia dà lo stesso risultato del campionamento di Remotion.
+ */
+export function trimInCss([inizio, fine]) {
+  const lung = Math.max(0, fine - inizio);
+  return {strokeDasharray: `${lung} 2`, strokeDashoffset: `${-inizio}`};
 }
 
 /** Stile di base per tipo di elemento (identico nei due motori). */
@@ -143,6 +158,9 @@ export function stileBase(el) {
     mask: {overflow: 'hidden', display: 'inline-block', lineHeight: 1.1},
     text: {display: 'inline-block', whiteSpace: 'pre', lineHeight: 1.1},
     'text-split': {display: 'inline-block', whiteSpace: 'pre', lineHeight: 1.1},
+    shape: {display: 'block', flexShrink: 0},
+    svg: {display: 'block', overflow: 'visible', flexShrink: 0},
+    path: {},
   }[el.type] || {};
   return {...base, ...el.stile};
 }

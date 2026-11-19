@@ -14,24 +14,28 @@ const CASI = JSON.parse(fs.readFileSync(path.join(VAULT, 'tests/recupero.json'),
 // Le domande con "parafrasi": true evitano apposta le parole delle note: misurano il limite della ricerca per parole
 // (nessuna semantica senza LLM) e NON bloccano. La semantica la fornisce l'agente, riformulando (references/search.md).
 let falliti = 0, parafrasiOk = 0, parafrasiTot = 0;
-for (const {domanda, atteso, parafrasi} of CASI) {
+for (const {domanda, atteso: att, parafrasi} of CASI) {
+  // "atteso" può essere un elenco quando più voci sono risposte corrette (es. tecnica e ricetta che la usa)
+  const validi = Array.isArray(att) ? att : [att];
+  const atteso = validi.join(' o ');
+  const ok = (r) => validi.includes(r?.slug);
   const tutti = cerca(domanda, {n: 5});
   const g = cerca(domanda, {n: 5, solo: 'graphify'});
   const i = cerca(domanda, {n: 5, solo: 'indice'});
   const primo = tutti.risultati[0];
   const problemi = [];
-  if (primo?.slug !== atteso) problemi.push(`primo risultato ${primo?.slug ?? 'nessuno'} invece di ${atteso}`);
+  if (!ok(primo)) problemi.push(`primo risultato ${primo?.slug ?? 'nessuno'} invece di ${atteso}`);
   if (!tutti.graphify.ok) problemi.push(`Graphify non disponibile: ${tutti.graphify.motivo}`);
-  else if (!g.risultati.slice(0, 3).some((r) => r.slug === atteso)) problemi.push('Graphify da solo non lo mette tra i primi 3');
-  if (!i.risultati.slice(0, 3).some((r) => r.slug === atteso)) problemi.push("l'indice da solo non lo mette tra i primi 3");
+  else if (!g.risultati.slice(0, 3).some(ok)) problemi.push('Graphify da solo non lo mette tra i primi 3');
+  if (!i.risultati.slice(0, 3).some(ok)) problemi.push("l'indice da solo non lo mette tra i primi 3");
   if (primo) {
     const percorsi = [primo.note, ...Object.values(primo.file || {}).flatMap((v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []))];
     for (const p of percorsi) if (!fs.existsSync(path.resolve(VAULT, p))) problemi.push(`file mancante: ${p}`);
   }
   if (parafrasi) {
     parafrasiTot++;
-    if (primo?.slug === atteso) parafrasiOk++;
-    console.log(`${primo?.slug === atteso ? 'ok     ' : 'mancata'} [parafrasi] «${domanda}» → ${primo?.slug ?? '—'} (atteso ${atteso})`);
+    if (ok(primo)) parafrasiOk++;
+    console.log(`${ok(primo) ? 'ok     ' : 'mancata'} [parafrasi] «${domanda}» → ${primo?.slug ?? '—'} (atteso ${atteso})`);
     continue;
   }
   console.log(`${problemi.length ? 'FALLITO' : 'ok     '} «${domanda}» → ${primo?.slug ?? '—'}`);

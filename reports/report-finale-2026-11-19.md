@@ -158,3 +158,43 @@ Interfaccia per un futuro orchestratore: soli file e comandi, nessun server.
 - Una maschera per lettera in `character-stagger`.
 - Versionamento git del vault.
 - Dopo l'approvazione: render video della ricetta e passaggio a `validated`.
+
+## Aggiornamento (19/11/2026, sera): TypeScript, git, forme e SVG
+
+**Controllo TypeScript**
+- Installati `typescript@7.0.2` e `@types/react@19` come devDependencies **locali** del workspace, su richiesta di William. Il runtime dei video non cambia.
+- `tsconfig.json` del vault, `strict`, sui `.tsx` di Remotion e sui moduli condivisi: 0 errori.
+- `checkJs` su moduli, adapter, script e test: un solo errore, nei tipi delle tuple di `aggiorna.mjs` e non a runtime; corretto. Esito finale: 0 errori.
+- Il controllo `strict` è un passo di `aggiorna.mjs`.
+
+**Git**
+- Repository locale in `motion-knowledge/`, ramo `main`, nessun remoto.
+- `.gitignore` esclude i file generati (`build/`, `graphify-out/`, progetti HyperFrames, PNG delle anteprime, workspace di Obsidian).
+- `.gitattributes` fissa il fine riga a LF.
+
+**Forme e SVG nei due adapter**
+- Elementi nuovi: `shape` (div), `svg`, `path` con `attrs`.
+- Proprietà nuova `trim` (Trim Paths).
+- Riferimenti `{param, map}` per scegliere valori da un enum.
+- Nuove regole del validatore:
+  - `map` complete;
+  - su un `path` solo `trim` e `opacity`;
+  - un solo sotto-tracciato per i path con trim.
+
+**Tecniche e ricette nuove**
+- `trim-path-draw` (motion-003): quattro forme, disegna e cancella.
+- `shape-pop` (motion-004): tre forme, molla.
+- Ricetta `parola-sottolineata` (recipe-002).
+
+**Esiti**
+- 9 casi × 5 fotogrammi per motore, più la ricetta: SSIM tra i motori ≥ 0,9974.
+- `hyperframes check`: 0 errori.
+- Test e recupero: 9/9 domande.
+
+**Difetti trovati con le anteprime e corretti**
+1. Il tratteggio SVG riparte a ogni sotto-tracciato: la freccia si disegnava in pezzi simultanei. Ora è un tracciato unico e il validatore lo impone.
+2. In HyperFrames il tween CSS di `strokeDashoffset` non applicava l'offset: la cancellazione partiva dalla fine. Lo SSIM era comunque 0,9979. Ora si interpolano gli attributi SVG.
+
+**Misura onesta delle parafrasi:** 0/3 (prima 1/3). La nuova ricetta condivide «parola» ed «enfasi» con la domanda sui raggi. Non ho ritoccato le parole chiave per far tornare il numero.
+
+**Non coperto:** canvas, three.js e WebGL negli adapter. I preset 3D restano moduli HyperFrames in `produzione/preset-motion/`. Nessun video delle tecniche nuove: serve un'approvazione dedicata.

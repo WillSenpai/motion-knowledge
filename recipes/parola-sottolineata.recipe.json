@@ -1,0 +1,19 @@
+{
+  "id": "recipe-002",
+  "slug": "parola-sottolineata",
+  "name": "Parola rivelata e sottolineata",
+  "version": "1.0.0",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "durationInFrames": 80,
+  "background": "#0b0909",
+  "layers": [
+    {"id": "parola", "label": "MOTION (maschera)", "offsetY": -30, "segments": [
+      {"technique": "masked-text-reveal", "start": 0, "params": {"text": "MOTION", "durationInFrames": 24, "background": "transparent"}},
+      {"technique": "masked-text-reveal", "start": 64, "params": {"text": "MOTION", "durationInFrames": 14, "phase": "out", "direction": "down", "background": "transparent"}}
+    ]},
+    {"id": "tratto", "label": "Sottolineatura (trim path)", "offsetY": 150, "segments": [
+      {"technique": "trim-path-draw", "start": 12, "params": {"forma": "sottolineatura", "durationInFrames": 20, "easing": "power3.out", "size": 760, "background": "transparent"}},
+      {"technique": "trim-path-draw", "start": 58, "params": {"forma": "sottolineatura", "modo": "cancella", "durationInFrames": 12, "easing": "power3.in", "size": 760, "background": "transparent"}}
+    ]}
+  ]
+}
