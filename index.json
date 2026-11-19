@@ -1,7 +1,80 @@
 {
-  "generato": "2026-11-19T21:25:11.533Z",
+  "generato": "2026-11-19T22:48:49.677Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
+    {
+      "id": "motion-006",
+      "slug": "card-flip-3d",
+      "name": "Card Flip 3D",
+      "type": "technique",
+      "category": "ui-animation",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "carta",
+        "card",
+        "3d",
+        "rotazione",
+        "prospettiva",
+        "flip",
+        "ui",
+        "apple",
+        "ombra",
+        "shadow",
+        "profondità"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "ui-animation"
+      ],
+      "note": "techniques/card-flip-3d.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "shape-pop"
+        ],
+        "COMPOSABLE_WITH": [
+          "masked-text-reveal"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/card-flip-3d/previews/default/confronto.json",
+          "library/techniques/card-flip-3d/previews/destra-molla/confronto.json",
+          "library/techniques/card-flip-3d/previews/uscita/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/card-flip-3d/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "card-flip-3d",
+            "card-flip-3d--destra-molla",
+            "card-flip-3d--uscita"
+          ]
+        },
+        "hyperframes": "library/techniques/card-flip-3d/hyperframes",
+        "test": [
+          "library/techniques/card-flip-3d/tests/destra-molla.params.json",
+          "library/techniques/card-flip-3d/tests/uscita.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/card-flip-3d/previews/default/foglio.jpg",
+          "library/techniques/card-flip-3d/previews/destra-molla/foglio.jpg",
+          "library/techniques/card-flip-3d/previews/uscita/foglio.jpg"
+        ]
+      }
+    },
     {
       "id": "motion-002",
       "slug": "character-stagger",
@@ -503,6 +576,141 @@
       }
     },
     {
+      "id": "motion-005",
+      "slug": "wiggly-letters",
+      "name": "Wiggly Letters",
+      "type": "technique",
+      "category": "kinetic-typography",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "lettere",
+        "tremolio",
+        "oscillazione",
+        "saltellanti",
+        "wiggle",
+        "wiggly selector",
+        "text animator",
+        "jumpy",
+        "letters",
+        "wiggly"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "kinetic-typography"
+      ],
+      "note": "techniques/wiggly-letters.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "character-stagger"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/wiggly-letters/previews/default/confronto.json",
+          "library/techniques/wiggly-letters/previews/parole/confronto.json",
+          "library/techniques/wiggly-letters/previews/posterize12/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/wiggly-letters/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "wiggly-letters",
+            "wiggly-letters--parole",
+            "wiggly-letters--posterize12"
+          ]
+        },
+        "hyperframes": "library/techniques/wiggly-letters/hyperframes",
+        "test": [
+          "library/techniques/wiggly-letters/tests/parole.params.json",
+          "library/techniques/wiggly-letters/tests/posterize12.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/wiggly-letters/previews/default/foglio.jpg",
+          "library/techniques/wiggly-letters/previews/parole/foglio.jpg",
+          "library/techniques/wiggly-letters/previews/posterize12/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-007",
+      "slug": "wipe-color-reveal",
+      "name": "Wipe Color Reveal",
+      "type": "technique",
+      "category": "transition",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "tendina",
+        "wipe",
+        "reveal",
+        "rivelazione",
+        "colore",
+        "maschera",
+        "pannello",
+        "transizione",
+        "clip",
+        "color"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "transition"
+      ],
+      "note": "techniques/wipe-color-reveal.md",
+      "updated": "2026-11-19",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves",
+          "masking"
+        ],
+        "RELATED_TO": [
+          "masked-text-reveal"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/wipe-color-reveal/previews/dal-basso/confronto.json",
+          "library/techniques/wipe-color-reveal/previews/default/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/wipe-color-reveal/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "wipe-color-reveal",
+            "wipe-color-reveal--dal-basso"
+          ]
+        },
+        "hyperframes": "library/techniques/wipe-color-reveal/hyperframes",
+        "test": [
+          "library/techniques/wipe-color-reveal/tests/dal-basso.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/wipe-color-reveal/previews/dal-basso/foglio.jpg",
+          "library/techniques/wipe-color-reveal/previews/default/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "knowledge-easing",
       "slug": "easing-curves",
       "name": "Curve di easing",
@@ -654,6 +862,51 @@
     }
   ],
   "relazioni": [
+    {
+      "da": "card-flip-3d",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "card-flip-3d",
+      "tipo": "RELATED_TO",
+      "a": "shape-pop"
+    },
+    {
+      "da": "card-flip-3d",
+      "tipo": "COMPOSABLE_WITH",
+      "a": "masked-text-reveal"
+    },
+    {
+      "da": "card-flip-3d",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "card-flip-3d",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "card-flip-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "card-flip-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/card-flip-3d/previews/default/confronto.json"
+    },
+    {
+      "da": "card-flip-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/card-flip-3d/previews/destra-molla/confronto.json"
+    },
+    {
+      "da": "card-flip-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/card-flip-3d/previews/uscita/confronto.json"
+    },
     {
       "da": "character-stagger",
       "tipo": "REQUIRES",
@@ -883,6 +1136,86 @@
       "da": "trim-path-draw",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/trim-path-draw/previews/spunta/confronto.json"
+    },
+    {
+      "da": "wiggly-letters",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "wiggly-letters",
+      "tipo": "RELATED_TO",
+      "a": "character-stagger"
+    },
+    {
+      "da": "wiggly-letters",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "wiggly-letters",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "wiggly-letters",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "wiggly-letters",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/wiggly-letters/previews/default/confronto.json"
+    },
+    {
+      "da": "wiggly-letters",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/wiggly-letters/previews/parole/confronto.json"
+    },
+    {
+      "da": "wiggly-letters",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/wiggly-letters/previews/posterize12/confronto.json"
+    },
+    {
+      "da": "wipe-color-reveal",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "wipe-color-reveal",
+      "tipo": "REQUIRES",
+      "a": "masking"
+    },
+    {
+      "da": "wipe-color-reveal",
+      "tipo": "RELATED_TO",
+      "a": "masked-text-reveal"
+    },
+    {
+      "da": "wipe-color-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "wipe-color-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "wipe-color-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "wipe-color-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/wipe-color-reveal/previews/dal-basso/confronto.json"
+    },
+    {
+      "da": "wipe-color-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/wipe-color-reveal/previews/default/confronto.json"
     },
     {
       "da": "parola-sottolineata",

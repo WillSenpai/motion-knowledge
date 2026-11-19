@@ -2,7 +2,7 @@
 // su una timeline in pausa (seek deterministico, come richiede HyperFrames).
 // Gli easing sono funzioni del motore condiviso: GSAP accetta `ease: (t) => ...`, quindi la curva è identica a Remotion.
 // Nei progetti generati questo file sta in lib/ accanto a motionspec.mjs ed easing.mjs (import riscritti dal builder).
-import {risolviSpec, stileBase, trimInCss} from '../shared/motionspec.mjs';
+import {risolviSpec, stileBase, trimInCss, statoElemento, statoInCss, clipInCss, ombraInCss} from '../shared/motionspec.mjs';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -48,8 +48,15 @@ export function costruisciDom(R, contenitore) {
 }
 
 /** Proprietà GSAP per un valore di traccia. */
-function propsGsap(proprieta, unita, v) {
+function propsGsap(proprieta, unita, v, tr = {}) {
   switch (proprieta) {
+    case 'translateZ': return {z: v};
+    case 'rotateX': return {rotationX: v};
+    case 'rotateY': return {rotationY: v};
+    case 'clip': return {clipPath: clipInCss(v)};
+    case 'color': return {color: v};
+    case 'background': return {backgroundColor: v};
+    case 'shadow': return {filter: ombraInCss(v, tr.coloreOmbra || '#000000')};
     case 'translate': return unita === 'px' ? {x: v[0], y: v[1]} : {xPercent: v[0], yPercent: v[1]};
     case 'opacity': return {opacity: v};
     case 'scale': return {scale: v};
@@ -73,14 +80,38 @@ export function aggiungiTween(tl, R, nodi, inizio = 0, {statoInizialeA = inizio}
     bersagli.forEach((el, i) => {
       const k = tr.keyframes;
       const ritardo = i * tr.stagger;
-      tl.set(el, propsGsap(tr.proprieta, tr.unita, k[0].valore), statoInizialeA);
+      tl.set(el, propsGsap(tr.proprieta, tr.unita, k[0].valore, tr), statoInizialeA);
       for (let j = 1; j < k.length; j++) {
         const da = k[j - 1].frame + ritardo;
         const dur = (k[j].frame - k[j - 1].frame) / fps;
-        tl.to(el, {...propsGsap(tr.proprieta, tr.unita, k[j].valore), duration: dur, ease: k[j].easing, immediateRender: false}, inizio + da / fps);
+        tl.to(el, {...propsGsap(tr.proprieta, tr.unita, k[j].valore, tr), duration: dur, ease: k[j].easing, immediateRender: false}, inizio + da / fps);
       }
     });
   }
+}
+
+/**
+ * Modalità campionatore: per le spec che GSAP non sa esprimere come tween (wiggle, posterize, morph, blur+ombra),
+ * a ogni seek di HyperFrames (evento hf-seek, tempo in secondi) si calcola lo stato con lo stesso codice di Remotion.
+ * `segmenti`: [{R, inizio (s)}] sullo stesso DOM; vale l'ultimo iniziato, prima del primo il suo fotogramma 0.
+ */
+export function campionatore(segmenti, nodi) {
+  const disegna = (t) => {
+    const attivi = segmenti.filter((s) => s.inizio <= t + 1e-9);
+    const seg = attivi.length ? attivi[attivi.length - 1] : segmenti[0];
+    const f = Math.max(0, (t - seg.inizio) * seg.R.fps);
+    for (const e of seg.R.elementi) {
+      const n = nodi[e.id];
+      if (Array.isArray(n)) n.forEach((x, i) => Object.assign(x.style, statoInCss(statoElemento(seg.R, e.id, f, i))));
+      else if (n) {
+        const st = statoElemento(seg.R, e.id, f);
+        Object.assign(n.style, statoInCss(st));
+        if (st.d) n.setAttribute('d', st.d.valore); // morph: valore già interpolato dal motore condiviso
+      }
+    }
+  };
+  window.addEventListener('hf-seek', (ev) => disegna(ev.detail.time));
+  disegna(0);
 }
 
 /** Parametri della spec presi dalle variabili HyperFrames (solo quelli che la spec dichiara). */
@@ -95,7 +126,9 @@ export async function montaTecnica(tl, spec, V, clip) {
   const R = risolviSpec(spec, parametriDaVariabili(spec, V));
   const nodi = costruisciDom(R, clip);
   await document.fonts.ready;
-  aggiungiTween(tl, R, nodi, parseFloat(clip.dataset.start || '0'));
+  const inizio = parseFloat(clip.dataset.start || '0');
+  if (R.campionatore) { campionatore([{R, inizio}], nodi); tl.to({}, {duration: R.durata / R.fps}, inizio); }
+  else aggiungiTween(tl, R, nodi, inizio);
   return R;
 }
 
@@ -110,11 +143,16 @@ export async function montaRicetta(tl, ricetta, specs, radice) {
     const spostamento = parseFloat(clip.dataset.start) - l.segments[0].start / fps;
     const segmenti = l.segments.map((s) => ({...s, R: risolviSpec(specs[s.technique], s.params || {})}));
     const nodi = costruisciDom(segmenti[0].R, clip);
+    if (segmenti.some((s) => s.R.campionatore)) {
+      campionatore(segmenti.map((s) => ({R: s.R, inizio: s.start / fps + spostamento})), nodi);
+      continue;
+    }
     segmenti.forEach((s, j) => {
       const inizio = s.start / fps + spostamento;
       // il primo segmento fissa il suo stato iniziale già da t = 0 (elemento nascosto prima dell'entrata)
       aggiungiTween(tl, s.R, nodi, inizio, {statoInizialeA: j === 0 ? 0 : inizio});
     });
   }
+  tl.to({}, {duration: ricetta.durationInFrames / fps}, 0); // la timeline copre tutta la ricetta anche se un livello è campionato
   await document.fonts.ready;
 }

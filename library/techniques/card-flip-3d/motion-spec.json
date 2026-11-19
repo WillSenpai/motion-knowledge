@@ -1,0 +1,58 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-006",
+  "slug": "card-flip-3d",
+  "name": "Card Flip 3D",
+  "category": "ui-animation",
+  "version": "1.0.0",
+  "description": "Una carta UI entra ruotando in prospettiva attorno all'asse verticale, avvicinandosi in Z, mentre la sua ombra si allunga sotto: il gesto 3D di base delle animazioni UI in stile Apple. In After Effects: livello 3D con Y Rotation e Position Z, camera con prospettiva, Drop Shadow.",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "duration": {"param": "durationInFrames"},
+  "units": {"time": "fotogrammi interi", "rotateY": "gradi", "translateZ": "px", "shadow": "[x px, y px, sfocatura px, opacità]"},
+  "parameters": {
+    "durationInFrames": {"type": "integer", "default": 30, "min": 4, "max": 600, "label": "Durata (fotogrammi)"},
+    "rotazioneIniziale": {"type": "number", "default": -70, "min": -180, "max": 180, "step": 1, "unit": "deg", "label": "Rotazione Y iniziale (°)"},
+    "profondita": {"type": "number", "default": -400, "min": -3000, "max": 600, "step": 10, "unit": "px", "label": "Z iniziale (px, negativo = lontano)"},
+    "prospettiva": {"type": "number", "default": 1400, "min": 200, "max": 6000, "step": 50, "unit": "px", "label": "Prospettiva (distanza della camera, px)"},
+    "easing": {"type": "easing", "default": "expo.out", "suggested": ["expo.out", "power4.out", "spring(0.8)", "cubic-bezier(0.16, 1, 0.3, 1)"], "label": "Easing di entrata"},
+    "phase": {"type": "enum", "options": ["in", "out"], "default": "in", "label": "Fase: entrata o uscita"},
+    "exitEasing": {"type": "easing", "default": "power3.in", "suggested": ["power3.in", "power4.in", "expo.in"], "label": "Easing di uscita (fase out)"},
+    "width": {"type": "number", "default": 640, "min": 40, "max": 1080, "step": 1, "unit": "px", "label": "Larghezza carta (px)"},
+    "height": {"type": "number", "default": 400, "min": 40, "max": 1920, "step": 1, "unit": "px", "label": "Altezza carta (px)"},
+    "raggio": {"type": "number", "default": 40, "min": 0, "max": 300, "step": 1, "unit": "px", "label": "Raggio degli angoli (px)"},
+    "color": {"type": "color", "default": "#f4efe6", "label": "Colore della carta"},
+    "shadowColor": {"type": "color", "default": "#000000", "label": "Colore dell'ombra"},
+    "background": {"type": "color", "default": "#2a2420", "label": "Sfondo"}
+  },
+  "elements": [
+    {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}, "perspective": {"param": "prospettiva", "unit": "px"}}},
+    {"id": "carta", "type": "shape", "parent": "frame",
+     "style": {"width": {"param": "width", "unit": "px"}, "height": {"param": "height", "unit": "px"}, "background": {"param": "color"}, "borderRadius": {"param": "raggio", "unit": "px"}}}
+  ],
+  "tracks": [
+    {"element": "carta", "property": "rotateY", "unit": "deg",
+     "keyframes": [{"t": 0, "value": {"param": "rotazioneIniziale"}}, {"t": 1, "value": 0, "easing": {"param": "easing"}}]},
+    {"element": "carta", "property": "translateZ", "unit": "px",
+     "keyframes": [{"t": 0, "value": {"param": "profondita"}}, {"t": 1, "value": 0, "easing": {"param": "easing"}}]},
+    {"element": "carta", "property": "opacity",
+     "keyframes": [{"t": 0, "value": 0}, {"t": 0.25, "value": 1, "easing": "power2.out"}]},
+    {"element": "carta", "property": "shadow", "shadowColor": {"param": "shadowColor"},
+     "keyframes": [{"t": 0, "value": [0, 10, 20, 0]}, {"t": 1, "value": [0, 40, 70, 0.5], "easing": {"param": "easing"}}]}
+  ],
+  "playback": {"reverseWhen": {"param": "phase", "equals": "out"}, "reverseEasing": {"param": "exitEasing"}},
+  "states": {"initial": "Fase in: carta ruotata e lontana, invisibile, ombra corta e trasparente.", "final": "Fase in: carta di fronte, in Z = 0, ombra lunga al 50%."},
+  "constraints": [
+    "La prospettiva sta sul contenitore (frame): CSS perspective, equivalente alla camera di After Effects con una focale fissa.",
+    "Ordine delle trasformazioni identico nei due motori: translate, translateZ, rotateZ, rotateY, rotateX, scale (ordine di GSAP)."
+  ],
+  "requires": ["easing-curves"],
+  "validation": {
+    "checks": [
+      {"frame": 0, "element": "carta", "property": "rotateY", "equals": -70, "when": {"phase": "in", "rotazioneIniziale": -70}},
+      {"frame": "end", "element": "carta", "property": "rotateY", "equals": 0, "when": {"phase": "in"}},
+      {"frame": "end", "element": "carta", "property": "translateZ", "equals": 0, "when": {"phase": "in"}},
+      {"frame": "end", "element": "carta", "property": "shadow", "equals": [0, 40, 70, 0.5], "when": {"phase": "in"}}
+    ]
+  }
+}

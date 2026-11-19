@@ -1,0 +1,5 @@
+{"tipo": "original", "riferimento": "Originale: gesto 3D di base delle animazioni UI in stile Apple, tema ricorrente del canale Bart_VFX (da collegare ai video nel catalogo).",
+ "principio": "Una carta entra ruotando attorno all'asse verticale e avanzando in Z dentro una prospettiva fissa; l'ombra si allunga mentre la carta si avvicina, e questo dà peso e profondità.",
+ "passi_ae": ["Livello 3D (cubo 3D)", "Y Rotation e Position Z con keyframe", "Camera con focale fissa (prospettiva)", "Drop Shadow animato (distanza e morbidezza)"],
+ "keywords": ["carta", "card", "3d", "rotazione", "prospettiva", "flip", "ui", "apple", "ombra", "shadow", "profondità"],
+ "related": ["shape-pop"], "composable_with": ["masked-text-reveal"], "difficolta": "intermediate", "guardato": "foglio default: rotazione in prospettiva e ombra coerenti nei due motori"}

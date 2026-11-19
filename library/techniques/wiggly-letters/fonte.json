@@ -1,0 +1,6 @@
+{"tipo": "tutorial-reconstruction", "riferimento": "Bart_VFX, «That Text Animation Will Get You Views» (0:00-1:30)", "licenza": "tecnica ricostruita da tutorial; nessun materiale del video incluso",
+ "video": [{"id": "dRN7OxPXjVE", "titolo": "That Text Animation Will Get You Views (Bart_VFX)", "url": "https://www.youtube.com/watch?v=dRN7OxPXjVE", "minuti": ["0:00", "1:30"]}],
+ "principio": "Ogni lettera oscilla in posizione Y e in rotazione con un rumore proprio; aumentando l'intensità o portando il tremolio a scatti le lettere «saltellano». Con le parole come unità si muovono parole intere.",
+ "passi_ae": ["Text > Animate > Position", "Add > Property > Rotation", "Add > Selector > Wiggly", "Wiggles/Second 2 (5 = più nervoso)", "Mode: Add per lettere saltellanti", "Based On: Words per muovere le parole", "Tracking come variante (lettere che si stringono)"],
+ "keywords": ["lettere", "tremolio", "oscillazione", "saltellanti", "wiggle", "wiggly selector", "text animator", "jumpy", "letters"],
+ "related": ["character-stagger"], "difficolta": "beginner", "guardato": "foglio posterize12: lettere con pose diverse, identiche nei due motori"}

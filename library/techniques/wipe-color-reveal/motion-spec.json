@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-007",
+  "slug": "wipe-color-reveal",
+  "name": "Wipe Color Reveal",
+  "category": "transition",
+  "version": "1.0.0",
+  "description": "Un pannello si rivela con una tendina rettangolare (maschera che scorre da un lato) e, a rivelazione quasi finita, cambia colore. In After Effects: maschera rettangolare animata (o Linear Wipe a piuma 0) più Fill con colore animato.",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "duration": {"param": "durationInFrames"},
+  "units": {"time": "fotogrammi interi", "clip": "[alto, destra, basso, sinistra] in % del box"},
+  "parameters": {
+    "durationInFrames": {"type": "integer", "default": 30, "min": 4, "max": 600, "label": "Durata (fotogrammi)"},
+    "direzione": {"type": "enum", "options": ["da-sinistra", "da-destra", "dal-basso", "dall-alto"], "default": "da-sinistra", "label": "Da dove parte la tendina"},
+    "easing": {"type": "easing", "default": "power3.inOut", "suggested": ["power3.inOut", "power4.inOut", "expo.inOut", "cubic-bezier(0.8, 0, 0.2, 1)"], "label": "Easing della tendina"},
+    "quotaTendina": {"type": "number", "default": 0.7, "min": 0.1, "max": 1, "step": 0.05, "label": "Quota della durata occupata dalla tendina"},
+    "coloreIniziale": {"type": "color", "default": "#d97757", "label": "Colore iniziale"},
+    "coloreFinale": {"type": "color", "default": "#f4efe6", "label": "Colore finale"},
+    "width": {"type": "number", "default": 860, "min": 10, "max": 1080, "step": 1, "unit": "px", "label": "Larghezza (px)"},
+    "height": {"type": "number", "default": 520, "min": 10, "max": 1920, "step": 1, "unit": "px", "label": "Altezza (px)"},
+    "raggio": {"type": "number", "default": 28, "min": 0, "max": 300, "step": 1, "unit": "px", "label": "Raggio degli angoli (px)"},
+    "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+  },
+  "elements": [
+    {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+    {"id": "pannello", "type": "shape", "parent": "frame",
+     "style": {"width": {"param": "width", "unit": "px"}, "height": {"param": "height", "unit": "px"}, "borderRadius": {"param": "raggio", "unit": "px"}, "background": {"param": "coloreIniziale"}}}
+  ],
+  "tracks": [
+    {"element": "pannello", "property": "clip",
+     "keyframes": [
+       {"t": 0, "value": {"param": "direzione", "map": {"da-sinistra": [0, 100, 0, 0], "da-destra": [0, 0, 0, 100], "dal-basso": [100, 0, 0, 0], "dall-alto": [0, 0, 100, 0]}}},
+       {"t": {"param": "quotaTendina"}, "value": [0, 0, 0, 0], "easing": {"param": "easing"}}
+     ]},
+    {"element": "pannello", "property": "opacity",
+     "keyframes": [{"t": 0, "value": 0}, {"t": 0.04, "value": 1}]},
+    {"element": "pannello", "property": "background",
+     "keyframes": [
+       {"t": 0, "value": {"param": "coloreIniziale"}},
+       {"t": 0.55, "value": {"param": "coloreIniziale"}},
+       {"t": 1, "value": {"param": "coloreFinale"}, "easing": "power2.inOut"}
+     ]}
+  ],
+  "states": {"initial": "Pannello interamente coperto dalla tendina, colore iniziale.", "final": "Pannello scoperto, colore finale."},
+  "constraints": [
+    "Il colore si interpola in RGB lineare, come in GSAP: i due motori danno lo stesso colore a ogni fotogramma.",
+    "Opacità 0 al fotogramma 0: con il ritaglio al 100% Chrome lasciava visibile una linea sottile del bordo arrotondato (in entrambi i motori)."
+  ],
+  "requires": ["easing-curves", "masking"],
+  "validation": {
+    "checks": [
+      {"frame": 0, "element": "pannello", "property": "clip", "equals": [0, 100, 0, 0], "when": {"direzione": "da-sinistra"}},
+      {"frame": "end", "element": "pannello", "property": "clip", "equals": [0, 0, 0, 0]}
+    ]
+  }
+}

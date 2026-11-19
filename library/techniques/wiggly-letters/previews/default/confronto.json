@@ -1,0 +1,33 @@
+{
+  "compId": "wiggly-letters",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999195
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999134
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.999388
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.999697
+    }
+  ],
+  "creato": "2026-11-19T22:39:19.111Z",
+  "ssimMinimo": 0.999134
+}

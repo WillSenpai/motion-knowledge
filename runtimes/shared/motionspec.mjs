@@ -35,6 +35,7 @@ export function risolviParametri(spec, override = {}) {
 
 /** Risolve un valore: numero, array, {param, scale?, direction?, unit?, map?} o stringa. */
 export function risolviValore(v, P) {
+  if (Array.isArray(v)) return v.map((x) => risolviValore(x, P)); // es. [0, {"param": "ampiezza"}, 2]
   if (!isRef(v)) return v;
   let x = P[v.param];
   if (v.map) return v.map[x]; // es. {"param": "forma", "map": {"cerchio": "M…", "spunta": "M…"}}
@@ -61,7 +62,8 @@ export function risolviSpec(spec, override = {}) {
   const elementi = spec.elements.map((e) => {
     const stile = Object.fromEntries(Object.entries(e.style || {}).map(([k, v]) => [k, risolviValore(v, P)]));
     const testo = e.text !== undefined ? String(risolviValore(e.text, P)) : undefined;
-    const figli = e.type === 'text-split' ? [...testo] : null; // un figlio per carattere
+    // un figlio per carattere, o per parola (lo spazio resta attaccato alla parola che lo precede)
+    const figli = e.type === 'text-split' ? (risolviValore(e.split, P) === 'words' ? testo.match(/\S+\s*/g) || [] : [...testo]) : null;
     // attributi SVG (d, viewBox, stroke, strokeWidth, fill, strokeLinecap…): valori o riferimenti a parametri
     const attributi = Object.fromEntries(Object.entries(e.attrs || {}).map(([k, v]) => [k, risolviValore(v, P)]));
     return {...e, stile, testo, figli, attributi};
@@ -97,12 +99,51 @@ export function risolviSpec(spec, override = {}) {
       fn = fnRev;
     }
     const keyframes = kf.map((k, i) => ({frame: Math.round(k.t * (durataFiglio - 1)), valore: k.valore, easing: fn[i], nomeEasing: k.nomeEasing}));
-    tracce.push({elemento: tr.element, proprieta: tr.property, unita: tr.unit || '', stagger, figli: n, keyframes});
+    tracce.push({elemento: tr.element, proprieta: tr.property, unita: tr.unit || '', stagger, figli: n, keyframes, seme: tr.seed ?? 1, coloreOmbra: tr.shadowColor ? risolviValore(tr.shadowColor, P) : null});
   }
-  return {slug: spec.slug, id: spec.id, fps, durata, larghezza: spec.canvas.width, altezza: spec.canvas.height, parametri: P, invertita: inverti, elementi, tracce};
+  // posterizeFps: il movimento avanza a scatti (es. 12 fps in una composizione a 30), come Posterize Time di After Effects
+  const posterize = spec.posterizeFps !== undefined ? Number(risolviValore(spec.posterizeFps, P)) || 0 : 0;
+  return {slug: spec.slug, id: spec.id, fps, durata, posterize, campionatore: richiedeCampionatore(spec, posterize), larghezza: spec.canvas.width, altezza: spec.canvas.height, parametri: P, invertita: inverti, elementi, tracce};
 }
 
-const lerp = (a, b, u) => (Array.isArray(a) ? a.map((x, i) => x + (b[i] - x) * u) : a + (b - a) * u);
+/** '#rrggbb', '#rgb', '#rrggbbaa' o 'rgba(...)' → [r, g, b, a]. */
+export function rgba(c) {
+  const s = String(c).trim();
+  let m = s.match(/^#([0-9a-f]{3,8})$/i);
+  if (m) {
+    let h = m[1];
+    if (h.length <= 4) h = [...h].map((x) => x + x).join('');
+    const n = (i) => parseInt(h.slice(i, i + 2), 16);
+    return [n(0), n(2), n(4), h.length === 8 ? n(6) / 255 : 1];
+  }
+  m = s.match(/^rgba?\(([^)]+)\)$/i);
+  if (m) { const p = m[1].split(',').map(Number); return [p[0], p[1], p[2], p[3] ?? 1]; }
+  if (s === 'transparent') return [0, 0, 0, 0];
+  throw new Error(`colore non interpolabile: ${c}`);
+}
+const rgbaCss = ([r, g, b, a]) => `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, ${+a.toFixed(4)})`;
+const eColore = (v) => typeof v === 'string' && /^(#|rgb|transparent)/i.test(v);
+// interpolazione lineare in RGB, come fa GSAP: i due motori danno lo stesso colore
+const lerp = (a, b, u) => (eColore(a) ? rgbaCss(rgba(a).map((x, i) => x + (rgba(b)[i] - x) * u))
+  : Array.isArray(a) ? a.map((x, i) => x + (b[i] - x) * u) : a + (b - a) * u);
+
+/** Rumore 1D liscio e deterministico in [-1, 1] (value noise con seme): base del wiggle, niente Math.random. */
+export function rumore(seme, x) {
+  const h = (n) => { const v = Math.sin(n * 127.1 + seme * 311.7) * 43758.5453; return (v - Math.floor(v)) * 2 - 1; };
+  const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f);
+  return h(i) * (1 - u) + h(i + 1) * u;
+}
+
+/** Proprietà che GSAP non sa interpolare come tween: in HyperFrames richiedono il campionatore (hf-seek). */
+export const PROPRIETA_CAMPIONATE = ['wiggle', 'd'];
+export function richiedeCampionatore(spec, posterize = spec.posterizeFps ? 1 : 0) {
+  if (posterize) return true;
+  if (spec.tracks.some((t) => PROPRIETA_CAMPIONATE.includes(t.property))) return true;
+  // blur e ombra scrivono entrambi `filter`: insieme sullo stesso elemento servono il campionatore
+  const perEl = {};
+  for (const t of spec.tracks) if (['blur', 'shadow'].includes(t.property)) perEl[t.element] = (perEl[t.element] || 0) + 1;
+  return Object.values(perEl).some((n) => n > 1);
+}
 
 /** Valore di una traccia al fotogramma `f` (per il figlio `i` se la traccia ha stagger). */
 export function campiona(traccia, f, i = 0) {
@@ -121,8 +162,18 @@ export function campiona(traccia, f, i = 0) {
 
 /** Stato completo di un elemento al fotogramma f: {opacity, translate, scale, rotate, blur}. */
 export function statoElemento(risolta, idElemento, f, i = 0) {
+  // Posterize Time: il fotogramma campionato avanza a scatti di fps/posterize
+  if (risolta.posterize) { const passo = risolta.fps / risolta.posterize; f = Math.floor(f / passo + 1e-9) * passo; }
   const s = {};
-  for (const tr of risolta.tracce) if (tr.elemento === idElemento) s[tr.proprieta] = {valore: campiona(tr, f, i), unita: tr.unita};
+  for (const tr of risolta.tracce) if (tr.elemento === idElemento) {
+    s[tr.proprieta] = {valore: campiona(tr, f, i), unita: tr.unita, coloreOmbra: tr.coloreOmbra};
+    if (tr.proprieta === 'wiggle') {
+      // [ampiezzaX px, ampiezzaY px, frequenza Hz, ampiezza rotazione °]: come il Wiggly Selector di After Effects,
+      // offset di rumore diverso per ogni figlio (seme + i)
+      const [ax, ay, hz, ar = 0] = s.wiggle.valore, t = (f / risolta.fps) * hz, seme = tr.seme + i * 7.31;
+      s.wiggle.offset = [ax * rumore(seme, t), ay * rumore(seme + 101.9, t), ar * rumore(seme + 57.3, t)];
+    }
+  }
   return s;
 }
 
@@ -130,13 +181,24 @@ export function statoElemento(risolta, idElemento, f, i = 0) {
 export function statoInCss(s) {
   const css = {};
   const tf = [];
+  // Stesso ordine di GSAP: translate → translate3d(…z) → rotate(Z) → rotateY → rotateX → scale
   if (s.translate) { const [x, y] = s.translate.valore; const u = s.translate.unita || '%'; tf.push(`translate(${x}${u}, ${y}${u})`); }
-  if (s.scale) tf.push(`scale(${s.scale.valore})`);
+  if (s.wiggle) tf.push(`translate(${s.wiggle.offset[0]}px, ${s.wiggle.offset[1]}px) rotate(${s.wiggle.offset[2]}deg)`);
+  if (s.translateZ) tf.push(`translateZ(${s.translateZ.valore}px)`);
   if (s.rotate) tf.push(`rotate(${s.rotate.valore}deg)`);
+  if (s.rotateY) tf.push(`rotateY(${s.rotateY.valore}deg)`);
+  if (s.rotateX) tf.push(`rotateX(${s.rotateX.valore}deg)`);
+  if (s.scale) tf.push(`scale(${s.scale.valore})`);
   if (tf.length) css.transform = tf.join(' ');
   if (s.opacity) css.opacity = s.opacity.valore;
-  if (s.blur) css.filter = `blur(${s.blur.valore}px)`;
+  const filtri = [];
+  if (s.blur) filtri.push(`blur(${s.blur.valore}px)`);
+  if (s.shadow) filtri.push(ombraInCss(s.shadow.valore, s.shadow.coloreOmbra));
+  if (filtri.length) css.filter = filtri.join(' ');
   if (s.trim) Object.assign(css, trimInCss(s.trim.valore));
+  if (s.clip) css.clipPath = clipInCss(s.clip.valore);
+  if (s.color) css.color = s.color.valore;
+  if (s.background) css.backgroundColor = s.background.valore;
   return css;
 }
 
@@ -149,6 +211,14 @@ export function statoInCss(s) {
 export function trimInCss([inizio, fine]) {
   const lung = Math.max(0, fine - inizio);
   return {strokeDasharray: `${lung} 2`, strokeDashoffset: `${-inizio}`};
+}
+
+/** clip: [alto, destra, basso, sinistra] in % → inset() (wipe e reveal rettangolari, come una maschera animata). */
+export const clipInCss = ([a, d, b, s]) => `inset(${a}% ${d}% ${b}% ${s}%)`;
+/** shadow: [x px, y px, sfocatura px, opacità 0..1] con il colore della traccia (shadowColor) → drop-shadow (ombra o bagliore). */
+export function ombraInCss([x, y, r, a], colore = '#000000') {
+  const [cr, cg, cb] = rgba(colore);
+  return `drop-shadow(${x}px ${y}px ${r}px rgba(${cr}, ${cg}, ${cb}, ${+a.toFixed(4)}))`;
 }
 
 /** Stile di base per tipo di elemento (identico nei due motori). */

@@ -8,3 +8,8 @@ library/techniques/*/hyperframes/
 # Stato dell'interfaccia di Obsidian (cambia a ogni apertura)
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+
+# Fonti: digest derivati dalle trascrizioni e log di lavorazione
+fonti/*/digest/
+fonti/*/indicizzazione.log
+fonti-*.out

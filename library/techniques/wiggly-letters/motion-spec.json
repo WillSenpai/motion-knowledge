@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-005",
+  "slug": "wiggly-letters",
+  "name": "Wiggly Letters",
+  "category": "kinetic-typography",
+  "version": "1.0.0",
+  "description": "Lettere (o parole) che tremolano ciascuna per conto suo in posizione e rotazione, come il Wiggly Selector di un Text Animator di After Effects (Position + Rotation). Con posterizeFps il tremolio va a scatti, nell'effetto «saltellante».",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "duration": {"param": "durationInFrames"},
+  "posterizeFps": {"param": "posterizeFps"},
+  "units": {"time": "fotogrammi interi", "wiggle": "[ampiezza X px, ampiezza Y px, oscillazioni al secondo, ampiezza rotazione °]"},
+  "parameters": {
+    "text": {"type": "string", "default": "WIGGLE", "label": "Testo"},
+    "unita": {"type": "enum", "options": ["chars", "words"], "default": "chars", "label": "Tremano le lettere o le parole"},
+    "durationInFrames": {"type": "integer", "default": 60, "min": 4, "max": 900, "label": "Durata (fotogrammi)"},
+    "ampiezzaX": {"type": "number", "default": 0, "min": 0, "max": 200, "step": 1, "unit": "px", "label": "Ampiezza orizzontale (px)"},
+    "ampiezzaY": {"type": "number", "default": 28, "min": 0, "max": 200, "step": 1, "unit": "px", "label": "Ampiezza verticale (px)"},
+    "rotazione": {"type": "number", "default": 10, "min": 0, "max": 90, "step": 1, "unit": "deg", "label": "Ampiezza della rotazione (°)"},
+    "frequenza": {"type": "number", "default": 2, "min": 0.1, "max": 12, "step": 0.1, "label": "Oscillazioni al secondo (Wiggles/Second)"},
+    "entrataFrazione": {"type": "number", "default": 0.15, "min": 0.01, "max": 1, "step": 0.01, "label": "Quota della durata in cui il tremolio cresce da 0"},
+    "posterizeFps": {"type": "number", "default": 0, "min": 0, "max": 30, "step": 1, "label": "Posterize Time (fps del tremolio; 0 = continuo, 8-12 = saltellante)"},
+    "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+    "fontSize": {"type": "number", "default": 160, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+    "color": {"type": "color", "default": "#f4efe6", "label": "Colore del testo"},
+    "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+  },
+  "elements": [
+    {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+    {"id": "lettere", "type": "text-split", "parent": "frame", "split": {"param": "unita"}, "text": {"param": "text"},
+     "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}}
+  ],
+  "tracks": [
+    {"element": "lettere", "property": "wiggle", "seed": 3,
+     "keyframes": [
+       {"t": 0, "value": [0, 0, {"param": "frequenza"}, 0]},
+       {"t": {"param": "entrataFrazione"}, "value": [{"param": "ampiezzaX"}, {"param": "ampiezzaY"}, {"param": "frequenza"}, {"param": "rotazione"}], "easing": "power2.out"},
+       {"t": 1, "value": [{"param": "ampiezzaX"}, {"param": "ampiezzaY"}, {"param": "frequenza"}, {"param": "rotazione"}]}
+     ]}
+  ],
+  "states": {
+    "initial": "Testo fermo (ampiezza 0).",
+    "final": "Ogni lettera oscilla con il suo rumore (seme diverso per figlio); il tremolio non si ferma: è un effetto continuo, non un'entrata."
+  },
+  "constraints": [
+    "Rumore deterministico (seme), mai Math.random: lo stesso fotogramma è identico in ogni render e nei due motori.",
+    "In HyperFrames usa il campionatore (hf-seek): GSAP non ha un tween per il rumore.",
+    "Effetto continuo: la dottrina vieta il moto a vuoto; usarlo su una parola con una ragione (energia, comicità), per un tempo breve."
+  ],
+  "requires": ["easing-curves"],
+  "validation": {
+    "checks": [
+      {"frame": 0, "element": "lettere", "property": "wiggle", "equals": [0, 0, 2, 0], "when": {"frequenza": 2}}
+    ]
+  }
+}

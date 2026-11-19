@@ -1,0 +1,7 @@
+{"tipo": "original", "riferimento": "Originale: reveal a tendina con cambio di colore, comune nelle transizioni UI (da collegare ai video nel catalogo).",
+ "principio": "Una tendina rettangolare scopre il pannello da un lato con un easing in entrambi i versi; a rivelazione quasi finita il colore del pannello cambia, segnando il passaggio di stato.",
+ "passi_ae": ["Maschera rettangolare animata (o Linear Wipe con piuma 0)", "Easy Ease all'80% sulla maschera", "Fill con colore animato"],
+ "keywords": ["tendina", "wipe", "reveal", "rivelazione", "colore", "maschera", "pannello", "transizione", "clip", "color"],
+ "requires": ["easing-curves", "masking"], "related": ["masked-text-reveal"], "difficolta": "beginner",
+ "guardato": "foglio dal-basso: tendina e colore identici nei due motori",
+ "problemi": ["Corretto: al fotogramma 0 restava visibile una linea sottile del bordo arrotondato (ritaglio al 100%), in entrambi i motori. Ora l'opacità parte da 0."]}

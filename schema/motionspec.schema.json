@@ -55,7 +55,7 @@
           "id": {"type": "string"},
           "type": {"enum": ["frame", "mask", "text", "text-split", "shape", "svg", "path"]},
           "parent": {"type": "string"},
-          "split": {"enum": ["chars", "words"]},
+          "split": {"description": "chars | words, oppure {param} di un enum con queste opzioni"},
           "style": {"type": "object"},
           "attrs": {"type": "object", "description": "Attributi SVG (d, viewBox, stroke, strokeWidth, fill, strokeLinecap…), valori o {param, map}"}
         }
@@ -69,7 +69,9 @@
         "additionalProperties": false,
         "properties": {
           "element": {"type": "string"},
-          "property": {"enum": ["translate", "opacity", "scale", "rotate", "blur", "trim"]},
+          "property": {"enum": ["translate", "translateZ", "rotateX", "rotateY", "opacity", "scale", "rotate", "blur", "trim", "clip", "color", "background", "shadow", "wiggle"]},
+          "seed": {"type": "number", "description": "seme del rumore per wiggle"},
+          "shadowColor": {"description": "colore dell'ombra o del bagliore (valore o {param})"},
           "unit": {"enum": ["%", "px", "deg", ""]},
           "enabledBy": {"type": "string"},
           "stagger": {},
@@ -85,6 +87,7 @@
     "states": {"type": "object"},
     "constraints": {"type": "array", "items": {"type": "string"}},
     "requires": {"type": "array", "items": {"type": "string"}},
-    "validation": {"type": "object"}
+    "validation": {"type": "object"},
+    "posterizeFps": {"description": "Posterize Time: fps del movimento (numero o {param}); 0 = continuo. Richiede il campionatore in HyperFrames"}
   }
 }

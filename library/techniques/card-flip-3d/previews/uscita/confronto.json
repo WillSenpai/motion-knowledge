@@ -1,0 +1,33 @@
+{
+  "compId": "card-flip-3d--uscita",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999559
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.999341
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.998693
+    },
+    {
+      "frame": 8,
+      "secondi": 0.2667,
+      "ssim": 0.999664
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-19T22:42:53.783Z",
+  "ssimMinimo": 0.998693
+}

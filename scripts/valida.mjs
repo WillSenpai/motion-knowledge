@@ -65,6 +65,10 @@ export function validaSpec(spec, {slugNoti = null} = {}) {
     if (tr.enabledBy && P[tr.enabledBy]?.type !== 'boolean') err.push(`tracks[${i}]: enabledBy deve puntare a un boolean`);
     const tipoEl = spec.elements.find((e) => e.id === tr.element)?.type;
     // GSAP applica le trasformazioni agli elementi SVG interni in modo diverso dal CSS del browser: i movimenti vanno sull'<svg>
+    const vettori = {translate: 2, trim: 2, clip: 4, shadow: 4};
+    for (const k of tr.keyframes) if (Array.isArray(k.value) && vettori[tr.property] && k.value.length !== vettori[tr.property]) err.push(`tracks[${i}]: ${tr.property} vuole ${vettori[tr.property]} valori`);
+    if (tr.property === 'wiggle') for (const k of tr.keyframes) if (Array.isArray(k.value) && ![3, 4].includes(k.value.length)) err.push(`tracks[${i}]: wiggle vuole [ampX px, ampY px, Hz] o [ampX, ampY, Hz, rotazione °]`);
+    if (tr.property === 'shadow' && !tr.shadowColor) err.push(`tracks[${i}]: shadow richiede shadowColor`);
     if (tipoEl === 'path' && !['trim', 'opacity'].includes(tr.property)) err.push(`tracks[${i}]: su un path sono ammessi solo trim e opacity (sposta il movimento sull'elemento svg)`);
     if (tr.property === 'trim' && tipoEl !== 'path') err.push(`tracks[${i}]: trim si applica solo a elementi path`);
     if (tr.property === 'trim') {
