@@ -1,0 +1,420 @@
+[
+ {
+  "id": "motion-087",
+  "slug": "vignette-linee-tv",
+  "nome": "Vignetta con linee TV",
+  "categoria": "effetto",
+  "frequenza": 4,
+  "sintesi": "Vignetta più linee TV o griglia nera sottile in Soft Light scuriscono i bordi e aggiungono texture a scansione da schermo vecchio.",
+  "capacita": [
+   "gradient",
+   "shadow",
+   "noise-texture"
+  ],
+  "passi_ae": [
+   "Creare un livello di regolazione Vignette, aumentare Amount ed alzare Highlights per rendere visibili le ombre",
+   "Creare un solid Grid con effetto Grid, Width Slider, Border a 1 e colore nero",
+   "Impostare Width della griglia a 6",
+   "Impostare la modalita' di fusione su Soft Light",
+   "Adjustment layer con Vignette",
+   "Linee TV aggiunte sopra la scena",
+   "Nuovo adjustment layer con effetto Vignette",
+   "Solido TV lines con preset di linee",
+   "Curve per aggiungere ombre; precomp con deep glow proposto ma non confermato",
+   "Vignette sopra la scena",
+   "Curves: alzare i neri, poi aumentare l'esposizione",
+   "Livello di regolazione con Warp (preset TV lines)"
+  ],
+  "valori": {
+   "width_griglia_tv": 6,
+   "border_griglia_tv": 1,
+   "valore_iniziale": 25,
+   "valore_finale": 15
+  },
+  "fonti": [
+   {
+    "video": "8w9MPl3e9lE",
+    "minuti": [
+     "12:07",
+     "12:51"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "H5rGPLmVjhs",
+    "minuti": [
+     "6:19",
+     "6:39"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "UzSu6cfVEC8",
+    "minuti": [
+     "12:34",
+     "13:21"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ghKIjJfIGyo",
+    "minuti": [
+     "9:46",
+     "10:27"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-088",
+  "slug": "griglia-sfondo",
+  "nome": "Griglia di sfondo e accensione",
+  "categoria": "grafico",
+  "frequenza": 4,
+  "sintesi": "Un solid con effetto Grid (bordo 1-2.5) dà un riferimento di fondo, concentrato al centro da una maschera ellittica sfumata o irregolarizzato con Rough Edges; in Overlay si accende prima del cambio.",
+  "capacita": [
+   "noise-texture",
+   "mask-shape",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Nuovo solido con effetto Grid",
+   "Dimensione della griglia con lo slider Width, border ridotto",
+   "Griglia posizionata sotto l'handle IG",
+   "Precomp con all attributes",
+   "Strumento ellisse per il cerchio, F per mask feather",
+   "M per la mask expansion",
+   "Effetto Invert sul fondo nero",
+   "Solid 'grid' con effetto Generate > Grid sotto la linea",
+   "Border cambiato a 2.5, poi a 1, poi scelto 2",
+   "Nuovo solido grid, effetto Grid colore grigio (hex), Border 2",
+   "Effetto Rough Edges, Border 0.32, Complexity 10",
+   "Precomp della griglia, maschera rettangolare sul fondo, posizionare sotto il soggetto"
+  ],
+  "valori": {
+   "border": 2,
+   "bordo_griglia": 7,
+   "bordo_rough_edges": 0.32,
+   "complessita_rough_edges": 10,
+   "larghezza_griglia": 16,
+   "noise_pct": 75
+  },
+  "fonti": [
+   {
+    "video": "Wad0DnIHg3s",
+    "minuti": [
+     "2:10",
+     "3:00"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "oEPz3vCSvGo",
+    "minuti": [
+     "1:55",
+     "2:15"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "vYrYocFsONw",
+    "minuti": [
+     "10:27",
+     "11:35"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hHrHLDZt5aE",
+    "minuti": [
+     "3:00",
+     "3:44"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-089",
+  "slug": "text-drop-shadow-glow",
+  "nome": "Testo con ombra e alone",
+  "categoria": "testo",
+  "frequenza": 4,
+  "sintesi": "Ombra esterna intensa (anche rossa) più una copia tenue, blur leggero e Deep Glow separano il testo dallo sfondo; l'opacità animata ne anticipa l'ingresso.",
+  "capacita": [
+   "shadow",
+   "glow",
+   "blur",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Type tool: scrivere '3', poi Ctrl+D e scrivere 'editing' e 'mistakes'",
+   "Scalare con il tasto S, non avvicinarsi al bordo dello schermo",
+   "Colore della parola 'mistakes': rosso",
+   "Effetto Drop Shadow: opacita alta, Distance 0, Softness 150; copiare l'effetto su 'mistakes'",
+   "Opacita: tasto T, cronometro, tornare indietro e impostare 0; sfalsare i livelli",
+   "Exposure: cronometro, keyframe e abbassare il valore; poi Gaussian Blur con keyframe da aumentare",
+   "Drop Shadow con colore rosso, opacità 100%, distanza aumentata",
+   "Fast Box Blur con valore 0.8",
+   "Deep Glow con exposure 0.25 e raggio aumentato",
+   "Disattivare gli effetti durante l'animazione per ridurre gli scatti",
+   "Ctrl+T, scrivere il testo (how I save... hours on editing... three easy steps), colore bianco",
+   "Font 'Gabriola' per l'ultima riga, disattivare le maiuscole e aumentare la dimensione"
+  ],
+  "valori": {
+   "distanza_ombra": 0,
+   "morbidezza_ombra": 150,
+   "colore_parola_evidenziata": "rosso",
+   "fast_box_blur": 0.8,
+   "deep_glow_exposure": 0.25,
+   "drop_shadow_opacita": 100,
+   "opacita_ombra_1": 100,
+   "opacita_ombra_2": 20,
+   "scala_cornice_bianca": 105,
+   "intensita_glow": 0.8,
+   "intensita_glow_secondo_testo": 0.7
+  },
+  "fonti": [
+   {
+    "video": "-U2IxcHq16w",
+    "minuti": [
+     "0:20",
+     "2:12"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "3dCImrHBHD0",
+    "minuti": [
+     "25:20",
+     "26:05"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "cxLqNIKZnMU",
+    "minuti": [
+     "0:41",
+     "1:49"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "h9iER4TgUDg",
+    "minuti": [
+     "15:42",
+     "16:23"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-090",
+  "slug": "cover-object-swap-transition",
+  "nome": "Oggetto che copre lo schermo per cambiare scena",
+  "categoria": "transizione",
+  "frequenza": 4,
+  "sintesi": "Un oggetto grande (banconota, polaroid, banner, nuvola) vicino alla camera attraversa lo schermo ruotando e ingrandendosi fino a coprire tutto; nel momento di copertura si sostituisce testo o sfondo, e l'oggetto poi si allontana. Il cambio resta invisibile perché nascosto dall'oggetto.",
+  "capacita": [
+   "translate",
+   "scale",
+   "rotate",
+   "3d",
+   "perspective",
+   "opacity",
+   "image"
+  ],
+  "passi_ae": [
+   "Ctrl+Shift+D per tagliare il livello del testo nel punto del cambio, poi nuovo testo (cifra con un valore)",
+   "Duplicare il livello banconota front come cover, con render su full invece che outside",
+   "Scala per riempire lo schermo, rotazione a 180 gradi e keyframe espansi per il movimento veloce",
+   "Trim di front e back insieme alla fine del passaggio",
+   "Tagliare le miniature e il logo alla posizione del picco netto",
+   "Duplicare il banner dopo il taglio e spostare i duplicati in alto e in basso",
+   "Keyframe di Position sui livelli selezionati con Alt+Shift+P (scorciatoia detta nel parlato)",
+   "Regolare Z per mettere davanti i banner superiori e dietro quello centrale",
+   "Importare le nuvole, attivare il 3D e ricentrare (Ctrl+Alt+Home)",
+   "Duplicare la nuvola, avvicinarla alla camera su Z e scalarla fino a coprire lo schermo",
+   "Selezionare le nuvole, Alt+Shift+P per i keyframe di posizione e spostarle verso sinistra",
+   "Variare la distanza e la velocità delle nuvole: quella davanti più veloce, quella lontana più lenta"
+  ],
+  "valori": {
+   "rotazione_transizione": 180,
+   "numero_banner": 3,
+   "rotazione_z_gradi": 90
+  },
+  "fonti": [
+   {
+    "video": "3yMu6A5u4Kc",
+    "minuti": [
+     "7:46",
+     "9:14"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gCE4T6ebYy8",
+    "minuti": [
+     "12:02",
+     "13:56"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hkuX84lHDa8",
+    "minuti": [
+     "12:03",
+     "13:52"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "o99OBn458K0",
+    "minuti": [
+     "4:00",
+     "4:43"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-091",
+  "slug": "anchor-point-pivot-motion",
+  "nome": "Movimenti attorno al punto di ancoraggio",
+  "categoria": "effetto",
+  "frequenza": 4,
+  "sintesi": "Spostare l'anchor point (al bordo, in basso al centro, al centro di un gruppo) fa ruotare o crescere il layer attorno a quel perno: oscillazione con rotazione negativa e bounce, crescita da zero dal bordo inferiore con rotazione da -50 a 0, orbita di copertine attorno a un centro comune con rotazione del null fino a 90 gradi. Ricentrare gli anchor delle lettere prima di raggrupparle.",
+  "capacita": [
+   "rotate",
+   "scale",
+   "translate"
+  ],
+  "passi_ae": [
+   "Tasto Y per l'anchor point, trascinalo con Ctrl per lo snap",
+   "Keyframe di Rotation, all'indietro, valore negativo",
+   "Alt+click sullo stopwatch di Rotation e incolla l'espressione di rimbalzo",
+   "Ricentra l'anchor point di ogni lettera con una scorciatoia personalizzata (il relatore la indica come Ctrl+Alt+Home, con dubbio)",
+   "Tasto A per mostrare l'anchor point e posizionarlo al centro dell'orbita",
+   "Tasto R per i keyframe di Rotation su tutti i livelli",
+   "Ctrl+Alt sulla selezione per modificare proporzionalmente i valori e creare il cerchio",
+   "Null di gruppo: rotazione di circa 90 gradi",
+   "Alt+Shift+T per i keyframe di Opacity, partendo da 0%",
+   "S e Shift+R per keyframe di scala e rotazione, spostare avanti di 3 frame",
+   "Strumento Anchor Point, trascinare in basso al centro (Ctrl per agganciare)",
+   "Rotazione -50 all'inizio, scala a zero, Easy Ease e grafico speed con i keyframe spostati a sinistra"
+  ],
+  "valori": {
+   "rotazione_null_gruppo": 90,
+   "opacita_iniziale": 0,
+   "rotazione_iniziale": -50,
+   "spostamento_frame": 3
+  },
+  "fonti": [
+   {
+    "video": "V3kmfAcidbg",
+    "minuti": [
+     "8:38",
+     "9:02"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "aa2G0AK_NEI",
+    "minuti": [
+     "1:50",
+     "2:12"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "blCH-34Y6yo",
+    "minuti": [
+     "27:14",
+     "28:21"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "vYrYocFsONw",
+    "minuti": [
+     "3:11",
+     "4:00"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-092",
+  "slug": "staggered-opacity-crossfade-scenes",
+  "nome": "Dissolvenza incrociata sfalsata tra scene",
+  "categoria": "transizione",
+  "frequenza": 4,
+  "sintesi": "Le asset della scena A passano da 100 a 0 e quelle della scena B da 0 a 100 con tempi sfalsati (prima lo sfondo, poi i personaggi, poi il testo): le scene si passano il testimone in ordine di profondità invece di sparire tutte insieme.",
+  "capacita": [
+   "opacity",
+   "translate"
+  ],
+  "passi_ae": [
+   "Impostare i keyframe di opacita di tutti gli asset nello stesso momento, con valori 100 e 0",
+   "Scalare il tempo: far partire prima gli asset di sfondo della scena A",
+   "Spostare un asset della scena B (es. 'Motion Essence 9') leggermente avanti nel tempo",
+   "Il testo in primo piano esce in un momento diverso",
+   "Keyframe di Opacity sullo sfondo 1 da 100 a 0 percento",
+   "Keyframe di Opacity sul personaggio 2 da 0 a 100 percento (T per trovare il parametro)",
+   "Dissolvenza del testo secondario",
+   "D sul layer, keyframe di opacità, tornare all'inizio e impostare 0%",
+   "Tagliare e sfumare i testi sovrapposti per eliminare i tag fastidiosi",
+   "Easy Ease sui keyframe di opacità, trascinare un keyframe per sincronizzare",
+   "Keyframe di opacita sul Bluetooth nel mezzo del movimento, poi opacita 0",
+   "Selezionare i keyframe e premere F9"
+  ],
+  "valori": {
+   "opacita_scena_A": 100,
+   "opacita_scena_A_finale": 0,
+   "opacita_scena_B_iniziale": 0,
+   "opacita_scena_B_finale": 100,
+   "opacita_iniziale_percento": 0,
+   "opacita_finale_percento": 100,
+   "opacita_iniziale_pct": 0,
+   "opacita_finale": 0
+  },
+  "fonti": [
+   {
+    "video": "ADv2S5wsB54",
+    "minuti": [
+     "5:15",
+     "5:58"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "_2nlM1UoWqo",
+    "minuti": [
+     "4:21",
+     "5:11"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "sebd9Y_g3g4",
+    "minuti": [
+     "9:07",
+     "11:44"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ybI9bjMJgqE",
+    "minuti": [
+     "16:22",
+     "17:29"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

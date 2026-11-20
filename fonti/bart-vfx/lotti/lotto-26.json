@@ -1,0 +1,240 @@
+[
+ {
+  "id": "motion-165",
+  "slug": "oggetti-agganciati-keyframe-copiati",
+  "nome": "Oggetti agganciati alla camera copiando i keyframe",
+  "categoria": "flusso-di-lavoro",
+  "frequenza": 1,
+  "sintesi": "I keyframe di posizione e rotazione del cam control si copiano sul null del puntatore e sul logo, così gli oggetti restano agganciati alla scena mentre la camera si muove.",
+  "capacita": [
+   "null-parent",
+   "translate",
+   "rotate"
+  ],
+  "passi_ae": [
+   "Pointer control (null) sopra il cursore; pointer parentato, 3D attivo",
+   "Cam control: P e keyframe di posizione all'indietro, poi rotazione",
+   "Keyframe copiati sul primo, leggera rotazione, easy ease, grafico",
+   "Pointer control: P e Shift+R per posizione e rotazione",
+   "Copiare i keyframe del cam control e incollarli sul pointer",
+   "Easy ease e grafico per uniformare i movimenti",
+   "Logo: 3D, scala ridotta, scivolamento da sinistra, keyframe copiati e sfalsati di un frame"
+  ],
+  "valori": {
+   "sfasamento_logo_frame": 1
+  },
+  "fonti": [
+   {
+    "video": "jik00NtT4zc",
+    "minuti": [
+     "6:26",
+     "7:24"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "jik00NtT4zc",
+    "minuti": [
+     "7:24",
+     "8:51"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-166",
+  "slug": "espressioni-loop-tempo",
+  "nome": "Espressioni loopOut e time",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "loopOut() ripete all'infinito il movimento di posizione di un keyframe; time*N sulla rotazione con moltiplicatori diversi (25, 50) fa ruotare ogni forma a velocità e direzione diverse.",
+  "capacita": [
+   "rotate",
+   "translate",
+   "expression-bounce"
+  ],
+  "passi_ae": [
+   "Alt+clic sullo stopwatch della posizione, scrivere loopOut()",
+   "Applicare allo stesso modo agli altri livelli, così non servono keyframe aggiuntivi",
+   "Alt+clic sullo stopwatch della rotazione, incollare time*25",
+   "Cambiare il moltiplicatore per ogni forma (esempi detti: 50, 10, 45, 22; per la croce 55), aggiungere il segno meno per invertire la direzione"
+  ],
+  "valori": {
+   "expression": "loopOut()",
+   "espressione_rotazione": "time*25"
+  },
+  "fonti": [
+   {
+    "video": "KIwWPYDEMsc",
+    "minuti": [
+     "2:13",
+     "2:46"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "KIwWPYDEMsc",
+    "minuti": [
+     "3:31",
+     "4:58"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-167",
+  "slug": "miniatura-sincronizzata-frame",
+  "nome": "Miniatura sincronizzata al frame",
+  "categoria": "ui",
+  "frequenza": 1,
+  "sintesi": "La miniatura cambia scala in Y insieme al frame che si schiaccia e compare con opacità da 0, con motion blur per un passaggio morbido.",
+  "capacita": [
+   "scale",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Tasto S sulla miniatura, keyframe di Scale allineato con quello del frame",
+   "Deseleziona Constrain Proportions e regola Y sulla posizione del frame",
+   "Trim della miniatura all'ultimo keyframe; Shift+T per l'Opacity",
+   "Keyframe di Opacity a 0 percento all'inizio",
+   "Motion blur sulla composizione, con i valori copiati dalle impostazioni avanzate del comp (non dati nel digest)"
+  ],
+  "valori": {
+   "opacita_iniziale_percento": 0
+  },
+  "fonti": [
+   {
+    "video": "DWvQGvRl1lI",
+    "minuti": [
+     "2:17",
+     "3:01"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "DWvQGvRl1lI",
+    "minuti": [
+     "3:01",
+     "3:23"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-168",
+  "slug": "pen-arrow-shape",
+  "nome": "Freccia a penna con taper",
+  "categoria": "forma",
+  "frequenza": 1,
+  "sintesi": "Tracciato aperto con Pen tool, line cap e join rotondi per la punta; il Taper al 100% assottiglia il tratto verso l'inizio come disegnato a mano.",
+  "capacita": [
+   "trim-path"
+  ],
+  "passi_ae": [
+   "Pen tool: punti sulla linea, Alt per spostare i punti di controllo",
+   "Line Cap e Line Join impostati su Round",
+   "Accorciamento della freccia dopo il disegno",
+   "Contents > Shape 1 > Stroke 1 > Taper al 100 percento"
+  ],
+  "valori": {
+   "taper_percento": 100
+  },
+  "fonti": [
+   {
+    "video": "levu6s1YWS4",
+    "minuti": [
+     "2:27",
+     "3:09"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "levu6s1YWS4",
+    "minuti": [
+     "3:09",
+     "3:30"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-169",
+  "slug": "pen-tip-draws-frame",
+  "nome": "Penna che disegna una cornice",
+  "categoria": "forma",
+  "frequenza": 1,
+  "sintesi": "Una penna guidata da un null (posizione e rotazione) attraversa lo schermo mentre il rettangolo si allarga in X, con mid-graph.",
+  "capacita": [
+   "rounded-rect",
+   "rotate",
+   "translate"
+  ],
+  "passi_ae": [
+   "Rectangle tool per il rettangolo, stroke attivato, colore più scuro, rinominato 'frame'",
+   "Layer della penna parentato a un null (pen controller tool), anchor point sulla punta della penna",
+   "Keyframe di position e rotation sul null, con Alt+Shift+P e tasto Y per il riferimento",
+   "Rotazione spostata verso l'angolo in basso a sinistra; F9 e mid-graph",
+   "Keyframe della rotazione anticipati per un movimento più naturale",
+   "Keyframe di size sul frame con Constraint Proportions disattivato",
+   "Keyframe di position del frame allineati a quelli della penna",
+   "Size X ridotto, Y a 0 quando il layer è sopra la penna",
+   "Mid-graph sui keyframe e spostamento di un frame"
+  ],
+  "valori": {
+   "constraint_proportions": false,
+   "size_y_finale": 0
+  },
+  "fonti": [
+   {
+    "video": "jczP2euorYc",
+    "minuti": [
+     "2:17",
+     "4:03"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "jczP2euorYc",
+    "minuti": [
+     "4:03",
+     "5:04"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-170",
+  "slug": "pin-testo-3d-preset",
+  "nome": "Pin e testo 3D con preset di animazione",
+  "categoria": "3d",
+  "frequenza": 1,
+  "sintesi": "Pin e testo «New York» vengono portati in 3D con la stessa trasformazione; un preset di animazione di testo (Motion Boost) ne dà l'ingresso con profondità.",
+  "capacita": [
+   "3d",
+   "text-split",
+   "translate",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Pin da Motion Essence: attivare 3D, centrare e muovere su Y con keyframe, poi su X",
+   "Testo \"New York\": attivare 3D, copiare la trasformazione del pin con Ctrl+C e Ctrl+V, ricentrare l'anchor point",
+   "Preset di testo da Motion Boost (MB Smooth Up) sul testo"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "2uqByzETpYU",
+    "minuti": [
+     "8:11",
+     "9:42"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

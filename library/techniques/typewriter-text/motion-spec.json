@@ -1,0 +1,172 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-040",
+ "slug": "typewriter-text",
+ "name": "Testo a macchina da scrivere",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Il testo compare carattere per carattere (effetto Typewriter, o range selector 0-100% con morbidezza 0). Si parte da poche lettere già visibili (3 nel tutorial, oppure dal 50-60% per non attendere) e l'easing F9 (inOut) rende la scrittura lenta agli estremi e veloce al centro.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "3 novembre 1987",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "min": 8,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "lettereIniziali": {
+   "type": "integer",
+   "default": 3,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "label": "Lettere già visibili all'inizio"
+  },
+  "lettereTotali": {
+   "type": "integer",
+   "default": 15,
+   "min": 1,
+   "max": 200,
+   "step": 1,
+   "label": "Lettere alla fine (almeno la lunghezza del testo)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "linear",
+    "power3.inOut"
+   ],
+   "label": "Easing (F9 = lento agli estremi)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 110,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "testo",
+   "property": "chars",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "lettereIniziali"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "lettereTotali"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Solo le prime lettere del testo (3 per default).",
+  "final": "Testo completo."
+ },
+ "constraints": [
+  "Il numero di lettere visibili è il valore del keyframe: lettereTotali va impostato almeno uguale alla lunghezza del testo (se è maggiore il testo risulta completo prima della fine). Default 15 = «3 novembre 1987».",
+  "Durata di 45 fotogrammi (1,5 s) stimata: nel tutorial i keyframe si regolano a occhio.",
+  "Il cursore e il ritardo di 1 fotogramma dell'emoji non sono modellati.",
+  "Il testo è centrato sulla parte visibile: scrivendo, il box si allarga e le lettere già scritte si spostano a sinistra. Per un punto di partenza fisso usare un testo allineato a sinistra nella produzione."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "chars",
+    "equals": 3,
+    "when": {
+     "lettereIniziali": 3
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "chars",
+    "equals": 15,
+    "when": {
+     "lettereTotali": 15
+    }
+   }
+  ]
+ }
+}

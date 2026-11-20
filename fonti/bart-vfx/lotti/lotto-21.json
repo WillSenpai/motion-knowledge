@@ -1,0 +1,281 @@
+[
+ {
+  "id": "motion-135",
+  "slug": "luce-puntatore-spot",
+  "nome": "Cono di luce che isola un punto",
+  "categoria": "effetto",
+  "frequenza": 2,
+  "sintesi": "Un cerchio sfocato (o CC Spotlight con punti From e To) fa da maschera di luce: illumina solo la zona attorno al cursore o all'oggetto, con bordo sfumato. Il cerchio è parentato al puntatore per seguirlo.",
+  "capacita": [
+   "gradient",
+   "mask-shape",
+   "blur",
+   "translate"
+  ],
+  "passi_ae": [
+   "Ellipse tool con shift per creare un cerchio, poi Fast Box Blur con blur radius 70",
+   "Parent and link del cerchio al livello pointer, così lo segue",
+   "Duplicare lo stroke light-up e rinominarlo increased exposure: fill bianco, opacità 75%, glow rimosso",
+   "Track matte su increased exposure con il cerchio come sorgente",
+   "Lo stroke light-up resta visibile per il glow sul bordo",
+   "Adjustment layer con CC Spotlight sopra un oggetto (checkbox da Motion Essence)",
+   "Sposta il punto From sull'oggetto e il punto To",
+   "Altezza 0",
+   "Aumenta Cone Angle e regola la morbidezza e l'intensità"
+  ],
+  "valori": {
+   "blur_radius": 70,
+   "opacita_increased_exposure": 75,
+   "altezza": 0
+  },
+  "fonti": [
+   {
+    "video": "-vOouetMTno",
+    "minuti": [
+     "38:38",
+     "41:47"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "dHj6WflTmdE",
+    "minuti": [
+     "3:56",
+     "5:43"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-136",
+  "slug": "glow-colorato",
+  "nome": "Alone colorato dietro il logo",
+  "categoria": "effetto",
+  "frequenza": 2,
+  "sintesi": "Un glow con colori personalizzati (Glow Colors A e B, o un cerchio del colore del logo con Optical Glow) crea un alone colorato, per esempio blu freddo, attorno al soggetto. Si abbina a un Deep Glow interno.",
+  "capacita": [
+   "glow",
+   "color",
+   "blur"
+  ],
+  "passi_ae": [
+   "applicare Deep Glow al logo",
+   "creare un'ellisse al centro, ricentrarla",
+   "prendere il colore dal logo con il picker, cerchio sotto il logo",
+   "applicare Optical Glow (Red Giant) al cerchio, aumentare Amount e Size",
+   "keyframe di opacita sul glow, Easy Ease",
+   "Glow con Radius 230",
+   "Glow Colors impostato su A and B, colore A bluastro"
+  ],
+  "valori": {
+   "raggio": 230
+  },
+  "fonti": [
+   {
+    "video": "Ql5giJKHQIc",
+    "minuti": [
+     "1:10",
+     "1:34"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gyo7An-3XrM",
+    "minuti": [
+     "4:07",
+     "4:27"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-137",
+  "slug": "ritaglio-carta-contorno",
+  "nome": "Ritaglio di carta con contorno bianco",
+  "categoria": "effetto",
+  "frequenza": 2,
+  "sintesi": "Il soggetto duplicato, riempito di bianco con Rough Edges (Border circa 10, Complexity 10) e maschera netta forma un contorno da ritaglio di carta; posterizeTime e wiggle lo fanno vibrare a scatti.",
+  "capacita": [
+   "shadow",
+   "displacement",
+   "posterize",
+   "wiggle"
+  ],
+  "passi_ae": [
+   "Ctrl+D sul livello, rinominare il livello inferiore in paper, effetto Fill colore bianco",
+   "Effetto Rough Edges, Border 10.8, Complexity 10",
+   "Duplicare e spostare a destra, sinistra e in basso per creare la pila di carta",
+   "Penna per una maschera netta (non curva) attorno al soggetto, duplicare e applicare Fill grigio al livello inferiore",
+   "Alt+clic sullo stopwatch della posizione, scrivere posterize(5) e wiggle(3,3) (sul secondo livello wiggle(3,5))",
+   "Effetto Roughen Edges: Complexity 10, Edge Sharpness 10, Border 18, copiato su paper 1",
+   "Precomp del soggetto e pre-compose con nome Mr Beast"
+  ],
+  "valori": {
+   "bordo_rough_edges": 10.8,
+   "complessita_rough_edges": 10,
+   "posterize_time": 5,
+   "wiggle_frequenza": 3,
+   "wiggle_ampiezza": 3,
+   "wiggle_ampiezza_secondo_livello": 5,
+   "complessita_roughen_edges": 10,
+   "edge_sharpness": 10,
+   "bordo_roughen_edges": 18
+  },
+  "fonti": [
+   {
+    "video": "vYrYocFsONw",
+    "minuti": [
+     "2:04",
+     "2:50"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "x25TWuXAn1E",
+    "minuti": [
+     "9:48",
+     "11:33"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-138",
+  "slug": "blur-flash-transizione",
+  "nome": "Blur flash su adjustment layer",
+  "categoria": "transizione",
+  "frequenza": 2,
+  "sintesi": "Un adjustment layer con Gaussian Blur (e Levels) si attiva appena prima dello stacco e torna a fuoco, con keyframe copiati e invertiti nel tempo, per un flash di sfocatura e luminosità.",
+  "capacita": [
+   "blur",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Adjustment layer rinominato Blur, con Gaussian Blur",
+   "Keyframe di blur prima della transizione, poi copiati e incollati più avanti",
+   "Keyframe Assistant > Time Reverse Keyframes per il passaggio da sfocato a nitido",
+   "Creare un livello di regolazione chiamato Levels plus blur con Levels e Gaussian Blur",
+   "Creare keyframe di Histogram e Blurriness e portare la sfocatura e la luminosita' al massimo",
+   "Copiare i keyframe, incollarli nel punto del taglio e applicare Keyframe Assistant > Time Reverse",
+   "Applicare F9 e nel Graph Editor spostare il picco a sinistra"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "490urb9DaxU",
+    "minuti": [
+     "16:09",
+     "16:31"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "BcqgBZDSzKQ",
+    "minuti": [
+     "7:52",
+     "8:55"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-139",
+  "slug": "posterize-noise-sauce",
+  "nome": "Posterize, grana e glow (sauce)",
+  "categoria": "effetto",
+  "frequenza": 2,
+  "sintesi": "Adjustment layer con Noise monocromatico (10-14%) e Posterize a 12-14 livelli, più Deep Glow sulle zone chiare: la grana nasconde le bande e l'immagine diventa stilizzata e luminosa.",
+  "capacita": [
+   "posterize",
+   "grain",
+   "glow"
+  ],
+  "passi_ae": [
+   "Adjustment layer rinominato sauce, con Noise: 14% e poi 10%, Use Color Noise disattivato",
+   "Posterize con valore 12",
+   "Deep Glow con radius aumentato e exposure ridotto; threshold regolato in Input",
+   "Livello di regolazione 'sauce' con Posterize a 12, poi 14",
+   "Effetto Noise sopra, valore 14 poi 12, Use Color Noise disattivato",
+   "Deep Glow sul logo con intensita 0.5 e raggio ridotto; raggio impostato a 2000 in un passaggio",
+   "Bit depth portata da 8 a 32 bit per evitare il color banding"
+  ],
+  "valori": {
+   "noise_iniziale": 14,
+   "noise_finale": 12,
+   "posterize": 12,
+   "posterize_iniziale": 12,
+   "posterize_finale": 14,
+   "deep_glow_intensita_logo": 0.5,
+   "raggio_deep_glow": 2000,
+   "bit_depth": 32
+  },
+  "fonti": [
+   {
+    "video": "4Bv00LnTXQ4",
+    "minuti": [
+     "15:52",
+     "16:33"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hG32mk5VVp4",
+    "minuti": [
+     "10:17",
+     "11:40"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-140",
+  "slug": "distorsione-calore",
+  "nome": "Distorsione da calore (heat wave)",
+  "categoria": "effetto",
+  "frequenza": 2,
+  "sintesi": "Un adjustment layer con Heat Wave (intensità circa 12, plugin Universe) deforma il livello sotto con ondulazioni che salgono, come aria sopra il fuoco; un blur la ammorbidisce.",
+  "capacita": [
+   "displacement",
+   "noise-texture",
+   "blur"
+  ],
+  "passi_ae": [
+   "Nuovo adjustment layer sopra tutto, Effect > Universe Distort > Heat Wave",
+   "Heat Intensity: circa 12 (detto 'stick with 12 maybe'); valori alti troppo intensi",
+   "Flow Speed portato a 25 (il valore di partenza era troppo veloce)",
+   "Blur Amount aumentato a 50",
+   "Heat Size e Detail regolabili; Detail incide sulle prestazioni del PC",
+   "Adjustment Layer 'vignette' con effetto Vignette",
+   "Adjustment Layer 'heatwave' sotto, con effetto Universe (Red Giant, plugin di terze parti)",
+   "Motion blur attivo"
+  ],
+  "valori": {
+   "heat_intensity": 12,
+   "flow_speed": 25,
+   "blur_amount": 50
+  },
+  "fonti": [
+   {
+    "video": "GTKuV-OK8rc",
+    "minuti": [
+     "2:30",
+     "3:12"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Od7ERuG9mX4",
+    "minuti": [
+     "4:48",
+     "5:13"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

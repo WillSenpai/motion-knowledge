@@ -1,0 +1,94 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 19 video (voce di catalogo «shake-wiggle-posizione»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "shake-wiggle-posizione",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 19
+ },
+ "video": [
+  {
+   "id": "7uu3rbpD2vM",
+   "titolo": "Creating 3D Scene from Scratch (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=7uu3rbpD2vM&t=455s",
+   "minuti": [
+    "7:35",
+    "7:57"
+   ]
+  },
+  {
+   "id": "8FdBtDnKlkg",
+   "titolo": "I created Apple Style Simple Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8FdBtDnKlkg&t=184s",
+   "minuti": [
+    "3:04",
+    "3:52"
+   ]
+  },
+  {
+   "id": "ADv2S5wsB54",
+   "titolo": "My Techniques for Viral 3D Editing (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ADv2S5wsB54&t=182s",
+   "minuti": [
+    "3:02",
+    "4:54"
+   ]
+  },
+  {
+   "id": "CXzx8RVqHZQ",
+   "titolo": "How to Create Viral Camera Switch (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=CXzx8RVqHZQ&t=133s",
+   "minuti": [
+    "2:13",
+    "2:36"
+   ]
+  },
+  {
+   "id": "F6t0c6EhEUw",
+   "titolo": "You Need This Editing Style in Your Videos (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=F6t0c6EhEUw&t=645s",
+   "minuti": [
+    "10:45",
+    "11:06"
+   ]
+  },
+  {
+   "id": "I5_TTAhPrxI",
+   "titolo": "How to actually make eye-catching 3D Scenes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=I5_TTAhPrxI&t=655s",
+   "minuti": [
+    "10:55",
+    "11:16"
+   ]
+  }
+ ],
+ "principio": "Un adjustment layer con Transform scalato al 105-110% (per evitare bordi neri) o un controller/null riceve wiggle sulla posizione (wiggle(1,8) circa): l'intera scena sotto trema come una ripresa a mano, senza camera vera. Con motion blur il tremolio è più realistico.",
+ "passi_ae": [
+  "Creare un livello di regolazione chiamato wiggle con effetto Transform",
+  "Impostare Scale a 105",
+  "Alt+clic sullo stopwatch della Position e scrivere wiggle(1.3, 17)",
+  "Precomporre tutti i livelli in una composizione animation",
+  "Nuovo adjustment layer rinominato 'shake', con effetto Transform",
+  "Alt+click sullo stopwatch di Position, espressione wiggle con parametri 1,15",
+  "Scala: keyframe con U e zoom in",
+  "F9 sui keyframe, picco trascinato a sinistra",
+  "Motion Blur attivo su tutti i livelli",
+  "Nuovo Adjustment Layer > Effect & Presets > Transform"
+ ],
+ "keywords": [
+  "shake",
+  "con",
+  "wiggle",
+  "sulla",
+  "posizione",
+  "adjustment",
+  "layer",
+  "null"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "lotto 1 (20/11/2026): fogli guardati dopo la correzione dell'ordine dei livelli; light-sweep-bordo ha un bordo luminoso poco contrastato"
+}

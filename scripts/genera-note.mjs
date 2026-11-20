@@ -30,7 +30,9 @@ for (const slug of fs.readdirSync(LIB)) {
   const ssim = casi.flatMap((c) => JSON.parse(fs.readFileSync(path.join(prev, c, 'confronto.json'), 'utf8')).frames.map((x) => x.ssim));
   const ssimMin = ssim.length ? Math.min(...ssim) : null;
   const tests = fs.existsSync(path.join(LIB, slug, 'tests')) ? fs.readdirSync(path.join(LIB, slug, 'tests')).filter((f) => f.endsWith('.params.json')) : [];
-  const stato = F.stato || {remotion: casi.length && ssimMin >= 0.995 ? 'implemented' : 'prototyped', hyperframes: casi.length && ssimMin >= 0.995 ? 'implemented' : 'prototyped'};
+  // Regola (qa.md): SSIM ≥ 0,995 → implemented; con i fogli guardati (F.guardato) → validated; sotto soglia → prototyped.
+  const base = !casi.length ? 'prototyped' : ssimMin >= 0.995 ? (F.guardato ? 'validated' : 'implemented') : 'prototyped';
+  const stato = F.stato || {remotion: base, hyperframes: base};
   const rel = (k) => F[k] || [];
   const durata = spec.duration?.param ? P[spec.duration.param].default : spec.duration;
   const kw = [...new Set([...(F.keywords || []), ...slug.split('-')])];

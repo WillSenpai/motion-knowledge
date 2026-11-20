@@ -1,0 +1,33 @@
+{
+  "compId": "edge-blur-mask",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999998
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999998
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999998
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999998
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.998863
+    }
+  ],
+  "creato": "2026-11-20T19:53:42.253Z",
+  "ssimMinimo": 0.998863
+}

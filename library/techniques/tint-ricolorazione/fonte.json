@@ -1,0 +1,91 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 9 video (voce di catalogo «tint-ricolorazione»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "tint-ricolorazione",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 9
+ },
+ "video": [
+  {
+   "id": "DTKFn7jA6_4",
+   "titolo": "Your Edits Look Cheap? Let's fix it (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DTKFn7jA6_4&t=171s",
+   "minuti": [
+    "2:51",
+    "3:11"
+   ]
+  },
+  {
+   "id": "I3nEgsPc0mQ",
+   "titolo": "The Only Movement You Need To Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=I3nEgsPc0mQ&t=777s",
+   "minuti": [
+    "12:57",
+    "13:18"
+   ]
+  },
+  {
+   "id": "PIVW7eS1kZ8",
+   "titolo": "I Will Recreate the First Reel That Pops Up on my Instagram Feed (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PIVW7eS1kZ8&t=369s",
+   "minuti": [
+    "6:09",
+    "6:29"
+   ]
+  },
+  {
+   "id": "_2nlM1UoWqo",
+   "titolo": "How to Actually Combine 3D Scenes (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_2nlM1UoWqo&t=23s",
+   "minuti": [
+    "0:23",
+    "0:44"
+   ]
+  },
+  {
+   "id": "cpI6ako87Uk",
+   "titolo": "Make Eye-Catching 3D Lists in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cpI6ako87Uk&t=130s",
+   "minuti": [
+    "2:10",
+    "2:56"
+   ]
+  },
+  {
+   "id": "ghKIjJfIGyo",
+   "titolo": "Steal My Editing Workflow (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ghKIjJfIGyo&t=541s",
+   "minuti": [
+    "9:01",
+    "9:23"
+   ]
+  }
+ ],
+ "principio": "Tint (map white to colore), Hue/Saturation o Levels uniformano o sostituiscono i colori di testo, sfondo e asset: un solo controllo cambia tinta; l'Amount keyframato dal pieno a zero rivela il colore originale.",
+ "passi_ae": [
+  "Precomp 'frame plus text' dei due livelli",
+  "Effetto Tint applicato",
+  "Map White impostato su un colore: rosso suggerito; giallo come alternativa premium",
+  "Applicare Tint, mappare il bianco su un rosso",
+  "Keyframe di Amount to Tint (valore pieno di partenza), avanzare di qualche fotogramma e portarlo a 0%",
+  "Copiare l'effetto sulle altre parole e cambiare la mappa del nero per le parole nere",
+  "Aggiungere effetto Tint al background",
+  "Colore rosso",
+  "Eliminare il layer luce point",
+  "Tint applicato ai livelli di sfondo e personaggio, con colori allineati"
+ ],
+ "keywords": [
+  "tint",
+  "hue",
+  "shift",
+  "per",
+  "ricolorare",
+  "ricolorazione"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

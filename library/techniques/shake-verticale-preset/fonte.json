@@ -1,0 +1,88 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 15 video (voce di catalogo «shake-verticale-preset»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "shake-verticale-preset",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 15
+ },
+ "video": [
+  {
+   "id": "AKuqqPuciy0",
+   "titolo": "How To Edit Perfect Visual Hooks for Instagram in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=AKuqqPuciy0&t=379s",
+   "minuti": [
+    "6:19",
+    "6:42"
+   ]
+  },
+  {
+   "id": "FGSinmiAC4c",
+   "titolo": "Use This Effect to Break Anything! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=FGSinmiAC4c&t=415s",
+   "minuti": [
+    "6:55",
+    "7:18"
+   ]
+  },
+  {
+   "id": "KBatNPKypYA",
+   "titolo": "Get More Views with 3 Easy Hook Tricks (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=KBatNPKypYA&t=247s",
+   "minuti": [
+    "4:07",
+    "4:30"
+   ]
+  },
+  {
+   "id": "LFlr05B9crM",
+   "titolo": "Steal This 3D Technique to SKYROCKET Engagement on Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=LFlr05B9crM&t=326s",
+   "minuti": [
+    "5:26",
+    "5:48"
+   ]
+  },
+  {
+   "id": "MfyRctzGEy4",
+   "titolo": "Create 3D Negative Hook for Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=MfyRctzGEy4&t=462s",
+   "minuti": [
+    "7:42",
+    "8:27"
+   ]
+  },
+  {
+   "id": "N4Gvpjj850o",
+   "titolo": "I wanted to share it with you for a while (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=N4Gvpjj850o&t=618s",
+   "minuti": [
+    "10:18",
+    "11:05"
+   ]
+  }
+ ],
+ "principio": "Un preset di shake (pack Motion Essence, Boost, VHD) su adjustment layer o sul logo scuote la scena in una raffica iniziale che poi si ferma; la scala del fondo aumenta per coprire i bordi e lo shake si sfasa di un frame sul rimbalzo.",
+ "passi_ae": [
+  "Copia e incolla di un effetto shake verticale sul layer",
+  "In alternativa, keyframe di scala con zoom out",
+  "Shake verticale (preset di un pacchetto, detto a voce) copiato sopra il logo",
+  "Keyframe stretti per un movimento rapido",
+  "Scala del logo a 75",
+  "Duplica lo shake e portalo sopra il video",
+  "Regola i keyframe del livello per sincronizzarli",
+  "Motion Essence > shake > Full HD vertical",
+  "Copiare e incollare lo shake sul layer",
+  "Transform: scala che si riduce nel tempo per lo zoom-out"
+ ],
+ "keywords": [
+  "shake",
+  "verticale",
+  "preset"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

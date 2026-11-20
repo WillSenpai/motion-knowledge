@@ -1,0 +1,421 @@
+[
+ {
+  "id": "motion-039",
+  "slug": "lente-fisheye-warp",
+  "nome": "Lente fisheye / grandangolo",
+  "categoria": "effetto",
+  "frequenza": 8,
+  "sintesi": "Warp Fish Eye, Optics Compensation (FOV 140) o CC Lens (size 165-170) su adjustment layer incurvano il frame in modo convesso, come grandangolo o vecchio schermo; con Bend negativo raddrizzano le pareti, e un blur masked sfoca la periferia.",
+  "capacita": [
+   "scale",
+   "perspective",
+   "displacement"
+  ],
+  "passi_ae": [
+   "Adjustment layer rinominato warp, con l'effetto Warp",
+   "Warp style: fisheye",
+   "Valore del warp a circa 30",
+   "Adjustment layer > Optics Compensation",
+   "Field of View 140 (regolabile, 145 dettato come alternativa)",
+   "Optimal Pixels attivo per mantenere la dimensione",
+   "Distort > Warp su un adjustment layer",
+   "Warp Style: Fisheye",
+   "Bend: 25",
+   "Nuovo livello di regolazione con effetto Warp",
+   "Warp Style impostato su Fish Eye",
+   "Banda regolata per rendere il bombato più o meno convesso o concavo"
+  ],
+  "valori": {
+   "warp_valore": 30,
+   "field_of_view": 130,
+   "bend": 25,
+   "valore_warp_fisheye": -5,
+   "sharpen_amount": 200,
+   "cc_lens_size": 170
+  },
+  "fonti": [
+   {
+    "video": "4Bv00LnTXQ4",
+    "minuti": [
+     "15:30",
+     "15:52"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "EGbdyIUKCgk",
+    "minuti": [
+     "14:13",
+     "15:22"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Raq-YU0e-Go",
+    "minuti": [
+     "3:18",
+     "3:38"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Wad0DnIHg3s",
+    "minuti": [
+     "1:00",
+     "1:26"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-040",
+  "slug": "typewriter-text",
+  "nome": "Testo a macchina da scrivere",
+  "categoria": "testo",
+  "frequenza": 8,
+  "sintesi": "Il testo appare carattere per carattere con l'effetto Typewriter (o un range selector 0-100% con morbidezza 0). I keyframe di inizio/fine regolano velocità e quanti caratteri restano; F9 rende la scrittura lenta agli estremi e veloce al centro; si può partire dal 50-60% per non attendere.",
+  "capacita": [
+   "typewriter",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Applica l'effetto Typewriter al layer di testo",
+   "Crea un keyframe nel punto in cui si vedono solo le prime tre lettere",
+   "Elimina il primo keyframe e sposta il tempo",
+   "Digitare il testo nel livello di ricerca o usare il testo del preset",
+   "Applicare l'effetto Typewriter",
+   "Aprire i keyframe e regolarne i tempi per la comparsa",
+   "Applica Typewriter al testo",
+   "Seleziona i keyframe e applica F9",
+   "Applicare l'effetto Typewriter sul testo del commento",
+   "Eliminare la fine dell'animazione e partire al 50-60% invece dello 0%",
+   "digitare il testo, ricentrare, aprire le proprieta e Animate > Opacity",
+   "Animator 1: opacita 0%"
+  ],
+  "valori": {
+   "lettere_visibili": 3,
+   "inizio_percent": "50-60",
+   "opacita_iniziale": 0,
+   "range_fine": 100,
+   "smoothness": 0,
+   "data": "3 novembre 1987",
+   "emoji_ritardo_frame": 1
+  },
+  "fonti": [
+   {
+    "video": "BVfJAGPIvG0",
+    "minuti": [
+     "1:00",
+     "1:30"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "BcqgBZDSzKQ",
+    "minuti": [
+     "4:39",
+     "5:00"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ERzbAhSttC4",
+    "minuti": [
+     "3:36",
+     "3:56"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "I3nEgsPc0mQ",
+    "minuti": [
+     "10:05",
+     "10:25"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-041",
+  "slug": "text-slide-eased-peak",
+  "nome": "Testo che entra con keyframe e curva a picco",
+  "categoria": "testo",
+  "frequenza": 8,
+  "sintesi": "Il testo sale (o scende) da una posizione spostata con keyframe di posizione, Easy Ease F9 e picco di velocità a sinistra nel Graph Editor: partenza rapida e arrivo morbido, spesso con opacità 0-100%.",
+  "capacita": [
+   "translate",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Alt+Shift+P per keyframe di posizione",
+   "Spostare il testo in basso e farlo scorrere in posizione",
+   "Applicare un grafico preimpostato",
+   "strumento Testo, ricentrare, Ctrl+D e posizionare il secondo testo in basso",
+   "selezionare i layer, P e stopwatch per la posizione; spostare i keyframe a destra",
+   "trascinare il testo verso il basso",
+   "Keyframe Assistant > Easy Ease",
+   "Graph Editor: riempire la vista e creare un picco a sinistra",
+   "Ritipare il testo originale; font indicato come 'Laura' (trascrizione incerta)",
+   "Righe superiori: maiuscole disattivate, dimensione ridotta",
+   "Window > Paragraph: allineamento a sinistra",
+   "3D sul testo, posizionato davanti all'uomo e un po' piu in basso"
+  ],
+  "valori": {
+   "font_indicato": "Laura",
+   "font": "Montserrat Black",
+   "opacita_iniziale": 0,
+   "opacita_iniziale_pct": 0
+  },
+  "fonti": [
+   {
+    "video": "KYsaHAj3LAo",
+    "minuti": [
+     "4:14",
+     "4:36"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "OCmevvDMdtg",
+    "minuti": [
+     "0:08",
+     "0:25"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Od7ERuG9mX4",
+    "minuti": [
+     "3:00",
+     "3:43"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "WJIz-d4mQpI",
+    "minuti": [
+     "3:24",
+     "3:44"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-042",
+  "slug": "opposite-direction-slide-swap",
+  "nome": "Scambio con scorrimenti in direzioni opposte",
+  "categoria": "transizione",
+  "frequenza": 8,
+  "sintesi": "Due elementi o gruppi attraversano lo schermo in direzioni opposte (uno esce a sinistra, l'altro entra da destra, o incrocio verticale) con easing a campana o picco a sinistra; il cambio di contenuto avviene a metà corsa, quando il movimento è più veloce, così lo scambio sembra un unico gesto. Si può separare la dimensione X o Y per muovere un solo asse.",
+  "capacita": [
+   "translate",
+   "opacity",
+   "clip"
+  ],
+  "passi_ae": [
+   "P per la position: keyframe in alto a sinistra e poi a circa 3 secondi nella posizione finale",
+   "Selezionare i keyframe, easy ease e grafico con picco al centro (oppure ricreare il grafico a mano)",
+   "Keyframe di position, poi tasto destro > Separate Dimensions, lasciando solo X",
+   "Passare dal speed graph al value graph e deselezionare Y per vedere solo X",
+   "Curva a forma di U: partenza veloce, centro piatto, fine veloce; poi accelerare il tempo",
+   "Keyframe di Position su tutti i livelli selezionati con P",
+   "Click destro sulle posizioni > Separate Dimensions, eliminare X",
+   "Graph Editor in modalita Value Graph (non Speed): punto superiore verso il basso e inferiore verso l'alto, senza appiattire il centro",
+   "Selezionare tutti i poster, premere P e creare keyframe di posizione.",
+   "Tornare all'inizio e spostare i poster di destra, centro e sinistra in basso, quelli in alto in verso opposto.",
+   "Selezionare i keyframe, F9, poi Graph Editor, picco a sinistra.",
+   "Applicare lo stesso grafico alle maschere, con un picco al centro (mid-graph)."
+  ],
+  "valori": {
+   "durata_movimento_secondi": 3
+  },
+  "fonti": [
+   {
+    "video": "3yMu6A5u4Kc",
+    "minuti": [
+     "2:30",
+     "3:13"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "490urb9DaxU",
+    "minuti": [
+     "5:01",
+     "5:47"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "HCYJBOWvTRw",
+    "minuti": [
+     "2:39",
+     "3:47"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PbBBClzQDUE",
+    "minuti": [
+     "3:43",
+     "4:26"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-043",
+  "slug": "linee-tv-scanline",
+  "nome": "Linee TV e scanline",
+  "categoria": "effetto",
+  "frequenza": 7,
+  "sintesi": "Solid con Grid compresso in verticale o Venetian Blinds (completion 10-50%, width 3) in Overlay o Soft Light al 50% crea righe orizzontali sottili o puntini CRT sopra la scena.",
+  "capacita": [
+   "noise-texture",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Solido bianco chiamato 'Venetian Blinds'",
+   "Effetto Venetian Blinds: Transition Completion 88%, Direction 90 gradi, Width 7, Feather 1.4",
+   "Modalità del layer: Soft Light",
+   "Creare un livello di regolazione chiamato grid e applicare Grid",
+   "Impostare la modalita' di fusione su Overlay",
+   "Cambiare Size From da Corner Point a Width Slider",
+   "Impostare Width a 6 e Border a 6.2",
+   "Impostare Feather Width e Height a 1 e invertire la griglia",
+   "Impostare il colore su nero e Opacity a 50%",
+   "New solid chiamato TV lines, effetto Generate > Grid",
+   "Regolare l'angolo, spostare X anchor a sinistra e poi Y nell'angolo",
+   "Bordo a 1 (su HD; diverso per 4K)"
+  ],
+  "valori": {
+   "transition_completion": 50,
+   "direction_gradi": 90,
+   "width": 6,
+   "feather": 1.4,
+   "modalita": "Soft Light",
+   "width_griglia": 6,
+   "border_griglia": 6.2,
+   "feather_width": 1,
+   "feather_height": 1,
+   "opacita": 35,
+   "opacita_pct": 50,
+   "bordo": 1,
+   "direzione_gradi": 90,
+   "border": 1.5,
+   "corner_y": "circa 960-970",
+   "direction_linee": 90,
+   "direction_punti": 0,
+   "altezza_griglia": 22,
+   "noise_pct": 80
+  },
+  "fonti": [
+   {
+    "video": "579g9MPOkBs",
+    "minuti": [
+     "16:56",
+     "17:38"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "9LRSmiTwqwY",
+    "minuti": [
+     "8:17",
+     "9:20"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PIVW7eS1kZ8",
+    "minuti": [
+     "4:20",
+     "5:04"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PbBBClzQDUE",
+    "minuti": [
+     "11:35",
+     "11:58"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-044",
+  "slug": "shake-preset-libreria",
+  "nome": "Shake da preset o plugin",
+  "categoria": "effetto",
+  "frequenza": 7,
+  "sintesi": "Un adjustment layer con uno shake da pacchetto (Motion Boost, H4K, Universe handheld, vertical shake) applicato alla scena o al taglio, con ampiezza X maggiore di Y; duplicare lo shake ne raddoppia l'impatto. Riproducibile con noise/wiggle sulla posizione.",
+  "capacita": [
+   "wiggle",
+   "translate",
+   "rotate",
+   "noise-texture"
+  ],
+  "passi_ae": [
+   "Creare un livello di regolazione sotto il Displacer e chiamarlo shake",
+   "Applicare uno shake dalla libreria H4K (subtle breeze)",
+   "Posizionare lo shake esattamente al momento della transizione",
+   "Creare un adjustment layer e applicare uno shake dal pacchetto (il video cita 'sallow breeze').",
+   "Nella camera, Transform, Alt+clic sullo stopwatch di Point of Interest e scrivere wiggle(1,12).",
+   "Dal pack di preset: Shake, Full HD, Vertical shake",
+   "Copia il layer e incollalo sopra la clip con zoom",
+   "Dal proprio preset: Vertical, copia e incolla sulla clip",
+   "Copia lo shake dal proprio preset e incollalo sul layer",
+   "Creare un livello di regolazione chiamato shake",
+   "Applicare uno shake continuo dalla libreria Motion Boost nel punto desiderato (nome del preset non chiaro nel parlato)",
+   "Duplicare lo shake per raddoppiarne l'impatto"
+  ],
+  "valori": {
+   "wiggle": "1,12",
+   "duplicazione_shake": 2,
+   "ampiezza_x_iniziale": 50,
+   "ampiezza_y_iniziale": 10,
+   "ampiezza_finale_pct": 50,
+   "frequenza": 1.3
+  },
+  "fonti": [
+   {
+    "video": "BcqgBZDSzKQ",
+    "minuti": [
+     "12:51",
+     "13:13"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PInsfrmov2s",
+    "minuti": [
+     "20:34",
+     "21:20"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "UCd-IDwv5tg",
+    "minuti": [
+     "4:14",
+     "4:14"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ZnvVvjPYshs",
+    "minuti": [
+     "2:10",
+     "2:10"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

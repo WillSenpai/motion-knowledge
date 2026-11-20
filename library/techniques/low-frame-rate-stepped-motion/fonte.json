@@ -1,0 +1,93 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 8 video (voce di catalogo «low-frame-rate-stepped-motion»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "low-frame-rate-stepped-motion",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 8
+ },
+ "video": [
+  {
+   "id": "EGbdyIUKCgk",
+   "titolo": "Banger Animation Step by Step | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=EGbdyIUKCgk&t=1150s",
+   "minuti": [
+    "19:10",
+    "19:36"
+   ]
+  },
+  {
+   "id": "GlARDZv3ZAI",
+   "titolo": "Crispy Editing Style You Need. (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=GlARDZv3ZAI&t=506s",
+   "minuti": [
+    "8:26",
+    "8:46"
+   ]
+  },
+  {
+   "id": "PbBBClzQDUE",
+   "titolo": "How to actually edit in Documentary Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PbBBClzQDUE&t=67s",
+   "minuti": [
+    "1:07",
+    "1:29"
+   ]
+  },
+  {
+   "id": "d1FsMwbLVi4",
+   "titolo": "The only Editing Style you need to Learn | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=d1FsMwbLVi4&t=47s",
+   "minuti": [
+    "0:47",
+    "1:08"
+   ]
+  },
+  {
+   "id": "feVFs8OMfmg",
+   "titolo": "How to Make Documentary Editing Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=feVFs8OMfmg&t=20s",
+   "minuti": [
+    "0:20",
+    "0:43"
+   ]
+  },
+  {
+   "id": "ghKIjJfIGyo",
+   "titolo": "Steal My Editing Workflow (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ghKIjJfIGyo&t=647s",
+   "minuti": [
+    "10:47",
+    "11:07"
+   ]
+  }
+ ],
+ "principio": "Campionare il tempo a 8-17 fps (Posterize Time o frame rate di composizione a 15, 12 o 8) dà un movimento a scatti da documentario d'epoca o passo uno; per mantenere lo stile togliere il motion blur. Posterize Time a 17 anche solo sui movimenti veloci.",
+ "passi_ae": [
+  "Adjustment layer con effetto Posterize Time",
+  "Posterize Time = 17",
+  "Motion blur attivo per le parti veloci",
+  "Livello di regolazione con effetto Posterize Time",
+  "Valore impostato a 17",
+  "Motion blur attivato sui livelli",
+  "Creare la composizione a 1920x1080 con frame rate 15 e durata di 10 secondi.",
+  "Lasciare disattivata la Motion Blur sui livelli.",
+  "Confrontare con la motion blur attiva per capire quanto perde l'effetto.",
+  "Composition Settings: frame rate 15"
+ ],
+ "keywords": [
+  "movimento",
+  "frame",
+  "rate",
+  "ridotto",
+  "low",
+  "stepped",
+  "motion"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "lotto 4 (20/11/2026): fogli dei 6 default e dell'uscita guardati, identici nei due motori; l'uscita finisce vuota per costruzione"
+}

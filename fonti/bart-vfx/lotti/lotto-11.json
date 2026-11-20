@@ -1,0 +1,420 @@
+[
+ {
+  "id": "motion-075",
+  "slug": "cambio-colore-fill-keyframe",
+  "nome": "Cambio colore a scatto di fill e stroke",
+  "categoria": "forma",
+  "frequenza": 5,
+  "sintesi": "Keyframe di Fill e Stroke portano la forma o il testo a un colore più chiaro per qualche frame e poi la riportano al colore originale, accentuando impatto, rimbalzo o espansione; un nero può comparire e sfumare.",
+  "capacita": [
+   "color"
+  ],
+  "passi_ae": [
+   "Keyframe di fill color e stroke all'inizio",
+   "Qualche frame dopo: fill con codice hex, stroke con un colore più chiaro (hex)",
+   "Keyframe copiati per riportare il colore al bianco",
+   "Tempi allargati",
+   "Keyframe di fill color sul logo con gradiente lineare",
+   "Cambiare uno dei colori del gradiente in uno più chiaro e allungare il keyframe",
+   "Effetto Fill sul layer (il colore predefinito diventa rosso)",
+   "Colore riportato a bianco",
+   "Keyframe di colore a un punto e colore iniziale giallo",
+   "F9 sui keyframe e ripetizione su altri layer, con colore che cambia da rosso a viola",
+   "Keyframe di Fill Color sul frame, spostato in avanti",
+   "Colore blu a metà dell'espansione, poi F9"
+  ],
+  "valori": {
+   "colore_iniziale": "giallo",
+   "colore_finale": "bianco"
+  },
+  "fonti": [
+   {
+    "video": "2qYGJ_xTGiQ",
+    "minuti": [
+     "8:02",
+     "8:46"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "JgQrFKR6LGk",
+    "minuti": [
+     "4:49",
+     "5:12"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "tHhk8QhImQA",
+    "minuti": [
+     "3:21",
+     "4:04"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "wKRW5QTLs7k",
+    "minuti": [
+     "3:10",
+     "3:30"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-076",
+  "slug": "text-gradient-fill",
+  "nome": "Gradiente sul testo",
+  "categoria": "testo",
+  "frequenza": 5,
+  "sintesi": "Un gradiente (Gradient Overlay a -90 gradi, opacità 30%, o Gradient Ramp e 4-Color Gradient) colora il testo con effetto metallico o morbido; il blend with original può animarsi verso il 100%.",
+  "capacita": [
+   "gradient",
+   "color"
+  ],
+  "passi_ae": [
+   "Applicare l'effetto Gradient Ramp al testo del numero",
+   "Impostare il colore iniziale e quello finale del ramp, poi spostare i punti: il colore finale all'inizio del testo e quello iniziale alla fine",
+   "Keyframe su Blend with Original, da 0% a 100% sul secondo keyframe",
+   "Applicare il preset Flow \"mid graph\" a tutti i keyframe",
+   "Layer Styles, Gradient Overlay sul testo",
+   "Opacità 30",
+   "Angolo -90",
+   "Ctrl+T, scrivere 'gradient', sostituire Fill",
+   "clic destro > Layer Styles > Gradient Overlay",
+   "Opacity 30%, Angle -90 gradi",
+   "duplicare il layer e metterlo sotto per separarlo",
+   "Testo 'editing' in font Black, centrato"
+  ],
+  "valori": {
+   "blend_with_original": 100,
+   "opacita": 30,
+   "angolo": -90,
+   "opacita_gradiente": 66,
+   "colore_1": "bianco",
+   "colore_2": "blu"
+  },
+  "fonti": [
+   {
+    "video": "-vOouetMTno",
+    "minuti": [
+     "10:54",
+     "12:01"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ERzbAhSttC4",
+    "minuti": [
+     "8:52",
+     "9:13"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "SjHOJHyC4QM",
+    "minuti": [
+     "0:58",
+     "1:22"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "ZUD77on2az0",
+    "minuti": [
+     "0:00",
+     "0:59"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-077",
+  "slug": "outline-stroke-text",
+  "nome": "Testo solo contorno",
+  "categoria": "testo",
+  "frequenza": 5,
+  "sintesi": "Il riempimento viene sostituito dallo stroke (testo solo contorno, a volte con opacità ridotta e scala maggiore); sotto può stare una copia piena che compare quando lo stroke arriva al centro, o un alone sfocato in basso.",
+  "capacita": [
+   "color",
+   "translate",
+   "glow"
+  ],
+  "passi_ae": [
+   "White BG sotto il terzo soggetto, trim al suo livello",
+   "Type tool, fill disattivato e stroke attivato con colore dal codice",
+   "Keyframe di position con picco ripido a sinistra",
+   "Duplicare il testo, cambiarlo in un secondo cognome e spostarlo da sinistra (X verso sinistra) con keyframe; ridurre lo stroke",
+   "Ctrl+D sul layer testo '3 pointer'; sul layer inferiore attivare Stroke col colore del fill e disattivare il Fill; scalare un po'",
+   "Keyframe di posizione dello stroke spostato di 3 frame verso destra; movimento da destra a sinistra",
+   "Fill riattivato quando lo stroke arriva al centro, con trim; sfasamento di un frame",
+   "Deep Glow applicato quando il fill si attiva",
+   "Ctrl+T, scrivere 'stroke', ricentrare, ingrandire",
+   "sostituire Fill con Stroke",
+   "duplicare il layer; sul secondo applicare Deep Glow (o Glow) e aumentare Stroke amount",
+   "Rectangle Tool sulla parte bassa, maschera con F e aumentare il Feather"
+  ],
+  "valori": {
+   "spostamento_keyframe_frame": 3,
+   "sfasamento_frame": 1
+  },
+  "fonti": [
+   {
+    "video": "5BUKcZuUNP4",
+    "minuti": [
+     "11:27",
+     "12:48"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Oc9OO2oStQQ",
+    "minuti": [
+     "21:02",
+     "22:08"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "SjHOJHyC4QM",
+    "minuti": [
+     "0:00",
+     "0:28"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Wad0DnIHg3s",
+    "minuti": [
+     "3:18",
+     "3:40"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-078",
+  "slug": "circle-mask-expand-reveal",
+  "nome": "Rivelazione con maschera circolare",
+  "categoria": "transizione",
+  "frequenza": 5,
+  "sintesi": "Un cerchio mascherato (anche invertito) si espande con Mask Expansion o Mask Path dal centro verso i bordi, rivelando il contenuto, con curva a picco a sinistra.",
+  "capacita": [
+   "mask-shape",
+   "clip",
+   "scale"
+  ],
+  "passi_ae": [
+   "Strumento ellisse dal centro; posizione P con keyframe, spostare avanti e muovere verso l'alto; F9 e Easy Ease; Graph Editor con picco a sinistra",
+   "Duplicare il layer circle in circle mask; Modes > Track Matte della tazza su circle mask",
+   "Ellipse path convertito in Bezier path; penna sul punto superiore, estendere con Shift per rivelare la parte superiore della tazza",
+   "Colore del cerchio di base con codice hex",
+   "Solido rosso con cerchio ellittico al centro, poi Mask Expansion a keyframe",
+   "Pixel aumentati per l'impatto; grafico con picco a sinistra, poi motion blur",
+   "Creare un'ellisse con Shift, poi doppio click sulla maschera",
+   "Keyframe su Mask Path, tornare indietro e comprimere la maschera, poi spostarla piu in basso",
+   "Allineare i keyframe della maschera a quelli di posizione e applicare F9 e la stessa curva",
+   "Ellisse sul livello come maschera",
+   "Mask Expansion ridotta e poi riportata su per aprire",
+   "Ellisse al centro, invertirla"
+  ],
+  "valori": {
+   "forma": "cerchio",
+   "tasto_maschera": "Shift"
+  },
+  "fonti": [
+   {
+    "video": "Y_ySbQJ-kEE",
+    "minuti": [
+     "0:22",
+     "2:09"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ZdTzeKZKWKI",
+    "minuti": [
+     "4:18",
+     "5:20"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "feVFs8OMfmg",
+    "minuti": [
+     "2:55",
+     "3:43"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gqNfYCC_J7k",
+    "minuti": [
+     "7:24",
+     "7:44"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-079",
+  "slug": "background-color-flip",
+  "nome": "Cambio istantaneo del colore di sfondo",
+  "categoria": "transizione",
+  "frequenza": 5,
+  "sintesi": "Sfondo o elemento cambia colore in un istante sul momento giusto: opacità di uno sfondo chiaro che parte da 0 sopra uno scuro mentre un cerchio si espande, solido trimmato, Invert con Blend with Original portato a 100, keyframe sul colore di riempimento di una notifica.",
+  "capacita": [
+   "color",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Solid dark background (darkpg) sotto tutto, con il cerchio con track matte car BG",
+   "Solid bright background sopra il dark: keyframe di opacità, poi 0% all'espansione del cerchio",
+   "Copiare i keyframe e usare Time Reverse Keyframes per il ritorno",
+   "Keyframe del colore del fill",
+   "Parte dal rosso",
+   "Nuovo solido bianco chiamato white BG sotto il testo",
+   "Trim del solido bianco in corrispondenza della svolta",
+   "Estensione del solido per coprire la fine",
+   "Effetto Invert sul livello di sfondo",
+   "Keyframe di Blend with Original, portato a 100 dopo un movimento in avanti per la transizione",
+   "Alternativa senza Invert: animare il colore di un Fill tra due keyframe",
+   "Nuovo solid 'dark BG' nero sotto gli iPhone"
+  ],
+  "valori": {
+   "opacita_iniziale": 0,
+   "colore_iniziale": "rosso",
+   "blend_with_original_finale": 100,
+   "opacita_finale": 100
+  },
+  "fonti": [
+   {
+    "video": "2uqByzETpYU",
+    "minuti": [
+     "14:01",
+     "15:03"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "IsViVfqfEkc",
+    "minuti": [
+     "3:26",
+     "3:49"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Jjp3zvT_sso",
+    "minuti": [
+     "2:18",
+     "2:40"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "feVFs8OMfmg",
+    "minuti": [
+     "9:23",
+     "9:44"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-080",
+  "slug": "glitch-displacement",
+  "nome": "Glitch con displacement orizzontale",
+  "categoria": "effetto",
+  "frequenza": 4,
+  "sintesi": "Una mappa (fractal noise a blocchi o texture) o un Turbulent Displace orizzontale spostano i pixel di testo e frame a scatti; posterizeTime sull'evoluzione e picchi da 0 a 75 in due frame danno il glitch. Wave Warp noise vibra l'immagine, con un Transform per nascondere i bordi.",
+  "capacita": [
+   "displacement",
+   "noise-texture",
+   "posterize",
+   "chromatic-aberration"
+  ],
+  "passi_ae": [
+   "Adjustment layer 'partial glitch' con Rectangle tool, Transform scale 125, Invert, Glow con raggio alzato",
+   "Turbulent Displace: Size 30, Displacement orizzontale, Complexity 10",
+   "Alt+clic sullo stopwatch dell'Offset e scrivere: posterize time(8); poi wiggle(200,800)",
+   "Seed random: riga aggiunta con un numero casuale per cambiare l'aspetto",
+   "Trim a circa 5 frame",
+   "Variante full glitch: copia del Turbulent Displace su adjustment layer a schermo intero, tenuto per 2 frame",
+   "Variante sulla corona: Amount e Size a 13, Evolution con espressione time*6",
+   "Nuovo solid 'fractal noise' con effetto Fractal Noise: Fractal Type dynamic, Noise Type block",
+   "Transform: deseleziona Uniform Scaling, aumenta scala in altezza e leggermente in larghezza",
+   "Aumenta il contrasto",
+   "Evolution: Alt+clic sullo stopwatch del Random Seed, espressione time*15",
+   "Pre-componi il layer 'fractal'"
+  ],
+  "valori": {
+   "scale_rettangolo": 125,
+   "size": 30,
+   "complexity": 10,
+   "posterize_time": 8,
+   "wiggle_primo_valore": 200,
+   "wiggle_secondo_valore": 800,
+   "durata_frame_partial": 5,
+   "durata_frame_full": 2,
+   "corona_amount": 13,
+   "corona_size": 13,
+   "corona_evolution": "time*6",
+   "fractal_type": "dynamic",
+   "noise_type": "block",
+   "random_seed_espressione": "time*15",
+   "posterize_time_finale": 12,
+   "complessita": 10,
+   "amount_massimo": 75,
+   "displacement": "horizontal",
+   "tipo_onda": "noise",
+   "altezza_onda": 30,
+   "direzione_gradi": 0,
+   "posterize_time_texture": 5,
+   "posterize_time_displacement": 10,
+   "wiggle_frequenza": 3,
+   "wiggle_ampiezza": 20,
+   "valori_displacement": 5,
+   "slider_intensita": 3
+  },
+  "fonti": [
+   {
+    "video": "Oc9OO2oStQQ",
+    "minuti": [
+     "11:31",
+     "18:35"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "W_bqdpP8TEM",
+    "minuti": [
+     "0:20",
+     "2:21"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "W_bqdpP8TEM",
+    "minuti": [
+     "1:11",
+     "1:11"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hHrHLDZt5aE",
+    "minuti": [
+     "8:26",
+     "8:47"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

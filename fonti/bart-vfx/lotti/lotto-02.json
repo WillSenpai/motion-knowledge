@@ -1,0 +1,447 @@
+[
+ {
+  "id": "motion-021",
+  "slug": "shake-verticale-preset",
+  "nome": "Shake verticale (preset)",
+  "categoria": "camera",
+  "frequenza": 15,
+  "sintesi": "Un preset di shake (pack Motion Essence, Boost, VHD) su adjustment layer o sul logo scuote la scena in una raffica iniziale che poi si ferma; la scala del fondo aumenta per coprire i bordi e lo shake si sfasa di un frame sul rimbalzo.",
+  "capacita": [
+   "translate",
+   "rotate",
+   "directional-blur",
+   "scale"
+  ],
+  "passi_ae": [
+   "Copia e incolla di un effetto shake verticale sul layer",
+   "In alternativa, keyframe di scala con zoom out",
+   "Shake verticale (preset di un pacchetto, detto a voce) copiato sopra il logo",
+   "Keyframe stretti per un movimento rapido",
+   "Scala del logo a 75",
+   "Duplica lo shake e portalo sopra il video",
+   "Regola i keyframe del livello per sincronizzarli",
+   "Motion Essence > shake > Full HD vertical",
+   "Copiare e incollare lo shake sul layer",
+   "Transform: scala che si riduce nel tempo per lo zoom-out",
+   "Adjustment Layer 'shake'",
+   "Effects & Presets: cercare 'VHD' per il vertical; scegliere 'saddle flick' (preset del pack in arrivo dell'autore, non disponibile)"
+  ],
+  "valori": {
+   "scala_logo_percento": 75,
+   "preset": "strong shock",
+   "sfasamento_frame": 1
+  },
+  "fonti": [
+   {
+    "video": "AKuqqPuciy0",
+    "minuti": [
+     "6:19",
+     "6:42"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "FGSinmiAC4c",
+    "minuti": [
+     "6:55",
+     "7:18"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "FGSinmiAC4c",
+    "minuti": [
+     "8:01",
+     "8:22"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "KBatNPKypYA",
+    "minuti": [
+     "4:07",
+     "4:30"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-022",
+  "slug": "vignette-bordi",
+  "nome": "Vignetta sui bordi",
+  "categoria": "effetto",
+  "frequenza": 12,
+  "sintesi": "Un adjustment layer con Vignette (amount alto, Pin Highlights per tenere le luci) scurisce angoli e bordi, concentra lo sguardo al centro e nasconde bordi duri.",
+  "capacita": [
+   "gradient",
+   "shadow",
+   "color"
+  ],
+  "passi_ae": [
+   "Vignette sul livello del logo: amount aumentato, angolo di vista regolato",
+   "Pin highlights leggermente attivo per mantenere le alte luci",
+   "Vignette applicata come livello sopra l'animazione",
+   "Valore aumentato (valore preciso non detto)",
+   "Vignette aggiunta allo sfondo",
+   "Nuovo adjustment layer con Vignette",
+   "Applica CC Vignette e regola le impostazioni",
+   "applicare l'effetto Vignette",
+   "aumentare Amount fino a un look cinematografico",
+   "regolare Pin Highlights per ammorbidire gli angoli",
+   "Solido grigio o nero chiamato 'BG' sotto tutto",
+   "Adjustment layer con Vignette, Amount aumentato"
+  ],
+  "valori": {
+   "amount_vignetta": 180
+  },
+  "fonti": [
+   {
+    "video": "5BUKcZuUNP4",
+    "minuti": [
+     "15:34",
+     "15:55"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "F9NYRzG1pRs",
+    "minuti": [
+     "3:16",
+     "3:16"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ZdTzeKZKWKI",
+    "minuti": [
+     "1:43",
+     "2:07"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "_2nlM1UoWqo",
+    "minuti": [
+     "6:54",
+     "7:17"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-023",
+  "slug": "texture-overlay-blend",
+  "nome": "Texture in blend mode",
+  "categoria": "effetto",
+  "frequenza": 12,
+  "sintesi": "Texture di carta, grunge, polvere o halftone sopra la scena in Screen, Overlay, Multiply, Add o Hard Light, con opacità 18-50% e Curves, aggiungono grana e aspetto da poster senza coprire il soggetto.",
+  "capacita": [
+   "grain",
+   "noise-texture",
+   "color"
+  ],
+  "passi_ae": [
+   "Texture scaricata da un sito di texture gratuite: opacità 40%, modalità Screen, poi Curves con ombre alzate",
+   "Seconda texture sopra, modalità Multiply, opacità 18%",
+   "Adjustment layer con Lumetri Color sopra tutto",
+   "Texture gratuita trascinata sopra, modalità overlay",
+   "Opacità ridotta a 50",
+   "Drop shadow sul soggetto con distanza e softness aumentate",
+   "Texture gratuita (sito Texture Labs) trascinata sulla timeline, modalità overlay",
+   "Curves: ombre abbassate, alte luci alzate",
+   "Opacità della texture al 50%",
+   "Altre modalità o texture (graffi, retini) possono essere provate al posto del grunge",
+   "Aggiungere la texture Paper 351 (Texture Labs) e impostare Opacity a 70%",
+   "Impostare la modalita' di fusione su Add"
+  ],
+  "valori": {
+   "opacita_texture_1": 40,
+   "opacita_texture_2": 18,
+   "modalita_1": "screen",
+   "modalita_2": "multiply",
+   "opacita": 50,
+   "modalita": "screen",
+   "modalita_texture": "overlay",
+   "opacita_paper": 70,
+   "opacita_crunch": 50,
+   "opacita_iniziale_pct": 14,
+   "opacita_finale_pct": 10,
+   "radial_blur_amount": 90,
+   "opacita_texture_pct": 50,
+   "opacita_screen": 50,
+   "opacita_soft_light": 20,
+   "rotazione": 90,
+   "transition_completion_percent": 20,
+   "direzione": 90,
+   "larghezza": 8,
+   "feather": 4,
+   "opacita_percent": 50,
+   "opacita_multiply_pct": 35,
+   "opacita_overlay_pct": 50
+  },
+  "fonti": [
+   {
+    "video": "3dCImrHBHD0",
+    "minuti": [
+     "26:35",
+     "27:18"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "3yMu6A5u4Kc",
+    "minuti": [
+     "10:41",
+     "11:02"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "5BUKcZuUNP4",
+    "minuti": [
+     "13:28",
+     "13:51"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "63GQXtRq3f4",
+    "minuti": [
+     "1:25",
+     "2:35"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-024",
+  "slug": "click-press-scale",
+  "nome": "Pressione del click con scala",
+  "categoria": "ui",
+  "frequenza": 12,
+  "sintesi": "Il cursore o il pulsante scende a scala 80-96% per 2-3 frame e risale (keyframe copiato), con easing; gli elementi collegati (cornice, tasto, selezione) rispondono nello stesso istante.",
+  "capacita": [
+   "scale",
+   "cursor",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Keyframe di scala sul pointer nel momento della presa",
+   "Secondo keyframe: scala a 80",
+   "Selezionare i due keyframe, copiarli e incollarli più avanti, poi Keyframe Assistant > Time Reverse Keyframes",
+   "Rendere il movimento più netto accorciando i tempi",
+   "Round rectangle con stroke blu e roundness regolato, poi converti in Bezier path",
+   "Freccia: due triangoli aperti (Shape > Mask path > deseleziona closed), duplicati con Ctrl+D e ruotati di 180 gradi",
+   "Anchor point della freccia spostato di 5 e -5",
+   "Hover: keyframe di fill color da colore base a colore hover e scala a 109",
+   "Clic (circa 24:28): keyframe di scala ridotta sul pulsante e sul cursore, più cambio colore con un colore intermedio, poi easy ease",
+   "Disegnare un rettangolo arrotondato con lo Round Rectangle Tool, riempirlo con il colore indicato e rinominarlo selection, posizionandolo sotto l'artista",
+   "Impostare un keyframe di opacita' a 0% all'inizio e tornare a 0 per la dissolvenza",
+   "Creare un keyframe di scala e poi uno a circa 95% al centro, copiando il primo keyframe"
+  ],
+  "valori": {
+   "scala_click": 95,
+   "scala_hover_pulsante": 109,
+   "anchor_freccia_1": 5,
+   "anchor_freccia_2": -5,
+   "rotazione_freccia_2": 180,
+   "scala_click_percentuale": 100,
+   "spessore_stroke_puntatore": 3,
+   "scala_pressione": 95,
+   "opacita_pulsante_finale": 0,
+   "opacita_mic_iniziale": 0,
+   "scala_cartella": 96
+  },
+  "fonti": [
+   {
+    "video": "-YOQbrIcdKU",
+    "minuti": [
+     "7:11",
+     "7:57"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "-vOouetMTno",
+    "minuti": [
+     "12:42",
+     "25:34"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "6NzEuOXCS10",
+    "minuti": [
+     "17:00",
+     "18:47"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "BDXRuLqf1dk",
+    "minuti": [
+     "4:58",
+     "5:41"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-025",
+  "slug": "rounded-rect-container",
+  "nome": "Contenitori in rettangolo arrotondato",
+  "categoria": "ui",
+  "frequenza": 12,
+  "sintesi": "Rettangoli arrotondati (Roundness 95-145) fanno da cornice, pulsante, barra di ricerca, etichetta prezzo o pannello, con fill pieno o ridotto al 10-20%, stroke sottile, drop shadow morbida a bassa opacità e strati duplicati per il vetro.",
+  "capacita": [
+   "rounded-rect",
+   "shadow",
+   "color",
+   "gradient"
+  ],
+  "passi_ae": [
+   "Round Rectangle tool, Shift, centrare il layer, rinominare 'frame'",
+   "Size 520, Roundness 145, Stroke Width 5",
+   "Stroke bianco pieno; fill con codice hex",
+   "Cuore importato dal materiale, scala 55, S per la scala",
+   "Rectangle tool, disattiva stroke e attiva fill",
+   "Incolla il codice hex del colore della linea",
+   "Opacità del riempimento 50%, poi 25% per il testo dell'attività",
+   "Rounded Rectangle tool: forma creata e centrata",
+   "Stroke impostato su none, Fill su solid",
+   "Solido bianco come base, bloccato",
+   "Round Rectangle tool con fill bianco e stroke nero",
+   "Testo nero con font semibold, centrato sul blocco"
+  ],
+  "valori": {
+   "size": 520,
+   "roundness": 95,
+   "stroke_width": 4,
+   "scala_cuore": 55,
+   "opacita_iniziale": 50,
+   "opacita_finale": 25,
+   "edge_thickness": 1.5,
+   "sweep_intensity": 0,
+   "prezzo_piccolo": 8,
+   "prezzo_grande": 13,
+   "prezzo_medio": 10,
+   "ombra_distanza": 0,
+   "ombra_morbidezza": 100,
+   "ombra_opacita_percent": 30,
+   "inner_glow_size": 40,
+   "larghezza": 1100,
+   "altezza": 260,
+   "arrotondamento": 150,
+   "opacita_ombra_interna": 25,
+   "distanza_ombra": 0,
+   "riempimento_percent": 20,
+   "rotazione_y_gradi_lato_1": -10,
+   "rotazione_y_gradi_lato_2": 10
+  },
+  "fonti": [
+   {
+    "video": "2qYGJ_xTGiQ",
+    "minuti": [
+     "1:08",
+     "1:52"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "BVfJAGPIvG0",
+    "minuti": [
+     "3:37",
+     "4:29"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "DTKFn7jA6_4",
+    "minuti": [
+     "0:00",
+     "0:00"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "EGbdyIUKCgk",
+    "minuti": [
+     "0:43",
+     "1:25"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-026",
+  "slug": "separazione-z-con-scala",
+  "nome": "Separazione in profondità con scala compensata",
+  "categoria": "3d",
+  "frequenza": 11,
+  "sintesi": "Un livello (testo, sfondo, soggetto) viene spinto indietro su Z e ingrandito per mantenere la stessa dimensione a schermo, oppure avanzato verso la camera: la distanza tra i piani crea il senso di profondità anche senza movimento di camera.",
+  "capacita": [
+   "3d",
+   "perspective",
+   "scale",
+   "translate"
+  ],
+  "passi_ae": [
+   "Testo tipo type tool, colore dalla palette, attivare 3D",
+   "Vista custom 1 dal lato per vedere la camera e le frecce del livello",
+   "Spingere il testo indietro lungo Z e ingrandirlo (shift+clic su S)",
+   "Ridurre la scala e spostarlo in alto per l'equilibrio",
+   "Attivare 3D sul layer",
+   "Logo ridotto in scala, precomp con all attributes, nome logo",
+   "Ricentrare e posizionare il logo davanti al soggetto",
+   "Vista laterale (second view) per controllare la profondità",
+   "Nuova camera con preset 35 mm, tipo Two-Node, camera collegata a un null 'CamControl1'",
+   "Assegnare colori ai livelli di controllo (ciano)",
+   "Attivare il 3D sui livelli e usare la vista Custom View 1 per allontanarli lungo Z con la freccia blu",
+   "Con After Effects 26: Ctrl+Alt e trascinare Z per spostare proporzionalmente più livelli"
+  ],
+  "valori": {
+   "focale_mm": 35,
+   "lunghezza_focale_mm": 15,
+   "scala_sfondo_pct": 350
+  },
+  "fonti": [
+   {
+    "video": "3dCImrHBHD0",
+    "minuti": [
+     "3:08",
+     "4:13"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "DzSmyKPqCa0",
+    "minuti": [
+     "2:17",
+     "2:38"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "I5_TTAhPrxI",
+    "minuti": [
+     "2:04",
+     "4:01"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Nf586dnwrl8",
+    "minuti": [
+     "0:21",
+     "1:27"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

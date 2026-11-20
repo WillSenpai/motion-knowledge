@@ -1,0 +1,33 @@
+{
+  "compId": "separazione-z-con-scala--testo-avanti",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.996601
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.996665
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.996781
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.996733
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 0.996839
+    }
+  ],
+  "creato": "2026-11-20T20:15:07.622Z",
+  "ssimMinimo": 0.996601
+}

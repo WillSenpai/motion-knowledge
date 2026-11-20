@@ -1,0 +1,33 @@
+{
+  "compId": "click-press-scale--pressione-netta",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999963
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999968
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999962
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999957
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999957
+    }
+  ],
+  "creato": "2026-11-20T20:11:39.507Z",
+  "ssimMinimo": 0.999957
+}

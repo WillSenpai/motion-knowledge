@@ -1,0 +1,378 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-045",
+ "slug": "ombra-proiettata-duplicato",
+ "name": "Ombra a terra da duplicato",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Un duplicato del soggetto sotto l'originale, riempito di nero, rovesciato sull'asse X (180°), schiacciato, sfocato e mascherato, diventa un'ombra a terra: compare con opacità bassa (35%), si sposta e si sfoca. Inclinazione e schiacciamento decidono dove e quanto lunga cade l'ombra.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SHADOW",
+   "label": "Testo del soggetto"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ],
+   "label": "Easing di comparsa"
+  },
+  "opacita": {
+   "type": "number",
+   "default": 35,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "%",
+   "label": "Opacità dell'ombra (%)"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 14,
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px",
+   "label": "Sfocatura dell'ombra (px)"
+  },
+  "schiacciamento": {
+   "type": "number",
+   "default": 0.45,
+   "min": 0.1,
+   "max": 1,
+   "step": 0.01,
+   "label": "Altezza dell'ombra (0-1 del soggetto)"
+  },
+  "inclinazione": {
+   "type": "number",
+   "default": -30,
+   "min": -60,
+   "max": 60,
+   "step": 1,
+   "unit": "deg",
+   "label": "Inclinazione dell'ombra (gradi)"
+  },
+  "distanzaX": {
+   "type": "number",
+   "default": 0,
+   "min": -300,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Spostamento X dell'ombra (px)"
+  },
+  "distanzaY": {
+   "type": "number",
+   "default": 10,
+   "min": -100,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Spostamento Y dell'ombra (px)"
+  },
+  "sfumaturaMaschera": {
+   "type": "number",
+   "default": 70,
+   "min": 5,
+   "max": 100,
+   "step": 1,
+   "label": "Sfumatura della maschera verso la punta (%)"
+  },
+  "coloreOmbra": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Colore dell'ombra"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del soggetto"
+  },
+  "coloreFloor": {
+   "type": "color",
+   "default": "#4a4a52",
+   "label": "Colore della linea di pavimento"
+  },
+  "background": {
+   "type": "color",
+   "default": "#cfd2d8",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "coppia",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "relative",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "ombraBox",
+   "type": "shape",
+   "parent": "coppia",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "transformOrigin": "50% 100%",
+    "transform": {
+     "template": "scaleY(-{schiacciamento}) skewX({inclinazione|deg})"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "ombra",
+   "type": "text",
+   "parent": "ombraBox",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreOmbra"
+    }
+   }
+  },
+  {
+   "id": "soggetto",
+   "type": "text",
+   "parent": "coppia",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textShadow": {
+     "template": "0 6px 0 {coloreFloor}"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "ombra",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacita",
+      "scale": 0.01
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "ombra",
+   "property": "blur",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "sfocatura"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "ombra",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanzaX"
+      },
+      {
+       "param": "distanzaY"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "ombra",
+   "property": "mask",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      50,
+      100,
+      120,
+      120,
+      {
+       "param": "sfumaturaMaschera"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      50,
+      100,
+      120,
+      120,
+      {
+       "param": "sfumaturaMaschera"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Solo il soggetto, nessuna ombra.",
+  "final": "Ombra nera rovesciata sotto il soggetto, schiacciata, sfocata e sfumata verso la punta, opacità dai parametri."
+ },
+ "constraints": [
+  "Il duplicato è un secondo elemento di testo (stesso parametro, stesso font) dentro un contenitore rovesciato con transform statico scaleY(-k) skewX(a) e origine sul bordo inferiore: l'ombra cade sotto la linea di base.",
+  "Gaussian Blur: sfocatura in px stimata (softness 300 di Bart non ha una conversione esatta). CC Radial Fast Blur (ombra che si dirama in raggi dal centro e lo segue) NON è modellato: qui l'ombra è sfocata in modo uniforme.",
+  "La maschera penna intorno alla scarpa è una maschera ellittica sfumata (non una forma libera): sfuma la punta dell'ombra. La rotazione 3D sull'asse X su un pavimento in prospettiva è approssimata da scala verticale negativa e inclinazione.",
+  "Valori di Bart: opacità 35%, rotazione 180° (qui scaleY negativo), distanza 85, direzione 180, softness 300. Stimati: schiacciamento 0,45, inclinazione, sfocatura 14 px, sfumatura 70%, distanza Y 10 px, colori e soggetto dimostrativo (testo al posto di un personaggio).",
+  "Shadow Studio 3 (plugin a pagamento) non modellato. La linea di pavimento (textShadow del soggetto) è solo un riferimento visivo."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "ombra",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "ombra",
+    "property": "opacity",
+    "equals": 0.35,
+    "when": {
+     "opacita": 35
+    }
+   },
+   {
+    "frame": "end",
+    "element": "ombra",
+    "property": "blur",
+    "equals": 14,
+    "when": {
+     "sfocatura": 14
+    }
+   },
+   {
+    "frame": "end",
+    "element": "ombra",
+    "property": "translate",
+    "equals": [
+     0,
+     10
+    ],
+    "when": {
+     "distanzaX": 0,
+     "distanzaY": 10
+    }
+   }
+  ]
+ }
+}

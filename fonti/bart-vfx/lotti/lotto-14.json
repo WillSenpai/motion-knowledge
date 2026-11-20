@@ -1,0 +1,405 @@
+[
+ {
+  "id": "motion-093",
+  "slug": "frame-layout-morph",
+  "nome": "Morph di cornice e layout",
+  "categoria": "effetto",
+  "frequenza": 4,
+  "sintesi": "La cornice cambia forma (da verticale a orizzontale, o si allarga) con keyframe di size e posizione su cornice, cover, grafico e testi sugli stessi keyframe e curva a campana compressa; gli elementi interni vanno verso gli angoli e svaniscono a opacità 0, liberando la scena.",
+  "capacita": [
+   "scale",
+   "translate",
+   "morph",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Keyframe di size e position sulla cover e sulla cornice",
+   "Cover: keyframe a 1267 (il parlato dice solo il valore, senza etichetta chiara: size o X) e Y 610",
+   "Cornice: size 1110 e Y 357",
+   "Grafico: keyframe su mask path, scala e posizione; repeater 1 riallineato con la posizione",
+   "Testi e pulsante: keyframe di posizione; il testo riceve l'animazione di reveal",
+   "Selezionare i keyframe, F9 per Easy Ease, Graph Editor e mid graph; con constrain proportions disattivato usare il plugin flow per modificare tutti i punti",
+   "Comprimere i keyframe per un movimento piu veloce",
+   "Copiare e incollare i keyframe della cornice in un altro punto e poi comprimerli",
+   "Keyframe di Size sul frame, poi espansione",
+   "Selezionare icona e testo, keyframe di Position, spostamento in basso a destra",
+   "Keyframe di Opacity portati a 0%",
+   "Trim dei livelli quando non servono più"
+  ],
+  "valori": {
+   "cover_valore_1": 1267,
+   "cover_y": 610,
+   "cornice_size": 1110,
+   "cornice_y": 357,
+   "opacita_finale": 0,
+   "size_x_iniziale": 0
+  },
+  "fonti": [
+   {
+    "video": "-vOouetMTno",
+    "minuti": [
+     "25:55",
+     "30:40"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "YyWOrPP9plg",
+    "minuti": [
+     "5:13",
+     "7:24"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "e8PBPn6G73w",
+    "minuti": [
+     "4:26",
+     "5:09"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "yhouCS4nWUs",
+    "minuti": [
+     "1:58",
+     "4:28"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-094",
+  "slug": "frame-clip-track-matte",
+  "nome": "Cornice come finestra di ritaglio",
+  "categoria": "effetto",
+  "frequenza": 4,
+  "sintesi": "Una cornice funge da matte: foto, testi e icone appaiono solo al suo interno e scorrono come dietro una finestra; precomposta può essere un placeholder dove una foto, con matte in modalità Cover, si adatta al riquadro. Poi il contenuto sfuma in uscita.",
+  "capacita": [
+   "mask-shape",
+   "clip",
+   "image",
+   "translate",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Impostare il track matte di foto e testi su frame",
+   "Riattivare la visibilità dei livelli",
+   "Keyframe di Position e movimento in Y",
+   "selezionare i layer, clic destro > Pre-compose, nome 'frame'",
+   "inserire il layer (es. una foto polaroid), Track Matte impostato su Cover",
+   "Selezionare icone, testi e freccia",
+   "Impostare il track matte come mode del livello",
+   "Collegare il matte al frame per ereditarne il movimento",
+   "Riaccendere la visibilità dei livelli",
+   "Attivare il motion blur sui layer",
+   "Selezionare i layer sopra la light sweep e sotto il controller; Modes > Track Matte: Frame",
+   "Premere T sul frame, keyframe di opacita, spostare avanti e portare a 0"
+  ],
+  "valori": {
+   "opacita_finale": 0
+  },
+  "fonti": [
+   {
+    "video": "DZ8wARtYT1A",
+    "minuti": [
+     "2:29",
+     "2:50"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "OpCXGcGm9Ww",
+    "minuti": [
+     "2:16",
+     "2:41"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "cXbcQuS2frM",
+    "minuti": [
+     "13:24",
+     "13:44"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "yhouCS4nWUs",
+    "minuti": [
+     "9:25",
+     "9:46"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-095",
+  "slug": "invert-flash-transition",
+  "nome": "Flash con Invert e Tint",
+  "categoria": "transizione",
+  "frequenza": 4,
+  "sintesi": "Un adjustment layer di un solo frame con Invert (più Tint e Curves) crea un flash negativo nel punto di cambio; può essere abbinato a blur orizzontale, a un secondo frame con twirl e zoom, a Turbulent Displace duplicato e invertito, o rivelato da una maschera rettangolare che attraversa lo schermo.",
+  "capacita": [
+   "color",
+   "blur",
+   "displacement"
+  ],
+  "passi_ae": [
+   "Adjustment layer 'Torb' tagliato a un frame, Turbulent Displace con displacement orizzontale e complessità alzata",
+   "Layer duplicato e spostato a destra; 'Torb' eliminato, il duplicato rinominato 'Invert' con Invert e Tint",
+   "Build-up accorciato con U; F9 e grafico nel Graph Editor",
+   "Motion blur attivato",
+   "Layer > New > Adjustment Layer, durata ridotta a un frame, posto un frame prima del cambio scena",
+   "Effetto Invert, Tint opzionale",
+   "Gaussian Blur con Blur Dimensions su Horizontal e Blurriness a circa 350",
+   "Livello duplicato, spostato un frame avanti, Gaussian Blur eliminato",
+   "Effetto Twirl con Angle aumentato",
+   "Transform > Scale per lo zoom",
+   "Livello esteso di un frame e poi tagliato",
+   "Tint con colori scambiati (Swap Colors)"
+  ],
+  "valori": {
+   "durata_frame": 1,
+   "durata_livello_frame": 1,
+   "blur_orizzontale": 350
+  },
+  "fonti": [
+   {
+    "video": "579g9MPOkBs",
+    "minuti": [
+     "27:09",
+     "28:14"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "GTKuV-OK8rc",
+    "minuti": [
+     "0:20",
+     "1:25"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "aBG8Or7xBng",
+    "minuti": [
+     "10:56",
+     "11:19"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hHrHLDZt5aE",
+    "minuti": [
+     "1:52",
+     "2:35"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-096",
+  "slug": "hold-keyframe-stepped-motion",
+  "nome": "Keyframe in hold per salti netti",
+  "categoria": "effetto",
+  "frequenza": 4,
+  "sintesi": "Toggle Hold Keyframe fa saltare il valore senza interpolazione: tagli secchi di scala, o cursori e barre che scattano da una posizione all'altra ogni circa 3 frame come un clic su interfaccia.",
+  "capacita": [
+   "translate",
+   "scale"
+  ],
+  "passi_ae": [
+   "Creare un keyframe di scala e zoomare a circa un frame di distanza",
+   "Tasto destro sul keyframe, Toggle Hold Keyframe",
+   "Estendere il keyframe per mantenere lo stato dopo il salto",
+   "Seleziona tutti i keyframe, clic destro > Toggle Hold Keyframe",
+   "Livello 'vertical bar' con keyframe di Position posti a ogni lettera",
+   "Selezionare i keyframe e attivare Toggle Hold Keyframe per lo scatto",
+   "Creare un keyframe di Position all'inizio del livello di selezione.",
+   "Spostarsi di tre frame e salire, poi altri tre frame e salire ancora.",
+   "Selezionare i keyframe, click destro, Toggle Hold Keyframe."
+  ],
+  "valori": {
+   "frame_per_scatto": 3
+  },
+  "fonti": [
+   {
+    "video": "BcqgBZDSzKQ",
+    "minuti": [
+     "4:18",
+     "4:39"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "W_bqdpP8TEM",
+    "minuti": [
+     "2:21",
+     "2:21"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "gr-znnBnhpk",
+    "minuti": [
+     "12:23",
+     "13:05"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ogPJfbh9W5c",
+    "minuti": [
+     "12:58",
+     "13:22"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-097",
+  "slug": "spotlight-ombre-proiettate",
+  "nome": "Spotlight 3D con ombre proiettate",
+  "categoria": "3d",
+  "frequenza": 3,
+  "sintesi": "Una luce spot con cono stretto illumina la scena da una direzione; una seconda luce duplicata illumina lo sfondo. Una griglia 3D di linee (persiane) proietta ombre sul testo: con diffusione 0 le ombre sono nette, la darkness le scurisce, e il corner della griglia cambia lamelle da orizzontali a verticali.",
+  "capacita": [
+   "3d",
+   "shadow",
+   "gradient",
+   "perspective"
+  ],
+  "passi_ae": [
+   "Nuova luce (spot) con preset copiato dal video, poi spostata in alto e rivolta verso la carta",
+   "Doppio clic per cambiare il cone angle e ottenere il cono stretto",
+   "Seconda luce con intensità aumentata e una terza che colpisce la banconota in transizione",
+   "Disattivare Accepts Lights (trascritto \"accepts slides\") sui due livelli banconota selezionati: il parlato non chiarisce il criterio esatto, quindi va verificato",
+   "Nuova luce (Light) con impostazioni copiate, cambiare l'intensita",
+   "Duplicare la luce e spostarla verso lo sfondo, a destra e piu in alto",
+   "Regolare l'orientamento nella seconda vista",
+   "Solido blu chiamato blinds, in 3D, rotazione Y a 90",
+   "Effetto Generate, Grid, solo linee orizzontali con corner trascinato",
+   "Nuova Spotlight con Cast Shadows attivato",
+   "Cone angle a 140 e intensity al 100%",
+   "Shadow diffusion ridotta a 20"
+  ],
+  "valori": {
+   "cone_angle": 140,
+   "intensity_pct": 100,
+   "shadow_diffusion": 0,
+   "darkness_pct": 20,
+   "rotazione_y_blinds": 90
+  },
+  "fonti": [
+   {
+    "video": "490urb9DaxU",
+    "minuti": [
+     "12:09",
+     "14:04"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "GlARDZv3ZAI",
+    "minuti": [
+     "6:53",
+     "7:43"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "KYsaHAj3LAo",
+    "minuti": [
+     "1:24",
+     "3:53"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "KYsaHAj3LAo",
+    "minuti": [
+     "5:38",
+     "5:59"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-098",
+  "slug": "organic-expanding-mask-reveal",
+  "nome": "Maschera che si espande con bordo organico",
+  "categoria": "transizione",
+  "frequenza": 3,
+  "sintesi": "Una maschera ellittica invertita (Expansion negativa e feather alto) o una forma nera si espande dal centro; Turbulent Displace a complessità alta rende il bordo frastagliato e organico. Easy Ease con picco a sinistra: veloce all'inizio, lento alla fine; usata come track matte rivela testo o l'intero frame.",
+  "capacita": [
+   "mask-shape",
+   "displacement",
+   "blur",
+   "clip",
+   "scale"
+  ],
+  "passi_ae": [
+   "Strumento Ellisse: cerchio piccolo al centro, spuntare Inverted; disattivare la visibilita del layer per vedere la maschera",
+   "Properties > Mask: Expansion su un valore negativo (maschera chiusa)",
+   "Cronometro dell'Expansion; in un punto successivo aumentare i pixel",
+   "Mask Feather 200, poi 250 per evitare un bordo duro",
+   "Ease dei keyframe e spazio tra i keyframe; spostare indietro il layer",
+   "Riaccendere la visibilita della scena B",
+   "Nuova composizione HD, 30 fps, circa 10 secondi; testo 'Venom' centrato, duplicato per un'altra parola",
+   "New > Solid 'Venom'; effetto Turbulent Displace (disattivato per ora)",
+   "Strumento ellisse con maschera; Ctrl+Shift per scalare il cerchio fino a renderlo piccolissimo; cronometro sul Mask Path per l'animazione",
+   "Displacement: Twist Smoother; Complexity 10; aumentare Amount",
+   "Alt+clic sul cronometro di Evolution: time*200 (il valore Seed si puo cambiare per un risultato diverso)",
+   "Selezionare i due testi; tasto F4 per Modes"
+  ],
+  "valori": {
+   "mask_feather_iniziale": 200,
+   "mask_feather_finale": 250,
+   "fps": 30,
+   "durata_secondi": 10,
+   "displacement": "Twist Smoother",
+   "complexity": 10,
+   "evolution_espressione": "time*200"
+  },
+  "fonti": [
+   {
+    "video": "0cqvUn_ju5I",
+    "minuti": [
+     "4:11",
+     "5:17"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PuZM4zkp4q0",
+    "minuti": [
+     "1:21",
+     "3:01"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PuZM4zkp4q0",
+    "minuti": [
+     "3:24",
+     "3:45"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PuZM4zkp4q0",
+    "minuti": [
+     "5:38",
+     "5:58"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,1036 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-052",
+ "slug": "card-3d-entrata-sfasata",
+ "name": "Card 3D con keyframe di posizione sfasati",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Quattro copie di una card (banconote, loghi, fogli, polaroid) partono sovrapposte al centro e si aprono a ventaglio in direzioni diverse: posizione, rotazione Z/Y e profondità hanno keyframe sfasati, ogni copia entra in un momento diverso e crea una scia. Livelli 3D con keyframe di Position e Rotation in After Effects.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "50",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 48,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1400,
+   "min": 300,
+   "max": 6000,
+   "step": 50,
+   "unit": "px",
+   "label": "Prospettiva (distanza della camera, px)"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 380,
+   "min": 0,
+   "max": 900,
+   "step": 10,
+   "unit": "px",
+   "label": "Distanza finale di ogni copia (px)"
+  },
+  "angolo": {
+   "type": "number",
+   "default": 25,
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione Z finale (°, segni alternati)"
+  },
+  "angoloY": {
+   "type": "number",
+   "default": 20,
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione Y finale (°, segni alternati)"
+  },
+  "profondita": {
+   "type": "number",
+   "default": 300,
+   "min": 0,
+   "max": 1500,
+   "step": 10,
+   "unit": "px",
+   "label": "Spostamento in Z finale (px: le copie vanno avanti e indietro)"
+  },
+  "sfasamento": {
+   "type": "number",
+   "default": 0.12,
+   "min": 0,
+   "max": 0.3,
+   "step": 0.01,
+   "label": "Sfasamento tra le copie (frazione della durata)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing dell'apertura"
+  },
+  "larghezzaCard": {
+   "type": "number",
+   "default": 520,
+   "min": 100,
+   "max": 1000,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza card (px)"
+  },
+  "altezzaCard": {
+   "type": "number",
+   "default": 260,
+   "min": 60,
+   "max": 800,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza card (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 24,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "colore1": {
+   "type": "color",
+   "default": "#2e7d4f",
+   "label": "Colore copia 1"
+  },
+  "colore2": {
+   "type": "color",
+   "default": "#3f9a62",
+   "label": "Colore copia 2"
+  },
+  "colore3": {
+   "type": "color",
+   "default": "#1f6b43",
+   "label": "Colore copia 3"
+  },
+  "colore4": {
+   "type": "color",
+   "default": "#52b27a",
+   "label": "Colore copia 4"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 130,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#14110f",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "ventaglio",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "card1",
+   "type": "shape",
+   "parent": "ventaglio",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "right": "0px",
+    "bottom": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "larghezzaCard",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaCard",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colore1"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.35)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "valore1",
+   "type": "text",
+   "parent": "card1",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "card2",
+   "type": "shape",
+   "parent": "ventaglio",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "right": "0px",
+    "bottom": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "larghezzaCard",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaCard",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colore2"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.35)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "valore2",
+   "type": "text",
+   "parent": "card2",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "card3",
+   "type": "shape",
+   "parent": "ventaglio",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "right": "0px",
+    "bottom": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "larghezzaCard",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaCard",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colore3"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.35)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "valore3",
+   "type": "text",
+   "parent": "card3",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "card4",
+   "type": "shape",
+   "parent": "ventaglio",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "right": "0px",
+    "bottom": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "larghezzaCard",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaCard",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colore4"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.35)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "valore4",
+   "type": "text",
+   "parent": "card4",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "card1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanza",
+       "scale": -1
+      },
+      {
+       "param": "distanza",
+       "scale": -0.7
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card1",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angolo",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card1",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angoloY",
+      "scale": 1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card1",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 0.5
+     },
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "card2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanza",
+       "scale": 1
+      },
+      {
+       "param": "distanza",
+       "scale": -0.48999999999999994
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card2",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angolo",
+      "scale": 1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card2",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angoloY",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card2",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": 0.5
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1.5
+     },
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "card3",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanza",
+       "scale": -0.8
+      },
+      {
+       "param": "distanza",
+       "scale": 0.7
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card3",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angolo",
+      "scale": 1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card3",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angoloY",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card3",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 2
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": 2
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": -0.5
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card3",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2.5
+     },
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "card4",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 3
+     },
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanza",
+       "scale": 1
+      },
+      {
+       "param": "distanza",
+       "scale": 0.63
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card4",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 3
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angolo",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card4",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 3
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angoloY",
+      "scale": 1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card4",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 3
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 3
+     },
+     "value": 3
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": 1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "card4",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 3
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 3.5
+     },
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Una sola pila: le quattro copie coincidono al centro (solo la prima visibile).",
+  "final": "Le quattro copie aperte a ventaglio: direzioni, rotazioni e profondità diverse, ognuna arrivata con il proprio ritardo."
+ },
+ "constraints": [
+  "Prospettiva CSS sul quadro al posto della camera di After Effects; tutte e quattro le copie usano gli stessi keyframe con direzioni, segni di rotazione e profondità diversi (parametri comuni: distanza, angolo, angoloY, profondita).",
+  "Il tutorial dà solo il numero di copie (4). Direzioni, angoli (25° Z, 20° Y), distanza (380 px), profondità (300 px) e sfasamento (12% della durata) sono stimati.",
+  "Le copie hanno Z iniziale 0-3 px per evitare piani coincidenti; il testo di ogni card è lo stesso parametro. Per loghi o polaroid sostituire la card con altri elementi con le stesse tracce.",
+  "Con durate molto brevi due keyframe possono cadere sullo stesso fotogramma: lo sfasamento è in frazione della durata."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "card1",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "card4",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "card4",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "card1",
+    "property": "translate",
+    "equals": [
+     -380,
+     -266
+    ],
+    "when": {
+     "distanza": 380
+    }
+   },
+   {
+    "frame": "end",
+    "element": "card2",
+    "property": "rotate",
+    "equals": 25,
+    "when": {
+     "angolo": 25
+    }
+   },
+   {
+    "frame": "end",
+    "element": "card4",
+    "property": "translateZ",
+    "equals": 300,
+    "when": {
+     "profondita": 300
+    }
+   },
+   {
+    "frame": "end",
+    "element": "card4",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

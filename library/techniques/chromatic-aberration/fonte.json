@@ -1,0 +1,100 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 12 video (voce di catalogo «aberrazione-cromatica»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "aberrazione-cromatica",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 12
+ },
+ "video": [
+  {
+   "id": "579g9MPOkBs",
+   "titolo": "The Editing Style Every Editor Should Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=579g9MPOkBs&t=1142s",
+   "minuti": [
+    "19:02",
+    "19:23"
+   ]
+  },
+  {
+   "id": "I5_TTAhPrxI",
+   "titolo": "How to actually make eye-catching 3D Scenes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=I5_TTAhPrxI&t=757s",
+   "minuti": [
+    "12:37",
+    "13:17"
+   ]
+  },
+  {
+   "id": "W_bqdpP8TEM",
+   "titolo": "Glitch Effect Made Easy (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=W_bqdpP8TEM&t=226s",
+   "minuti": [
+    "3:46",
+    "4:06"
+   ]
+  },
+  {
+   "id": "ZUD77on2az0",
+   "titolo": "Use These 3 Text Effects for Your Videos (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ZUD77on2az0&t=119s",
+   "minuti": [
+    "1:59",
+    "2:33"
+   ]
+  },
+  {
+   "id": "dHj6WflTmdE",
+   "titolo": "10 Stupidly Easy Editing Tricks You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=dHj6WflTmdE&t=407s",
+   "minuti": [
+    "6:47",
+    "7:55"
+   ]
+  },
+  {
+   "id": "hkuX84lHDa8",
+   "titolo": "I recreated Vox Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hkuX84lHDa8&t=1317s",
+   "minuti": [
+    "21:57",
+    "22:17"
+   ]
+  }
+ ],
+ "principio": "VR Chromatic Aberrations o Quick Chroma separano i canali rosso e blu ai bordi (aberration red 2, blue 0, FOV 60) per un aspetto futuristico o glitch; uno zoom o Transform nasconde i bordi scoperti e Add rende la frangia luce colorata.",
+ "passi_ae": [
+  "Adjustment layer 'Chroma plus Transform' con VR Chromatic Aberrations e Transform",
+  "Vertical Field of View 60",
+  "Aberration Red 2, tutti gli altri a 0",
+  "Transform per zoomare se i bordi si deformano",
+  "Applicare Quick Chromatic Aberrations 3 (plugin gratuito) o VR Chromatic Aberrations",
+  "Muovere la posizione e portare il valore RGB a 3, poi a 5",
+  "Adjustment layer sopra il glitch con Unichromatic Aberration (plugin Red Giant Universe)",
+  "Alternativa: VR Chromatic Aberrations; per il testo, pre-composizione per isolarlo",
+  "Attiva Chromatic Aberration",
+  "Regola l'amount, scala il layer"
+ ],
+ "keywords": [
+  "aberrazione",
+  "blu",
+  "canali",
+  "cromatica",
+  "frange",
+  "futuristico",
+  "glitch",
+  "rgb",
+  "rosso",
+  "separazione",
+  "split"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "foglio intensa: frange rossa e blu ai bordi, identiche nei due motori",
+ "problemi": [
+  "Solo separazione orizzontale; valori di Bart stimati in px."
+ ]
+}

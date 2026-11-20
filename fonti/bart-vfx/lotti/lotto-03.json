@@ -1,0 +1,420 @@
+[
+ {
+  "id": "motion-027",
+  "slug": "light-sweep-passaggio",
+  "nome": "Passaggio di luce su scena o elemento UI",
+  "categoria": "effetto",
+  "frequenza": 11,
+  "sintesi": "Un light sweep su adjustment layer o su un elemento (pulsante, miniatura, segno di spunta, barra) attraversa la scena con il centro keyframato, spesso partendo fuori campo e con easing a picco a sinistra. Nei gesti di click l'intensità sale e scende in sincronia con la pressione (scala a 80%).",
+  "capacita": [
+   "gradient",
+   "translate",
+   "glow",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Adjustment layer 'light sweep' con CC Light Sweep: Sweep Intensity e Width aumentati, shape smooth",
+   "Keyframe del Center completamente a destra, poi spostato a sinistra",
+   "Velocità aumentata e timing allineato",
+   "CC Light Sweep sul fronte",
+   "Colore campionato da una zona vicina",
+   "Keyframe di center, spostamento lungo il fronte",
+   "Easy ease e Graph Editor per sfumare alla fine",
+   "Motion blur attivato",
+   "Nuovo adjustment layer, effetto CC Light Sweep",
+   "Stopwatch su Center e spostare verso destra per farlo passare",
+   "Regolare il centro per la posizione del passaggio",
+   "CC Light Sweep sulla barra, direzione 0 gradi, width aumentata, dietro la barra"
+  ],
+  "valori": {
+   "direzione_sweep_gradi": 0,
+   "direzione_gradi": 30,
+   "sweep_intensity": 50,
+   "sweep_intensity_iniziale": 0,
+   "scala_pressione": 80,
+   "edge_thickness": 2,
+   "light_reception": "composite",
+   "direzione": 0,
+   "spessore_bordo": 2
+  },
+  "fonti": [
+   {
+    "video": "5nX_ru8QBqA",
+    "minuti": [
+     "9:32",
+     "10:12"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "N1Eu8GK40R8",
+    "minuti": [
+     "5:30",
+     "5:52"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "UzSu6cfVEC8",
+    "minuti": [
+     "10:51",
+     "11:11"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "YXOSnWXWo_I",
+    "minuti": [
+     "20:29",
+     "22:14"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-028",
+  "slug": "zoom-scala-controller",
+  "nome": "Zoom con scala su adjustment layer o null",
+  "categoria": "effetto",
+  "frequenza": 10,
+  "sintesi": "Un adjustment layer con Transform o un null master anima la scala (zoom in o out) con easy ease e picco ripido a sinistra o al centro: scatto iniziale rapido e frenata. Spesso accompagna una transizione o la chiusura della scena, con motion blur.",
+  "capacita": [
+   "scale",
+   "null-parent",
+   "translate",
+   "blur"
+  ],
+  "passi_ae": [
+   "Motion blur attivato su tutti i layer",
+   "Velocità del movimento accelerata leggermente",
+   "Effetto di zoom out applicato all'animazione finale",
+   "Applicare un effetto zoom in in ingresso alla seconda scena, subito dopo il punto di transizione",
+   "Nuovo adjustment layer, effetto Transform, keyframe di scala all'inizio della clip",
+   "Sposta avanti nel tempo e aumenta il valore di scala; seleziona i keyframe, F9, Graph Editor con picco a sinistra e keyframe distanziati",
+   "Variante zoom out: elimina i keyframe, crea un keyframe di scala più avanti, poi all'inizio imposta la scala a 115; seleziona entrambi, F9, picco a sinistra",
+   "Premere S per la scala, creare un keyframe all'inizio del layer e uno piu avanti con scala maggiore",
+   "Selezionare i due keyframe e applicare Easy Ease",
+   "Nel Graph Editor creare un picco molto netto a sinistra (forma di L) per lo zoom in",
+   "Per un movimento sottile usare un picco meno ripido e, se serve, aumentare meno il secondo keyframe di scala",
+   "Opacita o una transizione sopra possono rendere lo zoom piu fluido"
+  ],
+  "valori": {
+   "scala_zoom_out": 115
+  },
+  "fonti": [
+   {
+    "video": "5nX_ru8QBqA",
+    "minuti": [
+     "11:16",
+     "11:39"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "6LUWine037A",
+    "minuti": [
+     "2:20",
+     "2:42"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "UCd-IDwv5tg",
+    "minuti": [
+     "3:06",
+     "3:28"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "XUhVorNjIGE",
+    "minuti": [
+     "3:36",
+     "4:47"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-029",
+  "slug": "sfondo-sfocato-scurito",
+  "nome": "Sfondo scurito e sfocato per dare risalto",
+  "categoria": "effetto",
+  "frequenza": 10,
+  "sintesi": "Exposure negativa (circa -2) e Gaussian Blur (10-50) sul video o sullo sfondo, spesso animati insieme allo zoom, tolgono attenzione allo sfondo e fanno risaltare testo o soggetto.",
+  "capacita": [
+   "blur",
+   "color",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Aggiungi exposure allo sfondo e abbassalo",
+   "Nuovo adjustment layer con Exposure",
+   "Keyframe e riduzione dell'esposizione dopo qualche frame",
+   "Applicare Exposure allo sfondo (wallpaper) e impostare il valore a -4.",
+   "Bloccare il livello dello sfondo per non modificarlo mentre si lavora sul vetro.",
+   "Keyframe di Exposure sul solido rosso, poi abbassato fino al nero",
+   "Valore 17 detto a voce senza proprietà chiara; motion blur provato e scartato",
+   "Sfondo: duplica uno screenshot come layer sotto il testo",
+   "Applica Fast Box Blur e aumenta la sfocatura",
+   "Applica Exposure e abbassa il valore",
+   "Exposure: cronometro, spostarsi avanti, valore -2",
+   "Gaussian Blur: cronometro, spostarsi avanti, sfocatura 50"
+  ],
+  "valori": {
+   "exposure": -1,
+   "sfocatura_gaussiana": 50,
+   "blurriness": 30,
+   "range_detto": "10-15",
+   "valore_finale": 9,
+   "esposizione": -2
+  },
+  "fonti": [
+   {
+    "video": "BMkp7LLVqvY",
+    "minuti": [
+     "2:11",
+     "2:33"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "H5rGPLmVjhs",
+    "minuti": [
+     "6:39",
+     "6:59"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Pcpr6hhqB_M",
+    "minuti": [
+     "0:21",
+     "0:43"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ZdTzeKZKWKI",
+    "minuti": [
+     "7:04",
+     "7:25"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-030",
+  "slug": "pointer-cursor-move",
+  "nome": "Cursore che si sposta e ruota",
+  "categoria": "ui",
+  "frequenza": 9,
+  "sintesi": "Il puntatore entra (a volte in dissolvenza) con keyframe di posizione e rotazione attorno alla punta (anchor in cima), curva a picco a sinistra, guidato da un null controller; il ritorno è la copia dei keyframe invertita nel tempo.",
+  "capacita": [
+   "cursor",
+   "translate",
+   "rotate"
+  ],
+  "passi_ae": [
+   "Star tool per un triangolo, rotazione 180, Polystar path convertito in Bezier path",
+   "Eliminare due punti, spostare il terzo, poi restringere la forma con Ctrl+T",
+   "Round Corners con raggio 15, colore bianco, rinominare pointer",
+   "Spostare l'anchor point sulla punta",
+   "Keyframe di position e rotation sul pointer, poi F9 e preset mid graph",
+   "Creare un null object chiamato pointer controller (tasto Y per l'anchor) e fare parent del pointer al null",
+   "Star tool, tipo polygon, nero con bordo scuro e riempimento bianco; convertire in Bezier path e arrotondare gli angoli",
+   "Scala del cursore a 75%",
+   "Keyframe di posizione e rotazione all'inizio, poi keyframe al punto di arrivo",
+   "Applicare F9 e il preset mid graph, poi spostare il grafico verso sinistra",
+   "Creare un null pointer controller con shift e parent link del cursore",
+   "Ritagliare il puntatore con Rotobrush, poi Freeze Frame per isolarlo su un frame"
+  ],
+  "valori": {
+   "round_corners_raggio": 15,
+   "scala": 75,
+   "rotazione_iniziale": 60,
+   "rotazione_finale": -10,
+   "opacita_iniziale": 0,
+   "rotazione_gradi": 180,
+   "opacita_finale_percentuale": 0,
+   "opacita_prezzo_iniziale_percent": 25,
+   "rotazione": 180
+  },
+  "fonti": [
+   {
+    "video": "-YOQbrIcdKU",
+    "minuti": [
+     "4:38",
+     "7:11"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "-vOouetMTno",
+    "minuti": [
+     "19:55",
+     "21:49"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "BDXRuLqf1dk",
+    "minuti": [
+     "2:46",
+     "4:13"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PInsfrmov2s",
+    "minuti": [
+     "7:15",
+     "9:23"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-031",
+  "slug": "tint-ricolorazione",
+  "nome": "Tint e hue shift per ricolorare",
+  "categoria": "effetto",
+  "frequenza": 9,
+  "sintesi": "Tint (map white to colore), Hue/Saturation o Levels uniformano o sostituiscono i colori di testo, sfondo e asset: un solo controllo cambia tinta; l'Amount keyframato dal pieno a zero rivela il colore originale.",
+  "capacita": [
+   "color"
+  ],
+  "passi_ae": [
+   "Precomp 'frame plus text' dei due livelli",
+   "Effetto Tint applicato",
+   "Map White impostato su un colore: rosso suggerito; giallo come alternativa premium",
+   "Applicare Tint, mappare il bianco su un rosso",
+   "Keyframe di Amount to Tint (valore pieno di partenza), avanzare di qualche fotogramma e portarlo a 0%",
+   "Copiare l'effetto sulle altre parole e cambiare la mappa del nero per le parole nere",
+   "Aggiungere effetto Tint al background",
+   "Colore rosso",
+   "Eliminare il layer luce point",
+   "Tint applicato ai livelli di sfondo e personaggio, con colori allineati",
+   "Aggiungere Tint al layer del testo; colore verde",
+   "Sfondo animato dal pack (Animated Backgrounds > Vibrant Flow HD, sfondo numero 5)"
+  ],
+  "valori": {
+   "colore_suggerito": "rosso",
+   "tint_amount_finale_percent": 0,
+   "colore": "rosso",
+   "colore_tint": "verde",
+   "map_white_to": "verde"
+  },
+  "fonti": [
+   {
+    "video": "DTKFn7jA6_4",
+    "minuti": [
+     "2:51",
+     "3:11"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "I3nEgsPc0mQ",
+    "minuti": [
+     "12:57",
+     "13:18"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PIVW7eS1kZ8",
+    "minuti": [
+     "6:09",
+     "6:29"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "_2nlM1UoWqo",
+    "minuti": [
+     "0:23",
+     "0:44"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-032",
+  "slug": "lampeggio-esposizione-wiggle",
+  "nome": "Lampeggio con wiggle sull'esposizione",
+  "categoria": "effetto",
+  "frequenza": 9,
+  "sintesi": "Un'espressione wiggle (es. wiggle(12,0.5), frequenza prima, ampiezza poi) sull'Exposure di un adjustment layer o di un layer fa lampeggiare la luce a intervalli irregolari come flicker.",
+  "capacita": [
+   "wiggle",
+   "color"
+  ],
+  "passi_ae": [
+   "Adjustment layer 'exposure' con Exposure; Alt+clic sullo stopwatch, espressione wiggle(5, 0.3)",
+   "Creare un livello di regolazione chiamato Exposure e applicare l'effetto Exposure",
+   "Alt+clic sullo stopwatch dell'esposizione e scrivere wiggle(10, 0.3)",
+   "Il primo numero regola la velocita' del lampeggio, il secondo l'intensita'",
+   "Creare un livello di regolazione chiamato exposure e applicare Exposure",
+   "Disattivare l'effetto quando non serve per migliorare le prestazioni",
+   "Adjustment layer new con effetto Exposure",
+   "Alt+click sul cronometro di Exposure",
+   "Digitare wiggle(11, 0.3)",
+   "Adjustment Layer 'vignette' con effetto Vignette, sopra il testo",
+   "Alt+clic sul cronometro di Exposure del testo; scrivere wiggle",
+   "Valori 8, 0.4 e poi aumentati a 12, 0.4 per renderlo piu veloce"
+  ],
+  "valori": {
+   "wiggle": "10,1",
+   "wiggle_frequenza": 8,
+   "wiggle_ampiezza": 0.2,
+   "wiggle_esposizione_iniziale": "8,0.4",
+   "wiggle_esposizione": "12,0.4",
+   "exposure": -4.5,
+   "wiggle_frequenza_prova": 8,
+   "wiggle_ampiezza_prova": 0.3,
+   "wiggle_velocita": 12,
+   "wiggle_intensita": 0.5,
+   "valore_base_animazione": 0
+  },
+  "fonti": [
+   {
+    "video": "5nX_ru8QBqA",
+    "minuti": [
+     "8:48",
+     "9:09"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "9LRSmiTwqwY",
+    "minuti": [
+     "0:25",
+     "0:50"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "BcqgBZDSzKQ",
+    "minuti": [
+     "7:30",
+     "7:52"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "EGbdyIUKCgk",
+    "minuti": [
+     "15:22",
+     "15:46"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

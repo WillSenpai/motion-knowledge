@@ -1,0 +1,324 @@
+[
+ {
+  "id": "motion-159",
+  "slug": "venetian-blinds-wipe",
+  "nome": "Tendina a veneziana",
+  "categoria": "transizione",
+  "frequenza": 2,
+  "sintesi": "Strisce orizzontali che si aprono (Venetian Blinds: direzione 90, larghezza circa 90, feather 17) animando il completamento; come track matte mostrano la notifica solo dentro il frame, oppure su un adjustment layer di 2 frame fanno da cambio scena.",
+  "capacita": [
+   "mask-shape",
+   "clip",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Creare un solid nero con effetto Venetian Blinds (trascritto come 'Van Etienne Blind'), aumentare transition completion",
+   "Modes: track matte sulla notifica, direzione 90 gradi, aumentare la larghezza delle strisce",
+   "Adjustment layer 'blinds' trim a 2 frame (detto 'Van Etienne blinds', effetto Venetian Blinds)",
+   "Direction 90 gradi, Width 90, Feather 17",
+   "Transition Completion impostato a 18 al primo keyframe, poi 65% un frame dopo",
+   "Tasto T per l'opacita, 25%"
+  ],
+  "valori": {
+   "direzione": 90,
+   "direzione_gradi": 90,
+   "larghezza": 90,
+   "feather": 17,
+   "completamento_iniziale": 18,
+   "completamento_finale": 65,
+   "opacita_pct": 25
+  },
+  "fonti": [
+   {
+    "video": "MfyRctzGEy4",
+    "minuti": [
+     "3:52",
+     "4:12"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hHrHLDZt5aE",
+    "minuti": [
+     "7:23",
+     "8:26"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-160",
+  "slug": "curved-motion-path",
+  "nome": "Traiettoria curva e percorso seguito",
+  "categoria": "effetto",
+  "frequenza": 2,
+  "sintesi": "La posizione segue un arco piegando la curva tra i keyframe (strumento Penna sul punto di posizione), oppure il percorso copiato da una forma viene incollato sulla Position così un punto segue la linea, con keyframe allineati alla velocità del tratto.",
+  "capacita": [
+   "translate",
+   "trim-path"
+  ],
+  "passi_ae": [
+   "Selezionare la proprietà Position con keyframe",
+   "Tool Penna sul punto di posizione per modificare la curva",
+   "Non esagerare nella correzione",
+   "Shape > Path copiata con Ctrl+C e incollata nella Position del punto all'inizio della timeline",
+   "Allineamento dell'ultimo keyframe con Alt; stesso grafico medio",
+   "Alternativa senza plugin: Easy Ease dal Keyframe Assistant e grafici tirati"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "cpQzSKuEAkM",
+    "minuti": [
+     "9:30",
+     "9:52"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "oEPz3vCSvGo",
+    "minuti": [
+     "0:45",
+     "1:29"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-161",
+  "slug": "acqua-tramonto-riflesso",
+  "nome": "Acqua al tramonto con riflesso",
+  "categoria": "grafico",
+  "frequenza": 1,
+  "sintesi": "L'acqua è un solid con gradiente da arancione scuro a nero deformato da Turbulent Displace con evoluzione animata; il riflesso del sole è Fractal Noise Dynamic Twist stirato in larghezza, il glow limitato da track matte e blurato, e un Tritone sposta le ombre sul blu.",
+  "capacita": [
+   "displacement",
+   "noise-texture",
+   "gradient",
+   "glow",
+   "blur",
+   "color"
+  ],
+  "passi_ae": [
+   "Rettangolo solid 'water' con Gradient Ramp: colore superiore arancione scuro, finale nero",
+   "Effetto Turbulent Displace, Size ridotto, Amount leggermente aumentato",
+   "Alt+click sullo stopwatch di Evolution con espressione time*100",
+   "Offset animato in X verso destra",
+   "Duplicare il sole e precomporre 'reflection' con un solid nero 'fractal'",
+   "Fractal Noise: Fractal Type Dynamic Twist, Contrast aumentato, Uniform Scaling disattivato, Width a 600 e Scale Height ridotta",
+   "Livello 3D, rotazione X per la profondita, Turbulent Displace copiato dall'acqua",
+   "Track matte del riflesso impostato sul livello 'fractal' (come detto nel parlato, dal pannello dei modi)",
+   "Deep Glow sul riflesso e sul sole, raggio aumentato",
+   "Track matte del riflesso impostato sul livello acqua",
+   "Opacita del riflesso prima a 30% poi a 50%",
+   "Gaussian Blur sul riflesso (40) e sull'acqua (5-10)"
+  ],
+  "valori": {
+   "evolution_espressione": "time*100",
+   "fractal_type": "dynamic twist",
+   "width": 600,
+   "opacita_riflesso_iniziale": 30,
+   "opacita_riflesso_finale": 50,
+   "gaussian_blur_riflesso": 40,
+   "gaussian_blur_acqua": "5-10"
+  },
+  "fonti": [
+   {
+    "video": "h9iER4TgUDg",
+    "minuti": [
+     "7:59",
+     "9:25"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "h9iER4TgUDg",
+    "minuti": [
+     "10:07",
+     "11:32"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "h9iER4TgUDg",
+    "minuti": [
+     "11:53",
+     "12:57"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "h9iER4TgUDg",
+    "minuti": [
+     "18:07",
+     "18:28"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-162",
+  "slug": "luce-segue-linea",
+  "nome": "Luce che segue una linea sul testo",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "Una linea luminosa attraversa il testo e un radial blur o un light sweep, parentati alla linea, illuminano solo le lettere vicine. Una maschera rettangolare animata rivela il bagliore in una striscia che scorre.",
+  "capacita": [
+   "gradient",
+   "glow",
+   "blur",
+   "clip",
+   "translate"
+  ],
+  "passi_ae": [
+   "Duplicare il livello linea, applicare CC Radial Fast Blur con Amount 85 e zoom impostato su brightest",
+   "Parentare il glow alla linea e keyframe di posizione per farlo viaggiare sul testo",
+   "Keyframe su Center per tenere la luce a destra",
+   "Applicare CC Light Sweep al livello di testo glow, Direction a 0 gradi",
+   "Keyframe su Center e allineare al punto della linea, applicare mid-graph",
+   "Aumentare l'intensità e poi Exposure a 0,8 con Deep Glow",
+   "Rettangolo come maschera, keyframe di mask path all'inizio",
+   "Spostare la maschera attraverso lo schermo, applicare mid-graph, allargare la luce"
+  ],
+  "valori": {
+   "amount": 85,
+   "zoom": "brightest",
+   "direzione_gradi": 0,
+   "exposure": 0.8
+  },
+  "fonti": [
+   {
+    "video": "mxWgO1tg54w",
+    "minuti": [
+     "2:53",
+     "3:13"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "mxWgO1tg54w",
+    "minuti": [
+     "4:57",
+     "5:59"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "mxWgO1tg54w",
+    "minuti": [
+     "5:59",
+     "6:40"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-163",
+  "slug": "envelope-icon",
+  "nome": "Busta con alette",
+  "categoria": "ui",
+  "frequenza": 1,
+  "sintesi": "Rettangoli convertiti in Bezier con un punto trascinato in alto fanno le alette; un biglietto con gradiente lineare a due colori esce dalla busta e linee sottili di 2 px semitrasparenti suggeriscono le pieghe.",
+  "capacita": [
+   "rounded-rect",
+   "gradient"
+  ],
+  "passi_ae": [
+   "Strumento rettangolo, convert to Bezier path",
+   "G per aggiungere un punto e trascinarlo verso l'alto",
+   "Ctrl+R per mostrare e allineare le guide",
+   "Retro duplicato e rinominato back con colore diverso",
+   "Strumento rounded rectangle, roundness regolata e ricentro",
+   "Riempimento Linear Gradient con i punti trascinati",
+   "Colori campionati dal picker",
+   "Shape con fill none e stroke attivato",
+   "Stroke width a 2 px",
+   "Opacità tra 20% e 50%, poi più bassa (20%)",
+   "Duplicare e flip orizzontale per il lato opposto"
+  ],
+  "valori": {
+   "stroke_width_px": 2,
+   "opacita_pct": 20
+  },
+  "fonti": [
+   {
+    "video": "N1Eu8GK40R8",
+    "minuti": [
+     "0:53",
+     "1:46"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "N1Eu8GK40R8",
+    "minuti": [
+     "1:46",
+     "2:07"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "N1Eu8GK40R8",
+    "minuti": [
+     "4:19",
+     "4:40"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-164",
+  "slug": "counter-rotating-frame-push",
+  "nome": "Controller con rotazioni contrarie su cornice",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "Due null in catena ruotano in direzioni opposte (circa da -8 a 8 gradi, poi invertite) con spostamenti laterali contrari e keyframe contrari sovrapposti: il contenitore sembra spingere contro il bordo prima di aprirsi.",
+  "capacita": [
+   "rotate",
+   "translate"
+  ],
+  "passi_ae": [
+   "Due null object 'frame controller' con parent in catena e frame agganciato al primo",
+   "Alt+Shift+B e Alt+Shift+R per keyframe di Position e Rotation",
+   "Rotazione del primo a +8 con X spostato a destra; del secondo a -8 con X a sinistra",
+   "Copia dei keyframe e incollati dietro quelli originali, poi trascinati sovrapposti",
+   "F9 su tutti i keyframe e allungamento con Alt sull'ultimo",
+   "Seleziona i due frame controller, premi R",
+   "Rotazione del primo da 8 a -8 e nel mezzo da -8 a 8"
+  ],
+  "valori": {
+   "rotazione_gradi": 8
+  },
+  "fonti": [
+   {
+    "video": "wKRW5QTLs7k",
+    "minuti": [
+     "1:12",
+     "2:25"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "wKRW5QTLs7k",
+    "minuti": [
+     "2:25",
+     "3:10"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "wKRW5QTLs7k",
+    "minuti": [
+     "7:28",
+     "7:48"
+    ],
+    "verifica": false
+   }
+  ]
+ }
+]

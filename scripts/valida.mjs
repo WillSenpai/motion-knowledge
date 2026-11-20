@@ -33,7 +33,7 @@ function controllaSchema(s, v, p, err) {
   }
 }
 
-const uguale = (a, b) => (Array.isArray(a) ? a.every((x, i) => Math.abs(x - b[i]) < 1e-6) : Math.abs(a - b) < 1e-6);
+const uguale = (a, b) => (typeof a === 'string' || typeof b === 'string' ? a === b : Array.isArray(a) ? a.every((x, i) => Math.abs(x - b[i]) < 1e-6) : Math.abs(a - b) < 1e-6);
 const refs = (o, out = []) => { if (o && typeof o === 'object') { if ('param' in o && typeof o.param === 'string') out.push(o.param); if (typeof o.template === 'string') for (const m of o.template.matchAll(/\{(\w+)(?:\|\w+)?\}/g)) out.push(m[1]); for (const x of Object.values(o)) refs(x, out); } return out; };
 
 export function validaSpec(spec, {slugNoti = null} = {}) {
@@ -60,19 +60,19 @@ export function validaSpec(spec, {slugNoti = null} = {}) {
   const ids = new Set(spec.elements.map((e) => e.id));
   if (ids.size !== spec.elements.length) err.push('elements: id duplicati');
   for (const e of spec.elements) if (e.parent && !ids.has(e.parent)) err.push(`elemento ${e.id}: parent "${e.parent}" inesistente`);
-  for (const e of spec.elements) if (e.type === 'filter' && !['directional-blur', 'displace', 'grain'].includes(e.attrs?.tipo)) err.push(`filtro ${e.id}: attrs.tipo deve essere directional-blur, displace o grain`);
+  for (const e of spec.elements) if (e.type === 'filter' && !['directional-blur', 'displace', 'grain', 'chromatic'].includes(e.attrs?.tipo)) err.push(`filtro ${e.id}: attrs.tipo deve essere directional-blur, displace, grain o chromatic`);
   for (const [i, tr] of spec.tracks.entries()) {
     if (!ids.has(tr.element)) err.push(`tracks[${i}]: elemento "${tr.element}" inesistente`);
     if (tr.enabledBy && P[tr.enabledBy]?.type !== 'boolean') err.push(`tracks[${i}]: enabledBy deve puntare a un boolean`);
     const tipoEl = spec.elements.find((e) => e.id === tr.element)?.type;
     // GSAP applica le trasformazioni agli elementi SVG interni in modo diverso dal CSS del browser: i movimenti vanno sull'<svg>
-    const vettori = {translate: 2, trim: 2, clip: 4, shadow: 4, bgPos: 2, clipCircle: 3, stdDeviation: 2};
-    if (['stdDeviation', 'displaceScale', 'baseFrequency', 'seed'].includes(tr.property) && tipoEl !== 'filter') err.push(`tracks[${i}]: ${tr.property} si applica solo a un elemento filter`);
+    const vettori = {translate: 2, trim: 2, clip: 4, shadow: 4, bgPos: 2, clipCircle: 3, stdDeviation: 2, mask: 5, maskInv: 5};
+    if (['stdDeviation', 'displaceScale', 'baseFrequency', 'seed', 'shift'].includes(tr.property) && tipoEl !== 'filter') err.push(`tracks[${i}]: ${tr.property} si applica solo a un elemento filter`);
     if (['chars', 'counter'].includes(tr.property) && !['text'].includes(tipoEl)) err.push(`tracks[${i}]: ${tr.property} si applica solo a un elemento text`);
     for (const k of tr.keyframes) if (Array.isArray(k.value) && vettori[tr.property] && k.value.length !== vettori[tr.property]) err.push(`tracks[${i}]: ${tr.property} vuole ${vettori[tr.property]} valori`);
     if (tr.property === 'wiggle') for (const k of tr.keyframes) if (Array.isArray(k.value) && ![3, 4].includes(k.value.length)) err.push(`tracks[${i}]: wiggle vuole [ampX px, ampY px, Hz] o [ampX, ampY, Hz, rotazione °]`);
     if (tr.property === 'shadow' && !tr.shadowColor) err.push(`tracks[${i}]: shadow richiede shadowColor`);
-    if (tipoEl === 'path' && !['trim', 'opacity'].includes(tr.property)) err.push(`tracks[${i}]: su un path sono ammessi solo trim e opacity (sposta il movimento sull'elemento svg)`);
+    if (tipoEl === 'path' && !['trim', 'opacity', 'd'].includes(tr.property)) err.push(`tracks[${i}]: su un path sono ammessi solo trim e opacity (sposta il movimento sull'elemento svg)`);
     if (tr.property === 'trim' && tipoEl !== 'path') err.push(`tracks[${i}]: trim si applica solo a elementi path`);
     if (tr.property === 'trim') {
       // il tratteggio riparte a ogni sotto-tracciato: con più "M" i pezzi si disegnerebbero insieme, non in sequenza

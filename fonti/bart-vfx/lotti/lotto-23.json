@@ -1,0 +1,272 @@
+[
+ {
+  "id": "motion-147",
+  "slug": "number-counter-expression",
+  "nome": "Contatore numerico con espressione",
+  "categoria": "testo",
+  "frequenza": 2,
+  "sintesi": "Uno Slider Control pilota l'espressione sul Source Text: i keyframe dello slider (curva a picco) fanno scorrere il numero (da 1 a 50 o da 23 in giù) senza ricostruire il testo.",
+  "capacita": [
+   "counter",
+   "expression-bounce"
+  ],
+  "passi_ae": [
+   "Creare un testo di 50, centrarlo e ingrandirlo",
+   "Aggiungere l'effetto Slider Control",
+   "Alt+clic sullo stopwatch del Source Text e incollare l'espressione dai commenti del video",
+   "Impostare il valore dello slider a 50 con keyframe, selezionare i keyframe ed usare F9 e il Graph Editor per un picco a sinistra",
+   "Sostituire l'ultimo numero con 49 e rimuovere lo Slider Control per la versione finale",
+   "Testo con 23, colore bianco",
+   "Effect > Slider Control, rinominato minutes",
+   "Alt+click sul cronometro di Source Text e incollare la terza espressione dai commenti",
+   "Valore finale 23.01"
+  ],
+  "valori": {
+   "contatore_da": 1,
+   "contatore_a": 50,
+   "minuti_iniziali": 23.01
+  },
+  "fonti": [
+   {
+    "video": "8GgQYioIewc",
+    "minuti": [
+     "0:23",
+     "1:05"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "e8PBPn6G73w",
+    "minuti": [
+     "18:05",
+     "19:31"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-148",
+  "slug": "odometer-number-roll",
+  "nome": "Cifre che scorrono come contachilometri",
+  "categoria": "testo",
+  "frequenza": 2,
+  "sintesi": "Colonna di cifre decrescenti o due cifre sovrapposte scorrono in verticale con curva a campana dentro un contenitore mascherato, come un contatore che cambia.",
+  "capacita": [
+   "counter",
+   "translate",
+   "clip"
+  ],
+  "passi_ae": [
+   "Pre-compose del rettangolo con il testo",
+   "Due cifre parentate con Parent & Link",
+   "Keyframe di Position sulla cifra in movimento, trascinata in basso",
+   "Duplicare il frame, ridurlo in Y e impostarlo come track matte con Mode",
+   "Testo con numero 20, pre-compose chiamato minutes con move all attributes",
+   "Duplicare il livello e cambiare il numero: 19, 18, 17",
+   "Duplicare il testo e impostarlo su minutes, colore grigio",
+   "Null object 01 con i livelli sotto parentati",
+   "Keyframe di Position sul null e curva a picco a sinistra"
+  ],
+  "valori": {
+   "cifra_iniziale": 0,
+   "cifra_finale": 1,
+   "numero_iniziale": 20
+  },
+  "fonti": [
+   {
+    "video": "d1FsMwbLVi4",
+    "minuti": [
+     "16:46",
+     "18:15"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "e8PBPn6G73w",
+    "minuti": [
+     "7:11",
+     "8:34"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-149",
+  "slug": "magnifier-icon",
+  "nome": "Lente d'ingrandimento",
+  "categoria": "ui",
+  "frequenza": 2,
+  "sintesi": "Un cerchio a solo contorno bianco (3-4 px) più un manico con cap rotondo forma la lente; può muoversi con posizione e rotazione e ricevere un breve schiacciamento di scala.",
+  "capacita": [
+   "rotate",
+   "translate",
+   "scale"
+  ],
+  "passi_ae": [
+   "Shape con Shift, fill disattivato, stroke attivato",
+   "Stroke width a 4 px, poi valore più basso (3)",
+   "Colore bianco",
+   "Pen tool per aggiungere il manico e unire i layer",
+   "Line cap impostato su round",
+   "Strumento ellisse senza fill, poi strumento penna per la linea del manico",
+   "Round cap sul layer shape dalla proprieta di forma",
+   "Keyframe di posizione e rotazione, allineati alla espansione della barra; incollare l'espressione in entrambe le proprieta",
+   "Keyframe di scala con S: scalare in giu, poi tornare, copiare il primo keyframe e incollarlo, poi espandere i keyframe e applicare l'espressione"
+  ],
+  "valori": {
+   "stroke_width_iniziale": 4,
+   "stroke_width_finale": 3
+  },
+  "fonti": [
+   {
+    "video": "HDgtlmVBut0",
+    "minuti": [
+     "1:34",
+     "2:18"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "YXOSnWXWo_I",
+    "minuti": [
+     "5:08",
+     "6:52"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-150",
+  "slug": "play-button-pop",
+  "nome": "Pulsante play che pulsa",
+  "categoria": "ui",
+  "frequenza": 2,
+  "sintesi": "Un triangolo bianco di play (stella a 3 punti) compare con movimento verticale, si schiaccia in scala e svanisce, oppure riceve un deep glow con esposizione ridotta.",
+  "capacita": [
+   "scale",
+   "opacity",
+   "glow"
+  ],
+  "passi_ae": [
+   "Creare un triangolo con lo strumento stella (poligono, rotazione 90) oppure usare un pulsante Motion Essence.",
+   "Creare un keyframe di Scale e ridurlo nel momento in cui i livelli compaiono.",
+   "Copiare il primo keyframe e incollarlo più avanti per l'effetto di pressione.",
+   "Aggiungere keyframe di Opacity per la dissolvenza.",
+   "Strumento Star con punti a 3, colore bianco, rotazione -90",
+   "Keyframe di Position per triangolo e testo: il testo sale e il play lo sostituisce",
+   "Effetto Deep Glow (o Glow) sul pulsante play",
+   "Exposure a -2.5 su un livello vicino (il parlato non specifica quale, la verifica visiva serve)"
+  ],
+  "valori": {
+   "punti": 3,
+   "rotazione": -90,
+   "exposure": -2.5
+  },
+  "fonti": [
+   {
+    "video": "PbBBClzQDUE",
+    "minuti": [
+     "4:48",
+     "5:34"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gCE4T6ebYy8",
+    "minuti": [
+     "6:48",
+     "7:52"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-151",
+  "slug": "bezier-modeled-shape",
+  "nome": "Forme modellate con punti Bezier",
+  "categoria": "forma",
+  "frequenza": 2,
+  "sintesi": "Un triangolo o rettangolo arrotondato viene convertito in Bezier e si eliminano o spostano punti e lati per ottenere sagome come la freccia navigatore o il cestino.",
+  "capacita": [
+   "rounded-rect",
+   "mask-shape"
+  ],
+  "passi_ae": [
+   "Creare un triangolo con lo Star Tool tenendo premuto Shift e ridurre i punti a 3",
+   "Impostare la rotazione a 180 e ricentrare il punto di ancoraggio",
+   "Aprire Contents > Polystar 1 e convertire il path in Bezier path",
+   "Eliminare i due punti superiori e spostare il punto inferiore piu' in alto",
+   "Aggiungere l'effetto Round Corners con Radius a 15",
+   "Creare un rounded rectangle, ridurne dimensione e roundness.",
+   "Click destro sul livello, Convert to Bezier Path.",
+   "Eliminare punti e stringere con Ctrl+T e Ctrl+Shift per modellare la sagoma del cestino.",
+   "Duplicare il livello e rinominarlo outside bin: selezionare il punto inferiore e portarlo più in basso, poi spostare i punti laterali verso il centro con G."
+  ],
+  "valori": {
+   "punti_stella": 3,
+   "rotazione": 180,
+   "raggio_angoli": 15
+  },
+  "fonti": [
+   {
+    "video": "8xRhfmUNeRU",
+    "minuti": [
+     "0:46",
+     "2:14"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Pcpr6hhqB_M",
+    "minuti": [
+     "1:05",
+     "1:47"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-152",
+  "slug": "chat-bubble-tail",
+  "nome": "Fumetto con coda",
+  "categoria": "ui",
+  "frequenza": 2,
+  "sintesi": "Un rettangolo arrotondato convertito in Bezier con un punto o un triangolo aggiunto per la coda, nello stesso colore del pulsante.",
+  "capacita": [
+   "rounded-rect",
+   "mask-shape"
+  ],
+  "passi_ae": [
+   "Round Rectangle tool, stroke e fill attivi, colore scelto",
+   "Tasto destro sul percorso, Convert to Bezier Path",
+   "G per lo strumento Pan, crea un punto e allungalo",
+   "Rounded rectangle per il corpo del fumetto, colore dal pulsante",
+   "Penna per il triangolo della coda, stesso colore",
+   "Alt + trascinamento con lo strumento penna per arrotondare gli angoli"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "IsViVfqfEkc",
+    "minuti": [
+     "0:48",
+     "1:13"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gr-znnBnhpk",
+    "minuti": [
+     "4:28",
+     "5:29"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

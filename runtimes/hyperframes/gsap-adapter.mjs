@@ -2,7 +2,7 @@
 // su una timeline in pausa (seek deterministico, come richiede HyperFrames).
 // Gli easing sono funzioni del motore condiviso: GSAP accetta `ease: (t) => ...`, quindi la curva è identica a Remotion.
 // Nei progetti generati questo file sta in lib/ accanto a motionspec.mjs ed easing.mjs (import riscritti dal builder).
-import {risolviSpec, stileBase, trimInCss, statoElemento, statoInCss, clipInCss, ombraInCss, primitiveFiltro, statoFiltro, testoCampionato} from '../shared/motionspec.mjs';
+import {risolviSpec, stileBase, trimInCss, statoElemento, statoInCss, clipInCss, ombraInCss, maskInCss, primitiveFiltro, statoFiltro, testoCampionato} from '../shared/motionspec.mjs';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -65,6 +65,8 @@ export function costruisciDom(R, contenitore) {
 function propsGsap(proprieta, unita, v, tr = {}) {
   switch (proprieta) {
     case 'translateZ': return {z: v};
+    case 'mask': return {maskImage: maskInCss(v, false), webkitMaskImage: maskInCss(v, false)};
+    case 'maskInv': return {maskImage: maskInCss(v, true), webkitMaskImage: maskInCss(v, true)};
     case 'width': return {width: v};
     case 'height': return {height: v};
     case 'radius': return {borderRadius: v};

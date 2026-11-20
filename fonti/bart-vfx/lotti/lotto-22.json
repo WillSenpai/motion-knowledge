@@ -1,0 +1,274 @@
+[
+ {
+  "id": "motion-141",
+  "slug": "led-pixel-griglia",
+  "nome": "Schermo LED a pixel",
+  "categoria": "effetto",
+  "frequenza": 2,
+  "sintesi": "Una griglia di punti sovrapposta all'immagine, anche in tre griglie sfasate verdi, blu e rosse, simula uno schermo LED con split RGB visibile.",
+  "capacita": [
+   "noise-texture",
+   "chromatic-aberration"
+  ],
+  "passi_ae": [
+   "Adjustment layer Effects 1 con effetto Grid: size from Width Slider, larghezza 5.4, border 3.9, griglia invertita, modalità Overlay",
+   "Prima griglia con verde sopra: rosso e blu a zero",
+   "Duplicare la griglia, colore blu (blu a 255, verde a zero): è la griglia 2",
+   "Terza griglia rossa; anchor X della griglia verde a 961, anchor Y della griglia 2 (blu) a 539 per far emergere il rosso",
+   "Curves: un po' di blu nelle alte luci",
+   "Unsharp Mask: amount 25, radius circa 50 per più contrasto",
+   "Nuovo adjustment layer chiamato LED",
+   "Applica il preset LED salvato"
+  ],
+  "valori": {
+   "larghezza_griglia": 5.4,
+   "border": 3.9,
+   "anchor_x_griglia_verde": 961,
+   "anchor_y_griglia_blu": 539,
+   "unsharp_amount": 25,
+   "unsharp_radius": 50
+  },
+  "fonti": [
+   {
+    "video": "63GQXtRq3f4",
+    "minuti": [
+     "2:55",
+     "5:46"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "aa2G0AK_NEI",
+    "minuti": [
+     "8:00",
+     "8:25"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-142",
+  "slug": "find-edges-flash",
+  "nome": "Flash Find Edges",
+  "categoria": "effetto",
+  "frequenza": 2,
+  "sintesi": "Find Edges mescolato all'originale con Blend with Original che scatta a 100% per un fotogramma alterna immagine e contorni in un flash.",
+  "capacita": [
+   "color",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Find Edges sul soggetto",
+   "Keyframe su Blend with the original; un frame dopo 100%",
+   "Copia e incolla dei due keyframe per il flash",
+   "Drop shadow: opacità 100%, distance 0, softness 150",
+   "Find Edges sul layer del soggetto",
+   "Keyframe su Blend with the original, poi un fotogramma dopo valore 100%",
+   "Copia e incolla dei due keyframe per ripetere il flash"
+  ],
+  "valori": {
+   "blend_secondo_keyframe": 100,
+   "drop_shadow_opacita": 100,
+   "drop_shadow_distance": 0,
+   "drop_shadow_softness": 150,
+   "sfasamento_frame": 1
+  },
+  "fonti": [
+   {
+    "video": "579g9MPOkBs",
+    "minuti": [
+     "14:41",
+     "15:54"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Oc9OO2oStQQ",
+    "minuti": [
+     "8:19",
+     "8:39"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-143",
+  "slug": "lancio-esplosione-elementi",
+  "nome": "Elementi lanciati ed esplosione",
+  "categoria": "forma",
+  "frequenza": 2,
+  "sintesi": "Elementi duplicati salgono o partono dal centro in direzioni diverse con posizione e rotazione keyframate a ventaglio e picco a sinistra nel grafico: lancio rapido che poi decelera.",
+  "capacita": [
+   "translate",
+   "rotate",
+   "scale"
+  ],
+  "passi_ae": [
+   "Selezionare i layer, premere P, Shift+clic su R e creare i keyframe",
+   "Spostare avanti i keyframe e trascinare il layer verso il basso al centro",
+   "Ruotare ogni asset separatamente verso l'esterno (tasto W per ruotare), portare i keyframe all'inizio",
+   "Selezionare tutto, Easy Ease, grafico Speed con picco a sinistra",
+   "Duplicare la cartella (Ctrl+D), U per i keyframe, scalare e spostare",
+   "Posizione e rotazione in keyframe, F9 e grafico con picco a sinistra",
+   "Trascinare il punto giallo più a sinistra per un'esplosione più secca"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "pLSaS2GTUtA",
+    "minuti": [
+     "1:05",
+     "1:51"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "qwCMFqPTF88",
+    "minuti": [
+     "3:42",
+     "5:32"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-144",
+  "slug": "text-blink",
+  "nome": "Testo che lampeggia",
+  "categoria": "testo",
+  "frequenza": 2,
+  "sintesi": "L'opacità del testo alterna visibile e nascosto (preset blink) oppure sale con una semplice dissolvenza; in una variante l'ombra ha colore e direzione che cambiano con wiggle.",
+  "capacita": [
+   "opacity",
+   "wiggle",
+   "shadow"
+  ],
+  "passi_ae": [
+   "Aggiungere un'animazione di testo con il preset MB Blink (Motion Boost)",
+   "In alternativa: keyframe di opacità per una dissolvenza in entrata",
+   "Preset testo ME20 'Bling' sul testo (opacità con keyframe in alternativa)",
+   "Drop shadow: opacità 100%, distance 5.5",
+   "Alt+clic sullo Shadow Color: espressione 100, 180",
+   "Alt+clic sulla direzione: wiggle(10, 180)",
+   "Fast Box Blur con blur radius 1"
+  ],
+  "valori": {
+   "drop_shadow_opacita": 100,
+   "drop_shadow_distance": 5.5,
+   "shadow_color_expr": "100, 180",
+   "direction_wiggle": "10, 180",
+   "fast_box_blur_radius": 1
+  },
+  "fonti": [
+   {
+    "video": "3dCImrHBHD0",
+    "minuti": [
+     "6:01",
+     "6:22"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "579g9MPOkBs",
+    "minuti": [
+     "23:59",
+     "25:25"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-145",
+  "slug": "light-sweep-text-cutout",
+  "nome": "Light sweep sul testo in cut out",
+  "categoria": "effetto",
+  "frequenza": 2,
+  "sintesi": "CC Light Sweep con Light Reception su Cut Out lascia trasparente il testo: il riflesso attraversa solo i margini delle lettere.",
+  "capacita": [
+   "gradient",
+   "clip",
+   "glow"
+  ],
+  "passi_ae": [
+   "Digitare i valori 31.1 / PTS, 4.3 / REB, 6.6 / AST con lo Type Tool, con il font Articulate o simile",
+   "Abbassare la dimensione del PTS e impostare lo stile a Regular",
+   "Applicare CC Light Sweep al testo SGA, Light Reception su Cutout, forma Smooth, aumentare Width e Intensity",
+   "Impostare Edge Thickness a 0",
+   "Mettere il testo sotto il Glow e in modalita' Overlay sopra il soggetto",
+   "CC Light Sweep sul layer di testo",
+   "Light Reception su Cut Out",
+   "Edge Thickness a 0",
+   "Sweep intensity aumentata",
+   "Shape su Smooth e larghezza aumentata"
+  ],
+  "valori": {
+   "edge_thickness": 0,
+   "dimensione_font_statistiche": 105
+  },
+  "fonti": [
+   {
+    "video": "8w9MPl3e9lE",
+    "minuti": [
+     "7:07",
+     "8:53"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "HDgtlmVBut0",
+    "minuti": [
+     "5:13",
+     "5:33"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-146",
+  "slug": "line-draw-text-reveal",
+  "nome": "Testo rivelato dalla linea che si disegna",
+  "categoria": "testo",
+  "frequenza": 2,
+  "sintesi": "Una linea con Trim Paths (End da 0 a 100, curva a campana) si disegna e una sua copia, usata come track matte, rivela il testo mentre avanza.",
+  "capacita": [
+   "trim-path",
+   "clip",
+   "translate"
+  ],
+  "passi_ae": [
+   "Add > Trim Paths sulla linea; keyframe di End spostato in avanti e impostato a 0%; seleziona entrambi e applica Easy Ease",
+   "Graph Editor: curva 'mid' (picco al centro)",
+   "Duplica il layer 'line' (F4), in Modes imposta il track matte del testo su 'line 2'",
+   "Scrivere il testo, ricentrare e precomporre",
+   "Con lo strumento penna creare una linea a due punti (Shift per la retta) e aumentare lo spessore del tratto",
+   "Aggiungere Trim Paths alla forma e impostare un keyframe su End, spostarlo in avanti e portare End a 0% all'inizio",
+   "Nei Modes del testo impostare il Track Matte sul livello di linea 'emphasis'"
+  ],
+  "valori": {
+   "trim_paths_end_iniziale_percent": 0
+  },
+  "fonti": [
+   {
+    "video": "ZnvVvjPYshs",
+    "minuti": [
+     "0:59",
+     "1:47"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hkuX84lHDa8",
+    "minuti": [
+     "5:31",
+     "6:38"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

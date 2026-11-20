@@ -1,0 +1,340 @@
+[
+ {
+  "id": "motion-105",
+  "slug": "cerchio-espansione-impatto",
+  "nome": "Cerchio che si espande come impatto",
+  "categoria": "forma",
+  "frequenza": 3,
+  "sintesi": "Un cerchio (nero, bianco o con bordo turbolento) si espande da zero fino a riempire lo schermo con picco di velocità a sinistra, come onda d'urto o flash dopo il click; l'espansione della maschera dà il lampo.",
+  "capacita": [
+   "scale",
+   "mask-shape",
+   "opacity",
+   "displacement"
+  ],
+  "passi_ae": [
+   "Ellipse tool al centro, fill nero, rinominato circle, sotto l'auto",
+   "Keyframe di size da zero, poi scala più grande; aumentare lo stroke width per più impatto",
+   "Selezionare i keyframe, F9 e graph editor con picco a sinistra per l'impatto iniziale",
+   "Track matte su car BG per non uscire dal rettangolo",
+   "Nuovo solido bianco sotto la mappa",
+   "Ellisse come maschera",
+   "Keyframe di Expansion della maschera, partendo da un valore molto piccolo",
+   "Espansione fino a riempire lo schermo",
+   "Ellisse, Inverted, keyframe della Mask Expansion, il cerchio si chiude",
+   "Applica Turbulent Displace (il relatore dice «Turbulent Displays») e aumenta Complexity",
+   "Regola Amount e Size",
+   "Easy ease e picco a sinistra nel graph editor"
+  ],
+  "valori": {
+   "size_iniziale": 0
+  },
+  "fonti": [
+   {
+    "video": "2uqByzETpYU",
+    "minuti": [
+     "4:49",
+     "5:55"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "dxObKpp2_3o",
+    "minuti": [
+     "6:53",
+     "7:38"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ERzbAhSttC4",
+    "minuti": [
+     "0:41",
+     "1:27"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-106",
+  "slug": "directional-blur",
+  "nome": "Sfocatura direzionale per movimento",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "Adjustment layer con Gaussian Blur direzionale (orizzontale e poi verticale, anche scala 117% e direzione keyframata) crea shake o transizioni di sfocatura di due frame tra due scene.",
+  "capacita": [
+   "directional-blur",
+   "scale",
+   "translate"
+  ],
+  "passi_ae": [
+   "Duplicare il layer grid, rinominarlo 'blur', spostarlo di 2 frame a destra",
+   "Eliminare il noise, aggiungere Transform con scala 117",
+   "Directional Blur: blur tra 150 e 160",
+   "Keyframe di Direction a 90 gradi al primo frame, poi un secondo keyframe nel frame successivo",
+   "Nuovo adjustment layer chiamato Blur, tagliato a due frame",
+   "Aggiungere Gaussian Blur, aumentare la sfocatura e impostare su Horizontal",
+   "Adjustment layer con Gaussian Blur, valore aumentato, direzione Horizontal",
+   "Duplicare il layer, impostare Vertical e posizionarlo sopra",
+   "Aumentare i valori per un effetto piu intenso; verificare con motion blur attivo"
+  ],
+  "valori": {
+   "scala_transform": 117,
+   "blur_direzionale": 150,
+   "direzione_gradi": 90,
+   "durata_frame": 2
+  },
+  "fonti": [
+   {
+    "video": "hHrHLDZt5aE",
+    "minuti": [
+     "4:50",
+     "5:32"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "qsFpXYhL15A",
+    "minuti": [
+     "9:18",
+     "9:40"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "yh-qxpzAE7s",
+    "minuti": [
+     "11:05",
+     "11:47"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-107",
+  "slug": "color-grade-caldo",
+  "nome": "Color grade caldo con ombre fredde",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "Lumetri con temperatura calda (circa 60), saturazione ridotta e ombre virate verso blu, rosso o giallo danno un tono vintage o gloomy; la vignetta scurisce i bordi.",
+  "capacita": [
+   "color"
+  ],
+  "passi_ae": [
+   "Livello di regolazione con Lumetri Color",
+   "Temperatura piu calda",
+   "Color wheels: aggiungere un po' di blu alle ombre",
+   "Creare un adjustment layer chiamato color e applicare Lumetri Color.",
+   "In Basic Correction, impostare Temperature a 60 e Saturation a 60.",
+   "In Curves, alzare le alte luci.",
+   "In Color Wheels, spostare le ombre verso il blu per contrastare il caldo.",
+   "Livello di regolazione con CC Vignette, Amount a 235",
+   "Livello di regolazione con Lumetri Color: Basic Correction, saturazione 120, temperatura 10",
+   "Ruote colore: spostare le ombre verso rosso e giallo"
+  ],
+  "valori": {
+   "temperatura": 10,
+   "saturazione": 120,
+   "cc_vignette_amount": 235
+  },
+  "fonti": [
+   {
+    "video": "GlARDZv3ZAI",
+    "minuti": [
+     "6:28",
+     "6:53"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PbBBClzQDUE",
+    "minuti": [
+     "11:58",
+     "12:41"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hkuX84lHDa8",
+    "minuti": [
+     "22:17",
+     "23:20"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-108",
+  "slug": "halftone-retino",
+  "nome": "Retino halftone",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "Halftone (Boris FX, RGB, HD Scale circa 3) su adjustment layer scompone l'immagine in punti stampati; con curves e tritone o ombre blu dà un look grafico e moody.",
+  "capacita": [
+   "color",
+   "noise-texture"
+  ],
+  "passi_ae": [
+   "Adjustment layer Lumetri Color: ombre spostate verso i blu, poi ridotte un poco",
+   "Adjustment layer halftone con BCC Halftone, color scheme su RGB (in alternativa, si può usare solo Lumetri)",
+   "Creare un livello di regolazione e applicare Halftone (plugin Boris FX, opzionale)",
+   "Impostare il colore su RGB e HD Scale a 3",
+   "Creare un livello con Curves e abbassare le ombre",
+   "Creare un livello con Tritone e miscelarlo con l'originale al 50%",
+   "Nuovo livello di regolazione 'halftone'",
+   "Effetto Halftone (Boris FX): Color Scheme su RGB",
+   "HD Scale a 3"
+  ],
+  "valori": {
+   "color_scheme": "RGB",
+   "hd_scale_halftone": 3,
+   "opacita_tritone": 50,
+   "hd_scale": 3
+  },
+  "fonti": [
+   {
+    "video": "490urb9DaxU",
+    "minuti": [
+     "17:14",
+     "17:55"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ACz18GHdbjI",
+    "minuti": [
+     "20:12",
+     "21:59"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "feVFs8OMfmg",
+    "minuti": [
+     "10:28",
+     "10:51"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-109",
+  "slug": "lampeggio-opacita-hold",
+  "nome": "Lampeggio di opacità a scatti",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "L'opacità alterna 0% e 100% ogni uno o due frame con Toggle Hold, oppure in ping-pong con loopOut('pingpong'), per un cursore o una texture che lampeggia netta senza grigi.",
+  "capacita": [
+   "opacity",
+   "expression-bounce"
+  ],
+  "passi_ae": [
+   "keyframe di opacita con 0% a +2 frame, poi 100% a +2 frame",
+   "copiare gli ultimi due keyframe e incollarli a +1 frame",
+   "selezionare tutti i keyframe, clic destro > Toggle Hold Keyframe",
+   "Texture Labs 'Glass 120' sul timeline come sfondo",
+   "Nuovo solid quasi bianco chiamato WhiteBG, ritagliato con il Rectangle tool sulla posizione del soggetto",
+   "Modalità del layer WhiteBG: Overlay",
+   "Opacity: keyframe con T, poi un fotogramma dopo valore 0%; copia e incolla dei due keyframe per ripetere il flicker",
+   "Paper 361 sopra il testo, posizionata a sinistra, modalità Overlay, track matte collegato al WhiteBG e poi al null 'all one'",
+   "Keyframe di Opacity del cursore, portato a 0%",
+   "Alt+click sullo stopwatch, espressione loopOut('pingpong')"
+  ],
+  "valori": {
+   "opacita_on": 100,
+   "opacita_off": 0,
+   "intervallo_frame": 2,
+   "modalita": "Overlay",
+   "opacita_secondo_keyframe": 0,
+   "sfasamento_frame": 1,
+   "opacita_finale": 0
+  },
+  "fonti": [
+   {
+    "video": "OCmevvDMdtg",
+    "minuti": [
+     "2:24",
+     "2:46"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "Oc9OO2oStQQ",
+    "minuti": [
+     "3:14",
+     "3:34"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gr-znnBnhpk",
+    "minuti": [
+     "13:25",
+     "14:05"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-110",
+  "slug": "sfondo-gradiente-radiale",
+  "nome": "Sfondo con gradiente radiale",
+  "categoria": "grafico",
+  "frequenza": 3,
+  "sintesi": "Gradient Ramp radiale con centro al centro del quadro: dal blu chiaro al scuro o dal bianco al nero, a bassa opacità, per dare profondità e far risaltare il soggetto; invertito funge da vignetta.",
+  "capacita": [
+   "gradient",
+   "color"
+  ],
+  "passi_ae": [
+   "New > Solid 'BG' sotto tutti i layer",
+   "Effetto Gradient Ramp; tipo Radial; trascinare il punto al centro",
+   "Scambiare i colori; il bianco diventa un blu scuro",
+   "Creare un solido nero sotto il livello, con gradiente rampa.",
+   "Impostare la rampa su Radial e spostare il punto centrale al centro.",
+   "Scambiare i colori della rampa.",
+   "Allargare il secondo punto del gradiente per estendere la zona chiara.",
+   "Aggiungere sopra una forma rettangolare nera (frame) per completare la vignettatura.",
+   "Solid 'BG' con Gradient Ramp: Radial Ramp, centro al centro del quadro",
+   "Colore di inizio bianco, colore di fine nero; 3D attivato",
+   "Opacità ridotta"
+  ],
+  "valori": {
+   "tipo_gradiente": "Radial",
+   "colore_secondario": "blu scuro",
+   "colore_inizio": "bianco",
+   "colore_fine": "nero"
+  },
+  "fonti": [
+   {
+    "video": "LFlr05B9crM",
+    "minuti": [
+     "1:53",
+     "2:16"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "N4Gvpjj850o",
+    "minuti": [
+     "1:15",
+     "1:36"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "oEPz3vCSvGo",
+    "minuti": [
+     "6:32",
+     "6:53"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

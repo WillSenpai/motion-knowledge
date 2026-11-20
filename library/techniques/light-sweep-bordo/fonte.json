@@ -1,0 +1,93 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 15 video (voce di catalogo «light-sweep-bordo»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "light-sweep-bordo",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 15
+ },
+ "video": [
+  {
+   "id": "-YOQbrIcdKU",
+   "titolo": "Steal that one Animation and Save Hours of Editing | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-YOQbrIcdKU&t=519s",
+   "minuti": [
+    "8:39",
+    "9:42"
+   ]
+  },
+  {
+   "id": "5nX_ru8QBqA",
+   "titolo": "Animation That Works for You Forever | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=5nX_ru8QBqA&t=382s",
+   "minuti": [
+    "6:22",
+    "8:48"
+   ]
+  },
+  {
+   "id": "DTKFn7jA6_4",
+   "titolo": "Your Edits Look Cheap? Let's fix it (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DTKFn7jA6_4&t=128s",
+   "minuti": [
+    "2:08",
+    "2:51"
+   ]
+  },
+  {
+   "id": "EGbdyIUKCgk",
+   "titolo": "Banger Animation Step by Step | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=EGbdyIUKCgk&t=946s",
+   "minuti": [
+    "15:46",
+    "16:35"
+   ]
+  },
+  {
+   "id": "ERzbAhSttC4",
+   "titolo": "This animation opens Iman Gadzhi�s most popular video (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ERzbAhSttC4&t=171s",
+   "minuti": [
+    "2:51",
+    "3:13"
+   ]
+  },
+  {
+   "id": "F9NYRzG1pRs",
+   "titolo": "That UI Animation came out so SMOOTH (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=F9NYRzG1pRs&t=27s",
+   "minuti": [
+    "0:27",
+    "1:10"
+   ]
+  }
+ ],
+ "principio": "Con Sweep Intensity a 0 e Edge Thickness alto (circa 2) la luce illumina solo il contorno di barre, cornici, cerchi o bolle, come un riflesso rim. La direzione ruota nel tempo (espressione time*60 o time*100) o si duplica con +180 gradi per avere il riflesso anche sul lato opposto.",
+ "passi_ae": [
+  "Fill della barra da solid a linear gradient, con tonalità rossastre sui due stop",
+  "Light Sweep: da sharp a smooth, width aumentata, edge thickness 3, sweep intensity 0",
+  "Keyframe di edge thickness a 0 e sul bounce, con il valore iniziale impostato sul frame del rimbalzo",
+  "Motion blur attivo durante la verifica",
+  "Frame: CC Light Sweep, Edge Thickness 2, Shape smooth, larghezza aumentata, colore preso dalla barra",
+  "Barra: Light Reception su Cutout, width aumentato, centro sulla barra",
+  "Bar loading: Edge Thickness 0, Sweep Intensity aumentata, intensità più forte alla fine",
+  "Testo: Edge Thickness 1, Light Reception Cutout, centro nel mezzo del testo, sweep intensity e width aumentati",
+  "Spunta: Track Matte su frame; colore bianco",
+  "Copia del CC Light Sweep incollata sul livello della forma"
+ ],
+ "keywords": [
+  "riflesso",
+  "luce",
+  "sul",
+  "bordo",
+  "contorno",
+  "light",
+  "sweep"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "lotto 1 (20/11/2026): fogli guardati dopo la correzione dell'ordine dei livelli; light-sweep-bordo ha un bordo luminoso poco contrastato"
+}

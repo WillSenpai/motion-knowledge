@@ -1,0 +1,361 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-029",
+ "slug": "sfondo-sfocato-scurito",
+ "name": "Sfondo Sfocato e Scurito",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Lo sfondo viene scurito (Exposure negativa, circa -2) e sfocato (Gaussian Blur 10-50) mentre fa un leggero zoom, per togliere attenzione a ciò che sta dietro e far risaltare il testo in primo piano, che resta nitido e luminoso.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "FOCUS",
+   "label": "Testo in primo piano"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "sine.inOut"
+   ],
+   "label": "Easing"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 30,
+   "label": "Sfocatura dello sfondo (px; Bart 10-50, tipico 30)",
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px"
+  },
+  "scurimento": {
+   "type": "number",
+   "default": 0.75,
+   "label": "Scurimento dello sfondo (0-1; 0,75 equivale a Exposure -2: 1 - 2^-2)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "zoom": {
+   "type": "number",
+   "default": 1.1,
+   "label": "Zoom dello sfondo (1 = nessuno; deve coprire i bordi sfocati)",
+   "min": 1,
+   "max": 1.6,
+   "step": 0.01
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#3a6ea5",
+   "label": "Sfondo: colore A"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#e08a3c",
+   "label": "Sfondo: colore B"
+  },
+  "coloreCard": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Sfondo: colore delle card"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "sfondo",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "sfondoColore",
+   "type": "shape",
+   "parent": "sfondo",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "backgroundImage": {
+     "template": "linear-gradient(135deg, {coloreA} 0%, {coloreB} 100%)"
+    }
+   }
+  },
+  {
+   "id": "cardUno",
+   "type": "shape",
+   "parent": "sfondo",
+   "style": {
+    "position": "absolute",
+    "left": "70px",
+    "top": "170px",
+    "width": "460px",
+    "height": "300px",
+    "borderRadius": "36px",
+    "background": {
+     "param": "coloreCard"
+    },
+    "opacity": 0.85
+   }
+  },
+  {
+   "id": "cardDue",
+   "type": "shape",
+   "parent": "sfondo",
+   "style": {
+    "position": "absolute",
+    "left": "560px",
+    "top": "300px",
+    "width": "440px",
+    "height": "360px",
+    "borderRadius": "36px",
+    "background": {
+     "param": "coloreCard"
+    },
+    "opacity": 0.85
+   }
+  },
+  {
+   "id": "cardTre",
+   "type": "shape",
+   "parent": "sfondo",
+   "style": {
+    "position": "absolute",
+    "left": "90px",
+    "top": "1180px",
+    "width": "520px",
+    "height": "320px",
+    "borderRadius": "36px",
+    "background": {
+     "param": "coloreCard"
+    },
+    "opacity": 0.85
+   }
+  },
+  {
+   "id": "cardQuattro",
+   "type": "shape",
+   "parent": "sfondo",
+   "style": {
+    "position": "absolute",
+    "left": "640px",
+    "top": "1420px",
+    "width": "340px",
+    "height": "300px",
+    "borderRadius": "36px",
+    "background": {
+     "param": "coloreCard"
+    },
+    "opacity": 0.85
+   }
+  },
+  {
+   "id": "scurimento",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": "#000000",
+    "opacity": 0
+   }
+  },
+  {
+   "id": "primoPiano",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "primoPiano",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "sfondo",
+   "property": "blur",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "sfocatura"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "sfondo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "zoom"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scurimento",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scurimento"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Sfondo nitido e luminoso, testo in primo piano.",
+  "final": "Sfondo sfocato, scurito e leggermente ingrandito; testo nitido."
+ },
+ "constraints": [
+  "Exposure è resa con un velo nero di opacità 1 - 2^EV (-2 EV = 0,75); non è una vera esposizione lineare ma il risultato visivo è vicino.",
+  "Lo sfondo (screenshot o wallpaper nel tutorial) è qui un gradiente con card dimostrative; per un contenuto reale sostituire gli elementi nel gruppo «sfondo». Il testo sta in un gruppo a parte, non sfocato.",
+  "Valori di Bart: Exposure -2 (anche -1 e -4 in altri casi), Gaussian Blur 50, 30 o 10-15; il valore finale 9 detto a voce senza proprietà chiara non è modellato. Qui sfocatura 30 e scurimento 0,75 (default stimati).",
+  "sfondoColore ha zIndex -1 (un elemento position:absolute coprirebbe le card dello stesso gruppo)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "sfondo",
+    "property": "blur",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "sfondo",
+    "property": "blur",
+    "equals": 30,
+    "when": {
+     "sfocatura": 30
+    }
+   },
+   {
+    "frame": 0,
+    "element": "scurimento",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "scurimento",
+    "property": "opacity",
+    "equals": 0.75,
+    "when": {
+     "scurimento": 0.75
+    }
+   },
+   {
+    "frame": "end",
+    "element": "sfondo",
+    "property": "scale",
+    "equals": 1.1,
+    "when": {
+     "zoom": 1.1
+    }
+   }
+  ]
+ }
+}

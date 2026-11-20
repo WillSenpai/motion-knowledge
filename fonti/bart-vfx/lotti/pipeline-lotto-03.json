@@ -1,0 +1,158 @@
+[
+ {
+  "slug": "light-sweep-passaggio",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "light-sweep-passaggio",
+    "ssimMinimo": 0.9936,
+    "foglio": "library/techniques/light-sweep-passaggio/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "light-sweep-passaggio--sinistra-destra-verticale",
+    "ssimMinimo": 0.9936,
+    "foglio": "library/techniques/light-sweep-passaggio/previews/sinistra-destra-verticale/foglio.jpg"
+   },
+   {
+    "caso": "light-sweep-passaggio--veloce-expo",
+    "ssimMinimo": 0.9943,
+    "foglio": "library/techniques/light-sweep-passaggio/previews/veloce-expo/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "light-sweep-passaggio",
+   "light-sweep-passaggio--sinistra-destra-verticale",
+   "light-sweep-passaggio--veloce-expo"
+  ]
+ },
+ {
+  "slug": "zoom-scala-controller",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "zoom-scala-controller",
+    "ssimMinimo": 0.9932,
+    "foglio": "library/techniques/zoom-scala-controller/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "zoom-scala-controller--sottile",
+    "ssimMinimo": 0.9938,
+    "foglio": "library/techniques/zoom-scala-controller/previews/sottile/foglio.jpg"
+   },
+   {
+    "caso": "zoom-scala-controller--zoom-out",
+    "ssimMinimo": 0.9943,
+    "foglio": "library/techniques/zoom-scala-controller/previews/zoom-out/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "zoom-scala-controller",
+   "zoom-scala-controller--sottile",
+   "zoom-scala-controller--zoom-out"
+  ]
+ },
+ {
+  "slug": "sfondo-sfocato-scurito",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "sfondo-sfocato-scurito",
+    "ssimMinimo": 0.9954,
+    "foglio": "library/techniques/sfondo-sfocato-scurito/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "sfondo-sfocato-scurito--forte",
+    "ssimMinimo": 0.9956,
+    "foglio": "library/techniques/sfondo-sfocato-scurito/previews/forte/foglio.jpg"
+   },
+   {
+    "caso": "sfondo-sfocato-scurito--leggera",
+    "ssimMinimo": 0.9948,
+    "foglio": "library/techniques/sfondo-sfocato-scurito/previews/leggera/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "sfondo-sfocato-scurito--leggera"
+  ]
+ },
+ {
+  "slug": "pointer-cursor-move",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "pointer-cursor-move",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/pointer-cursor-move/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "pointer-cursor-move--dissolvenza-parziale",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/pointer-cursor-move/previews/dissolvenza-parziale/foglio.jpg"
+   },
+   {
+    "caso": "pointer-cursor-move--ritorno",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/pointer-cursor-move/previews/ritorno/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "tint-ricolorazione",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "tint-ricolorazione",
+    "ssimMinimo": 0.9942,
+    "foglio": "library/techniques/tint-ricolorazione/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "tint-ricolorazione--giallo-inverso",
+    "ssimMinimo": 0.9714,
+    "foglio": "library/techniques/tint-ricolorazione/previews/giallo-inverso/foglio.jpg"
+   },
+   {
+    "caso": "tint-ricolorazione--verde-parziale",
+    "ssimMinimo": 0.9939,
+    "foglio": "library/techniques/tint-ricolorazione/previews/verde-parziale/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "tint-ricolorazione",
+   "tint-ricolorazione--giallo-inverso",
+   "tint-ricolorazione--verde-parziale"
+  ]
+ },
+ {
+  "slug": "lampeggio-esposizione-wiggle",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "lampeggio-esposizione-wiggle",
+    "ssimMinimo": 0.9898,
+    "foglio": "library/techniques/lampeggio-esposizione-wiggle/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "lampeggio-esposizione-wiggle--lento-delicato",
+    "ssimMinimo": 0.9901,
+    "foglio": "library/techniques/lampeggio-esposizione-wiggle/previews/lento-delicato/foglio.jpg"
+   },
+   {
+    "caso": "lampeggio-esposizione-wiggle--veloce-forte",
+    "ssimMinimo": 0.9913,
+    "foglio": "library/techniques/lampeggio-esposizione-wiggle/previews/veloce-forte/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "lampeggio-esposizione-wiggle",
+   "lampeggio-esposizione-wiggle--lento-delicato",
+   "lampeggio-esposizione-wiggle--veloce-forte"
+  ]
+ }
+]

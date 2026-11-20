@@ -1,0 +1,354 @@
+[
+ {
+  "id": "motion-129",
+  "slug": "shockwave-displacement",
+  "nome": "Onda d'urto con displacement map",
+  "categoria": "effetto",
+  "frequenza": 2,
+  "sintesi": "Un cerchio bianco con solo tratto o un grigio sfocato si espande dal centro e fa da mappa di displacement su un adjustment layer: il testo si piega come acqua. Aberrazione cromatica e blur ammorbidiscono il bordo dell'onda, una superficie caustica aggiunge riflessi; sul pulsante simula la pressione.",
+  "capacita": [
+   "displacement",
+   "chromatic-aberration",
+   "blur",
+   "scale"
+  ],
+  "passi_ae": [
+   "Creare un cerchio con Ellipse Tool, disattivare il riempimento e attivare il tratto bianco con larghezza circa 130",
+   "Keyframe della dimensione: partire da 0 e portarla oltre lo schermo, con movimento lineare",
+   "Applicare Fast Box Blur al cerchio per ammorbidirlo",
+   "Creare un solid grigio al 50% come sfondo e un livello di regolazione chiamato effects con l'effetto Displacement Map, con mappa circle + gray BG",
+   "Aggiungere l'effetto CC (detto 'CC class' nel parlato) e aumentare lo Specular in Shading",
+   "Solid grigio al 50 percento di luminosità, precomp 'gray base' con Fast Box Blur",
+   "Duplicato rinominato 'black base', solid nero, disattivato come mappa",
+   "Adjustment layer con Displacement Map; Displacement Map Layer impostato su gray base",
+   "Horizontal o Vertical Displacement da alzare solo se serve più intensità",
+   "Adjustment layer 'chroma/blur' con Quick Chromatic Aberration (plugin gratuito citato), Position a 2, effetto duplicato",
+   "Fast Box Blur su 2 per togliere gli angoli netti",
+   "Track matte del layer impostato su black base"
+  ],
+  "valori": {
+   "larghezza_tratto_cerchio": 130,
+   "colore_sfondo_grigio_percento": 50,
+   "dimensione_iniziale": 0,
+   "blur_radius": 25,
+   "posizione_chromatic_aberration": 2,
+   "fast_box_blur": 2,
+   "wave_height": 0.036,
+   "smoothing": 50,
+   "water_depth": 0.05,
+   "surface_opacity": 0,
+   "light_intensity_scena_scura": 0
+  },
+  "fonti": [
+   {
+    "video": "9LRSmiTwqwY",
+    "minuti": [
+     "2:39",
+     "4:48"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "VUbcW_Y2dKM",
+    "minuti": [
+     "2:31",
+     "3:15"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "VUbcW_Y2dKM",
+    "minuti": [
+     "3:15",
+     "4:02"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "VUbcW_Y2dKM",
+    "minuti": [
+     "4:02",
+     "5:05"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-130",
+  "slug": "shake-transform-espressione",
+  "nome": "Shake con keyframe o espressione sul Transform",
+  "categoria": "camera",
+  "frequenza": 2,
+  "sintesi": "Posizione e rotazione con piccoli valori alternati ogni 2 frame, o un'espressione sul Transform di un adjustment layer, scuotono la scena; il picco in graph editor regola l'intensità e lo shutter angle lo ammorbidisce.",
+  "capacita": [
+   "translate",
+   "rotate",
+   "wiggle"
+  ],
+  "passi_ae": [
+   "Transform con keyframe di Position e Rotation all'inizio",
+   "Dopo 2 frame: Rotation 0.4",
+   "Dopo un altro frame: Position spostata leggermente in basso e a sinistra",
+   "Dopo 2 frame: copia il primo keyframe di posizione",
+   "Dopo 3 frame: Rotation 0",
+   "Alt+click sullo stopwatch del Transform",
+   "Incolla l'espressione dal commento del video (non nel digest)",
+   "Seleziona i keyframe di Position e applica F9 (easy ease)",
+   "Graph editor: sposta la maniglia gialla dell'ultimo keyframe verso sinistra per diminuire l'intensità",
+   "Disattiva composition shutter e imposta Shutter Angle 200",
+   "Adjustment Layer rinominato; Effects & Presets > Transform",
+   "Alt+clic sul cronometro di Position e incollare l'espressione (presa dal commento del video, non trascritta)"
+  ],
+  "valori": {
+   "rotazione": 0.4,
+   "frame_di_intervallo": 2,
+   "shutter_angle": 200,
+   "frame_spostamento_keyframe": 4
+  },
+  "fonti": [
+   {
+    "video": "gyo7An-3XrM",
+    "minuti": [
+     "6:33",
+     "7:16"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gyo7An-3XrM",
+    "minuti": [
+     "7:16",
+     "7:36"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gyo7An-3XrM",
+    "minuti": [
+     "7:36",
+     "8:40"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "qRYWElNNQfc",
+    "minuti": [
+     "1:22",
+     "2:14"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-131",
+  "slug": "vetro-sfocato-backdrop",
+  "nome": "Vetro smerigliato (glass blur)",
+  "categoria": "ui",
+  "frequenza": 2,
+  "sintesi": "Un rettangolo arrotondato semitrasparente (opacità circa 40%, fill chiaro) sopra un adjustment layer con Gaussian Blur (circa 42) sfoca solo ciò che sta dietro; un duplicato grigio chiaro e un'ombra morbida completano l'aspetto da interfaccia software.",
+  "capacita": [
+   "blur",
+   "shadow",
+   "color",
+   "clip"
+  ],
+  "passi_ae": [
+   "Round rectangle con roundness 50 e stroke disattivato, poi duplicato e rinominato window",
+   "Opacità della finestra a 40%",
+   "Drop Shadow: distanza 0, softness 150, opacità 50%",
+   "Livello adjustment (window adjustment) con Gaussian Blur di circa 15-20 per sfocare ciò che sta sotto",
+   "Rounded Rectangle come forma del vetro, con fill colorato e stroke disattivato",
+   "Adjustment layer blur con Gaussian Blur intorno a 42",
+   "Track matte dell'adjustment layer impostato sulla forma del vetro",
+   "Testo dietro il vetro, con il livello rasterizzato",
+   "Scalare il vetro per renderlo più visibile",
+   "Duplicare il livello glass e rinominarlo fill",
+   "Colore grigio più chiaro",
+   "Opacity 20%, poi 35% per un risultato migliore"
+  ],
+  "valori": {
+   "opacita_finestra": 40,
+   "drop_shadow_distanza": 0,
+   "drop_shadow_softness": 150,
+   "drop_shadow_opacita": 50,
+   "gaussian_blur": 42,
+   "opacita_fill": 35
+  },
+  "fonti": [
+   {
+    "video": "-vOouetMTno",
+    "minuti": [
+     "34:06",
+     "35:31"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "F6t0c6EhEUw",
+    "minuti": [
+     "5:21",
+     "6:26"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "F6t0c6EhEUw",
+    "minuti": [
+     "7:32",
+     "7:52"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-132",
+  "slug": "folder-icon",
+  "nome": "Cartella da rettangoli",
+  "categoria": "ui",
+  "frequenza": 2,
+  "sintesi": "Rettangoli arrotondati duplicati e schiacciati formano fogli, fronte e retro (gradiente giallo a due punti); il fronte si modella convertendo in Bezier e abbassando i due punti superiori, con drop shadow a distanza zero.",
+  "capacita": [
+   "rounded-rect",
+   "gradient",
+   "shadow"
+  ],
+  "passi_ae": [
+   "Round Rectangle tool: crea la forma base tenendo Shift, centrala e rinominala Folder BG",
+   "Crea i fogli con un secondo Round Rectangle dentro la prima forma, colore bianco, poi una terza forma grigia",
+   "Ctrl+D sul rettangolo e spostalo in basso; ripeti deselezionando Constrain Proportions e schiaccia in X",
+   "Position in Shape Transform per spostare il foglio a sinistra; Ctrl per regolazioni precise",
+   "Drop Shadow sul foglio lasciando i valori di default",
+   "Clic destro sul Rectangle Path 1 e Convert to Bezier Path",
+   "Elimina i punti in eccesso, poi seleziona i due punti superiori e trascinali in basso con doppio clic",
+   "Attiva i righelli e trascina una guida; con Alt e lo Pen tool allinea i punti alla guida",
+   "Tieni Shift sul punto destro per una linea retta",
+   "Ctrl+R per chiudere il percorso",
+   "Seleziona due punti e Ctrl+T (oppure doppio clic) per spostare la forma più in alto",
+   "Strumento Rounded Rectangle; duplicare il layer in 'front' e 'back'"
+  ],
+  "valori": {
+   "opacita_drop_shadow_pct": 100,
+   "distanza_drop_shadow": 0,
+   "morbidezza_drop_shadow": 150
+  },
+  "fonti": [
+   {
+    "video": "8n2GSK9ZZLk",
+    "minuti": [
+     "0:00",
+     "1:45"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "8n2GSK9ZZLk",
+    "minuti": [
+     "1:45",
+     "3:14"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "jik00NtT4zc",
+    "minuti": [
+     "0:00",
+     "2:14"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-133",
+  "slug": "allineamento-profondita-match",
+  "nome": "Allineamento 3D copiando posizione e scala",
+  "categoria": "3d",
+  "frequenza": 2,
+  "sintesi": "Due elementi che si scambiano (canestro/logo, corde/anello) vengono allineati copiando Position, stessa Z e stessa scala, con piccole correzioni su Y: il passaggio sembra continuo.",
+  "capacita": [
+   "3d",
+   "translate",
+   "scale"
+  ],
+  "passi_ae": [
+   "Basket in 3D sotto il secondo soggetto, poi spostato lontano dalla camera nella vista laterale",
+   "Scala regolata per allinearlo al logo",
+   "Z position più lontana con scala aumentata per più profondità 3D",
+   "Conteggio dei frame sui layer (10, 15, 16) e trim di due layer di un frame per il taglio verso la terza scena",
+   "Attivare 3D sulle corde, copiare Position dal ring e incollarla sulle corde",
+   "Regolare Scale e Y position fino all'allineamento"
+  ],
+  "valori": {
+   "frame_di_taglio": 16
+  },
+  "fonti": [
+   {
+    "video": "5BUKcZuUNP4",
+    "minuti": [
+     "7:50",
+     "8:54"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "TAVb4EzhP1M",
+    "minuti": [
+     "4:03",
+     "4:45"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-134",
+  "slug": "scorrimento-livelli-3d",
+  "nome": "Scorrimento di livelli con gradiente o anchor point",
+  "categoria": "3d",
+  "frequenza": 2,
+  "sintesi": "Un rettangolo con gradiente lineare bianco-blu scorre dall'alto verso il centro in 3D, oppure livelli alternati scorrono in direzioni opposte tramite l'anchor point come un'apertura laterale, con movimento secco al centro e curve morbide ai lati.",
+  "capacita": [
+   "3d",
+   "translate",
+   "gradient",
+   "clip"
+  ],
+  "passi_ae": [
+   "Creare un rettangolo con Fill su Linear Gradient, colore bianco e blu",
+   "Attivare il 3D sul livello VG",
+   "Impostare Rotation Z a 90 gradi e spostarlo in alto",
+   "Creare un keyframe di posizione e spostarlo a sinistra per portarlo al centro",
+   "Applicare Drop Shadow con distanza 0 e softness di circa 100",
+   "aprire Anchor Point e creare keyframe per tutti i valori",
+   "selezionare un layer su due e trascinare a sinistra; l'altro gruppo a destra",
+   "applicare mid graph e regolare i tempi",
+   "duplicare il cam control (U per i keyframe), eliminare l'ultimo keyframe, parent 2 a 3"
+  ],
+  "valori": {
+   "rotazione_z": 90,
+   "softness_drop_shadow": 100,
+   "distanza_drop_shadow": 0
+  },
+  "fonti": [
+   {
+    "video": "8xRhfmUNeRU",
+    "minuti": [
+     "10:03",
+     "11:07"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "LgWP29N54e0",
+    "minuti": [
+     "2:39",
+     "3:26"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

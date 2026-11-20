@@ -1,0 +1,148 @@
+[
+ {
+  "slug": "icons-from-shapes",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "icons-from-shapes",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/icons-from-shapes/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "icons-from-shapes--freccia-sinistra",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/icons-from-shapes/previews/freccia-sinistra/foglio.jpg"
+   },
+   {
+    "caso": "icons-from-shapes--pausa",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/icons-from-shapes/previews/pausa/foglio.jpg"
+   },
+   {
+    "caso": "icons-from-shapes--spunta-azzurra",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/icons-from-shapes/previews/spunta-azzurra/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "glow-flash-esposizione",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "glow-flash-esposizione",
+    "ssimMinimo": 0.9969,
+    "foglio": "library/techniques/glow-flash-esposizione/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "glow-flash-esposizione--raggio-ampio",
+    "ssimMinimo": 0.9967,
+    "foglio": "library/techniques/glow-flash-esposizione/previews/raggio-ampio/foglio.jpg"
+   },
+   {
+    "caso": "glow-flash-esposizione--sale-e-cala-rosso",
+    "ssimMinimo": 0.9971,
+    "foglio": "library/techniques/glow-flash-esposizione/previews/sale-e-cala-rosso/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "contenuto-track-matte-frame",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "contenuto-track-matte-frame",
+    "ssimMinimo": 0.9969,
+    "foglio": "library/techniques/contenuto-track-matte-frame/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "contenuto-track-matte-frame--cerchio",
+    "ssimMinimo": 0.9975,
+    "foglio": "library/techniques/contenuto-track-matte-frame/previews/cerchio/foglio.jpg"
+   },
+   {
+    "caso": "contenuto-track-matte-frame--dal-basso-con-bordo",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/contenuto-track-matte-frame/previews/dal-basso-con-bordo/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "wiggle-posizione-tremolio",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "wiggle-posizione-tremolio",
+    "ssimMinimo": 0.9989,
+    "foglio": "library/techniques/wiggle-posizione-tremolio/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "wiggle-posizione-tremolio--camera-mano",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/wiggle-posizione-tremolio/previews/camera-mano/foglio.jpg"
+   },
+   {
+    "caso": "wiggle-posizione-tremolio--forte",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/wiggle-posizione-tremolio/previews/forte/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "low-frame-rate-stepped-motion",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "low-frame-rate-stepped-motion",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/low-frame-rate-stepped-motion/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "low-frame-rate-stepped-motion--dodici-fps-lineare",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/low-frame-rate-stepped-motion/previews/dodici-fps-lineare/foglio.jpg"
+   },
+   {
+    "caso": "low-frame-rate-stepped-motion--otto-fps",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/low-frame-rate-stepped-motion/previews/otto-fps/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "blur-keyframe-messa-a-fuoco",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "blur-keyframe-messa-a-fuoco",
+    "ssimMinimo": 0.9979,
+    "foglio": "library/techniques/blur-keyframe-messa-a-fuoco/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "blur-keyframe-messa-a-fuoco--forte-60",
+    "ssimMinimo": 0.9979,
+    "foglio": "library/techniques/blur-keyframe-messa-a-fuoco/previews/forte-60/foglio.jpg"
+   },
+   {
+    "caso": "blur-keyframe-messa-a-fuoco--uscita",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 0.9977,
+    "foglio": "library/techniques/blur-keyframe-messa-a-fuoco/previews/uscita/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "blur-keyframe-messa-a-fuoco--uscita"
+  ]
+ }
+]

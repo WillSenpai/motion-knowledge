@@ -1,0 +1,348 @@
+[
+ {
+  "id": "motion-123",
+  "slug": "ring-pulse-loop",
+  "nome": "Anello che si espande e svanisce",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "Un anello o bolla bianca cresce da zero mentre l'opacità cala (100 poi circa 20 o 0) e loopOut lo ripete, come onda d'urto o indicatore live.",
+  "capacita": [
+   "scale",
+   "opacity",
+   "expression-bounce"
+  ],
+  "passi_ae": [
+   "Ellipse tool al centro con Shift; fill disattivato, stroke grande",
+   "Keyframe di Scale a circa 2 secondi, scala aumentata fino a uscire dallo schermo; primo keyframe a 0",
+   "Ellisse piccola, poi una seconda ellisse più piccola, bianca, in basso a sinistra",
+   "Keyframe di Opacity: da 0 a 100 e poi 20",
+   "Alt+click sullo stopwatch di Opacity, espressione loopOut()",
+   "Ellisse con fill blu come dot; duplicare l'ellisse dentro lo stesso layer con stroke e fill disattivato",
+   "Keyframe di scala e opacita sull'anello; cresce e poi la curva a picco a sinistra",
+   "Opacita da 0 a 100%, copiare i keyframe e invertirli nel tempo (Time Reverse Keyframes) per la dissolvenza",
+   "Alt+click sul cronometro della scala e opacita, espressione loopOut() per la ripetizione"
+  ],
+  "valori": {
+   "dimensione_detta": 300,
+   "stroke_detto": 150,
+   "opacita_iniziale": 0,
+   "opacita_intermedia": 100,
+   "opacita_finale": 100
+  },
+  "fonti": [
+   {
+    "video": "VUbcW_Y2dKM",
+    "minuti": [
+     "1:49",
+     "2:31"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "WD1fG3W21Ps",
+    "minuti": [
+     "6:57",
+     "8:25"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "_x-8yElZwkY",
+    "minuti": [
+     "1:03",
+     "2:52"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-124",
+  "slug": "outline-frame-shape",
+  "nome": "Cornice solo contorno",
+  "categoria": "forma",
+  "frequenza": 3,
+  "sintesi": "Un contorno sottile (anche tratteggiato, 5% di opacità o 3D dietro il testo) aggiunge profondità senza competere con il titolo.",
+  "capacita": [
+   "rounded-rect",
+   "opacity",
+   "3d"
+  ],
+  "passi_ae": [
+   "Duplicare il layer 'Shift', metterlo sotto e convertire lo stroke in blu",
+   "Tasto P, allontanare e scalare",
+   "Tasto T: opacita 5%, eventualmente un po' di piu",
+   "Rounded rectangle con stroke attivo e fill disattivato; spessore ridotto",
+   "Layer in 3D, scala aumentata",
+   "Keyframe di opacita sul testo e Easy Ease",
+   "Strumento rettangolo arrotondato; creare la cornice sotto il mento",
+   "Fill e Stroke entrambi attivi, bianchi",
+   "Properties > Fill: opacita 10%",
+   "Stroke > Dashes: premere + e impostare il valore dei trattini a circa 60"
+  ],
+  "valori": {
+   "opacita_contorno": 5,
+   "opacita_riempimento": 10,
+   "trattini_stroke": 60
+  },
+  "fonti": [
+   {
+    "video": "LFlr05B9crM",
+    "minuti": [
+     "3:56",
+     "4:18"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "_X2sGlpk7a4",
+    "minuti": [
+     "3:10",
+     "3:52"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "cxLqNIKZnMU",
+    "minuti": [
+     "0:21",
+     "0:41"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-125",
+  "slug": "feathered-grid-mask",
+  "nome": "Griglia ritagliata da ellisse sfumata",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "Una griglia precomposta è mascherata da un'ellisse con feather alto: le linee restano visibili al centro e sfumano verso i bordi.",
+  "capacita": [
+   "mask-shape",
+   "blur",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Creare un solid Grid con effetto Grid, colore blu",
+   "Impostare Size From su Width Slider, Width a 110 e Border a 2.5",
+   "Posizionare la griglia sotto il Glow e precomporla",
+   "Creare una maschera ellittica sulla precomp e sfumarla con F (Feather) a 180",
+   "Creare un solido, duplicarlo con Ctrl+D e rinominarlo grid",
+   "Applicare l'effetto Grid allo stesso modo, colore nero, Border = 2",
+   "Pre-comporre il livello grid per poter usare la maschera",
+   "Creare una maschera ellittica, poi Feather aumentato e Expansion leggera (tasto F e M per le proprietà)",
+   "Duplicare il background, rinominarlo grid e precomporlo.",
+   "Applicare l'effetto Grid con i valori impostati.",
+   "Creare una maschera ellittica con lo strumento Ellipse e aumentare il Feather con F."
+  ],
+  "valori": {
+   "width_griglia": 110,
+   "border_griglia": 2.5,
+   "feather_maschera": 180,
+   "bordo_griglia": 2
+  },
+  "fonti": [
+   {
+    "video": "8w9MPl3e9lE",
+    "minuti": [
+     "4:10",
+     "5:16"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "blCH-34Y6yo",
+    "minuti": [
+     "1:49",
+     "2:51"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ogPJfbh9W5c",
+    "minuti": [
+     "21:31",
+     "21:51"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-126",
+  "slug": "gradient-background",
+  "nome": "Sfondo a gradiente",
+  "categoria": "forma",
+  "frequenza": 3,
+  "sintesi": "Un gradiente lineare a due-quattro colori su shape layer, una stella a otto punte che ruota o una forma fluida allungata, con blur leggero e bordi sfumati, dà una base morbida.",
+  "capacita": [
+   "gradient",
+   "rotate",
+   "blur"
+  ],
+  "passi_ae": [
+   "Shape layer con gradiente lineare",
+   "Click nel gradiente per aggiungere uno stop",
+   "Stop: bianco, poi arancio al centro, poi viola-blu all'ultimo stop",
+   "Trascinare i punti del gradiente per impostare la rampa dall'alto verso il basso",
+   "Star tool, tipo stella, 8 punti, raggi interno ed esterno ridotti",
+   "Fill da solid a linear gradient con quattro stop su colori chiari",
+   "Rinominare BG, poi R per la rotazione e Alt+clic sullo stopwatch con espressione \"time * 20\"",
+   "Fast Box Blur con radius 15",
+   "Wave Warp: wave type Uncircle, altezza 200, larghezza 200, direzione 0, wave speed 0",
+   "Strumento forma per disegnare una forma che scende verso il basso",
+   "Riempimento su Linear Gradient, colori ripresi da un intro precedente",
+   "Spostare i punti del gradiente per sfumare la parte centrale"
+  ],
+  "valori": {
+   "numero_colori": 3,
+   "punte": 8,
+   "espressione_rotazione": "time * 20",
+   "fast_box_blur_radius": 15,
+   "wave_altezza": 200,
+   "wave_larghezza": 200,
+   "wave_direzione": 0,
+   "wave_velocita": 0
+  },
+  "fonti": [
+   {
+    "video": "-vOouetMTno",
+    "minuti": [
+     "1:08",
+     "2:22"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "201iywIy74c",
+    "minuti": [
+     "11:06",
+     "12:53"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "4BqeKvrP-N8",
+    "minuti": [
+     "1:34",
+     "2:45"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-127",
+  "slug": "zoom-distort-shake-transition",
+  "nome": "Zoom, distorsione e shake di transizione",
+  "categoria": "transizione",
+  "frequenza": 3,
+  "sintesi": "Per 1-3 frame un adjustment layer scala la scena (circa 115%) con wave warp o glitch, eventualmente limitato da una maschera a striscia e con wiggle sulla posizione per l'impatto: scatto di cambio scena molto secco.",
+  "capacita": [
+   "scale",
+   "shake",
+   "displacement",
+   "wiggle",
+   "glow"
+  ],
+  "passi_ae": [
+   "Creare un adjustment layer.",
+   "Applicare il plugin BCC con l'effetto glitch (il video cita 'cross glitch obsolete') e regolarne i parametri fino al punto giusto.",
+   "Adjustment layer 'zoom' con Transform: scala aumentata",
+   "Rettangolo mascherato su una parte del layer, trim a circa 3 frame (o 2)",
+   "Adjustment layer 'shake' di pochi frame: Transform scala aumentata; Position con espressione wiggle(15,10)",
+   "Posizione del soggetto 2 con wiggle(1,10) per un leggero movimento",
+   "Nuovo adjustment layer, trim a 1 frame, Ctrl+D e spostato di 1 frame",
+   "Effects > Transform: scala 115",
+   "Wave Warp (detto 'wave orb'): direzione 0 gradi"
+  ],
+  "valori": {
+   "durata_frame_zoom": 3,
+   "wiggle_shake": "15,10",
+   "wiggle_soggetto_2": "1,10",
+   "scala_transform": 115,
+   "direzione_wave_warp_gradi": 0
+  },
+  "fonti": [
+   {
+    "video": "N4PYgoJudbk",
+    "minuti": [
+     "11:03",
+     "11:26"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Oc9OO2oStQQ",
+    "minuti": [
+     "26:42",
+     "29:30"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hHrHLDZt5aE",
+    "minuti": [
+     "1:26",
+     "1:52"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-128",
+  "slug": "match-cut-text-swap",
+  "nome": "Match cut e cambio testo nascosto dal movimento",
+  "categoria": "transizione",
+  "frequenza": 3,
+  "sintesi": "Due soggetti o parole sono allineati nella stessa posizione e con movimento nella stessa direzione: il taglio avviene quando combaciano (es. il numero della maglia) o a circa 23 frame sul movimento, così il cambio sembra un unico movimento; il soggetto uscente può essere tagliato e spostato lateralmente come ponte.",
+  "capacita": [
+   "translate",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Secondo soggetto: T per abbassare l'opacità, 3D attivato, position copiata dal primo soggetto",
+   "Vista custom 1 per verificare che le Z siano uguali; poi scala e rotazione Z per far combaciare il numero",
+   "Riportare l'opacità al 100% e trim del primo soggetto insieme al logo",
+   "Tagliare il layer quando scompare",
+   "Ricentrare e spostare a sinistra con X",
+   "Allontanare con Z",
+   "Duplicare il null di controllo, keyframe, parent 3 a 4",
+   "Duplicare le parole con Ctrl+C e Ctrl+V sopra, cambiare il testo e posizionarlo al centro",
+   "Keyframe di posizione su entrambe, avanzare di 23 fotogrammi e spostare la nuova parola in direzione uguale",
+   "Selezionare i keyframe, F9, Graph Editor e spingere la curva a sinistra"
+  ],
+  "valori": {
+   "frame_entrata": 23
+  },
+  "fonti": [
+   {
+    "video": "5BUKcZuUNP4",
+    "minuti": [
+     "4:37",
+     "5:41"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "DzSmyKPqCa0",
+    "minuti": [
+     "4:27",
+     "5:31"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "I3nEgsPc0mQ",
+    "minuti": [
+     "10:25",
+     "11:13"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

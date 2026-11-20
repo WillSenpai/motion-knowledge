@@ -1,0 +1,92 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 12 video (voce di catalogo «click-press-scale»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "click-press-scale",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 12
+ },
+ "video": [
+  {
+   "id": "-YOQbrIcdKU",
+   "titolo": "Steal that one Animation and Save Hours of Editing | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-YOQbrIcdKU&t=431s",
+   "minuti": [
+    "7:11",
+    "7:57"
+   ]
+  },
+  {
+   "id": "-vOouetMTno",
+   "titolo": "How to make Viral SAAS Editing Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-vOouetMTno&t=762s",
+   "minuti": [
+    "12:42",
+    "25:34"
+   ]
+  },
+  {
+   "id": "6NzEuOXCS10",
+   "titolo": "Your Edits Look CHEAP? Watch This | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=6NzEuOXCS10&t=1020s",
+   "minuti": [
+    "17:00",
+    "18:47"
+   ]
+  },
+  {
+   "id": "BDXRuLqf1dk",
+   "titolo": "Make Animated PC Menu (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BDXRuLqf1dk&t=298s",
+   "minuti": [
+    "4:58",
+    "5:41"
+   ]
+  },
+  {
+   "id": "EGbdyIUKCgk",
+   "titolo": "Banger Animation Step by Step | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=EGbdyIUKCgk&t=449s",
+   "minuti": [
+    "7:29",
+    "7:53"
+   ]
+  },
+  {
+   "id": "PInsfrmov2s",
+   "titolo": "Steal that Interactive UI Animation! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PInsfrmov2s&t=414s",
+   "minuti": [
+    "6:54",
+    "7:15"
+   ]
+  }
+ ],
+ "principio": "Il cursore o il pulsante scende a scala 80-96% per 2-3 frame e risale (keyframe copiato), con easing; gli elementi collegati (cornice, tasto, selezione) rispondono nello stesso istante.",
+ "passi_ae": [
+  "Keyframe di scala sul pointer nel momento della presa",
+  "Secondo keyframe: scala a 80",
+  "Selezionare i due keyframe, copiarli e incollarli più avanti, poi Keyframe Assistant > Time Reverse Keyframes",
+  "Rendere il movimento più netto accorciando i tempi",
+  "Round rectangle con stroke blu e roundness regolato, poi converti in Bezier path",
+  "Freccia: due triangoli aperti (Shape > Mask path > deseleziona closed), duplicati con Ctrl+D e ruotati di 180 gradi",
+  "Anchor point della freccia spostato di 5 e -5",
+  "Hover: keyframe di fill color da colore base a colore hover e scala a 109",
+  "Clic (circa 24:28): keyframe di scala ridotta sul pulsante e sul cursore, più cambio colore con un colore intermedio, poi easy ease",
+  "Disegnare un rettangolo arrotondato con lo Round Rectangle Tool, riempirlo con il colore indicato e rinominarlo selection, posizionandolo sotto l'artista"
+ ],
+ "keywords": [
+  "pressione",
+  "del",
+  "click",
+  "con",
+  "scala",
+  "press",
+  "scale"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

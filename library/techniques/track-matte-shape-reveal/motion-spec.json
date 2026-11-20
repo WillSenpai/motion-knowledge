@@ -1,0 +1,437 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-050",
+ "slug": "track-matte-shape-reveal",
+ "name": "Rivelazione con track matte a forma",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Un rettangolo arrotondato fa da track matte per logo, banner o immagine: il contenuto si vede solo nella sagoma, che si apre da una larghezza minima. In modalità «copri» (matte invertito) una copertura arrotondata scorre via e rivela il contenuto.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LOGO",
+   "label": "Testo del contenuto"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "modo": {
+   "type": "enum",
+   "options": [
+    "apri",
+    "copri"
+   ],
+   "default": "apri",
+   "label": "Modo: apri = la sagoma si allarga; copri = la copertura scorre via (matte invertito)"
+  },
+  "direzione": {
+   "type": "enum",
+   "options": [
+    "right",
+    "left",
+    "up",
+    "down"
+   ],
+   "default": "right",
+   "label": "Direzione in cui scorre la copertura (modo copri)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ],
+   "label": "Easing"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 705,
+   "min": 100,
+   "max": 1040,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 920,
+   "min": 100,
+   "max": 1800,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza (px)"
+  },
+  "xIniziale": {
+   "type": "number",
+   "default": 50,
+   "min": 0,
+   "max": 700,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza iniziale (px, modo apri)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 90,
+   "min": 0,
+   "max": 460,
+   "step": 1,
+   "unit": "px",
+   "label": "Angoli arrotondati (px)"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 1000,
+   "min": 200,
+   "max": 1500,
+   "step": 10,
+   "unit": "px",
+   "label": "Corsa della copertura (px, modo copri)"
+  },
+  "spessoreBordo": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 20,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore del bordo (px)"
+  },
+  "coloreBordo": {
+   "type": "color",
+   "default": "#c8c4d0",
+   "label": "Colore del bordo"
+  },
+  "coloreContenuto": {
+   "type": "color",
+   "default": "#2a2540",
+   "label": "Colore del contenuto"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo (e colore della copertura)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "sagoma",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "relative",
+    "width": {
+     "param": "xIniziale",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "overflow": "hidden",
+    "isolation": "isolate",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "contenuto",
+   "type": "shape",
+   "parent": "sagoma",
+   "style": {
+    "position": "relative",
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": "100%",
+    "flexShrink": 0,
+    "background": {
+     "param": "coloreContenuto"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "contenuto",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "bordo",
+   "type": "shape",
+   "parent": "sagoma",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "boxSizing": "border-box",
+    "border": {
+     "template": "{spessoreBordo|px} solid {coloreBordo}"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "zIndex": 2
+   }
+  },
+  {
+   "id": "copertura",
+   "type": "shape",
+   "parent": "sagoma",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "background"
+    },
+    "zIndex": 3
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "sagoma",
+   "property": "width",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "modo",
+      "map": {
+       "apri": {
+        "param": "xIniziale"
+       },
+       "copri": {
+        "param": "larghezza"
+       }
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "larghezza"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "sagoma",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.2,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "copertura",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "modo",
+      "map": {
+       "apri": 0,
+       "copri": 1
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "apri": 0,
+       "copri": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "element": "copertura",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "distanza",
+      "scale": -1,
+      "direction": "direzione"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Sagoma invisibile (opacità 0); in modo apri sottile, in modo copri coperta dalla copertura.",
+  "final": "Sagoma arrotondata a piena larghezza con il contenuto interamente visibile."
+ },
+ "constraints": [
+  "Il track matte è la sagoma stessa: un div arrotondato con overflow hidden che ritaglia il contenuto (come in contenuto-track-matte-frame). Un matte a forma libera non è disponibile.",
+  "Il matte invertito di After Effects non esiste: in modo «copri» una copertura arrotondata dello stesso colore dello sfondo scorre via e rivela il contenuto. Funziona solo se lo sfondo è un colore pieno (parametro background, usato anche per la copertura). La copertura è clippata dalla sagoma.",
+  "Il contenuto ha larghezza fissa e resta centrato mentre la sagoma si apre (stessa impressione della dimensione X animata dal centro).",
+  "Valori di Bart: dimensioni 705×920, bordo (stroke) 1 px grigio chiaro, larghezza iniziale 50, opacità iniziale 0. Stimati: raggio 90 (Bart «ridurre la roundness» per lo stile Stripe), corsa della copertura 1000, colori, testo, durata e easing.",
+  "Non modellati: il logo che si muove nell'angolo (secondo movimento), la scala X iniziale 0, il track matte di un livello immagine reale (qui testo su fondo pieno)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "sagoma",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "sagoma",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "sagoma",
+    "property": "width",
+    "equals": 50,
+    "when": {
+     "modo": "apri",
+     "xIniziale": 50
+    }
+   },
+   {
+    "frame": "end",
+    "element": "sagoma",
+    "property": "width",
+    "equals": 705,
+    "when": {
+     "larghezza": 705
+    }
+   },
+   {
+    "frame": 0,
+    "element": "copertura",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "modo": "apri"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "copertura",
+    "property": "translate",
+    "equals": [
+     1000,
+     0
+    ],
+    "when": {
+     "modo": "apri",
+     "direzione": "right",
+     "distanza": 1000
+    }
+   }
+  ]
+ }
+}

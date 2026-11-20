@@ -1,0 +1,481 @@
+[
+ {
+  "id": "motion-012",
+  "slug": "camera-shake-wiggle-poi",
+  "nome": "Shake di camera con wiggle sul Point of Interest",
+  "categoria": "camera",
+  "frequenza": 34,
+  "sintesi": "Alt+clic sullo stopwatch del Point of Interest della camera two-node con un'espressione wiggle a bassa ampiezza (tipicamente wiggle(1,8)-(1.5,20), sporadicamente (0.2,20) o (3,10)): tremolio da camera a mano, più evidente quando la camera si ferma; con motion blur sembra fisico.",
+  "capacita": [
+   "camera",
+   "wiggle",
+   "noise-texture"
+  ],
+  "passi_ae": [
+   "Camera > Transform, Alt+clic sullo stopwatch del point of interest",
+   "Espressione wiggle(1, 12)",
+   "Alt+click sullo stopwatch di Point of Interest della camera",
+   "Espressione: wiggle(2,20)",
+   "Porta i valori a wiggle(3,25) per un effetto più visibile",
+   "Camera > Transform: stopwatch del point of interest",
+   "Ampiezza aumentata a 115, poiché 12 risultava troppo debole",
+   "Alt+clic sul point of interest della camera",
+   "Espressione wiggle(1.5, 20)",
+   "Cambio di risoluzione per rendere il lavoro più gestibile (dettato solo change the resolution, senza valore)",
+   "Alt+clic sullo stopwatch del Point of Interest della camera",
+   "Scrivere l'espressione wiggle(0.2, 20)"
+  ],
+  "valori": {
+   "wiggle_1": 1,
+   "wiggle_2": 12,
+   "wiggle_primo_argomento_iniziale": 2,
+   "wiggle_secondo_argomento_iniziale": 20,
+   "wiggle_primo_argomento_finale": 3,
+   "wiggle_secondo_argomento_finale": 25,
+   "wiggle_frequenza": 1.5,
+   "wiggle_ampiezza_iniziale": 12,
+   "wiggle_ampiezza_finale": 10,
+   "wiggle_ampiezza": 20,
+   "wiggle_ampiezza_alternativa": 30,
+   "wiggle_point_of_interest": "1.2,15",
+   "wiggle": "1,10",
+   "wiggle_iniziale": "1, 10",
+   "wiggle_finale": "1.5, 15",
+   "wiggle_primo_argomento": 1,
+   "wiggle_secondo_argomento": 8,
+   "parametri_wiggle": "1,15",
+   "wiggle_frequenza_provato": 3,
+   "wiggle_ampiezza_provato": 10,
+   "valore_wiggle": 1.2,
+   "camera_wiggle_frequenza": 2,
+   "camera_wiggle_ampiezza": 20,
+   "exposure_wiggle_frequenza": 12,
+   "exposure_wiggle_ampiezza": 0.4
+  },
+  "fonti": [
+   {
+    "video": "2uqByzETpYU",
+    "minuti": [
+     "15:26",
+     "15:47"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "49Mta68ZNH0",
+    "minuti": [
+     "7:27",
+     "8:11"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "4Bv00LnTXQ4",
+    "minuti": [
+     "14:22",
+     "14:45"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "7AlUAz5cuBE",
+    "minuti": [
+     "4:42",
+     "5:03"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-013",
+  "slug": "drop-shadow-morbida",
+  "nome": "Drop shadow morbida di separazione",
+  "categoria": "effetto",
+  "frequenza": 27,
+  "sintesi": "Ombra con distanza 0 (o molto bassa), softness alta (100-250) e opacità variabile (15-100%) che crea un alone discreto attorno a testo, bottoni, cornici o soggetti, staccandoli dallo sfondo senza bordo netto. Si può duplicare per rinforzarla o applicarla sopra il glow per non esserne influenzata.",
+  "capacita": [
+   "shadow",
+   "blur"
+  ],
+  "passi_ae": [
+   "Drop Shadow sul frame: opacity 15%, distance 0, softness 250",
+   "Effetto copiato e incollato sul cuore in alto",
+   "Solido di sfondo (BG) in fondo alla composizione con il colore esadecimale",
+   "Drop Shadow sul livello del personaggio, distanza 100, softness 150",
+   "Opacità leggermente aumentata",
+   "Applicare l'effetto Drop Shadow al livello del bottone",
+   "Impostare Opacity dell'ombra a 20%",
+   "Impostare Distance a 0",
+   "Impostare Softness a 150 (per il logo a 250 per un'ombra piu' diffusa)",
+   "Copiare l'effetto e incollarlo sulle immagini e sul badge per uniformare la separazione",
+   "Drop Shadow applicato alla forma",
+   "Opacità 30%"
+  ],
+  "valori": {
+   "opacita": 100,
+   "distance": 0,
+   "softness": 100,
+   "distanza": 0,
+   "opacita_ombra": 20,
+   "softness_logo": 250,
+   "opacita_percentuale": 35,
+   "morbidezza": 100,
+   "opacita_pct": 20,
+   "softness_min": 150,
+   "softness_max": 200,
+   "direzione_gradi": 180,
+   "opacita_ombra_percent": 20,
+   "distanza_ombra": 0,
+   "morbidezza_ombra": 170,
+   "drop_shadow_distanza": 9,
+   "opacita_finale_pct": 80,
+   "opacita_ombra_pct": 50
+  },
+  "fonti": [
+   {
+    "video": "2qYGJ_xTGiQ",
+    "minuti": [
+     "17:07",
+     "17:34"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "3yMu6A5u4Kc",
+    "minuti": [
+     "10:20",
+     "10:41"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "6NzEuOXCS10",
+    "minuti": [
+     "14:47",
+     "15:08"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "8FdBtDnKlkg",
+    "minuti": [
+     "0:30",
+     "0:30"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-014",
+  "slug": "posterize-time-scatti",
+  "nome": "Posterize Time: movimento a scatti",
+  "categoria": "effetto",
+  "frequenza": 20,
+  "sintesi": "Un adjustment layer con Posterize Time a 12-19 fps (tipico 16) o una comp a 15 fps riduce i fotogrammi distinti: movimento a scatti stile cartone, documentario o stop-motion; con motion blur e shutter alto resta leggibile. Valore più basso, scatto più marcato.",
+  "capacita": [
+   "posterize"
+  ],
+  "passi_ae": [
+   "Nuovo adjustment layer con effetto Posterize Time",
+   "Abbassa il valore a 16",
+   "Nuova composizione 1920x1080, frame rate 15, durata 7 secondi",
+   "Adjustment layer 'my favorite effect' con Posterize Time a 16",
+   "Creare un livello di regolazione chiamato posterize time con effetto Posterize Time",
+   "Impostare Frame Rate a 16",
+   "Creare un livello di regolazione chiamato color con effetto Lumetri Color",
+   "Nelle ruote colore aggiungere un po' di blu alle ombre e scurire l'immagine",
+   "Aggiungere Posterize Time e impostarlo a 18 (o il valore desiderato)",
+   "Nel pannello Progetto portare la profondita' colore a 32 bpc per ridurre il color banding",
+   "Verificare il risultato ed eventualmente eliminare il posterize sul livello dello stroke per un effetto piu' incisivo",
+   "Creare un livello di regolazione e applicare Posterize Time in cima allo stack"
+  ],
+  "valori": {
+   "posterize_time_frame_rate": 16,
+   "larghezza": 1920,
+   "altezza": 1080,
+   "frame_rate": 15,
+   "durata_secondi": 10,
+   "posterize_time": 16,
+   "posterize_time_fps": 17,
+   "profondita_colore_bpc": 32,
+   "posterize_time_iniziale": 14,
+   "posterize_time_finale": 12,
+   "alternativa_piu_forte": 11,
+   "shutter_angle": 200,
+   "shutter_phase": -100,
+   "posterize_time_provato": 16,
+   "posterized_time_fps": 18,
+   "range_min": 12,
+   "range_max": 19,
+   "esempio": 12,
+   "esempio_alternativo": 16
+  },
+  "fonti": [
+   {
+    "video": "49Mta68ZNH0",
+    "minuti": [
+     "8:33",
+     "8:53"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "579g9MPOkBs",
+    "minuti": [
+     "1:15",
+     "1:36"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "5nX_ru8QBqA",
+    "minuti": [
+     "10:12",
+     "10:34"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "7uu3rbpD2vM",
+    "minuti": [
+     "9:25",
+     "9:49"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-015",
+  "slug": "shake-wiggle-posizione",
+  "nome": "Shake con wiggle sulla posizione (adjustment layer o null)",
+  "categoria": "effetto",
+  "frequenza": 19,
+  "sintesi": "Un adjustment layer con Transform scalato al 105-110% (per evitare bordi neri) o un controller/null riceve wiggle sulla posizione (wiggle(1,8) circa): l'intera scena sotto trema come una ripresa a mano, senza camera vera. Con motion blur il tremolio è più realistico.",
+  "capacita": [
+   "wiggle",
+   "translate",
+   "scale",
+   "blur"
+  ],
+  "passi_ae": [
+   "Creare un livello di regolazione chiamato wiggle con effetto Transform",
+   "Impostare Scale a 105",
+   "Alt+clic sullo stopwatch della Position e scrivere wiggle(1.3, 17)",
+   "Precomporre tutti i livelli in una composizione animation",
+   "Nuovo adjustment layer rinominato 'shake', con effetto Transform",
+   "Alt+click sullo stopwatch di Position, espressione wiggle con parametri 1,15",
+   "Scala: keyframe con U e zoom in",
+   "F9 sui keyframe, picco trascinato a sinistra",
+   "Motion Blur attivo su tutti i livelli",
+   "Nuovo Adjustment Layer > Effect & Presets > Transform",
+   "Alt+clic sul cronometro di Position e scrivere wiggle con i due valori (il primo intensita, il secondo estensione)",
+   "Scala del layer a 110 per evitare i bordi neri"
+  ],
+  "valori": {
+   "scala_transform": 105,
+   "wiggle_frequenza": 1,
+   "wiggle_ampiezza": 8,
+   "parametri_wiggle": "1.3,15",
+   "wiggle_position": "2,20",
+   "wiggle_position_scala": 110,
+   "wiggle_point_of_interest": "1.5,20",
+   "scala": 105,
+   "scala_percentuale": 110,
+   "wiggle": "1,10",
+   "frequenza_wiggle": 0.7,
+   "ampiezza_wiggle": 10,
+   "shutter_angle": 80,
+   "shutter_phase": -40,
+   "wiggle_ampiezza_prova": 12,
+   "wiggle_ampiezza_finale": 8,
+   "rotazione_secondo_valore": 0.3,
+   "wiggle_primo_argomento": 0.7,
+   "wiggle_secondo_argomento": 8
+  },
+  "fonti": [
+   {
+    "video": "7uu3rbpD2vM",
+    "minuti": [
+     "7:35",
+     "7:57"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "8FdBtDnKlkg",
+    "minuti": [
+     "3:04",
+     "3:52"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ADv2S5wsB54",
+    "minuti": [
+     "3:02",
+     "4:54"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "CXzx8RVqHZQ",
+    "minuti": [
+     "2:13",
+     "2:36"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-016",
+  "slug": "light-sweep-bordo",
+  "nome": "Riflesso di luce sul bordo / contorno",
+  "categoria": "effetto",
+  "frequenza": 15,
+  "sintesi": "Con Sweep Intensity a 0 e Edge Thickness alto (circa 2) la luce illumina solo il contorno di barre, cornici, cerchi o bolle, come un riflesso rim. La direzione ruota nel tempo (espressione time*60 o time*100) o si duplica con +180 gradi per avere il riflesso anche sul lato opposto.",
+  "capacita": [
+   "gradient",
+   "clip",
+   "translate",
+   "glow"
+  ],
+  "passi_ae": [
+   "Fill della barra da solid a linear gradient, con tonalità rossastre sui due stop",
+   "Light Sweep: da sharp a smooth, width aumentata, edge thickness 3, sweep intensity 0",
+   "Keyframe di edge thickness a 0 e sul bounce, con il valore iniziale impostato sul frame del rimbalzo",
+   "Motion blur attivo durante la verifica",
+   "Frame: CC Light Sweep, Edge Thickness 2, Shape smooth, larghezza aumentata, colore preso dalla barra",
+   "Barra: Light Reception su Cutout, width aumentato, centro sulla barra",
+   "Bar loading: Edge Thickness 0, Sweep Intensity aumentata, intensità più forte alla fine",
+   "Testo: Edge Thickness 1, Light Reception Cutout, centro nel mezzo del testo, sweep intensity e width aumentati",
+   "Spunta: Track Matte su frame; colore bianco",
+   "Copia del CC Light Sweep incollata sul livello della forma",
+   "Sweep Intensity diminuito; Edge Thickness aumentato",
+   "Velocità diversa dal testo, con i keyframe regolati"
+  ],
+  "valori": {
+   "edge_thickness": 3,
+   "sweep_intensity": 0,
+   "edge_thickness_frame": 2,
+   "edge_thickness_bar_loading": 0,
+   "edge_thickness_testo": 1,
+   "light_reception": "cutout",
+   "shape": "Smooth",
+   "opacita": 20,
+   "direzioni": "0, 90, 180, 270",
+   "sweep_intensity_iniziale": 0,
+   "colore": "arancione",
+   "direction_espressione": "time*60",
+   "direzione_offset": 180,
+   "stroke_width": 5,
+   "direzione_espressione": "time*100",
+   "edge_thickness_finale": 0,
+   "modalita_light_sweep": "Smooth",
+   "stroke": 1.2
+  },
+  "fonti": [
+   {
+    "video": "-YOQbrIcdKU",
+    "minuti": [
+     "8:39",
+     "9:42"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "5nX_ru8QBqA",
+    "minuti": [
+     "6:22",
+     "8:48"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "DTKFn7jA6_4",
+    "minuti": [
+     "2:08",
+     "2:51"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "EGbdyIUKCgk",
+    "minuti": [
+     "15:46",
+     "16:35"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-017",
+  "slug": "color-grade-ombre-blu",
+  "nome": "Color grade con ombre blu e curva a S",
+  "categoria": "effetto",
+  "frequenza": 15,
+  "sintesi": "Adjustment layer Lumetri: ombre spinte verso il blu (leggero è più pulito), curva a S per contrasto, alte luci e saturazione regolate; tono freddo e cinematografico che unifica elementi animati e scena.",
+  "capacita": [
+   "color",
+   "gradient"
+  ],
+  "passi_ae": [
+   "Adjustment layer rinominato, con Lumetri Color",
+   "Curves: S-curve leggera per il contrasto",
+   "Esposizione alzata, ombre alzate",
+   "Color wheels: un po' di blu",
+   "Adjustment layer chiamato color, con Lumetri Color",
+   "Color wheels: ombre spostate verso i blu",
+   "Curves: S-curve leggera",
+   "Adjustment layer chiamato color: colore spostato verso il blu",
+   "Curves: S-curve leggera, alte luci alzate, ombre abbassate",
+   "Basic correction: saturazione ridotta",
+   "Applicare Lumetri Color al soggetto",
+   "Nelle Color Wheels spingere le ombre verso il blu, senza esagerare"
+  ],
+  "valori": {
+   "saturazione": 95,
+   "highlights": 25,
+   "temperatura": -16,
+   "esposizione": 0.7
+  },
+  "fonti": [
+   {
+    "video": "3dCImrHBHD0",
+    "minuti": [
+     "27:39",
+     "28:21"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "3yMu6A5u4Kc",
+    "minuti": [
+     "11:02",
+     "11:23"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "5BUKcZuUNP4",
+    "minuti": [
+     "14:11",
+     "14:54"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "8w9MPl3e9lE",
+    "minuti": [
+     "5:16",
+     "5:57"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

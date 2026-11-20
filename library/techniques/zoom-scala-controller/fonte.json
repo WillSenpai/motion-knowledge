@@ -1,0 +1,92 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 10 video (voce di catalogo «zoom-scala-controller»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "zoom-scala-controller",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 10
+ },
+ "video": [
+  {
+   "id": "5nX_ru8QBqA",
+   "titolo": "Animation That Works for You Forever | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=5nX_ru8QBqA&t=676s",
+   "minuti": [
+    "11:16",
+    "11:39"
+   ]
+  },
+  {
+   "id": "6LUWine037A",
+   "titolo": "Perfect Transition for 3D Editing (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=6LUWine037A&t=140s",
+   "minuti": [
+    "2:20",
+    "2:42"
+   ]
+  },
+  {
+   "id": "UCd-IDwv5tg",
+   "titolo": "Make Them Watch (3 Editing Tips) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=UCd-IDwv5tg&t=186s",
+   "minuti": [
+    "3:06",
+    "3:28"
+   ]
+  },
+  {
+   "id": "XUhVorNjIGE",
+   "titolo": "Graphs Explained (Key to Smooth Edits) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=XUhVorNjIGE&t=216s",
+   "minuti": [
+    "3:36",
+    "4:47"
+   ]
+  },
+  {
+   "id": "YXOSnWXWo_I",
+   "titolo": "How to actually make Trending UI Animations in After Effects! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=YXOSnWXWo_I&t=412s",
+   "minuti": [
+    "6:52",
+    "7:34"
+   ]
+  },
+  {
+   "id": "YyWOrPP9plg",
+   "titolo": "You need these seamless transition for UI Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=YyWOrPP9plg&t=560s",
+   "minuti": [
+    "9:20",
+    "11:20"
+   ]
+  }
+ ],
+ "principio": "Un adjustment layer con Transform o un null master anima la scala (zoom in o out) con easy ease e picco ripido a sinistra o al centro: scatto iniziale rapido e frenata. Spesso accompagna una transizione o la chiusura della scena, con motion blur.",
+ "passi_ae": [
+  "Motion blur attivato su tutti i layer",
+  "Velocità del movimento accelerata leggermente",
+  "Effetto di zoom out applicato all'animazione finale",
+  "Applicare un effetto zoom in in ingresso alla seconda scena, subito dopo il punto di transizione",
+  "Nuovo adjustment layer, effetto Transform, keyframe di scala all'inizio della clip",
+  "Sposta avanti nel tempo e aumenta il valore di scala; seleziona i keyframe, F9, Graph Editor con picco a sinistra e keyframe distanziati",
+  "Variante zoom out: elimina i keyframe, crea un keyframe di scala più avanti, poi all'inizio imposta la scala a 115; seleziona entrambi, F9, picco a sinistra",
+  "Premere S per la scala, creare un keyframe all'inizio del layer e uno piu avanti con scala maggiore",
+  "Selezionare i due keyframe e applicare Easy Ease",
+  "Nel Graph Editor creare un picco molto netto a sinistra (forma di L) per lo zoom in"
+ ],
+ "keywords": [
+  "zoom",
+  "con",
+  "scala",
+  "adjustment",
+  "layer",
+  "null",
+  "controller"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

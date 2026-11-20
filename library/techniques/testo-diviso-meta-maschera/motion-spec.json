@@ -1,0 +1,499 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-062",
+ "slug": "testo-diviso-meta-maschera",
+ "name": "Testo diviso a metà con maschera sfumata",
+ "category": "testo",
+ "description": "Una maschera con feather alto (circa 50) taglia il testo in una metà superiore e una inferiore con bordo sfumato; l'effetto (glow) si applica a una sola metà, l'altra resta più spenta: effetto di divisione luminosa. Le due metà sono complementari, quindi a riposo il testo è intero.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "2025",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "metaLuminosa": {
+   "type": "enum",
+   "default": "alta",
+   "label": "Metà con il glow",
+   "options": [
+    "alta",
+    "bassa"
+   ]
+  },
+  "taglio": {
+   "type": "number",
+   "default": 54,
+   "label": "Fine del bordo del taglio (% dell'altezza del riquadro; il centro del testo è al 50)",
+   "min": 10,
+   "max": 90,
+   "step": 1
+  },
+  "sfumatura": {
+   "type": "number",
+   "default": 15,
+   "label": "Feather del taglio (% del raggio: 15 con taglio 54 centra la sfumatura sul 50)",
+   "min": 5,
+   "max": 100,
+   "step": 1
+  },
+  "raggio": {
+   "type": "number",
+   "default": 70,
+   "label": "Raggio del glow (px)",
+   "min": 4,
+   "max": 300,
+   "step": 1,
+   "unit": "px"
+  },
+  "intensita": {
+   "type": "number",
+   "default": 0.8,
+   "label": "Intensità del glow (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "opacitaMetaSpenta": {
+   "type": "number",
+   "default": 0.55,
+   "label": "Opacità della metà senza glow (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "coloreGlow": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore del glow"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.out",
+   "label": "Easing del glow",
+   "suggested": [
+    "power2.out",
+    "expo.out",
+    "sine.inOut"
+   ]
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 330,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "display": "grid",
+    "placeItems": "center"
+   }
+  },
+  {
+   "id": "metaAlta",
+   "type": "group",
+   "parent": "scena",
+   "style": {
+    "position": "relative",
+    "inset": "auto",
+    "gridArea": "1 / 1",
+    "padding": "140px 160px"
+   }
+  },
+  {
+   "id": "testoAlto",
+   "type": "text",
+   "parent": "metaAlta",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "metaBassa",
+   "type": "group",
+   "parent": "scena",
+   "style": {
+    "position": "relative",
+    "inset": "auto",
+    "gridArea": "1 / 1",
+    "padding": "140px 160px"
+   }
+  },
+  {
+   "id": "testoBasso",
+   "type": "text",
+   "parent": "metaBassa",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "metaAlta",
+   "property": "mask",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      50,
+      0,
+      400,
+      {
+       "param": "taglio"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      50,
+      0,
+      400,
+      {
+       "param": "taglio"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "metaBassa",
+   "property": "maskInv",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      50,
+      0,
+      400,
+      {
+       "param": "taglio"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      50,
+      0,
+      400,
+      {
+       "param": "taglio"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "testoAlto",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreGlow"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggio",
+       "scale": 0.2
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggio"
+      },
+      {
+       "param": "metaLuminosa",
+       "map": {
+        "alta": {
+         "param": "intensita"
+        },
+        "bassa": 0
+       }
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testoBasso",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreGlow"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggio",
+       "scale": 0.2
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggio"
+      },
+      {
+       "param": "metaLuminosa",
+       "map": {
+        "alta": 0,
+        "bassa": {
+         "param": "intensita"
+        }
+       }
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "metaAlta",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "metaLuminosa",
+      "map": {
+       "alta": 1,
+       "bassa": {
+        "param": "opacitaMetaSpenta"
+       }
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "metaBassa",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "metaLuminosa",
+      "map": {
+       "alta": {
+        "param": "opacitaMetaSpenta"
+       },
+       "bassa": 1
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo intero, senza alone (le due metà complementari si ricompongono).",
+  "final": "Una metà con glow acceso, l'altra attenuata: il taglio sfumato resta al centro del testo."
+ },
+ "constraints": [
+  "Il taglio è una maschera ellittica sfumata molto larga (rx 400%) con centro sul bordo superiore: nel tratto del testo il bordo è praticamente orizzontale. La metà superiore usa la maschera normale, la inferiore la invertita (complementari: a riposo il testo è intero, senza alone).",
+  "Valori di Bart: feather 50 (qui 15% del raggio, stimato), Deep Glow con exposure 0,6 (qui intensità 0,8 e raggio 70 px, stimati), copia a opacità 20% per la dissolvenza. Deep Glow è un plugin a pagamento: l'aspetto è un'approssimazione con drop-shadow.",
+  "Non modellati: sweep più intenso sull'altra metà, copia screenshot a opacità 20% con keyframe e Time Reverse, motion blur, pre-composizione year. La metà senza glow è solo attenuata (opacitaMetaSpenta).",
+  "Le due copie del testo condividono la stessa cella di una griglia, con padding per lasciare spazio al glow: la maschera si riferisce al riquadro con padding, quindi, con taglio 54 e feather 15, la sfumatura è centrata sulla metà del testo (feather di Bart: 50 in pixel, qui in % del raggio)."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testoAlto",
+    "property": "shadow",
+    "equals": [
+     0,
+     0,
+     14,
+     0
+    ],
+    "when": {
+     "raggio": 70
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testoAlto",
+    "property": "shadow",
+    "equals": [
+     0,
+     0,
+     70,
+     0.8
+    ],
+    "when": {
+     "raggio": 70,
+     "intensita": 0.8,
+     "metaLuminosa": "alta"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testoBasso",
+    "property": "shadow",
+    "equals": [
+     0,
+     0,
+     70,
+     0
+    ],
+    "when": {
+     "raggio": 70,
+     "metaLuminosa": "alta"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "metaBassa",
+    "property": "opacity",
+    "equals": 0.55,
+    "when": {
+     "opacitaMetaSpenta": 0.55,
+     "metaLuminosa": "alta"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "metaAlta",
+    "property": "mask",
+    "equals": [
+     50,
+     0,
+     400,
+     54,
+     15
+    ],
+    "when": {
+     "taglio": 54,
+     "sfumatura": 15
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

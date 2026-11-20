@@ -1,0 +1,429 @@
+[
+ {
+  "id": "motion-051",
+  "slug": "jitter-turbulent-tremolio",
+  "nome": "Tremolio jitter con Turbulent Displace",
+  "categoria": "effetto",
+  "frequenza": 6,
+  "sintesi": "Turbulent Displace con Amount e Size circa 11-15 e random seed o evolution a scatti fa tremare contorni, cornici e testo come disegnati a mano o futuristici; lo stesso valore, leggermente variato, si copia sugli elementi correlati.",
+  "capacita": [
+   "displacement",
+   "noise-texture",
+   "wiggle",
+   "posterize"
+  ],
+  "passi_ae": [
+   "Livello di regolazione 'jitter' con Turbulent Displace",
+   "Amount a 12 e Size a 12",
+   "Evolution: Random Seed con Alt+click sullo stopwatch, espressione time*6",
+   "applicare Turbulent Displace",
+   "Amount tra 4 e 6 (valori provati dal relatore)",
+   "Size 8, poi aumentata",
+   "Complexity 2 (da 3)",
+   "Evolution: Alt+clic su Random Seed, inserire 'time'; valore provato 20, scelto 5",
+   "Adjustment Layer 'turbulent' con effetto Turbulent Displace",
+   "Amount 12 e Size 12 (il video dice che l'aspetto di partenza non e quello voluto e lo porta a 12)",
+   "Alt+clic su Random Seed: time*6 (il video dice 'time asterisk 6')",
+   "Turbulent Displace con Amount 11 e Size 11"
+  ],
+  "valori": {
+   "amount": 15,
+   "size": 15,
+   "espressione_evolution": "time*6",
+   "complexity": 1,
+   "evolution_seed": 5,
+   "random_seed_espressione": "time*6",
+   "complessita": 3,
+   "evoluzione_espressione": "time*200",
+   "evolution_espressione": "time*150"
+  },
+  "fonti": [
+   {
+    "video": "GlARDZv3ZAI",
+    "minuti": [
+     "6:06",
+     "6:28"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "P6gIodnFam0",
+    "minuti": [
+     "1:48",
+     "2:46"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "cxLqNIKZnMU",
+    "minuti": [
+     "3:58",
+     "4:39"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "levu6s1YWS4",
+    "minuti": [
+     "1:46",
+     "2:27"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-052",
+  "slug": "card-3d-entrata-sfasata",
+  "nome": "Card 3D con keyframe di posizione sfasati",
+  "categoria": "3d",
+  "frequenza": 6,
+  "sintesi": "Più copie di un elemento (banconote, loghi, fogli, polaroid, icone) partono sovrapposte e si aprono in direzioni diverse con keyframe di posizione e rotazione sfasati, anche invertiti; ogni copia entra in un momento diverso e crea una scia o un ventaglio.",
+  "capacita": [
+   "3d",
+   "translate",
+   "rotate",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Selezionare due livelli banconota e Ctrl+Shift+D per averne quattro",
+   "Attivare 3D sulle copie, espandere i keyframe all'inizio e spostarle",
+   "Keyframe di position con P per spostare le banconote dietro la camera e poi in avanti",
+   "Offset dei keyframe per allinearli alla fine della transizione, poi Z per avvicinare alla camera",
+   "Mascherare il logo, ridimensionarlo e precomporlo",
+   "Attivare il 3D sui loghi e posizionarli dietro il numero 50 con la Z",
+   "Creare keyframe di posizione (P) per ciascun logo, facendoli esplodere in direzioni diverse",
+   "Selezionare i keyframe e usare un grafico a picco",
+   "Allontanare la camera con Position se i loghi sono troppo vicini",
+   "Selezionare tutti e quattro i fogli incluso lo sfondo e creare keyframe di posizione e di Z rotation con Shift+R",
+   "Impostare i fogli al centro e ruotarli sull'asse Z verso valori positivi o negativi",
+   "Applicare F9 e nel Graph Editor trascinare il punto giallo dell'ultimo e del primo keyframe a sinistra"
+  ],
+  "valori": {
+   "numero_copie": 4
+  },
+  "fonti": [
+   {
+    "video": "490urb9DaxU",
+    "minuti": [
+     "9:56",
+     "11:26"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "8GgQYioIewc",
+    "minuti": [
+     "5:48",
+     "7:22"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ACz18GHdbjI",
+    "minuti": [
+     "4:13",
+     "5:59"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "I5_TTAhPrxI",
+    "minuti": [
+     "8:55",
+     "10:35"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-053",
+  "slug": "scatter-3d-casuale",
+  "nome": "Elementi sparsi in 3D a profondità casuali",
+  "categoria": "3d",
+  "frequenza": 6,
+  "sintesi": "Gli elementi (banconote, nastri, polaroid, pagine) sono duplicati e dispersi cambiando solo Z e orientation (scala identica) così non sembrano di misure diverse; la camera li attraversa per creare stratificazione tridimensionale.",
+  "capacita": [
+   "3d",
+   "translate",
+   "rotate",
+   "perspective"
+  ],
+  "passi_ae": [
+   "Duplica l'asset (Motion Essence 8) e spostalo in alto a destra e verso il fondo",
+   "Ripeti con più copie in posizioni diverse",
+   "Ruota gli oggetti per variare l'orientamento",
+   "Polaroid convertite in 3D e messe davanti allo schermo",
+   "Scala aumentata e modifica di Orientation per girarle",
+   "Posizione nello sfondo, con un secondo livello spostato sullo schermo",
+   "Bloccare gli altri layer; scalare le banconote; posizionarle in punti casuali",
+   "Duplicare una banconota e avvicinarla alla camera; modificare orientamento e posizione",
+   "Selezionare tutte, tasto P, keyframe di posizione e spostare; scalare il gruppo",
+   "Sbloccare i layer; keyframe Position del Cam Control all'inizio e avvicinarsi al personaggio",
+   "Precomporre il quaderno, scalarlo e testo 'thoughts' con 3D attivo, allineato al quaderno",
+   "Duplicare la composizione e capovolgerla orizzontalmente (Transform > Flip Horizontal) per il lato opposto"
+  ],
+  "valori": {
+   "lunghezza_focale_mm": 80
+  },
+  "fonti": [
+   {
+    "video": "49Mta68ZNH0",
+    "minuti": [
+     "1:56",
+     "2:40"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "BMkp7LLVqvY",
+    "minuti": [
+     "6:28",
+     "7:11"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Nf586dnwrl8",
+    "minuti": [
+     "1:07",
+     "2:10"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "h9iER4TgUDg",
+    "minuti": [
+     "2:56",
+     "5:42"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-054",
+  "slug": "livelli-ruotati-opposti",
+  "nome": "Livelli ruotati in direzioni opposte",
+  "categoria": "3d",
+  "frequenza": 6,
+  "sintesi": "Due gruppi di livelli ruotati con segni opposti (±15° su X, ±30° su Y o Z) e spostati lateralmente si aprono ai lati: un lato si avvicina alla camera, l'altro si allontana, e la scena acquista profondità come in uno zoom.",
+  "capacita": [
+   "3d",
+   "rotate",
+   "translate",
+   "perspective"
+  ],
+  "passi_ae": [
+   "Ctrl+D due volte sul livello, posizioni speculari",
+   "Z position del null per allontanare, Shift+R per Y rotation e inclinazione",
+   "X position per regolare, tenendo Shift per valori più rapidi",
+   "Selezionare tre layer, premere R e ruotare a -15 (prima si prova -20, troppo)",
+   "Gruppo opposto ruotato a 15",
+   "Trascinare un gruppo a destra e l'altro a sinistra, poi regolare separatamente ogni layer",
+   "Duplicare start e rinominarlo mid",
+   "Aumentare la scala",
+   "Rotazione Y per la profondità, poi piccole rotazioni Z e X",
+   "Ridurre la scala",
+   "Attivare 3D sulle spade, ruotarle una verso l'alto e una verso il basso",
+   "Regolare il valore X di rotazione"
+  ],
+  "valori": {
+   "rotazione_gruppo_a": -15,
+   "rotazione_gruppo_b": 15,
+   "wire_rotation": 27.5,
+   "lunghezza_focale_mm": 35,
+   "rotazione_y_banner_1_gradi": -30,
+   "rotazione_y_banner_2_gradi": 30
+  },
+  "fonti": [
+   {
+    "video": "H5rGPLmVjhs",
+    "minuti": [
+     "1:38",
+     "2:21"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PIVW7eS1kZ8",
+    "minuti": [
+     "1:55",
+     "2:37"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "jd9Js7zWVwM",
+    "minuti": [
+     "2:22",
+     "2:45"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "qsFpXYhL15A",
+    "minuti": [
+     "0:30",
+     "0:51"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-055",
+  "slug": "vetro-distorsione-displacement",
+  "nome": "Vetro con rifrazione ai bordi",
+  "categoria": "ui",
+  "frequenza": 6,
+  "sintesi": "Un adjustment layer con blur, esposizione, noise e scala 110-125 deforma lo sfondo con una Displacement Map ricavata dai bordi bianchi della forma (barra, cestino, testo): solo il contorno rifrange, con bordo più chiaro e distorto. Può includere Wave Warp per onde.",
+  "capacita": [
+   "displacement",
+   "blur",
+   "clip",
+   "glow",
+   "noise-texture"
+  ],
+  "passi_ae": [
+   "Round rectangle nero rinominato bar; duplicare con Ctrl+D come edge",
+   "Collegare la size di entrambi con il pick whip, poi deselezionare constraint proportions per cambiare solo X",
+   "Keyframe di size e picco a sinistra nel graph editor",
+   "Inner Glow dagli Layer Styles di edge, con size aumentato e colore bianco",
+   "Bar come adjustment layer e Fast Box Blur con radius 9, poi Exposure a 0.5",
+   "Displacement Map con layer edge; Max Horizontal Displacement 70, Max Vertical Displacement 45",
+   "Testo bianco e preset di animazione da Motion Essence (blur up)",
+   "Forma a onda, applicare Wave Warp con valore -180, pinning centrale, velocità 3,5",
+   "Precomporre e aggiungere Exposure -1,5, Transform 125, Noise 8, Gaussian Blur 30",
+   "Trasformare il livello in livello di regolazione",
+   "Trasformare il livello outside bin base in adjustment layer e applicare Fast Box Blur, Exposure, Noise, Transform e Displacement Map.",
+   "Impostare Exposure a 3 e Noise a circa 3-4, senza Use Color Noise."
+  ],
+  "valori": {
+   "fast_box_blur_radius": 9,
+   "exposure": 1,
+   "max_displacement_orizzontale": 70,
+   "max_displacement_verticale": 45,
+   "wave_valore": -180,
+   "wave_velocita": 3.5,
+   "transform_scala": 125,
+   "noise": 3,
+   "gaussian_blur": 30,
+   "scala_transform": 130,
+   "displacement_orizzontale": 15,
+   "displacement_verticale": 30,
+   "fast_box_blur": 20,
+   "scala": 110,
+   "max_horizontal": -50,
+   "max_vertical": -75,
+   "blur_radius": 15,
+   "sfocatura_frame_iniziale": 30,
+   "sfocatura_frame_finale": 150,
+   "inner_glow_size": 20,
+   "sfocatura_logo": "20 o 30 (detto con incertezza)"
+  },
+  "fonti": [
+   {
+    "video": "201iywIy74c",
+    "minuti": [
+     "12:53",
+     "15:41"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "KIwWPYDEMsc",
+    "minuti": [
+     "6:49",
+     "8:13"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Pcpr6hhqB_M",
+    "minuti": [
+     "2:10",
+     "3:36"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gr-znnBnhpk",
+    "minuti": [
+     "15:46",
+     "16:47"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-056",
+  "slug": "tritone-mappa-colori",
+  "nome": "Tritone: mappatura a tre colori",
+  "categoria": "effetto",
+  "frequenza": 6,
+  "sintesi": "Tritone assegna colori a ombre, mezzitoni e luci di logo o sfondo (mezzitoni dal marrone al bianco, ombre bluastre) per adattarli alla palette; spesso seguito da glow o sweep.",
+  "capacita": [
+   "color",
+   "gradient"
+  ],
+  "passi_ae": [
+   "Precomporre di nuovo il logo",
+   "Applicare Tritone: mediotoni da marrone a bianco, ombre bluastre",
+   "Applicare Deep Glow, aumentare il Radius ed impostare Exposure a 0.3",
+   "Applicare CC Light Sweep in cima allo stack, colore bianco, Edge Thickness a 1, Sweep Intensity a 20 e larghezza aumentata",
+   "Applicare Tritone al livello dello sfondo per un look vintage",
+   "Creare un livello di regolazione Lumetri Color",
+   "Nelle Curves abbassare le ombre e aggiungere una curva a S per le alte luci",
+   "Nelle Color Wheels impostare le ombre su un colore blu",
+   "Livello di regolazione con effetto Tritone, scegliere un colore più chiaro per la parte bassa dello sfondo",
+   "Sul cerchio applicare CC Light Sweep, intensità a 0, ridurre lo spessore del bordo e aumentare la larghezza",
+   "Effetto Tritone sul layer texture; colore dei midtones impostato con un codice hex",
+   "Effetto Vignette sul layer; opacità del layer abbassata con T"
+  ],
+  "valori": {
+   "deep_glow_exposure": 0.3,
+   "edge_thickness_logo": 1,
+   "sweep_intensity_logo": 20,
+   "light_sweep_intensita": 0,
+   "opacita_vignette": 30,
+   "edge_thickness": 2
+  },
+  "fonti": [
+   {
+    "video": "7uu3rbpD2vM",
+    "minuti": [
+     "10:12",
+     "10:36"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "BcqgBZDSzKQ",
+    "minuti": [
+     "11:05",
+     "11:48"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "KIwWPYDEMsc",
+    "minuti": [
+     "8:34",
+     "9:16"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Oc9OO2oStQQ",
+    "minuti": [
+     "2:08",
+     "2:29"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

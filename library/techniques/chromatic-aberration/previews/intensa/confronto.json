@@ -1,0 +1,33 @@
+{
+  "compId": "chromatic-aberration--intensa",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99872
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.998254
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.998355
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.998587
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.99872
+    }
+  ],
+  "creato": "2026-11-20T19:21:19.856Z",
+  "ssimMinimo": 0.998254
+}

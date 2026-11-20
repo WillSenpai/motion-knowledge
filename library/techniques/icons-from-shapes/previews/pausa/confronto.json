@@ -1,0 +1,33 @@
+{
+  "compId": "icons-from-shapes--pausa",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999952
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999975
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999969
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.999973
+    }
+  ],
+  "creato": "2026-11-20T19:57:46.300Z",
+  "ssimMinimo": 0.999952
+}

@@ -1,0 +1,91 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 10 video (voce di catalogo «sfondo-sfocato-scurito»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "sfondo-sfocato-scurito",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 10
+ },
+ "video": [
+  {
+   "id": "BMkp7LLVqvY",
+   "titolo": "Making Animation in 10 minutes (Editing Challenge) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BMkp7LLVqvY&t=131s",
+   "minuti": [
+    "2:11",
+    "2:33"
+   ]
+  },
+  {
+   "id": "H5rGPLmVjhs",
+   "titolo": "Slow It Down (3D Editing) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=H5rGPLmVjhs&t=399s",
+   "minuti": [
+    "6:39",
+    "6:59"
+   ]
+  },
+  {
+   "id": "Pcpr6hhqB_M",
+   "titolo": "How to create Glass Effect in Apple Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Pcpr6hhqB_M&t=21s",
+   "minuti": [
+    "0:21",
+    "0:43"
+   ]
+  },
+  {
+   "id": "ZdTzeKZKWKI",
+   "titolo": "Complex 3D Edit Made Easy (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ZdTzeKZKWKI&t=424s",
+   "minuti": [
+    "7:04",
+    "7:25"
+   ]
+  },
+  {
+   "id": "aa2G0AK_NEI",
+   "titolo": "Master That Editing Style in 10 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=aa2G0AK_NEI&t=254s",
+   "minuti": [
+    "4:14",
+    "5:00"
+   ]
+  },
+  {
+   "id": "cxLqNIKZnMU",
+   "titolo": "Use that Viral Editing Trick for Instagram Reels (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cxLqNIKZnMU&t=299s",
+   "minuti": [
+    "4:59",
+    "6:01"
+   ]
+  }
+ ],
+ "principio": "Exposure negativa (circa -2) e Gaussian Blur (10-50) sul video o sullo sfondo, spesso animati insieme allo zoom, tolgono attenzione allo sfondo e fanno risaltare testo o soggetto.",
+ "passi_ae": [
+  "Aggiungi exposure allo sfondo e abbassalo",
+  "Nuovo adjustment layer con Exposure",
+  "Keyframe e riduzione dell'esposizione dopo qualche frame",
+  "Applicare Exposure allo sfondo (wallpaper) e impostare il valore a -4.",
+  "Bloccare il livello dello sfondo per non modificarlo mentre si lavora sul vetro.",
+  "Keyframe di Exposure sul solido rosso, poi abbassato fino al nero",
+  "Valore 17 detto a voce senza proprietà chiara; motion blur provato e scartato",
+  "Sfondo: duplica uno screenshot come layer sotto il testo",
+  "Applica Fast Box Blur e aumenta la sfocatura",
+  "Applica Exposure e abbassa il valore"
+ ],
+ "keywords": [
+  "sfondo",
+  "scurito",
+  "sfocato",
+  "per",
+  "dare",
+  "risalto"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

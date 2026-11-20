@@ -1,0 +1,33 @@
+{
+  "compId": "glow-flash-esposizione",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.996927
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.997057
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.997678
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.998121
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.998888
+    }
+  ],
+  "creato": "2026-11-20T19:58:51.003Z",
+  "ssimMinimo": 0.996927
+}

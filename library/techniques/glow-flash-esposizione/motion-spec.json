@@ -1,0 +1,268 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-034",
+ "slug": "glow-flash-esposizione",
+ "name": "Glow Flash Esposizione",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Flash di glow nell'istante del click, della rottura o dello zoom: l'esposizione (qui l'intensità del bagliore) parte alta e scende a zero in pochi fotogrammi, oppure sale da 0 al picco e cala lentamente. Si anima l'esposizione e non l'opacità, per evitare trasparenze sporche.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "shadow": "[x px, y px, raggio px, intensità 0..1]"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "CLICK",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 24,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 140,
+   "min": 10,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio del bagliore (px)"
+  },
+  "intensitaIniziale": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità al primo fotogramma (1 = parte alta; 0 = sale dal buio)"
+  },
+  "intensitaPicco": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità del picco"
+  },
+  "quotaPicco": {
+   "type": "number",
+   "default": 0.1,
+   "min": 0.02,
+   "max": 0.9,
+   "step": 0.01,
+   "label": "Posizione del picco (frazione della durata)"
+  },
+  "easingSalita": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.out"
+   ],
+   "label": "Easing della salita"
+  },
+  "easingCaduta": {
+   "type": "easing",
+   "default": "power3.out",
+   "suggested": [
+    "power3.out",
+    "power2.out",
+    "expo.out"
+   ],
+   "label": "Easing della caduta (coda lunga)"
+  },
+  "coloreGlow": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del bagliore (rosso per accentuare l'impatto)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "testo",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreGlow"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggio"
+      },
+      {
+       "param": "intensitaIniziale"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "quotaPicco"
+     },
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggio"
+      },
+      {
+       "param": "intensitaPicco"
+      }
+     ],
+     "easing": {
+      "param": "easingSalita"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggio"
+      },
+      0
+     ],
+     "easing": {
+      "param": "easingCaduta"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Con i default il bagliore è già al massimo (flash al click); con intensitaIniziale 0 il testo parte senza bagliore.",
+  "final": "Bagliore spento: testo pulito."
+ },
+ "constraints": [
+  "drop-shadow con offset 0 = bagliore, intensità 0..1 (il bagliore non può superare il 100% di opacità: l'esposizione 2 di Deep Glow è un'approssimazione). Raggio 2000 ed esposizione 2 di Bart non sono trasferibili: qui 140 px su un testo da 190 px (stima).",
+  "Si anima l'intensità, non l'opacità del testo: come l'esposizione di After Effects.",
+  "Valori di Bart: esposizione 2 al click e 0 pochi fotogrammi dopo; oppure 0, 1, picco 2 e ritorno a 0. Durata, posizione del picco e raggio sono stimati.",
+  "La caduta usa power3.out (coda lunga): una curva in uscita power3.in terrebbe il bagliore acceso per poi spegnerlo di colpo.",
+  "Non modellati: il wiggle(25,0.1) sul glow, la rotazione Z del null e il tint come effetto separato (il colore del bagliore è un parametro)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "shadow",
+    "equals": [
+     0,
+     0,
+     140,
+     1
+    ],
+    "when": {
+     "raggio": 140,
+     "intensitaIniziale": 1
+    }
+   },
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "shadow",
+    "equals": [
+     0,
+     0,
+     140,
+     0
+    ],
+    "when": {
+     "raggio": 140,
+     "intensitaIniziale": 0
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "shadow",
+    "equals": [
+     0,
+     0,
+     140,
+     0
+    ],
+    "when": {
+     "raggio": 140
+    }
+   }
+  ]
+ }
+}

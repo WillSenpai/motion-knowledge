@@ -1,0 +1,324 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-023",
+ "slug": "texture-overlay-blend",
+ "name": "Texture in blend mode",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Due texture (carta, grunge, polvere, halftone) sopra la scena in modalità di fusione (Screen, Overlay, Multiply, Add, Hard Light, Soft Light) con opacità bassa: aggiungono grana e aspetto da poster senza coprire il soggetto. Senza immagini fornite usa texture procedurali in CSS (grana per la prima, retino per la seconda).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "POSTER",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 20,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "immagine": {
+   "type": "string",
+   "default": "",
+   "label": "Texture 1: file o URL (vuoto = grana procedurale)"
+  },
+  "modalita": {
+   "type": "enum",
+   "options": [
+    "screen",
+    "overlay",
+    "multiply",
+    "add",
+    "hard-light",
+    "soft-light"
+   ],
+   "default": "screen",
+   "label": "Modalità di fusione della texture 1"
+  },
+  "opacita": {
+   "type": "number",
+   "default": 0.4,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "label": "Opacità della texture 1 (0-1)"
+  },
+  "immagine2": {
+   "type": "string",
+   "default": "",
+   "label": "Texture 2: file o URL (vuoto = retino procedurale)"
+  },
+  "modalita2": {
+   "type": "enum",
+   "options": [
+    "screen",
+    "overlay",
+    "multiply",
+    "add",
+    "hard-light",
+    "soft-light"
+   ],
+   "default": "multiply",
+   "label": "Modalità di fusione della texture 2"
+  },
+  "opacita2": {
+   "type": "number",
+   "default": 0.18,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "label": "Opacità della texture 2 (0 = nascosta)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.out",
+   "suggested": [
+    "power2.out",
+    "expo.out",
+    "sine.inOut"
+   ],
+   "label": "Easing della dissolvenza"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 230,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "coloreScena1": {
+   "type": "color",
+   "default": "#3a2a52",
+   "label": "Colore della scena (alto)"
+  },
+  "coloreScena2": {
+   "type": "color",
+   "default": "#14101f",
+   "label": "Colore della scena (basso)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo del quadro"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "isolation": "isolate"
+   }
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(160deg, {coloreScena1} 0%, {coloreScena2} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "texture1",
+   "type": "image",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "param": "immagine",
+     "url": true,
+     "fallback": "radial-gradient(circle at 18% 22%, rgba(255,255,255,0.85) 0, rgba(255,255,255,0.85) 2%, transparent 2.5%), radial-gradient(circle at 72% 64%, rgba(255,255,255,0.7) 0, rgba(255,255,255,0.7) 3%, transparent 3.5%), radial-gradient(circle at 40% 85%, rgba(255,255,255,0.8) 0, rgba(255,255,255,0.8) 1.5%, transparent 2%), repeating-linear-gradient(35deg, rgba(255,255,255,0.35) 0px, rgba(255,255,255,0.35) 2px, rgba(0,0,0,0.25) 2px, rgba(0,0,0,0.25) 5px), repeating-linear-gradient(-55deg, rgba(0,0,0,0.3) 0px, rgba(0,0,0,0.3) 1px, rgba(255,255,255,0.25) 1px, rgba(255,255,255,0.25) 7px), linear-gradient(180deg, #9a948a, #6d675d)"
+    },
+    "mixBlendMode": {
+     "param": "modalita",
+     "map": {
+      "screen": "screen",
+      "overlay": "overlay",
+      "multiply": "multiply",
+      "add": "plus-lighter",
+      "hard-light": "hard-light",
+      "soft-light": "soft-light"
+     }
+    }
+   }
+  },
+  {
+   "id": "texture2",
+   "type": "image",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "param": "immagine2",
+     "url": true,
+     "fallback": "radial-gradient(circle at 50% 50%, #000 0%, #000 30%, #fff 38%)"
+    },
+    "backgroundSize": "28px 28px",
+    "mixBlendMode": {
+     "param": "modalita2",
+     "map": {
+      "screen": "screen",
+      "overlay": "overlay",
+      "multiply": "multiply",
+      "add": "plus-lighter",
+      "hard-light": "hard-light",
+      "soft-light": "soft-light"
+     }
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "texture1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacita"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "texture2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacita2"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena senza texture (opacità 0).",
+  "final": "Scena con le due texture in blend mode alle opacità scelte."
+ },
+ "constraints": [
+  "Nessuna texture reale è inclusa (le texture dei tutorial vengono da siti esterni): senza immagine i livelli mostrano una grana e un retino procedurali in CSS. Per usarne una vera, passare il file in 'immagine' / 'immagine2'.",
+  "Add di After Effects = mix-blend-mode plus-lighter.",
+  "Valori del tutorial: texture 1 Screen al 40% e texture 2 Multiply al 18% (poi anche Overlay 50%, Add 70%, Soft Light 20%). Il ritocco con Curves e la drop shadow del soggetto non sono modellati; il livello Lumetri finale neppure.",
+  "Le texture sono statiche: nessuna animazione di scorrimento o di opacità oltre alla dissolvenza iniziale (la variante 14% → 10% con Radial Blur non è modellata).",
+  "Il retino della texture 2 è un gradiente radiale ripetuto (28 px) con fondo bianco: in Multiply scurisce solo i punti.",
+  "sfondoScena ha zIndex -1: un elemento position:absolute viene disegnato sopra i fratelli non posizionati (il testo) a prescindere dall'ordine nel documento; le texture stanno sopra il testo di proposito."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "texture1",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "texture1",
+    "property": "opacity",
+    "equals": 0.4,
+    "when": {
+     "opacita": 0.4
+    }
+   },
+   {
+    "frame": "end",
+    "element": "texture2",
+    "property": "opacity",
+    "equals": 0.18,
+    "when": {
+     "opacita2": 0.18
+    }
+   }
+  ]
+ }
+}

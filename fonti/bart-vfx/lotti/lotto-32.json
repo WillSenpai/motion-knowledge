@@ -1,0 +1,30 @@
+[
+ {
+  "id": "motion-201",
+  "slug": "zoom-out-hook-accent",
+  "nome": "Zoom out sul testo come accento di apertura",
+  "categoria": "hook",
+  "frequenza": 1,
+  "sintesi": "Uno zoom out sul gruppo di testi rinforza l'apertura del video; ridurre la scala se risulta troppo grande.",
+  "capacita": [
+   "zoom",
+   "scale",
+   "text-split"
+  ],
+  "passi_ae": [
+   "Aggiungere l'effetto zoom out al gruppo di testi",
+   "Scala ridotta perché risultava troppo grande"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "tHhk8QhImQA",
+    "minuti": [
+     "6:12",
+     "6:33"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

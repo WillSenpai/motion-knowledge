@@ -1,0 +1,33 @@
+{
+  "compId": "tint-ricolorazione",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998093
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.998002
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.997586
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.995547
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.99421
+    }
+  ],
+  "creato": "2026-11-20T20:21:22.886Z",
+  "ssimMinimo": 0.99421
+}

@@ -1,0 +1,315 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-019",
+ "slug": "edge-blur-mask",
+ "name": "Edge Blur Mask",
+ "category": "effetto",
+ "version": "1.0.1",
+ "description": "Un livello di regolazione sfoca i bordi del quadro lasciando nitido il centro: una sfocatura limitata da una maschera ellittica invertita con feather ampio. La maschera si chiude dai bordi verso il centro mentre la sfocatura entra. Equivale a un adjustment layer con Gaussian Blur e maschera ellittica invertita. Implementata con una copia sfocata del contenuto, sovrapposta e mascherata.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "TOP\nSHARP CENTER\nBOTTOM",
+   "label": "Testo (a capo con \\n; le righe estreme mostrano la sfocatura)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 28,
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px",
+   "label": "Sfocatura ai bordi (px)"
+  },
+  "raggioFinale": {
+   "type": "number",
+   "default": 40,
+   "min": 15,
+   "max": 100,
+   "step": 1,
+   "label": "Raggio finale dell'ellisse nitida (% del riquadro: 40 = 40% di larghezza e altezza)"
+  },
+  "sfumatura": {
+   "type": "number",
+   "default": 45,
+   "min": 5,
+   "max": 100,
+   "step": 1,
+   "label": "Sfumatura del bordo della maschera (%)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power3.inOut",
+   "suggested": [
+    "power3.inOut",
+    "power2.out",
+    "expo.out"
+   ],
+   "label": "Easing"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 120,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "interlinea": {
+   "type": "number",
+   "default": 4.2,
+   "min": 1,
+   "max": 8,
+   "step": 0.1,
+   "label": "Interlinea (multiplo del corpo: porta le righe verso i bordi)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "nitido",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "testoNitido",
+   "type": "text",
+   "parent": "nitido",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "lineHeight": {
+     "param": "interlinea"
+    }
+   }
+  },
+  {
+   "id": "sfocato",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": {
+     "template": "blur({sfocatura|px})"
+    }
+   }
+  },
+  {
+   "id": "testoSfocato",
+   "type": "text",
+   "parent": "sfocato",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "lineHeight": {
+     "param": "interlinea"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "sfocato",
+   "property": "maskInv",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      50,
+      50,
+      200,
+      200,
+      {
+       "param": "sfumatura"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      50,
+      50,
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "nitido",
+   "property": "mask",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      50,
+      50,
+      200,
+      200,
+      {
+       "param": "sfumatura"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      50,
+      50,
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Nessuna sfocatura visibile (maschera fuori dal quadro).",
+  "final": "Centro nitido, bordi sfocati."
+ },
+ "constraints": [
+  "Niente backdrop-filter: il render di Remotion non lo applicava (la sfocatura spariva in un motore e restava nell'altro). Si sovrappone invece una copia del contenuto sfocata con blur() e mascherata.",
+  "Il raggio dell'ellisse è in % delle dimensioni del riquadro (CSS radial-gradient), non della metà: 40 lascia nitido circa il 40% centrale e sfuma verso i bordi.",
+  "Per un contenuto diverso dal testo, duplicare gli elementi nel gruppo «sfocato» (stessi elementi, stesso ordine).",
+  "Il livello nitido ha la maschera complementare (normale) con gli stessi keyframe: la copia sfocata sostituisce il nitido ai bordi invece di sommarsi (altrimenti si vede un alone)."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "sfocato",
+    "property": "maskInv",
+    "equals": [
+     50,
+     50,
+     200,
+     200,
+     45
+    ],
+    "when": {
+     "sfumatura": 45
+    }
+   },
+   {
+    "frame": "end",
+    "element": "sfocato",
+    "property": "maskInv",
+    "equals": [
+     50,
+     50,
+     40,
+     40,
+     45
+    ],
+    "when": {
+     "sfumatura": 45,
+     "raggioFinale": 40
+    }
+   },
+   {
+    "frame": "end",
+    "element": "nitido",
+    "property": "mask",
+    "equals": [
+     50,
+     50,
+     40,
+     40,
+     45
+    ],
+    "when": {
+     "sfumatura": 45,
+     "raggioFinale": 40
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,191 @@
+[
+ {
+  "id": "motion-177",
+  "slug": "apertura-cc-jaws",
+  "nome": "Apertura a sipario (CC Jaws)",
+  "categoria": "transizione",
+  "frequenza": 1,
+  "sintesi": "CC Jaws con altezza che cresce da 0% e direzione 90 apre la scena dai lati come un sipario.",
+  "capacita": [
+   "clip",
+   "mask-shape",
+   "translate"
+  ],
+  "passi_ae": [
+   "Applicare CC Jaws allo sfondo",
+   "Height a 0% (piatto), direction a 90",
+   "Keyframe di apertura da 0%, spostare avanti e aprire lentamente"
+  ],
+  "valori": {
+   "altezza_iniziale_pct": 0,
+   "direzione": 90
+  },
+  "fonti": [
+   {
+    "video": "UzSu6cfVEC8",
+    "minuti": [
+     "1:00",
+     "1:22"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-178",
+  "slug": "wave-warp-sfondo",
+  "nome": "Sfondo con Wave Warp",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "Wave Warp su un solid verde con maschera rettangolare crea onde che si allargano e si muovono in verticale.",
+  "capacita": [
+   "displacement",
+   "gradient",
+   "clip"
+  ],
+  "passi_ae": [
+   "Solid verde chiamato green bg, colore piu chiaro in hex",
+   "Effetto Wave Warp; scala aumentata",
+   "Mask rettangolare; keyframe di mask path, spostare indietro, trascinare i due punti verso il basso con Shift",
+   "Ampiezza dell'onda allargata; wave speed a 3, poi a 4"
+  ],
+  "valori": {
+   "wave_speed": 4
+  },
+  "fonti": [
+   {
+    "video": "Y_ySbQJ-kEE",
+    "minuti": [
+     "18:04",
+     "19:09"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-179",
+  "slug": "solido-bianco-3d-testo",
+  "nome": "Solido bianco 3D con testo nero",
+  "categoria": "3d",
+  "frequenza": 1,
+  "sintesi": "Un solid bianco 3D ruotato copre la scena e sfuma mentre un testo nero 3D scala a circa 30 e lo attraversa con opacità e movimento.",
+  "capacita": [
+   "3d",
+   "opacity",
+   "rotate",
+   "perspective"
+  ],
+  "passi_ae": [
+   "Nuovo solid bianco, 3D attivo, ruotato e posizionato vicino alla camera",
+   "Testo nero ruotato e scalato a circa 30; keyframe di opacita per la dissolvenza",
+   "Null duplicato e parentato per spostare il testo piu lontano dalla camera"
+  ],
+  "valori": {
+   "scala_testo_nero": 30
+  },
+  "fonti": [
+   {
+    "video": "_X2sGlpk7a4",
+    "minuti": [
+     "8:35",
+     "9:16"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-180",
+  "slug": "banner-testo-scorrevole",
+  "nome": "Banner di testo scorrevole (Motion Tile)",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Un banner largo e basso viene ripetuto con Motion Tile e spostato in orizzontale: il testo scorre senza fine.",
+  "capacita": [
+   "translate",
+   "clip"
+  ],
+  "passi_ae": [
+   "Comp 1080x1920 e banner pre-composto con forma larga e bassa",
+   "Testo pre-composto e ritagliato con Ctrl+K sul testo visibile",
+   "Motion Tile sul banner con Output Width adeguato",
+   "Keyframe di Position: dal lato sinistro verso destra"
+  ],
+  "valori": {
+   "formato_comp": "1080x1920"
+  },
+  "fonti": [
+   {
+    "video": "tT2KzNIVyhk",
+    "minuti": [
+     "0:29",
+     "1:24"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-181",
+  "slug": "typewriter-blinking-cursor",
+  "nome": "Typewriter con cursore lampeggiante",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Il testo si scrive da sinistra a destra con un cursore lampeggiante automatico, il cui lampeggio viene rallentato.",
+  "capacita": [
+   "typewriter",
+   "cursor"
+  ],
+  "passi_ae": [
+   "Scrivere il testo con paragrafo allineato a sinistra (una centrale lo rivelerebbe dal centro).",
+   "Applicare Blinking Cursor (Typewriter Console) al livello.",
+   "Impostare la velocità del lampeggio a 2."
+  ],
+  "valori": {
+   "lampeggio": 2
+  },
+  "fonti": [
+   {
+    "video": "oveMo0zgiqI",
+    "minuti": [
+     "0:46",
+     "1:30"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-182",
+  "slug": "text-slide-mid-stop",
+  "nome": "Testo con sosta a metà percorso",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Con Separate Dimensions si dà alla Y un tratto piatto nella curva di velocità: il testo parte veloce, si ferma al centro dello schermo e poi riparte.",
+  "capacita": [
+   "translate"
+  ],
+  "passi_ae": [
+   "Keyframe di posizione: Y in basso, poi Y in alto, Easy Ease (F9 per gli Easy Ease sui keyframe selezionati)",
+   "Tasto destro sulla posizione > Separate Dimensions, poi tenere Ctrl e selezionare Z e X per tenere solo la curva Y",
+   "Nel Value Graph (Ctrl + rotella per ingrandire) mostrare le maniglie gialle; il primo keyframe viene trascinato in basso, il secondo in alto",
+   "Appiattire il tratto centrale in modo che la velocita sia zero dove il testo si ferma",
+   "Spostare la curva in alto o in basso finche il punto di stop non coincide con il centro; poi ritoccare per evitare il rimbalzo indietro"
+  ],
+  "valori": {
+   "posizione_Y_iniziale": 3000,
+   "posizione_Y_finale": -500
+  },
+  "fonti": [
+   {
+    "video": "XUhVorNjIGE",
+    "minuti": [
+     "4:47",
+     "8:10"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

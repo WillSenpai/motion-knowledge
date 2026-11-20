@@ -1,0 +1,156 @@
+[
+ {
+  "slug": "shake-verticale-preset",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "shake-verticale-preset",
+    "ssimMinimo": 0.9936,
+    "foglio": "library/techniques/shake-verticale-preset/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "shake-verticale-preset--forte",
+    "ssimMinimo": 0.9926,
+    "foglio": "library/techniques/shake-verticale-preset/previews/forte/foglio.jpg"
+   },
+   {
+    "caso": "shake-verticale-preset--leggero-rollio",
+    "ssimMinimo": 0.994,
+    "foglio": "library/techniques/shake-verticale-preset/previews/leggero-rollio/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "shake-verticale-preset",
+   "shake-verticale-preset--forte",
+   "shake-verticale-preset--leggero-rollio"
+  ]
+ },
+ {
+  "slug": "vignette-bordi",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "vignette-bordi",
+    "ssimMinimo": 0.9924,
+    "foglio": "library/techniques/vignette-bordi/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "vignette-bordi--blu-notte",
+    "ssimMinimo": 0.9883,
+    "foglio": "library/techniques/vignette-bordi/previews/blu-notte/foglio.jpg"
+   },
+   {
+    "caso": "vignette-bordi--forte",
+    "ssimMinimo": 0.9929,
+    "foglio": "library/techniques/vignette-bordi/previews/forte/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "vignette-bordi",
+   "vignette-bordi--blu-notte",
+   "vignette-bordi--forte"
+  ]
+ },
+ {
+  "slug": "texture-overlay-blend",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "texture-overlay-blend",
+    "ssimMinimo": 0.9929,
+    "foglio": "library/techniques/texture-overlay-blend/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "texture-overlay-blend--add-solo",
+    "ssimMinimo": 0.9928,
+    "foglio": "library/techniques/texture-overlay-blend/previews/add-solo/foglio.jpg"
+   },
+   {
+    "caso": "texture-overlay-blend--overlay-forte",
+    "ssimMinimo": 0.9909,
+    "foglio": "library/techniques/texture-overlay-blend/previews/overlay-forte/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "texture-overlay-blend",
+   "texture-overlay-blend--add-solo",
+   "texture-overlay-blend--overlay-forte"
+  ]
+ },
+ {
+  "slug": "click-press-scale",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "click-press-scale",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/click-press-scale/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "click-press-scale--pressione-netta",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/click-press-scale/previews/pressione-netta/foglio.jpg"
+   },
+   {
+    "caso": "click-press-scale--verde",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/click-press-scale/previews/verde/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "rounded-rect-container",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "rounded-rect-container",
+    "ssimMinimo": 0.9946,
+    "foglio": "library/techniques/rounded-rect-container/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "rounded-rect-container--etichetta-prezzo",
+    "ssimMinimo": 0.9947,
+    "foglio": "library/techniques/rounded-rect-container/previews/etichetta-prezzo/foglio.jpg"
+   },
+   {
+    "caso": "rounded-rect-container--pulsante-pieno",
+    "ssimMinimo": 0.9949,
+    "foglio": "library/techniques/rounded-rect-container/previews/pulsante-pieno/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "rounded-rect-container",
+   "rounded-rect-container--etichetta-prezzo",
+   "rounded-rect-container--pulsante-pieno"
+  ]
+ },
+ {
+  "slug": "separazione-z-con-scala",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "separazione-z-con-scala",
+    "ssimMinimo": 0.9966,
+    "foglio": "library/techniques/separazione-z-con-scala/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "separazione-z-con-scala--profondo",
+    "ssimMinimo": 0.9966,
+    "foglio": "library/techniques/separazione-z-con-scala/previews/profondo/foglio.jpg"
+   },
+   {
+    "caso": "separazione-z-con-scala--testo-avanti",
+    "ssimMinimo": 0.9966,
+    "foglio": "library/techniques/separazione-z-con-scala/previews/testo-avanti/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

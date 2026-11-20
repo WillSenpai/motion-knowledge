@@ -1,0 +1,91 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 12 video (voce di catalogo «rounded-rect-container»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "rounded-rect-container",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 12
+ },
+ "video": [
+  {
+   "id": "2qYGJ_xTGiQ",
+   "titolo": "Master Viral Apple Motion Graphics in 20 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=2qYGJ_xTGiQ&t=68s",
+   "minuti": [
+    "1:08",
+    "1:52"
+   ]
+  },
+  {
+   "id": "BVfJAGPIvG0",
+   "titolo": "How to Animate IPhone Calendar (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BVfJAGPIvG0&t=217s",
+   "minuti": [
+    "3:37",
+    "4:29"
+   ]
+  },
+  {
+   "id": "DTKFn7jA6_4",
+   "titolo": "Your Edits Look Cheap? Let's fix it (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DTKFn7jA6_4&t=0s",
+   "minuti": [
+    "0:00",
+    "0:00"
+   ]
+  },
+  {
+   "id": "EGbdyIUKCgk",
+   "titolo": "Banger Animation Step by Step | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=EGbdyIUKCgk&t=43s",
+   "minuti": [
+    "0:43",
+    "1:25"
+   ]
+  },
+  {
+   "id": "ERzbAhSttC4",
+   "titolo": "This animation opens Iman Gadzhi�s most popular video (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ERzbAhSttC4&t=87s",
+   "minuti": [
+    "1:27",
+    "2:31"
+   ]
+  },
+  {
+   "id": "HDgtlmVBut0",
+   "titolo": "That Search Bar needs to be in your Project Panel | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=HDgtlmVBut0&t=25s",
+   "minuti": [
+    "0:25",
+    "0:49"
+   ]
+  }
+ ],
+ "principio": "Rettangoli arrotondati (Roundness 95-145) fanno da cornice, pulsante, barra di ricerca, etichetta prezzo o pannello, con fill pieno o ridotto al 10-20%, stroke sottile, drop shadow morbida a bassa opacità e strati duplicati per il vetro.",
+ "passi_ae": [
+  "Round Rectangle tool, Shift, centrare il layer, rinominare 'frame'",
+  "Size 520, Roundness 145, Stroke Width 5",
+  "Stroke bianco pieno; fill con codice hex",
+  "Cuore importato dal materiale, scala 55, S per la scala",
+  "Rectangle tool, disattiva stroke e attiva fill",
+  "Incolla il codice hex del colore della linea",
+  "Opacità del riempimento 50%, poi 25% per il testo dell'attività",
+  "Rounded Rectangle tool: forma creata e centrata",
+  "Stroke impostato su none, Fill su solid",
+  "Solido bianco come base, bloccato"
+ ],
+ "keywords": [
+  "contenitori",
+  "rettangolo",
+  "arrotondato",
+  "rounded",
+  "rect",
+  "container"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

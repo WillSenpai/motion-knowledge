@@ -1,0 +1,8 @@
+[
+ {"slug": "camera-shake-wiggle-poi", "esito": "scritta", "casi": ["visibile", "lento"], "stime": ["wiggle di AE reso 1:1 in pixel su gruppo scena (non una vera camera)", "zoomIniziale 1.08, zoomFinale 1.12, quotaPushIn 0.7", "rollio 0", "durata 90 fotogrammi"]},
+ {"slug": "drop-shadow-morbida", "esito": "scritta", "casi": ["logo-diffusa", "personaggio"], "stime": ["softness AE resa 1:1 in px di sfocatura CSS", "elemento dimostrativo carta 700x380 raggio 60", "sfondo chiaro #cfc8bc"]},
+ {"slug": "posterize-time-scatti", "esito": "scritta", "casi": ["12fps", "continuo"], "stime": ["spostamento 360 px, rotazione 12 gradi, quotaMovimento 0.8", "testo dimostrativo STEP", "motion blur/shutter non modellato"]},
+ {"slug": "shake-wiggle-posizione", "esito": "scritta", "casi": ["scala110", "lieve"], "stime": ["default 1.3/17 con scala 105 (primo tutorial; la sintesi cita 1/8)", "rotazione 0 (un tutorial cita 0,3)", "motion blur non modellato"]},
+ {"slug": "light-sweep-bordo", "esito": "scritta", "casi": ["destra-sinistra", "pillola"], "stime": ["banda 36-64%, box 800x260, raggio 48", "colori interno, bordo e luce", "NON espressi: direzione rotante (time*60) e copia a +180 gradi; Edge Thickness animato; sul testo c'e' light-sweep-text"]},
+ {"slug": "color-grade-ombre-blu", "esito": "scritta", "casi": ["leggero", "freddo"], "stime": ["approssimazione: contrasto CSS al posto della curva S, tinta lighten per le ombre blu", "esposizione Lumetri 0.7 e highlights 25 non convertibili: luminosita 1.08 stimata", "colore ombre #07162e, contrasto 1.12", "solo la tinta e' animata"]}
+]

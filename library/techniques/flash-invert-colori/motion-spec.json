@@ -1,0 +1,268 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-057",
+ "slug": "flash-invert-colori",
+ "name": "Flash di inversione colori",
+ "category": "effetto",
+ "description": "Un livello di regolazione di un solo fotogramma con Invert inverte i colori sul colpo (testo chiaro su scuro diventa scuro su chiaro): sull'impatto di un beat. Il passaggio si può ammorbidire (Blend with Original da 0 a 100) o limitare a un cerchio o a un rettangolo arrotondato. Implementato con un riquadro bianco in fusione difference, che dà esattamente l'inverso dei colori sottostanti.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "FLASH",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 12,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "forma": {
+   "type": "enum",
+   "default": "pieno",
+   "label": "Area dell'inversione",
+   "options": [
+    "pieno",
+    "cerchio",
+    "rettangolo"
+   ]
+  },
+  "mescola": {
+   "type": "number",
+   "default": 1,
+   "label": "Blend with Original (0-1: 1 = inversione completa)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.out",
+   "label": "Easing della salita del blend",
+   "suggested": [
+    "power2.out",
+    "expo.out",
+    "power2.inOut"
+   ]
+  },
+  "raggioRettangolo": {
+   "type": "number",
+   "default": 120,
+   "label": "Angoli del rettangolo arrotondato (px)",
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "px"
+  },
+  "coloreChiaro": {
+   "type": "color",
+   "default": "#27303f",
+   "label": "Scena (alto)"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#0d1117",
+   "label": "Scena (basso)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "inversione",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "inset": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "forma",
+     "map": {
+      "pieno": "100%",
+      "cerchio": "900px",
+      "rettangolo": "820px"
+     }
+    },
+    "height": {
+     "param": "forma",
+     "map": {
+      "pieno": "100%",
+      "cerchio": "900px",
+      "rettangolo": "1100px"
+     }
+    },
+    "background": "#ffffff",
+    "mixBlendMode": "difference",
+    "opacity": 0,
+    "borderRadius": {
+     "param": "forma",
+     "map": {
+      "pieno": "0px",
+      "cerchio": "450px",
+      "rettangolo": {
+       "param": "raggioRettangolo",
+       "unit": "px"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "inversione",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.363636,
+     "value": 0
+    },
+    {
+     "t": 0.454545,
+     "value": {
+      "param": "mescola"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.545455,
+     "value": 0,
+     "easing": "power3.in"
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena normale (testo chiaro su fondo scuro).",
+  "final": "Scena normale: l'inversione dura un solo fotogramma (il 5) e poi sparisce."
+ },
+ "constraints": [
+  "Default da Bart: livello di 1 fotogramma, Blend with Original 100%. I keyframe sono posti per una durata di 12 fotogrammi (flash sul fotogramma 5): se si cambia la durata, il fotogramma del flash si sposta (t = 5 / (durata - 1)).",
+  "L'inversione è un riquadro bianco in fusione difference: equivale a Invert su un adjustment layer. Il Tint che corregge la dominante rosa e il Tint per colorare i testi non sono modellati (qui non c'è dominante da correggere).",
+  "Il cerchio (900 px) e il rettangolo arrotondato (820x1100 px, angoli parametrici) sono centrati: dimensioni stimate. La maschera è netta, non sfumata.",
+  "Ritorno a 0 con power3.in (uscita). Il salto di un fotogramma si legge come flash perché il fotogramma 4 è a 0."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "inversione",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 5,
+    "element": "inversione",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "mescola": 1
+    }
+   },
+   {
+    "frame": "end",
+    "element": "inversione",
+    "property": "opacity",
+    "equals": 0
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

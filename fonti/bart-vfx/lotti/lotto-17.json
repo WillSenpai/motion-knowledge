@@ -1,0 +1,375 @@
+[
+ {
+  "id": "motion-111",
+  "slug": "texture-track-matte-wiggle",
+  "nome": "Texture come matte con wiggle a scatti",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "Una texture grunge in Overlay usa il testo o il soggetto come track matte e salta a scatti con wiggle e posterizeTime, dando un effetto sporco e vivo.",
+  "capacita": [
+   "grain",
+   "clip",
+   "wiggle",
+   "posterize"
+  ],
+  "passi_ae": [
+   "Pre-componi il testo",
+   "Trascina la texture (Crunch 340) sopra il testo e impostala come track matte",
+   "Imposta la modalità del layer texture su Overlay",
+   "Espressione: posterizeTime(6) e wiggle(4,150)",
+   "Posizionare la texture sopra i livelli e scalarla leggermente.",
+   "Impostare Track Matte sul testo e ricollegarla al livello di testo (il matte disattiva il livello, va riattivato).",
+   "Usare la modalità Overlay e 100% di opacità.",
+   "Per una texture leggera (ad esempio Heartlight), abbassare l'opacità a circa 20%.",
+   "Texture grunge da Texture Labs sopra il soggetto, modalità di fusione Overlay, con Track Matte",
+   "Riattivare il layer dopo il track matte",
+   "Alt+clic sullo stopwatch della posizione della texture, scrivere posterize(5) e wiggle(3,150)"
+  ],
+  "valori": {
+   "posterize_time": 5,
+   "wiggle_primo_argomento": 4,
+   "wiggle_secondo_argomento": 150,
+   "modalita_fusione": "Overlay",
+   "opacita_percentuale": 100,
+   "opacita_consigliata_percentuale": 20,
+   "wiggle_frequenza": 3,
+   "wiggle_ampiezza": 150
+  },
+  "fonti": [
+   {
+    "video": "aa2G0AK_NEI",
+    "minuti": [
+     "3:25",
+     "4:14"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "nLrhFft-lS8",
+    "minuti": [
+     "5:04",
+     "5:45"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "x25TWuXAn1E",
+    "minuti": [
+     "11:54",
+     "12:58"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-112",
+  "slug": "crt-tv-look",
+  "nome": "Look CRT e schermo TV",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "Griglia sottile in Soft Light, vignetta, CC Lens convesso, aberrazione cromatica e ombre blu ricreano lo schermo bombato di una vecchia TV; uno zoom elimina i bordi neri.",
+  "capacita": [
+   "chromatic-aberration",
+   "gradient",
+   "noise-texture",
+   "color"
+  ],
+  "passi_ae": [
+   "Adjustment layer con VR Chromatic Aberrations: aberration red 2, blue 0",
+   "CC Lens: size 165, poi convergence -80 per renderla convessa",
+   "Transform con scala aumentata per nascondere i bordi neri",
+   "Adjustment layer 'grid' con effetto Grid: Corner Point su Width Slider, width 6, border 3, colore nero, Feather width 2 e height 2, modalità Soft Light, opacità 50%",
+   "Adjustment layer 'chroma plus zoom' con VR Chromatic Aberrations: Horizontal Field of View 210, Aberration Red 1, Aberration Green -2, Aberration Blue 0, distanza impostata a 0",
+   "Transform sullo stesso layer: scala aumentata per eliminare i bordi deformati",
+   "CC Vignette: Amount 170, Angle of View 55, Pin Highlights 20",
+   "Solido nero Vignette on Blinds: Transition Completion 47%, Direction 90, Width 4, Feather 0.1, modalità Soft Light, opacità 50%",
+   "CC Lens: Size 163, Convergence -54; Transform scala 115 per coprire i bordi neri",
+   "Lumetri Color: saturazione ridotta, S-curve, ombre e mezzitoni verso il blu"
+  ],
+  "valori": {
+   "aberration_red": 2,
+   "aberration_blue": 0,
+   "cc_lens_size": 163,
+   "cc_lens_convergence": -54,
+   "grid_width": 6,
+   "grid_border": 3,
+   "feather_width": 2,
+   "feather_height": 2,
+   "opacita_grid": 50,
+   "modalita_grid": "Soft Light",
+   "vr_fov_orizzontale": 210,
+   "aberrazione_rosso": 1,
+   "aberrazione_verde": -2,
+   "aberrazione_blu": 0,
+   "distanza_aberrazione": 0,
+   "vignette_amount": 170,
+   "vignette_angolo": 55,
+   "vignette_pin_highlights": 20,
+   "blinds_transition_pct": 47,
+   "blinds_direzione": 90,
+   "blinds_width": 4,
+   "blinds_feather": 0.1,
+   "blinds_opacita_pct": 50,
+   "transform_scala": 115
+  },
+  "fonti": [
+   {
+    "video": "63GQXtRq3f4",
+    "minuti": [
+     "6:09",
+     "7:12"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Oc9OO2oStQQ",
+    "minuti": [
+     "14:17",
+     "16:27"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "vYrYocFsONw",
+    "minuti": [
+     "28:47",
+     "31:14"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-113",
+  "slug": "mosaico-pixelazione",
+  "nome": "Mosaico di blocchi",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "Mosaic con blocchi orizzontali e verticali collegati (80x80) pixelizza immagine o testo per un buildup digitale o una texture a bassa risoluzione, a volte con glow.",
+  "capacita": [
+   "posterize",
+   "blur"
+  ],
+  "passi_ae": [
+   "Effetto Mosaic",
+   "Blocchi verticali collegati a quelli orizzontali (parent) per controllarli con un solo valore",
+   "Valore del mosaico intorno a 200",
+   "Effetto Glow con radius aumentato",
+   "Mosaic sull'adjustment layer",
+   "Horizontal Blocks 80, Vertical Blocks 80",
+   "Applicare Mosaic al livello di testo.",
+   "Collegare (parent) i blocchi verticali a quelli orizzontali, per controllarli con una sola proprietà.",
+   "Impostare il valore a 250."
+  ],
+  "valori": {
+   "mosaic_blocchi": 200,
+   "blocchi_orizzontali": 80,
+   "blocchi_verticali": 80,
+   "mosaic": 250
+  },
+  "fonti": [
+   {
+    "video": "Wad0DnIHg3s",
+    "minuti": [
+     "3:40",
+     "4:43"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gyo7An-3XrM",
+    "minuti": [
+     "0:49",
+     "1:14"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "nLrhFft-lS8",
+    "minuti": [
+     "1:49",
+     "2:12"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-114",
+  "slug": "null-controller-spinta",
+  "nome": "Null controller con spinta e rotazione",
+  "categoria": "forma",
+  "frequenza": 3,
+  "sintesi": "Tutti i livelli sono parentati a un null con colpo di posizione, rotazione di circa 2 gradi che torna a zero e scala che scende a 98%, con espressione di rimbalzo: elementi insieme in un unico movimento.",
+  "capacita": [
+   "rotate",
+   "scale",
+   "translate",
+   "expression-bounce"
+  ],
+  "passi_ae": [
+   "Creare un null chiamato controller e parentarvi tutti i livelli",
+   "Tasto P e Shift+R per Position e Rotation, con Alt+click sul cronometro",
+   "Incollare l'espressione dai commenti del video",
+   "Keyframe di rotazione a -5, poi ritorno a 0",
+   "Creare un null object e rinominarlo scale.",
+   "Parentare i livelli del logo al null.",
+   "Premere S sul null, attivare lo stopwatch della Scale e creare due keyframe per lo zoom.",
+   "Selezionare i keyframe e premere F9 (easy ease).",
+   "Nuovo null object chiamato bounce; parentare tutti i layer al null",
+   "Premere P, poi Shift+R e Shift+S per keyframe di posizione, rotazione e scala",
+   "Rotazione: spostare a sinistra e impostare 2 gradi, poi tornare a 0",
+   "Scala: keyframe e portare il valore a 98 per la spinta"
+  ],
+  "valori": {
+   "rotazione_flick": -5,
+   "rotazione_gradi": 2,
+   "scala": 98
+  },
+  "fonti": [
+   {
+    "video": "DZ8wARtYT1A",
+    "minuti": [
+     "16:15",
+     "17:24"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "N4PYgoJudbk",
+    "minuti": [
+     "1:46",
+     "2:07"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ybI9bjMJgqE",
+    "minuti": [
+     "17:51",
+     "19:14"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-115",
+  "slug": "banconota-cilindro-3d",
+  "nome": "Piega a cilindro (CC Cylinder)",
+  "categoria": "3d",
+  "frequenza": 3,
+  "sintesi": "CC Cylinder piega foglio o banconota come un cilindro con rotazione keyframata su X, Y e Z; fronte e retro come due livelli separati e comp allargata per non tagliare.",
+  "capacita": [
+   "3d",
+   "rotate",
+   "perspective",
+   "image"
+  ],
+  "passi_ae": [
+   "Pre-comp del livello della descrizione (spostare tutti gli attributi), larghezza composizione a 2500",
+   "Keyframe di position e rotation sul layer del foglio; prima di applicare CC Cylinder, la rotazione del layer è impostata a -25 all'inizio (rotazione del layer, non del cilindro)",
+   "Pre-comp di nuovo e applicare CC Cylinder",
+   "Keyframe di rotazione X, Y e Z del cilindro, con movimento veloce all'inizio: X a 90 e Y a 140 sul keyframe finale",
+   "F9 e graph editor con picco a sinistra sui keyframe di X e Y; Z solo easy ease",
+   "Per sostituire l'asset: Alt+trascinare il livello sopra quello esistente",
+   "Comp 1920x1080 a 30 fps, durata 10 secondi; banconota pre-comp con scala 44",
+   "Rotazione con keyframe da 150 gradi a circa 3 secondi, poi easy ease e picco nel graph editor (con plugin Flow si possono leggere i valori del grafico)",
+   "Composizione in altezza 2000 per avere spazio per il movimento",
+   "CC Cylinder: rotazione X -33, Y 350, Z -12 all'inizio; X 16, Y 3, Z 9 al secondo keyframe; applicare easy ease e il grafico precedente",
+   "Render da full a outside (parte davanti), poi duplicare: il livello sotto il personaggio è in render inside (parte dietro); rinominare front e back",
+   "Scala ridotta e posizione spostata a destra per non coprire il personaggio"
+  ],
+  "valori": {
+   "larghezza_composizione": 2500,
+   "rotazione_layer_iniziale": -25,
+   "cilindro_rotazione_x_finale": 90,
+   "cilindro_rotazione_y_finale": 140,
+   "scala_banconota": 44,
+   "rotazione_iniziale": 150,
+   "cilindro_x_iniziale": -33,
+   "cilindro_y_iniziale": 350,
+   "cilindro_z_iniziale": -12,
+   "cilindro_x_finale": 16,
+   "cilindro_y_finale": 3,
+   "cilindro_z_finale": 9,
+   "altezza_composizione": 2000
+  },
+  "fonti": [
+   {
+    "video": "3dCImrHBHD0",
+    "minuti": [
+     "10:26",
+     "12:56"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "3yMu6A5u4Kc",
+    "minuti": [
+     "1:24",
+     "5:59"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "490urb9DaxU",
+    "minuti": [
+     "7:46",
+     "8:48"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-116",
+  "slug": "split-text-into-layers",
+  "nome": "Dividere il testo in livelli per parola o lettera",
+  "categoria": "testo",
+  "frequenza": 3,
+  "sintesi": "Si separa la frase in un livello per parola (script gratuito Split Text, o livelli centrati sulla stessa posizione) o per lettera (maschera rettangolare su copie del livello), così ogni parte ha il proprio movimento.",
+  "capacita": [
+   "text-split",
+   "text-split-words"
+  ],
+  "passi_ae": [
+   "Testo 'Season 5, out now' diviso in livelli separati per parola",
+   "Paragrafo centrato e parole allineate alla posizione della parola superiore",
+   "Espressione di posizione copiata dal frame e incollata con Alt+clic sul cronometro",
+   "Usa lo script gratuito Split Text (Jake in Motion)",
+   "Anima i layer parola per parola",
+   "Rectangle tool sulla prima lettera",
+   "Ctrl+D per duplicare il layer, doppio click sulla maschera e spostala a destra",
+   "Ripeti per tutte le lettere, regolando la maschera per mostrare solo la lettera"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "DWvQGvRl1lI",
+    "minuti": [
+     "3:44",
+     "4:54"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "UO61KfSizao",
+    "minuti": [
+     "1:23",
+     "1:23"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "aa2G0AK_NEI",
+    "minuti": [
+     "1:30",
+     "1:50"
+    ],
+    "verifica": false
+   }
+  ]
+ }
+]

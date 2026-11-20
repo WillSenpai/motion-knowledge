@@ -1,0 +1,306 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-028",
+ "slug": "zoom-scala-controller",
+ "name": "Zoom Scala Controller",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Zoom in o zoom out dell'intera scena con un controller (adjustment layer con Transform o null master): la scala passa tra 1 e un valore maggiore con una curva a picco a sinistra (scatto rapido e frenata, easy ease con Graph Editor a L). Un leggero blur di movimento, più forte all'inizio, accompagna lo scatto.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "ZOOM",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "direzione": {
+   "type": "enum",
+   "options": [
+    "zoom-in",
+    "zoom-out"
+   ],
+   "default": "zoom-in",
+   "label": "Direzione dello zoom"
+  },
+  "scala": {
+   "type": "number",
+   "default": 1.15,
+   "label": "Scala dello zoom (Bart: zoom out da 115)",
+   "min": 1.01,
+   "max": 2,
+   "step": 0.01
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out",
+    "power2.inOut"
+   ],
+   "label": "Easing (picco a sinistra)"
+  },
+  "sfocaturaMovimento": {
+   "type": "number",
+   "default": 3,
+   "label": "Blur di movimento all'inizio dello scatto (px, 0 = nessuno)",
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "unit": "px"
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#6a3df0",
+   "label": "Scena: colore in alto"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#1b1140",
+   "label": "Scena: colore in basso"
+  },
+  "coloreCard": {
+   "type": "color",
+   "default": "#ffb347",
+   "label": "Colore delle card ai bordi"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "controller",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "150px"
+   }
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "controller",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreA} 0%, {coloreB} 100%)"
+    }
+   }
+  },
+  {
+   "id": "cardAlta",
+   "type": "shape",
+   "parent": "controller",
+   "style": {
+    "width": "760px",
+    "height": "220px",
+    "borderRadius": "40px",
+    "background": {
+     "param": "coloreCard"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "controller",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "cardBassa",
+   "type": "shape",
+   "parent": "controller",
+   "style": {
+    "width": "760px",
+    "height": "220px",
+    "borderRadius": "40px",
+    "background": {
+     "param": "coloreCard"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "controller",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "zoom-in": 1,
+       "zoom-out": {
+        "param": "scala"
+       }
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "zoom-in": {
+        "param": "scala"
+       },
+       "zoom-out": 1
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "controller",
+   "property": "blur",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "sfocaturaMovimento"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena alla scala di partenza (1 per lo zoom in, scala per lo zoom out), con il blur di movimento.",
+  "final": "Scena alla scala di arrivo, nitida."
+ },
+ "constraints": [
+  "Le card in alto e in basso sono contenuto dimostrativo ai bordi: con lo zoom si vedono uscire dal quadro.",
+  "Il motion blur di After Effects (direzionale, legato alla velocità) è approssimato da un blur isotropico che parte da sfocaturaMovimento e scende a 0 con la stessa curva; con 0 non c'è.",
+  "Valore di Bart: scala 115 per lo zoom out. La stessa scala è usata per lo zoom in (stimata). Un movimento più sottile si ottiene con scala vicina a 1 e easing meno ripido (power3.out o power2.inOut).",
+  "sfondoScena ha zIndex -1: un elemento position:absolute coprirebbe card e testo."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "controller",
+    "property": "scale",
+    "equals": 1,
+    "when": {
+     "direzione": "zoom-in"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "controller",
+    "property": "scale",
+    "equals": 1.15,
+    "when": {
+     "direzione": "zoom-in",
+     "scala": 1.15
+    }
+   },
+   {
+    "frame": 0,
+    "element": "controller",
+    "property": "scale",
+    "equals": 1.15,
+    "when": {
+     "direzione": "zoom-out",
+     "scala": 1.15
+    }
+   },
+   {
+    "frame": "end",
+    "element": "controller",
+    "property": "scale",
+    "equals": 1,
+    "when": {
+     "direzione": "zoom-out"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "controller",
+    "property": "blur",
+    "equals": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,521 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-060",
+ "slug": "bounce-posizione-rotazione",
+ "name": "Rimbalzo su posizione e rotazione",
+ "category": "forma",
+ "description": "Lo stesso rimbalzo smorzato su Position, Scale e Rotation insieme: una scheda e un cuore entrano dal basso ruotando e crescendo, con oscillazione elastica e due fotogrammi di sfasamento (cuore, bottoni, cartelle, flick). Approssima l'espressione copiata tra le tre proprietà in After Effects.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LIKE",
+   "label": "Testo della scheda"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 31,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "distanza": {
+   "type": "number",
+   "default": 420,
+   "label": "Partenza in basso (px)",
+   "min": 0,
+   "max": 1200,
+   "step": 10,
+   "unit": "px"
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 14,
+   "label": "Rotazione di partenza (gradi)",
+   "min": -90,
+   "max": 90,
+   "step": 1,
+   "unit": "deg"
+  },
+  "scalaIniziale": {
+   "type": "number",
+   "default": 0.6,
+   "label": "Scala di partenza",
+   "min": 0.1,
+   "max": 1.5,
+   "step": 0.05
+  },
+  "easing": {
+   "type": "easing",
+   "default": "spring(0.5)",
+   "label": "Rimbalzo (approssima l'espressione di Bart)",
+   "suggested": [
+    "spring(0.5)",
+    "spring(0.4)",
+    "spring(0.6)",
+    "back.out(1.5)",
+    "back.out(1.7)"
+   ]
+  },
+  "sfasamento": {
+   "type": "number",
+   "default": 0.0667,
+   "label": "Sfasamento del cuore (frazione della durata; 0,0667 = 2 fotogrammi a 31)",
+   "min": 0,
+   "max": 0.2,
+   "step": 0.0033
+  },
+  "coloreScheda": {
+   "type": "color",
+   "default": "#2a2f45",
+   "label": "Colore della scheda"
+  },
+  "coloreCuore": {
+   "type": "color",
+   "default": "#ff4d6d",
+   "label": "Colore del cuore"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 150,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "90px"
+   }
+  },
+  {
+   "id": "scheda",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "width": "760px",
+    "height": "420px",
+    "borderRadius": "70px",
+    "background": {
+     "param": "coloreScheda"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "boxShadow": "0 20px 40px rgba(0,0,0,0.4)"
+   }
+  },
+  {
+   "id": "testoScheda",
+   "type": "text",
+   "parent": "scheda",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "cuore",
+   "type": "svg",
+   "parent": "scena",
+   "attrs": {
+    "viewBox": "0 0 100 100"
+   },
+   "style": {
+    "width": "260px",
+    "height": "260px"
+   }
+  },
+  {
+   "id": "cuorePath",
+   "type": "path",
+   "parent": "cuore",
+   "attrs": {
+    "d": "M50 88 C20 65 8 48 8 32 C8 18 19 10 30 10 C40 10 47 16 50 22 C53 16 60 10 70 10 C81 10 92 18 92 32 C92 48 80 65 50 88 Z",
+    "fill": {
+     "param": "coloreCuore"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "scheda",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 0
+     },
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scheda",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 0
+     },
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scheda",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazione",
+      "scale": 1
+     }
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 0
+     },
+     "value": {
+      "param": "rotazione",
+      "scale": 1
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scheda",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 0
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "cuore",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "cuore",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "cuore",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazione",
+      "scale": -1
+     }
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": {
+      "param": "rotazione",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "cuore",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 4
+     },
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scheda e cuore invisibili, in basso, rimpiccioliti e ruotati.",
+  "final": "Scheda e cuore in posizione, scala 1, rotazione 0."
+ },
+ "constraints": [
+  "L'espressione di rimbalzo (copiata dai commenti del video, non riportata) agisce su tre proprietà: qui è approssimata da spring(0.4-0.6) o back.out(1.4-1.7) sui tre movimenti insieme. Approssimazione dichiarata.",
+  "Il ritmo a gradini (keyframe a intervalli irregolari, picco spostato nel Graph Editor) non è modellato: tutte le proprietà partono dallo stesso fotogramma e usano la stessa curva. Il cuore parte con 2 fotogrammi di sfasamento (valore di Bart) e ruota in verso opposto.",
+  "Lo sfasamento è una frazione della durata (0,0667 = 2 fotogrammi a durata 31): se si cambia la durata, adeguarlo (2 / (durata - 1)).",
+  "Pick whip tra cuore e cornice non modellato. Distanze, rotazione di partenza (14 gradi), scala di partenza, colori e forme sono stimati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scheda",
+    "property": "translate",
+    "equals": [
+     0,
+     420
+    ],
+    "when": {
+     "distanza": 420
+    }
+   },
+   {
+    "frame": 0,
+    "element": "scheda",
+    "property": "rotate",
+    "equals": 14,
+    "when": {
+     "rotazione": 14
+    }
+   },
+   {
+    "frame": 0,
+    "element": "scheda",
+    "property": "scale",
+    "equals": 0.6,
+    "when": {
+     "scalaIniziale": 0.6
+    }
+   },
+   {
+    "frame": "end",
+    "element": "scheda",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "scheda",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "cuore",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "cuore",
+    "property": "rotate",
+    "equals": 0
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 15 video (voce di catalogo «color-grade-ombre-blu»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "color-grade-ombre-blu",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 15
+ },
+ "video": [
+  {
+   "id": "3dCImrHBHD0",
+   "titolo": "The Editing Style Every Editor Should Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=3dCImrHBHD0&t=1659s",
+   "minuti": [
+    "27:39",
+    "28:21"
+   ]
+  },
+  {
+   "id": "3yMu6A5u4Kc",
+   "titolo": "Master Realistic Edits in 10 Minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=3yMu6A5u4Kc&t=662s",
+   "minuti": [
+    "11:02",
+    "11:23"
+   ]
+  },
+  {
+   "id": "5BUKcZuUNP4",
+   "titolo": "This Transition Makes Your Edits 10x Better | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=5BUKcZuUNP4&t=851s",
+   "minuti": [
+    "14:11",
+    "14:54"
+   ]
+  },
+  {
+   "id": "8w9MPl3e9lE",
+   "titolo": "How to Actually Stylize Your Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8w9MPl3e9lE&t=316s",
+   "minuti": [
+    "5:16",
+    "5:57"
+   ]
+  },
+  {
+   "id": "ERzbAhSttC4",
+   "titolo": "This animation opens Iman Gadzhi�s most popular video (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ERzbAhSttC4&t=450s",
+   "minuti": [
+    "7:30",
+    "7:50"
+   ]
+  },
+  {
+   "id": "F9NYRzG1pRs",
+   "titolo": "That UI Animation came out so SMOOTH (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=F9NYRzG1pRs&t=196s",
+   "minuti": [
+    "3:16",
+    "3:16"
+   ]
+  }
+ ],
+ "principio": "Adjustment layer Lumetri: ombre spinte verso il blu (leggero è più pulito), curva a S per contrasto, alte luci e saturazione regolate; tono freddo e cinematografico che unifica elementi animati e scena.",
+ "passi_ae": [
+  "Adjustment layer rinominato, con Lumetri Color",
+  "Curves: S-curve leggera per il contrasto",
+  "Esposizione alzata, ombre alzate",
+  "Color wheels: un po' di blu",
+  "Adjustment layer chiamato color, con Lumetri Color",
+  "Color wheels: ombre spostate verso i blu",
+  "Curves: S-curve leggera",
+  "Adjustment layer chiamato color: colore spostato verso il blu",
+  "Curves: S-curve leggera, alte luci alzate, ombre abbassate",
+  "Basic correction: saturazione ridotta"
+ ],
+ "keywords": [
+  "color",
+  "grade",
+  "con",
+  "ombre",
+  "blu",
+  "curva"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "problemi": [
+  "SSIM tra i motori 0,9905 (sotto la soglia 0,995): i filtri contrast e brightness su un gradiente producono bande di colore diverse tra Remotion (rendering software) e HyperFrames (GPU). Differenza visibile solo sulle sfumature; stato lasciato a 'prototyped'.",
+  "Corretto nel motore: lo sfondo assoluto copriva il testo (ordine dei livelli), ora ogni elemento segue l'ordine della spec."
+ ],
+ "guardato": "foglio default: gradiente con testo, ombre tinte di blu in basso a destra; differenza di banding tra i motori"
+}

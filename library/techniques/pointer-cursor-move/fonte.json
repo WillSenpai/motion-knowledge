@@ -1,0 +1,92 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 9 video (voce di catalogo «pointer-cursor-move»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "pointer-cursor-move",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 9
+ },
+ "video": [
+  {
+   "id": "-YOQbrIcdKU",
+   "titolo": "Steal that one Animation and Save Hours of Editing | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-YOQbrIcdKU&t=278s",
+   "minuti": [
+    "4:38",
+    "7:11"
+   ]
+  },
+  {
+   "id": "-vOouetMTno",
+   "titolo": "How to make Viral SAAS Editing Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-vOouetMTno&t=1195s",
+   "minuti": [
+    "19:55",
+    "21:49"
+   ]
+  },
+  {
+   "id": "BDXRuLqf1dk",
+   "titolo": "Make Animated PC Menu (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BDXRuLqf1dk&t=166s",
+   "minuti": [
+    "2:46",
+    "4:13"
+   ]
+  },
+  {
+   "id": "PInsfrmov2s",
+   "titolo": "Steal that Interactive UI Animation! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PInsfrmov2s&t=435s",
+   "minuti": [
+    "7:15",
+    "9:23"
+   ]
+  },
+  {
+   "id": "Pcpr6hhqB_M",
+   "titolo": "How to create Glass Effect in Apple Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Pcpr6hhqB_M&t=512s",
+   "minuti": [
+    "8:32",
+    "10:26"
+   ]
+  },
+  {
+   "id": "Y_ySbQJ-kEE",
+   "titolo": "How to Edit Premium UI Animations (Starbucks Edition)  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Y_ySbQJ-kEE&t=316s",
+   "minuti": [
+    "5:16",
+    "7:45"
+   ]
+  }
+ ],
+ "principio": "Il puntatore entra (a volte in dissolvenza) con keyframe di posizione e rotazione attorno alla punta (anchor in cima), curva a picco a sinistra, guidato da un null controller; il ritorno è la copia dei keyframe invertita nel tempo.",
+ "passi_ae": [
+  "Star tool per un triangolo, rotazione 180, Polystar path convertito in Bezier path",
+  "Eliminare due punti, spostare il terzo, poi restringere la forma con Ctrl+T",
+  "Round Corners con raggio 15, colore bianco, rinominare pointer",
+  "Spostare l'anchor point sulla punta",
+  "Keyframe di position e rotation sul pointer, poi F9 e preset mid graph",
+  "Creare un null object chiamato pointer controller (tasto Y per l'anchor) e fare parent del pointer al null",
+  "Star tool, tipo polygon, nero con bordo scuro e riempimento bianco; convertire in Bezier path e arrotondare gli angoli",
+  "Scala del cursore a 75%",
+  "Keyframe di posizione e rotazione all'inizio, poi keyframe al punto di arrivo",
+  "Applicare F9 e il preset mid graph, poi spostare il grafico verso sinistra"
+ ],
+ "keywords": [
+  "cursore",
+  "che",
+  "sposta",
+  "ruota",
+  "pointer",
+  "cursor",
+  "move"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

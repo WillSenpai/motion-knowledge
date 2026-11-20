@@ -1,0 +1,91 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 11 video (voce di catalogo «light-sweep-passaggio»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "light-sweep-passaggio",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 11
+ },
+ "video": [
+  {
+   "id": "5nX_ru8QBqA",
+   "titolo": "Animation That Works for You Forever | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=5nX_ru8QBqA&t=572s",
+   "minuti": [
+    "9:32",
+    "10:12"
+   ]
+  },
+  {
+   "id": "N1Eu8GK40R8",
+   "titolo": "How to Smoothly Slide Out Assets (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=N1Eu8GK40R8&t=330s",
+   "minuti": [
+    "5:30",
+    "5:52"
+   ]
+  },
+  {
+   "id": "UzSu6cfVEC8",
+   "titolo": "Watch Me Edit 3D Animation From Scratch: BartVFX (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=UzSu6cfVEC8&t=651s",
+   "minuti": [
+    "10:51",
+    "11:11"
+   ]
+  },
+  {
+   "id": "YXOSnWXWo_I",
+   "titolo": "How to actually make Trending UI Animations in After Effects! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=YXOSnWXWo_I&t=1229s",
+   "minuti": [
+    "20:29",
+    "22:14"
+   ]
+  },
+  {
+   "id": "cxLqNIKZnMU",
+   "titolo": "Use that Viral Editing Trick for Instagram Reels (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cxLqNIKZnMU&t=173s",
+   "minuti": [
+    "2:53",
+    "3:58"
+   ]
+  },
+  {
+   "id": "gCE4T6ebYy8",
+   "titolo": "I made NETFLIX AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gCE4T6ebYy8&t=1249s",
+   "minuti": [
+    "20:49",
+    "21:11"
+   ]
+  }
+ ],
+ "principio": "Un light sweep su adjustment layer o su un elemento (pulsante, miniatura, segno di spunta, barra) attraversa la scena con il centro keyframato, spesso partendo fuori campo e con easing a picco a sinistra. Nei gesti di click l'intensità sale e scende in sincronia con la pressione (scala a 80%).",
+ "passi_ae": [
+  "Adjustment layer 'light sweep' con CC Light Sweep: Sweep Intensity e Width aumentati, shape smooth",
+  "Keyframe del Center completamente a destra, poi spostato a sinistra",
+  "Velocità aumentata e timing allineato",
+  "CC Light Sweep sul fronte",
+  "Colore campionato da una zona vicina",
+  "Keyframe di center, spostamento lungo il fronte",
+  "Easy ease e Graph Editor per sfumare alla fine",
+  "Motion blur attivato",
+  "Nuovo adjustment layer, effetto CC Light Sweep",
+  "Stopwatch su Center e spostare verso destra per farlo passare"
+ ],
+ "keywords": [
+  "passaggio",
+  "luce",
+  "scena",
+  "elemento",
+  "light",
+  "sweep"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

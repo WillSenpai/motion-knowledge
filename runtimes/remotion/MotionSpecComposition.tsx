@@ -33,7 +33,8 @@ export const AlberoSpec: React.FC<{R: Risolta; f: number}> = ({R, f}) => {
     }
     if (el.type === 'path') {
       // pathLength=1: le proprietà trim lavorano in frazioni della lunghezza del tracciato
-      return <path key={el.id} pathLength={1} {...el.attributi} style={{...stile, ...statoInCss(statoElemento(R, el.id, f))} as React.CSSProperties} />;
+      const stP = statoElemento(R, el.id, f) as Record<string, any>;
+      return <path key={el.id} pathLength={1} {...el.attributi} {...(stP.d ? {d: stP.d.valore} : {})} style={{...stile, ...statoInCss(stP)} as React.CSSProperties} />;
     }
     if (el.type === 'text-split') {
       return (

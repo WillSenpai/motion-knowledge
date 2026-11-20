@@ -1,0 +1,83 @@
+[
+ {
+  "slug": "lente-fisheye-warp",
+  "esito": "non-esprimibile",
+  "motivo": "Il fisheye è una distorsione radiale non lineare dei pixel (Warp Fish Eye, Optics Compensation, CC Lens). Gli adapter offrono solo trasformazioni affini, prospettiva CSS e displacement a rumore (feTurbulence): nessuna lente a barilotto. Una scala o un blur ai bordi non sarebbe un fisheye. La sola parte esprimibile, il blur masked in periferia, esiste già in edge-blur-mask.",
+  "casi": [],
+  "stime": []
+ },
+ {
+  "slug": "typewriter-text",
+  "esito": "scritta",
+  "motivo": "",
+  "casi": [
+   "dal-50-percento",
+   "lenta"
+  ],
+  "stime": [
+   "durata 45 fotogrammi",
+   "lettereTotali 15 deve essere almeno la lunghezza del testo",
+   "cursore e ritardo emoji non modellati"
+  ]
+ },
+ {
+  "slug": "text-slide-eased-peak",
+  "esito": "scritta",
+  "motivo": "",
+  "casi": [
+   "da-sinistra",
+   "scende-lenta"
+  ],
+  "stime": [
+   "distanza 120%",
+   "ritardo 0,2",
+   "curva a picco approssimata con expo.out",
+   "font Arial Black al posto di Montserrat Black (incerto)"
+  ]
+ },
+ {
+  "slug": "opposite-direction-slide-swap",
+  "esito": "scritta",
+  "motivo": "",
+  "casi": [
+   "verticale",
+   "rapida"
+  ],
+  "stime": [
+   "cambio contenuto tra 42% e 58%",
+   "durata 45 fotogrammi (3 s nel tutorial)",
+   "distanza 1300 px",
+   "curva a U approssimata con power3.inOut"
+  ]
+ },
+ {
+  "slug": "linee-tv-scanline",
+  "esito": "scritta",
+  "motivo": "",
+  "casi": [
+   "griglia-soft-light",
+   "righe-fitte"
+  ],
+  "stime": [
+   "passo 6 px, spessore 3 px",
+   "griglia di puntini approssimata da righe incrociate",
+   "rumore 80% e feather non modellati"
+  ]
+ },
+ {
+  "slug": "shake-preset-libreria",
+  "esito": "scritta",
+  "motivo": "",
+  "casi": [
+   "duplicato",
+   "camera-poi"
+  ],
+  "stime": [
+   "ampiezza finale 50% (25/5 px)",
+   "durata 45 fotogrammi",
+   "rotazione 0",
+   "scala 112",
+   "preset reali non disponibili: wiggle deterministico, duplicazione con secondo gruppo a seme diverso"
+  ]
+ }
+]

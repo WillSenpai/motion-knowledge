@@ -1,0 +1,551 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-054",
+ "slug": "livelli-ruotati-opposti",
+ "name": "Livelli ruotati in direzioni opposte",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Due banner (o gruppi di livelli) ruotati con segni opposti, ±30° su Y e ±15° su X, e spostati lateralmente si aprono ai lati dal centro: un lato si avvicina alla camera, l'altro si allontana, e la scena acquista profondità come in uno zoom. Livelli 3D con camera 35 mm in After Effects.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SIDE A",
+   "label": "Testo del lato A (sinistra)"
+  },
+  "testoB": {
+   "type": "string",
+   "default": "SIDE B",
+   "label": "Testo del lato B (destra)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 40,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1050,
+   "min": 300,
+   "max": 6000,
+   "step": 50,
+   "unit": "px",
+   "label": "Prospettiva (px; focale 35 mm su 36 mm di larghezza: 35 × 1080 / 36 = 1050)"
+  },
+  "angoloY": {
+   "type": "number",
+   "default": 30,
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione Y (°, opposta tra i due lati)"
+  },
+  "angoloX": {
+   "type": "number",
+   "default": 15,
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione X (°, opposta tra i due lati)"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 220,
+   "min": 0,
+   "max": 700,
+   "step": 5,
+   "unit": "px",
+   "label": "Spostamento laterale di ogni lato (px)"
+  },
+  "profondita": {
+   "type": "number",
+   "default": 120,
+   "min": 0,
+   "max": 800,
+   "step": 5,
+   "unit": "px",
+   "label": "Differenza in Z (px): un lato si avvicina, l'altro si allontana"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power3.inOut"
+   ],
+   "label": "Easing dell'apertura"
+  },
+  "larghezzaBanner": {
+   "type": "number",
+   "default": 420,
+   "min": 100,
+   "max": 1000,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza banner (px)"
+  },
+  "altezzaBanner": {
+   "type": "number",
+   "default": 760,
+   "min": 100,
+   "max": 1800,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza banner (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 36,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#ff8a3d",
+   "label": "Colore banner A"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#4b6bff",
+   "label": "Colore banner B"
+  },
+  "coloreFondo": {
+   "type": "color",
+   "default": "#1a1230",
+   "label": "Colore di fondo dei banner (sfumatura)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 70,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "bannerA",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "right": "0px",
+    "bottom": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "larghezzaBanner",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaBanner",
+     "unit": "px"
+    },
+    "backgroundImage": {
+     "template": "linear-gradient(160deg, {coloreA} 0%, {coloreFondo} 100%)"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.3)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "bannerATesto",
+   "type": "text",
+   "parent": "bannerA",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "bannerB",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "right": "0px",
+    "bottom": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "larghezzaBanner",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaBanner",
+     "unit": "px"
+    },
+    "backgroundImage": {
+     "template": "linear-gradient(160deg, {coloreB} 0%, {coloreFondo} 100%)"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.3)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "bannerBTesto",
+   "type": "text",
+   "parent": "bannerB",
+   "text": {
+    "param": "testoB"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "bannerA",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanza",
+       "scale": -1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "bannerA",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angoloY",
+      "scale": 1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "bannerA",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angoloX",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "bannerA",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": 1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "bannerB",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanza",
+       "scale": 1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "bannerB",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angoloY",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "bannerB",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angoloX",
+      "scale": 1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "bannerB",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Due banner sovrapposti al centro, frontali.",
+  "final": "Banner aperti ai lati con rotazioni Y e X di segno opposto e profondità opposte."
+ },
+ "constraints": [
+  "Prospettiva CSS sul quadro al posto della camera 35 mm (1050 px su 36 mm di larghezza del sensore, ipotesi).",
+  "Valori del tutorial: rotazione di gruppo ±15°, Y ±30° per i banner, X ±15°. Distanza laterale (220 px), differenza in Z (120 px), dimensioni e colori dei banner sono stimati.",
+  "Un solo banner per lato: il tutorial ruota più livelli per gruppo (tre per lato) e regola ogni livello a mano; si replica duplicando il banner con gli stessi keyframe.",
+  "Non modellati: null di controllo, rotazioni residue su Z, wire_rotation 27,5 (citata per le spade, non riferita a un banner)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "bannerA",
+    "property": "rotateY",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "bannerB",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "bannerA",
+    "property": "rotateY",
+    "equals": 30,
+    "when": {
+     "angoloY": 30
+    }
+   },
+   {
+    "frame": "end",
+    "element": "bannerB",
+    "property": "rotateY",
+    "equals": -30,
+    "when": {
+     "angoloY": 30
+    }
+   },
+   {
+    "frame": "end",
+    "element": "bannerA",
+    "property": "rotateX",
+    "equals": -15,
+    "when": {
+     "angoloX": 15
+    }
+   },
+   {
+    "frame": "end",
+    "element": "bannerB",
+    "property": "rotateX",
+    "equals": 15,
+    "when": {
+     "angoloX": 15
+    }
+   },
+   {
+    "frame": "end",
+    "element": "bannerA",
+    "property": "translate",
+    "equals": [
+     -220,
+     0
+    ],
+    "when": {
+     "distanza": 220
+    }
+   },
+   {
+    "frame": "end",
+    "element": "bannerB",
+    "property": "translateZ",
+    "equals": -120,
+    "when": {
+     "profondita": 120
+    }
+   }
+  ]
+ }
+}

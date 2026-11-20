@@ -1,0 +1,255 @@
+[
+ {
+  "id": "motion-153",
+  "slug": "staggered-bars-timeline",
+  "nome": "Barre in timeline finta",
+  "categoria": "grafico",
+  "frequenza": 2,
+  "sintesi": "Barre arrotondate di colori e larghezze diverse entrano da lati diversi con opacità e posizione a picco, fermandosi con un rallentamento lungo.",
+  "capacita": [
+   "rounded-rect",
+   "translate"
+  ],
+  "passi_ae": [
+   "Rounded rectangle tool; fill solido, stroke disattivato, arrotondamento ridotto",
+   "Colore campionato dalla forma con il color picker",
+   "Duplica il layer e cambia colore; deseleziona Constraint Proportions e varia X per cambiare la larghezza",
+   "Seleziona tutti i layer, F9, Graph Editor: picco a sinistra e fine molto lenta",
+   "Attiva lo switch Motion Blur; pre-componi tutto come 'timeline'",
+   "P per position: keyframe all'inizio e poi in avanti",
+   "Alt+Shift+T per l'opacità: 0% all'inizio",
+   "Selezionare i keyframe e easy ease, con picco a sinistra nel graph editor"
+  ],
+  "valori": {
+   "opacita_iniziale": 0
+  },
+  "fonti": [
+   {
+    "video": "wee0qqMsHgQ",
+    "minuti": [
+     "0:21",
+     "1:46"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "4Bv00LnTXQ4",
+    "minuti": [
+     "5:34",
+     "6:16"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-154",
+  "slug": "rounded-corner-image-mask",
+  "nome": "Angoli arrotondati su immagini",
+  "categoria": "ui",
+  "frequenza": 2,
+  "sintesi": "Una forma o maschera arrotondata ritaglia screenshot e asset precomposti eliminando gli angoli spigolosi, per leggerli come card.",
+  "capacita": [
+   "rounded-rect",
+   "clip",
+   "image"
+  ],
+  "passi_ae": [
+   "tenere premuto il Rectangle Tool e scegliere Rounded Rectangle",
+   "impostare Fill senza Stroke e adattare alla forma dello screenshot",
+   "Modes: Track Matte dello screenshot = shape layer 1",
+   "duplicare lo shape layer, rinominare il primo 'cover' (fill) e il duplicato come bordo (stroke)",
+   "Pre-compose di ogni asset, spostare tutti gli attributi nel nuovo comp, rinominare 1 e 2",
+   "Scalare il comp, selezionare il layer e usare lo strumento Rounded Rectangle"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "OpCXGcGm9Ww",
+    "minuti": [
+     "0:21",
+     "1:11"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "pLSaS2GTUtA",
+    "minuti": [
+     "0:20",
+     "0:41"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-155",
+  "slug": "thumbnail-stagger-slide-in",
+  "nome": "Miniature che salgono in cascata",
+  "categoria": "ui",
+  "frequenza": 2,
+  "sintesi": "Più miniature arrotondate salgono dal basso con opacità da 0 e keyframe sfasati (Ctrl+Alt) con curva a picco a sinistra, mascherate dal frame.",
+  "capacita": [
+   "image",
+   "translate",
+   "opacity",
+   "clip"
+  ],
+  "passi_ae": [
+   "Posizionare le miniature precomposte (thumbnail) e ridurne la scala con S.",
+   "Selezionare tutte le miniature, premere P e creare un keyframe di posizione con il movimento dal basso.",
+   "Selezionare i keyframe, F9, e creare un picco a sinistra nel Graph Editor.",
+   "Sfalsare i keyframe per dare respiro allo scorrimento.",
+   "Impostare il Track Matte delle miniature sul frame e riattivare la visibilità.",
+   "Keyframe di posizione su tutte le miniature (Alt+Shift+P), spostate in basso",
+   "F9 e Graph Editor con picco a sinistra, poi comprimere",
+   "Keyframe di opacita sulle miniature",
+   "Selezionare la prima e la terza, Ctrl+Alt per sfasare"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "OGGCp4Q6S6Q",
+    "minuti": [
+     "6:34",
+     "8:06"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "_x-8yElZwkY",
+    "minuti": [
+     "11:38",
+     "12:40"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-156",
+  "slug": "label-opacity-fade",
+  "nome": "Etichetta che appare o svanisce",
+  "categoria": "ui",
+  "frequenza": 2,
+  "sintesi": "Etichette o numeri compaiono in dissolvenza da 0 a 100% nel momento giusto o svaniscono da 100% a 0%, parentati all'elemento a cui appartengono.",
+  "capacita": [
+   "opacity"
+  ],
+  "passi_ae": [
+   "Testo «1» centrato, parentato alla bolla con pick whip",
+   "Keyframe di Opacity, avanzare, 0%",
+   "Alt+Shift+T per il keyframe di Opacity, portare a 0%",
+   "Copiare i keyframe e incollarli al centro, poi time reverse per la discesa",
+   "Parent del testo al livello dell'oggetto"
+  ],
+  "valori": {
+   "opacita_finale": 0,
+   "opacita_iniziale": 0
+  },
+  "fonti": [
+   {
+    "video": "IsViVfqfEkc",
+    "minuti": [
+     "4:14",
+     "4:57"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gD-ypLsKls4",
+    "minuti": [
+     "8:10",
+     "11:40"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-157",
+  "slug": "grid-background",
+  "nome": "Sfondo a griglia",
+  "categoria": "forma",
+  "frequenza": 2,
+  "sintesi": "Una griglia sottile (Effetto Grid, Border 2) semitrasparente o di colore quasi uguale allo sfondo struttura il fondo senza distrarre.",
+  "capacita": [
+   "opacity",
+   "color"
+  ],
+  "passi_ae": [
+   "Duplicare il solid di sfondo e aggiungere Effetti > Generate > Grid",
+   "Angolo della griglia spostato a sinistra, Border a 2",
+   "Opacita del livello a 50%",
+   "creare alcune linee sottili",
+   "colore quasi uguale allo sfondo",
+   "griglia regolabile con espressioni (link nella descrizione del video, non mostrata)"
+  ],
+  "valori": {
+   "border": 2,
+   "opacita": 50
+  },
+  "fonti": [
+   {
+    "video": "GlARDZv3ZAI",
+    "minuti": [
+     "0:22",
+     "0:44"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "Sw9Mm78dKlo",
+    "minuti": [
+     "2:40",
+     "2:40"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-158",
+  "slug": "squash-and-stretch-scale-y",
+  "nome": "Schiacciamento e allungamento con scala su Y",
+  "categoria": "effetto",
+  "frequenza": 2,
+  "sintesi": "Il soggetto si deforma durante il movimento: frame compresso in altezza/larghezza in caduta con motion blur, o scala solo in Y che schiaccia l'elemento all'impatto mentre un null lo fa seguire un altro elemento.",
+  "capacita": [
+   "scale",
+   "translate",
+   "blur"
+  ],
+  "passi_ae": [
+   "Ridurre la scala del personaggio e precomporlo, spostando tutti gli attributi nella nuova composizione.",
+   "Dentro la precomposizione, usare Ctrl+K per regolare il frame: comprimere la larghezza e allungare l'altezza.",
+   "Creare keyframe di Position (P) dall'alto verso il basso in circa 2 secondi.",
+   "Selezionare i keyframe, applicare easy ease e attivare il motion blur (il livello precomposto va riattivato dopo la precomposizione).",
+   "Null sopra il cappello, agganciato con Shift+pick whip e poi parentato senza Shift",
+   "Keyframe di posizione, mid graph; scala giu con espressione copiata e Y-only (togliere constrain proportions)",
+   "Cappello diviso con Ctrl+Shift+D al momento giusto e il layer superiore posizionato sopra il rettangolo",
+   "Null rinominato hat controller e parentato alla frame"
+  ],
+  "valori": {
+   "durata_secondi": 2
+  },
+  "fonti": [
+   {
+    "video": "N4Gvpjj850o",
+    "minuti": [
+     "3:24",
+     "4:25"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Zg4QAyt-izY",
+    "minuti": [
+     "7:33",
+     "9:24"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

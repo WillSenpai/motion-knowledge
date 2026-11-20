@@ -1,0 +1,460 @@
+[
+ {
+  "slug": "range-ramp-text-reveal",
+  "rif": "character-stagger",
+  "frequenza": 25,
+  "sintesi": "Un animatore di testo sposta le lettere (X da -50 a 125 o Y da 50 a 250, a volte con blur 30 o scala 0%) mentre l'opacità parte da 0%. Il range selector a rampa (Ramp Up, Ease Low 100%, offset da -100% a 100%) le fa comparire in sequenza, stile titoli Apple.",
+  "valori": {
+   "position_x": 90,
+   "opacita": 0,
+   "low": 100,
+   "offset_iniziale": -100,
+   "offset_finale": 100,
+   "blur": 25,
+   "offset_nascosto": -100,
+   "offset_visibile": 100,
+   "forma_range_selector": "ramp up",
+   "ease_pct": 100,
+   "offset_iniziale_pct": -100,
+   "offset_finale_pct": 100,
+   "opacita_iniziale_pct": 0,
+   "scala_iniziale_pct": 0,
+   "blur_animatore": 30,
+   "ease_low": 100,
+   "position_animate": -100,
+   "opacity": 0,
+   "ease_high": -20,
+   "offset_da": -100,
+   "offset_a": 100,
+   "opacita_iniziale": 0,
+   "posizione_y_animatore": 200,
+   "x_iniziale": -100,
+   "position": 200,
+   "posizione_y_animator": 100,
+   "scala_iniziale_percentuale": 0,
+   "offset_iniziale_percentuale": -100,
+   "offset_finale_percentuale": 100,
+   "opacity_animatore": 0,
+   "tracking": 85,
+   "character_offset": 20,
+   "is_high": -100,
+   "is_low": 100,
+   "font": "Asphalt Bold",
+   "shape_range_selector": "Ramp Up",
+   "posizione_y": 50,
+   "opacita_iniziale_percentuale": 0,
+   "ease_low_percentuale": 100,
+   "posizione_y_animazione": 100,
+   "posizione_x_animator": 50,
+   "raggio_deep_glow": 1000,
+   "posizione_animator": -100,
+   "range_selector_start_finale": 100,
+   "y_iniziale": 150,
+   "position_iniziale": -50,
+   "ease_low_percent": 100,
+   "animator_valore_50": "proprietà trascritta 'white', probabilmente Y",
+   "posizione_animazione": 200,
+   "ease_high_pct": 100,
+   "easing": 100,
+   "high": -20
+  }
+ },
+ {
+  "slug": "slide-in-eased-entrance",
+  "rif": "testo-scorrimento-sfocatura",
+  "frequenza": 21,
+  "sintesi": "Un elemento (logo, testo, notifica, cornice, foglio) entra scorrendo dal basso o da destra con keyframe di posizione e picco di velocità a sinistra: parte di colpo e frena morbido, in pochi frame (circa 10-25). Spesso accompagnato da fade di opacità da 0, leggera rotazione (da -90 o da pochi gradi a 0) o scala, e da motion blur per ammorbidire l'entrata. Variante del testo a scorrimento con sfocatura direzionale.",
+  "valori": {
+   "accorciamento_frame": 2,
+   "opacita_iniziale": 0,
+   "rotazione_gradi": -90,
+   "frame_entrata": 23,
+   "frame_sfasamento": 2,
+   "tasto_easy_ease": "F9",
+   "font_firma": "Ephesus",
+   "colore_top_secret": "rosso"
+  }
+ },
+ {
+  "slug": "staggered-word-slide-in",
+  "rif": "character-stagger",
+  "frequenza": 12,
+  "sintesi": "Ogni parola o riga è un livello separato con keyframe di posizione (da sinistra, destra, basso o fuori frame) e opacità da 0%, sfasato di 1-3 frame dal precedente (Ctrl+Alt); curva a picco a sinistra e motion blur rendono la cascata netta.",
+  "valori": {
+   "sfasamento_frame": 2,
+   "animatore_x": -50,
+   "animatore_y": 50,
+   "opacita_finale": 0,
+   "frame_spostamento_keyframe": 3,
+   "colore_enfasi": "rosso",
+   "opacita_iniziale_pct": 0,
+   "y_posizione": 960,
+   "durata_frame": 1
+  }
+ },
+ {
+  "slug": "bounce-scala-dimensione",
+  "rif": "shape-pop",
+  "frequenza": 7,
+  "sintesi": "Espressione di rimbalzo (ampiezza 0.25, frequenza e decadimento regolabili) su scala o Size del rettangolo (Constrain Proportions spento, Y a 0) produce overshoot elastico quando elemento o frame appare; anche scale che scatta su un solo asse.",
+  "valori": {
+   "frame_di_ritorno": "2-3",
+   "y": 0,
+   "amplitude": 0.25,
+   "frequency": 10,
+   "decay": 1,
+   "intensita_espressione": 4
+  }
+ },
+ {
+  "slug": "word-based-text-reveal",
+  "rif": "character-stagger",
+  "frequenza": 7,
+  "sintesi": "Lo stesso animatore di posizione (X -50, o Y da -100 a 30) e opacità 0% agisce su parole intere (Based On Words o selettore a espressione) invece che su caratteri, quindi le parole entrano o cadono una dopo l'altra con ritmo più leggibile.",
+  "valori": {
+   "position_x": 100,
+   "opacita_animatore": 0,
+   "opacita_iniziale": 0,
+   "y_animator_discesa": -100,
+   "x_animator_ingresso": -100,
+   "y_iniziale": 30,
+   "posizione_x_iniziale": -50,
+   "opacita_iniziale_percentuale": 0,
+   "animatore_position": 50,
+   "opacita_iniziale_percento": 0,
+   "ease_high": -20,
+   "ease_low_percento": 100,
+   "offset_iniziale_percento": -100,
+   "offset_finale_percento": 100
+  }
+ },
+ {
+  "slug": "elastic-overshoot-scale",
+  "rif": "shape-pop",
+  "frequenza": 7,
+  "sintesi": "Forma, logo o blocco parte da scala/dimensione 0 e supera il 100% con un rimbalzo elastico (espressione di bounce o picco nel value graph) prima di assestarsi; gli ultimi keyframe vengono compressi per un effetto più secco. Se concatenato su più blocchi con piccolo ritardo dà un effetto domino.",
+  "valori": {
+   "scala_iniziale": 0,
+   "scala_logo_spotify": 43,
+   "scala_finale": 100
+  }
+ },
+ {
+  "slug": "shape-track-matte-reveal",
+  "rif": "masked-text-reveal",
+  "frequenza": 6,
+  "sintesi": "Un rettangolo (anche arrotondato) usato come track matte cresce o si contrae con easing e rivela il contenuto solo nella sua area: da un angolo, da una striscia centrale (size X da 0), o restringendosi per «trascinare» il testo. Duplicare la forma con scarto di un frame per bordi netti.",
+  "valori": {
+   "size_iniziale": 0,
+   "dimensione_x_finale": 0,
+   "dimensione_x_iniziale": 0,
+   "durata_frame": 1,
+   "opacita_iniziale_percent": 0
+  }
+ },
+ {
+  "slug": "text-line-word-stagger",
+  "rif": "character-stagger",
+  "frequenza": 5,
+  "sintesi": "Parole, righe o voci di lista entrano nella stessa direzione sfalsate di 2 frame (fino a 4 per le ultime) con fade da 0 a 100 e picco a sinistra; il secondo testo parte dopo il primo per mantenere leggibile il ritmo di lettura.",
+  "valori": {
+   "sfasamento_frame": 2,
+   "opacita_iniziale": 0,
+   "offset_frame": 4,
+   "sfasamento_frame_min": 1,
+   "sfasamento_frame_max": 2,
+   "offset_primi_layer_frame": 2,
+   "offset_successivi_layer_frame": 4
+  }
+ },
+ {
+  "slug": "text-slide-offset-direction",
+  "rif": "character-stagger",
+  "frequenza": 4,
+  "sintesi": "Un animatore sposta il testo con X/Y diversi (X -50 da sinistra, Y 50 dal basso, Y -100 dall'alto, X 100 da destra) con opacità da 0%; la direzione segue il movimento degli altri elementi, e partenze meno distanti (-100 invece di -200) rendono l'ingresso meno brusco.",
+  "valori": {
+   "posizione_x_animatore": -50,
+   "posizione_y_partenza": -100,
+   "x_da_centro": -50,
+   "amount_animatore": 1,
+   "x_da_destra": 100,
+   "x": 0,
+   "y": 50
+  }
+ },
+ {
+  "slug": "directional-blur-adjustment-transition",
+  "rif": "testo-scorrimento-sfocatura",
+  "frequenza": 4,
+  "sintesi": "Adjustment layer di pochi frame (1-3) tagliato al cambio di scena con Gaussian o Directional Blur (blurriness circa 100-150): prima orizzontale poi verticale più forte, o con direzione animata (es. 40 gradi), per una scia che esce e rientra e ammorbidisce il salto tra le inquadrature.",
+  "valori": {
+   "blurriness_iniziale": 100,
+   "blurriness_alternativa": 150,
+   "blurriness_verticale_variante": 350,
+   "durata_livello_frame": 2,
+   "lunghezza_blur": 150,
+   "direzione_iniziale": 40,
+   "direzione_intermedia": 100,
+   "direzione_finale": 90,
+   "durata_frame": 1
+  }
+ },
+ {
+  "slug": "scale-pop-from-zero",
+  "rif": "shape-pop",
+  "frequenza": 3,
+  "sintesi": "Cerchi, cornici o rettangoli arrotondati scalano da 0 a pieno (Easy Ease, picco a sinistra), a volte con rotazione da espressione, ancora nell'angolo o ritardo che crea cascata.",
+  "valori": {
+   "scala_iniziale_percentuale": 0,
+   "rotazione_espressione": -15
+  }
+ },
+ {
+  "slug": "raggi-luce-shine",
+  "rif": "testo-burst-pop",
+  "frequenza": 3,
+  "sintesi": "Raggi luminosi partono da un punto sorgente (Trapcode/Red Giant Shine, Colorize None per il bianco) e si estendono sul testo o sul frame; lo shimmer più alto li rende dettagliati. Resa web con radial blur additivo e gradienti conici.",
+  "valori": {
+   "colorize": "None"
+  }
+ },
+ {
+  "slug": "testo-clip-nel-frame",
+  "rif": "masked-text-reveal",
+  "frequenza": 3,
+  "sintesi": "Il testo usa il frame o la bolla come track matte, così le parole escono o entrano solo dentro il contenitore e non appaiono mai fuori dai bordi.",
+  "valori": {}
+ },
+ {
+  "slug": "progress-bar-fill",
+  "rif": "trim-path-draw",
+  "frequenza": 3,
+  "sintesi": "Una base (opacità 20% o colore) con sopra un riempimento che cresce con Trim Paths o maschera rettangolare fino a un punto oltre il centro, con andatura morbida.",
+  "valori": {
+   "scala_iniziale": 0,
+   "trim_end_finale": 70,
+   "opacita_traccia_percent": 20
+  }
+ },
+ {
+  "slug": "jaws-wipe-color-reveal",
+  "rif": "wipe-color-reveal",
+  "frequenza": 3,
+  "sintesi": "Un bordo a punte (CC Jaws) o una banda triangolare ondulata attraversa lo schermo con completamento da 0 a 100 (o da 100 a 0) e picco sul lato destro: passa un colore (bianco/nero) che scopre il testo della scena successiva.",
+  "valori": {
+   "completion_finale": 0,
+   "height_spike": 28,
+   "risoluzione": "1920x1080",
+   "completion_iniziale": 100
+  }
+ },
+ {
+  "slug": "ombra-colorata",
+  "rif": "drop-shadow-morbida",
+  "frequenza": 2,
+  "sintesi": "Come la drop shadow morbida ma con colore preso dalla grafica (picker sul logo) o bianco: opacità ridotta e distanza zero danno un alone sottile e colorato attorno all'oggetto.",
+  "valori": {
+   "opacita_ombra": 30,
+   "distanza": 0
+  }
+ },
+ {
+  "slug": "wipe-progress",
+  "rif": "wipe-color-reveal",
+  "frequenza": 2,
+  "sintesi": "Un Linear Wipe (angolo -90) o un Radial Wipe rivela una barra o un anello da 0 a 100% con easing a picco a sinistra: si legge come un caricamento che si completa.",
+  "valori": {
+   "wipe_angle": -90,
+   "transition_completion_finale": 100,
+   "radial_wipe_completion": 100
+  }
+ },
+ {
+  "slug": "staggered-letter-layers",
+  "rif": "character-stagger",
+  "frequenza": 2,
+  "sintesi": "Le lettere di un titolo sono livelli distinti che appaiono con opacità da 0% e distanza di 1-3 frame l'una dall'altra; un drop shadow (distanza 0, morbidezza 150) le stacca dallo sfondo.",
+  "valori": {
+   "frame_tra_lettere": 3,
+   "distanza_drop_shadow": 0,
+   "morbidezza_drop_shadow": 150,
+   "ritardo_frame": 1
+  }
+ },
+ {
+  "slug": "word-scale-pop",
+  "rif": "shape-pop",
+  "frequenza": 2,
+  "sintesi": "Ogni parola cresce da scala 0 con un leggero rimbalzo (ancora in alto a sinistra), sfasata di pochi frame; una parola chiave può ingrandirsi con Shift+S e poi svanire per enfasi.",
+  "valori": {
+   "offset_frame": 3,
+   "scala_iniziale": 0
+  }
+ },
+ {
+  "slug": "feathered-mask-text-reveal",
+  "rif": "masked-text-reveal",
+  "frequenza": 2,
+  "sintesi": "Una maschera rettangolare con feather nasconde la parte alta o il punto di partenza e arrivo del testo, che emerge da una linea morbida invece che da un bordo netto.",
+  "valori": {
+   "feather": 7
+  }
+ },
+ {
+  "slug": "line-grow-punch-in",
+  "rif": "trim-path-draw",
+  "frequenza": 2,
+  "sintesi": "Una linea bianca parte da un punto piccolo o dal basso con un colpo iniziale rapido (picco ripido) e cresce fino alla larghezza o altezza finale; un rettangolo di un solo frame può dare un flash.",
+  "valori": {
+   "testo_altezza": "7'4\""
+  }
+ },
+ {
+  "slug": "hand-drawn-stroke-text",
+  "rif": "trim-path-draw",
+  "frequenza": 2,
+  "sintesi": "Il testo viene convertito in forme o maschere a penna per lettera e ogni tracciato è rivelato con End da 0%, invece di disegnare le linee a mano sopra il testo.",
+  "valori": {
+   "font": "Gabriola",
+   "stroke_width": 6,
+   "end_iniziale": 0
+  }
+ },
+ {
+  "slug": "inverted-matte-text-swap",
+  "rif": "masked-text-reveal",
+  "frequenza": 2,
+  "sintesi": "Una forma in movimento maschera il primo testo e, invertita, il secondo: dove passa la forma appare il nuovo contenuto. Stesso principio con una forma di transizione nera e matte invertito che rivela la scena.",
+  "valori": {}
+ },
+ {
+  "slug": "linear-wipe-reveal",
+  "rif": "masked-text-reveal",
+  "frequenza": 2,
+  "sintesi": "Linear Wipe con angolo 0 e completamento che parte intorno al 55-60% fino a 100%, oppure rettangolo mascherato su livello con Glow animato da sinistra a destra con feather ampio: l'elemento esce dal logo o il testo appare con bordo morbido.",
+  "valori": {
+   "wipe_angle_gradi": 0,
+   "completamento_iniziale_pct": "55-60",
+   "completamento_finale_pct": 100,
+   "mask_feather": 200,
+   "glow_radius": 60
+  }
+ },
+ {
+  "slug": "logo-frantumazione-shutter",
+  "rif": "smaterializzazione-logo-3d",
+  "frequenza": 1,
+  "sintesi": "Il logo si spezza in frammenti vetrosi che si separano per rotazione ed estrusione (viscosità 0.5, gravità regolata); il logo sfuma e riduce la scala dopo la rottura lasciando spazio al video.",
+  "valori": {
+   "repetitions": 14,
+   "strength": 2.5,
+   "rotation_speed": 0.06,
+   "viscosity": 0.5,
+   "viscosity_finale_detta": 0.5,
+   "gravity": 0
+  }
+ },
+ {
+  "slug": "trim-path-frame-brackets",
+  "rif": "trim-path-draw",
+  "frequenza": 1,
+  "sintesi": "Un contorno attorno alla parola, o due forme simmetriche ai lati, si disegnano verso il centro con End da 0% fino a chiudersi attorno al testo.",
+  "valori": {
+   "colore_stroke": "arancione",
+   "trim_end_keyframe": 0
+  }
+ },
+ {
+  "slug": "pannello-descrizione-casella",
+  "rif": "testo-casella-adattiva",
+  "frequenza": 1,
+  "sintesi": "Il testo, isolato dallo sfondo, viene appoggiato su un rettangolo arrotondato semitrasparente così resta leggibile.",
+  "valori": {
+   "black_point": 40,
+   "opacita_sfondo_pct": 80
+  }
+ },
+ {
+  "slug": "punto-lungo-tracciato",
+  "rif": "trim-path-draw",
+  "frequenza": 1,
+  "sintesi": "Un punto bianco segue il percorso copiato mentre l'End di Trim Paths parte da 0%.",
+  "valori": {
+   "trim_end_iniziale_percento": 0
+  }
+ },
+ {
+  "slug": "random-order-char-reveal",
+  "rif": "character-stagger",
+  "frequenza": 1,
+  "sintesi": "Il range selector con Randomize Order attivo fa comparire le lettere in ordine casuale anziché sequenziale, per un ingresso più movimentato.",
+  "valori": {}
+ },
+ {
+  "slug": "posterized-letter-dance",
+  "rif": "wiggly-letters",
+  "frequenza": 1,
+  "sintesi": "Ogni lettera ha posizione X/Y e rotazione guidate da wiggle con Posterize che riduce la frequenza, così il movimento casuale procede a scatti.",
+  "valori": {
+   "posterize_time": 6,
+   "wiggle_posizione_primo_argomento": 5,
+   "wiggle_posizione_secondo_argomento": 6
+  }
+ },
+ {
+  "slug": "trim-path-neon-orbit",
+  "rif": "trim-path-draw",
+  "frequenza": 1,
+  "sintesi": "Trim Paths con segmento del 20% (Start/End) e Offset che compie un giro completo fa girare una linea luminosa attorno a un cerchio.",
+  "valori": {
+   "end": 20,
+   "start_fine": 20,
+   "offset_giri": 1
+  }
+ },
+ {
+  "slug": "trim-path-dashed-line",
+  "rif": "trim-path-draw",
+  "frequenza": 1,
+  "sintesi": "La linea con dashes (vuoti tra i segmenti) si disegna da inizio a fine con End keyframato, dando ritmo grafico.",
+  "valori": {
+   "trim_paths_end_iniziale_percent": 0
+  }
+ },
+ {
+  "slug": "in-frame-line-reveal",
+  "rif": "trim-path-draw",
+  "frequenza": 1,
+  "sintesi": "Una linea con Trim Paths viene limitata a un riquadro arrotondato con track matte, come una finestra che rivela.",
+  "valori": {
+   "spessore_stroke": 2.5
+  }
+ },
+ {
+  "slug": "inverted-mask-color-reveal",
+  "rif": "wipe-color-reveal",
+  "frequenza": 1,
+  "sintesi": "Una maschera sul livello invertito si espande fino a riempire il frame e la zona invertita cresce rivelando il cambio di colore.",
+  "valori": {}
+ },
+ {
+  "slug": "burst-triangle-repeater",
+  "rif": "testo-burst-pop",
+  "frequenza": 1,
+  "sintesi": "Un triangolo replicato 8 volte con Repeater nello stesso punto si apre a raggiera con scala, rotazione e opacità in sequenza.",
+  "valori": {
+   "copie_repeater": 8,
+   "posizione_repeater": 0,
+   "start_opacity_repeater": 14
+  }
+ },
+ {
+  "slug": "trim-path-reveal-overlap",
+  "rif": "trim-path-draw",
+  "frequenza": 1,
+  "sintesi": "Keyframe sovrapposti e sfasati su Start/End del trim path fanno comparire il tratto a ondate con ritmo simile alla scrittura a mano.",
+  "valori": {
+   "keyframe_successivo": 100
+  }
+ }
+]

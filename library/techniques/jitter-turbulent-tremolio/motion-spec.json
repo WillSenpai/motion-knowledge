@@ -1,0 +1,290 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-051",
+ "slug": "jitter-turbulent-tremolio",
+ "name": "Tremolio jitter con Turbulent Displace",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Cornice e testo tremano come disegnati a mano o futuristici: un Turbulent Displace con Amount e Size circa 11-15 il cui seme casuale cambia a scatti (Random Seed con espressione time*6, circa 6 cambi al secondo). Implementato con un filtro SVG feTurbulence + feDisplacementMap con seme animato; lo stesso filtro si applica a ogni elemento correlato.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "JITTER",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "ampiezza": {
+   "type": "number",
+   "default": 15,
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px",
+   "label": "Ampiezza della distorsione (Amount, scala del filtro in px)"
+  },
+  "frequenza": {
+   "type": "number",
+   "default": 0.04,
+   "min": 0.005,
+   "max": 0.2,
+   "step": 0.005,
+   "label": "Frequenza del rumore (Size: valore alto = rumore più fine)"
+  },
+  "variazioni": {
+   "type": "integer",
+   "default": 6,
+   "min": 1,
+   "max": 240,
+   "label": "Cambi di seme nella durata (time*6 = 6 al secondo: 6 in 30 fotogrammi)"
+  },
+  "coloreCornice": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore della cornice"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 8,
+   "min": 1,
+   "max": 40,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore della cornice (px)"
+  },
+  "larghezzaCornice": {
+   "type": "number",
+   "default": 800,
+   "min": 100,
+   "max": 1080,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza della cornice (px)"
+  },
+  "altezzaCornice": {
+   "type": "number",
+   "default": 420,
+   "min": 100,
+   "max": 1920,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza della cornice (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 150,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "displace"
+   }
+  },
+  {
+   "id": "contenuto",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": "url(#fx)"
+   }
+  },
+  {
+   "id": "cornice",
+   "type": "shape",
+   "parent": "contenuto",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "right": "0px",
+    "bottom": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "larghezzaCornice",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaCornice",
+     "unit": "px"
+    },
+    "border": {
+     "template": "{spessore|px} solid {coloreCornice}"
+    },
+    "boxSizing": "border-box",
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "contenuto",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fx",
+   "property": "displaceScale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "ampiezza"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "ampiezza"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "frequenza"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "frequenza"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "seed",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "variazioni"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Cornice e testo già distorti dal primo fotogramma (seme 0): il tremolio è costante.",
+  "final": "Stessa distorsione con un altro seme: la forma cambia a scatti a ogni fotogramma in cui il seme intero avanza."
+ },
+ "constraints": [
+  "Filtro SVG feTurbulence (fractalNoise, 2 ottave) + feDisplacementMap identico nei due motori; il seme è la traccia seed, intero per fotogramma (floor), senza casualità reale: il risultato è deterministico. In HyperFrames usa il campionatore.",
+  "Stimati: Amount di After Effects non è in px del filtro SVG (feDisplacementMap sposta al massimo ±scala/2); default 15 per il valore citato (11-15). Size 12-15 di After Effects è reso con frequenza 0,04 (stima, regolabile). Complexity 1-3 non modellata: il filtro ha 2 ottave fisse.",
+  "Il seme cresce da 0 a variazioni lungo la durata (espressione time*6 = 6 cambi al secondo, perciò 6 su 30 fotogrammi); con durate più lunghe alza «variazioni» in proporzione.",
+  "Il filtro agisce sull'intero gruppo «contenuto»: per applicarlo a un altro elemento usa style.filter = \"url(#fx)\". Il valore si copia, leggermente variato, sugli elementi correlati con più filtri e semi diversi."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 15,
+    "when": {
+     "ampiezza": 15
+    }
+   },
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "seed",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "seed",
+    "equals": 6,
+    "when": {
+     "variazioni": 6
+    }
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "baseFrequency",
+    "equals": 0.04,
+    "when": {
+     "frequenza": 0.04
+    }
+   }
+  ]
+ }
+}

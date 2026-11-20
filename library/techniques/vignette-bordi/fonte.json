@@ -1,0 +1,89 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 12 video (voce di catalogo «vignette-bordi»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "vignette-bordi",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 12
+ },
+ "video": [
+  {
+   "id": "5BUKcZuUNP4",
+   "titolo": "This Transition Makes Your Edits 10x Better | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=5BUKcZuUNP4&t=934s",
+   "minuti": [
+    "15:34",
+    "15:55"
+   ]
+  },
+  {
+   "id": "F9NYRzG1pRs",
+   "titolo": "That UI Animation came out so SMOOTH (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=F9NYRzG1pRs&t=196s",
+   "minuti": [
+    "3:16",
+    "3:16"
+   ]
+  },
+  {
+   "id": "ZdTzeKZKWKI",
+   "titolo": "Complex 3D Edit Made Easy (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ZdTzeKZKWKI&t=103s",
+   "minuti": [
+    "1:43",
+    "2:07"
+   ]
+  },
+  {
+   "id": "_2nlM1UoWqo",
+   "titolo": "How to Actually Combine 3D Scenes (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_2nlM1UoWqo&t=414s",
+   "minuti": [
+    "6:54",
+    "7:17"
+   ]
+  },
+  {
+   "id": "dHj6WflTmdE",
+   "titolo": "10 Stupidly Easy Editing Tricks You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=dHj6WflTmdE&t=581s",
+   "minuti": [
+    "9:41",
+    "10:01"
+   ]
+  },
+  {
+   "id": "it7uboiWSQo",
+   "titolo": "3 Effects Everyone Should Use (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=it7uboiWSQo&t=104s",
+   "minuti": [
+    "1:44",
+    "2:06"
+   ]
+  }
+ ],
+ "principio": "Un adjustment layer con Vignette (amount alto, Pin Highlights per tenere le luci) scurisce angoli e bordi, concentra lo sguardo al centro e nasconde bordi duri.",
+ "passi_ae": [
+  "Vignette sul livello del logo: amount aumentato, angolo di vista regolato",
+  "Pin highlights leggermente attivo per mantenere le alte luci",
+  "Vignette applicata come livello sopra l'animazione",
+  "Valore aumentato (valore preciso non detto)",
+  "Vignette aggiunta allo sfondo",
+  "Nuovo adjustment layer con Vignette",
+  "Applica CC Vignette e regola le impostazioni",
+  "applicare l'effetto Vignette",
+  "aumentare Amount fino a un look cinematografico",
+  "regolare Pin Highlights per ammorbidire gli angoli"
+ ],
+ "keywords": [
+  "vignetta",
+  "sui",
+  "bordi",
+  "vignette"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

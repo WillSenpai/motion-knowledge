@@ -1,0 +1,359 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-042",
+ "slug": "opposite-direction-slide-swap",
+ "name": "Scambio con scorrimenti opposti",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Due contenuti attraversano lo schermo in direzioni opposte: il primo esce a sinistra (o in alto), il secondo entra da destra (o dal basso). L'easing inOut mette la velocità massima a metà corsa, dove avviene il cambio di contenuto (dissolvenza incrociata brevissima), così lo scambio sembra un unico gesto. Si può scegliere l'asse (equivale a Separate Dimensions).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "testoA": {
+   "type": "string",
+   "default": "PRIMA",
+   "label": "Contenuto che esce"
+  },
+  "testoB": {
+   "type": "string",
+   "default": "DOPO",
+   "label": "Contenuto che entra"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "min": 8,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "direzione": {
+   "type": "enum",
+   "options": [
+    "orizzontale",
+    "verticale"
+   ],
+   "default": "orizzontale",
+   "label": "Asse dello scorrimento"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 1300,
+   "min": 200,
+   "max": 3000,
+   "step": 10,
+   "unit": "px",
+   "label": "Distanza di corsa orizzontale (px; sull'asse verticale x1,4)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power3.inOut",
+   "suggested": [
+    "power3.inOut",
+    "power4.inOut",
+    "power2.inOut"
+   ],
+   "label": "Easing (velocità massima a metà)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "colorA": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del contenuto che esce"
+  },
+  "colorB": {
+   "type": "color",
+   "default": "#d97757",
+   "label": "Colore del contenuto che entra"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "gruppoA",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "testoA",
+   "type": "text",
+   "parent": "gruppoA",
+   "text": {
+    "param": "testoA"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colorA"
+    }
+   }
+  },
+  {
+   "id": "gruppoB",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "testoB",
+   "type": "text",
+   "parent": "gruppoB",
+   "text": {
+    "param": "testoB"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colorB"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "gruppoA",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "orizzontale": [
+        {
+         "param": "distanza",
+         "scale": -1
+        },
+        0
+       ],
+       "verticale": [
+        0,
+        {
+         "param": "distanza",
+         "scale": -1.4
+        }
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "gruppoB",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "orizzontale": [
+        {
+         "param": "distanza"
+        },
+        0
+       ],
+       "verticale": [
+        0,
+        {
+         "param": "distanza",
+         "scale": 1.4
+        }
+       ]
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "gruppoA",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.42,
+     "value": 1
+    },
+    {
+     "t": 0.58,
+     "value": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "element": "gruppoB",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.42,
+     "value": 0
+    },
+    {
+     "t": 0.58,
+     "value": 1,
+     "easing": "linear"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Il primo contenuto al centro, il secondo fuori quadro.",
+  "final": "Il secondo contenuto al centro, il primo uscito dal lato opposto."
+ },
+ "constraints": [
+  "Il cambio avviene tra il 42% e il 58% della durata, intorno al picco di velocità di power3.inOut: valori stimati.",
+  "La curva a U / picco al centro dei tutorial è approssimata da una inOut GSAP; la forma esatta del Graph Editor non è replicata.",
+  "Durata di 3 s nel tutorial (con tempo accelerato): qui 45 fotogrammi (1,5 s), stimati.",
+  "Nei tutorial gli oggetti sono poster o gruppi con maschere: qui due testi, il contenuto va duplicato per usarli con altri elementi.",
+  "La distanza verticale è la orizzontale moltiplicata per 1,4 (1920 contro 1080 di quadro)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "gruppoA",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "gruppoA",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "gruppoB",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "gruppoB",
+    "property": "translate",
+    "equals": [
+     1300,
+     0
+    ],
+    "when": {
+     "direzione": "orizzontale",
+     "distanza": 1300
+    }
+   },
+   {
+    "frame": "end",
+    "element": "gruppoA",
+    "property": "translate",
+    "equals": [
+     -1300,
+     0
+    ],
+    "when": {
+     "direzione": "orizzontale",
+     "distanza": 1300
+    }
+   },
+   {
+    "frame": "end",
+    "element": "gruppoB",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "gruppoB",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "gruppoA",
+    "property": "opacity",
+    "equals": 0
+   }
+  ]
+ }
+}

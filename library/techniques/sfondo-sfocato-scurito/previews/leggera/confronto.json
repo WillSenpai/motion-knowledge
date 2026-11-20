@@ -1,0 +1,33 @@
+{
+  "compId": "sfondo-sfocato-scurito--leggera",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.995409
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.994842
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.997654
+    },
+    {
+      "frame": 10,
+      "secondi": 0.3333,
+      "ssim": 0.997796
+    },
+    {
+      "frame": 19,
+      "secondi": 0.6333,
+      "ssim": 0.997861
+    }
+  ],
+  "creato": "2026-11-20T20:19:24.823Z",
+  "ssimMinimo": 0.994842
+}

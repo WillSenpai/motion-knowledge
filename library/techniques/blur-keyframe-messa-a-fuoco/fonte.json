@@ -1,0 +1,92 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 8 video (voce di catalogo «blur-keyframe-messa-a-fuoco»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "blur-keyframe-messa-a-fuoco",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 8
+ },
+ "video": [
+  {
+   "id": "3E9IqnLcy9Q",
+   "titolo": "This Editing Method Makes Any Reel Look Premium (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=3E9IqnLcy9Q&t=533s",
+   "minuti": [
+    "8:53",
+    "9:13"
+   ]
+  },
+  {
+   "id": "HCYJBOWvTRw",
+   "titolo": "Make Minimalistic UI Animations to gain attention (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=HCYJBOWvTRw&t=1253s",
+   "minuti": [
+    "20:53",
+    "21:55"
+   ]
+  },
+  {
+   "id": "Sw9Mm78dKlo",
+   "titolo": "5 Design Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Sw9Mm78dKlo&t=138s",
+   "minuti": [
+    "2:18",
+    "2:18"
+   ]
+  },
+  {
+   "id": "WD1fG3W21Ps",
+   "titolo": "These Minimalistic Animations Take Over Instagram! | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=WD1fG3W21Ps&t=568s",
+   "minuti": [
+    "9:28",
+    "9:49"
+   ]
+  },
+  {
+   "id": "aBG8Or7xBng",
+   "titolo": "How to actually edit Viral 3D Reels (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=aBG8Or7xBng&t=570s",
+   "minuti": [
+    "9:30",
+    "9:53"
+   ]
+  },
+  {
+   "id": "gr-znnBnhpk",
+   "titolo": "How to make iMessage Text Bubble Animation in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gr-znnBnhpk&t=557s",
+   "minuti": [
+    "9:17",
+    "10:37"
+   ]
+  }
+ ],
+ "principio": "Gaussian o Fast Box Blur keyframato (da circa 30-60 a 0, Repeat Edge Pixels spento) fa uscire testo, emoji o oggetti dalla sfocatura mettendoli a fuoco, o li dissolve nello sfondo; copre il cambio e dà effetto liquido.",
+ "passi_ae": [
+  "Selezionare il video, aggiungere Gaussian Blur",
+  "Keyframe della sfocatura, avanzare nel tempo e portarla a 50",
+  "Estendere il movimento, F9 sui keyframe, motion blur attivato",
+  "Gaussian Blur sul testo con keyframe, Repeat Edge Pixels disattivato, sfasato dallo zoom",
+  "Deep Glow sul testo con Exposure a 0.3",
+  "Motion Blur attivato sui livelli animati (screenshot, rotazione, testo)",
+  "sfocare il testo fino a farlo sparire nello sfondo",
+  "usare il blur per transizioni o depth of field in 3D",
+  "Adjustment layer blur sopra lo sfondo e sotto avatar e freccia",
+  "Gaussian Blur con keyframe di Blurriness, poi portato a circa 13"
+ ],
+ "keywords": [
+  "sfocatura",
+  "animata",
+  "messa",
+  "fuoco",
+  "blur",
+  "keyframe"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "lotto 4 (20/11/2026): fogli dei 6 default e dell'uscita guardati, identici nei due motori; l'uscita finisce vuota per costruzione"
+}

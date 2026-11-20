@@ -42,6 +42,8 @@ export function risolviValore(v, P) {
   }
   if (!isRef(v)) return v;
   let x = P[v.param];
+  // {param, fallback, url}: se il parametro è vuoto usa il valore di ripiego (es. un gradiente al posto dell'immagine mancante)
+  if (v.fallback !== undefined) return x ? (v.url ? `url("${x}")` : x) : v.fallback;
   if (v.map) return risolviValore(v.map[x], P); // i valori della mappa possono contenere altri riferimenti. es. {"param": "forma", "map": {"cerchio": "M…", "spunta": "M…"}}
   if (v.scale !== undefined) x = x * v.scale;
   if (v.direction) { const d = DIREZIONI[P[v.direction]] || [0, 0]; return [d[0] * x, d[1] * x]; }
@@ -63,14 +65,14 @@ export function risolviSpec(spec, override = {}) {
   const inverti = spec.playback?.reverseWhen ? P[spec.playback.reverseWhen.param] === spec.playback.reverseWhen.equals : false;
   const easingInverso = inverti && spec.playback.reverseEasing ? risolviValore(spec.playback.reverseEasing, P) : null;
 
-  const elementi = spec.elements.map((e) => {
+  const elementi = spec.elements.map((e, i) => {
     const stile = Object.fromEntries(Object.entries(e.style || {}).map(([k, v]) => [k, risolviValore(v, P)]));
     const testo = e.text !== undefined ? String(risolviValore(e.text, P)) : undefined;
     // un figlio per carattere, o per parola (lo spazio resta attaccato alla parola che lo precede)
     const figli = e.type === 'text-split' ? (risolviValore(e.split, P) === 'words' ? testo.match(/\S+\s*/g) || [] : [...testo]) : null;
     // attributi SVG (d, viewBox, stroke, strokeWidth, fill, strokeLinecap…): valori o riferimenti a parametri
     const attributi = Object.fromEntries(Object.entries(e.attrs || {}).map(([k, v]) => [k, risolviValore(v, P)]));
-    return {...e, stile, testo, figli, attributi};
+    return {...e, stile, testo, figli, attributi, ordine: i};
   });
 
   const tracce = [];
@@ -128,7 +130,15 @@ export function rgba(c) {
 const rgbaCss = ([r, g, b, a]) => `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, ${+a.toFixed(4)})`;
 const eColore = (v) => typeof v === 'string' && /^(#|rgb|transparent)/i.test(v);
 // interpolazione lineare in RGB, come fa GSAP: i due motori danno lo stesso colore
-const lerp = (a, b, u) => (eColore(a) ? rgbaCss(rgba(a).map((x, i) => x + (rgba(b)[i] - x) * u))
+/** Interpola due tracciati SVG con la stessa struttura (stessi comandi, stesso numero di numeri): morph tra forme. */
+const SPLIT_D = /(-?\d*\.?\d+(?:e-?\d+)?)/gi;
+const eTracciato = (v) => typeof v === 'string' && /^[MmLlHhVvCcSsQqTtAaZz]/.test(v.trim());
+function lerpTracciato(a, b, u) {
+  const pa = a.split(SPLIT_D), pb = b.split(SPLIT_D);
+  if (pa.length !== pb.length) throw new Error('morph: i due tracciati devono avere la stessa struttura (stessi comandi e numero di punti)');
+  return pa.map((tok, i) => (i % 2 === 1 ? +(Number(tok) + (Number(pb[i]) - Number(tok)) * u).toFixed(3) : tok)).join('');
+}
+const lerp = (a, b, u) => (eTracciato(a) ? lerpTracciato(a, b, u) : eColore(a) ? rgbaCss(rgba(a).map((x, i) => x + (rgba(b)[i] - x) * u))
   : Array.isArray(a) ? a.map((x, i) => x + (b[i] - x) * u) : a + (b - a) * u);
 
 /** Rumore 1D liscio e deterministico in [-1, 1] (value noise con seme): base del wiggle, niente Math.random. */
@@ -139,7 +149,7 @@ export function rumore(seme, x) {
 }
 
 /** Proprietà che GSAP non sa interpolare come tween: in HyperFrames richiedono il campionatore (hf-seek). */
-export const PROPRIETA_CAMPIONATE = ['wiggle', 'd', 'chars', 'counter', 'stdDeviation', 'displaceScale', 'baseFrequency', 'seed'];
+export const PROPRIETA_CAMPIONATE = ['wiggle', 'd', 'chars', 'counter', 'stdDeviation', 'displaceScale', 'baseFrequency', 'seed', 'shift', 'mask', 'maskInv']; // mask: GSAP interpola male le stringhe radial-gradient (provato con edge-blur-mask: il livello spariva a metà)
 export function richiedeCampionatore(spec, posterize = spec.posterizeFps ? 1 : 0) {
   if (posterize) return true;
   if (spec.tracks.some((t) => PROPRIETA_CAMPIONATE.includes(t.property))) return true;
@@ -206,6 +216,8 @@ export function statoInCss(s) {
   if (s.height) css.height = `${s.height.valore}px`;
   if (s.radius) css.borderRadius = `${s.radius.valore}px`;
   if (s.bgPos) css.backgroundPosition = `${s.bgPos.valore[0]}% ${s.bgPos.valore[1]}%`;
+  if (s.mask) css.WebkitMaskImage = css.maskImage = maskInCss(s.mask.valore, false);
+  if (s.maskInv) css.WebkitMaskImage = css.maskImage = maskInCss(s.maskInv.valore, true);
   if (s.color) css.color = s.color.valore;
   if (s.background) css.backgroundColor = s.background.valore;
   return css;
@@ -220,6 +232,17 @@ export function statoInCss(s) {
 export function trimInCss([inizio, fine]) {
   const lung = Math.max(0, fine - inizio);
   return {strokeDasharray: `${lung} 2`, strokeDashoffset: `${-inizio}`};
+}
+
+/**
+ * Maschera ellittica sfumata: [cx %, cy %, rx %, ry %, sfumatura %]. Normale = visibile dentro l'ellisse; invertita = visibile
+ * fuori (per sfocare o scurire solo i bordi, come una maschera invertita con feather su un adjustment layer).
+ */
+export function maskInCss([cx, cy, rx, ry, f], inverti) {
+  const dentro = Math.max(0, 100 - f);
+  return inverti
+    ? `radial-gradient(ellipse ${rx}% ${ry}% at ${cx}% ${cy}%, transparent ${dentro}%, #000 100%)`
+    : `radial-gradient(ellipse ${rx}% ${ry}% at ${cx}% ${cy}%, #000 ${dentro}%, transparent 100%)`;
 }
 
 /** clip: [alto, destra, basso, sinistra] in % → inset() (wipe e reveal rettangolari, come una maschera animata). */
@@ -243,13 +266,23 @@ export function primitiveFiltro(tipo, v = {}) {
       ['feDisplacementMap', {in: 'SourceGraphic', in2: 'rumore', scale: sc, xChannelSelector: 'R', yChannelSelector: 'G'}]];
     case 'grain': return [['feTurbulence', {type: 'fractalNoise', baseFrequency: bf, numOctaves: 1, seed: seme, stitchTiles: 'stitch', result: 'rumore'}],
       ['feColorMatrix', {in: 'rumore', type: 'saturate', values: 0}]];
+    case 'chromatic': { // aberrazione cromatica: canale rosso spostato di +shift, blu di -shift (px), verde fermo
+      const sh = v.shift ?? 0, m = (r, g, b) => `${r} 0 0 0 0  0 ${g} 0 0 0  0 0 ${b} 0 0  0 0 0 1 0`;
+      return [['feColorMatrix', {in: 'SourceGraphic', type: 'matrix', values: m(1, 0, 0), result: 'r'}],
+        ['feOffset', {in: 'r', dx: sh, dy: 0, result: 'r2'}],
+        ['feColorMatrix', {in: 'SourceGraphic', type: 'matrix', values: m(0, 1, 0), result: 'g'}],
+        ['feColorMatrix', {in: 'SourceGraphic', type: 'matrix', values: m(0, 0, 1), result: 'b'}],
+        ['feOffset', {in: 'b', dx: -sh, dy: 0, result: 'b2'}],
+        ['feBlend', {in: 'r2', in2: 'g', mode: 'screen', result: 'rg'}],
+        ['feBlend', {in: 'rg', in2: 'b2', mode: 'screen'}]];
+    }
     default: throw new Error(`filtro sconosciuto: ${tipo}`);
   }
 }
 /** Valori correnti delle tracce di un filtro al fotogramma f. */
 export function statoFiltro(R, id, f) {
   const s = statoElemento(R, id, f), v = {};
-  for (const k of ['stdDeviation', 'displaceScale', 'baseFrequency', 'seed']) if (s[k]) v[k] = s[k].valore;
+  for (const k of ['stdDeviation', 'displaceScale', 'baseFrequency', 'seed', 'shift']) if (s[k]) v[k] = s[k].valore;
   return v;
 }
 /** Testo visibile per chars (macchina da scrivere) e counter (contatore numerico). */
@@ -270,10 +303,13 @@ export function stileBase(el) {
     // gruppo = Null di After Effects: contenitore a tutto quadro, i figli ereditano trasformazioni e prospettiva 3D
     group: {position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', transformStyle: 'preserve-3d'},
     grain: {position: 'absolute', inset: 0, pointerEvents: 'none'},
+    image: {display: 'block', flexShrink: 0, backgroundSize: 'cover', backgroundPosition: 'center'},
     svg: {display: 'block', overflow: 'visible', flexShrink: 0},
     path: {},
   }[el.type] || {};
-  return {...base, ...el.stile};
+  // Ordine dei livelli come in After Effects: ogni elemento è posizionato e ha z-index pari alla sua posizione nell'elenco, così un figlio
+  // absolute non copre più i fratelli successivi (CSS disegna i posizionati sopra i non posizionati). Lo stile della spec può sovrascrivere.
+  return {position: 'relative', zIndex: el.ordine ?? 0, ...base, ...el.stile};
 }
 
 /** Variabili del pannello HyperFrames generate dai parametri della spec. */

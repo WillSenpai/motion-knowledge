@@ -1,0 +1,247 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-038",
+ "slug": "blur-keyframe-messa-a-fuoco",
+ "name": "Blur Keyframe Messa A Fuoco",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Sfocatura animata (Gaussian o Fast Box Blur keyframato, da circa 30-60 a 0, Repeat Edge Pixels spento): il testo esce dalla sfocatura e va a fuoco. In fase out il percorso si inverte e il testo si dissolve nello sfondo.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "blur": "px"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "FOCUS",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "blurIniziale": {
+   "type": "number",
+   "default": 30,
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "unit": "px",
+   "label": "Sfocatura iniziale (px; 30-60 nei tutorial)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ],
+   "label": "Easing della messa a fuoco"
+  },
+  "phase": {
+   "type": "enum",
+   "options": [
+    "in",
+    "out"
+   ],
+   "default": "in",
+   "label": "Fase: messa a fuoco (in) o dissolvenza nella sfocatura (out)"
+  },
+  "exitEasing": {
+   "type": "easing",
+   "default": "power3.in",
+   "suggested": [
+    "power3.in",
+    "power4.in",
+    "power2.in"
+   ],
+   "label": "Easing di uscita (fase out)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "testo",
+   "property": "blur",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "blurIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.4,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  }
+ ],
+ "playback": {
+  "reverseWhen": {
+   "param": "phase",
+   "equals": "out"
+  },
+  "reverseEasing": {
+   "param": "exitEasing"
+  }
+ },
+ "states": {
+  "initial": "Fase in: testo invisibile e sfocato di blurIniziale px.",
+  "final": "Fase in: testo nitido, sfocatura 0, opacità 1."
+ },
+ "constraints": [
+  "Il blur CSS non ripete i pixel dei bordi (come Repeat Edge Pixels spento nei tutorial).",
+  "Valori di Bart: sfocatura da 30 a 0 (da 50, 60, 35 o 13 secondo l'uso). Durata, easing e dissolvenza in opacità sono stimati.",
+  "Non modellati: il motion blur sui livelli animati, il Deep Glow con esposizione 0,3 sul testo e lo sfasamento dallo zoom."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "blur",
+    "equals": 30,
+    "when": {
+     "phase": "in",
+     "blurIniziale": 30
+    }
+   },
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "phase": "in"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "blur",
+    "equals": 0,
+    "when": {
+     "phase": "in"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "phase": "in"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "blur",
+    "equals": 30,
+    "when": {
+     "phase": "out",
+     "blurIniziale": 30
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "phase": "out"
+    }
+   }
+  ]
+ }
+}

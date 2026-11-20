@@ -1,0 +1,417 @@
+[
+ {
+  "id": "motion-081",
+  "slug": "blur-mappa-rumore",
+  "nome": "Blur guidato da mappa di rumore",
+  "categoria": "effetto",
+  "frequenza": 4,
+  "sintesi": "Un solid con Fractal o Turbulent Noise animato (evolution time*N, contrasto alto, in bianco e nero) fa da mappa per Compound Blur o da matte: la sfocatura appare solo dove la mappa è chiara e si muove a caso.",
+  "capacita": [
+   "blur",
+   "noise-texture",
+   "mask-shape"
+  ],
+  "passi_ae": [
+   "Solid rinominato fractal con Fractal Noise: contrast 238, brightness -67, scale 405, complexity 20",
+   "Alt+clic sullo stopwatch dell'evoluzione con espressione time * 150",
+   "Adjustment layer blur con Compound Blur; il layer della mappa è fractal, disattivato",
+   "Maximum blur a 10",
+   "Creare un solid chiamato fractal noise con effetto Fractal Noise",
+   "Fractal Type su Turbulent Sharp, Noise Type su Spline, Invert attivato, Contrast 150, Brightness 35",
+   "In Transform impostare Scale a 500 e Complexity a 20",
+   "In Sub Settings impostare Sub Influence a 80 e Sub Scaling a 55",
+   "Alt+clic su uno stopwatch della mappa (proprieta' non chiara nel parlato, dedotta: Evolution), scrivere posterize time(8), wiggle(2, 10) e time * 250",
+   "Creare un livello chiamato Compound Blur con effetto Compound Blur, mappa su Fractal Noise, Maximum Blur a 15",
+   "Livello di regolazione chiamato Blur con Gaussian Blur, blurriness 16",
+   "Solido nero Turbulent Noise con effetto Dynamic Twist, scala aumentata"
+  ],
+  "valori": {
+   "contrast": 218,
+   "brightness": -39,
+   "scale": 405,
+   "complexity": 2,
+   "espressione_evoluzione": "time * 150",
+   "max_blur": 10,
+   "fractal_scale": 500,
+   "sub_influence": 80,
+   "sub_scaling": 55,
+   "posterize_time": 8,
+   "wiggle_frequenza": 2,
+   "wiggle_ampiezza": 10,
+   "time_moltiplicatore": 250,
+   "maximum_blur": 15,
+   "blurriness": 16,
+   "transform": 400,
+   "evolution_espressione": "time*150",
+   "blur": 5
+  },
+  "fonti": [
+   {
+    "video": "63GQXtRq3f4",
+    "minuti": [
+     "9:39",
+     "11:44"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "BcqgBZDSzKQ",
+    "minuti": [
+     "9:18",
+     "10:43"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "NK_GsVsSauk",
+    "minuti": [
+     "3:18",
+     "5:05"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "oveMo0zgiqI",
+    "minuti": [
+     "10:55",
+     "12:01"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-082",
+  "slug": "page-turn-carta",
+  "nome": "Piega di pagina (CC Page Turn)",
+  "categoria": "3d",
+  "frequenza": 4,
+  "sintesi": "CC Page Turn piega l'angolo di foglio, giornale o banconota con retro visibile e ombra; la Fold Position è animata da un wiggle (anche con posterizeTime(10)) per un'aria mossa dal vento.",
+  "capacita": [
+   "3d",
+   "rotate",
+   "wiggle",
+   "shadow",
+   "image"
+  ],
+  "passi_ae": [
+   "Posizionare la carta sul fondo bianco e scalarla",
+   "Applicare CC Page Turn e spostare l'angolo",
+   "Alt+clic sullo stopwatch della Default Position e scrivere wiggle(5, 200)",
+   "Modificare il Fold Radius per un aspetto migliore",
+   "Duplicare la carta, rinominarla paper shadow, sostituire CC Page Turn con Fill nero e applicare Fast Box Blur",
+   "Applicare Bezier Warp e animare il vertice in basso a destra con wiggle(5, 200), poi estendere ed eventualmente comprimere l'ombra",
+   "Abbassare l'opacita' dell'ombra a 50%",
+   "Applicare CC Page Turn al giornale e puntare l'angolo in alto a sinistra",
+   "Alt+clic sullo stopwatch della Fold Position e scrivere wiggle(1, 20)",
+   "Impostare Fold Radius a 100",
+   "Aggiungere CC Page Turn al livello",
+   "Keyframe su Fold Position"
+  ],
+  "valori": {
+   "wiggle_frequenza": 1,
+   "wiggle_ampiezza": 20,
+   "opacita_ombra": 50,
+   "fold_radius": 65,
+   "light_direction": 130,
+   "back_opacity": 100,
+   "posterize_time": 10,
+   "wiggle_iniziale": "5,200",
+   "wiggle_provato_in_seguito": "8,350"
+  },
+  "fonti": [
+   {
+    "video": "9LRSmiTwqwY",
+    "minuti": [
+     "5:08",
+     "7:35"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ACz18GHdbjI",
+    "minuti": [
+     "23:20",
+     "24:04"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "feVFs8OMfmg",
+    "minuti": [
+     "3:43",
+     "4:29"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "iGwW5WHQ9os",
+    "minuti": [
+     "0:30",
+     "1:16"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-083",
+  "slug": "split-shape-inverted-masks",
+  "nome": "Forma spezzata con maschere invertite",
+  "categoria": "transizione",
+  "frequenza": 4,
+  "sintesi": "Una maschera e la copia invertita (espansione di pochi pixel) dividono logo, testo o notifica in due metà che ruotano e si allontanano in direzioni opposte, con curva a picco al centro.",
+  "capacita": [
+   "mask-shape",
+   "translate",
+   "rotate"
+  ],
+  "passi_ae": [
+   "Precomp del logo",
+   "Tasto Y per spostare il punto di ancoraggio",
+   "Penna per creare un taglio attraverso il logo",
+   "Ctrl+D per duplicare il layer",
+   "Doppio clic su M, poi Inverted",
+   "Mask expansion di 2 e -2 px per correggere la linea",
+   "Selezionare entrambi i layer, tasto R, keyframe di rotazione",
+   "F9 per easy ease, poi Graph Editor con picco a sinistra",
+   "Penna per una maschera sulla parte sinistra, Ctrl+T per spostarla",
+   "Duplicare il livello, invertire la maschera e ridurre la mask expansion per chiudere la linea",
+   "Alt+Shift+P per la posizione, Shift+R per la rotazione, easy ease e picco a sinistra nel Graph Editor",
+   "Precomporre il testo con il livello forma."
+  ],
+  "valori": {
+   "espansione_maschera_1_px": 2,
+   "espansione_maschera_2_px": -2,
+   "mask_expansion_px_1": 2,
+   "mask_expansion_px_2": -2
+  },
+  "fonti": [
+   {
+    "video": "4BqeKvrP-N8",
+    "minuti": [
+     "0:22",
+     "1:34"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "MfyRctzGEy4",
+    "minuti": [
+     "4:33",
+     "5:16"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "N4Gvpjj850o",
+    "minuti": [
+     "1:59",
+     "2:41"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hrMDzK2v2bA",
+    "minuti": [
+     "1:08",
+     "1:55"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-084",
+  "slug": "camera-segue-elemento",
+  "nome": "Camera che segue un elemento o il puntatore",
+  "categoria": "camera",
+  "frequenza": 4,
+  "sintesi": "Un controller principale con controller secondari parentati in catena sposta la scena in 2D o in 3D in sincronia con il puntatore del mouse o con un oggetto (onda, cursore), così l'inquadratura sembra inseguirlo. Le sovrapposizioni dei keyframe mantengono il movimento continuo.",
+  "capacita": [
+   "camera",
+   "null-parent",
+   "translate",
+   "scale"
+  ],
+  "passi_ae": [
+   "Muovere la camera in modo che segua l'onda verso il basso (indicato come tocco extra, non mostrato)",
+   "Creare una camera con preset 35 mm e posizionarla in basso.",
+   "Creare un null cam control e parentarvi la camera.",
+   "Attivare il 3D su tutti i livelli e creare keyframe di Position sul null.",
+   "Duplicare il null con Ctrl+D, premere U, cancellare l'ultimo keyframe, parentare il null 1 al 2 e ripetere per 2 al 3, 3 al 4 e 4 al 5.",
+   "Applicare il picco al centro (mid-graph) a ogni movimento e sincronizzarne il tempo con il puntatore.",
+   "Null all controller 1; pick whip di tutti i layer tranne lo sfondo e il puntatore",
+   "Keyframe di posizione del controller, mid graph; Ctrl+D, eliminare l'ultimo keyframe, parentare a controller 2",
+   "Controller 3 con scala per avvicinarsi alla tazza; controller 4 per la coda del movimento, senza scala",
+   "Sovrapporre i keyframe tra i controller per continuita",
+   "Duplicare il controller, premere U, cancellare gli ultimi keyframe, collegarlo al controller precedente",
+   "Collegare il controller del puntatore al controller principale"
+  ],
+  "valori": {
+   "lunghezza_focale": "35 mm"
+  },
+  "fonti": [
+   {
+    "video": "4BqeKvrP-N8",
+    "minuti": [
+     "6:00",
+     "6:21"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PInsfrmov2s",
+    "minuti": [
+     "17:07",
+     "19:51"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Y_ySbQJ-kEE",
+    "minuti": [
+     "15:31",
+     "17:42"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gD-ypLsKls4",
+    "minuti": [
+     "27:12",
+     "28:35"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-085",
+  "slug": "flash-esposizione-keyframe",
+  "nome": "Flash di esposizione con keyframe",
+  "categoria": "effetto",
+  "frequenza": 4,
+  "sintesi": "Un keyframe di Exposure (Toggle Hold per saltare senza interpolare, -2 sullo sfondo) o Curves in modalità Add accende o scurisce un elemento per un istante, come un click o un colpo luminoso.",
+  "capacita": [
+   "color",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Applicare l'effetto Exposure a ogni barra",
+   "Premere U per mostrare i keyframe, poi impostare Exposure a -2 quando il puntatore è sulla barra",
+   "Copiare e incollare i keyframe dell'opacità del puntatore per allineare i tempi",
+   "Estendere o accorciare i keyframe in base alla velocità del puntatore",
+   "Keyframe di Exposure sulla miniatura, poi la schiarisce appena dopo qualche frame",
+   "Creare un keyframe di Exposure sullo sfondo e portarlo a -2",
+   "Nel Graph Editor allineare il keyframe al picco del movimento",
+   "Selezionare i keyframe e attivare Toggle Hold Keyframe, cosi' il valore non diminuisce gradualmente",
+   "Copiare l'esposizione sul personaggio e allinearla con il picco e con lo shake",
+   "Adjustment layer 'curves' di due frame, sopra il cambio",
+   "Curves: trascinare le ombre in basso e le alte luci in alto, poi ridurre l'eccesso",
+   "Modalita Add, poi rifinire la curva a S"
+  ],
+  "valori": {
+   "esposizione": -2,
+   "exposure_flash": -2,
+   "modalita": "add"
+  },
+  "fonti": [
+   {
+    "video": "BDXRuLqf1dk",
+    "minuti": [
+     "5:41",
+     "7:11"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "DWvQGvRl1lI",
+    "minuti": [
+     "5:58",
+     "6:20"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "aBG8Or7xBng",
+    "minuti": [
+     "7:09",
+     "7:49"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hHrHLDZt5aE",
+    "minuti": [
+     "9:09",
+     "9:52"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-086",
+  "slug": "sfondo-gradiente-colori",
+  "nome": "Gradiente a due o più colori",
+  "categoria": "grafico",
+  "frequenza": 4,
+  "sintesi": "Gradiente lineare o a quattro colori tra toni chiari dello stesso colore per sfondi puliti, oppure applicato a barre o stroke tramite track matte; mescolare chiari e scuri dà sfumature sporche.",
+  "capacita": [
+   "gradient",
+   "color"
+  ],
+  "passi_ae": [
+   "Gradient Ramp sullo sfondo",
+   "Colore iniziale: un tono chiaro (per esempio un rosso leggero) invece del bianco",
+   "Accoppia colori chiari con il bianco, non scuri con chiari",
+   "Nuovo solid chiamato BG nella comp 4K",
+   "Applicare l'effetto color gradient al solid",
+   "Impostare il colore 3 su un blu tendente all'azzurro, il colore 2 su un blu piu intenso o piu chiaro (azzurro cielo)",
+   "Impostare il valore di blend a 200 per una transizione piu pulita",
+   "Ctrl+Y per un nuovo solid, Modes > Track Matte impostato su all bars",
+   "Effetto Gradient Ramp: colore rosa e colore blu, punti regolati",
+   "Rettangolo di copertura con matte invertita; linea con due punti con la penna (G) e stroke colorato",
+   "Applica Four Color Gradient allo stroke",
+   "Assegna viola, blu-viola, arancione, e riduci la distanza tra i punti"
+  ],
+  "valori": {
+   "valore_blend": 200
+  },
+  "fonti": [
+   {
+    "video": "dHj6WflTmdE",
+    "minuti": [
+     "8:36",
+     "9:41"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ybI9bjMJgqE",
+    "minuti": [
+     "1:09",
+     "1:31"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "_x-8yElZwkY",
+    "minuti": [
+     "7:23",
+     "9:09"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "WD1fG3W21Ps",
+    "minuti": [
+     "1:45",
+     "2:28"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,325 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-012",
+ "slug": "camera-shake-wiggle-poi",
+ "name": "Camera Shake Wiggle POI",
+ "category": "camera",
+ "version": "1.0.0",
+ "description": "Tremolio da camera a mano: la scena fa un lento push-in e trema in modo continuo, come una camera two-node di After Effects con wiggle(frequenza, ampiezza) sul Point of Interest. Il tremolio è a bassa ampiezza e si nota di più quando il push-in si ferma.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "wiggle": "[ampiezza X px, ampiezza Y px, oscillazioni al secondo, rollio °]"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "CAMERA",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 90,
+   "min": 8,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "frequenza": {
+   "type": "number",
+   "default": 1.5,
+   "min": 0.1,
+   "max": 12,
+   "step": 0.1,
+   "label": "Frequenza del wiggle (oscillazioni al secondo)"
+  },
+  "ampiezza": {
+   "type": "number",
+   "default": 20,
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "unit": "px",
+   "label": "Ampiezza del wiggle (px)"
+  },
+  "rollio": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "unit": "deg",
+   "label": "Rollio della camera (°, 0 = solo spostamento)"
+  },
+  "zoomIniziale": {
+   "type": "number",
+   "default": 1.08,
+   "min": 1,
+   "max": 2,
+   "step": 0.01,
+   "label": "Scala iniziale (deve coprire l'ampiezza: i bordi non devono scoprirsi)"
+  },
+  "zoomFinale": {
+   "type": "number",
+   "default": 1.12,
+   "min": 1,
+   "max": 2,
+   "step": 0.01,
+   "label": "Scala finale del push-in"
+  },
+  "quotaPushIn": {
+   "type": "number",
+   "default": 0.7,
+   "min": 0.1,
+   "max": 1,
+   "step": 0.05,
+   "label": "Quota della durata occupata dal push-in (poi la camera si ferma)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power3.inOut"
+   ],
+   "label": "Easing del push-in"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "colorScena": {
+   "type": "color",
+   "default": "#2a2420",
+   "label": "Colore della scena"
+  },
+  "colorAccento": {
+   "type": "color",
+   "default": "#ff8a3d",
+   "label": "Colore della barra"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo dietro la scena (visibile solo se i bordi si scoprono)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "48px"
+   }
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "colorScena"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "barra",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "width": "560px",
+    "height": "16px",
+    "borderRadius": "8px",
+    "background": {
+     "param": "colorAccento"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "scena",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "zoomIniziale"
+     }
+    },
+    {
+     "t": {
+      "param": "quotaPushIn"
+     },
+     "value": {
+      "param": "zoomFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "zoomFinale"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena",
+   "property": "wiggle",
+   "seed": 5,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "ampiezza"
+      },
+      {
+       "param": "ampiezza"
+      },
+      {
+       "param": "frequenza"
+      },
+      {
+       "param": "rollio"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "ampiezza"
+      },
+      {
+       "param": "ampiezza"
+      },
+      {
+       "param": "frequenza"
+      },
+      {
+       "param": "rollio"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena alla scala iniziale, già in tremolio.",
+  "final": "Camera ferma alla scala finale; il tremolio continua (effetto continuo, non un'entrata)."
+ },
+ "constraints": [
+  "Approssimazione: il wiggle sul Point of Interest di una camera two-node orienta la visuale; qui è reso come spostamento (ed eventuale rollio) dell'intera scena, equivalente per soggetti lontani e angoli piccoli.",
+  "La scala deve coprire l'ampiezza: zoomIniziale - 1 deve essere almeno 2 x ampiezza / 1080, altrimenti si scopre lo sfondo.",
+  "Rumore deterministico (seme), identico nei due motori. In HyperFrames usa il campionatore.",
+  "Il motion blur (shutter) citato nei tutorial non è modellato: i fotogrammi restano nitidi.",
+  "Valori di Bart: wiggle(1,8)-(1.5,20), sporadicamente (0.2,20) e (3,10); l'ampiezza di AE è in unità del Point of Interest, qui resa 1:1 in pixel («valore stimato»). Scala iniziale, finale, quota del push-in, rollio 0 sono valori stimati.",
+  "sfondoScena ha zIndex -1: un elemento position:absolute viene disegnato sopra i fratelli non posizionati (testo e barra) a prescindere dall'ordine nel documento."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scena",
+    "property": "scale",
+    "equals": 1.08,
+    "when": {
+     "zoomIniziale": 1.08
+    }
+   },
+   {
+    "frame": "end",
+    "element": "scena",
+    "property": "scale",
+    "equals": 1.12,
+    "when": {
+     "zoomFinale": 1.12
+    }
+   },
+   {
+    "frame": 0,
+    "element": "scena",
+    "property": "wiggle",
+    "equals": [
+     20,
+     20,
+     1.5,
+     0
+    ],
+    "when": {
+     "ampiezza": 20,
+     "frequenza": 1.5,
+     "rollio": 0
+    }
+   }
+  ]
+ }
+}

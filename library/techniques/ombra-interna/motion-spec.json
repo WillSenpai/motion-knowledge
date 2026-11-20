@@ -1,0 +1,280 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-046",
+ "slug": "ombra-interna",
+ "name": "Ombra interna e vignetta di forma",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Layer style Inner Shadow: con distanza 0 e size alta una vignetta interna scurisce i bordi di una forma e la fa sembrare incavata; con una distanza si sceglie il lato da cui cade l'ombra. L'opacità animata fa comparire l'effetto.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "INNER",
+   "label": "Testo nel pannello"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "sine.inOut"
+   ],
+   "label": "Easing dell'opacità"
+  },
+  "opacita": {
+   "type": "number",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "%",
+   "label": "Opacità dell'ombra (%)"
+  },
+  "size": {
+   "type": "number",
+   "default": 75,
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Size (sfocatura, px)"
+  },
+  "spread": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "px",
+   "label": "Choke (espansione, px)"
+  },
+  "distanzaX": {
+   "type": "number",
+   "default": 0,
+   "min": -120,
+   "max": 120,
+   "step": 0.5,
+   "unit": "px",
+   "label": "Distanza X (px)"
+  },
+  "distanzaY": {
+   "type": "number",
+   "default": 0,
+   "min": -120,
+   "max": 120,
+   "step": 0.5,
+   "unit": "px",
+   "label": "Distanza Y (px)"
+  },
+  "coloreOmbra": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Colore dell'ombra"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 800,
+   "min": 100,
+   "max": 1040,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 520,
+   "min": 100,
+   "max": 1800,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 60,
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Angoli arrotondati (px)"
+  },
+  "colorePannello": {
+   "type": "color",
+   "default": "#d9d4c8",
+   "label": "Colore del pannello"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#2a2430",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "pannello",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "relative",
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colorePannello"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "overflow": "hidden"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "pannello",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "ombraInterna",
+   "type": "shape",
+   "parent": "pannello",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "boxShadow": {
+     "template": "inset {distanzaX|px} {distanzaY|px} {size|px} {spread|px} {coloreOmbra}"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "ombraInterna",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacita",
+      "scale": 0.01
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Pannello piatto, senza ombra.",
+  "final": "Pannello con ombra interna: vignetta lungo i bordi (o da un lato se la distanza non è 0)."
+ },
+ "constraints": [
+  "Inner Shadow = box-shadow inset su un livello trasparente sopra il pannello (stessi angoli), con opacità animata. Il testo sta sotto l'ombra, come in After Effects.",
+  "Valori di Bart: distanza 0 per la vignetta, 2,5 per l'ombra solo da un lato, opacità 100%, size 75 (detto «ok, da verificare»). La size di After Effects e la sfocatura CSS in px non coincidono: 1:1 stimato.",
+  "La distanza di Bart ha un angolo (luce da sinistra): qui sono due parametri X e Y. 2,5 con size 75 è quasi invisibile: per un'ombra netta da un lato aumentare la distanza.",
+  "Dimensioni del pannello, colori e testo sono dimostrativi (stimati). Il colore secondario grigio citato nella fonte è coloreOmbra."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "ombraInterna",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "ombraInterna",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "opacita": 100
+    }
+   }
+  ]
+ }
+}

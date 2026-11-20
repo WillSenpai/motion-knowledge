@@ -1,0 +1,33 @@
+{
+  "compId": "vignette-bordi--blu-notte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994619
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.99453
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.993344
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.989801
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.988255
+    }
+  ],
+  "creato": "2026-11-20T20:08:36.970Z",
+  "ssimMinimo": 0.988255
+}

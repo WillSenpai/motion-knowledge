@@ -1,0 +1,352 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-056",
+ "slug": "tritone-mappa-colori",
+ "name": "Tritone: mappatura a tre colori",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Il contenuto a colori (logo, sfondo) si trasforma in un tritone: ombre bluastre, mezzitoni marroni, luci bianche, per adattarlo a una palette o dare un look vintage (effetto Tritone di After Effects). Implementato con una copia in scala di grigi e tre strati di fusione (color, multiply, lighten) con dissolvenza dall'originale.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LOGO",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "intensita": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità del tritone (opacità finale)"
+  },
+  "coloreOmbre": {
+   "type": "color",
+   "default": "#1b2f7a",
+   "label": "Colore delle ombre (bluastro)"
+  },
+  "forzaOmbre": {
+   "type": "number",
+   "default": 0.7,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Forza delle ombre (opacità dello strato lighten)"
+  },
+  "coloreMezzi": {
+   "type": "color",
+   "default": "#9a6334",
+   "label": "Colore dei mezzitoni (marrone)"
+  },
+  "coloreLuci": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore delle luci (bianco = invariate)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power3.inOut"
+   ],
+   "label": "Easing della transizione"
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#b0203f",
+   "label": "Contenuto: colore alto"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#0b5f78",
+   "label": "Contenuto: colore basso"
+  },
+  "coloreDisco": {
+   "type": "color",
+   "default": "#ffd23f",
+   "label": "Contenuto: colore del disco"
+  },
+  "color": {
+   "type": "color",
+   "default": "#14110f",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "originale",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "originaleSfondo",
+   "type": "shape",
+   "parent": "originale",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1920px",
+    "backgroundImage": {
+     "template": "linear-gradient(160deg, {coloreA} 0%, {coloreB} 100%)"
+    },
+    "zIndex": -2
+   }
+  },
+  {
+   "id": "originaleDisco",
+   "type": "shape",
+   "parent": "originale",
+   "style": {
+    "position": "absolute",
+    "left": "240px",
+    "top": "560px",
+    "width": "600px",
+    "height": "600px",
+    "borderRadius": "300px",
+    "background": {
+     "param": "coloreDisco"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "originaleTesto",
+   "type": "text",
+   "parent": "originale",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "tritone",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "grigio",
+   "type": "group",
+   "parent": "tritone",
+   "style": {
+    "filter": "grayscale(1) contrast(1.5)"
+   }
+  },
+  {
+   "id": "grigioSfondo",
+   "type": "shape",
+   "parent": "grigio",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1920px",
+    "backgroundImage": {
+     "template": "linear-gradient(160deg, {coloreA} 0%, {coloreB} 100%)"
+    },
+    "zIndex": -2
+   }
+  },
+  {
+   "id": "grigioDisco",
+   "type": "shape",
+   "parent": "grigio",
+   "style": {
+    "position": "absolute",
+    "left": "240px",
+    "top": "560px",
+    "width": "600px",
+    "height": "600px",
+    "borderRadius": "300px",
+    "background": {
+     "param": "coloreDisco"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "grigioTesto",
+   "type": "text",
+   "parent": "grigio",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "mezzi",
+   "type": "shape",
+   "parent": "tritone",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreMezzi"
+    },
+    "mixBlendMode": "color"
+   }
+  },
+  {
+   "id": "luci",
+   "type": "shape",
+   "parent": "tritone",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreLuci"
+    },
+    "mixBlendMode": "multiply"
+   }
+  },
+  {
+   "id": "ombre",
+   "type": "shape",
+   "parent": "tritone",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreOmbre"
+    },
+    "mixBlendMode": "lighten",
+    "opacity": {
+     "param": "forzaOmbre"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "tritone",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Contenuto a colori originale.",
+  "final": "Contenuto in scala di grigi rimappato: ombre, mezzitoni e luci nei tre colori scelti (intensità 1)."
+ },
+ "constraints": [
+  "APPROSSIMAZIONE: non esiste una mappa di gradiente per luminosità. Si usa il contenuto in grayscale(1) con tre strati di fusione: «color» (mezzitoni, mantiene la luminosità del livello sotto), «multiply» (tinta delle luci, bianco = invariate) e «lighten» (alza i canali scuri verso il colore delle ombre, a opacità forzaOmbre per non virare troppo i mezzitoni). Le tre tinte non sono mappate esattamente su 0 / 50% / 100% di luminosità.",
+  "La dissolvenza è tra il livello originale e il livello tritone (opacità), non una variazione continua dei colori.",
+  "Valori del tutorial: nessun codice colore numerico (mezzitoni da marrone a bianco, ombre bluastre, hex non letto). I colori e la scena dimostrativa sono stimati.",
+  "Non modellati: Deep Glow (exposure 0,3), CC Light Sweep (edge thickness 1-2, intensità 0-20), Lumetri Color, Vignette (opacità 30): sono effetti a parte della libreria (text-glow, light-sweep-*, vignette-bordi)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "tritone",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "tritone",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "intensita": 1
+    }
+   }
+  ]
+ }
+}

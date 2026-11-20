@@ -1,0 +1,90 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 9 video (voce di catalogo «lampeggio-esposizione-wiggle»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "lampeggio-esposizione-wiggle",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 9
+ },
+ "video": [
+  {
+   "id": "5nX_ru8QBqA",
+   "titolo": "Animation That Works for You Forever | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=5nX_ru8QBqA&t=528s",
+   "minuti": [
+    "8:48",
+    "9:09"
+   ]
+  },
+  {
+   "id": "9LRSmiTwqwY",
+   "titolo": "5 Editing Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=9LRSmiTwqwY&t=25s",
+   "minuti": [
+    "0:25",
+    "0:50"
+   ]
+  },
+  {
+   "id": "BcqgBZDSzKQ",
+   "titolo": "Use these Effects to create Banger Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BcqgBZDSzKQ&t=450s",
+   "minuti": [
+    "7:30",
+    "7:52"
+   ]
+  },
+  {
+   "id": "EGbdyIUKCgk",
+   "titolo": "Banger Animation Step by Step | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=EGbdyIUKCgk&t=922s",
+   "minuti": [
+    "15:22",
+    "15:46"
+   ]
+  },
+  {
+   "id": "LFlr05B9crM",
+   "titolo": "Steal This 3D Technique to SKYROCKET Engagement on Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=LFlr05B9crM&t=279s",
+   "minuti": [
+    "4:39",
+    "5:26"
+   ]
+  },
+  {
+   "id": "PbBBClzQDUE",
+   "titolo": "How to actually edit in Documentary Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PbBBClzQDUE&t=67s",
+   "minuti": [
+    "1:07",
+    "1:52"
+   ]
+  }
+ ],
+ "principio": "Un'espressione wiggle (es. wiggle(12,0.5), frequenza prima, ampiezza poi) sull'Exposure di un adjustment layer o di un layer fa lampeggiare la luce a intervalli irregolari come flicker.",
+ "passi_ae": [
+  "Adjustment layer 'exposure' con Exposure; Alt+clic sullo stopwatch, espressione wiggle(5, 0.3)",
+  "Creare un livello di regolazione chiamato Exposure e applicare l'effetto Exposure",
+  "Alt+clic sullo stopwatch dell'esposizione e scrivere wiggle(10, 0.3)",
+  "Il primo numero regola la velocita' del lampeggio, il secondo l'intensita'",
+  "Creare un livello di regolazione chiamato exposure e applicare Exposure",
+  "Disattivare l'effetto quando non serve per migliorare le prestazioni",
+  "Adjustment layer new con effetto Exposure",
+  "Alt+click sul cronometro di Exposure",
+  "Digitare wiggle(11, 0.3)",
+  "Adjustment Layer 'vignette' con effetto Vignette, sopra il testo"
+ ],
+ "keywords": [
+  "lampeggio",
+  "con",
+  "wiggle",
+  "sull",
+  "esposizione"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

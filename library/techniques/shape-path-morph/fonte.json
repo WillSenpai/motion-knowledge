@@ -1,0 +1,84 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «shape-path-morph»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "shape-path-morph",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "8FdBtDnKlkg",
+   "titolo": "I created Apple Style Simple Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8FdBtDnKlkg&t=30s",
+   "minuti": [
+    "0:30",
+    "1:51"
+   ]
+  },
+  {
+   "id": "8xRhfmUNeRU",
+   "titolo": "How to make Trending UI Animations in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8xRhfmUNeRU&t=815s",
+   "minuti": [
+    "13:35",
+    "14:59"
+   ]
+  },
+  {
+   "id": "IsViVfqfEkc",
+   "titolo": "That Text Bubble Animation will Save You Hours  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=IsViVfqfEkc&t=73s",
+   "minuti": [
+    "1:13",
+    "3:06"
+   ]
+  },
+  {
+   "id": "V3kmfAcidbg",
+   "titolo": "How to actually Morph Shapes for UI Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=V3kmfAcidbg&t=108s",
+   "minuti": [
+    "1:48",
+    "2:34"
+   ]
+  }
+ ],
+ "principio": "Il keyframe del path di una forma viene copiato sull'altra (cerchio, rettangolo, triangolo, fumetto) e i vertici si interpolano; il vertice più grande va impostato come primo punto in entrambe per evitare torsioni.",
+ "passi_ae": [
+  "Ellisse con Shift per ottenere un cerchio perfetto",
+  "Contents > Ellipse: Convert to Bezier Path",
+  "Rettangolo centrato: Convert to Bezier Path",
+  "Keyframe sul path del cerchio, poi incollare il keyframe copiato dal path del rettangolo",
+  "Transform > Position: keyframe al centro del movimento",
+  "Selezionare i keyframe, F9, Graph Editor: picco al centro",
+  "Keyframe Assistant > Time-Reverse Keyframes sui keyframe del path",
+  "Posizione della forma: F9, Graph Editor, picco a sinistra, poi sistemare il timing",
+  "Creare un cerchio con la stessa dimensione del triangolo, convertirlo in Bezier path",
+  "Creare un keyframe sul path del triangolo e copiare il keyframe del cerchio nel path"
+ ],
+ "keywords": [
+  "cerchio",
+  "forma",
+  "forme",
+  "interpolazione",
+  "morph",
+  "path",
+  "quadrato",
+  "shape",
+  "tra",
+  "tracciato",
+  "trasformazione",
+  "triangolo",
+  "vertici"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "foglio quadrato-triangolo: passaggio fluido, identico nei due motori",
+ "problemi": [
+  "I tracciati devono avere la stessa struttura."
+ ]
+}

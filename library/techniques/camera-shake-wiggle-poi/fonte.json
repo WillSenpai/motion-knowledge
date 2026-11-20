@@ -1,0 +1,94 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 34 video (voce di catalogo «camera-shake-wiggle-poi»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "camera-shake-wiggle-poi",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 34
+ },
+ "video": [
+  {
+   "id": "2uqByzETpYU",
+   "titolo": "I Edited 3D GPS Map and showed you how | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=2uqByzETpYU&t=926s",
+   "minuti": [
+    "15:26",
+    "15:47"
+   ]
+  },
+  {
+   "id": "49Mta68ZNH0",
+   "titolo": "BartVFX Secret to 3D Editing (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=49Mta68ZNH0&t=447s",
+   "minuti": [
+    "7:27",
+    "8:11"
+   ]
+  },
+  {
+   "id": "4Bv00LnTXQ4",
+   "titolo": "I made SPOTIFY AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=4Bv00LnTXQ4&t=862s",
+   "minuti": [
+    "14:22",
+    "14:45"
+   ]
+  },
+  {
+   "id": "7AlUAz5cuBE",
+   "titolo": "How to create 3D Timeline Effect (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=7AlUAz5cuBE&t=282s",
+   "minuti": [
+    "4:42",
+    "5:03"
+   ]
+  },
+  {
+   "id": "8GgQYioIewc",
+   "titolo": "How I Edited 3D Smooth Animation in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8GgQYioIewc&t=620s",
+   "minuti": [
+    "10:20",
+    "10:43"
+   ]
+  },
+  {
+   "id": "ACz18GHdbjI",
+   "titolo": "Documentary Editing + 3D is Insane! | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ACz18GHdbjI&t=1359s",
+   "minuti": [
+    "22:39",
+    "22:59"
+   ]
+  }
+ ],
+ "principio": "Alt+clic sullo stopwatch del Point of Interest della camera two-node con un'espressione wiggle a bassa ampiezza (tipicamente wiggle(1,8)-(1.5,20), sporadicamente (0.2,20) o (3,10)): tremolio da camera a mano, più evidente quando la camera si ferma; con motion blur sembra fisico.",
+ "passi_ae": [
+  "Camera > Transform, Alt+clic sullo stopwatch del point of interest",
+  "Espressione wiggle(1, 12)",
+  "Alt+click sullo stopwatch di Point of Interest della camera",
+  "Espressione: wiggle(2,20)",
+  "Porta i valori a wiggle(3,25) per un effetto più visibile",
+  "Camera > Transform: stopwatch del point of interest",
+  "Ampiezza aumentata a 115, poiché 12 risultava troppo debole",
+  "Alt+clic sul point of interest della camera",
+  "Espressione wiggle(1.5, 20)",
+  "Cambio di risoluzione per rendere il lavoro più gestibile (dettato solo change the resolution, senza valore)"
+ ],
+ "keywords": [
+  "shake",
+  "camera",
+  "con",
+  "wiggle",
+  "sul",
+  "point",
+  "interest",
+  "poi"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "lotto 1 (20/11/2026): fogli guardati dopo la correzione dell'ordine dei livelli; light-sweep-bordo ha un bordo luminoso poco contrastato"
+}

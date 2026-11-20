@@ -1,0 +1,326 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-041",
+ "slug": "text-slide-eased-peak",
+ "name": "Testo che entra con curva a picco",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Il testo sale (o scende) da una posizione spostata fino alla posizione finale: partenza rapidissima e arrivo morbido (Easy Ease con picco di velocità a sinistra nel Graph Editor), con opacità 0-100%. Due righe: una piccola e una grande che entra poco dopo.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "STORIA VERA",
+   "label": "Testo principale"
+  },
+  "sottotesto": {
+   "type": "string",
+   "default": "una notte qualunque",
+   "label": "Riga superiore"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 8,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "direction": {
+   "type": "enum",
+   "options": [
+    "up",
+    "down",
+    "left",
+    "right"
+   ],
+   "default": "up",
+   "label": "Direzione di entrata (up = sale dal basso)"
+  },
+  "distance": {
+   "type": "number",
+   "default": 120,
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "%",
+   "label": "Distanza di partenza (% del testo)"
+  },
+  "ritardo": {
+   "type": "number",
+   "default": 0.2,
+   "min": 0,
+   "max": 0.6,
+   "step": 0.05,
+   "label": "Ritardo del testo principale (quota della durata)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "cubic-bezier(0.05, 0.9, 0.2, 1)"
+   ],
+   "label": "Easing (picco a sinistra)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "fontSizeSotto": {
+   "type": "number",
+   "default": 60,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione riga superiore (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "coloreSotto": {
+   "type": "color",
+   "default": "#d97757",
+   "label": "Colore della riga superiore"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "gruppo",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "20px"
+   }
+  },
+  {
+   "id": "riga1",
+   "type": "text",
+   "parent": "gruppo",
+   "text": {
+    "param": "sottotesto"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSizeSotto",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreSotto"
+    }
+   }
+  },
+  {
+   "id": "riga2",
+   "type": "text",
+   "parent": "gruppo",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "riga1",
+   "property": "translate",
+   "unit": "%",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distance",
+      "direction": "direction"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "riga1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.8,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "riga2",
+   "property": "translate",
+   "unit": "%",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distance",
+      "direction": "direction"
+     }
+    },
+    {
+     "t": {
+      "param": "ritardo"
+     },
+     "value": {
+      "param": "distance",
+      "direction": "direction"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "riga2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "ritardo"
+     },
+     "value": 0
+    },
+    {
+     "t": 0.8,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo spostato e invisibile.",
+  "final": "Testo in posizione, opaco."
+ },
+ "constraints": [
+  "La curva «picco a sinistra» del Graph Editor è approssimata da expo.out (arrivo con coda lunga): non è la stessa bezier.",
+  "Il font indicato è incerto («Laura», poi Montserrat Black): il default resta Arial Black per coerenza tra i due motori.",
+  "Ritardo 0,2 e distanza 120% sono stime: il tutorial sposta il testo «in basso» senza valori.",
+  "Il 3D del testo e l'allineamento a sinistra non sono modellati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "riga2",
+    "property": "translate",
+    "equals": [
+     0,
+     120
+    ],
+    "when": {
+     "distance": 120,
+     "direction": "up"
+    }
+   },
+   {
+    "frame": 0,
+    "element": "riga2",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "riga2",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "riga2",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "riga1",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

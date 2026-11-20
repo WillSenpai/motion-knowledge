@@ -1,0 +1,263 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-047",
+ "slug": "turbulent-forme-liquide",
+ "name": "Forme liquide con Turbulent Displace",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Una forma piatta con bordo sfumato (feather) viene deformata da un rumore frattale (Turbulent Displace): il bordo diventa nuvola, onda, nebbia. L'amount cresce da 0 e il rumore scorre lentamente.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "forma": {
+   "type": "enum",
+   "options": [
+    "nuvola",
+    "onda",
+    "cerchio"
+   ],
+   "default": "nuvola",
+   "label": "Forma di partenza"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "sine.inOut"
+   ],
+   "label": "Easing dell'ampiezza"
+  },
+  "amount": {
+   "type": "number",
+   "default": 70,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Amount (spostamento, px)"
+  },
+  "frequenza": {
+   "type": "number",
+   "default": 0.012,
+   "min": 0.002,
+   "max": 0.05,
+   "step": 0.001,
+   "label": "Frequenza del rumore (più bassa = macchie più grandi)"
+  },
+  "feather": {
+   "type": "number",
+   "default": 120,
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Feather (sfocatura del bordo, px)"
+  },
+  "seme": {
+   "type": "number",
+   "default": 3,
+   "min": 1,
+   "max": 50,
+   "step": 1,
+   "label": "Seme del rumore"
+  },
+  "color": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore della forma"
+  },
+  "background": {
+   "type": "color",
+   "default": "#1b2a44",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "displace"
+   }
+  },
+  {
+   "id": "zona",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "relative",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "padding": "420px",
+    "flexShrink": 0,
+    "filter": {
+     "template": "blur({feather|px}) url(#fx)"
+    }
+   }
+  },
+  {
+   "id": "forma",
+   "type": "shape",
+   "parent": "zona",
+   "style": {
+    "width": {
+     "param": "forma",
+     "map": {
+      "nuvola": "620px",
+      "onda": "980px",
+      "cerchio": "560px"
+     }
+    },
+    "height": {
+     "param": "forma",
+     "map": {
+      "nuvola": "380px",
+      "onda": "300px",
+      "cerchio": "560px"
+     }
+    },
+    "borderRadius": {
+     "param": "forma",
+     "map": {
+      "nuvola": "190px",
+      "onda": "150px",
+      "cerchio": "50%"
+     }
+    },
+    "background": {
+     "param": "color"
+    },
+    "flexShrink": 0
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fx",
+   "property": "displaceScale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "amount"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "frequenza"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "frequenza",
+      "scale": 1.4
+     },
+     "easing": "power1.inOut"
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "seed",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "seme"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "seme"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Forma liscia e sfumata, non deformata (amount 0).",
+  "final": "Bordi deformati dal rumore: forma liquida con ampiezza amount."
+ },
+ "constraints": [
+  "Filtro displace (feTurbulence fractalNoise a 2 ottave + feDisplacementMap), identico nei due motori. Il bordo sfumato viene dal blur() applicato PRIMA del filtro: forma sfocata e poi deformata, come maschera con feather + Turbulent Displace.",
+  "Complexity (10, 7, 2,5) non è un parametro: le ottave sono fisse. Size 50 di After Effects diventa una frequenza stimata (0,012): non c'è una conversione esatta.",
+  "Evolution con espressione time*15 / time*100 non è modellata come evoluzione vera: il seme è fisso (cambiarlo a ogni fotogramma farebbe sfarfallare) e il movimento è una lenta variazione della frequenza (+40%), che deforma e fa scorrere le macchie.",
+  "Le modalità Bulge e Twist Smoother non sono modellate: il rumore sposta sempre su X e Y come in Turbulent. Amount 70 (valore di Bart «più realistico»; altrove 120) stimato in px; feather 120 di Bart.",
+  "Le forme (nuvola, onda, cerchio) sono rettangoli arrotondati: una maschera a forma libera con la penna non esiste. Se la deformazione taglia i bordi, ridurre feather o amount (la regione del filtro è limitata al riquadro «zona», 420 px attorno alla forma)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 70,
+    "when": {
+     "amount": 70
+    }
+   },
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "baseFrequency",
+    "equals": 0.012,
+    "when": {
+     "frequenza": 0.012
+    }
+   }
+  ]
+ }
+}

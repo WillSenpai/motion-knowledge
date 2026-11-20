@@ -1,0 +1,339 @@
+[
+ {
+  "id": "motion-099",
+  "slug": "glow-da-duplicato-sfocato",
+  "nome": "Glow da duplicato sfocato",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "Un duplicato del livello sfocato (Fast Box Blur, Gaussian 42 o CC Radial Fast Blur) in blend Add a bassa opacità somma un alone luminoso; con il radial blur la luce si spande dal centro in raggi.",
+  "capacita": [
+   "glow",
+   "blur",
+   "directional-blur"
+  ],
+  "passi_ae": [
+   "Selezionare il clip, Ctrl+D per duplicare, Fast Box Blur sul duplicato con blur radius circa 60",
+   "Modalità del livello superiore: Add",
+   "Opacità del livello superiore al 50% (tasto T)",
+   "Duplicare il livello del soggetto con Ctrl+D e rinominarlo SGA Blur",
+   "Applicare Gaussian Blur con Blurriness a 42",
+   "Attivare Repeat Edge Pixels",
+   "Impostare la modalita' di fusione su Add e l'opacita' a 23%",
+   "Eventualmente aumentare l'opacita' a 50% per un effetto piu' forte",
+   "Creare un cerchio con Ellipse Tool tenendo premuto Shift, con il colore blu della maglia",
+   "Rinominare il livello Glow e applicare CC Radial Fast Blur",
+   "Impostare Amount a 99 e Zoom su Brightest",
+   "Spostare il centro dell'effetto al centro del cerchio"
+  ],
+  "valori": {
+   "blur_radius": 60,
+   "opacita": 23,
+   "modalita": "add",
+   "blurriness": 42,
+   "modalita_fusione": "Add",
+   "amount_radial_blur": 99,
+   "zoom": "Brightest"
+  },
+  "fonti": [
+   {
+    "video": "63GQXtRq3f4",
+    "minuti": [
+     "0:42",
+     "1:25"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "8w9MPl3e9lE",
+    "minuti": [
+     "6:18",
+     "7:07"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "8w9MPl3e9lE",
+    "minuti": [
+     "2:14",
+     "2:59"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "aa2G0AK_NEI",
+    "minuti": [
+     "7:40",
+     "8:00"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-100",
+  "slug": "camera-loop-ripartenza",
+  "nome": "Movimento di camera in loop",
+  "categoria": "camera",
+  "frequenza": 3,
+  "sintesi": "Un ultimo cam control duplicato, parentato ai precedenti, riporta la camera (uscita verso il basso o zoom-out finale con picco al centro) sulla posizione iniziale, così la fine si ricollega all'inizio e l'animazione può ripetersi.",
+  "capacita": [
+   "camera",
+   "null-parent",
+   "translate",
+   "scale"
+  ],
+  "passi_ae": [
+   "Keyframe di Position sul controller e spostamento verso il basso in Y",
+   "Graph Editor in modalita Speed con picco al centro, esteso e accelerato alla fine",
+   "Duplicato di 'cam control 1', ultimo keyframe eliminato",
+   "Keyframe al centro; parent di 1 a 2",
+   "Mid-graph, spostamento più in basso per compensare il movimento della penna",
+   "Loop verificato con anteprima",
+   "Ctrl+D su cam control 2, U, eliminare l'ultimo keyframe, parentare 2 a 3",
+   "Grafico a picco nel centro, spostare avanti per il loop"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "hG32mk5VVp4",
+    "minuti": [
+     "12:21",
+     "12:42"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "jczP2euorYc",
+    "minuti": [
+     "12:15",
+     "12:35"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "sebd9Y_g3g4",
+    "minuti": [
+     "17:26",
+     "17:46"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-101",
+  "slug": "tumble-banconota-cc-cylinder",
+  "nome": "Tumble 3D di banconota avvolta",
+  "categoria": "3d",
+  "frequenza": 3,
+  "sintesi": "Un piano (banconota da 100 dollari) è avvolto in un cilindro con CC Cylinder e ruotato sui tre assi con keyframe e picco a sinistra, mentre scorre nello spazio: approssimabile con una card 3D che ruota su X, Y, Z.",
+  "capacita": [
+   "3d",
+   "rotate",
+   "translate"
+  ],
+  "passi_ae": [
+   "Scalare il biglietto, creare keyframe di rotazione con R e partire da una rotazione di circa 250 gradi",
+   "Applicare F9 e nel Graph Editor creare un picco a sinistra",
+   "Precomporre il livello e applicare CC Cylinder",
+   "Precomporre di nuovo per evitare che l'effetto legga la camera e regolare scala e rotazione sui tre assi",
+   "Pre-comporre il livello e applicare CC Cylinder",
+   "Keyframe di Rotation su X, Y e Z",
+   "Valore iniziale impostato a 140 (anche su Z)",
+   "Valore finale: X -35, Y -40, Z -35",
+   "Keyframe di Position per far viaggiare la banconota da sinistra a destra, con grafico a picco a sinistra",
+   "Keyframe di Position e Rotation a circa 2 secondi",
+   "Rotazione iniziale diminuita a circa -360",
+   "Posizione X spostata a sinistra dello schermo"
+  ],
+  "valori": {
+   "rotazione_iniziale": -360,
+   "valore_iniziale": 140,
+   "valore_finale_x": -35,
+   "valore_finale_y": -40,
+   "valore_finale_z": -35,
+   "x_iniziale": 80,
+   "y_iniziale": 140
+  },
+  "fonti": [
+   {
+    "video": "ACz18GHdbjI",
+    "minuti": [
+     "13:33",
+     "15:41"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "blCH-34Y6yo",
+    "minuti": [
+     "17:38",
+     "19:05"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "d1FsMwbLVi4",
+    "minuti": [
+     "6:15",
+     "7:18"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-102",
+  "slug": "inner-glow-gradiente-logo",
+  "nome": "Gradiente di sfondo con inner glow",
+  "categoria": "grafico",
+  "frequenza": 3,
+  "sintesi": "Gradient Ramp dal colore del brand a una tonalità più scura sullo sfondo e un Inner Glow chiaro (colore preso dal logo o dalla penna) lungo il bordo danno profondità interna; l'opacità del bagliore sale e scende col movimento.",
+  "capacita": [
+   "gradient",
+   "glow",
+   "color"
+  ],
+  "passi_ae": [
+   "Gradient Ramp: colore iniziale preso dal colore del brand con picker, colore finale verde più scuro",
+   "Layer Styles > Inner Glow con colore verde più chiaro e size aumentato",
+   "Testo del logo con colore cambiato in un blu più chiaro, messo sotto tutti i livelli",
+   "Gradient Ramp sul livello sfondo: colore iniziale azzurro, colore finale blu piu scuro",
+   "Layer Styles > Inner Glow, dimensione aumentata, colore azzurro",
+   "Layer Styles > Inner Glow sul frame; color picker con il colore della penna",
+   "Size aumentato; opacita al 50%",
+   "Keyframe di opacita dell'inner glow allineati ai keyframe della penna, poi inner glow a 0 e mid graph",
+   "Ritocco dei tempi spostando i keyframe all'indietro"
+  ],
+  "valori": {
+   "opacita_inner_glow": 50
+  },
+  "fonti": [
+   {
+    "video": "4Bv00LnTXQ4",
+    "minuti": [
+     "9:04",
+     "9:46"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hG32mk5VVp4",
+    "minuti": [
+     "4:38",
+     "5:18"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "yhouCS4nWUs",
+    "minuti": [
+     "3:01",
+     "4:52"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-103",
+  "slug": "ombra-realistica-shadow-studio",
+  "nome": "Ombra realistica (Shadow Studio)",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "Il plugin Shadow Studio sostituisce la drop shadow standard con un'ombra più naturale e colorabile secondo la palette. In web si ottiene con ombre multiple a diversa sfocatura e opacità.",
+  "capacita": [
+   "shadow",
+   "blur"
+  ],
+  "passi_ae": [
+   "Shadow Studio 3 sul testo, colore del testo bianco",
+   "Shadow Studio copiato sul secondo foglio",
+   "Opacità dell'ombra ridotta sul foglio",
+   "Effetto Drop Shadow sul livello, regolare i valori",
+   "In alternativa il plugin Shadow Studio (a pagamento) per un'ombra piu realistica, copiato anche sul soggetto",
+   "Applicare Shadow Studio al testo, sopra al Drop Shadow.",
+   "Disattivare Drop Shadow e tenere attivo Shadow Studio.",
+   "Cambiare il colore dell'ombra (nel video: arancio, poi rosso) in base allo stile."
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "490urb9DaxU",
+    "minuti": [
+     "15:05",
+     "15:49"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "feVFs8OMfmg",
+    "minuti": [
+     "11:35",
+     "11:56"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "nLrhFft-lS8",
+    "minuti": [
+     "9:54",
+     "10:36"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-104",
+  "slug": "bevel-rilievo",
+  "nome": "Rilievo bevel, emboss e plastica",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "Bevel and Emboss (intensità circa 30%), Bevel Alpha o CC Plastic danno un rilievo realistico a cerchi, barre e immagini; in web si imita con ombre interne chiare e scure.",
+  "capacita": [
+   "shadow",
+   "gradient",
+   "glow"
+  ],
+  "passi_ae": [
+   "Applicare Deep Glow al rettangolo",
+   "Impostare la modalita' track matte del livello e attivare la visibilita' per contenere il glow nel frame",
+   "Applicare Bevel Alpha al navigatore e aumentare Edge Thickness",
+   "Layer style Bevel and Emboss sul cerchio",
+   "Ridurre l'intensità al 30%",
+   "Copia dei layer style sulla barra e aumento della size",
+   "CC Plastic applicato all'immagine",
+   "Disattivato per confronto, poi riattivato"
+  ],
+  "valori": {
+   "intensita_bevel_pct": 30
+  },
+  "fonti": [
+   {
+    "video": "8xRhfmUNeRU",
+    "minuti": [
+     "19:21",
+     "20:04"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "HDgtlmVBut0",
+    "minuti": [
+     "1:13",
+     "2:39"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ebimcRpbSQg",
+    "minuti": [
+     "2:15",
+     "3:45"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

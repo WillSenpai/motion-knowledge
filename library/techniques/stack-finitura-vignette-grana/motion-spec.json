@@ -1,0 +1,460 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-048",
+ "slug": "stack-finitura-vignette-grana",
+ "name": "Stack di finitura: vignetta, grana, posterize",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Più livelli di regolazione sovrapposti danno un look sporco e cinematografico finale: vignetta ai bordi, grana (noise 10%, non a colori) che cambia a scatti, ombre tirate al blu, shake leggero e Posterize Time.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "FINISH",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "sine.inOut"
+   ],
+   "label": "Easing dell'entrata degli effetti"
+  },
+  "intensitaVignetta": {
+   "type": "number",
+   "default": 0.85,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità della vignetta (0-1)"
+  },
+  "inizioVignetta": {
+   "type": "number",
+   "default": 40,
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "label": "Inizio della vignetta (% dal centro)"
+  },
+  "rumore": {
+   "type": "number",
+   "default": 10,
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "unit": "%",
+   "label": "Noise Amount (%)"
+  },
+  "grana": {
+   "type": "number",
+   "default": 0.8,
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "label": "Finezza della grana (frequenza)"
+  },
+  "coloreOmbre": {
+   "type": "color",
+   "default": "#1d3f9b",
+   "label": "Colore nelle ombre (blu)"
+  },
+  "intensitaBlu": {
+   "type": "number",
+   "default": 0.3,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità del blu nelle ombre (0-1)"
+  },
+  "shake": {
+   "type": "boolean",
+   "default": true,
+   "label": "Shake leggero"
+  },
+  "ampiezzaShake": {
+   "type": "number",
+   "default": 5,
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "px",
+   "label": "Ampiezza dello shake (px)"
+  },
+  "posterizeFps": {
+   "type": "number",
+   "default": 13,
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "label": "Posterize Time (fps; 0 = continuo)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f1e2bf",
+   "label": "Colore del testo"
+  },
+  "coloreChiaro": {
+   "type": "color",
+   "default": "#7a6a55",
+   "label": "Colore della scena (alto)"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#3b3027",
+   "label": "Colore della scena (basso)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo"
+  }
+ },
+ "posterizeFps": {
+  "param": "posterizeFps"
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fxGrana",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "grain"
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "tinta",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreOmbre"
+    },
+    "mixBlendMode": "lighten",
+    "opacity": 0
+   }
+  },
+  {
+   "id": "vignetta",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "radial-gradient(ellipse at 50% 50%, transparent {inizioVignetta}%, #000000 100%)"
+    },
+    "opacity": 0
+   }
+  },
+  {
+   "id": "granaLivello",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "filter": "url(#fxGrana)",
+    "mixBlendMode": "overlay",
+    "opacity": 0
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "scena",
+   "property": "wiggle",
+   "seed": 4,
+   "enabledBy": "shake",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "ampiezzaShake"
+      },
+      {
+       "param": "ampiezzaShake"
+      },
+      4,
+      0.3
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "ampiezzaShake"
+      },
+      {
+       "param": "ampiezzaShake"
+      },
+      4,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "element": "vignetta",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.8,
+     "value": {
+      "param": "intensitaVignetta"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensitaVignetta"
+     }
+    }
+   ]
+  },
+  {
+   "element": "tinta",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.8,
+     "value": {
+      "param": "intensitaBlu"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensitaBlu"
+     }
+    }
+   ]
+  },
+  {
+   "element": "granaLivello",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.8,
+     "value": {
+      "param": "rumore",
+      "scale": 0.06
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rumore",
+      "scale": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "element": "fxGrana",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "grana"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "grana"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fxGrana",
+   "property": "seed",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "durationInFrames"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena pulita, senza vignetta, grana né tinta blu.",
+  "final": "Scena con vignetta ai bordi, grana monocromatica che cambia a scatti, ombre tirate al blu e leggero shake."
+ },
+ "constraints": [
+  "I livelli di regolazione sono tre sovrapposizioni sopra la scena: tinta blu con fusione lighten (alza le ombre verso il blu, come color-grade-ombre-blu), vignetta (gradiente radiale) e grana (filtro SVG feTurbulence monocromatico con fusione overlay); lo shake è un wiggle sulla sola scena.",
+  "Il seme della grana avanza di circa 1 a fotogramma e Posterize Time (13 fps, valore di Bart) lo campiona a scatti: la grana cambia solo a ogni passo. Posterize vale anche per lo shake e per l'entrata degli effetti (che si fermano al 80% della durata proprio perché il campionamento a scatti non cada fuori dal valore finale).",
+  "Valori di Bart: Noise 10% senza colore, Radial Blur Amount 5, Posterize Time 13, Lumetri con blu nelle ombre. L'intensità reale della grana (opacità = Noise × 0,06) e quella della vignetta/tinta sono stimate, perché la grana procedurale e il Noise di After Effects non hanno la stessa scala.",
+  "Non modellati: Curves (ombre abbassate), Radial Blur con maschera ellittica invertita, wiggle dell'esposizione (10, 0,3), motion blur sulle banconote. La vignetta non conserva le alte luci. Colori, testo e scena sono dimostrativi.",
+  "Il filtro grana ha regione limitata al livello che lo usa (a tutto quadro)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "vignetta",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "vignetta",
+    "property": "opacity",
+    "equals": 0.85,
+    "when": {
+     "intensitaVignetta": 0.85
+    }
+   },
+   {
+    "frame": "end",
+    "element": "tinta",
+    "property": "opacity",
+    "equals": 0.3,
+    "when": {
+     "intensitaBlu": 0.3
+    }
+   },
+   {
+    "frame": "end",
+    "element": "granaLivello",
+    "property": "opacity",
+    "equals": 0.6,
+    "when": {
+     "rumore": 10
+    }
+   },
+   {
+    "frame": 0,
+    "element": "granaLivello",
+    "property": "opacity",
+    "equals": 0
+   }
+  ]
+ }
+}

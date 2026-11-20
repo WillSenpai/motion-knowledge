@@ -1,0 +1,33 @@
+{
+  "compId": "zoom-scala-controller",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998896
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.998267
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.995084
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.994451
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.993193
+    }
+  ],
+  "creato": "2026-11-20T20:17:02.169Z",
+  "ssimMinimo": 0.993193
+}

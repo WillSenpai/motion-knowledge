@@ -53,7 +53,7 @@
         "required": ["id", "type"],
         "properties": {
           "id": {"type": "string"},
-          "type": {"enum": ["frame", "mask", "text", "text-split", "shape", "svg", "path", "group", "grain", "filter"]},
+          "type": {"enum": ["frame", "mask", "text", "text-split", "shape", "svg", "path", "group", "grain", "filter", "image"]},
           "parent": {"type": "string"},
           "split": {"description": "chars | words, oppure {param} di un enum con queste opzioni"},
           "style": {"type": "object"},
@@ -69,7 +69,7 @@
         "additionalProperties": false,
         "properties": {
           "element": {"type": "string"},
-          "property": {"enum": ["translate", "translateZ", "rotateX", "rotateY", "opacity", "scale", "rotate", "blur", "trim", "clip", "clipCircle", "color", "background", "shadow", "wiggle", "width", "height", "radius", "bgPos", "chars", "counter", "stdDeviation", "displaceScale", "baseFrequency", "seed"]},
+          "property": {"enum": ["translate", "translateZ", "rotateX", "rotateY", "opacity", "scale", "rotate", "blur", "trim", "clip", "clipCircle", "color", "background", "shadow", "wiggle", "width", "height", "radius", "bgPos", "chars", "counter", "stdDeviation", "displaceScale", "baseFrequency", "seed", "shift", "mask", "maskInv", "d"]},
           "decimals": {"type": "integer"}, "prefix": {"type": "string"}, "suffix": {"type": "string"},
           "seed": {"type": "number", "description": "seme del rumore per wiggle"},
           "shadowColor": {"description": "colore dell'ombra o del bagliore (valore o {param})"},

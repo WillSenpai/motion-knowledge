@@ -1,0 +1,90 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 27 video (voce di catalogo «drop-shadow-morbida»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "drop-shadow-morbida",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 27
+ },
+ "video": [
+  {
+   "id": "2qYGJ_xTGiQ",
+   "titolo": "Master Viral Apple Motion Graphics in 20 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=2qYGJ_xTGiQ&t=1027s",
+   "minuti": [
+    "17:07",
+    "17:34"
+   ]
+  },
+  {
+   "id": "3yMu6A5u4Kc",
+   "titolo": "Master Realistic Edits in 10 Minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=3yMu6A5u4Kc&t=620s",
+   "minuti": [
+    "10:20",
+    "10:41"
+   ]
+  },
+  {
+   "id": "6NzEuOXCS10",
+   "titolo": "Your Edits Look CHEAP? Watch This | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=6NzEuOXCS10&t=887s",
+   "minuti": [
+    "14:47",
+    "15:08"
+   ]
+  },
+  {
+   "id": "8FdBtDnKlkg",
+   "titolo": "I created Apple Style Simple Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8FdBtDnKlkg&t=30s",
+   "minuti": [
+    "0:30",
+    "0:30"
+   ]
+  },
+  {
+   "id": "ERzbAhSttC4",
+   "titolo": "This animation opens Iman Gadzhi�s most popular video (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ERzbAhSttC4&t=407s",
+   "minuti": [
+    "6:47",
+    "7:08"
+   ]
+  },
+  {
+   "id": "LgWP29N54e0",
+   "titolo": "Create Epic Smooth Animations That Grab Attention (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=LgWP29N54e0&t=231s",
+   "minuti": [
+    "3:51",
+    "3:51"
+   ]
+  }
+ ],
+ "principio": "Ombra con distanza 0 (o molto bassa), softness alta (100-250) e opacità variabile (15-100%) che crea un alone discreto attorno a testo, bottoni, cornici o soggetti, staccandoli dallo sfondo senza bordo netto. Si può duplicare per rinforzarla o applicarla sopra il glow per non esserne influenzata.",
+ "passi_ae": [
+  "Drop Shadow sul frame: opacity 15%, distance 0, softness 250",
+  "Effetto copiato e incollato sul cuore in alto",
+  "Solido di sfondo (BG) in fondo alla composizione con il colore esadecimale",
+  "Drop Shadow sul livello del personaggio, distanza 100, softness 150",
+  "Opacità leggermente aumentata",
+  "Applicare l'effetto Drop Shadow al livello del bottone",
+  "Impostare Opacity dell'ombra a 20%",
+  "Impostare Distance a 0",
+  "Impostare Softness a 150 (per il logo a 250 per un'ombra piu' diffusa)",
+  "Copiare l'effetto e incollarlo sulle immagini e sul badge per uniformare la separazione"
+ ],
+ "keywords": [
+  "drop",
+  "shadow",
+  "morbida",
+  "separazione"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "lotto 1 (20/11/2026): fogli guardati dopo la correzione dell'ordine dei livelli; light-sweep-bordo ha un bordo luminoso poco contrastato"
+}

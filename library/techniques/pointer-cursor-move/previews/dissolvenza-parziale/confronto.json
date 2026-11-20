@@ -1,0 +1,33 @@
+{
+  "compId": "pointer-cursor-move--dissolvenza-parziale",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999974
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999933
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.99993
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.99993
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999931
+    }
+  ],
+  "creato": "2026-11-20T20:20:25.097Z",
+  "ssimMinimo": 0.99993
+}

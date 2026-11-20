@@ -1,0 +1,90 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 11 video (voce di catalogo «separazione-z-con-scala»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "separazione-z-con-scala",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 11
+ },
+ "video": [
+  {
+   "id": "3dCImrHBHD0",
+   "titolo": "The Editing Style Every Editor Should Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=3dCImrHBHD0&t=188s",
+   "minuti": [
+    "3:08",
+    "4:13"
+   ]
+  },
+  {
+   "id": "DzSmyKPqCa0",
+   "titolo": "Learn Movement and Transitions for 3D Scenes (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DzSmyKPqCa0&t=137s",
+   "minuti": [
+    "2:17",
+    "2:38"
+   ]
+  },
+  {
+   "id": "I5_TTAhPrxI",
+   "titolo": "How to actually make eye-catching 3D Scenes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=I5_TTAhPrxI&t=124s",
+   "minuti": [
+    "2:04",
+    "4:01"
+   ]
+  },
+  {
+   "id": "Nf586dnwrl8",
+   "titolo": "I Spilled My 3D Editing Secrets (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Nf586dnwrl8&t=21s",
+   "minuti": [
+    "0:21",
+    "1:27"
+   ]
+  },
+  {
+   "id": "OpCXGcGm9Ww",
+   "titolo": "Turn Anything Into Eye-Catching Asset (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=OpCXGcGm9Ww&t=204s",
+   "minuti": [
+    "3:24",
+    "3:24"
+   ]
+  },
+  {
+   "id": "aa2G0AK_NEI",
+   "titolo": "Master That Editing Style in 10 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=aa2G0AK_NEI&t=389s",
+   "minuti": [
+    "6:29",
+    "7:18"
+   ]
+  }
+ ],
+ "principio": "Un livello (testo, sfondo, soggetto) viene spinto indietro su Z e ingrandito per mantenere la stessa dimensione a schermo, oppure avanzato verso la camera: la distanza tra i piani crea il senso di profondità anche senza movimento di camera.",
+ "passi_ae": [
+  "Testo tipo type tool, colore dalla palette, attivare 3D",
+  "Vista custom 1 dal lato per vedere la camera e le frecce del livello",
+  "Spingere il testo indietro lungo Z e ingrandirlo (shift+clic su S)",
+  "Ridurre la scala e spostarlo in alto per l'equilibrio",
+  "Attivare 3D sul layer",
+  "Logo ridotto in scala, precomp con all attributes, nome logo",
+  "Ricentrare e posizionare il logo davanti al soggetto",
+  "Vista laterale (second view) per controllare la profondità",
+  "Nuova camera con preset 35 mm, tipo Two-Node, camera collegata a un null 'CamControl1'",
+  "Assegnare colori ai livelli di controllo (ciano)"
+ ],
+ "keywords": [
+  "separazione",
+  "profondità",
+  "con",
+  "scala",
+  "compensata"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

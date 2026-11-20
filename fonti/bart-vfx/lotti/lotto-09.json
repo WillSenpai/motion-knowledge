@@ -1,0 +1,406 @@
+[
+ {
+  "id": "motion-063",
+  "slug": "bounce-expression-position-rotation",
+  "nome": "Rimbalzo via espressione su posizione e rotazione",
+  "categoria": "effetto",
+  "frequenza": 5,
+  "sintesi": "Dopo un keyframe di posizione (o piccola rotazione di pochi gradi che torna a zero) un'espressione di bounce aggiunge oscillazione smorzata, più ampia quanto più veloce è l'arrivo; applicata su un null controller muove tutti i figli. Icone sfalsate di 2 frame rendono il rimbalzo più naturale.",
+  "capacita": [
+   "translate",
+   "rotate",
+   "wiggle"
+  ],
+  "passi_ae": [
+   "Selezionare tutte le icone, P per position, keyframe e poi cinque frame dopo con valore più in basso",
+   "Alt+clic sullo stopwatch e incollare l'espressione di rimbalzo dai commenti del video (il testo non è nel parlato)",
+   "Keyframe sfasati di circa due frame tra le icone",
+   "P per il keyframe di Position, sposta il playhead all'inizio e cambia Y",
+   "Alt+clic sul cronometro di Position e incolla l'espressione (il testo dell'espressione non è nel digest)",
+   "Track matte cambiato sul Folder BG per risolvere il fuori-cornice",
+   "Keyframe Position sul precomp Folder, poi sposta Y più in basso",
+   "Alt+clic sul cronometro e incolla l'espressione; l'intensità è stata aumentata (il digest non dà valori)",
+   "Keyframe di opacità per la dissolvenza in entrata; F9 sui due keyframe",
+   "Motion blur sul livello, poi nuovo precomp Folder",
+   "Creare un null object chiamato controller e parentarvi le due shape.",
+   "Creare un keyframe di Position e spostarlo a sinistra."
+  ],
+  "valori": {
+   "frame_di_sfasamento": 2,
+   "rotazione_iniziale_gradi": -5,
+   "rotazione_finale_gradi": -3.5,
+   "rotazione_impatto": 8
+  },
+  "fonti": [
+   {
+    "video": "4Bv00LnTXQ4",
+    "minuti": [
+     "6:16",
+     "7:20"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "8n2GSK9ZZLk",
+    "minuti": [
+     "3:48",
+     "4:51"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "8n2GSK9ZZLk",
+    "minuti": [
+     "6:36",
+     "7:22"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PInsfrmov2s",
+    "minuti": [
+     "2:07",
+     "2:47"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-064",
+  "slug": "overlay-jitter-pellicola",
+  "nome": "Overlay jitter e rumore animato",
+  "categoria": "effetto",
+  "frequenza": 5,
+  "sintesi": "Una texture animata di graffi o macchie (jitter, Turbulent Noise scalato in verticale) in Screen aggiunge polvere e segni di pellicola; si ruota per il formato e si può rivelare dietro track matte.",
+  "capacita": [
+   "grain",
+   "noise-texture",
+   "light-leak"
+  ],
+  "passi_ae": [
+   "Livello jitter convertito in 3D, messo sopra e spostato in Z",
+   "Rotazione Z di 90 gradi e offset leggero",
+   "Overlay da un pacchetto di texture, ruotato per il formato verticale, opacità 20%",
+   "Duplica BG e chiamalo BG cover",
+   "Nei modi del layer, track matte impostata su BG cover",
+   "Aggiungere l'asset animato Jitter dal pacchetto e ruotarlo se serve.",
+   "Impostare la modalità di fusione su Screen.",
+   "Abbassare l'Opacity a 50%.",
+   "Posizionarlo sotto il livello blinds per ricevere il colore.",
+   "Texture jitter dal Pre-Edit Pack sopra la scena",
+   "Modalita di fusione Screen",
+   "Solid 'overlay' creato"
+  ],
+  "valori": {
+   "rotazione_z_gradi": 90,
+   "opacita": 20,
+   "opacita_percentuale": 50,
+   "modalita": "screen",
+   "fractal_type": "turbulent sharp",
+   "scale_height": 300,
+   "random_seed_espressione": "time*6"
+  },
+  "fonti": [
+   {
+    "video": "BMkp7LLVqvY",
+    "minuti": [
+     "4:20",
+     "4:42"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ERzbAhSttC4",
+    "minuti": [
+     "5:22",
+     "6:06"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PbBBClzQDUE",
+    "minuti": [
+     "13:01",
+     "13:42"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ghKIjJfIGyo",
+    "minuti": [
+     "11:07",
+     "11:28"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-065",
+  "slug": "taglio-camera-su-picco",
+  "nome": "Taglio di camera sul picco di velocità",
+  "categoria": "camera",
+  "frequenza": 5,
+  "sintesi": "Il movimento di una camera termina a velocità alta e la camera successiva (cam control duplicato) riprende da quel punto, con un taglio netto tra le due inquadrature. Il picco del grafico cade sul cut per renderlo invisibile e più incisivo.",
+  "capacita": [
+   "camera",
+   "null-parent",
+   "translate"
+  ],
+  "passi_ae": [
+   "Duplicare il cam controller, eliminare l'ultimo keyframe e parentarlo al precedente",
+   "Spostare la camera con X, selezionare i keyframe, F9 e applicare un grafico con picco molto appuntito",
+   "Tagliare al momento del movimento veloce con Ctrl+Shift+D (split layer)",
+   "Regolare la camera 2 con lo zoom e il tool di orbita per stare dietro la spalla del personaggio",
+   "Creare un ulteriore movimento sulla camera 2 con keyframe ravvicinati e grafico a picco a sinistra",
+   "Nuova camera, preset 35mm",
+   "Camera parentata a un null (cam control), rinominato e colorato",
+   "3D attivo sul cam control e sul livello IG; sfondo lasciato com'è",
+   "P sul cam control: keyframe e spostamento verso il basso",
+   "Selezionare i keyframe, Easy Ease, Graph Editor: curva a metà (mid graph), estesa per renderla più morbida",
+   "Ctrl+Shift+D per duplicare il cam control e modificare la Z position per lo zoom",
+   "Duplicare di nuovo, eliminare l'ultimo keyframe, parentare 1 a 2, applicare la stessa curva a metà"
+  ],
+  "valori": {
+   "preset_camera_mm": 35
+  },
+  "fonti": [
+   {
+    "video": "7uu3rbpD2vM",
+    "minuti": [
+     "2:03",
+     "3:09"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "CXzx8RVqHZQ",
+    "minuti": [
+     "0:21",
+     "1:27"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "_x-8yElZwkY",
+    "minuti": [
+     "15:10",
+     "18:43"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "oEPz3vCSvGo",
+    "minuti": [
+     "4:43",
+     "5:07"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-066",
+  "slug": "piano-sfondo-3d-atmosfera",
+  "nome": "Piano di sfondo 3D sfocato o attenuato",
+  "categoria": "3d",
+  "frequenza": 5,
+  "sintesi": "Il piano di sfondo è portato in 3D, allontanato e scalato; sfocato (Gaussian Blur), tinto o reso semitrasparente (20-40%) con drop shadow morbida diventa atmosfera e separa gli asset. Un motion tile copre i bordi scoperti dal movimento.",
+  "capacita": [
+   "3d",
+   "blur",
+   "opacity",
+   "shadow",
+   "color",
+   "image"
+  ],
+  "passi_ae": [
+   "applicare Tint",
+   "scalare il layer e attivare 3D",
+   "scalare ancora e allontanare con Z",
+   "Attivare 3D, Re-center, spostare la posizione su Z per allontanare",
+   "Scalare il background e riportarlo più vicino",
+   "Aggiungere Motion Tile per coprire i bordi",
+   "Testo 'Motion Boost' in 3D, font Montserrat SemiBold, maiuscole",
+   "Sfondo BG3 dal pacco asset: 3D attivo, ruotato di 90 gradi (detto; il livello a cui si riferisce non è chiaro dal parlato)",
+   "Sfondo portato lontano in Z e scalato per coprire il frame",
+   "Gaussian Blur sullo sfondo, valore aumentato",
+   "Piani laterali duplicati, posizionati con orientamento e Z position diversi; uno eliminato",
+   "Y position all'inizio, F9 su tutti i keyframe, Graph Editor: picco nitido a sinistra, poi leggermente compresso"
+  ],
+  "valori": {
+   "opacita_sfondo_pct": 40,
+   "distanza_drop_shadow": 0,
+   "wiggle_frequenza": 1,
+   "wiggle_ampiezza": 10
+  },
+  "fonti": [
+   {
+    "video": "L_YIgP-JrAE",
+    "minuti": [
+     "2:35",
+     "2:35"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PIVW7eS1kZ8",
+    "minuti": [
+     "5:27",
+     "6:09"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "dnNc-1Pn2xw",
+    "minuti": [
+     "0:29",
+     "1:41"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "o99OBn458K0",
+    "minuti": [
+     "5:45",
+     "6:08"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-067",
+  "slug": "rotazione-z-livello-3d",
+  "nome": "Rotazione Z di un livello 3D con ease",
+  "categoria": "3d",
+  "frequenza": 5,
+  "sintesi": "Un livello 3D (logo, testo, riquadro, freccia) ruota sull'asse Z fino a 40° o a un giro completo mentre si sposta in profondità o verso la camera, con un picco a sinistra nel grafico per un ingresso netto.",
+  "capacita": [
+   "3d",
+   "rotate",
+   "translate"
+  ],
+  "passi_ae": [
+   "Importare il logo, scalarlo, precomporlo e attivare il 3D",
+   "Posizionare il logo vicino alla camera con Z",
+   "Keyframe di Position e Z Rotation (P + Shift+R)",
+   "Applicare easy ease e nel Graph Editor creare un picco a sinistra, allungando il movimento",
+   "Tasto R e rotazione a 180",
+   "Testo con font light e dimensione ridotta",
+   "Ricentrare il testo e spostarlo più in basso",
+   "Null 'planet controller' con il riquadro collegato e 3D attivo",
+   "Keyframe di movimento verso la camera",
+   "Rotazione sull'asse Z con keyframe",
+   "Attivare 3D sul layer e tasto R",
+   "Rotazione a -90 (dettato prima 90, poi -90; asse non indicato nel parlato)"
+  ],
+  "valori": {
+   "rotazione_gradi": 180,
+   "rotazione": -90,
+   "rotazione_z_gradi": 40
+  },
+  "fonti": [
+   {
+    "video": "7uu3rbpD2vM",
+    "minuti": [
+     "8:18",
+     "9:05"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "N1Eu8GK40R8",
+    "minuti": [
+     "6:13",
+     "6:33"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gqNfYCC_J7k",
+    "minuti": [
+     "6:00",
+     "6:20"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "jd9Js7zWVwM",
+    "minuti": [
+     "1:12",
+     "1:38"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-068",
+  "slug": "null-controller-globale",
+  "nome": "Null controller globale per muovere tutto",
+  "categoria": "flusso-di-lavoro",
+  "frequenza": 5,
+  "sintesi": "Tutti i livelli sono parentati a un null unico: spostarlo, scalarlo (140%) o ruotarlo leggermente muove l'intera composizione in blocco con easing (drift lento, bounce, tilt), senza intersezioni tra i livelli.",
+  "capacita": [
+   "null-parent",
+   "translate",
+   "scale",
+   "rotate"
+  ],
+  "passi_ae": [
+   "Nuovo null, selezione dei livelli e parent al null",
+   "Conversione in 3D e scala del null a 140",
+   "Creare un null chiamato bin controller e parentarvi i livelli del cestino (escludendo quelli disattivati).",
+   "Creare un keyframe di Position e spostarlo verso l'alto in un secondo momento.",
+   "Selezionare i keyframe, F9, Graph Editor, picco a sinistra.",
+   "Tenere il cestino al centro perché la luce è posizionata lì.",
+   "Creare un null all one e parentarvi tutti i livelli non ancora collegati, tranne lo sfondo",
+   "Tasto R per i keyframe di Rotation",
+   "Espressione presa da una fonte esterna, applicata con Alt+click",
+   "Keyframe centrale con rotazione negativa",
+   "Nuovo livello Null Object, rinominarlo 'controller' e cambiarne il colore",
+   "Selezionare i livelli sotto e collegarli al controller tramite Parent (pick whip)"
+  ],
+  "valori": {
+   "scala_null_detta": 140,
+   "shutter_angle": 100,
+   "shutter_phase": -50
+  },
+  "fonti": [
+   {
+    "video": "H5rGPLmVjhs",
+    "minuti": [
+     "2:21",
+     "2:46"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Pcpr6hhqB_M",
+    "minuti": [
+     "4:44",
+     "5:32"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "cpQzSKuEAkM",
+    "minuti": [
+     "19:26",
+     "20:27"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "feVFs8OMfmg",
+    "minuti": [
+     "4:29",
+     "5:36"
+    ],
+    "verifica": false
+   }
+  ]
+ }
+]

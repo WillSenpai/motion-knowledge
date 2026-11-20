@@ -1,0 +1,183 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-018",
+ "slug": "chromatic-aberration",
+ "name": "Chromatic Aberration",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "I canali rosso e blu del testo si separano orizzontalmente e tornano insieme: un'aberrazione cromatica pulsata, per un aspetto futuristico o glitch (VR Chromatic Aberrations o Quick Chroma in After Effects). Il verde resta fermo.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "GLITCH",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "ampiezza": {
+   "type": "number",
+   "default": 14,
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px",
+   "label": "Separazione massima dei canali (px)"
+  },
+  "residuo": {
+   "type": "number",
+   "default": 3,
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "px",
+   "label": "Separazione a riposo (px; 0 = i canali tornano insieme)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power3.out",
+   "suggested": [
+    "power3.out",
+    "expo.out",
+    "power2.inOut"
+   ],
+   "label": "Easing del ritorno"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "chromatic"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "filter": "url(#fx)"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fx",
+   "property": "shift",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.15,
+     "value": {
+      "param": "ampiezza"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "residuo"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Canali allineati (nessuna separazione).",
+  "final": "Separazione residua; con residuo 0 i canali tornano insieme."
+ },
+ "constraints": [
+  "Filtro SVG (feColorMatrix + feOffset + feBlend screen), identico nei due motori. In HyperFrames usa il campionatore.",
+  "Separazione solo orizzontale: i valori di Bart (aberration red 2, blue 0, FOV 60) sono stimati in px a 1080 di larghezza."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "shift",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "shift",
+    "equals": 3,
+    "when": {
+     "residuo": 3
+    }
+   }
+  ]
+ }
+}

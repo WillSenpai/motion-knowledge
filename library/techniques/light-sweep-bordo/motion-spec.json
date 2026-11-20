@@ -1,0 +1,254 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-016",
+ "slug": "light-sweep-bordo",
+ "name": "Light Sweep Bordo",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Riflesso di luce solo sul contorno: una banda di luce attraversa il bordo di una barra o cornice, mentre l'interno resta spento (CC Light Sweep con Sweep Intensity 0 ed Edge Thickness alto). Il bordo ha un gradiente più largo del box e se ne sposta la posizione.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power3.inOut",
+    "linear"
+   ],
+   "label": "Easing del passaggio"
+  },
+  "verso": {
+   "type": "enum",
+   "options": [
+    "sinistra-destra",
+    "destra-sinistra"
+   ],
+   "default": "sinistra-destra",
+   "label": "Verso del passaggio"
+  },
+  "angolo": {
+   "type": "number",
+   "default": 90,
+   "min": 0,
+   "max": 180,
+   "step": 5,
+   "unit": "deg",
+   "label": "Inclinazione della banda (°; 90 = verticale)"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 5,
+   "min": 1,
+   "max": 40,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore del bordo (px, Edge Thickness / stroke)"
+  },
+  "bandaInizio": {
+   "type": "number",
+   "default": 36,
+   "min": 0,
+   "max": 49,
+   "step": 1,
+   "label": "Inizio della banda (% del gradiente, largo il triplo del box)"
+  },
+  "bandaFine": {
+   "type": "number",
+   "default": 64,
+   "min": 51,
+   "max": 100,
+   "step": 1,
+   "label": "Fine della banda (%)"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 800,
+   "min": 40,
+   "max": 1080,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza del box (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 260,
+   "min": 40,
+   "max": 1920,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza del box (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 48,
+   "min": 0,
+   "max": 500,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "coloreBordo": {
+   "type": "color",
+   "default": "#8a4a1c",
+   "label": "Colore del bordo a riposo"
+  },
+  "luce": {
+   "type": "color",
+   "default": "#ffd9b0",
+   "label": "Colore della luce"
+  },
+  "riempimento": {
+   "type": "color",
+   "default": "#1c1511",
+   "label": "Colore dell'interno (resta spento)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "cornice",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "boxSizing": "border-box",
+    "border": {
+     "template": "{spessore|px} solid transparent"
+    },
+    "backgroundImage": {
+     "template": "linear-gradient({riempimento}, {riempimento}), linear-gradient({angolo}deg, {coloreBordo} 0%, {coloreBordo} {bandaInizio}%, {luce} 50%, {coloreBordo} {bandaFine}%, {coloreBordo} 100%)"
+    },
+    "backgroundOrigin": "border-box, border-box",
+    "backgroundClip": "padding-box, border-box",
+    "backgroundSize": "100% 100%, 300% 100%",
+    "backgroundRepeat": "no-repeat"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "cornice",
+   "property": "bgPos",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "verso",
+      "map": {
+       "sinistra-destra": [
+        100,
+        50
+       ],
+       "destra-sinistra": [
+        0,
+        50
+       ]
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "verso",
+      "map": {
+       "sinistra-destra": [
+        0,
+        50
+       ],
+       "destra-sinistra": [
+        100,
+        50
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Bordo a riposo, banda di luce fuori dal box, interno spento.",
+  "final": "Banda di luce uscita dal lato opposto: bordo a riposo."
+ },
+ "constraints": [
+  "Il gradiente è largo il 300% del box e sta solo sul bordo (background-clip border-box sotto un riempimento in padding-box): con background-position da 100% a 0% la banda lo attraversa; l'interno non si illumina (Sweep Intensity 0).",
+  "Non espresso: la direzione che ruota nel tempo (espressione time*60 o time*100) e la copia a +180° per il riflesso sul lato opposto; qui l'inclinazione della banda è fissa.",
+  "Non espresso: Edge Thickness animato a 0 sul rimbalzo e Light Reception sul testo (per il testo c'è light-sweep-text).",
+  "Valori di Bart: spessore del bordo 5 (stroke_width), Shape smooth con larghezza aumentata, colore arancione. Banda 36-64%, box 800x260, raggio 48, interno e luce sono valori stimati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "cornice",
+    "property": "bgPos",
+    "equals": [
+     100,
+     50
+    ],
+    "when": {
+     "verso": "sinistra-destra"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "cornice",
+    "property": "bgPos",
+    "equals": [
+     0,
+     50
+    ],
+    "when": {
+     "verso": "sinistra-destra"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-061",
+ "slug": "feathered-mask-vignette",
+ "name": "Maschera sfumata",
+ "category": "effetto",
+ "description": "Una maschera ellittica con feather alto sfuma il bordo di un soggetto, logo o immagine: il contorno si dissolve nello sfondo e resta visibile la parte centrale. L'ellisse si restringe fino al raggio finale con il bordo morbido.",
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "immagine": {
+   "type": "string",
+   "default": "",
+   "label": "Immagine (vuoto = gradiente)"
+  },
+  "raggioFinale": {
+   "type": "number",
+   "default": 42,
+   "label": "Raggio finale dell'ellisse (% del riquadro)",
+   "min": 10,
+   "max": 100,
+   "step": 1
+  },
+  "sfumatura": {
+   "type": "number",
+   "default": 60,
+   "label": "Feather della maschera (% del raggio)",
+   "min": 5,
+   "max": 100,
+   "step": 1
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 900,
+   "label": "Larghezza (px)",
+   "min": 200,
+   "max": 1080,
+   "step": 10,
+   "unit": "px"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 1200,
+   "label": "Altezza (px)",
+   "min": 200,
+   "max": 1800,
+   "step": 10,
+   "unit": "px"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power3.inOut"
+   ]
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "soggetto",
+   "type": "image",
+   "parent": "frame",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "backgroundImage": {
+     "param": "immagine",
+     "url": true,
+     "fallback": "linear-gradient(160deg, #ffb27a 0%, #d94f6b 40%, #4a2a8f 70%, #1f6f8b 100%)"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "soggetto",
+   "property": "mask",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      50,
+      50,
+      200,
+      200,
+      {
+       "param": "sfumatura"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      50,
+      50,
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Soggetto intero e nitido (maschera fuori dal riquadro).",
+  "final": "Solo il centro è pieno: i bordi sfumano nello sfondo."
+ },
+ "constraints": [
+  "Feather di Bart: 150 per la maschera radiale (cerchio con Shift), 20 per punta e asta (rettangolo). Qui la sfumatura è in % del raggio (60 di default, stimato): il feather di After Effects è in pixel e non ha una scala diretta.",
+  "La maschera è ellittica sfumata, come in tutta la libreria: una maschera rettangolare o a rounded rectangle con feather non è disponibile (clip è a bordo netto). La maschera invertita su Radial Blur è coperta da edge-blur-mask.",
+  "Il soggetto è un'immagine con gradiente di ripiego (dimostrativo): i bordi del gradiente, colorati, mostrano bene la sfumatura sul fondo scuro."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "soggetto",
+    "property": "mask",
+    "equals": [
+     50,
+     50,
+     200,
+     200,
+     60
+    ],
+    "when": {
+     "sfumatura": 60
+    }
+   },
+   {
+    "frame": "end",
+    "element": "soggetto",
+    "property": "mask",
+    "equals": [
+     50,
+     50,
+     42,
+     42,
+     60
+    ],
+    "when": {
+     "sfumatura": 60,
+     "raggioFinale": 42
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

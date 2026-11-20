@@ -1,0 +1,278 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-058",
+ "slug": "grana-rumore-monocromatico",
+ "name": "Grana monocromatica (Noise)",
+ "category": "effetto",
+ "description": "Grana vintage monocromatica (Noise con Use Color Noise spento, amount 7-15) sopra scena e testo: fonde testo e sfondo e toglie l'aspetto digitale. La grana cambia a ogni fotogramma. Implementata con un filtro SVG feTurbulence in scala di grigi, fuso in overlay.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "GRANA",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "rumore": {
+   "type": "number",
+   "default": 8,
+   "label": "Noise Amount (%)",
+   "min": 0,
+   "max": 70,
+   "step": 1,
+   "unit": "%"
+  },
+  "grana": {
+   "type": "number",
+   "default": 0.8,
+   "label": "Finezza della grana (frequenza)",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05
+  },
+  "fusione": {
+   "type": "enum",
+   "default": "overlay",
+   "label": "Fusione della grana",
+   "options": [
+    "overlay",
+    "soft-light",
+    "normal"
+   ]
+  },
+  "posterizeFps": {
+   "type": "number",
+   "default": 0,
+   "label": "Posterize Time (fps; 0 = la grana cambia a ogni fotogramma)",
+   "min": 0,
+   "max": 30,
+   "step": 1
+  },
+  "coloreChiaro": {
+   "type": "color",
+   "default": "#8a7a63",
+   "label": "Scena (alto)"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#3b3027",
+   "label": "Scena (basso)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f1e2bf",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo"
+  }
+ },
+ "posterizeFps": {
+  "param": "posterizeFps"
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fxGrana",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "grain"
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "granaLivello",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "filter": "url(#fxGrana)",
+    "mixBlendMode": {
+     "param": "fusione"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "granaLivello",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rumore",
+      "scale": 0.06
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rumore",
+      "scale": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "element": "fxGrana",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "grana"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "grana"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fxGrana",
+   "property": "seed",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "durationInFrames"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena con la grana già presente (monocromatica, seme 1).",
+  "final": "Stessa grana con seme diverso: la grana cambia a ogni fotogramma."
+ },
+ "constraints": [
+  "Valori di Bart: Noise Amount 7-10 (8 di default), Use Color Noise spento; 70 e 15 compaiono come casi estremi. L'opacità della grana è Noise x 0,06 (stimata: il Noise di After Effects e feTurbulence non hanno la stessa scala).",
+  "Il seme avanza di circa 1 a fotogramma (grana viva come in After Effects). Con posterizeFps > 0 cambia a scatti.",
+  "La variante del solido bianco/scuro in fusione Dissolve (opacità 18%) non è modellata: si approssima con fusione overlay o soft-light.",
+  "Il filtro grana ha regione limitata al livello che lo usa (a tutto quadro). La grana agisce su tutta la scena, non solo sul testo."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "granaLivello",
+    "property": "opacity",
+    "equals": 0.48,
+    "when": {
+     "rumore": 8
+    }
+   },
+   {
+    "frame": "end",
+    "element": "granaLivello",
+    "property": "opacity",
+    "equals": 0.48,
+    "when": {
+     "rumore": 8
+    }
+   },
+   {
+    "frame": 0,
+    "element": "fxGrana",
+    "property": "seed",
+    "equals": 1
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

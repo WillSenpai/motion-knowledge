@@ -1,0 +1,94 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 8 video (voce di catalogo «icons-from-shapes»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "icons-from-shapes",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 8
+ },
+ "video": [
+  {
+   "id": "4Bv00LnTXQ4",
+   "titolo": "I made SPOTIFY AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=4Bv00LnTXQ4&t=20s",
+   "minuti": [
+    "0:20",
+    "5:14"
+   ]
+  },
+  {
+   "id": "PInsfrmov2s",
+   "titolo": "Steal that Interactive UI Animation! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PInsfrmov2s&t=43s",
+   "minuti": [
+    "0:43",
+    "1:47"
+   ]
+  },
+  {
+   "id": "WD1fG3W21Ps",
+   "titolo": "These Minimalistic Animations Take Over Instagram! | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=WD1fG3W21Ps&t=169s",
+   "minuti": [
+    "2:49",
+    "3:52"
+   ]
+  },
+  {
+   "id": "cXbcQuS2frM",
+   "titolo": "The actual breakdown of Apple UI Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cXbcQuS2frM&t=987s",
+   "minuti": [
+    "16:27",
+    "16:48"
+   ]
+  },
+  {
+   "id": "hG32mk5VVp4",
+   "titolo": "I made After Effects AD and showed you how (Full Tutorial) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hG32mk5VVp4&t=421s",
+   "minuti": [
+    "7:01",
+    "7:48"
+   ]
+  },
+  {
+   "id": "ybI9bjMJgqE",
+   "titolo": "Master UI Animations in Apple Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ybI9bjMJgqE&t=140s",
+   "minuti": [
+    "2:20",
+    "4:14"
+   ]
+  }
+ ],
+ "principio": "Icone (play, pausa, frecce, più, badge, glifi, penna, bacchetta, spunta con gradiente radiale) nascono da triangoli, rettangoli arrotondati, tratti rotondi e maschere, con duplicati ruotati o specchiati per le versioni opposte e distanze simmetriche.",
+ "passi_ae": [
+  "Rounded rectangle per la barra, colore scuro; star tool per un triangolo con round corners e rotazione di 90 gradi",
+  "Duplicare il layer e flip orizzontale per il successivo",
+  "Shuffle: tratti con pen tool, stroke con line cap, e freccia con star tool; secondo layer con flip verticale; mask inversa per ritagliare",
+  "Play: ellisse bianca con shift; pausa: due rettangoli duplicati; loop: tratto aperto con Bezier path e freccia",
+  "Con lo strumento penna, creare una linea tenendo Shift per una linea dritta.",
+  "Impostare Line Cap su Round e regolare la dimensione.",
+  "Ctrl+D sul livello shape, spostare l'anchor point al centro e impostare la rotazione a 90 gradi.",
+  "Star tool con numero di punte regolabile con la rotella",
+  "Fill attivo, stroke disattivato, colore blu",
+  "Pen tool per il segno di spunta, poi Fill con Stroke e Line Cap e Line Join impostati su Round"
+ ],
+ "keywords": [
+  "icone",
+  "costruite",
+  "con",
+  "forme",
+  "semplici",
+  "icons",
+  "from",
+  "shapes"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "lotto 4 (20/11/2026): fogli dei 6 default e dell'uscita guardati, identici nei due motori; l'uscita finisce vuota per costruzione"
+}

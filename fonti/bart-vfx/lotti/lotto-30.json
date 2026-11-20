@@ -1,0 +1,179 @@
+[
+ {
+  "id": "motion-189",
+  "slug": "stylized-map-masks",
+  "nome": "Mappa stilizzata con maschere",
+  "categoria": "forma",
+  "frequenza": 1,
+  "sintesi": "Una forma di mappa è composta da più maschere su livelli duplicati, specchiata e ruotata.",
+  "capacita": [
+   "mask-shape"
+  ],
+  "passi_ae": [
+   "Rettangolo duplicato e colorato per il livello map one",
+   "Right click > Mask > New Mask, poi G per aggiungere punti",
+   "Ctrl+D per duplicare la maschera e spostarla",
+   "Right click > Transform > Flip Horizontal sul duplicato",
+   "Pre-compose dei livelli della mappa"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "dxObKpp2_3o",
+    "minuti": [
+     "1:02",
+     "2:30"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-190",
+  "slug": "parented-rotation-circle",
+  "nome": "Rotazione collegata con parent",
+  "categoria": "ui",
+  "frequenza": 1,
+  "sintesi": "La rotazione di un cerchio colorato è collegata a quella del logo con parent, così i due girano insieme e il cerchio sfuma.",
+  "capacita": [
+   "rotate",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Ellisse sotto il logo con colore dal logo, opacita a 0 e fade in",
+   "Keyframe di Rotation sul logo, collegare Rotation del livello figlio a quella del logo con R",
+   "Mid graph sulla rotazione"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "HCYJBOWvTRw",
+    "minuti": [
+     "11:39",
+     "12:47"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-191",
+  "slug": "checkout-card-light-sweep",
+  "nome": "Card di checkout con riflesso",
+  "categoria": "ui",
+  "frequenza": 1,
+  "sintesi": "Una card bianca arrotondata con barra verde e testi appare in fade-in; un riflesso di luce scorre sul bordo della barra e i testi sono rivelati da un track matte.",
+  "capacita": [
+   "rounded-rect",
+   "opacity",
+   "clip",
+   "gradient"
+  ],
+  "passi_ae": [
+   "Rounded rectangle bianco; roundness ridotta, constrain proportions disattivato per aumentare Y",
+   "Rettangolo verde con roundness piu alta; testo order received, total payment, $10 con font diverso",
+   "CC Light Sweep sul rettangolo: centro sulla barra, shape Smooth, width aumentata, edge thickness a 1",
+   "Track matte dei testi sulla forma; opacita della barra con Alt+Shift+T da zero"
+  ],
+  "valori": {
+   "edge_thickness": 1
+  },
+  "fonti": [
+   {
+    "video": "Y_ySbQJ-kEE",
+    "minuti": [
+     "19:30",
+     "21:35"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-192",
+  "slug": "stroke-deep-glow-masked",
+  "nome": "Contorno con Deep Glow mascherato",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "Un contorno rettangolare con maschera sfumata e Deep Glow illumina solo una parte del riquadro con bordi morbidi.",
+  "capacita": [
+   "glow",
+   "mask-shape"
+  ],
+  "passi_ae": [
+   "Duplicare il livello, strumento rettangolo per la maschera, Mask Feather sfumata",
+   "Fill sostituito con Stroke",
+   "Deep Glow sul livello, Radius 1500 e intensità circa 0.5"
+  ],
+  "valori": {
+   "radius_deep_glow": 1500,
+   "intensita_deep_glow": 0.5
+  },
+  "fonti": [
+   {
+    "video": "UzSu6cfVEC8",
+    "minuti": [
+     "6:30",
+     "7:11"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-193",
+  "slug": "text-base-cut-slit",
+  "nome": "Fessura che taglia la base del testo",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Un rettangolo sottrae la parte bassa delle lettere del testo principale, creando una fessura orizzontale che separa le due righe.",
+  "capacita": [
+   "clip",
+   "mask-shape"
+  ],
+  "passi_ae": [
+   "Rectangle tool sulla parte bassa del testo principale per tagliare le lettere",
+   "Valore 60 detto dopo il taglio ('went overboard, set it to 60'): parametro non chiaro dal parlato"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "DTKFn7jA6_4",
+    "minuti": [
+     "0:43",
+     "1:04"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-194",
+  "slug": "rotated-3d-text-fade",
+  "nome": "Testo 3D ruotato con dissolvenza",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Il testo in 3D, ruotato di lato, compare e svanisce con opacità e easing morbido, visibile solo in alcuni istanti.",
+  "capacita": [
+   "3d",
+   "rotate",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Duplicare il testo e attivarne la visualizzazione nella seconda finestra",
+   "Testo ruotato in 3D per essere di fronte alla camera",
+   "Keyframe di opacita con F9 (Easy Ease); font medium e dimensione ridotta"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "_X2sGlpk7a4",
+    "minuti": [
+     "2:48",
+     "3:52"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

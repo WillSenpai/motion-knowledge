@@ -1,0 +1,219 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-022",
+ "slug": "vignette-bordi",
+ "name": "Vignetta sui bordi",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Un livello sopra la scena scurisce angoli e bordi con un gradiente radiale trasparente al centro (Vignette o CC Vignette su un adjustment layer): concentra lo sguardo al centro e nasconde i bordi duri. La vignetta entra con una dissolvenza.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "VIGNETTE",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 24,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "intensita": {
+   "type": "number",
+   "default": 0.85,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità della vignetta (0-1, equivale ad Amount)"
+  },
+  "inizio": {
+   "type": "number",
+   "default": 35,
+   "min": 0,
+   "max": 95,
+   "step": 1,
+   "unit": "%",
+   "label": "Raggio dove inizia il buio (% della distanza centro-angolo)"
+  },
+  "coloreVignetta": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Colore della vignetta"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "expo.out"
+   ],
+   "label": "Easing della dissolvenza"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#2a2018",
+   "label": "Colore del testo"
+  },
+  "coloreChiaro": {
+   "type": "color",
+   "default": "#f1e2bf",
+   "label": "Colore della scena (centro)"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#d2b072",
+   "label": "Colore della scena (bordi)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo del quadro"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "vignetta",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "radial-gradient(ellipse at 50% 50%, transparent {inizio}%, {coloreVignetta} 100%)"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "vignetta",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena senza vignetta (livello trasparente).",
+  "final": "Angoli e bordi scuriti con l'intensità scelta, centro invariato."
+ },
+ "constraints": [
+  "Gradiente radiale ellittico (CSS) da trasparente a colore pieno agli angoli, con opacità animata: approssima Vignette/CC Vignette di After Effects.",
+  "Amount 180 (CC Vignette) non ha un'unità equivalente: intensità 0,85 e inizio 35% sono valori stimati.",
+  "Pin Highlights (conservare le alte luci) non è modellato: la vignetta scurisce anche le luci vicino ai bordi; si attenua alzando 'inizio'.",
+  "sfondoScena ha zIndex -1: un elemento position:absolute viene disegnato sopra i fratelli non posizionati (il testo) a prescindere dall'ordine nel documento; la vignetta sta sopra il testo di proposito (è un livello di regolazione)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "vignetta",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "vignetta",
+    "property": "opacity",
+    "equals": 0.85,
+    "when": {
+     "intensita": 0.85
+    }
+   }
+  ]
+ }
+}

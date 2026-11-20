@@ -1,0 +1,33 @@
+{
+  "compId": "shake-wiggle-posizione--lieve",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998542
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.998614
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.998622
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.998388
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.998454
+    }
+  ],
+  "creato": "2026-11-20T19:48:46.768Z",
+  "ssimMinimo": 0.998388
+}

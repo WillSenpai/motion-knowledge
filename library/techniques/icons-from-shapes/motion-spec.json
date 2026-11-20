@@ -1,0 +1,366 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-033",
+ "slug": "icons-from-shapes",
+ "name": "Icons From Shapes",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Icone UI costruite con forme semplici: play (triangolo con angoli arrotondati), pausa (due rettangoli), frecce (tratti con estremità rotonde, la versione opposta è lo specchio), più e spunta. Entrano con una scala e una rotazione di 90 gradi che si raddrizza.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "viewBox": "200x200",
+  "strokeWidth": "unità del viewBox"
+ },
+ "parameters": {
+  "icona": {
+   "type": "enum",
+   "options": [
+    "play",
+    "pausa",
+    "freccia-destra",
+    "freccia-sinistra",
+    "piu",
+    "spunta"
+   ],
+   "default": "play",
+   "label": "Icona"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 24,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "back.out(1.5)"
+   ],
+   "label": "Easing di ingresso"
+  },
+  "rotazioneIngresso": {
+   "type": "number",
+   "default": -90,
+   "min": -360,
+   "max": 360,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione iniziale (gradi, si raddrizza a 0)"
+  },
+  "strokeWidth": {
+   "type": "number",
+   "default": 17,
+   "min": 2,
+   "max": 40,
+   "step": 1,
+   "label": "Spessore del tratto e arrotondamento degli angoli (unità del viewBox)"
+  },
+  "size": {
+   "type": "number",
+   "default": 420,
+   "min": 40,
+   "max": 1200,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione dell'icona (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore dell'icona"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "icona",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 200 200"
+   },
+   "style": {
+    "width": {
+     "param": "size",
+     "unit": "px"
+    },
+    "height": {
+     "param": "size",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "pieno",
+   "type": "path",
+   "parent": "icona",
+   "attrs": {
+    "d": {
+     "param": "icona",
+     "map": {
+      "play": "M 70 45 L 160 100 L 70 155 Z",
+      "pausa": "M 58 45 L 86 45 L 86 155 L 58 155 Z M 114 45 L 142 45 L 142 155 L 114 155 Z",
+      "freccia-destra": "M 100 100 L 100 100",
+      "freccia-sinistra": "M 100 100 L 100 100",
+      "piu": "M 100 100 L 100 100",
+      "spunta": "M 100 100 L 100 100"
+     }
+    },
+    "fill": {
+     "param": "color"
+    },
+    "stroke": {
+     "param": "color"
+    },
+    "strokeWidth": {
+     "param": "strokeWidth"
+    },
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round"
+   }
+  },
+  {
+   "id": "linea",
+   "type": "path",
+   "parent": "icona",
+   "attrs": {
+    "d": {
+     "param": "icona",
+     "map": {
+      "play": "M 100 100 L 100 100",
+      "pausa": "M 100 100 L 100 100",
+      "freccia-destra": "M 40 100 L 160 100 M 110 50 L 160 100 L 110 150",
+      "freccia-sinistra": "M 160 100 L 40 100 M 90 50 L 40 100 L 90 150",
+      "piu": "M 100 40 L 100 160 M 40 100 L 160 100",
+      "spunta": "M 45 105 L 85 145 L 160 60"
+     }
+    },
+    "fill": "none",
+    "stroke": {
+     "param": "color"
+    },
+    "strokeWidth": {
+     "param": "strokeWidth"
+    },
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "icona",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.4
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "icona",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneIngresso"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "expo.out"
+    }
+   ]
+  },
+  {
+   "element": "icona",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.25,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "pieno",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "icona",
+      "map": {
+       "play": 1,
+       "pausa": 1,
+       "freccia-destra": 0,
+       "freccia-sinistra": 0,
+       "piu": 0,
+       "spunta": 0
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "icona",
+      "map": {
+       "play": 1,
+       "pausa": 1,
+       "freccia-destra": 0,
+       "freccia-sinistra": 0,
+       "piu": 0,
+       "spunta": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "element": "linea",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "icona",
+      "map": {
+       "play": 0,
+       "pausa": 0,
+       "freccia-destra": 1,
+       "freccia-sinistra": 1,
+       "piu": 1,
+       "spunta": 1
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "icona",
+      "map": {
+       "play": 0,
+       "pausa": 0,
+       "freccia-destra": 1,
+       "freccia-sinistra": 1,
+       "piu": 1,
+       "spunta": 1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Icona invisibile, scala 0,4, ruotata di rotazioneIngresso.",
+  "final": "Icona piena, scala 1, rotazione 0."
+ },
+ "constraints": [
+  "Le icone sono costruite con forme semplici come nei tutorial (triangolo arrotondato, rettangoli, tratti con Line Cap rotondo). Il play è un triangolo con Line Join rotondo: lo spessore del tratto fa da Round Corners (valore di Bart: raggio 5, qui stimato in unità del viewBox).",
+  "La versione opposta (freccia sinistra) è la forma speculare, come il duplicato con flip di After Effects. Non c'è trim, quindi la pausa e la freccia possono avere più sotto-tracciati.",
+  "Valori di Bart: rotazione 90 (-90 per il ritorno), Line Cap Round, stroke 8 e 17-19, Round Corners 5, offset 180. Le coordinate delle icone, la dimensione (420 px) e la durata sono stime.",
+  "Non modellati: il gradiente radiale della spunta, la maschera inversa dello shuffle, la penna e la bacchetta (glifi complessi).",
+  "Le due path (pieno e linea) restano sempre nel documento: quella non usata ha opacità 0."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "icona",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "icona",
+    "property": "rotate",
+    "equals": -90,
+    "when": {
+     "rotazioneIngresso": -90
+    }
+   },
+   {
+    "frame": "end",
+    "element": "icona",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "icona",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "icona",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "pieno",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "icona": "play"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "linea",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "icona": "play"
+    }
+   }
+  ]
+ }
+}

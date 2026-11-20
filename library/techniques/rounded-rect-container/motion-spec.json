@@ -1,0 +1,326 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-025",
+ "slug": "rounded-rect-container",
+ "name": "Contenitore in rettangolo arrotondato",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Rettangolo arrotondato usato come cornice, pulsante, barra di ricerca, etichetta prezzo o pannello: riempimento pieno o ridotto (20%), stroke sottile, ombra morbida a bassa opacità e un secondo strato lucido interno per l'effetto vetro. Entra con una piccola scala e una dissolvenza.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "€ 13",
+   "label": "Testo del contenitore"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 24,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "width": {
+   "type": "number",
+   "default": 900,
+   "min": 80,
+   "max": 1080,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza (px)"
+  },
+  "height": {
+   "type": "number",
+   "default": 260,
+   "min": 40,
+   "max": 1200,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 130,
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px; metà dell'altezza = pillola)"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 4,
+   "min": 0,
+   "max": 30,
+   "step": 0.5,
+   "unit": "px",
+   "label": "Spessore dello stroke (px, 0 = nessuno)"
+  },
+  "coloreStroke": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore dello stroke"
+  },
+  "coloreFill": {
+   "type": "color",
+   "default": "rgba(255,255,255,0.2)",
+   "label": "Riempimento (rgba per il fill ridotto al 20%, #hex per il pieno)"
+  },
+  "vetro": {
+   "type": "number",
+   "default": 0.25,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità dello strato lucido interno (0 = nessuno)"
+  },
+  "ombraY": {
+   "type": "number",
+   "default": 20,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "px",
+   "label": "Distanza dell'ombra (px)"
+  },
+  "ombraBlur": {
+   "type": "number",
+   "default": 60,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Sfocatura dell'ombra (px)"
+  },
+  "ombraOpacita": {
+   "type": "number",
+   "default": 0.3,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità dell'ombra (0-1)"
+  },
+  "scalaIniziale": {
+   "type": "number",
+   "default": 0.9,
+   "min": 0.3,
+   "max": 1,
+   "step": 0.01,
+   "label": "Scala di partenza dell'entrata"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing dell'entrata"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 110,
+   "min": 12,
+   "max": 500,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione del testo (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del testo"
+  },
+  "sfondo1": {
+   "type": "color",
+   "default": "#5b3df5",
+   "label": "Sfondo (alto)"
+  },
+  "sfondo2": {
+   "type": "color",
+   "default": "#1fb6ff",
+   "label": "Sfondo (basso)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "backgroundImage": {
+     "template": "linear-gradient(160deg, {sfondo1} 0%, {sfondo2} 100%)"
+    }
+   }
+  },
+  {
+   "id": "pannello",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "relative",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "boxSizing": "border-box",
+    "width": {
+     "param": "width",
+     "unit": "px"
+    },
+    "height": {
+     "param": "height",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreFill"
+    },
+    "border": {
+     "template": "{spessore|px} solid {coloreStroke}"
+    },
+    "boxShadow": {
+     "template": "0px {ombraY|px} {ombraBlur|px} rgba(0, 0, 0, {ombraOpacita})"
+    }
+   }
+  },
+  {
+   "id": "vetro",
+   "type": "shape",
+   "parent": "pannello",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "borderRadius": "inherit",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, rgba(255, 255, 255, {vetro}) 0%, rgba(255, 255, 255, 0) 55%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "etichetta",
+   "type": "text",
+   "parent": "pannello",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "pannello",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "pannello",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.4,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Contenitore invisibile e leggermente più piccolo.",
+  "final": "Contenitore a scala 1 con fill, stroke, ombra e strato lucido ai valori scelti."
+ },
+ "constraints": [
+  "Contenitore = div con border-radius, border e box-shadow CSS; il vetro è un secondo strato (gradiente bianco che sfuma) dentro il contenitore, come il duplicato del livello in After Effects.",
+  "Il box-shadow non si disegna sotto un riempimento trasparente: l'ombra resta fuori dal contorno (come un drop shadow su un livello a fill ridotto).",
+  "Valori del tutorial: roundness 95-145 (Size 520), Stroke 4-5, fill al 20-50%, ombra con distanza 0, opacità 30%, softness 100 (unità di After Effects, non pixel), larghezza 1100 e altezza 260. Qui larghezza 900 (il quadro è largo 1080), sfocatura 60 px e distanza 20 px sono valori stimati.",
+  "Non modellati: Inner Glow, ombra interna, sweep di luce, rotazione Y a ±10° dei due lati e le etichette prezzo di dimensioni diverse (si ottengono cambiando larghezza, altezza e testo).",
+  "Il raggio è in px e non si adatta alle dimensioni: per una pillola va impostato a metà dell'altezza."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "pannello",
+    "property": "scale",
+    "equals": 0.9,
+    "when": {
+     "scalaIniziale": 0.9
+    }
+   },
+   {
+    "frame": 0,
+    "element": "pannello",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "pannello",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "pannello",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

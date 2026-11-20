@@ -1,0 +1,338 @@
+[
+ {
+  "id": "motion-117",
+  "slug": "text-bounce-expression",
+  "nome": "Testo con rimbalzo da espressione",
+  "categoria": "testo",
+  "frequenza": 3,
+  "sintesi": "Un'espressione di rimbalzo sulla posizione fa rimbalzare la parola dopo l'ingresso; un keyframe con easing o lo sfasamento di 1-2 frame tra le parole propaga il rimbalzo.",
+  "capacita": [
+   "expression-bounce",
+   "translate"
+  ],
+  "passi_ae": [
+   "Type tool per la parola \"smooth\", poi centrare il livello",
+   "Incollare l'espressione di rimbalzo dai commenti del video (il testo non è nel parlato): P per position, Alt+clic sullo stopwatch, incolla",
+   "Primo keyframe dopo tre o quattro frame e posizione Y spostata verso l'alto",
+   "Selezionare i due keyframe, F9 per easy ease, poi nel graph editor trascinare l'handle del secondo keyframe a sinistra e poi in alto per ripristinare il rimbalzo",
+   "Accorciare il movimento di un frame per avere il motion blur già dall'inizio",
+   "Strumento Type: testo in colore della barra, compresso per non sovrapporsi alla barra",
+   "Collegare il testo al controller con pick whip nel punto in cui il movimento si ferma",
+   "Keyframe di posizione con l'espressione di rimbalzo",
+   "Duplicare il testo, spostare i keyframe in basso e sfasare di circa due frame",
+   "Scrivere la parola, premere P e applicare l'espressione di rimbalzo dai commenti (Alt+clic sullo stopwatch).",
+   "Duplicare la parola con Ctrl+D e scrivere la parola successiva.",
+   "Selezionare i livelli, creare keyframe di posizione, spostarli avanti di quattro frame e alzarli."
+  ],
+  "valori": {
+   "frame_di_distanza_keyframe": "3-4",
+   "sfasamento_frame": 2,
+   "frame_iniziali_movimento": 4
+  },
+  "fonti": [
+   {
+    "video": "201iywIy74c",
+    "minuti": [
+     "0:20",
+     "2:19"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "YXOSnWXWo_I",
+    "minuti": [
+     "18:17",
+     "20:29"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "oveMo0zgiqI",
+    "minuti": [
+     "5:23",
+     "7:19"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-118",
+  "slug": "pointer-cursor-shape",
+  "nome": "Forma del cursore a freccia",
+  "categoria": "ui",
+  "frequenza": 3,
+  "sintesi": "Un triangolo da Star tool (rotazione 180) viene convertito in Bezier, ridotto di punti e arrotondato: puntatore bianco con contorno scuro sottile e ombra morbida, scala circa 75%.",
+  "capacita": [
+   "cursor",
+   "rounded-rect",
+   "shadow"
+  ],
+  "passi_ae": [
+   "Star tool per un triangolo, Rotation 180",
+   "Right click sul Polystar Path > Convert to Bezier Path",
+   "Eliminare punti con il tool G e trasformare con Ctrl+T",
+   "Add > Round Corners = 40",
+   "Drop Shadow con distance ridotta e softness aumentata",
+   "Creare una stella (poligono) tenendo Shift e rinominare il livello pointer.",
+   "Impostare la rotazione a 180.",
+   "Click destro sul percorso, Convert to Bezier Path, eliminare due punti e alzare il terzo.",
+   "Aggiungere Round Corners nei contenuti con raggio circa 5.",
+   "Attivare il fill bianco e impostare lo stroke quasi nero con larghezza ridotta.",
+   "Star tool per creare un triangolo, Rotation 180",
+   "Ricentrare il livello e colore bianco"
+  ],
+  "valori": {
+   "rotazione": 180,
+   "round_corners": 5,
+   "rotazione_gradi": 180
+  },
+  "fonti": [
+   {
+    "video": "EGbdyIUKCgk",
+    "minuti": [
+     "4:08",
+     "5:13"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PInsfrmov2s",
+    "minuti": [
+     "4:49",
+     "5:52"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "dxObKpp2_3o",
+    "minuti": [
+     "3:34",
+     "4:37"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-119",
+  "slug": "click-response-expansion",
+  "nome": "Risposta del layout al click",
+  "categoria": "ui",
+  "frequenza": 3,
+  "sintesi": "Subito dopo il click il frame si allarga o la mappa sale con un rimbalzo da espressione, sfasato di un frame, così l'evento sembra fisico.",
+  "capacita": [
+   "scale",
+   "translate",
+   "expression-bounce"
+  ],
+  "passi_ae": [
+   "Constrain proportions disattivato; keyframe di size, spostare avanti di alcuni frame e allargare",
+   "Alt+click sul cronometro di size e incollare l'espressione dal commento",
+   "Anticipare il movimento per farlo partire subito dopo il clic",
+   "Tasto S per Scale, abbassare e copiare il primo keyframe",
+   "Position della mappa con espressione di rimbalzo dai commenti",
+   "Scala della mappa ridotta insieme al movimento",
+   "Sfasare il movimento di un frame dopo il click",
+   "Selezionare il frame e premere S per la Scale.",
+   "Impostare un keyframe della scala e cambiare il valore a 95.",
+   "Copiare il primo keyframe e incollarlo alla fine per il ritorno.",
+   "Premere U, creare un keyframe di Size nel mezzo e allargare la Y di pochi frame dopo.",
+   "Selezionare i keyframe, F9, Graph Editor, picco a sinistra e verso l'alto."
+  ],
+  "valori": {
+   "sfasamento_frame": 1,
+   "scala_pressione_percentuale": 95
+  },
+  "fonti": [
+   {
+    "video": "Zg4QAyt-izY",
+    "minuti": [
+     "2:31",
+     "3:15"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "dxObKpp2_3o",
+    "minuti": [
+     "5:29",
+     "6:53"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ogPJfbh9W5c",
+    "minuti": [
+     "4:51",
+     "5:38"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-120",
+  "slug": "mask-path-animation",
+  "nome": "Maschera animata sul path",
+  "categoria": "forma",
+  "frequenza": 3,
+  "sintesi": "Il Mask Path viene keyframato spostando i punti, in modo fluido o a scatti con hold keyframe, per far cambiare proporzioni o rivelare più elementi in tempi diversi.",
+  "capacita": [
+   "mask-shape",
+   "morph"
+  ],
+  "passi_ae": [
+   "Mask: tasto M per il keyframe di Mask Path",
+   "Selezionare i punti e usare Ctrl+T per deformare",
+   "Trascinare i punti in basso o in alto per cambiare le proporzioni",
+   "Applicare il grafico a campana (mid graph) a tutti i keyframe",
+   "Scalare il poster a circa 33%.",
+   "Con lo strumento rettangolo, creare una maschera per ogni personaggio, duplicando il livello con Ctrl+D e spostando la maschera.",
+   "Ricentrare il punto di ancoraggio dei livelli selezionati.",
+   "Creare keyframe di Mask Path per ciascun livello e accorciare le maschere in tempi diversi.",
+   "Selezionare tutti i layer e premere M, collegare Mask Path al livello superiore",
+   "Spostare i punti della maschera e attivare Toggle Hold Keyframe per i salti netti",
+   "Copiare i keyframe, Keyframe Assistant > Time Reverse Keyframes per nascondere il soggetto"
+  ],
+  "valori": {
+   "scala_poster_percentuale": 33
+  },
+  "fonti": [
+   {
+    "video": "DZ8wARtYT1A",
+    "minuti": [
+     "2:07",
+     "3:10"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PbBBClzQDUE",
+    "minuti": [
+     "1:52",
+     "3:19"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "x25TWuXAn1E",
+    "minuti": [
+     "13:21",
+     "14:39"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-121",
+  "slug": "roughen-edge-mask",
+  "nome": "Bordo strappato con Roughen Edges",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "Una maschera a punte disegnata con la penna riceve Roughen Edges (Border 45-70, Complexity 10) per bordi sfilacciati, come carta strappata; il path può animarsi.",
+  "capacita": [
+   "mask-shape",
+   "clip"
+  ],
+  "passi_ae": [
+   "Solid bianco rinominato paper 1, maschera disegnata con pen tool con punte casuali",
+   "Rough Edges: border 60, poi scala aumentata per correggere gli errori e complexity 10",
+   "Duplicare in paper 2 con rotazione 180 gradi; modificare la maschera per renderlo diverso dall'altro lato",
+   "Collegare la posizione dei due fogli con pick whip",
+   "Precomporre il livello editor e creare con la penna una maschera non circolare",
+   "Applicare Roughen Edges, impostare Border a 70 e aumentare Complexity",
+   "Creare un keyframe del mask path con M e spostarlo nel punto del reveal",
+   "Allargare la maschera con Ctrl+Shift per il reveal e applicare F9 con curva a picco a sinistra nel Graph Editor",
+   "Scalare il livello di sfondo alle dimensioni della composizione e disegnare con la penna una maschera a punte, aggiungendo punti invece di estenderli",
+   "Applicare Roughened Edges con Border a 45 e Complexity a 10",
+   "Applicare Exposure a -4.5 per scurire la carta"
+  ],
+  "valori": {
+   "border": 60,
+   "complexity": 10,
+   "rotazione_paper_2": 180,
+   "border_roughen_edges": 70,
+   "border_roughened_edges": 45,
+   "exposure": -4.5
+  },
+  "fonti": [
+   {
+    "video": "490urb9DaxU",
+    "minuti": [
+     "0:41",
+     "1:24"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ACz18GHdbjI",
+    "minuti": [
+     "8:10",
+     "9:13"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "BcqgBZDSzKQ",
+    "minuti": [
+     "2:07",
+     "2:49"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-122",
+  "slug": "roundness-morph",
+  "nome": "Morph con Roundness",
+  "categoria": "forma",
+  "frequenza": 3,
+  "sintesi": "Roundness passa dal massimo (cerchio) a valori bassi e Size si allarga: cerchio, pillola o angoli netti con keyframe sfasati.",
+  "capacita": [
+   "rounded-rect",
+   "morph"
+  ],
+  "passi_ae": [
+   "Tasto P per i keyframe di Position sul cerchio",
+   "Keyframe di Size, poi deselezionare Constraint Proportions per allargare solo in orizzontale",
+   "Copiare l'espressione di Size e incollarla su Position con Alt+click sul cronometro",
+   "Spostare un keyframe di un frame in avanti per un effetto di spinta",
+   "Keyframe di Roundness sul riquadro",
+   "Portare la roundness al massimo per ottenere il cerchio",
+   "Applicare il mid graph",
+   "Keyframe di Size e Roundness sul 'Logo Background', Constrain Proportions disattivato",
+   "Roundness alta all'inizio per ottenere un cerchio, poi ridotta",
+   "F9 e graph con picco al centro, keyframe spostati all'indietro"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "cpQzSKuEAkM",
+    "minuti": [
+     "5:33",
+     "6:40"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gqNfYCC_J7k",
+    "minuti": [
+     "5:39",
+     "6:00"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hG32mk5VVp4",
+    "minuti": [
+     "2:08",
+     "3:12"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

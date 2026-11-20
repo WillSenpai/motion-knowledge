@@ -1,0 +1,292 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-015",
+ "slug": "shake-wiggle-posizione",
+ "name": "Shake Wiggle Posizione",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Shake dell'intera scena senza camera: un adjustment layer con effetto Transform scalato al 105-110% (per non scoprire i bordi) riceve wiggle(frequenza, ampiezza) sulla posizione, e tutto ciò che sta sotto trema come una ripresa a mano.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "scala": "% (105 = 1.05)",
+  "wiggle": "[ampiezza X px, ampiezza Y px, oscillazioni al secondo, rotazione °]"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SHAKE",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 8,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "frequenza": {
+   "type": "number",
+   "default": 1.3,
+   "min": 0.1,
+   "max": 12,
+   "step": 0.1,
+   "label": "Frequenza del wiggle (primo argomento)"
+  },
+  "ampiezza": {
+   "type": "number",
+   "default": 17,
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "unit": "px",
+   "label": "Ampiezza del wiggle (secondo argomento, px)"
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "unit": "deg",
+   "label": "Ampiezza della rotazione (°, 0 = solo posizione)"
+  },
+  "scala": {
+   "type": "number",
+   "default": 105,
+   "min": 100,
+   "max": 150,
+   "step": 1,
+   "unit": "%",
+   "label": "Scala del Transform (%)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "colorScena": {
+   "type": "color",
+   "default": "#1f2a3a",
+   "label": "Colore della scena"
+  },
+  "colorAccento": {
+   "type": "color",
+   "default": "#ff8a3d",
+   "label": "Colore della barra"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo dietro la scena (visibile solo se i bordi si scoprono)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "48px"
+   }
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "colorScena"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "barra",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "width": "560px",
+    "height": "16px",
+    "borderRadius": "8px",
+    "background": {
+     "param": "colorAccento"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "scena",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scala",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scala",
+      "scale": 0.01
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena",
+   "property": "wiggle",
+   "seed": 2,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "ampiezza"
+      },
+      {
+       "param": "ampiezza"
+      },
+      {
+       "param": "frequenza"
+      },
+      {
+       "param": "rotazione"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "ampiezza"
+      },
+      {
+       "param": "ampiezza"
+      },
+      {
+       "param": "frequenza"
+      },
+      {
+       "param": "rotazione"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena scalata al 105% e già in tremolio.",
+  "final": "Come all'inizio: effetto continuo, non un'entrata."
+ },
+ "constraints": [
+  "Equivale a un adjustment layer con Transform (scala 105-110) e wiggle sulla posizione; la scala fissa evita i bordi neri.",
+  "Vincolo di copertura: (scala - 100) / 100 x 540 deve superare l'ampiezza, altrimenti si scopre lo sfondo.",
+  "Rumore deterministico (seme), identico nei due motori. In HyperFrames usa il campionatore.",
+  "Il motion blur (shutter 80, phase -40 nei tutorial) non è modellato.",
+  "Valori di Bart: wiggle(1.3,17) con scala 105 nel primo tutorial, wiggle(1,8) circa nella sintesi, (2,20) con scala 110. Rotazione 0 è un valore stimato (un tutorial cita 0,3).",
+  "sfondoScena ha zIndex -1: un elemento position:absolute viene disegnato sopra i fratelli non posizionati (testo e barra) a prescindere dall'ordine nel documento."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scena",
+    "property": "scale",
+    "equals": 1.05,
+    "when": {
+     "scala": 105
+    }
+   },
+   {
+    "frame": "end",
+    "element": "scena",
+    "property": "scale",
+    "equals": 1.05,
+    "when": {
+     "scala": 105
+    }
+   },
+   {
+    "frame": 0,
+    "element": "scena",
+    "property": "wiggle",
+    "equals": [
+     17,
+     17,
+     1.3,
+     0
+    ],
+    "when": {
+     "ampiezza": 17,
+     "frequenza": 1.3,
+     "rotazione": 0
+    }
+   }
+  ]
+ }
+}

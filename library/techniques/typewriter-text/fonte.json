@@ -1,0 +1,90 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 8 video (voce di catalogo «typewriter-text»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "typewriter-text",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 8
+ },
+ "video": [
+  {
+   "id": "BVfJAGPIvG0",
+   "titolo": "How to Animate IPhone Calendar (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BVfJAGPIvG0&t=60s",
+   "minuti": [
+    "1:00",
+    "1:30"
+   ]
+  },
+  {
+   "id": "BcqgBZDSzKQ",
+   "titolo": "Use these Effects to create Banger Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BcqgBZDSzKQ&t=279s",
+   "minuti": [
+    "4:39",
+    "5:00"
+   ]
+  },
+  {
+   "id": "ERzbAhSttC4",
+   "titolo": "This animation opens Iman Gadzhi�s most popular video (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ERzbAhSttC4&t=216s",
+   "minuti": [
+    "3:36",
+    "3:56"
+   ]
+  },
+  {
+   "id": "I3nEgsPc0mQ",
+   "titolo": "The Only Movement You Need To Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=I3nEgsPc0mQ&t=605s",
+   "minuti": [
+    "10:05",
+    "10:25"
+   ]
+  },
+  {
+   "id": "OCmevvDMdtg",
+   "titolo": "Grab Attention with Text Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=OCmevvDMdtg&t=99s",
+   "minuti": [
+    "1:39",
+    "2:02"
+   ]
+  },
+  {
+   "id": "PbBBClzQDUE",
+   "titolo": "How to actually edit in Documentary Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PbBBClzQDUE&t=557s",
+   "minuti": [
+    "9:17",
+    "10:05"
+   ]
+  }
+ ],
+ "principio": "Il testo appare carattere per carattere con l'effetto Typewriter (o un range selector 0-100% con morbidezza 0). I keyframe di inizio/fine regolano velocità e quanti caratteri restano; F9 rende la scrittura lenta agli estremi e veloce al centro; si può partire dal 50-60% per non attendere.",
+ "passi_ae": [
+  "Applica l'effetto Typewriter al layer di testo",
+  "Crea un keyframe nel punto in cui si vedono solo le prime tre lettere",
+  "Elimina il primo keyframe e sposta il tempo",
+  "Digitare il testo nel livello di ricerca o usare il testo del preset",
+  "Applicare l'effetto Typewriter",
+  "Aprire i keyframe e regolarne i tempi per la comparsa",
+  "Applica Typewriter al testo",
+  "Seleziona i keyframe e applica F9",
+  "Applicare l'effetto Typewriter sul testo del commento",
+  "Eliminare la fine dell'animazione e partire al 50-60% invece dello 0%"
+ ],
+ "keywords": [
+  "testo",
+  "macchina",
+  "scrivere",
+  "typewriter",
+  "text"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

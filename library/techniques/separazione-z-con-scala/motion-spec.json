@@ -1,0 +1,487 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-026",
+ "slug": "separazione-z-con-scala",
+ "name": "Separazione in profondità con scala compensata",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Tre piani 3D (sfondo, scheda, testo) si separano lungo Z con la scala compensata: lo sfondo va indietro e si ingrandisce, il testo avanza e si riduce, così ognuno mantiene la stessa dimensione a schermo. La profondità si vede appena la scena ruota di pochi gradi (parallasse), come muovendo la camera.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "translateZ": "px",
+  "rotateY": "gradi"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "DEPTH",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 48,
+   "min": 8,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1400,
+   "min": 300,
+   "max": 6000,
+   "step": 50,
+   "unit": "px",
+   "label": "Prospettiva (distanza della camera, px)"
+  },
+  "profondita": {
+   "type": "number",
+   "default": 700,
+   "min": 0,
+   "max": 2500,
+   "step": 10,
+   "unit": "px",
+   "label": "Quanto va indietro lo sfondo (px)"
+  },
+  "scalaSfondo": {
+   "type": "number",
+   "default": 1.9,
+   "min": 1,
+   "max": 5,
+   "step": 0.05,
+   "label": "Scala dello sfondo (compensazione: 1 + profondita / prospettiva = 1,5 per tenerlo identico, 1,9 aggiunge margine per la rotazione)"
+  },
+  "profonditaScheda": {
+   "type": "number",
+   "default": 250,
+   "min": 0,
+   "max": 2000,
+   "step": 10,
+   "unit": "px",
+   "label": "Quanto va indietro la scheda (px)"
+  },
+  "scalaScheda": {
+   "type": "number",
+   "default": 1.18,
+   "min": 1,
+   "max": 4,
+   "step": 0.01,
+   "label": "Scala della scheda (compensazione: 1 + profonditaScheda / prospettiva)"
+  },
+  "avanzamento": {
+   "type": "number",
+   "default": 250,
+   "min": 0,
+   "max": 1000,
+   "step": 10,
+   "unit": "px",
+   "label": "Quanto avanza il testo verso la camera (px)"
+  },
+  "scalaTesto": {
+   "type": "number",
+   "default": 0.82,
+   "min": 0.2,
+   "max": 1,
+   "step": 0.01,
+   "label": "Scala del testo (compensazione: 1 - avanzamento / prospettiva)"
+  },
+  "angolo": {
+   "type": "number",
+   "default": 20,
+   "min": 0,
+   "max": 45,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione della scena attorno a Y (°, 0 = vista frontale, piani indistinguibili)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing della separazione"
+  },
+  "easingCamera": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power3.inOut"
+   ],
+   "label": "Easing della rotazione"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 150,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione del testo (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "coloreSfondo1": {
+   "type": "color",
+   "default": "#3a2a8c",
+   "label": "Colore dello sfondo (alto)"
+  },
+  "coloreSfondo2": {
+   "type": "color",
+   "default": "#12082e",
+   "label": "Colore dello sfondo (basso)"
+  },
+  "coloreScheda": {
+   "type": "color",
+   "default": "#ff8a3d",
+   "label": "Colore della scheda"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo dietro la scena"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "sfondo",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "-360px",
+    "top": "-540px",
+    "width": "1800px",
+    "height": "3000px",
+    "backgroundImage": {
+     "template": "repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.14) 4px, transparent 4px, transparent 120px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.14) 4px, transparent 4px, transparent 120px), linear-gradient(180deg, {coloreSfondo1} 0%, {coloreSfondo2} 100%)"
+    },
+    "zIndex": -2
+   }
+  },
+  {
+   "id": "scheda",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "190px",
+    "top": "760px",
+    "width": "700px",
+    "height": "400px",
+    "borderRadius": "48px",
+    "background": {
+     "param": "coloreScheda"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "sfondo",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": -1
+    },
+    {
+     "t": 0.6,
+     "value": {
+      "param": "profondita",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "sfondo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.6,
+     "value": {
+      "param": "scalaSfondo"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaSfondo"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scheda",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": -0.5
+    },
+    {
+     "t": 0.6,
+     "value": {
+      "param": "profonditaScheda",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profonditaScheda",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "scheda",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.6,
+     "value": {
+      "param": "scalaScheda"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaScheda"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.6,
+     "value": {
+      "param": "avanzamento"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "avanzamento"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.6,
+     "value": {
+      "param": "scalaTesto"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaTesto"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angolo"
+     },
+     "easing": {
+      "param": "easingCamera"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Tre piani sovrapposti alla stessa profondità (Z quasi 0, scala 1): vista piatta.",
+  "final": "Piani separati lungo Z con la scala compensata, scena ruotata dell'angolo scelto: la profondità si legge dalla parallasse."
+ },
+ "constraints": [
+  "Prospettiva CSS sul quadro (perspective) al posto della camera 35 mm di After Effects: la scala compensata di un livello a profondità z è 1 - z / prospettiva (z positivo = verso la camera). I tre valori di scala sono parametri indipendenti, da aggiornare insieme a prospettiva e profondità.",
+  "Valori del tutorial: camera 35 mm; sfondo a scala 350% (con la profondità del progetto, non riproducibile a parità di prospettiva). Qui 1,9 con prospettiva 1400 e profondità 700, valori stimati; testo e scheda avanzano e arretrano di 250 px (stimati).",
+  "Con vista frontale e scala compensata i piani sono identici a schermo: serve una rotazione (angolo > 0) per far leggere la profondità. La rotazione dell'intera scena attorno al centro sostituisce il movimento di camera e la vista laterale del tutorial.",
+  "Z iniziale di -1 e -0,5 per sfondo e scheda: evita che tre piani coincidenti (coplanari) si sovrappongano in modo instabile; l'ordine è ribadito dai zIndex.",
+  "Non modellati: camera two-node con null di controllo, controllo proporzionale con Ctrl+Alt di After Effects 26, precomp del logo.",
+  "Lo sfondo è un piano di 1800x3000 px (più grande del quadro) con una griglia per mostrare la parallasse; con rotazioni oltre 30 gradi o scalaSfondo vicina a 1 i bordi possono comunque scoprirsi."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "sfondo",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "sfondo",
+    "property": "translateZ",
+    "equals": -700,
+    "when": {
+     "profondita": 700
+    }
+   },
+   {
+    "frame": "end",
+    "element": "sfondo",
+    "property": "scale",
+    "equals": 1.9,
+    "when": {
+     "scalaSfondo": 1.9
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "translateZ",
+    "equals": 250,
+    "when": {
+     "avanzamento": 250
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "scale",
+    "equals": 0.82,
+    "when": {
+     "scalaTesto": 0.82
+    }
+   },
+   {
+    "frame": "end",
+    "element": "scena",
+    "property": "rotateY",
+    "equals": 20,
+    "when": {
+     "angolo": 20
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,239 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-017",
+ "slug": "color-grade-ombre-blu",
+ "name": "Color Grade Ombre Blu",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Color grade freddo e cinematografico, approssimazione di un adjustment layer Lumetri: ombre spinte verso il blu (tinta a fusione «lighten», che alza il blu solo nelle zone scure), contrasto che imita la curva a S, luminosità e saturazione regolate. La tinta entra in dissolvenza.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "GRADE",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "linear"
+   ],
+   "label": "Easing dell'ingresso della tinta"
+  },
+  "intensita": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità della tinta blu nelle ombre (0-1; leggero è più pulito)"
+  },
+  "coloreOmbre": {
+   "type": "color",
+   "default": "#07162e",
+   "label": "Colore delle ombre (blu scuro)"
+  },
+  "contrasto": {
+   "type": "number",
+   "default": 1.12,
+   "min": 0.5,
+   "max": 2,
+   "step": 0.01,
+   "label": "Contrasto (curva a S leggera)"
+  },
+  "luminosita": {
+   "type": "number",
+   "default": 1.08,
+   "min": 0.5,
+   "max": 2,
+   "step": 0.01,
+   "label": "Luminosità (esposizione)"
+  },
+  "saturazione": {
+   "type": "number",
+   "default": 95,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "%",
+   "label": "Saturazione (%)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "coloreChiaro": {
+   "type": "color",
+   "default": "#b8a58f",
+   "label": "Scena: colore delle alte luci"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#2b231c",
+   "label": "Scena: colore delle ombre"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": {
+     "template": "contrast({contrasto}) brightness({luminosita}) saturate({saturazione}%)"
+    }
+   }
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "tinta",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreOmbre"
+    },
+    "mixBlendMode": "lighten"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "tinta",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena con contrasto, luminosità e saturazione già applicati, senza tinta blu.",
+  "final": "Scena con le ombre spinte verso il blu in misura pari all'intensità."
+ },
+ "constraints": [
+  "Approssimazione con strumenti web, non un Lumetri: la curva a S è un contrasto uniforme, le ombre blu sono una tinta a fusione lighten (alza i canali sotto il colore scelto: nelle zone scure vira al blu, nelle chiare non agisce), temperatura e alte luci non sono regolabili a parte.",
+  "Contrasto, luminosità e saturazione sono filtri CSS statici sulla scena: si anima solo l'opacità della tinta.",
+  "Valori di Bart: saturazione 95, esposizione +0,7 e alte luci +25 (unità Lumetri, non convertibili: la luminosità è un valore stimato), temperatura -16. Colore delle ombre, contrasto, luminosità e scena dimostrativa sono valori stimati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "tinta",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "tinta",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "intensita": 1
+    }
+   }
+  ]
+ }
+}

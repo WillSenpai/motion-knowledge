@@ -1,0 +1,401 @@
+[
+ {
+  "id": "motion-069",
+  "slug": "light-leak-screen-overlay",
+  "nome": "Light leak / film burn in Screen",
+  "categoria": "effetto",
+  "frequenza": 5,
+  "sintesi": "Un overlay di luce calda (light leak, film burn o flash HD) in blend Screen copre brevemente il frame: il nero sparisce e la luce si somma, nascondendo il punto di taglio. Si usa corto (pochi frame, a volte tagliato a metà per velocizzarlo) sul cambio scena o sull'attacco dell'intro.",
+  "capacita": [
+   "light-leak",
+   "color",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Inserire un light leak (detto: 'light leak long', dal pack dell'autore) sopra il video",
+   "Modalita di fusione del layer: Screen",
+   "Posizionarlo sopra la testa o dove serve",
+   "Pro Edit Pack, categoria Light Leaks HD, versione long",
+   "Trascinare il light leak sulla timeline",
+   "Modalita: Screen",
+   "Posizionarlo all'inizio, quando lo schermo e coperto",
+   "Aggiungere una film burn dalla libreria Credit Pack in HD",
+   "Impostare la modalita' di fusione del livello su Screen",
+   "Tagliare la film burn con Ctrl+Shift+D e spostare la parte utile all'inizio",
+   "Estendere il keyframe per coprire il taglio",
+   "Inserire un flash HD, ruotarlo se serve, modalità Screen"
+  ],
+  "valori": {
+   "modalita_fusione": "Screen",
+   "modalita": "screen",
+   "exposure_master": 8,
+   "exposure_master_finale": "0.2 o 0.3 (detto con incertezza)"
+  },
+  "fonti": [
+   {
+    "video": "-U2IxcHq16w",
+    "minuti": [
+     "5:20",
+     "6:02"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "3E9IqnLcy9Q",
+    "minuti": [
+     "9:55",
+     "10:16"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "8GgQYioIewc",
+    "minuti": [
+     "8:30",
+     "8:51"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "m59_0u0J7Kc",
+    "minuti": [
+     "7:36",
+     "7:57"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-070",
+  "slug": "profondita-testo-2d-ombra-maschera",
+  "nome": "Profondità su testo 2D con ombre e maschere",
+  "categoria": "testo",
+  "frequenza": 5,
+  "sintesi": "Maschera rettangolare invertita con feather alto, inner shadow e drop shadow a distanza 0, o Gradient Overlay al 30% a -90 gradi, scuriscono una parte del testo: l'ombra separa righe o livelli e simula profondità 3D.",
+  "capacita": [
+   "mask-shape",
+   "shadow",
+   "gradient"
+  ],
+  "passi_ae": [
+   "Selezionare il layer 'clean' (testo ingrandito, duplicato)",
+   "Strumento Rettangolo: disegnare la maschera che ritaglia parte del testo",
+   "Premere F per il feather e alzarlo",
+   "Attivare Inverted sulla maschera: compare l'ombra",
+   "Ripetuta a 6:11 sulla parte alta del testo con feather 30 (variante)",
+   "Rectangle tool su un layer di testo",
+   "Premi F e aumenta la Mask Feather",
+   "Facoltativo: anima il testo con un'animazione che scorre dentro la maschera (random up o random down)",
+   "Rectangle tool sul testo inferiore, invertito",
+   "F per la Mask Feather, aumenta il valore",
+   "Inner shadow sui due layer di testo",
+   "Drop shadow con opacità aumentata, distance a 0 e softness circa 150"
+  ],
+  "valori": {
+   "feather_variante": 30,
+   "distance": 0,
+   "softness": 150,
+   "opacita_pct": 30,
+   "angolo_gradi": -90
+  },
+  "fonti": [
+   {
+    "video": "3E9IqnLcy9Q",
+    "minuti": [
+     "2:16",
+     "2:38"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "dHj6WflTmdE",
+    "minuti": [
+     "1:25",
+     "2:51"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "zC1TBSXD-20",
+    "minuti": [
+     "1:08",
+     "1:32"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "AKuqqPuciy0",
+    "minuti": [
+     "0:42",
+     "1:27"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-071",
+  "slug": "rough-edges-mano",
+  "nome": "Contorni ruvidi disegnati a mano",
+  "categoria": "effetto",
+  "frequenza": 5,
+  "sintesi": "Rough Edges (Border 6-40, Complexity circa 10) rende irregolari linee, frecce, griglie e testo come tratto a mano; con Roughen Color il bordo arancione sembra bruciato.",
+  "capacita": [
+   "displacement",
+   "noise-texture",
+   "color"
+  ],
+  "passi_ae": [
+   "Effetto Rough Edges sulla freccia e copiato sul cerchio",
+   "Border a circa 6, Complexity a 10",
+   "Drop Shadow sulla freccia per la separazione",
+   "Crea una linea con il pen tool, centrata, con stroke più spesso",
+   "Effetto Rough Edges: Border 30-40, Complexity alzata, Scale a 100",
+   "Evolution: Alt+clic sul Random Seed, espressione time*6",
+   "Applicare Rough Edges sul livello grid",
+   "Border = 0.3 per rendere visibile l'effetto",
+   "Complexity = 10",
+   "Espandere ulteriormente la maschera (tasto M)",
+   "Applicare Fast Box Blur con valore 1 per rendere l'immagine più nitida",
+   "Applicare Rough Edges allo stripe e portare Complexity a 10"
+  ],
+  "valori": {
+   "border": 6,
+   "complexity": 10,
+   "scale": 100,
+   "random_seed_espressione": "time*6",
+   "bordo_rough_edges": 0.3,
+   "complessita_rough_edges": 10,
+   "fast_box_blur": 1
+  },
+  "fonti": [
+   {
+    "video": "GlARDZv3ZAI",
+    "minuti": [
+     "4:18",
+     "4:39"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ZnvVvjPYshs",
+    "minuti": [
+     "0:29",
+     "0:59"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "blCH-34Y6yo",
+    "minuti": [
+     "2:51",
+     "3:37"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "hkuX84lHDa8",
+    "minuti": [
+     "7:00",
+     "8:04"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-072",
+  "slug": "radial-blur-animato",
+  "nome": "Radial blur animato (spin, zoom burst)",
+  "categoria": "effetto",
+  "frequenza": 5,
+  "sintesi": "CC Radial (Fast) Blur con Amount keyframato da 0 a un valore piccolo (2-20) e poi di nuovo a 0, o con zoom su Brightest, dà un effetto spin o zoom burst durante il movimento e svanisce a fine corsa.",
+  "capacita": [
+   "directional-blur",
+   "blur",
+   "scale",
+   "rotate"
+  ],
+  "passi_ae": [
+   "Adjustment layer 'CC Radial Fast Blur', zoom Brightest, Amount keyframato da 0 al valore voluto",
+   "F9 sul keyframe e picco spostato a sinistra nel Graph Editor",
+   "Scena 2: CC Radial Fast Blur su soggetto (Ctrl+D), Amount 60, zoom Brightest, modalità Add, keyframe a 0 per il picco",
+   "Sfondo: Tint, poi Vignette con Angle of View intorno a 80",
+   "Motion Tile sullo sfondo",
+   "Adjustment layer blur con effetto Radial Blur",
+   "Amount = 20",
+   "Keyframe iniziale e finale impostati a 0",
+   "Livello di regolazione 'Radial blur' con l'effetto Radial Blur",
+   "Keyframe di Amount da 0 a 5 (con U)",
+   "Estendere il livello fino alla fine dell'animazione",
+   "Applica CC Radial Blur"
+  ],
+  "valori": {
+   "amount_scena2": 60,
+   "angle_of_view_vignette": 80,
+   "zoom": "Brightest",
+   "amount_iniziale": 100,
+   "radial_blur": 20,
+   "amount_finale": 0,
+   "amount": 2.5
+  },
+  "fonti": [
+   {
+    "video": "579g9MPOkBs",
+    "minuti": [
+     "20:25",
+     "26:06"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "EGbdyIUKCgk",
+    "minuti": [
+     "19:56",
+     "20:19"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gCE4T6ebYy8",
+    "minuti": [
+     "18:17",
+     "19:02"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gyo7An-3XrM",
+    "minuti": [
+     "3:03",
+     "3:23"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-073",
+  "slug": "curve-contrasto-ombre",
+  "nome": "Curve: contrasto e ombre abbassate",
+  "categoria": "effetto",
+  "frequenza": 5,
+  "sintesi": "Curves con ombre abbassate o curva a S leggera aumentano contrasto e atmosfera cupa; l'opacità del layer può entrare con keyframe da 0 e una grana si aggiunge per la resa pellicola.",
+  "capacita": [
+   "color"
+  ],
+  "passi_ae": [
+   "Adjustment layer 'curves' con Curves: ombre abbassate",
+   "Keyframe di opacity con T, all'inizio 0; Keyframe Assistant > Easy Ease",
+   "Adjustment layer curves con una S-curve",
+   "Adjustment layer noise, Amount 12",
+   "Deselezionare Use Color Noise per avere un rumore monocromatico",
+   "Applica Curves",
+   "Trascina in basso la curva delle ombre",
+   "Trascina in basso le ombre",
+   "Curves sul logo: alzate le ombre; presets provati ma scartati"
+  ],
+  "valori": {
+   "opacita_iniziale": 0,
+   "rumore": 12
+  },
+  "fonti": [
+   {
+    "video": "5nX_ru8QBqA",
+    "minuti": [
+     "10:34",
+     "10:55"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "EGbdyIUKCgk",
+    "minuti": [
+     "16:35",
+     "17:20"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "aa2G0AK_NEI",
+    "minuti": [
+     "7:18",
+     "7:40"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "gyo7An-3XrM",
+    "minuti": [
+     "2:21",
+     "2:42"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-074",
+  "slug": "desaturazione-selettiva-isolamento",
+  "nome": "Desaturazione selettiva e isolamento",
+  "categoria": "effetto",
+  "frequenza": 5,
+  "sintesi": "Bianco e nero o desaturazione (Lumetri Hue vs Saturation, Tint, Black and White) su tutto tranne un elemento chiave (canestro, bottone, occhi rossi, polaroid, nastro): il colore guida l'occhio dove serve.",
+  "capacita": [
+   "color",
+   "mask-shape"
+  ],
+  "passi_ae": [
+   "Layer del canestro duplicato; Tint applicato al layer inferiore",
+   "Ellipse tool per la maschera sul layer",
+   "Tasto F e sfumatura della feather",
+   "Lumetri Color su un livello sopra gli altri",
+   "Curves, Hue vs Saturation",
+   "Quattro punti sulla curva e abbassamento dei colori vicini a quello del follow",
+   "Copiare l'effetto Black and White sui livelli video.",
+   "Duplicare il livello video con Ctrl+Shift+D e trimmarlo.",
+   "Applicare Black and White al duplicato sottostante e rimuoverlo dalla copia dove serve.",
+   "Aggiungere Lumetri Color al layer del drago",
+   "Nelle Curve, diminuire la saturazione per tutti i canali tranne il rosso",
+   "Creare una S-curve per il contrasto"
+  ],
+  "valori": {
+   "punti_curva": 4
+  },
+  "fonti": [
+   {
+    "video": "579g9MPOkBs",
+    "minuti": [
+     "14:20",
+     "14:48"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "_ouYvlbiyOs",
+    "minuti": [
+     "5:33",
+     "5:54"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "o9WsUnpWj_Y",
+    "minuti": [
+     "9:59",
+     "10:19"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "qsFpXYhL15A",
+    "minuti": [
+     "4:38",
+     "5:00"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,464 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-059",
+ "slug": "bounce-posizione",
+ "name": "Rimbalzo elastico sulla posizione",
+ "category": "testo",
+ "description": "Testo, avatar e fumetto salgono (o scendono) con un movimento di posizione rigido e un rimbalzo smorzato, sfalsati di due fotogrammi tra loro: le lettere entrano una dopo l'altra, poi avatar e fumetto. Approssima l'espressione di rimbalzo applicata a Position in After Effects.",
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 31,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "direzione": {
+   "type": "enum",
+   "default": "up",
+   "label": "Direzione di arrivo (da dove parte)",
+   "options": [
+    "up",
+    "down",
+    "left",
+    "right"
+   ]
+  },
+  "distanza": {
+   "type": "number",
+   "default": 300,
+   "label": "Distanza di partenza (px)",
+   "min": 0,
+   "max": 1200,
+   "step": 10,
+   "unit": "px"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "spring(0.5)",
+   "label": "Rimbalzo (approssima l'espressione di Bart)",
+   "suggested": [
+    "spring(0.5)",
+    "spring(0.4)",
+    "spring(0.6)",
+    "back.out(1.5)",
+    "back.out(1.7)"
+   ]
+  },
+  "sfasamento": {
+   "type": "number",
+   "default": 0.0667,
+   "label": "Sfasamento tra gli elementi (frazione della durata; 0,0667 = 2 fotogrammi a 31)",
+   "min": 0,
+   "max": 0.2,
+   "step": 0.0033
+  },
+  "text": {
+   "type": "string",
+   "default": "SALTA SU",
+   "label": "Titolo"
+  },
+  "testoFumetto": {
+   "type": "string",
+   "default": "Ciao!",
+   "label": "Testo del fumetto"
+  },
+  "staggerFrames": {
+   "type": "integer",
+   "default": 2,
+   "label": "Sfasamento delle lettere (fotogrammi)",
+   "min": 0,
+   "max": 6
+  },
+  "dimensioneAvatar": {
+   "type": "number",
+   "default": 240,
+   "label": "Dimensione dell'avatar (px)",
+   "min": 80,
+   "max": 500,
+   "step": 10,
+   "unit": "px"
+  },
+  "immagine": {
+   "type": "string",
+   "default": "",
+   "label": "Immagine dell'avatar (vuoto = gradiente)"
+  },
+  "coloreFumetto": {
+   "type": "color",
+   "default": "#2a2f45",
+   "label": "Colore del fumetto"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 150,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "70px"
+   }
+  },
+  {
+   "id": "avatar",
+   "type": "image",
+   "parent": "scena",
+   "style": {
+    "width": {
+     "param": "dimensioneAvatar",
+     "unit": "px"
+    },
+    "height": {
+     "param": "dimensioneAvatar",
+     "unit": "px"
+    },
+    "borderRadius": "50%",
+    "backgroundImage": {
+     "param": "immagine",
+     "url": true,
+     "fallback": "linear-gradient(135deg, #d97757 0%, #6c3b8f 55%, #1f6f8b 100%)"
+    }
+   }
+  },
+  {
+   "id": "titolo",
+   "type": "text-split",
+   "parent": "scena",
+   "split": "chars",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "fumetto",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "width": "620px",
+    "height": "170px",
+    "borderRadius": "85px",
+    "background": {
+     "param": "coloreFumetto"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "testoFumetto",
+   "type": "text",
+   "parent": "fumetto",
+   "text": {
+    "param": "testoFumetto"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px",
+     "scale": 0.55
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "titolo",
+   "property": "translate",
+   "unit": "px",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanza",
+      "direction": "direzione"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "titolo",
+   "property": "opacity",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.12,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "avatar",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanza",
+      "direction": "direzione"
+     }
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 3
+     },
+     "value": {
+      "param": "distanza",
+      "direction": "direzione"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "avatar",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 3
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 5
+     },
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "fumetto",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanza",
+      "direction": "direzione"
+     }
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 4
+     },
+     "value": {
+      "param": "distanza",
+      "direction": "direzione"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fumetto",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 4
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 6
+     },
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Elementi fuori posto di `distanza` verso `direzione`, invisibili.",
+  "final": "Elementi in posizione, dopo l'oscillazione smorzata."
+ },
+ "constraints": [
+  "L'espressione di rimbalzo (dal commento del video, non riportata) è approssimata da spring(0.4-0.6) o back.out(1.4-1.7). Approssimazione dichiarata: non è l'oscillazione esatta dell'espressione.",
+  "Valori di Bart: keyframe di posizione a 3 fotogrammi (qui comprimibile abbassando la durata), sfasamento di 2 fotogrammi tra gli elementi. L'arrivo è rigido (nessun ease) e il rimbalzo viene tutto dall'easing finale.",
+  "Lo sfasamento di avatar e fumetto è una frazione della durata (0,0667 = 2 fotogrammi a durata 31): se si cambia la durata, adeguarlo (2 / (durata - 1)). Le lettere usano invece uno stagger in fotogrammi interi.",
+  "Distanze, dimensioni, colori e testi sono dimostrativi (stimati)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "titolo",
+    "property": "translate",
+    "equals": [
+     0,
+     300
+    ],
+    "when": {
+     "direzione": "up",
+     "distanza": 300
+    }
+   },
+   {
+    "frame": "end",
+    "element": "titolo",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "avatar",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "avatar",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "fumetto",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

@@ -1,0 +1,1322 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-053",
+ "slug": "scatter-3d-casuale",
+ "name": "Elementi sparsi in 3D a profondità casuali",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Otto copie di un elemento (banconote, nastri, polaroid, pagine) sono disperse nel quadro cambiando solo Z e orientamento, con scala identica: così non sembrano di misure diverse ma di profondità diverse. La camera avanza attraverso le copie e ne crea la stratificazione tridimensionale (prospettiva con focale 80 mm, 2400 px).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "$",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 2400,
+   "min": 300,
+   "max": 6000,
+   "step": 50,
+   "unit": "px",
+   "label": "Prospettiva (px; lunghezza focale 80 mm su 36 mm di larghezza: 80 × 1080 / 36 = 2400)"
+  },
+  "profondita": {
+   "type": "number",
+   "default": 1000,
+   "min": 0,
+   "max": 2500,
+   "step": 10,
+   "unit": "px",
+   "label": "Dispersione in Z (px: le copie stanno tra -profondità e +40% di profondità)"
+  },
+  "inclinazione": {
+   "type": "number",
+   "default": 40,
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "unit": "deg",
+   "label": "Orientamento massimo X/Y (°)"
+  },
+  "rotazioneZ": {
+   "type": "number",
+   "default": 20,
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione Z massima (°)"
+  },
+  "avanzamento": {
+   "type": "number",
+   "default": 900,
+   "min": 0,
+   "max": 2000,
+   "step": 10,
+   "unit": "px",
+   "label": "Avanzamento della camera attraverso le copie (px)"
+  },
+  "easingCamera": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power3.inOut"
+   ],
+   "label": "Easing della camera"
+  },
+  "larghezzaCard": {
+   "type": "number",
+   "default": 380,
+   "min": 100,
+   "max": 900,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza copia (px)"
+  },
+  "altezzaCard": {
+   "type": "number",
+   "default": 200,
+   "min": 60,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza copia (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 18,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "colore": {
+   "type": "color",
+   "default": "#2e7d4f",
+   "label": "Colore copie pari"
+  },
+  "coloreAlt": {
+   "type": "color",
+   "default": "#3f9a62",
+   "label": "Colore copie dispari"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 110,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#14110f",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "copia1",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "10px",
+    "top": "220px",
+    "width": {
+     "param": "larghezzaCard",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaCard",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colore"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.35)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "valore1",
+   "type": "text",
+   "parent": "copia1",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia2",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "630px",
+    "top": "160px",
+    "width": {
+     "param": "larghezzaCard",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaCard",
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreAlt"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.35)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "valore2",
+   "type": "text",
+   "parent": "copia2",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia3",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "350px",
+    "top": "540px",
+    "width": {
+     "param": "larghezzaCard",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaCard",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colore"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.35)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "valore3",
+   "type": "text",
+   "parent": "copia3",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia4",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "70px",
+    "top": "820px",
+    "width": {
+     "param": "larghezzaCard",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaCard",
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreAlt"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.35)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "valore4",
+   "type": "text",
+   "parent": "copia4",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia5",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "660px",
+    "top": "920px",
+    "width": {
+     "param": "larghezzaCard",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaCard",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colore"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.35)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "valore5",
+   "type": "text",
+   "parent": "copia5",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia6",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "330px",
+    "top": "1220px",
+    "width": {
+     "param": "larghezzaCard",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaCard",
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreAlt"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.35)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "valore6",
+   "type": "text",
+   "parent": "copia6",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia7",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "30px",
+    "top": "1520px",
+    "width": {
+     "param": "larghezzaCard",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaCard",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colore"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.35)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "valore7",
+   "type": "text",
+   "parent": "copia7",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia8",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "670px",
+    "top": "1560px",
+    "width": {
+     "param": "larghezzaCard",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaCard",
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreAlt"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": "4px solid rgba(255,255,255,0.35)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "valore8",
+   "type": "text",
+   "parent": "copia8",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "scena",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "avanzamento"
+     },
+     "easing": {
+      "param": "easingCamera"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia1",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia1",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.6
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia1",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": -0.7
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": -0.7
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia1",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia2",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita",
+      "scale": -0.2
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": -0.2
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia2",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": -0.8
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": -0.8
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia2",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.5
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia2",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": 0.6
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia3",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita",
+      "scale": 0.4
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia3",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.3
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia3",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia3",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": 0.2
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia4",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita",
+      "scale": -0.7
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": -0.7
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia4",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": -0.5
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia4",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.8
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia4",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": -0.4
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": -0.4
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia5",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita",
+      "scale": 0.1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia5",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.9
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia5",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": -0.4
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": -0.4
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia5",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": 1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": 1
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia6",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita",
+      "scale": -0.45
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": -0.45
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia6",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": -0.3
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": -0.3
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia6",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": 1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": 1
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia6",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": -0.8
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": -0.8
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia7",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita",
+      "scale": 0.3
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia7",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.7
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.7
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia7",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": -0.6
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": -0.6
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia7",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": 0.5
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia8",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita",
+      "scale": -0.9
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": -0.9
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia8",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia8",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.35
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": 0.35
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia8",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": -0.2
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneZ",
+      "scale": -0.2
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Copie sparse a profondità e orientamenti diversi, camera ferma.",
+  "final": "Camera avanzata di «avanzamento» px: le copie vicine si ingrandiscono per prospettiva e le più lontane restano piccole."
+ },
+ "constraints": [
+  "La prospettiva CSS sul quadro sostituisce la camera 80 mm (focale in px = 80 × 1080 / 36 = 2400, ipotizzando 36 mm di larghezza del sensore). La camera è resa spostando in Z il gruppo «scena», non una camera vera.",
+  "Posizioni nel quadro, valori di Z, orientamento e rotazione sono assegnati in modo deterministico (non casuale) per ogni copia, in proporzione ai parametri profondita, inclinazione e rotazioneZ: il tutorial non dà valori numerici oltre la focale.",
+  "Copie con Z positiva + avanzamento oltre la prospettiva (2400) passerebbero dietro la camera: tieni profondita*0,4 + avanzamento sotto la prospettiva.",
+  "Il flip orizzontale per il lato opposto (Flip Horizontal) si ottiene con inclinazioni di segno opposto; non modellato come tecnica a parte."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scena",
+    "property": "translateZ",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "scena",
+    "property": "translateZ",
+    "equals": 900,
+    "when": {
+     "avanzamento": 900
+    }
+   },
+   {
+    "frame": 0,
+    "element": "copia1",
+    "property": "translateZ",
+    "equals": -1000,
+    "when": {
+     "profondita": 1000
+    }
+   },
+   {
+    "frame": "end",
+    "element": "copia3",
+    "property": "translateZ",
+    "equals": 400,
+    "when": {
+     "profondita": 1000
+    }
+   },
+   {
+    "frame": 0,
+    "element": "copia1",
+    "property": "rotateX",
+    "equals": 24,
+    "when": {
+     "inclinazione": 40
+    }
+   }
+  ]
+ }
+}

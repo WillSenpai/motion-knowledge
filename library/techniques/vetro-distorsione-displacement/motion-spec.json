@@ -1,0 +1,517 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-055",
+ "slug": "vetro-distorsione-displacement",
+ "name": "Vetro con rifrazione ai bordi",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Una barra di vetro si apre sullo sfondo: dentro la barra lo sfondo è sfocato, più luminoso, ingrandito (scala 110-125%) e deformato da una mappa di displacement, con un bordo chiaro (Inner Glow). In After Effects: adjustment layer con Fast Box Blur, Exposure, Noise, Transform e Displacement Map ricavata dai bordi bianchi della forma. Qui la distorsione è una mappa di rumore applicata a tutta la superficie (vedi constraints).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "GLASS",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 40,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "larghezzaBarra": {
+   "type": "number",
+   "default": 880,
+   "min": 100,
+   "max": 1080,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza della barra (px)"
+  },
+  "altezzaBarra": {
+   "type": "number",
+   "default": 360,
+   "min": 60,
+   "max": 1200,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza della barra (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 120,
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 9,
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "unit": "px",
+   "label": "Sfocatura dello sfondo (Fast Box Blur, px)"
+  },
+  "esposizione": {
+   "type": "number",
+   "default": 1.4,
+   "min": 0.2,
+   "max": 3,
+   "step": 0.05,
+   "label": "Luminosità dello sfondo (brightness: 1,4 ≈ Exposure +0,5)"
+  },
+  "scala": {
+   "type": "number",
+   "default": 1.15,
+   "min": 1,
+   "max": 1.6,
+   "step": 0.01,
+   "label": "Scala dello sfondo sotto il vetro (110-125%)"
+  },
+  "distorsione": {
+   "type": "number",
+   "default": 40,
+   "min": 0,
+   "max": 150,
+   "step": 1,
+   "unit": "px",
+   "label": "Distorsione (scala della displacement map, px)"
+  },
+  "frequenza": {
+   "type": "number",
+   "default": 0.008,
+   "min": 0.002,
+   "max": 0.05,
+   "step": 0.001,
+   "label": "Frequenza della mappa di distorsione (valore basso = onde ampie)"
+  },
+  "bagliore": {
+   "type": "number",
+   "default": 20,
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px",
+   "label": "Bagliore interno del bordo (Inner Glow size, px)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ],
+   "label": "Easing dell'apertura"
+  },
+  "colore1": {
+   "type": "color",
+   "default": "#ff5a3c",
+   "label": "Sfondo: colore 1"
+  },
+  "colore2": {
+   "type": "color",
+   "default": "#3a2bd6",
+   "label": "Sfondo: colore 2"
+  },
+  "coloreCerchio": {
+   "type": "color",
+   "default": "#ffe14a",
+   "label": "Colore dei cerchi dimostrativi"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "displace"
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "scenaSfondo",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1920px",
+    "backgroundImage": {
+     "template": "repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 6px, transparent 6px, transparent 90px), linear-gradient(135deg, {colore1} 0%, {colore2} 100%)"
+    },
+    "zIndex": -2
+   }
+  },
+  {
+   "id": "scenaCerchioAlto",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "720px",
+    "top": "300px",
+    "width": "260px",
+    "height": "260px",
+    "borderRadius": "130px",
+    "background": {
+     "param": "coloreCerchio"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "scenaCerchioBasso",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "110px",
+    "top": "1400px",
+    "width": "340px",
+    "height": "340px",
+    "borderRadius": "170px",
+    "background": {
+     "param": "coloreCerchio"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "scenaTesto",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "barra",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "overflow": "hidden",
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaBarra",
+     "unit": "px"
+    },
+    "width": "0px",
+    "flexShrink": 0
+   }
+  },
+  {
+   "id": "copia",
+   "type": "shape",
+   "parent": "barra",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "width": "1080px",
+    "height": "1920px",
+    "marginLeft": "-540px",
+    "marginTop": "-960px",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "filter": {
+     "template": "url(#fx) blur({sfocatura|px}) brightness({esposizione})"
+    }
+   }
+  },
+  {
+   "id": "copiaSfondo",
+   "type": "shape",
+   "parent": "copia",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1920px",
+    "backgroundImage": {
+     "template": "repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 6px, transparent 6px, transparent 90px), linear-gradient(135deg, {colore1} 0%, {colore2} 100%)"
+    },
+    "zIndex": -2
+   }
+  },
+  {
+   "id": "copiaCerchioAlto",
+   "type": "shape",
+   "parent": "copia",
+   "style": {
+    "position": "absolute",
+    "left": "720px",
+    "top": "300px",
+    "width": "260px",
+    "height": "260px",
+    "borderRadius": "130px",
+    "background": {
+     "param": "coloreCerchio"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "copiaCerchioBasso",
+   "type": "shape",
+   "parent": "copia",
+   "style": {
+    "position": "absolute",
+    "left": "110px",
+    "top": "1400px",
+    "width": "340px",
+    "height": "340px",
+    "borderRadius": "170px",
+    "background": {
+     "param": "coloreCerchio"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "copiaTesto",
+   "type": "text",
+   "parent": "copia",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "bordo",
+   "type": "shape",
+   "parent": "barra",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "border": "2px solid rgba(255,255,255,0.5)",
+    "boxSizing": "border-box",
+    "boxShadow": {
+     "template": "inset 0 0 {bagliore|px} 2px rgba(255,255,255,0.6)"
+    },
+    "zIndex": 10
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "barra",
+   "property": "width",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "larghezzaBarra"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scala"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "displaceScale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "distorsione"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "frequenza"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "frequenza"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Nessuna barra: si vede solo lo sfondo nitido.",
+  "final": "Barra di vetro aperta alla larghezza scelta: sfondo sfocato, schiarito, ingrandito e distorto, bordo chiaro."
+ },
+ "constraints": [
+  "APPROSSIMAZIONE: in After Effects la Displacement Map è ricavata dai bordi bianchi della forma, quindi rifrange solo il contorno. Qui non esiste una mappa da una forma: si usa feTurbulence + feDisplacementMap su tutta la superficie interna e un bordo chiaro (inset box-shadow) per il contorno. Wave Warp (-180, velocità 3,5) non è modellato.",
+  "Niente backdrop-filter (non disegnato da Remotion): dentro la barra c'è una copia dello sfondo allineata al quadro (margini negativi), sfocata con blur(), schiarita con brightness() e ingrandita con scala; la barra la ritaglia con overflow hidden e angoli arrotondati. Per uno sfondo diverso duplicare gli elementi di «scena» dentro «copia» (stessi elementi, stesso ordine).",
+  "Valori del tutorial: Fast Box Blur 9-20, Exposure 0,5-3 (1 per default), Max Horizontal/Vertical Displacement 70/45, Transform 110-130, Noise 3, Inner Glow size 20. Il Noise non è modellato; esposizione in CSS (1,4 ≈ +0,5 stop), distorsione, frequenza, colori e scena dimostrativa sono stimati.",
+  "La barra è centrata nel quadro e la sua larghezza si anima da 0: l'altezza è fissa. Il filtro displace agisce sulla copia e la sua ampiezza cresce con la barra."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "barra",
+    "property": "width",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "barra",
+    "property": "width",
+    "equals": 880,
+    "when": {
+     "larghezzaBarra": 880
+    }
+   },
+   {
+    "frame": "end",
+    "element": "copia",
+    "property": "scale",
+    "equals": 1.15,
+    "when": {
+     "scala": 1.15
+    }
+   },
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 40,
+    "when": {
+     "distorsione": 40
+    }
+   }
+  ]
+ }
+}

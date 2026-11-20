@@ -1,0 +1,33 @@
+{
+  "compId": "wiggle-posizione-tremolio--camera-mano",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999838
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999872
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999865
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.999929
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.999925
+    }
+  ],
+  "creato": "2026-11-20T20:02:21.108Z",
+  "ssimMinimo": 0.999838
+}

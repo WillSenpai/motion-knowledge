@@ -1,0 +1,194 @@
+[
+ {
+  "id": "motion-195",
+  "slug": "timer-ring-stroke",
+  "nome": "Anello timer a contorno",
+  "categoria": "ui",
+  "frequenza": 1,
+  "sintesi": "Un cerchio a contorno (stroke 12, roundness alta) appare sul pulsante e si restringe in orizzontale mentre si sposta, aprendo il conto alla rovescia.",
+  "capacita": [
+   "rounded-rect",
+   "scale",
+   "translate"
+  ],
+  "passi_ae": [
+   "Round Rectangle con roundness alta per ottenere un cerchio",
+   "Fill disattivato, Stroke = 12",
+   "Trim del livello a 23",
+   "Keyframe di Position e Size, con Constraint Proportions disattivato",
+   "Alt+click sui cronometri e incollare l'espressione"
+  ],
+  "valori": {
+   "stroke": 12,
+   "countdown_iniziale": 23
+  },
+  "fonti": [
+   {
+    "video": "e8PBPn6G73w",
+    "minuti": [
+     "16:43",
+     "18:05"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-196",
+  "slug": "stroke-flash-duplicate",
+  "nome": "Contorno giallo che lampeggia",
+  "categoria": "forma",
+  "frequenza": 1,
+  "sintesi": "Un duplicato del frame senza fill e con stroke giallo compare solo durante l'espansione, lampeggiando per un istante.",
+  "capacita": [
+   "opacity",
+   "color",
+   "rounded-rect"
+  ],
+  "passi_ae": [
+   "Duplicare il frame, rinominarlo stroke e portarlo in cima.",
+   "Disattivare il fill e attivare lo stroke giallo con larghezza 3.",
+   "Creare un keyframe di Opacity a 0% e copiare il primo keyframe alla fine.",
+   "Applicare easy ease e smussare nel Graph Editor."
+  ],
+  "valori": {
+   "stroke_larghezza": 3
+  },
+  "fonti": [
+   {
+    "video": "ogPJfbh9W5c",
+    "minuti": [
+     "26:35",
+     "27:18"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-197",
+  "slug": "page-turn-reveal",
+  "nome": "Rivelazione a giro di pagina",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "CC Page Turn con Back Opacity 10% e Fold Radius 200: animando Fold Position dall'alto al basso il testo appare come una pagina che si gira.",
+  "capacita": [
+   "3d",
+   "mask-shape",
+   "perspective"
+  ],
+  "passi_ae": [
+   "Effetto CC Page Turn, Back Opacity al 10%, Fold Radius a 200",
+   "Keyframe su Fold Position, spostare avanti e portare su per rivelare il testo",
+   "Usare la posizione del keyframe di riferimento come guida"
+  ],
+  "valori": {
+   "back_opacity_pct": 10,
+   "fold_radius": 200
+  },
+  "fonti": [
+   {
+    "video": "TAVb4EzhP1M",
+    "minuti": [
+     "13:13",
+     "13:55"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-198",
+  "slug": "glow-circle-flash",
+  "nome": "Cerchio con glow che esplode",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "Un cerchio con Optical Glow (Alpha Channel su Extend) si espande in scala dietro i loghi e si dissolve; un adjustment layer di un frame con Invert aggiunge un flash bianco-nero per dare forza all'impatto.",
+  "capacita": [
+   "glow",
+   "scale",
+   "opacity",
+   "color"
+  ],
+  "passi_ae": [
+   "Creare un cerchio con lo Ellipse Tool, con riempimento attivo e tratto disattivato",
+   "Applicare Optical Glow, impostare Alpha Channel su Extend e regolare Amount e Size",
+   "Portare la scala dello shake a 115",
+   "Creare un livello di regolazione di un frame con effetto Invert",
+   "Keyframe di Amount sull'Optical Glow e decrescerlo fino a 0 per la dissolvenza"
+  ],
+  "valori": {
+   "scala_shake": 115
+  },
+  "fonti": [
+   {
+    "video": "8GgQYioIewc",
+    "minuti": [
+     "13:14",
+     "14:17"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-199",
+  "slug": "blink-one-frame-trim",
+  "nome": "Lampeggio con trim a un frame",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "Elementi duplicati e tagliati a 1 frame si accendono e spengono a ripetizione dando un effetto lampeggiante.",
+  "capacita": [
+   "opacity"
+  ],
+  "passi_ae": [
+   "Copia delle tre luci e incolla",
+   "Trim a 1 frame",
+   "Spostare le luci con un frame di spazio tra una e l'altra",
+   "Stessa operazione per la scena e lo sfondo bianco"
+  ],
+  "valori": {
+   "durata_frame": 1
+  },
+  "fonti": [
+   {
+    "video": "Jjp3zvT_sso",
+    "minuti": [
+     "4:54",
+     "5:36"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-200",
+  "slug": "time-based-rotation-expression",
+  "nome": "Rotazione continua con espressione sul tempo",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "Espressione time * N sulla rotazione (N circa 20 per rotazione lenta e sottile) fa ruotare un livello senza keyframe; il moltiplicatore ne regola l'intensità.",
+  "capacita": [
+   "rotate"
+  ],
+  "passi_ae": [
+   "Solo sul livello banconota, R e Alt+clic sullo stopwatch della rotazione",
+   "Espressione time * 20 per una rotazione sottile",
+   "Pre-comp del livello, rinominato $100, con espressione time * 40 per una rotazione più rapida"
+  ],
+  "valori": {
+   "moltiplicatore_iniziale": 20,
+   "moltiplicatore_finale": 40
+  },
+  "fonti": [
+   {
+    "video": "490urb9DaxU",
+    "minuti": [
+     "7:25",
+     "8:48"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

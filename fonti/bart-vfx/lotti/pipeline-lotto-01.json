@@ -1,0 +1,144 @@
+[
+ {
+  "slug": "camera-shake-wiggle-poi",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "camera-shake-wiggle-poi",
+    "ssimMinimo": 0.9964,
+    "foglio": "library/techniques/camera-shake-wiggle-poi/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "camera-shake-wiggle-poi--lento",
+    "ssimMinimo": 0.9974,
+    "foglio": "library/techniques/camera-shake-wiggle-poi/previews/lento/foglio.jpg"
+   },
+   {
+    "caso": "camera-shake-wiggle-poi--visibile",
+    "ssimMinimo": 0.9965,
+    "foglio": "library/techniques/camera-shake-wiggle-poi/previews/visibile/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "drop-shadow-morbida",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "drop-shadow-morbida",
+    "ssimMinimo": 0.9993,
+    "foglio": "library/techniques/drop-shadow-morbida/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "drop-shadow-morbida--logo-diffusa",
+    "ssimMinimo": 0.9991,
+    "foglio": "library/techniques/drop-shadow-morbida/previews/logo-diffusa/foglio.jpg"
+   },
+   {
+    "caso": "drop-shadow-morbida--personaggio",
+    "ssimMinimo": 0.9989,
+    "foglio": "library/techniques/drop-shadow-morbida/previews/personaggio/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "posterize-time-scatti",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "posterize-time-scatti",
+    "ssimMinimo": 0.998,
+    "foglio": "library/techniques/posterize-time-scatti/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "posterize-time-scatti--12fps",
+    "ssimMinimo": 0.9979,
+    "foglio": "library/techniques/posterize-time-scatti/previews/12fps/foglio.jpg"
+   },
+   {
+    "caso": "posterize-time-scatti--continuo",
+    "ssimMinimo": 0.998,
+    "foglio": "library/techniques/posterize-time-scatti/previews/continuo/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "shake-wiggle-posizione",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "shake-wiggle-posizione",
+    "ssimMinimo": 0.997,
+    "foglio": "library/techniques/shake-wiggle-posizione/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "shake-wiggle-posizione--lieve",
+    "ssimMinimo": 0.9984,
+    "foglio": "library/techniques/shake-wiggle-posizione/previews/lieve/foglio.jpg"
+   },
+   {
+    "caso": "shake-wiggle-posizione--scala110",
+    "ssimMinimo": 0.9976,
+    "foglio": "library/techniques/shake-wiggle-posizione/previews/scala110/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "light-sweep-bordo",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "light-sweep-bordo",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/light-sweep-bordo/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "light-sweep-bordo--destra-sinistra",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/light-sweep-bordo/previews/destra-sinistra/foglio.jpg"
+   },
+   {
+    "caso": "light-sweep-bordo--pillola",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/light-sweep-bordo/previews/pillola/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "color-grade-ombre-blu",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "color-grade-ombre-blu",
+    "ssimMinimo": 0.9921,
+    "foglio": "library/techniques/color-grade-ombre-blu/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "color-grade-ombre-blu--freddo",
+    "ssimMinimo": 0.9924,
+    "foglio": "library/techniques/color-grade-ombre-blu/previews/freddo/foglio.jpg"
+   },
+   {
+    "caso": "color-grade-ombre-blu--leggero",
+    "ssimMinimo": 0.9921,
+    "foglio": "library/techniques/color-grade-ombre-blu/previews/leggero/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "color-grade-ombre-blu",
+   "color-grade-ombre-blu--freddo",
+   "color-grade-ombre-blu--leggero"
+  ]
+ }
+]

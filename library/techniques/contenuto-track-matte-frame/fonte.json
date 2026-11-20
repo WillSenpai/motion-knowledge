@@ -1,0 +1,91 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 8 video (voce di catalogo «contenuto-track-matte-frame»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "contenuto-track-matte-frame",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 8
+ },
+ "video": [
+  {
+   "id": "2qYGJ_xTGiQ",
+   "titolo": "Master Viral Apple Motion Graphics in 20 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=2qYGJ_xTGiQ&t=895s",
+   "minuti": [
+    "14:55",
+    "15:17"
+   ]
+  },
+  {
+   "id": "5nX_ru8QBqA",
+   "titolo": "Animation That Works for You Forever | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=5nX_ru8QBqA&t=171s",
+   "minuti": [
+    "2:51",
+    "3:18"
+   ]
+  },
+  {
+   "id": "8FdBtDnKlkg",
+   "titolo": "I created Apple Style Simple Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8FdBtDnKlkg&t=142s",
+   "minuti": [
+    "2:22",
+    "3:04"
+   ]
+  },
+  {
+   "id": "8n2GSK9ZZLk",
+   "titolo": "Create Once. Reuse Forever. Folder Template for AE Projects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8n2GSK9ZZLk&t=194s",
+   "minuti": [
+    "3:14",
+    "3:48"
+   ]
+  },
+  {
+   "id": "BVfJAGPIvG0",
+   "titolo": "How to Animate IPhone Calendar (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BVfJAGPIvG0&t=532s",
+   "minuti": [
+    "8:52",
+    "9:14"
+   ]
+  },
+  {
+   "id": "N1Eu8GK40R8",
+   "titolo": "How to Smoothly Slide Out Assets (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=N1Eu8GK40R8&t=194s",
+   "minuti": [
+    "3:14",
+    "3:58"
+   ]
+  }
+ ],
+ "principio": "Il frame o la forma funziona da track matte (anche invertito o luma): barre, logo, foglio sfocato o numero restano visibili solo dentro la sagoma, mentre il frame entra o sfuma in opacità. Permette effetti a due livelli come il logo che passa dentro e fuori da un contenitore.",
+ "passi_ae": [
+  "Keyframe di opacity sul frame a 0% insieme ai primi keyframe",
+  "Easy ease sui keyframe di fade",
+  "Track matte impostato sul frame per i layer del testo e della barra",
+  "Frame riabilitato perché il track matte lo disattiva automaticamente",
+  "Keyframe di Position del frame con movimento da sinistra",
+  "Intro graph: picco a sinistra nel Graph Editor",
+  "Modalità Track Matte: frame come matte per le due barre",
+  "Visibilità riattivata sul frame perché il track matte la disattiva",
+  "Duplicare la forma del cerchio, rinominarla 'shape cover' e ingrandirla leggermente",
+  "Modes del livello logo: Track Matte impostato su 'shape cover'"
+ ],
+ "keywords": [
+  "contenuto",
+  "mascherato",
+  "frame",
+  "track",
+  "matte"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "lotto 4 (20/11/2026): fogli dei 6 default e dell'uscita guardati, identici nei due motori; l'uscita finisce vuota per costruzione"
+}

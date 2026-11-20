@@ -1,0 +1,33 @@
+{
+  "compId": "texture-overlay-blend--overlay-forte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.992865
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.990942
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.992575
+    },
+    {
+      "frame": 10,
+      "secondi": 0.3333,
+      "ssim": 0.993629
+    },
+    {
+      "frame": 19,
+      "secondi": 0.6333,
+      "ssim": 0.994066
+    }
+  ],
+  "creato": "2026-11-20T20:10:40.044Z",
+  "ssimMinimo": 0.990942
+}

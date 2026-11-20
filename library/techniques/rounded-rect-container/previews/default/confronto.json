@@ -1,0 +1,33 @@
+{
+  "compId": "rounded-rect-container",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994969
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.994658
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.994661
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.994646
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.994785
+    }
+  ],
+  "creato": "2026-11-20T20:12:37.410Z",
+  "ssimMinimo": 0.994646
+}

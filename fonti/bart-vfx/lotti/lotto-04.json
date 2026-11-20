@@ -1,0 +1,433 @@
+[
+ {
+  "id": "motion-033",
+  "slug": "icons-from-shapes",
+  "nome": "Icone costruite con forme semplici",
+  "categoria": "ui",
+  "frequenza": 8,
+  "sintesi": "Icone (play, pausa, frecce, più, badge, glifi, penna, bacchetta, spunta con gradiente radiale) nascono da triangoli, rettangoli arrotondati, tratti rotondi e maschere, con duplicati ruotati o specchiati per le versioni opposte e distanze simmetriche.",
+  "capacita": [
+   "rounded-rect",
+   "mask-shape",
+   "trim-path",
+   "gradient"
+  ],
+  "passi_ae": [
+   "Rounded rectangle per la barra, colore scuro; star tool per un triangolo con round corners e rotazione di 90 gradi",
+   "Duplicare il layer e flip orizzontale per il successivo",
+   "Shuffle: tratti con pen tool, stroke con line cap, e freccia con star tool; secondo layer con flip verticale; mask inversa per ritagliare",
+   "Play: ellisse bianca con shift; pausa: due rettangoli duplicati; loop: tratto aperto con Bezier path e freccia",
+   "Con lo strumento penna, creare una linea tenendo Shift per una linea dritta.",
+   "Impostare Line Cap su Round e regolare la dimensione.",
+   "Ctrl+D sul livello shape, spostare l'anchor point al centro e impostare la rotazione a 90 gradi.",
+   "Star tool con numero di punte regolabile con la rotella",
+   "Fill attivo, stroke disattivato, colore blu",
+   "Pen tool per il segno di spunta, poi Fill con Stroke e Line Cap e Line Join impostati su Round",
+   "Duplicare la freccia con Ctrl+D",
+   "Mantenere l'espressione e ricentrare il livello"
+  ],
+  "valori": {
+   "rotazione_triangolo": 90,
+   "rotazione_freccia_shuffle": -90,
+   "rotazione_gradi": -100,
+   "line_cap": "Round",
+   "rotazione": 180,
+   "stroke_width": 8,
+   "trim_start_percent": 8,
+   "round_corners_raggio": 5,
+   "offset_x": 180,
+   "rotazione_speaker_gradi": -90,
+   "stroke_width_iniziale": 17,
+   "stroke_width_finale": 19
+  },
+  "fonti": [
+   {
+    "video": "4Bv00LnTXQ4",
+    "minuti": [
+     "0:20",
+     "5:14"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PInsfrmov2s",
+    "minuti": [
+     "0:43",
+     "1:47"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "WD1fG3W21Ps",
+    "minuti": [
+     "2:49",
+     "3:52"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "cXbcQuS2frM",
+    "minuti": [
+     "16:27",
+     "16:48"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-034",
+  "slug": "glow-flash-esposizione",
+  "nome": "Flash di glow con esposizione keyframata",
+  "categoria": "effetto",
+  "frequenza": 8,
+  "sintesi": "Un glow ampio (radius 2000) si accende nell'istante del click, della rottura o dello zoom: l'esposizione parte alta e scende a zero in pochi frame, oppure sale da 0 a 1 e cala lentamente. Animare Amount o Exposure invece dell'opacità evita trasparenze sporche; un tint rosso accentua l'impatto.",
+  "capacita": [
+   "glow",
+   "opacity",
+   "expression-bounce"
+  ],
+  "passi_ae": [
+   "Applicare Glow (oppure Deep Glow)",
+   "Exposure a 0.3",
+   "Aumentare il radius di poco",
+   "Keyframe di exposure allineato al keyframe dello sweep, poi valore 0",
+   "Sfasare di poco i keyframe di edge thickness ed exposure verso destra",
+   "Adjustment layer glow (Regular Glow come alternativa al Deep Glow)",
+   "Adjustment layer deep glow con Radius = 2000 ed Exposure = 2",
+   "Keyframe di Exposure: 2 al click, poi 0 pochi frame dopo",
+   "Keyframe di rotazione Z sul null per un effetto dinamico",
+   "F9 e picco a sinistra nel Graph Editor",
+   "DeepGlow sul logo; in mancanza del plugin il digest suggerisce Glow",
+   "Keyframe di Exposure partendo da 0, poi 1, poi picco centrale a 2"
+  ],
+  "valori": {
+   "exposure_iniziale": 0,
+   "exposure_finale": 0,
+   "raggio": 2000,
+   "esposizione": 2,
+   "exposure_intermedia": 1,
+   "exposure_base": 0.5,
+   "exposure_picco": 2,
+   "radius": 1500,
+   "stroke_spessore": 0.8,
+   "wiggle": "wiggle(25,0.1)",
+   "amount_finale": 0,
+   "raggio_deep_glow": 2000,
+   "esposizione_iniziale": 0,
+   "esposizione_finale": 1
+  },
+  "fonti": [
+   {
+    "video": "-YOQbrIcdKU",
+    "minuti": [
+     "9:21",
+     "10:05"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "EGbdyIUKCgk",
+    "minuti": [
+     "17:20",
+     "18:50"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "FGSinmiAC4c",
+    "minuti": [
+     "5:30",
+     "6:33"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "MfyRctzGEy4",
+    "minuti": [
+     "5:56",
+     "6:39"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-035",
+  "slug": "contenuto-track-matte-frame",
+  "nome": "Contenuto mascherato da frame (track matte)",
+  "categoria": "ui",
+  "frequenza": 8,
+  "sintesi": "Il frame o la forma funziona da track matte (anche invertito o luma): barre, logo, foglio sfocato o numero restano visibili solo dentro la sagoma, mentre il frame entra o sfuma in opacità. Permette effetti a due livelli come il logo che passa dentro e fuori da un contenitore.",
+  "capacita": [
+   "clip",
+   "mask-shape",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Keyframe di opacity sul frame a 0% insieme ai primi keyframe",
+   "Easy ease sui keyframe di fade",
+   "Track matte impostato sul frame per i layer del testo e della barra",
+   "Frame riabilitato perché il track matte lo disattiva automaticamente",
+   "Keyframe di Position del frame con movimento da sinistra",
+   "Intro graph: picco a sinistra nel Graph Editor",
+   "Modalità Track Matte: frame come matte per le due barre",
+   "Visibilità riattivata sul frame perché il track matte la disattiva",
+   "Duplicare la forma del cerchio, rinominarla 'shape cover' e ingrandirla leggermente",
+   "Modes del livello logo: Track Matte impostato su 'shape cover'",
+   "Alpha Matte cambiato in Luma Matte",
+   "Keyframe di position sul logo, F9, Graph Editor: picco a sinistra"
+  ],
+  "valori": {
+   "opacita_frame_finale": 0,
+   "matte": "luma",
+   "opacita_iniziale": 0,
+   "gaussian_blur": "5-10",
+   "opacita_iniziale_percento": 0
+  },
+  "fonti": [
+   {
+    "video": "2qYGJ_xTGiQ",
+    "minuti": [
+     "14:55",
+     "15:17"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "5nX_ru8QBqA",
+    "minuti": [
+     "2:51",
+     "3:18"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "8FdBtDnKlkg",
+    "minuti": [
+     "2:22",
+     "3:04"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "8n2GSK9ZZLk",
+    "minuti": [
+     "3:14",
+     "3:48"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-036",
+  "slug": "wiggle-posizione-tremolio",
+  "nome": "Wiggle continuo sulla posizione",
+  "categoria": "camera",
+  "frequenza": 8,
+  "sintesi": "wiggle(1,8), wiggle(0.7,13) o simili su Position di un controller, di un adjustment layer o del punto di interesse della camera dà un tremolio organico stile camera a mano; uno slider ne regola l'ampiezza.",
+  "capacita": [
+   "wiggle",
+   "translate"
+  ],
+  "passi_ae": [
+   "Nel controller, premere P per mostrare Position.",
+   "Alt+clic sullo stopwatch di Position.",
+   "Digitare wiggle(1,12) nell'espressione.",
+   "Null all controller 1; alt-click sul cronometro di posizione",
+   "Espressione wiggle(1, 8)",
+   "Effetto Wiggle sulla posizione dell'animation precomp",
+   "Frequenza a 0.7 e ampiezza a 13",
+   "Transform della camera: Alt+click su Point of Interest",
+   "Espressione wiggle(2, 20)",
+   "Vignette aggiunta sopra la scena",
+   "Espressione wiggle sulla Position di un quaderno, copiare gli effetti sugli altri",
+   "Sfasare i keyframe di posizione per variare il ritmo"
+  ],
+  "valori": {
+   "wiggle": "1,12",
+   "wiggle_frequenza": 5,
+   "wiggle_ampiezza": 2,
+   "wiggle_finale_frequenza": 0.9,
+   "wiggle_finale_ampiezza": 10,
+   "valore_shake_detto": 0.9,
+   "secondo_valore_detto": 10,
+   "slider_picco": 4
+  },
+  "fonti": [
+   {
+    "video": "N4PYgoJudbk",
+    "minuti": [
+     "10:21",
+     "10:42"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Y_ySbQJ-kEE",
+    "minuti": [
+     "24:05",
+     "24:26"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "YyWOrPP9plg",
+    "minuti": [
+     "11:20",
+     "11:41"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "_X2sGlpk7a4",
+    "minuti": [
+     "12:26",
+     "12:48"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-037",
+  "slug": "low-frame-rate-stepped-motion",
+  "nome": "Movimento a frame rate ridotto",
+  "categoria": "effetto",
+  "frequenza": 8,
+  "sintesi": "Campionare il tempo a 8-17 fps (Posterize Time o frame rate di composizione a 15, 12 o 8) dà un movimento a scatti da documentario d'epoca o passo uno; per mantenere lo stile togliere il motion blur. Posterize Time a 17 anche solo sui movimenti veloci.",
+  "capacita": [
+   "posterize"
+  ],
+  "passi_ae": [
+   "Adjustment layer con effetto Posterize Time",
+   "Posterize Time = 17",
+   "Motion blur attivo per le parti veloci",
+   "Livello di regolazione con effetto Posterize Time",
+   "Valore impostato a 17",
+   "Motion blur attivato sui livelli",
+   "Creare la composizione a 1920x1080 con frame rate 15 e durata di 10 secondi.",
+   "Lasciare disattivata la Motion Blur sui livelli.",
+   "Confrontare con la motion blur attiva per capire quanto perde l'effetto.",
+   "Composition Settings: frame rate 15",
+   "Risoluzione 1920x1080, durata 10 secondi",
+   "Valori più bassi possibili, ma 15 è indicato come il punto giusto"
+  ],
+  "valori": {
+   "posterize_time": 17,
+   "frame_rate": 12,
+   "fps": 15,
+   "larghezza": 1920,
+   "altezza": 1080,
+   "durata_secondi": 8,
+   "framerate": 8,
+   "durata_s": 16,
+   "larghezza_px": 1920,
+   "altezza_px": 1080
+  },
+  "fonti": [
+   {
+    "video": "EGbdyIUKCgk",
+    "minuti": [
+     "19:10",
+     "19:36"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "GlARDZv3ZAI",
+    "minuti": [
+     "8:26",
+     "8:46"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PbBBClzQDUE",
+    "minuti": [
+     "1:07",
+     "1:29"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "PbBBClzQDUE",
+    "minuti": [
+     "14:02",
+     "14:24"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-038",
+  "slug": "blur-keyframe-messa-a-fuoco",
+  "nome": "Sfocatura animata e messa a fuoco",
+  "categoria": "effetto",
+  "frequenza": 8,
+  "sintesi": "Gaussian o Fast Box Blur keyframato (da circa 30-60 a 0, Repeat Edge Pixels spento) fa uscire testo, emoji o oggetti dalla sfocatura mettendoli a fuoco, o li dissolve nello sfondo; copre il cambio e dà effetto liquido.",
+  "capacita": [
+   "blur",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Selezionare il video, aggiungere Gaussian Blur",
+   "Keyframe della sfocatura, avanzare nel tempo e portarla a 50",
+   "Estendere il movimento, F9 sui keyframe, motion blur attivato",
+   "Gaussian Blur sul testo con keyframe, Repeat Edge Pixels disattivato, sfasato dallo zoom",
+   "Deep Glow sul testo con Exposure a 0.3",
+   "Motion Blur attivato sui livelli animati (screenshot, rotazione, testo)",
+   "sfocare il testo fino a farlo sparire nello sfondo",
+   "usare il blur per transizioni o depth of field in 3D",
+   "Adjustment layer blur sopra lo sfondo e sotto avatar e freccia",
+   "Gaussian Blur con keyframe di Blurriness, poi portato a circa 13",
+   "Applicare Gaussian Blur al livello del tempo durante lo zoom rapido",
+   "Creare un keyframe con valore circa 30 e portarlo a 0"
+  ],
+  "valori": {
+   "sfocatura_gaussiana": 50,
+   "exposure": 0.3,
+   "sfocatura": 13,
+   "blur_iniziale": 30,
+   "blur_finale": 0,
+   "sfocatura_finale": 35,
+   "blurriness": 60
+  },
+  "fonti": [
+   {
+    "video": "3E9IqnLcy9Q",
+    "minuti": [
+     "8:53",
+     "9:13"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "HCYJBOWvTRw",
+    "minuti": [
+     "20:53",
+     "21:55"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Sw9Mm78dKlo",
+    "minuti": [
+     "2:18",
+     "2:18"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "WD1fG3W21Ps",
+    "minuti": [
+     "9:28",
+     "9:49"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

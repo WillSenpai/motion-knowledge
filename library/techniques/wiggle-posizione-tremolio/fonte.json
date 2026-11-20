@@ -1,0 +1,91 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 8 video (voce di catalogo «wiggle-posizione-tremolio»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "wiggle-posizione-tremolio",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 8
+ },
+ "video": [
+  {
+   "id": "N4PYgoJudbk",
+   "titolo": "Make your Edits look Premium (Editing Starbucks AD)  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=N4PYgoJudbk&t=621s",
+   "minuti": [
+    "10:21",
+    "10:42"
+   ]
+  },
+  {
+   "id": "Y_ySbQJ-kEE",
+   "titolo": "How to Edit Premium UI Animations (Starbucks Edition)  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Y_ySbQJ-kEE&t=1445s",
+   "minuti": [
+    "24:05",
+    "24:26"
+   ]
+  },
+  {
+   "id": "YyWOrPP9plg",
+   "titolo": "You need these seamless transition for UI Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=YyWOrPP9plg&t=680s",
+   "minuti": [
+    "11:20",
+    "11:41"
+   ]
+  },
+  {
+   "id": "_X2sGlpk7a4",
+   "titolo": "Creating From Scratch by BartVFX (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_X2sGlpk7a4&t=746s",
+   "minuti": [
+    "12:26",
+    "12:48"
+   ]
+  },
+  {
+   "id": "h9iER4TgUDg",
+   "titolo": "Steal that 3D Animation to get views on Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=h9iER4TgUDg&t=342s",
+   "minuti": [
+    "5:42",
+    "6:02"
+   ]
+  },
+  {
+   "id": "oEPz3vCSvGo",
+   "titolo": "Edit Like Iman Gadzhi in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=oEPz3vCSvGo&t=350s",
+   "minuti": [
+    "5:50",
+    "6:32"
+   ]
+  }
+ ],
+ "principio": "wiggle(1,8), wiggle(0.7,13) o simili su Position di un controller, di un adjustment layer o del punto di interesse della camera dà un tremolio organico stile camera a mano; uno slider ne regola l'ampiezza.",
+ "passi_ae": [
+  "Nel controller, premere P per mostrare Position.",
+  "Alt+clic sullo stopwatch di Position.",
+  "Digitare wiggle(1,12) nell'espressione.",
+  "Null all controller 1; alt-click sul cronometro di posizione",
+  "Espressione wiggle(1, 8)",
+  "Effetto Wiggle sulla posizione dell'animation precomp",
+  "Frequenza a 0.7 e ampiezza a 13",
+  "Transform della camera: Alt+click su Point of Interest",
+  "Espressione wiggle(2, 20)",
+  "Vignette aggiunta sopra la scena"
+ ],
+ "keywords": [
+  "wiggle",
+  "continuo",
+  "sulla",
+  "posizione",
+  "tremolio"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "lotto 4 (20/11/2026): fogli dei 6 default e dell'uscita guardati, identici nei due motori; l'uscita finisce vuota per costruzione"
+}

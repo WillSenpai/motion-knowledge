@@ -1,0 +1,396 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-044",
+ "slug": "shake-preset-libreria",
+ "name": "Shake da preset o plugin",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Shake da pacchetto (Motion Boost, H4K, Universe handheld, vertical shake) su un adjustment layer: ampiezza X maggiore di Y e intensità che cala verso la fine; duplicare lo shake ne raddoppia l'impatto (secondo livello di rumore sovrapposto con seme diverso). Riprodotto con wiggle deterministico sulla posizione di due gruppi annidati.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SHAKE",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "min": 8,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "frequenza": {
+   "type": "number",
+   "default": 1.3,
+   "min": 0.1,
+   "max": 12,
+   "step": 0.1,
+   "label": "Oscillazioni al secondo (1,3 nel tutorial)"
+  },
+  "ampiezzaX": {
+   "type": "number",
+   "default": 50,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Ampiezza X iniziale (px)"
+  },
+  "ampiezzaY": {
+   "type": "number",
+   "default": 10,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Ampiezza Y iniziale (px)"
+  },
+  "ampiezzaXFinale": {
+   "type": "number",
+   "default": 25,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Ampiezza X finale (px; 50% dell'iniziale)"
+  },
+  "ampiezzaYFinale": {
+   "type": "number",
+   "default": 5,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Ampiezza Y finale (px)"
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "unit": "deg",
+   "label": "Ampiezza della rotazione (°)"
+  },
+  "duplica": {
+   "type": "boolean",
+   "default": false,
+   "label": "Shake duplicato (impatto doppio)"
+  },
+  "scala": {
+   "type": "number",
+   "default": 112,
+   "min": 100,
+   "max": 160,
+   "step": 1,
+   "unit": "%",
+   "label": "Scala della scena (%, per non scoprire i bordi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "linear",
+    "power3.out"
+   ],
+   "label": "Easing del calo di intensità"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "colorScena": {
+   "type": "color",
+   "default": "#1f2a3a",
+   "label": "Colore della scena"
+  },
+  "colorAccento": {
+   "type": "color",
+   "default": "#ff8a3d",
+   "label": "Colore della barra"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo dietro la scena"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "shake1",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "shake2",
+   "type": "group",
+   "parent": "shake1"
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "shake2",
+   "style": {
+    "flexDirection": "column",
+    "gap": "48px"
+   }
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "colorScena"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "barra",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "width": "560px",
+    "height": "16px",
+    "borderRadius": "8px",
+    "background": {
+     "param": "colorAccento"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "shake1",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scala",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scala",
+      "scale": 0.01
+     }
+    }
+   ]
+  },
+  {
+   "element": "shake1",
+   "property": "wiggle",
+   "seed": 3,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "ampiezzaX"
+      },
+      {
+       "param": "ampiezzaY"
+      },
+      {
+       "param": "frequenza"
+      },
+      {
+       "param": "rotazione"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "ampiezzaXFinale"
+      },
+      {
+       "param": "ampiezzaYFinale"
+      },
+      {
+       "param": "frequenza"
+      },
+      {
+       "param": "rotazione"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "shake2",
+   "property": "wiggle",
+   "seed": 11,
+   "enabledBy": "duplica",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "ampiezzaX"
+      },
+      {
+       "param": "ampiezzaY"
+      },
+      {
+       "param": "frequenza"
+      },
+      {
+       "param": "rotazione"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "ampiezzaXFinale"
+      },
+      {
+       "param": "ampiezzaYFinale"
+      },
+      {
+       "param": "frequenza"
+      },
+      {
+       "param": "rotazione"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena scalata e già in tremolio con ampiezza piena.",
+  "final": "Stesso tremolio con ampiezza ridotta (50% per default)."
+ },
+ "constraints": [
+  "Il preset reale (H4K, Motion Boost, Universe) non è disponibile: è un wiggle deterministico con rumore a seme, identico nei due motori. Si equivale a wiggle(1,12) di Point of Interest quando ampiezza X = Y = 12 e frequenza 1.",
+  "Valori: ampiezza X 50 e Y 10, frequenza 1,3 vengono dal tutorial; l'ampiezza finale al 50% e la durata di 45 fotogrammi sono stime. Rotazione 0 è una stima.",
+  "Vincolo di copertura: (scala - 100) / 100 x 540 deve superare l'ampiezza X, altrimenti si scopre lo sfondo. Con duplica attivo l'ampiezza si somma: portare scala a 125.",
+  "La scala sta sul gruppo esterno, il secondo shake sul gruppo interno: il rumore dei due ha semi diversi, quindi non si annullano.",
+  "Il motion blur degli shake dei pacchetti non è modellato.",
+  "sfondoScena ha zIndex -1: un elemento position:absolute viene disegnato sopra i fratelli non posizionati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "shake1",
+    "property": "wiggle",
+    "equals": [
+     50,
+     10,
+     1.3,
+     0
+    ],
+    "when": {
+     "ampiezzaX": 50,
+     "ampiezzaY": 10,
+     "frequenza": 1.3,
+     "rotazione": 0
+    }
+   },
+   {
+    "frame": "end",
+    "element": "shake1",
+    "property": "wiggle",
+    "equals": [
+     25,
+     5,
+     1.3,
+     0
+    ],
+    "when": {
+     "ampiezzaXFinale": 25,
+     "ampiezzaYFinale": 5,
+     "frequenza": 1.3,
+     "rotazione": 0
+    }
+   },
+   {
+    "frame": 0,
+    "element": "shake1",
+    "property": "scale",
+    "equals": 1.12,
+    "when": {
+     "scala": 112
+    }
+   }
+  ]
+ }
+}

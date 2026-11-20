@@ -1,0 +1,388 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-027",
+ "slug": "light-sweep-passaggio",
+ "name": "Light Sweep Passaggio",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Passaggio di luce su una scena con un elemento UI (pulsante): una banda luminosa inclinata attraversa il quadro con il centro che si sposta (CC Light Sweep su un adjustment layer, Center keyframato da fuori campo). L'intensità sale da 0 e torna a 0; nel gesto di click il pulsante scende all'80% in sincronia con il picco della luce.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "PLAY",
+   "label": "Testo del pulsante"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power4.out",
+    "sine.inOut"
+   ],
+   "label": "Easing del passaggio"
+  },
+  "verso": {
+   "type": "enum",
+   "options": [
+    "destra-sinistra",
+    "sinistra-destra"
+   ],
+   "default": "destra-sinistra",
+   "label": "Verso del passaggio (Bart: centro da destra verso sinistra)"
+  },
+  "angolo": {
+   "type": "number",
+   "default": 60,
+   "label": "Inclinazione della banda (° CSS: 90 = banda verticale, 60 = 30° di inclinazione)",
+   "min": 0,
+   "max": 180,
+   "step": 5,
+   "unit": "deg"
+  },
+  "intensita": {
+   "type": "number",
+   "default": 0.5,
+   "label": "Intensità al picco (0-1, Sweep Intensity 50)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "bandaInizio": {
+   "type": "number",
+   "default": 40,
+   "label": "Inizio della banda (% del gradiente, largo il triplo del quadro)",
+   "min": 0,
+   "max": 49,
+   "step": 1
+  },
+  "bandaFine": {
+   "type": "number",
+   "default": 60,
+   "label": "Fine della banda (%)",
+   "min": 51,
+   "max": 100,
+   "step": 1
+  },
+  "click": {
+   "type": "boolean",
+   "default": true,
+   "label": "Gesto di click: il pulsante scende in sincronia con il picco"
+  },
+  "scalaPressione": {
+   "type": "number",
+   "default": 0.8,
+   "label": "Scala alla pressione (Bart: 80%)",
+   "min": 0.5,
+   "max": 1,
+   "step": 0.01
+  },
+  "luce": {
+   "type": "color",
+   "default": "#fff1dc",
+   "label": "Colore della luce"
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#2a3f6b",
+   "label": "Scena: colore in alto"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#10151f",
+   "label": "Scena: colore in basso"
+  },
+  "coloreBottone": {
+   "type": "color",
+   "default": "#e8a33d",
+   "label": "Colore del pulsante"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 110,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#1a1208",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreA} 0%, {coloreB} 100%)"
+    }
+   }
+  },
+  {
+   "id": "pulsante",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "width": "640px",
+    "height": "240px",
+    "borderRadius": "64px",
+    "background": {
+     "param": "coloreBottone"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "pulsante",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "luceSweep",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "mixBlendMode": "screen",
+    "backgroundImage": {
+     "template": "linear-gradient({angolo}deg, transparent 0%, transparent {bandaInizio}%, {luce} 50%, transparent {bandaFine}%, transparent 100%)"
+    },
+    "backgroundSize": "300% 100%",
+    "backgroundRepeat": "no-repeat"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "luceSweep",
+   "property": "bgPos",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "verso",
+      "map": {
+       "destra-sinistra": [
+        0,
+        50
+       ],
+       "sinistra-destra": [
+        100,
+        50
+       ]
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "verso",
+      "map": {
+       "destra-sinistra": [
+        100,
+        50
+       ],
+       "sinistra-destra": [
+        0,
+        50
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "luceSweep",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": {
+      "param": "intensita"
+     },
+     "easing": "sine.out"
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "sine.in"
+    }
+   ]
+  },
+  {
+   "element": "pulsante",
+   "property": "scale",
+   "enabledBy": "click",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.5,
+     "value": {
+      "param": "scalaPressione"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": "power2.inOut"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena e pulsante fermi, luce spenta e banda fuori campo.",
+  "final": "Banda uscita dal lato opposto, luce a 0, pulsante a scala 1."
+ },
+ "constraints": [
+  "Approssimazione di CC Light Sweep: gradiente lineare inclinato largo il 300% del quadro, sovrapposto con fusione screen; il centro si sposta con background-position (da un lato all'altro). Niente Light Reception composite né Edge Thickness: per il solo bordo c'è light-sweep-bordo, per il testo light-sweep-text.",
+  "Valori di Bart: direzione 30° (e 0°), Sweep Intensity 50 con intensità iniziale 0, scala di pressione 80%. Larghezza della banda (40-60%), colore della luce, scena e pulsante sono valori stimati.",
+  "Non espresso: il motion blur attivato sul livello e la sfumatura finale del Graph Editor oltre l'easing scelto. Il centro che parte esattamente fuori campo e la banda fissa all'inclinazione data (senza rotazione nel tempo).",
+  "sfondoScena ha zIndex -1 (un elemento position:absolute coprirebbe il pulsante)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "luceSweep",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "luceSweep",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "luceSweep",
+    "property": "bgPos",
+    "equals": [
+     0,
+     50
+    ],
+    "when": {
+     "verso": "destra-sinistra"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "luceSweep",
+    "property": "bgPos",
+    "equals": [
+     100,
+     50
+    ],
+    "when": {
+     "verso": "destra-sinistra"
+    }
+   },
+   {
+    "frame": 0,
+    "element": "pulsante",
+    "property": "scale",
+    "equals": 1,
+    "when": {
+     "click": true
+    }
+   },
+   {
+    "frame": "end",
+    "element": "pulsante",
+    "property": "scale",
+    "equals": 1,
+    "when": {
+     "click": true
+    }
+   }
+  ]
+ }
+}

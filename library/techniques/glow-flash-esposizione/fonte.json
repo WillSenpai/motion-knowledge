@@ -1,0 +1,91 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 8 video (voce di catalogo «glow-flash-esposizione»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "glow-flash-esposizione",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 8
+ },
+ "video": [
+  {
+   "id": "-YOQbrIcdKU",
+   "titolo": "Steal that one Animation and Save Hours of Editing | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-YOQbrIcdKU&t=561s",
+   "minuti": [
+    "9:21",
+    "10:05"
+   ]
+  },
+  {
+   "id": "EGbdyIUKCgk",
+   "titolo": "Banger Animation Step by Step | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=EGbdyIUKCgk&t=1040s",
+   "minuti": [
+    "17:20",
+    "18:50"
+   ]
+  },
+  {
+   "id": "FGSinmiAC4c",
+   "titolo": "Use This Effect to Break Anything! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=FGSinmiAC4c&t=330s",
+   "minuti": [
+    "5:30",
+    "6:33"
+   ]
+  },
+  {
+   "id": "MfyRctzGEy4",
+   "titolo": "Create 3D Negative Hook for Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=MfyRctzGEy4&t=356s",
+   "minuti": [
+    "5:56",
+    "6:39"
+   ]
+  },
+  {
+   "id": "Ql5giJKHQIc",
+   "titolo": "Emphasize Assets with that Glow Technique (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Ql5giJKHQIc&t=137s",
+   "minuti": [
+    "2:17",
+    "2:17"
+   ]
+  },
+  {
+   "id": "jik00NtT4zc",
+   "titolo": "Use that 3D Camera Movement to Draw Attention (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=jik00NtT4zc&t=573s",
+   "minuti": [
+    "9:33",
+    "9:56"
+   ]
+  }
+ ],
+ "principio": "Un glow ampio (radius 2000) si accende nell'istante del click, della rottura o dello zoom: l'esposizione parte alta e scende a zero in pochi frame, oppure sale da 0 a 1 e cala lentamente. Animare Amount o Exposure invece dell'opacità evita trasparenze sporche; un tint rosso accentua l'impatto.",
+ "passi_ae": [
+  "Applicare Glow (oppure Deep Glow)",
+  "Exposure a 0.3",
+  "Aumentare il radius di poco",
+  "Keyframe di exposure allineato al keyframe dello sweep, poi valore 0",
+  "Sfasare di poco i keyframe di edge thickness ed exposure verso destra",
+  "Adjustment layer glow (Regular Glow come alternativa al Deep Glow)",
+  "Adjustment layer deep glow con Radius = 2000 ed Exposure = 2",
+  "Keyframe di Exposure: 2 al click, poi 0 pochi frame dopo",
+  "Keyframe di rotazione Z sul null per un effetto dinamico",
+  "F9 e picco a sinistra nel Graph Editor"
+ ],
+ "keywords": [
+  "flash",
+  "glow",
+  "con",
+  "esposizione",
+  "keyframata"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "lotto 4 (20/11/2026): fogli dei 6 default e dell'uscita guardati, identici nei due motori; l'uscita finisce vuota per costruzione"
+}

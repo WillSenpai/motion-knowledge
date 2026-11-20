@@ -1,0 +1,395 @@
+[
+ {
+  "id": "motion-057",
+  "slug": "flash-invert-colori",
+  "nome": "Flash di inversione colori",
+  "categoria": "effetto",
+  "frequenza": 6,
+  "sintesi": "Un adjustment layer di un frame con Invert (e Tint), oppure a maschera circolare o contorno arrotondato, inverte i colori sul colpo; il blend con l'originale da 0 a 100 rende il passaggio morbido.",
+  "capacita": [
+   "color",
+   "opacity",
+   "mask-shape"
+  ],
+  "passi_ae": [
+   "Aggiungere un terzo livello di regolazione trimmato a 1 frame, posizionato dietro gli altri livelli di regolazione",
+   "Applicare l'effetto Invert",
+   "Applicare l'effetto Tint sullo stesso livello per correggere la dominante rosa generata dall'inversione",
+   "Layer > New > Adjustment Layer",
+   "Effetto Invert applicato al livello",
+   "Tint opzionale per colorare i testi se la scena non è in bianco e nero",
+   "Nuovo adjustment layer in cima alla timeline, aggiungere Invert e Tint",
+   "Tagliare il layer a un frame",
+   "Applica Invert",
+   "Keyframe Blend with Original a un frame dal layer, poi 100%",
+   "Copia e incolla i keyframe nella posizione successiva",
+   "Disegnare un contorno di rettangolo arrotondato (Shift), ricentrare, applicare Invert"
+  ],
+  "valori": {
+   "durata_livello_frame": 1,
+   "durata_frame": 1,
+   "blend_with_original": 100
+  },
+  "fonti": [
+   {
+    "video": "6LUWine037A",
+    "minuti": [
+     "1:08",
+     "1:36"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "99R13T6YZ4o",
+    "minuti": [
+     "0:44",
+     "0:44"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "PIVW7eS1kZ8",
+    "minuti": [
+     "12:09",
+     "12:30"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gyo7An-3XrM",
+    "minuti": [
+     "1:36",
+     "2:21"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-058",
+  "slug": "grana-rumore-monocromatico",
+  "nome": "Grana monocromatica (Noise)",
+  "categoria": "effetto",
+  "frequenza": 6,
+  "sintesi": "Noise monocromatico (Use Color Noise spento, amount 7-15, o solid in Dissolve a bassa opacità) aggiunge grana vintage e fonde testo e sfondo.",
+  "capacita": [
+   "grain",
+   "noise-texture"
+  ],
+  "passi_ae": [
+   "Adjustment layer 'noise' con Noise: Amount 8, Use Color Noise disattivato",
+   "Adjustment layer rinominato 'noise' con effetto Noise",
+   "Valore portato a 7",
+   "Use Color Noise disattivato",
+   "Nuovo livello di regolazione chiamato noise con effetto Noise",
+   "Amount impostato al 10%",
+   "Applica Noise",
+   "Amount 70%",
+   "Applicare Noise al testo.",
+   "Impostare Amount a circa 10.",
+   "Nuovo solido bianco sotto il soggetto, duplicare e renderlo più scuro (hex)",
+   "Modalità di fusione Dissolve"
+  ],
+  "valori": {
+   "noise_amount": 8,
+   "use_color_noise": false,
+   "valore": 7,
+   "amount_pct": 10,
+   "amount": 10,
+   "opacita_grana_pct": 18
+  },
+  "fonti": [
+   {
+    "video": "5nX_ru8QBqA",
+    "minuti": [
+     "9:09",
+     "9:32"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "F9NYRzG1pRs",
+    "minuti": [
+     "2:51",
+     "2:51"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "_ouYvlbiyOs",
+    "minuti": [
+     "5:12",
+     "5:33"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gyo7An-3XrM",
+    "minuti": [
+     "2:21",
+     "2:42"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-059",
+  "slug": "bounce-posizione",
+  "nome": "Rimbalzo elastico sulla posizione",
+  "categoria": "testo",
+  "frequenza": 6,
+  "sintesi": "Un movimento di posizione con pochi keyframe (anche rigido, senza ease) più un'espressione di rimbalzo fa salire o scendere testo, bolle, avatar e icone con oscillazione smorzata; gli elementi possono essere sfalsati di due frame.",
+  "capacita": [
+   "expression-bounce",
+   "translate"
+  ],
+  "passi_ae": [
+   "Keyframe di posizione e spostamento verso il basso",
+   "Alt+click sullo stopwatch di Position e incolla l'espressione (dal commento del video, non nel digest)",
+   "Comprimi i keyframe per un movimento più intenso",
+   "Keyframe di Position con movimento verso l'alto dal basso, non si applica ease",
+   "Comprimi i keyframe per un movimento più rapido",
+   "Keyframe di Position, avatar spostato in basso",
+   "Alt+click sullo stopwatch e incolla l'espressione dal commento (non nel digest)",
+   "Keyframe di Position: giu e a sinistra",
+   "Alt+click sullo stopwatch e incollare l'espressione di rimbalzo fornita nei commenti del video",
+   "Keyframe di posizione a 3 frame in avanti",
+   "Y position iniziale portata più in basso senza grafico",
+   "Alt+clic sul cronometro e incollata l'espressione di rimbalzo indicata nei commenti del video (testo dell'espressione non riportato nel digest)"
+  ],
+  "valori": {
+   "durata_keyframe_frame": 3,
+   "sfasamento_frame": 2
+  },
+  "fonti": [
+   {
+    "video": "BVfJAGPIvG0",
+    "minuti": [
+     "5:10",
+     "5:32"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "IsViVfqfEkc",
+    "minuti": [
+     "3:49",
+     "4:14"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "WD1fG3W21Ps",
+    "minuti": [
+     "4:15",
+     "4:59"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "gr-znnBnhpk",
+    "minuti": [
+     "6:32",
+     "7:13"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-060",
+  "slug": "bounce-posizione-rotazione",
+  "nome": "Rimbalzo su posizione e rotazione",
+  "categoria": "forma",
+  "frequenza": 6,
+  "sintesi": "La stessa espressione di rimbalzo su Position, Scale e Rotation (copiata dai commenti) con keyframe a intervalli irregolari e picco nel graph editor dà un movimento elastico e vivo, per cuori, bottoni, cartelle e flick.",
+  "capacita": [
+   "expression-bounce",
+   "translate",
+   "rotate"
+  ],
+  "passi_ae": [
+   "Pick whip dal cuore al frame",
+   "Espressione di rimbalzo copiata dal materiale del tutorial, incollata con Alt+clic sullo stopwatch di rotation, scale e position del frame, e rotation e position del cuore",
+   "Position: keyframe più avanti, Y più in basso all'inizio",
+   "Keyframe Assistant > Easy Ease; Graph Editor: handle spinto a sinistra e sollevato",
+   "Rotation e scale: F9, picco spostato a sinistra e sollevato",
+   "Cuore: rotation copiata dal frame, position con keyframe più in basso; keyframe spostati di due frame",
+   "Keyframe di Rotation sul flick: spostamento a sinistra e ritorno a zero",
+   "Espressione di Position copiata con Alt+click su Rotation",
+   "Seleziona i primi due keyframe di rotazione e applica F9",
+   "Alt+click sul cronometro di Position, Scale e Rotation",
+   "Incollare l'espressione copiata dai commenti del video",
+   "Spostare i keyframe a intervalli diversi per ottenere il ritmo a gradini"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "2qYGJ_xTGiQ",
+    "minuti": [
+     "1:52",
+     "4:55"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "BVfJAGPIvG0",
+    "minuti": [
+     "7:08",
+     "7:50"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "cXbcQuS2frM",
+    "minuti": [
+     "2:28",
+     "3:35"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "vYrYocFsONw",
+    "minuti": [
+     "4:00",
+     "4:43"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-061",
+  "slug": "feathered-mask-vignette",
+  "nome": "Maschera sfumata",
+  "categoria": "effetto",
+  "frequenza": 6,
+  "sintesi": "Una maschera (ellisse o rettangolo) con feather alto sfuma il bordo di soggetto, logo o immagine; invertita su Radial Blur lascia il centro nitido e sfuma i bordi.",
+  "capacita": [
+   "mask-shape",
+   "blur",
+   "clip"
+  ],
+  "passi_ae": [
+   "Creare un cerchio con Ellipse Tool tenendo premuto Shift",
+   "Aprire la maschera e premere F per la sfumatura, impostando Feather a 150",
+   "Invertire la maschera",
+   "Strumento ellisse per selezionare il soggetto senza la parte bassa",
+   "Tasto F per mask feather, aumentando il valore",
+   "Stesso ritaglio sul secondo soggetto, con la parte bassa lasciata fuori",
+   "Rectangle o rounded rectangle sul livello, ritaglio della parte esterna",
+   "Feather della maschera per sfumare il bordo",
+   "Lato scelto in modo che la parte più visibile sia al centro",
+   "Rectangle tool sul livello immagine, ritaglio della parte finale",
+   "Feather della maschera (tasto F) per sfumare il bordo",
+   "Maschera regolata nella posizione"
+  ],
+  "valori": {
+   "feather_maschera_radiale": 150,
+   "feather_punta": 20,
+   "feather_asta": 20
+  },
+  "fonti": [
+   {
+    "video": "8w9MPl3e9lE",
+    "minuti": [
+     "13:13",
+     "13:56"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "DzSmyKPqCa0",
+    "minuti": [
+     "0:47",
+     "1:54"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "F9NYRzG1pRs",
+    "minuti": [
+     "2:00",
+     "2:23"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "ebimcRpbSQg",
+    "minuti": [
+     "1:53",
+     "1:53"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-062",
+  "slug": "testo-diviso-meta-maschera",
+  "nome": "Testo diviso a metà con maschera sfumata",
+  "categoria": "testo",
+  "frequenza": 5,
+  "sintesi": "Un rettangolo con feather alto (circa 50) taglia il testo in una metà superiore e una inferiore, ciascuna con effetti diversi: glow solo su una metà, sweep più intenso sull'altra, dissolvenza sul bordo. Dà un effetto di divisione luminosa.",
+  "capacita": [
+   "mask-shape",
+   "clip",
+   "glow",
+   "gradient"
+  ],
+  "passi_ae": [
+   "Duplica il layer '2025' (Ctrl+D), elimina due effetti e isola il layer (solo)",
+   "Rectangle tool: maschera sulla parte superiore",
+   "Mask Feather e Expansion regolati per lasciare circa metà delle lettere",
+   "Deep Glow (o Glow standard) sul layer",
+   "Pre-componi i due layer come 'year'",
+   "Duplicare il testo, tenere solo il contorno bianco; maschera nella parte bassa con feather",
+   "Deep Glow sulla copia illuminata",
+   "Screenshot in opacita 20%; keyframe di opacita; Time Reverse Keyframes per la dissolvenza in uscita",
+   "Motion blur attivo su tutti i layer",
+   "Strumento rettangolo sul testo; tasto F per la sfumatura (Feather) del bordo",
+   "Aggiungere Deep Glow al livello (in alternativa Glow)",
+   "Abbassare l'intensita del glow"
+  ],
+  "valori": {
+   "opacita_screenshot_percent": 20,
+   "feather": 50,
+   "exposure": 0.6
+  },
+  "fonti": [
+   {
+    "video": "_Og2AEXD0-8",
+    "minuti": [
+     "1:47",
+     "2:17"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "_X2sGlpk7a4",
+    "minuti": [
+     "13:08",
+     "13:52"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "cpI6ako87Uk",
+    "minuti": [
+     "1:25",
+     "1:49"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "Nf586dnwrl8",
+    "minuti": [
+     "3:57",
+     "4:40"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

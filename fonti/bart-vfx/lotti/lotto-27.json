@@ -1,0 +1,190 @@
+[
+ {
+  "id": "motion-171",
+  "slug": "forma-duplicata-flip-3d",
+  "nome": "Forme duplicate con flip 3D",
+  "categoria": "3d",
+  "frequenza": 1,
+  "sintesi": "Due forme precomposte con motion blur sono duplicate; una copia in 3D viene avvicinata alla camera e specchiata orizzontalmente o verticalmente per variare la composizione.",
+  "capacita": [
+   "3d",
+   "translate",
+   "rotate"
+  ],
+  "passi_ae": [
+   "Selezionare le due forme; attivare il motion blur; precomp 'Shapes'; tornare alle posizioni originali con l'asterisco",
+   "Duplicare; 3D solo su una copia; tasto P e avvicinarla alla camera",
+   "Posizionarla sopra 'Shift' per l'ordine",
+   "Transform > Flip Horizontal, poi Flip Vertical (la versione verticale e stata scelta)"
+  ],
+  "valori": {},
+  "fonti": [
+   {
+    "video": "LFlr05B9crM",
+    "minuti": [
+     "2:43",
+     "3:34"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-172",
+  "slug": "forme-contorno-tre-tonalita",
+  "nome": "Forme a contorno in tre tonalità",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "Due forme solo Stroke a profondità diverse prendono tre tonalità dello stesso blu (scura sul fondo, media nel mezzo, chiara sul testo): il colore comunica la profondità.",
+  "capacita": [
+   "color",
+   "3d",
+   "scale"
+  ],
+  "passi_ae": [
+   "Strumento rettangolo: forma con solo Stroke (Fill spento), ricentrare, layer 3D, sotto il testo 'Shift'",
+   "Custom View 2 per la distanza; scala della forma aumentata e spostata",
+   "Stroke colore blu: copiare il codice hex e incollarlo sulla seconda forma",
+   "Testo: Fill di una tonalita piu chiara del blu",
+   "Custom View 1 per verificare la disposizione"
+  ],
+  "valori": {
+   "tonalita_colore": 3
+  },
+  "fonti": [
+   {
+    "video": "LFlr05B9crM",
+    "minuti": [
+     "1:07",
+     "3:34"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-173",
+  "slug": "twirl-vortice",
+  "nome": "Twirl vortice",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "Twirl a circa 180 gradi ruota il contenuto attorno al centro creando un vortice che mescola le punte.",
+  "capacita": [
+   "rotate",
+   "displacement"
+  ],
+  "passi_ae": [
+   "Effetto Twirl aggiunto",
+   "Angle portato a circa 180",
+   "Nella seconda passata il valore di Twirl è ridotto"
+  ],
+  "valori": {
+   "angle": 180
+  },
+  "fonti": [
+   {
+    "video": "ECE0Z-mvjQo",
+    "minuti": [
+     "1:29",
+     "1:54"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-174",
+  "slug": "threshold-add-highlight",
+  "nome": "CC Threshold con Add",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "CC Threshold (60-70) isola il soggetto luminoso e la modalità Add rimuove i neri, lasciando solo il soggetto evidenziato.",
+  "capacita": [
+   "color"
+  ],
+  "passi_ae": [
+   "Adjustment layer con CC Threshold, tra 60 e 70 per l'intensità",
+   "Modalità del layer su Add"
+  ],
+  "valori": {
+   "soglia_cc_threshold": "60-70"
+  },
+  "fonti": [
+   {
+    "video": "gyo7An-3XrM",
+    "minuti": [
+     "3:45",
+     "4:07"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-175",
+  "slug": "sfondo-duplicato-cresce-sfocato",
+  "nome": "Duplicato di sfondo che cresce e svanisce",
+  "categoria": "forma",
+  "frequenza": 1,
+  "sintesi": "Un duplicato dell'oggetto sullo sfondo, sfocato e al 40% di opacità, scala più in fretta dell'originale e svanisce lasciando una scia.",
+  "capacita": [
+   "scale",
+   "blur",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Duplicato del cuore rinominato 'heart BG', scala aumentata con keyframe e picco a sinistra ripido",
+   "Opacity a 40%",
+   "Gaussian Blur aumentato",
+   "Keyframe di opacity a 0% in corrispondenza della crescita",
+   "Layer tagliato al momento della crescita"
+  ],
+  "valori": {
+   "opacita_heart_bg": 40,
+   "opacita_finale": 0
+  },
+  "fonti": [
+   {
+    "video": "2qYGJ_xTGiQ",
+    "minuti": [
+     "15:38",
+     "16:45"
+    ],
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-176",
+  "slug": "bordo-hover-gradiente-glow",
+  "nome": "Bordo che si accende al passaggio del puntatore",
+  "categoria": "ui",
+  "frequenza": 1,
+  "sintesi": "Un duplicato dello stroke con larghezza 3 e gradiente lineare (chiaro a sinistra, arancio al centro) con glow si accende lungo i lati della cornice quando il cursore passa.",
+  "capacita": [
+   "gradient",
+   "glow",
+   "trim-path"
+  ],
+  "passi_ae": [
+   "Duplicare lo stroke e impostare stroke width 3",
+   "Gradiente lineare sullo stroke: sinistra chiara, centro arancio, destra come il colore iniziale",
+   "Trascinare i punti del gradiente per cambiare la direzione",
+   "Aggiungere glow, con il plugin Deep Glow (alternativa: Glow standard)",
+   "Disattivare la visibilità del livello quando non serve, per risparmiare risorse"
+  ],
+  "valori": {
+   "stroke_width_hover": 3
+  },
+  "fonti": [
+   {
+    "video": "-vOouetMTno",
+    "minuti": [
+     "3:51",
+     "4:56"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

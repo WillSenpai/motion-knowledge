@@ -1,0 +1,33 @@
+{
+  "compId": "camera-shake-wiggle-poi--visibile",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.996612
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.996533
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.996974
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.997209
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.997365
+    }
+  ],
+  "creato": "2026-11-20T19:45:07.446Z",
+  "ssimMinimo": 0.996533
+}

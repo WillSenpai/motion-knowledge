@@ -1,0 +1,129 @@
+[
+ {
+  "slug": "rack-focus-profondita-di-campo",
+  "frequenza": 12,
+  "manca": [
+   "depth-of-field"
+  ]
+ },
+ {
+  "slug": "tunnel-3d",
+  "frequenza": 4,
+  "manca": [
+   "repeater"
+  ]
+ },
+ {
+  "slug": "spotlight-drammatico",
+  "frequenza": 4,
+  "manca": [
+   "light"
+  ]
+ },
+ {
+  "slug": "fill-color-change",
+  "frequenza": 4,
+  "manca": [
+   "text-swap"
+  ]
+ },
+ {
+  "slug": "rotoscope-text-behind-subject",
+  "frequenza": 4,
+  "manca": [
+   "footage"
+  ]
+ },
+ {
+  "slug": "apertura-dof-animata",
+  "frequenza": 3,
+  "manca": [
+   "depth-of-field"
+  ]
+ },
+ {
+  "slug": "echo-scia-copie",
+  "frequenza": 3,
+  "manca": [
+   "repeater"
+  ]
+ },
+ {
+  "slug": "screen-blend-light-overlay-transition",
+  "frequenza": 3,
+  "manca": [
+   "footage"
+  ]
+ },
+ {
+  "slug": "spot-colorati-contrasto",
+  "frequenza": 2,
+  "manca": [
+   "light"
+  ]
+ },
+ {
+  "slug": "text-swap-crossfade",
+  "frequenza": 2,
+  "manca": [
+   "text-swap"
+  ]
+ },
+ {
+  "slug": "chart-line-growth-mask",
+  "frequenza": 2,
+  "manca": [
+   "chart"
+  ]
+ },
+ {
+  "slug": "bar-chart-repeater",
+  "frequenza": 2,
+  "manca": [
+   "chart",
+   "repeater"
+  ]
+ },
+ {
+  "slug": "carosello-cilindrico-polaroid",
+  "frequenza": 1,
+  "manca": [
+   "depth-of-field"
+  ]
+ },
+ {
+  "slug": "linee-sfondo-repeater",
+  "frequenza": 1,
+  "manca": [
+   "repeater"
+  ]
+ },
+ {
+  "slug": "hypnotic-repeater-ellipses",
+  "frequenza": 1,
+  "manca": [
+   "repeater"
+  ]
+ },
+ {
+  "slug": "repeater-road-lines",
+  "frequenza": 1,
+  "manca": [
+   "repeater"
+  ]
+ },
+ {
+  "slug": "tape-strip-motion-tile",
+  "frequenza": 1,
+  "manca": [
+   "repeater"
+  ]
+ },
+ {
+  "slug": "scrolling-text-banner",
+  "frequenza": 1,
+  "manca": [
+   "repeater"
+  ]
+ }
+]

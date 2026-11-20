@@ -1,0 +1,260 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-032",
+ "slug": "lampeggio-esposizione-wiggle",
+ "name": "Lampeggio Esposizione Wiggle",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Flicker di luce a intervalli irregolari: un'espressione wiggle(frequenza, ampiezza) sull'Exposure di un adjustment layer (wiggle(12, 0.5), frequenza prima, ampiezza poi) fa oscillare la luminosità della scena sopra e sotto il valore di base. Resa con un velo che schiarisce a sinistra e scurisce a destra, il cui gradiente (larghissimo) scorre con un wiggle: nel quadro la trasparenza oscilla in modo uniforme.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "wiggle": "[spostamento del gradiente px, 0, oscillazioni al secondo, 0]"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "FLICKER",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "frequenza": {
+   "type": "number",
+   "default": 12,
+   "label": "Frequenza del wiggle (oscillazioni al secondo; Bart 5-12)",
+   "min": 0.5,
+   "max": 30,
+   "step": 0.5
+  },
+  "ampiezza": {
+   "type": "number",
+   "default": 0.4,
+   "label": "Ampiezza del wiggle in EV (Bart 0,2-0,5)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#4a2a14",
+   "label": "Scena: colore in alto"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#140c07",
+   "label": "Scena: colore in basso"
+  },
+  "coloreAccento": {
+   "type": "color",
+   "default": "#ff8a3d",
+   "label": "Colore della barra"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "overflow": "hidden"
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "60px"
+   }
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreA} 0%, {coloreB} 100%)"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "barra",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "width": "560px",
+    "height": "16px",
+    "borderRadius": "8px",
+    "background": {
+     "param": "coloreAccento"
+    }
+   }
+  },
+  {
+   "id": "esposizione",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "-49460px",
+    "top": "0px",
+    "width": "100000px",
+    "height": "100%",
+    "backgroundImage": "linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0) 50%, #000000 100%)"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "esposizione",
+   "property": "wiggle",
+   "seed": 3,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": 32500
+      },
+      0,
+      {
+       "param": "frequenza"
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": 32500
+      },
+      0,
+      {
+       "param": "frequenza"
+      },
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena già in flicker (effetto continuo).",
+  "final": "Il flicker continua: nessuna entrata né uscita."
+ },
+ "constraints": [
+  "Exposure non esiste come filtro animabile: il velo è un gradiente bianco-trasparente-nero largo 100000 px, centrato sul quadro; spostarlo di d px lascia sul quadro bianco (a destra) o nero (a sinistra) di opacità d / 50000. Il wiggle sposta quindi la luminosità sopra e sotto il valore neutro, come wiggle su Exposure di base 0.",
+  "La conversione EV → opacità è approssimata: spostamento = ampiezza × 32500 px (= opacità massima ≈ 0,65 × ampiezza, vicino a 1 - 2^-EV per EV piccoli). Sul quadro largo 1080 px il gradiente varia di circa ±1% da lato a lato.",
+  "Rumore deterministico (seme fisso 3), identico nei due motori. In HyperFrames usa il campionatore.",
+  "Valori di Bart: wiggle(5-12, 0.2-0.5), tipico (10, 0.3), poi (12, 0.4) per un flicker più veloce; Exposure base 0 o -4,5 (non modellato: la scena resta alla sua luminosità). Colori della scena e durata sono valori stimati.",
+  "Non espresso: la vignette citata come adjustment layer separato e l'Exposure del singolo layer di testo.",
+  "sfondoScena ha zIndex -1; il velo «esposizione» è assoluto sopra la scena e il frame ha overflow hidden."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "esposizione",
+    "property": "wiggle",
+    "equals": [
+     13000,
+     0,
+     12,
+     0
+    ],
+    "when": {
+     "ampiezza": 0.4,
+     "frequenza": 12
+    }
+   },
+   {
+    "frame": "end",
+    "element": "esposizione",
+    "property": "wiggle",
+    "equals": [
+     13000,
+     0,
+     12,
+     0
+    ],
+    "when": {
+     "ampiezza": 0.4,
+     "frequenza": 12
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "contenuto-track-matte-frame--cerchio",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.99994
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.997757
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.997551
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.997489
+    }
+  ],
+  "creato": "2026-11-20T20:00:51.958Z",
+  "ssimMinimo": 0.997489
+}

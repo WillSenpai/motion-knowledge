@@ -1,0 +1,390 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-021",
+ "slug": "shake-verticale-preset",
+ "name": "Shake verticale (preset)",
+ "category": "camera",
+ "version": "1.0.0",
+ "description": "Raffica di shake verticale che scuote la scena all'inizio e poi si ferma, come i preset shake (Motion Essence, VHD) incollati su un adjustment layer: l'ampiezza decade a zero mentre la scala del fondo, aumentata per coprire i bordi, torna a 1. Il logo ha la sua scala (75).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "wiggle": "[ampiezza X px, ampiezza Y px, oscillazioni al secondo, rollio °]"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LOGO",
+   "label": "Testo del logo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 24,
+   "min": 8,
+   "max": 300,
+   "label": "Durata (fotogrammi)"
+  },
+  "ampiezza": {
+   "type": "number",
+   "default": 60,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Ampiezza verticale iniziale (px)"
+  },
+  "ampiezzaX": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Ampiezza orizzontale iniziale (px, 0 = solo verticale)"
+  },
+  "frequenza": {
+   "type": "number",
+   "default": 9,
+   "min": 1,
+   "max": 30,
+   "step": 0.5,
+   "label": "Frequenza (oscillazioni al secondo)"
+  },
+  "rollio": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 6,
+   "step": 0.1,
+   "unit": "deg",
+   "label": "Rollio (°, 0 = nessuno)"
+  },
+  "quotaRaffica": {
+   "type": "number",
+   "default": 0.7,
+   "min": 0.1,
+   "max": 1,
+   "step": 0.05,
+   "label": "Quota della durata in cui lo shake si spegne"
+  },
+  "easingRaffica": {
+   "type": "easing",
+   "default": "power3.out",
+   "suggested": [
+    "power3.out",
+    "expo.out",
+    "power2.out"
+   ],
+   "label": "Easing dello spegnimento dello shake"
+  },
+  "zoomIniziale": {
+   "type": "number",
+   "default": 1.12,
+   "min": 1,
+   "max": 2,
+   "step": 0.01,
+   "label": "Scala iniziale del fondo (deve coprire l'ampiezza: i bordi non devono scoprirsi)"
+  },
+  "easingZoom": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power3.inOut"
+   ],
+   "label": "Easing dello zoom-out"
+  },
+  "scalaLogo": {
+   "type": "number",
+   "default": 75,
+   "min": 20,
+   "max": 200,
+   "step": 1,
+   "unit": "%",
+   "label": "Scala del logo (%)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 230,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione del testo (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "colorScenaAlto": {
+   "type": "color",
+   "default": "#24365e",
+   "label": "Colore della scena (alto)"
+  },
+  "colorScenaBasso": {
+   "type": "color",
+   "default": "#0d1428",
+   "label": "Colore della scena (basso)"
+  },
+  "colorAccento": {
+   "type": "color",
+   "default": "#ff8a3d",
+   "label": "Colore della cornice ai bordi"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo dietro la scena (visibile solo se i bordi si scoprono)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {colorScenaAlto} 0%, {colorScenaBasso} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "cornice",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "boxSizing": "border-box",
+    "border": {
+     "template": "28px solid {colorAccento}"
+    }
+   }
+  },
+  {
+   "id": "logo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "scena",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "zoomIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easingZoom"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena",
+   "property": "wiggle",
+   "seed": 3,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "ampiezzaX"
+      },
+      {
+       "param": "ampiezza"
+      },
+      {
+       "param": "frequenza"
+      },
+      {
+       "param": "rollio"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "quotaRaffica"
+     },
+     "value": [
+      0,
+      0,
+      {
+       "param": "frequenza"
+      },
+      0
+     ],
+     "easing": {
+      "param": "easingRaffica"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "frequenza"
+      },
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "logo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaLogo",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaLogo",
+      "scale": 0.01
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena ingrandita (zoomIniziale), shake verticale alla massima ampiezza.",
+  "final": "Scena a scala 1 e ferma: ampiezza dello shake a zero."
+ },
+ "constraints": [
+  "Un preset di shake non è disponibile: è reso come wiggle deterministico (rumore con seme) verticale con ampiezza che decade a zero (raffica che poi si ferma). Preset 'strong shock': ampiezza 60 px, 9 oscillazioni al secondo, quota 0,7 e zoom 1,12 sono valori stimati.",
+  "La scala del fondo copre i bordi: zoomIniziale - 1 deve essere almeno 2 x ampiezza / 1920 (verticale), altrimenti si scopre lo sfondo.",
+  "Scala del logo 75 (valore del tutorial), costante.",
+  "Non modellati: lo sfasamento di un frame sul rimbalzo tra shake del logo e shake del video (un solo wiggle sull'intera scena), il motion blur direzionale dello shake e il keyframe di scala alternativo con zoom-out sul solo logo.",
+  "Il wiggle è un movimento rigido: tutta la scena (sfondo, cornice, logo) si sposta insieme. In HyperFrames usa il campionatore.",
+  "sfondoScena ha zIndex -1: un elemento position:absolute viene disegnato sopra i fratelli non posizionati (il logo) a prescindere dall'ordine nel documento."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scena",
+    "property": "scale",
+    "equals": 1.12,
+    "when": {
+     "zoomIniziale": 1.12
+    }
+   },
+   {
+    "frame": "end",
+    "element": "scena",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "scena",
+    "property": "wiggle",
+    "equals": [
+     0,
+     60,
+     9,
+     0
+    ],
+    "when": {
+     "ampiezza": 60,
+     "ampiezzaX": 0,
+     "frequenza": 9,
+     "rollio": 0
+    }
+   },
+   {
+    "frame": "end",
+    "element": "scena",
+    "property": "wiggle",
+    "equals": [
+     0,
+     0,
+     9,
+     0
+    ],
+    "when": {
+     "frequenza": 9
+    }
+   },
+   {
+    "frame": 0,
+    "element": "logo",
+    "property": "scale",
+    "equals": 0.75,
+    "when": {
+     "scalaLogo": 75
+    }
+   }
+  ]
+ }
+}

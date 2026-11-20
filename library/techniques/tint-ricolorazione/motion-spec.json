@@ -1,0 +1,313 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-031",
+ "slug": "tint-ricolorazione",
+ "name": "Tint Ricolorazione",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Tint di After Effects (Map White to un colore): la scena (sfondo e testo) viene ricolorata con un solo controllo; l'Amount to Tint passa dal pieno a 0 e rivela il colore originale. Resa con due veli a fusione (color e multiply) dello stesso colore, la cui opacità segue l'Amount.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "TINT",
+   "label": "Parola chiara"
+  },
+  "testo2": {
+   "type": "string",
+   "default": "SHIFT",
+   "label": "Parola scura"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "expo.out"
+   ],
+   "label": "Easing dell'Amount"
+  },
+  "coloreTint": {
+   "type": "color",
+   "default": "#e02424",
+   "label": "Map White to (Bart: rosso, in altri casi verde o giallo)"
+  },
+  "amountIniziale": {
+   "type": "number",
+   "default": 1,
+   "label": "Amount to Tint iniziale (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "amountFinale": {
+   "type": "number",
+   "default": 0,
+   "label": "Amount to Tint finale (0-1; 0 rivela i colori originali)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#2d9cdb",
+   "label": "Scena: colore in alto"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#f2c94c",
+   "label": "Scena: colore in basso"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#10161f",
+   "label": "Colore della parola scura"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 210,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "60px"
+   }
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreA} 0%, {coloreB} 100%)"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "testoScuro",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "testo2"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreScuro"
+    }
+   }
+  },
+  {
+   "id": "tintaColore",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreTint"
+    },
+    "mixBlendMode": "color"
+   }
+  },
+  {
+   "id": "tintaMappa",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreTint"
+    },
+    "mixBlendMode": "multiply"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "tintaColore",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "amountIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "amountFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "tintaMappa",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "amountIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "amountFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena ricolorata con Amount iniziale (pieno): monocroma nel colore scelto.",
+  "final": "Con Amount finale 0 la scena ritrova i colori originali."
+ },
+ "constraints": [
+  "Tint è approssimato da due veli dello stesso colore: «color» (azzera la tinta originale tenendo la luminosità, come il passaggio in bianco e nero di Tint) e «multiply» (il bianco diventa il colore, il nero resta nero). L'opacità di entrambi è l'Amount.",
+  "Non espresso: Map Black to personalizzato (qui il nero resta nero; Bart lo cambia solo per le parole nere), Hue/Saturation e Levels.",
+  "Valori di Bart: Map White to rosso (verde e giallo in altri casi), Amount da pieno a 0% in pochi fotogrammi. Durata, easing, scena dimostrativa e colori sono valori stimati.",
+  "Gli ultimi due elementi sono veli position:absolute sopra il testo, voluti; sfondoScena ha zIndex -1."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "tintaColore",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "amountIniziale": 1
+    }
+   },
+   {
+    "frame": 0,
+    "element": "tintaMappa",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "amountIniziale": 1
+    }
+   },
+   {
+    "frame": "end",
+    "element": "tintaColore",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "amountFinale": 0
+    }
+   },
+   {
+    "frame": "end",
+    "element": "tintaMappa",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "amountFinale": 0
+    }
+   }
+  ]
+ }
+}

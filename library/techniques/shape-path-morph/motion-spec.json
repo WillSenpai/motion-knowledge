@@ -1,0 +1,193 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-020",
+ "slug": "shape-path-morph",
+ "name": "Shape Path Morph",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Una forma si trasforma in un'altra interpolando i vertici del tracciato (cerchio, quadrato, triangolo). In After Effects: il keyframe del Path di una forma viene copiato sull'altra e i vertici si interpolano. I tracciati hanno la stessa struttura (4 curve).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "da": {
+   "type": "enum",
+   "options": [
+    "cerchio",
+    "quadrato",
+    "triangolo"
+   ],
+   "default": "cerchio",
+   "label": "Forma di partenza"
+  },
+  "a": {
+   "type": "enum",
+   "options": [
+    "cerchio",
+    "quadrato",
+    "triangolo"
+   ],
+   "default": "quadrato",
+   "label": "Forma di arrivo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power3.inOut",
+   "suggested": [
+    "power3.inOut",
+    "expo.inOut",
+    "spring(0.8)",
+    "back.out(1.4)"
+   ],
+   "label": "Easing del morph"
+  },
+  "color": {
+   "type": "color",
+   "default": "#d97757",
+   "label": "Colore della forma"
+  },
+  "size": {
+   "type": "number",
+   "default": 640,
+   "min": 40,
+   "max": 1080,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "svg",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 400 400"
+   },
+   "style": {
+    "width": {
+     "param": "size",
+     "unit": "px"
+    },
+    "height": {
+     "param": "size",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "forma",
+   "type": "path",
+   "parent": "svg",
+   "attrs": {
+    "d": {
+     "param": "da",
+     "map": {
+      "cerchio": "M 200 60 C 277 60 340 123 340 200 C 340 277 277 340 200 340 C 123 340 60 277 60 200 C 60 123 123 60 200 60 Z",
+      "quadrato": "M 60 60 C 150 60 250 60 340 60 C 340 150 340 250 340 340 C 250 340 150 340 60 340 C 60 250 60 150 60 60 Z",
+      "triangolo": "M 200 60 C 237 133 303 267 340 340 C 273 340 127 340 60 340 C 97 267 163 133 200 60 C 200 60 200 60 200 60 Z"
+     }
+    },
+    "fill": {
+     "param": "color"
+    },
+    "stroke": "none"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "forma",
+   "property": "d",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "da",
+      "map": {
+       "cerchio": "M 200 60 C 277 60 340 123 340 200 C 340 277 277 340 200 340 C 123 340 60 277 60 200 C 60 123 123 60 200 60 Z",
+       "quadrato": "M 60 60 C 150 60 250 60 340 60 C 340 150 340 250 340 340 C 250 340 150 340 60 340 C 60 250 60 150 60 60 Z",
+       "triangolo": "M 200 60 C 237 133 303 267 340 340 C 273 340 127 340 60 340 C 97 267 163 133 200 60 C 200 60 200 60 200 60 Z"
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "a",
+      "map": {
+       "cerchio": "M 200 60 C 277 60 340 123 340 200 C 340 277 277 340 200 340 C 123 340 60 277 60 200 C 60 123 123 60 200 60 Z",
+       "quadrato": "M 60 60 C 150 60 250 60 340 60 C 340 150 340 250 340 340 C 250 340 150 340 60 340 C 60 250 60 150 60 60 Z",
+       "triangolo": "M 200 60 C 237 133 303 267 340 340 C 273 340 127 340 60 340 C 97 267 163 133 200 60 C 200 60 200 60 200 60 Z"
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Forma di partenza.",
+  "final": "Forma di arrivo."
+ },
+ "constraints": [
+  "I due tracciati devono avere gli stessi comandi e lo stesso numero di punti: si aggiunge una forma aggiungendo un tracciato di 4 curve a FORME.",
+  "Triangolo con un vertice degenere (quarta curva a lunghezza zero) per avere la stessa struttura del cerchio.",
+  "In HyperFrames usa il campionatore (hf-seek): GSAP non interpola i tracciati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "forma",
+    "property": "d",
+    "equals": "M 200 60 C 277 60 340 123 340 200 C 340 277 277 340 200 340 C 123 340 60 277 60 200 C 60 123 123 60 200 60 Z",
+    "when": {
+     "da": "cerchio"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "forma",
+    "property": "d",
+    "equals": "M 60 60 C 150 60 250 60 340 60 C 340 150 340 250 340 340 C 250 340 150 340 60 340 C 60 250 60 150 60 60 Z",
+    "when": {
+     "a": "quadrato"
+    }
+   }
+  ]
+ }
+}

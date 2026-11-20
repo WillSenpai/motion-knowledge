@@ -1,0 +1,33 @@
+{
+  "compId": "shake-verticale-preset--forte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994412
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.994484
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.994392
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.993706
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.992608
+    }
+  ],
+  "creato": "2026-11-20T20:06:57.985Z",
+  "ssimMinimo": 0.992608
+}
