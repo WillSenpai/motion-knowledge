@@ -17,7 +17,11 @@
   },
   {
     "domanda": "transizione con sfocatura di movimento",
-    "atteso": "testo-scorrimento-sfocatura"
+    "atteso": [
+      "testo-scorrimento-sfocatura",
+      "slide-directional-blur"
+    ],
+    "nota": "entrambe corrette: il preset HyperFrames e la sua versione in MotionSpec"
   },
   {
     "domanda": "casella dietro al testo",
@@ -53,5 +57,24 @@
     "domanda": "raggi che esplodono attorno a una parola per darle enfasi",
     "atteso": "testo-burst-pop",
     "parafrasi": true
+  },
+  {
+    "domanda": "bagliore luminoso attorno al testo",
+    "atteso": "text-glow"
+  },
+  {
+    "domanda": "banda di luce che attraversa le lettere",
+    "atteso": "light-sweep-text"
+  },
+  {
+    "domanda": "testo che scorre con sfocatura nella direzione del movimento",
+    "atteso": [
+      "slide-directional-blur",
+      "testo-scorrimento-sfocatura"
+    ]
+  },
+  {
+    "domanda": "rettangolo arrotondato che si allarga",
+    "atteso": "rounded-rect-expand"
   }
 ]

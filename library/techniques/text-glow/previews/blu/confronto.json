@@ -1,0 +1,33 @@
+{
+  "compId": "text-glow--blu",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998992
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.998528
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.997878
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.997661
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.997421
+    }
+  ],
+  "creato": "2026-11-20T19:07:29.240Z",
+  "ssimMinimo": 0.997421
+}

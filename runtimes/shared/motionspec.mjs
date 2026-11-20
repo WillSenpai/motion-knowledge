@@ -36,9 +36,13 @@ export function risolviParametri(spec, override = {}) {
 /** Risolve un valore: numero, array, {param, scale?, direction?, unit?, map?} o stringa. */
 export function risolviValore(v, P) {
   if (Array.isArray(v)) return v.map((x) => risolviValore(x, P)); // es. [0, {"param": "ampiezza"}, 2]
+  if (v && typeof v === 'object' && typeof v.template === 'string') {
+    // {template: "linear-gradient(90deg, {a} 0%, {b} 50%)"}: ogni {nome} diventa il valore del parametro; {nome|px} aggiunge l'unità
+    return v.template.replace(/\{(\w+)(?:\|(\w+))?\}/g, (_, nome, unita) => `${P[nome]}${unita || ''}`);
+  }
   if (!isRef(v)) return v;
   let x = P[v.param];
-  if (v.map) return v.map[x]; // es. {"param": "forma", "map": {"cerchio": "M…", "spunta": "M…"}}
+  if (v.map) return risolviValore(v.map[x], P); // i valori della mappa possono contenere altri riferimenti. es. {"param": "forma", "map": {"cerchio": "M…", "spunta": "M…"}}
   if (v.scale !== undefined) x = x * v.scale;
   if (v.direction) { const d = DIREZIONI[P[v.direction]] || [0, 0]; return [d[0] * x, d[1] * x]; }
   if (v.unit) return `${x}${v.unit}`;
@@ -99,7 +103,7 @@ export function risolviSpec(spec, override = {}) {
       fn = fnRev;
     }
     const keyframes = kf.map((k, i) => ({frame: Math.round(k.t * (durataFiglio - 1)), valore: k.valore, easing: fn[i], nomeEasing: k.nomeEasing}));
-    tracce.push({elemento: tr.element, proprieta: tr.property, unita: tr.unit || '', stagger, figli: n, keyframes, seme: tr.seed ?? 1, coloreOmbra: tr.shadowColor ? risolviValore(tr.shadowColor, P) : null});
+    tracce.push({elemento: tr.element, proprieta: tr.property, unita: tr.unit || '', stagger, figli: n, keyframes, seme: tr.seed ?? 1, formato: {decimals: tr.decimals, prefix: tr.prefix, suffix: tr.suffix}, coloreOmbra: tr.shadowColor ? risolviValore(tr.shadowColor, P) : null});
   }
   // posterizeFps: il movimento avanza a scatti (es. 12 fps in una composizione a 30), come Posterize Time di After Effects
   const posterize = spec.posterizeFps !== undefined ? Number(risolviValore(spec.posterizeFps, P)) || 0 : 0;
@@ -135,7 +139,7 @@ export function rumore(seme, x) {
 }
 
 /** Proprietà che GSAP non sa interpolare come tween: in HyperFrames richiedono il campionatore (hf-seek). */
-export const PROPRIETA_CAMPIONATE = ['wiggle', 'd'];
+export const PROPRIETA_CAMPIONATE = ['wiggle', 'd', 'chars', 'counter', 'stdDeviation', 'displaceScale', 'baseFrequency', 'seed'];
 export function richiedeCampionatore(spec, posterize = spec.posterizeFps ? 1 : 0) {
   if (posterize) return true;
   if (spec.tracks.some((t) => PROPRIETA_CAMPIONATE.includes(t.property))) return true;
@@ -166,7 +170,7 @@ export function statoElemento(risolta, idElemento, f, i = 0) {
   if (risolta.posterize) { const passo = risolta.fps / risolta.posterize; f = Math.floor(f / passo + 1e-9) * passo; }
   const s = {};
   for (const tr of risolta.tracce) if (tr.elemento === idElemento) {
-    s[tr.proprieta] = {valore: campiona(tr, f, i), unita: tr.unita, coloreOmbra: tr.coloreOmbra};
+    s[tr.proprieta] = {valore: campiona(tr, f, i), unita: tr.unita, coloreOmbra: tr.coloreOmbra, formato: tr.formato};
     if (tr.proprieta === 'wiggle') {
       // [ampiezzaX px, ampiezzaY px, frequenza Hz, ampiezza rotazione °]: come il Wiggly Selector di After Effects,
       // offset di rumore diverso per ogni figlio (seme + i)
@@ -197,6 +201,11 @@ export function statoInCss(s) {
   if (filtri.length) css.filter = filtri.join(' ');
   if (s.trim) Object.assign(css, trimInCss(s.trim.valore));
   if (s.clip) css.clipPath = clipInCss(s.clip.valore);
+  if (s.clipCircle) { const [r, cx, cy] = s.clipCircle.valore; css.clipPath = `circle(${r}% at ${cx}% ${cy}%)`; }
+  if (s.width) css.width = `${s.width.valore}px`;
+  if (s.height) css.height = `${s.height.valore}px`;
+  if (s.radius) css.borderRadius = `${s.radius.valore}px`;
+  if (s.bgPos) css.backgroundPosition = `${s.bgPos.valore[0]}% ${s.bgPos.valore[1]}%`;
   if (s.color) css.color = s.color.valore;
   if (s.background) css.backgroundColor = s.background.valore;
   return css;
@@ -221,6 +230,35 @@ export function ombraInCss([x, y, r, a], colore = '#000000') {
   return `drop-shadow(${x}px ${y}px ${r}px rgba(${cr}, ${cg}, ${cb}, ${+a.toFixed(4)}))`;
 }
 
+/**
+ * Filtri SVG animabili (elemento di tipo `filter`, attrs.tipo): primitive identiche nei due motori.
+ * Tracce sul filtro: stdDeviation [x, y] (sfocatura direzionale), displaceScale, baseFrequency, seed.
+ * Un altro elemento lo usa con style.filter = "url(#<id del filtro>)".
+ */
+export function primitiveFiltro(tipo, v = {}) {
+  const sd = v.stdDeviation ?? [0, 0], bf = v.baseFrequency ?? 0.02, seme = Math.floor(v.seed ?? 1), sc = v.displaceScale ?? 0;
+  switch (tipo) {
+    case 'directional-blur': return [['feGaussianBlur', {in: 'SourceGraphic', stdDeviation: `${sd[0]} ${sd[1]}`, edgeMode: 'none'}]];
+    case 'displace': return [['feTurbulence', {type: 'fractalNoise', baseFrequency: bf, numOctaves: 2, seed: seme, result: 'rumore'}],
+      ['feDisplacementMap', {in: 'SourceGraphic', in2: 'rumore', scale: sc, xChannelSelector: 'R', yChannelSelector: 'G'}]];
+    case 'grain': return [['feTurbulence', {type: 'fractalNoise', baseFrequency: bf, numOctaves: 1, seed: seme, stitchTiles: 'stitch', result: 'rumore'}],
+      ['feColorMatrix', {in: 'rumore', type: 'saturate', values: 0}]];
+    default: throw new Error(`filtro sconosciuto: ${tipo}`);
+  }
+}
+/** Valori correnti delle tracce di un filtro al fotogramma f. */
+export function statoFiltro(R, id, f) {
+  const s = statoElemento(R, id, f), v = {};
+  for (const k of ['stdDeviation', 'displaceScale', 'baseFrequency', 'seed']) if (s[k]) v[k] = s[k].valore;
+  return v;
+}
+/** Testo visibile per chars (macchina da scrivere) e counter (contatore numerico). */
+export function testoCampionato(el, s, tr = {}) {
+  if (s.counter) { const d = tr.decimals ?? 0; return `${tr.prefix ?? ''}${Number(s.counter.valore).toFixed(d)}${tr.suffix ?? ''}`; }
+  if (s.chars) return [...(el.testo || '')].slice(0, Math.round(s.chars.valore)).join('');
+  return el.testo;
+}
+
 /** Stile di base per tipo di elemento (identico nei due motori). */
 export function stileBase(el) {
   const base = {
@@ -229,6 +267,9 @@ export function stileBase(el) {
     text: {display: 'inline-block', whiteSpace: 'pre', lineHeight: 1.1},
     'text-split': {display: 'inline-block', whiteSpace: 'pre', lineHeight: 1.1},
     shape: {display: 'block', flexShrink: 0},
+    // gruppo = Null di After Effects: contenitore a tutto quadro, i figli ereditano trasformazioni e prospettiva 3D
+    group: {position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', transformStyle: 'preserve-3d'},
+    grain: {position: 'absolute', inset: 0, pointerEvents: 'none'},
     svg: {display: 'block', overflow: 'visible', flexShrink: 0},
     path: {},
   }[el.type] || {};

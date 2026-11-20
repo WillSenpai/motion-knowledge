@@ -1,0 +1,100 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 36 video (voce di catalogo «glow-testo-forme»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "glow-testo-forme",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 36
+ },
+ "video": [
+  {
+   "id": "4BqeKvrP-N8",
+   "titolo": "Boost Your Edits with This Must-Have Effect (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=4BqeKvrP-N8&t=360s",
+   "minuti": [
+    "6:00",
+    "6:21"
+   ]
+  },
+  {
+   "id": "5nX_ru8QBqA",
+   "titolo": "Animation That Works for You Forever | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=5nX_ru8QBqA&t=506s",
+   "minuti": [
+    "8:26",
+    "8:48"
+   ]
+  },
+  {
+   "id": "63GQXtRq3f4",
+   "titolo": "My Secret Editing Sauce | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=63GQXtRq3f4&t=454s",
+   "minuti": [
+    "7:34",
+    "7:55"
+   ]
+  },
+  {
+   "id": "7AlUAz5cuBE",
+   "titolo": "How to create 3D Timeline Effect (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=7AlUAz5cuBE&t=195s",
+   "minuti": [
+    "3:15",
+    "3:55"
+   ]
+  },
+  {
+   "id": "BcqgBZDSzKQ",
+   "titolo": "Use these Effects to create Banger Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BcqgBZDSzKQ&t=793s",
+   "minuti": [
+    "13:13",
+    "13:39"
+   ]
+  },
+  {
+   "id": "DzSmyKPqCa0",
+   "titolo": "Learn Movement and Transitions for 3D Scenes (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DzSmyKPqCa0&t=158s",
+   "minuti": [
+    "2:38",
+    "3:24"
+   ]
+  }
+ ],
+ "principio": "Alone luminoso attorno a testo, linee, forme o logo (Deep Glow a pagamento o Glow standard): raggio ampio (1500-2000) ed esposizione bassa (0.1-0.6) per un bagliore discreto che separa dallo sfondo. Un valore troppo forte cancella il contenuto; con blend Add il glow somma luce senza coprire. Resa web con drop-shadow o blur additivo.",
+ "passi_ae": [
+  "Aggiungere Deep Glow al layer dell'onda",
+  "Deep Glow sul layer bar loading",
+  "Light sweep spostato a destra e larghezza ridotta",
+  "Glow applicato al livello del soggetto (balance)",
+  "Intensità regolabile dai parametri dell'effetto",
+  "Deep Glow sul tunnel e aumentare il radius",
+  "Glow sulle timeline, copia e incolla su altri tre layer",
+  "Tornare indietro e ridurre glow intensity perché troppo intenso",
+  "Applicare Deep Glow al livello della ricerca o dell'intro",
+  "Impostare Radius a 2000 e Exposure a 0.2"
+ ],
+ "keywords": [
+  "alone",
+  "aureola",
+  "bagliore",
+  "forme",
+  "glow",
+  "logo",
+  "luce",
+  "luminoso",
+  "neon",
+  "splendore",
+  "testo"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "foglio blu: alone che cresce; colore dei pixel dell'alone uguale nei due motori (33,45,59 contro 34,44,59)",
+ "problemi": [
+  "Plugin a pagamento (Deep Glow) approssimato con drop-shadow: l'aspetto è simile ma non identico a quello del plugin."
+ ]
+}

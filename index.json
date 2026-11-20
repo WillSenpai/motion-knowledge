@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-20T01:54:32.298Z",
+  "generato": "2026-11-20T19:15:03.922Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -31,7 +31,7 @@
         "ui-animation"
       ],
       "note": "techniques/card-flip-3d.md",
-      "updated": "2026-11-19",
+      "updated": "2026-11-20",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -142,6 +142,67 @@
       }
     },
     {
+      "id": "motion-008",
+      "slug": "light-sweep-text",
+      "name": "Light Sweep Text",
+      "type": "technique",
+      "category": "effetto",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "attraversa",
+        "banda",
+        "brillantezza",
+        "lettere",
+        "light",
+        "logo",
+        "luce",
+        "luminosa",
+        "passaggio",
+        "riflesso",
+        "scintillio",
+        "sweep",
+        "testo",
+        "text"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "effetto"
+      ],
+      "note": "techniques/light-sweep-text.md",
+      "updated": "2026-11-20",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/light-sweep-text/previews/default/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/light-sweep-text/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "light-sweep-text"
+          ]
+        },
+        "hyperframes": "library/techniques/light-sweep-text/hyperframes",
+        "test": [],
+        "anteprime": [
+          "library/techniques/light-sweep-text/previews/default/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-001",
       "slug": "masked-text-reveal",
       "name": "Masked Text Reveal",
@@ -225,6 +286,76 @@
       }
     },
     {
+      "id": "motion-011",
+      "slug": "rounded-rect-expand",
+      "name": "Rounded Rect Expand",
+      "type": "technique",
+      "category": "forma",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "allarga",
+        "allargare",
+        "angoli",
+        "arrotondato",
+        "che",
+        "con",
+        "cornice",
+        "cresce",
+        "espande",
+        "espansione",
+        "expand",
+        "pannello",
+        "rect",
+        "rettangolo",
+        "riquadro",
+        "rounded",
+        "scatola",
+        "size"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "forma"
+      ],
+      "note": "techniques/rounded-rect-expand.md",
+      "updated": "2026-11-20",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/rounded-rect-expand/previews/default/confronto.json",
+          "library/techniques/rounded-rect-expand/previews/pillola/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/rounded-rect-expand/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "rounded-rect-expand",
+            "rounded-rect-expand--pillola"
+          ]
+        },
+        "hyperframes": "library/techniques/rounded-rect-expand/hyperframes",
+        "test": [
+          "library/techniques/rounded-rect-expand/tests/pillola.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/rounded-rect-expand/previews/default/foglio.jpg",
+          "library/techniques/rounded-rect-expand/previews/pillola/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-004",
       "slug": "shape-pop",
       "name": "Shape Pop",
@@ -298,6 +429,86 @@
           "library/techniques/shape-pop/previews/default/foglio.jpg",
           "library/techniques/shape-pop/previews/pillola/foglio.jpg",
           "library/techniques/shape-pop/previews/uscita/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-010",
+      "slug": "slide-directional-blur",
+      "name": "Slide Directional Blur",
+      "type": "technique",
+      "category": "transizione",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "con",
+        "direzionale",
+        "direzione",
+        "eased",
+        "easing",
+        "entrance",
+        "entrata",
+        "ingresso",
+        "motion blur",
+        "movimento",
+        "picco",
+        "scorre",
+        "scorrimento",
+        "sfocatura",
+        "slide",
+        "testo",
+        "directional",
+        "blur"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "transizione"
+      ],
+      "note": "techniques/slide-directional-blur.md",
+      "updated": "2026-11-20",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "testo-scorrimento-sfocatura"
+        ],
+        "ALTERNATIVE_TO": [
+          "testo-scorrimento-sfocatura"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/slide-directional-blur/previews/basso/confronto.json",
+          "library/techniques/slide-directional-blur/previews/default/confronto.json",
+          "library/techniques/slide-directional-blur/previews/sinistra/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/slide-directional-blur/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "slide-directional-blur",
+            "slide-directional-blur--basso",
+            "slide-directional-blur--sinistra"
+          ]
+        },
+        "hyperframes": "library/techniques/slide-directional-blur/hyperframes",
+        "test": [
+          "library/techniques/slide-directional-blur/tests/basso.params.json",
+          "library/techniques/slide-directional-blur/tests/sinistra.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/slide-directional-blur/previews/basso/foglio.jpg",
+          "library/techniques/slide-directional-blur/previews/default/foglio.jpg",
+          "library/techniques/slide-directional-blur/previews/sinistra/foglio.jpg"
         ]
       }
     },
@@ -491,6 +702,70 @@
       }
     },
     {
+      "id": "motion-009",
+      "slug": "text-glow",
+      "name": "Text Glow",
+      "type": "technique",
+      "category": "effetto",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "alone",
+        "aureola",
+        "bagliore",
+        "forme",
+        "glow",
+        "logo",
+        "luce",
+        "luminoso",
+        "neon",
+        "splendore",
+        "testo",
+        "text"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "effetto"
+      ],
+      "note": "techniques/text-glow.md",
+      "updated": "2026-11-20",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/text-glow/previews/blu/confronto.json",
+          "library/techniques/text-glow/previews/default/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/text-glow/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "text-glow",
+            "text-glow--blu"
+          ]
+        },
+        "hyperframes": "library/techniques/text-glow/hyperframes",
+        "test": [
+          "library/techniques/text-glow/tests/blu.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/text-glow/previews/blu/foglio.jpg",
+          "library/techniques/text-glow/previews/default/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-003",
       "slug": "trim-path-draw",
       "name": "Trim Path Draw",
@@ -603,7 +878,7 @@
         "kinetic-typography"
       ],
       "note": "techniques/wiggly-letters.md",
-      "updated": "2026-11-19",
+      "updated": "2026-11-20",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -672,7 +947,7 @@
         "transition"
       ],
       "note": "techniques/wipe-color-reveal.md",
-      "updated": "2026-11-19",
+      "updated": "2026-11-20",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -1836,6 +2111,31 @@
       "a": "library/techniques/character-stagger/previews/uscita/confronto.json"
     },
     {
+      "da": "light-sweep-text",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "light-sweep-text",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "light-sweep-text",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "light-sweep-text",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "light-sweep-text",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/light-sweep-text/previews/default/confronto.json"
+    },
+    {
       "da": "masked-text-reveal",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -1901,6 +2201,36 @@
       "a": "library/techniques/masked-text-reveal/previews/variante/confronto.json"
     },
     {
+      "da": "rounded-rect-expand",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "rounded-rect-expand",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "rounded-rect-expand",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "rounded-rect-expand",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "rounded-rect-expand",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/rounded-rect-expand/previews/default/confronto.json"
+    },
+    {
+      "da": "rounded-rect-expand",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/rounded-rect-expand/previews/pillola/confronto.json"
+    },
+    {
       "da": "shape-pop",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -1946,6 +2276,51 @@
       "a": "library/techniques/shape-pop/previews/uscita/confronto.json"
     },
     {
+      "da": "slide-directional-blur",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "slide-directional-blur",
+      "tipo": "RELATED_TO",
+      "a": "testo-scorrimento-sfocatura"
+    },
+    {
+      "da": "slide-directional-blur",
+      "tipo": "ALTERNATIVE_TO",
+      "a": "testo-scorrimento-sfocatura"
+    },
+    {
+      "da": "slide-directional-blur",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "slide-directional-blur",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "slide-directional-blur",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "slide-directional-blur",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/slide-directional-blur/previews/basso/confronto.json"
+    },
+    {
+      "da": "slide-directional-blur",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/slide-directional-blur/previews/default/confronto.json"
+    },
+    {
+      "da": "slide-directional-blur",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/slide-directional-blur/previews/sinistra/confronto.json"
+    },
+    {
       "da": "smaterializzazione-logo-3d",
       "tipo": "IMPLEMENTED_IN",
       "a": "hyperframes"
@@ -1969,6 +2344,36 @@
       "da": "testo-scorrimento-sfocatura",
       "tipo": "IMPLEMENTED_IN",
       "a": "hyperframes"
+    },
+    {
+      "da": "text-glow",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "text-glow",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "text-glow",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "text-glow",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "text-glow",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/text-glow/previews/blu/confronto.json"
+    },
+    {
+      "da": "text-glow",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/text-glow/previews/default/confronto.json"
     },
     {
       "da": "trim-path-draw",

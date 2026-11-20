@@ -1,0 +1,295 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-010",
+ "slug": "slide-directional-blur",
+ "name": "Slide Directional Blur",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Un elemento entra scorrendo da un lato con partenza di colpo e frenata morbida (picco di velocità iniziale). Durante il moto è sfocato solo nella direzione dello scorrimento, come un motion blur. Entrata tipica di loghi, testi e notifiche nei tutorial di Bart_VFX.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SLIDE",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 20,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "direzione": {
+   "type": "enum",
+   "options": [
+    "sinistra",
+    "destra",
+    "alto",
+    "basso"
+   ],
+   "default": "destra",
+   "label": "Da dove entra"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 700,
+   "min": 50,
+   "max": 2000,
+   "step": 10,
+   "unit": "px",
+   "label": "Distanza (px)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "cubic-bezier(0.16, 1, 0.3, 1)"
+   ],
+   "label": "Easing (picco di velocità all'inizio)"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 60,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "label": "Sfocatura iniziale nella direzione del moto (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "directional-blur"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "filter": "url(#fx)"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "testo",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "sinistra": [
+        {
+         "param": "distanza",
+         "scale": -1
+        },
+        0
+       ],
+       "destra": [
+        {
+         "param": "distanza"
+        },
+        0
+       ],
+       "alto": [
+        0,
+        {
+         "param": "distanza",
+         "scale": -1
+        }
+       ],
+       "basso": [
+        0,
+        {
+         "param": "distanza"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "stdDeviation",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "sinistra": [
+        {
+         "param": "sfocatura"
+        },
+        0
+       ],
+       "destra": [
+        {
+         "param": "sfocatura"
+        },
+        0
+       ],
+       "alto": [
+        0,
+        {
+         "param": "sfocatura"
+        }
+       ],
+       "basso": [
+        0,
+        {
+         "param": "sfocatura"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.2,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo fuori campo, sfocato nella direzione del moto, invisibile.",
+  "final": "Testo a riposo, nitido."
+ },
+ "constraints": [
+  "La sfocatura è un filtro SVG (feGaussianBlur con deviazione diversa su X e Y), identico nei due motori. In HyperFrames usa il campionatore."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "stdDeviation",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "stdDeviation",
+    "equals": [
+     60,
+     0
+    ],
+    "when": {
+     "direzione": "destra"
+    }
+   }
+  ]
+ }
+}

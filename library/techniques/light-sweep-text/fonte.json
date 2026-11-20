@@ -1,0 +1,102 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 12 video (voce di catalogo «light-sweep-testo-logo»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "light-sweep-testo-logo",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 12
+ },
+ "video": [
+  {
+   "id": "4BqeKvrP-N8",
+   "titolo": "Boost Your Edits with This Must-Have Effect (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=4BqeKvrP-N8&t=254s",
+   "minuti": [
+    "4:14",
+    "5:19"
+   ]
+  },
+  {
+   "id": "7uu3rbpD2vM",
+   "titolo": "Creating 3D Scene from Scratch (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=7uu3rbpD2vM&t=323s",
+   "minuti": [
+    "5:23",
+    "5:46"
+   ]
+  },
+  {
+   "id": "ACz18GHdbjI",
+   "titolo": "Documentary Editing + 3D is Insane! | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ACz18GHdbjI&t=1150s",
+   "minuti": [
+    "19:10",
+    "19:52"
+   ]
+  },
+  {
+   "id": "DTKFn7jA6_4",
+   "titolo": "Your Edits Look Cheap? Let's fix it (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DTKFn7jA6_4&t=64s",
+   "minuti": [
+    "1:04",
+    "2:08"
+   ]
+  },
+  {
+   "id": "AKuqqPuciy0",
+   "titolo": "How To Edit Perfect Visual Hooks for Instagram in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=AKuqqPuciy0&t=216s",
+   "minuti": [
+    "3:36",
+    "4:20"
+   ]
+  },
+  {
+   "id": "OGGCp4Q6S6Q",
+   "titolo": "I made a FAKE APPLE AD for Severance and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=OGGCp4Q6S6Q&t=529s",
+   "minuti": [
+    "8:49",
+    "10:12"
+   ]
+  }
+ ],
+ "principio": "Una banda di luce morbida (CC Light Sweep o Shine Shimmer) attraversa lettere o logo con forma Smooth e bordo a zero; con Light Reception su Cutout si illuminano solo le lettere. Il centro viene animato da un lato all'altro, a volte in ping-pong con loopOut, per dare lucentezza.",
+ "passi_ae": [
+  "Precomp del logo",
+  "CC Light Sweep con il centro al centro del logo",
+  "Aumentare Width",
+  "Edge Thickness a 2",
+  "Aumentare il radius del Glow o del Deep Glow",
+  "Exposure a 0.3",
+  "Grow Bounds sopra per eliminare le linee prima e dopo",
+  "Keyframe di exposure con U, portato a 0 nel momento della rottura",
+  "Applicare CC Light Sweep al livello di testo 3D",
+  "Impostare Light Reception su Cut Out"
+ ],
+ "keywords": [
+  "attraversa",
+  "banda",
+  "brillantezza",
+  "lettere",
+  "light",
+  "logo",
+  "luce",
+  "luminosa",
+  "passaggio",
+  "riflesso",
+  "scintillio",
+  "sweep",
+  "testo"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "fogli default: la banda attraversa le lettere da sinistra a destra, identica nei due motori",
+ "problemi": [
+  "Banda singola: il ping-pong con loopOut va fatto con due segmenti in una ricetta."
+ ]
+}

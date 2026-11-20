@@ -1,0 +1,204 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-009",
+ "slug": "text-glow",
+ "name": "Text Glow",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Alone luminoso attorno al testo che cresce da 0: raggio ampio ed esposizione bassa per un bagliore discreto che stacca il testo dallo sfondo (Glow o Deep Glow di After Effects). Con un valore troppo forte il testo sparisce, per questo l'intensità è limitata.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "GLOW",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.out",
+   "suggested": [
+    "power2.out",
+    "expo.out",
+    "sine.inOut"
+   ],
+   "label": "Easing della crescita"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 60,
+   "min": 4,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio del bagliore (px)"
+  },
+  "intensita": {
+   "type": "number",
+   "default": 0.7,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità (0-1)"
+  },
+  "coloreGlow": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore del bagliore"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "testo",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreGlow"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggio",
+       "scale": 0.2
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggio"
+      },
+      {
+       "param": "intensita"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo senza alone.",
+  "final": "Testo con alone del colore scelto, raggio e intensità dai parametri."
+ },
+ "constraints": [
+  "drop-shadow con offset 0 = bagliore. I valori restano discreti (Bart: raggio 1500-2000 ed esposizione 0,1-0,6 in Deep Glow, che su un testo da 170 px corrispondono a un raggio di 40-80 px).",
+  "Deep Glow è un plugin a pagamento: l'aspetto è un'approssimazione con strumenti web."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "shadow",
+    "equals": [
+     0,
+     0,
+     12,
+     0
+    ],
+    "when": {
+     "raggio": 60,
+     "intensita": 0.7
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "shadow",
+    "equals": [
+     0,
+     0,
+     60,
+     0.7
+    ],
+    "when": {
+     "raggio": 60,
+     "intensita": 0.7
+    }
+   }
+  ]
+ }
+}

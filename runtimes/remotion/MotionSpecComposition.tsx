@@ -2,7 +2,7 @@
 // Deterministico: dipende solo da useCurrentFrame() e dai parametri (nessun tempo reale, nessun Math.random).
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {risolviSpec, statoElemento, statoInCss, stileBase} from '../shared/motionspec.mjs';
+import {risolviSpec, statoElemento, statoInCss, stileBase, primitiveFiltro, statoFiltro, testoCampionato} from '../shared/motionspec.mjs';
 
 type Spec = any;
 type Risolta = ReturnType<typeof risolviSpec>;
@@ -12,6 +12,17 @@ export const AlberoSpec: React.FC<{R: Risolta; f: number}> = ({R, f}) => {
   const figliDi = (id: string | undefined) => R.elementi.filter((e: any) => e.parent === id);
   const disegna = (el: any): React.ReactNode => {
     const stile = {...stileBase(el)} as React.CSSProperties;
+    if (el.type === 'filter') {
+      // filtro SVG invisibile: gli altri elementi lo usano con style.filter = url(#id)
+      return (
+        <svg key={el.id} width={0} height={0} style={{position: 'absolute'}}>
+          <filter id={el.id} x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
+            {(primitiveFiltro(el.attributi.tipo, {...el.attributi, ...statoFiltro(R, el.id, f)}) as any[]).map(([nome, a]: [string, any], i: number) =>
+              React.createElement(nome, {key: i, ...a}))}
+          </filter>
+        </svg>
+      );
+    }
     if (el.type === 'svg') {
       const {viewBox, ...altri} = el.attributi;
       return (
@@ -33,10 +44,12 @@ export const AlberoSpec: React.FC<{R: Risolta; f: number}> = ({R, f}) => {
         </div>
       );
     }
-    const anim = statoInCss(statoElemento(R, el.id, f));
+    const st = statoElemento(R, el.id, f) as Record<string, any>;
+    const anim = statoInCss(st);
+    const fmt = (st.counter || st.chars)?.formato;
     return (
       <div key={el.id} style={{...stile, ...anim}}>
-        {el.testo}
+        {testoCampionato(el, st, fmt)}
         {figliDi(el.id).map(disegna)}
       </div>
     );

@@ -1,0 +1,110 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 21 video (voce di catalogo «slide-in-eased-entrance»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "slide-in-eased-entrance",
+  "esito": "variante",
+  "rif": "testo-scorrimento-sfocatura",
+  "frequenza": 21
+ },
+ "video": [
+  {
+   "id": "490urb9DaxU",
+   "titolo": "Steal that Viral 3D Editing Technique (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=490urb9DaxU&t=105s",
+   "minuti": [
+    "1:45",
+    "2:31"
+   ]
+  },
+  {
+   "id": "99R13T6YZ4o",
+   "titolo": "Master the Viral IG Effect (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=99R13T6YZ4o&t=68s",
+   "minuti": [
+    "1:08",
+    "1:33"
+   ]
+  },
+  {
+   "id": "AKuqqPuciy0",
+   "titolo": "How To Edit Perfect Visual Hooks for Instagram in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=AKuqqPuciy0&t=153s",
+   "minuti": [
+    "2:33",
+    "3:14"
+   ]
+  },
+  {
+   "id": "DzSmyKPqCa0",
+   "titolo": "Learn Movement and Transitions for 3D Scenes (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DzSmyKPqCa0&t=204s",
+   "minuti": [
+    "3:24",
+    "3:44"
+   ]
+  },
+  {
+   "id": "ERzbAhSttC4",
+   "titolo": "This animation opens Iman Gadzhi�s most popular video (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ERzbAhSttC4&t=491s",
+   "minuti": [
+    "8:11",
+    "8:32"
+   ]
+  },
+  {
+   "id": "F6t0c6EhEUw",
+   "titolo": "You Need This Editing Style in Your Videos (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=F6t0c6EhEUw&t=163s",
+   "minuti": [
+    "2:43",
+    "3:36"
+   ]
+  }
+ ],
+ "principio": "Un elemento (logo, testo, notifica, cornice, foglio) entra scorrendo dal basso o da destra con keyframe di posizione e picco di velocità a sinistra: parte di colpo e frena morbido, in pochi frame (circa 10-25). Spesso accompagnato da fade di opacità da 0, leggera rotazione (da -90 o da pochi gradi a 0) o scala, e da motion blur per ammorbidire l'entrata. Variante del testo a scorrimento con sfocatura direzionale.",
+ "passi_ae": [
+  "Alt+Shift+P sui due fogli per i keyframe di position; posizione chiusa all'inizio e aperta dopo",
+  "Selezionare i keyframe, F9 e picco a sinistra nel graph editor",
+  "Velocizzare il movimento e verificare il tempo con l'animazione finale",
+  "Keyframe di Position sul livello invertito",
+  "Posizione spostata in X, verso destra all'inizio",
+  "Selezionare i due keyframe, tasto destro > Keyframe Assistant > Easy Ease",
+  "Graph Editor: trascinare il secondo keyframe a sinistra per creare un picco a sinistra",
+  "Reset della posizione prima di applicare le varianti",
+  "Alt+Shift+P per keyframe di posizione",
+  "Slide da destra con keyframe all'inizio"
+ ],
+ "keywords": [
+  "con",
+  "direzionale",
+  "direzione",
+  "eased",
+  "easing",
+  "entrance",
+  "entrata",
+  "ingresso",
+  "motion blur",
+  "movimento",
+  "picco",
+  "scorre",
+  "scorrimento",
+  "sfocatura",
+  "slide",
+  "testo"
+ ],
+ "related": [
+  "testo-scorrimento-sfocatura"
+ ],
+ "difficolta": "intermediate",
+ "guardato": "foglio default: sfocatura solo orizzontale che si dissolve, identica nei due motori",
+ "problemi": [
+  "In HyperFrames usa il campionatore (hf-seek): lo stato è ricalcolato a ogni seek."
+ ],
+ "alternative_to": [
+  "testo-scorrimento-sfocatura"
+ ]
+}

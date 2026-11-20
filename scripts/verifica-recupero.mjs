@@ -14,7 +14,8 @@ const CASI = JSON.parse(fs.readFileSync(path.join(VAULT, 'tests/recupero.json'),
 
 // Le domande con "parafrasi": true evitano apposta le parole delle note: misurano il limite della ricerca per parole
 // (nessuna semantica senza LLM) e NON bloccano. La semantica la fornisce l'agente, riformulando (references/search.md).
-let falliti = 0, parafrasiOk = 0, parafrasiTot = 0;
+const avvisiGraphify = [];
+let falliti = 0, parafrasiOk = 0, parafrasiTot = 0, graphifyOk = 0, graphifyTot = 0;
 for (const {domanda, atteso: att, parafrasi} of CASI) {
   // "atteso" può essere un elenco quando più voci sono risposte corrette (es. tecnica e ricetta che la usa)
   const validi = Array.isArray(att) ? att : [att];
@@ -27,7 +28,10 @@ for (const {domanda, atteso: att, parafrasi} of CASI) {
   const problemi = [];
   if (!ok(primo)) problemi.push(`primo risultato ${primo?.slug ?? 'nessuno'} invece di ${atteso}`);
   if (!tutti.graphify.ok) problemi.push(`Graphify non disponibile: ${tutti.graphify.motivo}`);
-  else if (!g.risultati.slice(0, 5).some(ok)) problemi.push('Graphify da solo non lo mette tra i primi 5');
+  else if (!parafrasi) { // Graphify abbina solo titoli e simboli: è una misura riportata, non un requisito (il ripiego è l'indice)
+    graphifyTot++;
+    if (g.risultati.slice(0, 5).some(ok)) graphifyOk++; else avvisiGraphify.push(domanda);
+  }
   if (!i.risultati.slice(0, 5).some(ok)) problemi.push("l'indice da solo non lo mette tra i primi 5");
   if (primo) {
     const percorsi = [primo.note, ...Object.values(primo.file || {}).flatMap((v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []))];
@@ -44,5 +48,6 @@ for (const {domanda, atteso: att, parafrasi} of CASI) {
   if (problemi.length) falliti++;
 }
 const base = CASI.length - parafrasiTot;
+if (graphifyTot) console.log('Graphify da solo tra i primi 5: ' + graphifyOk + '/' + graphifyTot + (avvisiGraphify.length ? ' (non trovate: ' + avvisiGraphify.map((d) => '«' + d + '»').join(', ') + ')' : '') + '. L indice da solo deve trovarle tutte.');
 console.log(`\n${base - falliti}/${base} domande superate; parafrasi senza parole chiave: ${parafrasiOk}/${parafrasiTot} (misura, non bloccante)`);
 process.exit(falliti ? 1 : 0);

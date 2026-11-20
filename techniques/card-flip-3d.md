@@ -22,7 +22,7 @@ replaced_by: []
 keywords: ["carta","card","3d","rotazione","prospettiva","flip","ui","apple","ombra","shadow","profondità"]
 tags: [motion-design, after-effects-inspired, ui-animation]
 generated_by: genera-note
-updated: 2026-11-19
+updated: 2026-11-20
 ---
 # Card Flip 3D
 
@@ -136,4 +136,4 @@ Anteprime: [default](../library/techniques/card-flip-3d/previews/default/foglio.
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-19 | Prima versione |
+| 1.0.0 | 2026-11-20 | Prima versione |

@@ -1,0 +1,33 @@
+{
+  "compId": "slide-directional-blur--sinistra",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999192
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.99927
+    },
+    {
+      "frame": 10,
+      "secondi": 0.3333,
+      "ssim": 0.999503
+    },
+    {
+      "frame": 19,
+      "secondi": 0.6333,
+      "ssim": 0.998953
+    }
+  ],
+  "creato": "2026-11-20T19:08:50.739Z",
+  "ssimMinimo": 0.998953
+}

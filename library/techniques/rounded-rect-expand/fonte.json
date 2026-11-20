@@ -1,0 +1,105 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 15 video (voce di catalogo «rounded-rect-size-expand»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "rounded-rect-size-expand",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 15
+ },
+ "video": [
+  {
+   "id": "-YOQbrIcdKU",
+   "titolo": "Steal that one Animation and Save Hours of Editing | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-YOQbrIcdKU&t=21s",
+   "minuti": [
+    "0:21",
+    "1:28"
+   ]
+  },
+  {
+   "id": "2qYGJ_xTGiQ",
+   "titolo": "Master Viral Apple Motion Graphics in 20 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=2qYGJ_xTGiQ&t=319s",
+   "minuti": [
+    "5:19",
+    "7:40"
+   ]
+  },
+  {
+   "id": "BVfJAGPIvG0",
+   "titolo": "How to Animate IPhone Calendar (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BVfJAGPIvG0&t=110s",
+   "minuti": [
+    "1:50",
+    "2:54"
+   ]
+  },
+  {
+   "id": "DWvQGvRl1lI",
+   "titolo": "Top 1% of Video Editors Use This Method | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DWvQGvRl1lI&t=63s",
+   "minuti": [
+    "1:03",
+    "1:53"
+   ]
+  },
+  {
+   "id": "DZ8wARtYT1A",
+   "titolo": "Your animations don't feel smooth? Watch This. (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DZ8wARtYT1A&t=384s",
+   "minuti": [
+    "6:24",
+    "7:26"
+   ]
+  },
+  {
+   "id": "N4PYgoJudbk",
+   "titolo": "Make your Edits look Premium (Editing Starbucks AD)  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=N4PYgoJudbk&t=351s",
+   "minuti": [
+    "5:51",
+    "6:33"
+   ]
+  }
+ ],
+ "principio": "Un rettangolo arrotondato cambia Size con Constrain Proportions disattivato (prima X, poi Y) e Position, con curva a picco a sinistra o centro; il testo o il logo si sposta in sincronia e il contenuto sembra deformarsi.",
+ "passi_ae": [
+  "Rounded rectangle tool, poi arrotondare gli angoli e rinominare il livello bar",
+  "A inizio movimento: keyframe di size e di position (tasto P)",
+  "Size a 0 e position spostata a sinistra",
+  "Selezionare tutti i keyframe e premere F9, poi nel graph editor creare un picco al centro (flow)",
+  "Accelerare il movimento accorciando la distanza tra i keyframe",
+  "Cuore: keyframe di scale e position, P poi Shift+S",
+  "Frame: Size con Constraint Proportions disattivato",
+  "Keyframe di position del frame, con espressione copiata",
+  "Size X a 1330; scala del cuore a 16",
+  "F9 e mid-graph: picco schiacciato verso il centro; curva X (rossa) alzata nel Graph Editor"
+ ],
+ "keywords": [
+  "allarga",
+  "allargare",
+  "angoli",
+  "arrotondato",
+  "che",
+  "con",
+  "cornice",
+  "cresce",
+  "espande",
+  "espansione",
+  "expand",
+  "pannello",
+  "rect",
+  "rettangolo",
+  "riquadro",
+  "rounded",
+  "scatola",
+  "size"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "foglio pillola: prima larghezza poi altezza, angoli non deformati, identici nei due motori",
+ "problemi": []
+}

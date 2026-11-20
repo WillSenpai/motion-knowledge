@@ -1,0 +1,184 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-008",
+ "slug": "light-sweep-text",
+ "name": "Light Sweep Text",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Una banda di luce attraversa le lettere da un lato all'altro: il testo è riempito con un gradiente (base, luce, base) più largo del testo, e se ne sposta la posizione. Equivalente a CC Light Sweep con Light Reception su Cutout (si illuminano solo le lettere).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SHINE",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power3.inOut",
+    "linear"
+   ],
+   "label": "Easing del passaggio"
+  },
+  "colore": {
+   "type": "color",
+   "default": "#b9b2a8",
+   "label": "Colore del testo"
+  },
+  "luce": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore della luce"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "bandaInizio": {
+   "type": "number",
+   "default": 42,
+   "min": 0,
+   "max": 49,
+   "step": 1,
+   "label": "Inizio della banda (% del gradiente: il testo ne occupa un terzo)"
+  },
+  "bandaFine": {
+   "type": "number",
+   "default": 58,
+   "min": 51,
+   "max": 100,
+   "step": 1,
+   "label": "Fine della banda (%)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": "transparent",
+    "WebkitBackgroundClip": "text",
+    "backgroundClip": "text",
+    "backgroundSize": "300% 100%",
+    "backgroundRepeat": "no-repeat",
+    "backgroundImage": {
+     "template": "linear-gradient(90deg, {colore} 0%, {colore} {bandaInizio}%, {luce} 50%, {colore} {bandaFine}%, {colore} 100%)"
+    },
+    "lineHeight": 1.2
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "testo",
+   "property": "bgPos",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      100,
+      50
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      50
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Banda di luce fuori dal testo, a destra.",
+  "final": "Banda di luce uscita a sinistra; il testo torna del colore base."
+ },
+ "constraints": [
+  "Il gradiente è largo il 300% del testo: con background-position da 100% a 0% la banda lo attraversa tutto.",
+  "Per un passaggio continuo (loopOut ping-pong) usare due segmenti in una ricetta."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "bgPos",
+    "equals": [
+     100,
+     50
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "bgPos",
+    "equals": [
+     0,
+     50
+    ]
+   }
+  ]
+ }
+}

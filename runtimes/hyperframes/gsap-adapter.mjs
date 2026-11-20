@@ -2,7 +2,7 @@
 // su una timeline in pausa (seek deterministico, come richiede HyperFrames).
 // Gli easing sono funzioni del motore condiviso: GSAP accetta `ease: (t) => ...`, quindi la curva è identica a Remotion.
 // Nei progetti generati questo file sta in lib/ accanto a motionspec.mjs ed easing.mjs (import riscritti dal builder).
-import {risolviSpec, stileBase, trimInCss, statoElemento, statoInCss, clipInCss, ombraInCss} from '../shared/motionspec.mjs';
+import {risolviSpec, stileBase, trimInCss, statoElemento, statoInCss, clipInCss, ombraInCss, primitiveFiltro, statoFiltro, testoCampionato} from '../shared/motionspec.mjs';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -16,6 +16,20 @@ export function costruisciDom(R, contenitore) {
   const nodi = {};
   const crea = (parentId, host) => {
     for (const e of R.elementi.filter((x) => x.parent === parentId)) {
+      if (e.type === 'filter') {
+        const svgF = document.createElementNS(SVG_NS, 'svg');
+        svgF.setAttribute('width', '0'); svgF.setAttribute('height', '0'); svgF.style.position = 'absolute';
+        const fl = document.createElementNS(SVG_NS, 'filter');
+        for (const [k, v] of Object.entries({id: e.id, x: '-20%', y: '-20%', width: '140%', height: '140%', 'color-interpolation-filters': 'sRGB'})) fl.setAttribute(k, v);
+        const prim = primitiveFiltro(e.attributi.tipo, {...e.attributi, ...statoFiltro(R, e.id, 0)}).map(([nome, a]) => {
+          const p = document.createElementNS(SVG_NS, nome);
+          for (const [k, v] of Object.entries(a)) p.setAttribute(k, String(v));
+          fl.appendChild(p); return p;
+        });
+        svgF.appendChild(fl); host.appendChild(svgF);
+        nodi[e.id] = {filtro: true, prim, tipo: e.attributi.tipo, attributi: e.attributi};
+        continue;
+      }
       const svg = e.type === 'svg' || e.type === 'path';
       const el = svg ? document.createElementNS(SVG_NS, e.type) : document.createElement('div');
       el.setAttribute('data-elemento', e.id);
@@ -51,6 +65,11 @@ export function costruisciDom(R, contenitore) {
 function propsGsap(proprieta, unita, v, tr = {}) {
   switch (proprieta) {
     case 'translateZ': return {z: v};
+    case 'width': return {width: v};
+    case 'height': return {height: v};
+    case 'radius': return {borderRadius: v};
+    case 'bgPos': return {backgroundPosition: `${v[0]}% ${v[1]}%`};
+    case 'clipCircle': return {clipPath: `circle(${v[0]}% at ${v[1]}% ${v[2]}%)`};
     case 'rotateX': return {rotationX: v};
     case 'rotateY': return {rotationY: v};
     case 'clip': return {clipPath: clipInCss(v)};
@@ -103,9 +122,15 @@ export function campionatore(segmenti, nodi) {
     for (const e of seg.R.elementi) {
       const n = nodi[e.id];
       if (Array.isArray(n)) n.forEach((x, i) => Object.assign(x.style, statoInCss(statoElemento(seg.R, e.id, f, i))));
-      else if (n) {
+      else if (n?.filtro) {
+        // filtro SVG: riscrive gli attributi delle primitive con i valori del fotogramma (stesso codice di Remotion)
+        primitiveFiltro(n.tipo, {...n.attributi, ...statoFiltro(seg.R, e.id, f)}).forEach(([, a], j) => {
+          for (const [k, v] of Object.entries(a)) n.prim[j].setAttribute(k, String(v));
+        });
+      } else if (n) {
         const st = statoElemento(seg.R, e.id, f);
         Object.assign(n.style, statoInCss(st));
+        if (st.chars || st.counter) n.textContent = testoCampionato(e, st, (st.chars || st.counter).formato);
         if (st.d) n.setAttribute('d', st.d.valore); // morph: valore già interpolato dal motore condiviso
       }
     }

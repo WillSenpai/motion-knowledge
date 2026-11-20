@@ -1,0 +1,190 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-011",
+ "slug": "rounded-rect-expand",
+ "name": "Rounded Rect Expand",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Un rettangolo arrotondato cresce da 0 alle dimensioni finali: prima la larghezza, poi l'altezza, con curva a picco; gli angoli restano arrotondati. È la base del pannello UI in stile Apple che si apre (Size con Constrain Proportions disattivato in After Effects).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 760,
+   "min": 10,
+   "max": 1080,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza finale (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 420,
+   "min": 10,
+   "max": 1920,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza finale (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 46,
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power4.out",
+   "suggested": [
+    "power4.out",
+    "expo.out",
+    "power3.inOut",
+    "spring(0.8)"
+   ],
+   "label": "Easing"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "pannello",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "background": {
+     "param": "color"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "width": "0px",
+    "height": "0px"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "pannello",
+   "property": "width",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.65,
+     "value": {
+      "param": "larghezza"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "pannello",
+   "property": "height",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.3,
+     "value": {
+      "param": "raggio",
+      "scale": 2
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "altezza"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Pannello di dimensione 0.",
+  "final": "Pannello larghezza × altezza con angoli arrotondati."
+ },
+ "constraints": [
+  "Larghezza e altezza animate in px (non in scala): gli angoli non si deformano, a differenza di una scala non uniforme."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "pannello",
+    "property": "width",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "pannello",
+    "property": "width",
+    "equals": 760,
+    "when": {
+     "larghezza": 760,
+     "altezza": 420
+    }
+   },
+   {
+    "frame": "end",
+    "element": "pannello",
+    "property": "height",
+    "equals": 420,
+    "when": {
+     "larghezza": 760,
+     "altezza": 420
+    }
+   }
+  ]
+ }
+}

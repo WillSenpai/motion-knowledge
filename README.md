@@ -12,6 +12,13 @@ Archivio di tecniche di motion design ispirate ad After Effects, tradotte in cod
 | motion-002 | [[character-stagger]] | validated | validated |
 | motion-003 | [[trim-path-draw]] | implemented | implemented |
 | motion-004 | [[shape-pop]] | implemented | implemented |
+| motion-005 | [[wiggly-letters]] | implemented | implemented |
+| motion-006 | [[card-flip-3d]] | implemented | implemented |
+| motion-007 | [[wipe-color-reveal]] | implemented | implemented |
+| motion-008 | [[light-sweep-text]] | implemented | implemented |
+| motion-009 | [[text-glow]] | implemented | implemented |
+| motion-010 | [[slide-directional-blur]] | implemented | implemented |
+| motion-011 | [[rounded-rect-expand]] | implemented | implemented |
 | motion-101 | [[smaterializzazione-logo-3d]] (preset) | — | implemented |
 | motion-102 | [[testo-burst-pop]] (preset) | — | implemented |
 | motion-103 | [[testo-casella-adattiva]] (preset) | — | implemented |
@@ -41,3 +48,6 @@ Lo stato aggiornato di ogni voce è in `index.json`, rigenerato da `scripts/aggi
 | `tests/` | test automatici e domande di recupero |
 | `reports/` | audit, confronti, report |
 | `build/`, `graphify-out/` | generati (esclusi da Obsidian e Graphify) |
+
+## Fonti
+- [[bart-vfx]]: 185 video, 1563 tecniche estratte, catalogo di 314 voci

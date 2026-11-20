@@ -79,8 +79,11 @@ export function cerca(domanda, {motore = null, n = 5, solo = null} = {}) {
   const i = solo === 'graphify' ? {ok: false, punteggi: {}} : cercaIndice(domanda, voci);
   const max = (o) => Math.max(1e-9, ...Object.values(o));
   const tot = {};
-  for (const [k, v] of Object.entries(g.punteggi)) tot[k] = (tot[k] || 0) + v / max(g.punteggi);
-  for (const [k, v] of Object.entries(i.punteggi)) tot[k] = (tot[k] || 0) + v / max(i.punteggi);
+  // L'indice pesa più di Graphify (0,6 contro 0,4): confronta tutti i termini con le parole chiave curate, mentre Graphify
+  // abbina solo titoli e simboli e, normalizzato al suo massimo, esaltava un singolo termine in comune (es. «transizione»).
+  const PESO_GRAPHIFY = solo === 'graphify' ? 1 : 0.4, PESO_INDICE = solo === 'indice' ? 1 : 0.6;
+  for (const [k, v] of Object.entries(g.punteggi)) tot[k] = (tot[k] || 0) + PESO_GRAPHIFY * v / max(g.punteggi);
+  for (const [k, v] of Object.entries(i.punteggi)) tot[k] = (tot[k] || 0) + PESO_INDICE * v / max(i.punteggi);
   let risultati = Object.entries(tot).map(([slug, s]) => ({...voci.find((v) => v.slug === slug), punteggio: +s.toFixed(3), graphify: +(g.punteggi[slug] || 0).toFixed(3), indice: i.punteggi[slug] || 0}));
   if (motore) risultati = risultati.filter((r) => r.type !== 'technique' || (r[`status_${motore}`] && r[`status_${motore}`] !== 'not_implemented'));
   risultati.sort((a, b) => b.punteggio - a.punteggio);
