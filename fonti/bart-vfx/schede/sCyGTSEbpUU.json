@@ -1,0 +1,103 @@
+{
+ "video": "sCyGTSEbpUU",
+ "titolo": "BartVFX Rules for 3D Editing",
+ "tecniche": [
+  {
+   "nome": "Wire rotation depth staggering",
+   "categoria": "3d",
+   "principio": "Gli asset ruotano attorno all'asse con segni opposti: un lato si avvicina alla camera, l'altro si allontana, e la scena acquista profondita.",
+   "passi_ae": [
+    "selezionare i due asset, R, wire rotation del layer superiore a 27.5",
+    "wire rotation del secondo layer con valore opposto (negativo)",
+    "variare anche i valori di X e Z per adattare la profondita"
+   ],
+   "valori": {
+    "wire_rotation": 27.5
+   },
+   "minuti": [
+    "0:28",
+    "1:17"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Wide-lens camera (24mm)",
+   "categoria": "camera",
+   "principio": "Una focale piu corta rende la prospettiva piu estesa e convessa, come se servisse una compensazione degli oggetti.",
+   "passi_ae": [
+    "modificare il preset della camera a 24",
+    "OK, regolare la posizione della camera"
+   ],
+   "valori": {
+    "camera_preset_mm": 24
+   },
+   "minuti": [
+    "1:17",
+    "1:17"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Eased position keyframes in opposite directions",
+   "categoria": "principio",
+   "principio": "Due layer si muovono in direzioni opposte con keyframe di posizione con easy ease; nel Graph Editor il picco spostato a sinistra rende il movimento piu dinamico.",
+   "passi_ae": [
+    "keyframe di posizione su ciascun layer",
+    "trascinare i keyframe: un layer a sinistra, l'altro a destra",
+    "Easy Ease, Graph Editor: creare un picco a sinistra e spostare il secondo punto giallo a sinistra"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:39",
+    "2:05"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Posterize Time for choppy motion",
+   "categoria": "effetto",
+   "principio": "Riduce i frame distinti al secondo, dando al movimento uno scatto stile cartone e permettendo all'occhio di concentrarsi sui dettagli.",
+   "passi_ae": [
+    "adjustment layer rinominato 'Posterize Time' con effetto Posterize Time",
+    "valore tra 12 e 19 a seconda della velocita della scena (esempi 12 e 16)"
+   ],
+   "valori": {
+    "range_min": 12,
+    "range_max": 19,
+    "esempio": 12,
+    "esempio_alternativo": 16
+   },
+   "minuti": [
+    "2:48",
+    "3:11"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Motion blur with shutter angle and phase",
+   "categoria": "effetto",
+   "principio": "Il motion blur usa angolo e fase dell'otturatore impostati per un'impronta di movimento piu evidente. La fase negativa corrisponde alla meta dell'angolo.",
+   "passi_ae": [
+    "Motion Blur attivo sul layer",
+    "Composition Settings > Advanced",
+    "Shutter Angle 200, Shutter Phase -100 (trascritto nel parlato come 'Shutter Face')",
+    "per piu blur: Shutter Angle 400 e fase pari alla meta negativa (-200)"
+   ],
+   "valori": {
+    "shutter_angle": 200,
+    "shutter_phase": -100
+   },
+   "minuti": [
+    "2:25",
+    "2:48"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tre regole per il 3D: asset ruotati con wire rotation opposta, camera grandangolare, keyframe di posizione con easing, posterize time e motion blur con otturatore."
+}

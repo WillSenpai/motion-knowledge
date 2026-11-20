@@ -1,0 +1,232 @@
+{
+ "video": "tT2KzNIVyhk",
+ "titolo": "I Accidentally Created a SICK 3D Edit",
+ "tecniche": [
+  {
+   "nome": "Wide text banner with motion tile scroll",
+   "categoria": "effetto",
+   "principio": "Un banner di testo molto largo e basso viene ripetuto con Motion Tile e spostato in orizzontale, così il testo sembra scorrere senza fine.",
+   "passi_ae": [
+    "Comp 1080x1920 e banner pre-composto con forma larga e bassa",
+    "Testo pre-composto e ritagliato con Ctrl+K sul testo visibile",
+    "Motion Tile sul banner con Output Width adeguato",
+    "Keyframe di Position: dal lato sinistro verso destra"
+   ],
+   "valori": {
+    "formato_comp": "1080x1920"
+   },
+   "minuti": [
+    "0:29",
+    "1:24"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Shape layer track matte to hide banner edges",
+   "categoria": "forma",
+   "principio": "Una forma duplicata usata come track matte nasconde i bordi laterali del banner ripetuto, così si vede solo la parte utile.",
+   "passi_ae": [
+    "Duplica il layer forma, Track Matte impostato sulla forma 2",
+    "Aumenta l'Output Width di Motion Tile"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:24",
+    "1:49"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Banner array in 3D space",
+   "categoria": "3d",
+   "principio": "Più copie del banner sono posizionate in profondità e a distanze uguali; la camera le attraversa dando l'effetto di un tunnel 3D.",
+   "passi_ae": [
+    "Camera con preset 80mm, poi zoom 135mm",
+    "Null cam control parentato alla camera, 3D attivo",
+    "Duplica il banner, distribuisci le copie uniformemente lungo Z"
+   ],
+   "valori": {
+    "preset_camera_mm": 80,
+    "zoom_camera_mm": 135
+   },
+   "minuti": [
+    "1:49",
+    "2:34"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Banner rotation at plus and minus 90 degrees",
+   "categoria": "3d",
+   "principio": "Banner ruotati di 90 e -90 gradi sui lati creano le pareti di un tunnel, con la camera che li attraversa.",
+   "passi_ae": [
+    "Pre-componi e rasterizza il gruppo di banner",
+    "Attiva il 3D, rotazione 90 gradi su un duplicato, rotazione -90 sull'altro"
+   ],
+   "valori": {
+    "rotazione_1": 90,
+    "rotazione_2": -90
+   },
+   "minuti": [
+    "2:34",
+    "2:56"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Camera push-forward with time-reversed keyframes",
+   "categoria": "camera",
+   "principio": "Il null porta la camera in avanti con un ease a picco a sinistra; i keyframe invertiti producono un movimento in senso contrario.",
+   "passi_ae": [
+    "Alt+Shift+P per la posizione del cam control, avanzare",
+    "F9, graph editor con picco a sinistra",
+    "Keyframe Assistant, Time Reverse Keyframes"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:56",
+    "3:38"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Camera zero-rotation sweep",
+   "categoria": "camera",
+   "principio": "Una rotazione a zero sul null, con keyframe di rotazione in più, aggiunge un movimento circolare che accentua l'effetto tunnel.",
+   "passi_ae": [
+    "Shift+R sul cam control, stopwatch per la rotazione a zero",
+    "Easy ease e graph editor, movimento all'indietro"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:38",
+    "4:04"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Extreme camera squeeze on position",
+   "categoria": "camera",
+   "principio": "Il movimento verso i banner viene spinto all'estremo, con una posizione su Z che avvicina la camera molto più del normale, al costo di prestazioni elevate.",
+   "passi_ae": [
+    "Keyframe di posizione sulla camera, avvicinarsi molto",
+    "Tenere un numero di banner ridotto per non appesantire il PC"
+   ],
+   "valori": {},
+   "minuti": [
+    "5:30",
+    "5:51"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Motion blur on comp and banners",
+   "categoria": "effetto",
+   "principio": "Il motion blur sfuma il movimento di tutti i layer, rendendo più fluida la scena veloce.",
+   "passi_ae": [
+    "Attiva il motion blur sulla pre-composizione dei banner e sui layer in movimento"
+   ],
+   "valori": {},
+   "minuti": [
+    "5:06",
+    "5:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Exposure drop on banners",
+   "categoria": "effetto",
+   "principio": "Abbassare l'esposizione scurisce i banner, dando profondità e contrasto alla scena.",
+   "passi_ae": [
+    "Exposure sui banner, valore -2"
+   ],
+   "valori": {
+    "esposizione": -2
+   },
+   "minuti": [
+    "6:11",
+    "6:33"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Vignette to hide harsh edges",
+   "categoria": "effetto",
+   "principio": "Il vignette scurisce gli angoli e nasconde i bordi duri dei banner.",
+   "passi_ae": [
+    "Adjustment layer con Vignette sopra la scena",
+    "Regola la quantità per nascondere i bordi"
+   ],
+   "valori": {},
+   "minuti": [
+    "6:11",
+    "6:33"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Depth of field focused on text",
+   "categoria": "camera",
+   "principio": "La profondità di campo sfoca ciò che è lontano dal punto di messa a fuoco, tenendo nitido solo il testo.",
+   "passi_ae": [
+    "Camera Options: attiva Depth of Field",
+    "Focus Distance sul testo",
+    "Aperture tra 20 e 30"
+   ],
+   "valori": {
+    "apertura_diaframma": "20-30"
+   },
+   "minuti": [
+    "7:14",
+    "7:36"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Deep Glow on final text",
+   "categoria": "effetto",
+   "principio": "Un bagliore sul testo finale lo fa emergere e lo collega alla luce della scena; l'intensità cresce partendo da zero.",
+   "passi_ae": [
+    "Deep Glow sul testo finale, intensità che parte da zero",
+    "Aumenta il Radius",
+    "Motion blur attivo"
+   ],
+   "valori": {
+    "valori_citati": "0.2, 10; poi 13 e 1.5 (il relatore non chiarisce a quale parametro appartengono)"
+   },
+   "minuti": [
+    "7:57",
+    "9:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Text animation from Motion Boost",
+   "categoria": "testo",
+   "principio": "Un preset di animazione di testo rende il titolo finale dinamico senza doverlo costruire da zero.",
+   "passi_ae": [
+    "Applica un'animazione di testo dal pacchetto Motion Boost (il relatore non dice il nome preciso)"
+   ],
+   "valori": {},
+   "minuti": [
+    "8:39",
+    "9:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tunnel 3D di banner di testo con camera e profondità di campo; il video è in parte una promozione di un pacchetto, che non è tecnica, e il relatore lo dice esplicitamente."
+}

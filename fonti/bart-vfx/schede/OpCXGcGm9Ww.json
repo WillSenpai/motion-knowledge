@@ -1,0 +1,112 @@
+{
+ "video": "OpCXGcGm9Ww",
+ "titolo": "Turn Anything Into Eye-Catching Asset",
+ "tecniche": [
+  {
+   "nome": "Rounded-rectangle track matte screen mask",
+   "categoria": "forma",
+   "principio": "Uno shape layer arrotondato funziona da track matte e ritaglia lo screenshot, eliminando gli angoli spigolosi dell'interfaccia.",
+   "passi_ae": [
+    "tenere premuto il Rectangle Tool e scegliere Rounded Rectangle",
+    "impostare Fill senza Stroke e adattare alla forma dello screenshot",
+    "Modes: Track Matte dello screenshot = shape layer 1",
+    "duplicare lo shape layer, rinominare il primo 'cover' (fill) e il duplicato come bordo (stroke)"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:21",
+    "1:11"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Linear gradient stroke frame",
+   "categoria": "forma",
+   "principio": "Il bordo usa un gradiente lineare bianco-grigio. Spostando il punto del gradiente si rende il passaggio piu morbido o piu netto.",
+   "passi_ae": [
+    "Window > Properties, Stroke impostato su Linear Gradient",
+    "bianco a sinistra, grigio a destra",
+    "Stroke width 3",
+    "trascinare il punto del gradiente lontano per ammorbidire la linea; vicino per renderla netta"
+   ],
+   "valori": {
+    "stroke_width": 3
+   },
+   "minuti": [
+    "1:11",
+    "1:55"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Inner shadow on screenshot corners",
+   "categoria": "effetto",
+   "principio": "Un'ombra interna sugli angoli dello screenshot crea profondita nella cornice e rende il bordo piu pulito.",
+   "passi_ae": [
+    "Layer Styles > Inner Shadow sullo screenshot",
+    "Distance 0, Size aumentata"
+   ],
+   "valori": {
+    "distanza": 0
+   },
+   "minuti": [
+    "2:16",
+    "2:16"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Pre-composed frame as placeholder with Cover track matte",
+   "categoria": "flusso-di-lavoro",
+   "principio": "La cornice pre-composta diventa un placeholder: un'immagine inserita con track matte Cover si adatta al riquadro anche se e piu grande.",
+   "passi_ae": [
+    "selezionare i layer, clic destro > Pre-compose, nome 'frame'",
+    "inserire il layer (es. una foto polaroid), Track Matte impostato su Cover"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:16",
+    "2:41"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Slide-in position keyframes with motion blur",
+   "categoria": "transizione",
+   "principio": "La cornice scorre dal basso o da destra con keyframe di posizione ed easing; il motion blur ammorbidisce l'entrata.",
+   "passi_ae": [
+    "keyframe di posizione, far scorrere dal basso",
+    "far scorrere da destra usando una curva di easing dai grafici",
+    "attivare Motion Blur e sfasare l'entrata"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:16",
+    "3:02"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "3D placement of frame",
+   "categoria": "3d",
+   "principio": "Portando la cornice nello spazio 3D acquista profondita rispetto al video sottostante e risulta piu incisiva.",
+   "passi_ae": [
+    "attivare 3D sul layer della cornice",
+    "posizionare e ruotare la cornice nello spazio 3D"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:24",
+    "3:24"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Trasformare uno screenshot in una cornice minimal con bordo a gradiente, ombra interna e placeholder con track matte, animata in 2D e 3D."
+}

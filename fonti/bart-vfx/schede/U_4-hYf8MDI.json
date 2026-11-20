@@ -1,0 +1,100 @@
+{
+ "video": "U_4-hYf8MDI",
+ "titolo": "Make People Stop Scrolling",
+ "tecniche": [
+  {
+   "nome": "Word-by-word pop-in",
+   "categoria": "testo",
+   "principio": "Ogni parola della frase compare separatamente con uno sfasamento, così lo spettatore segue il ritmo del testo parola per parola.",
+   "passi_ae": [
+    "Sfasa le parole del testo con un offset tra i layer"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:21",
+    "1:21"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Animated stroke frame with trim paths",
+   "categoria": "forma",
+   "principio": "Un contorno sottile attorno alla parola si disegna progressivamente, con lo stroke al posto del riempimento, fino a chiudersi attorno al testo.",
+   "passi_ae": [
+    "Disattiva il fill e attiva lo stroke sul testo",
+    "Colore dello stroke arancione (pannello Properties), spessore ridotto, poi regolazione dello spazio",
+    "Aggiungi Trim Paths al layer, keyframe di End spostato in avanti e impostato a 0%",
+    "Seleziona entrambi i keyframe e applica Easy Ease; regola i tempi perché il movimento sia meno lento"
+   ],
+   "valori": {
+    "colore_stroke": "arancione",
+    "trim_end_keyframe": 0
+   },
+   "minuti": [
+    "0:59",
+    "1:47"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Deep Glow",
+   "categoria": "effetto",
+   "principio": "Un alone luminoso attorno a testo e forme enfatizzati li fa emergere dal resto della scena; il colore dell'alone può cambiare.",
+   "passi_ae": [
+    "Aggiungi Deep Glow (o Glow) al testo o alla forma",
+    "Aumenta il raggio",
+    "Prova un colore diverso, per esempio il verde"
+   ],
+   "valori": {
+    "colore_alternativo": "verde"
+   },
+   "minuti": [
+    "1:47",
+    "4:13"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Symmetric bracket sweep",
+   "categoria": "forma",
+   "principio": "Due forme simmetriche, una a sinistra e una a destra della parola, si disegnano verso il centro con Trim Paths per incorniciare l'enfasi.",
+   "passi_ae": [
+    "Crea una forma senza riempimento vicino all'angolo sinistro del testo",
+    "Add > Trim Paths; keyframe di End all'inizio a 0%, poi Easy Ease",
+    "Duplica il layer, Transform > Flip Horizontal, sposta con Shift verso destra fino ad allinearlo"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:18",
+    "3:03"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Hand-drawn arrow with trim paths",
+   "categoria": "forma",
+   "principio": "Una freccia tracciata con il pen tool, con terminazioni arrotondate e curva irregolare, si disegna con Trim Paths: la linea compare progressivamente.",
+   "passi_ae": [
+    "Pen tool: punti in sequenza, trascinando un punto per curvarlo",
+    "Alt+trascinamento sul punto per modificare la curva",
+    "Pannello Properties: Line Cap round",
+    "Trim Paths: keyframe di End a 0% all'inizio, Easy Ease",
+    "Deep Glow; duplica il layer, Flip Horizontal e spostalo sul lato opposto"
+   ],
+   "valori": {
+    "line_cap": "round"
+   },
+   "minuti": [
+    "3:25",
+    "4:34"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tre tecniche per enfatizzare parole sui social: cornice disegnata con trim paths, parentesi simmetriche e freccia tracciata, con glow; include anche un accenno a uno shake sopra."
+}

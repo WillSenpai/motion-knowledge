@@ -1,0 +1,90 @@
+{
+ "video": "ZUD77on2az0",
+ "titolo": "Use These 3 Text Effects for Your Videos",
+ "tecniche": [
+  {
+   "nome": "Metallic gradient text",
+   "categoria": "testo",
+   "principio": "Un gradiente lineare nero-bianco sul testo crea un effetto metallico, con una fascia scura al centro che dà un aspetto futuristico.",
+   "passi_ae": [
+    "Testo 'editing' in font Black, centrato",
+    "Clic destro > Layer Styles > Gradient Overlay; Edit Gradient: nero al centro e bianco verso destra",
+    "Opacità del gradiente a 66",
+    "Pre-componi il layer prima di ruotarlo (Ctrl+Shift+C)",
+    "Variante: nero sul lato e bianco al centro, per un effetto vignetta"
+   ],
+   "valori": {
+    "opacita_gradiente": 66
+   },
+   "minuti": [
+    "0:00",
+    "0:59"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Edge blur with inverted ellipse mask",
+   "categoria": "effetto",
+   "principio": "Una sfocatura gaussiana su un adjustment layer, ritagliata con una maschera ellittica invertita, sfuma solo i bordi del testo lasciando il centro nitido.",
+   "passi_ae": [
+    "Adjustment layer con Gaussian Blur e valore aumentato",
+    "Ellipse tool: maschera, Inverted",
+    "Mask Feather alto, anche intorno a 15",
+    "Variante: un punto della maschera spostato più in alto; valore 10 citato nel parlato senza indicare il parametro"
+   ],
+   "valori": {
+    "mask_feather": 15,
+    "valore_citato_senza_parametro": 10
+   },
+   "minuti": [
+    "1:29",
+    "1:59"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Deep Glow with aspect ratio",
+   "categoria": "effetto",
+   "principio": "Un alone luminoso attorno al testo, con rapporto d'aspetto regolabile per allungare o schiacciare la luce.",
+   "passi_ae": [
+    "Aggiungi Deep Glow (plugin a pagamento; alternativa Glow)",
+    "Riduci il valore trascinato a 0.5",
+    "Aspect Ratio portato a 2"
+   ],
+   "valori": {
+    "aspect_ratio": 2,
+    "valore_trascinato": 0.5
+   },
+   "minuti": [
+    "1:59",
+    "1:59"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Chromatic aberration with add blend",
+   "categoria": "effetto",
+   "principio": "I canali di colore si separano ai bordi del testo; con blend mode Add la separazione diventa una luce colorata sovrapposta.",
+   "passi_ae": [
+    "Attiva Chromatic Aberration",
+    "Regola l'amount, scala il layer",
+    "Blend mode: Add",
+    "Riduci l'exposure"
+   ],
+   "valori": {
+    "blend_mode": "Add",
+    "valore_regolato_a": 0.3
+   },
+   "minuti": [
+    "1:59",
+    "2:33"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tre effetti per il testo: metallico con gradiente, sfocatura dei bordi con maschera e glow con aberrazione cromatica."
+}

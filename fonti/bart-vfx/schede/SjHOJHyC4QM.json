@@ -1,0 +1,68 @@
+{
+ "video": "SjHOJHyC4QM",
+ "titolo": "Use These 3 Text Effects to Grab Attention!",
+ "tecniche": [
+  {
+   "nome": "Stroke text with feathered glow",
+   "categoria": "testo",
+   "principio": "Testo solo contorno con un bordo sfocato nella parte bassa: una maschera con feather crea un alone che sfuma verso il basso ed attira lo sguardo.",
+   "passi_ae": [
+    "Ctrl+T, scrivere 'stroke', ricentrare, ingrandire",
+    "sostituire Fill con Stroke",
+    "duplicare il layer; sul secondo applicare Deep Glow (o Glow) e aumentare Stroke amount",
+    "Rectangle Tool sulla parte bassa, maschera con F e aumentare il Feather"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:00",
+    "0:28"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Gradient overlay text",
+   "categoria": "testo",
+   "principio": "Un gradient overlay leggero con angolo a -90 gradi dona al testo una sfumatura; un duplicato sotto lo separa dal fondo.",
+   "passi_ae": [
+    "Ctrl+T, scrivere 'gradient', sostituire Fill",
+    "clic destro > Layer Styles > Gradient Overlay",
+    "Opacity 30%, Angle -90 gradi",
+    "duplicare il layer e metterlo sotto per separarlo"
+   ],
+   "valori": {
+    "opacita": 30,
+    "angolo": -90
+   },
+   "minuti": [
+    "0:58",
+    "1:22"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Blur mask with inverted ellipse and scatter",
+   "categoria": "effetto",
+   "principio": "Un adjustment layer con Gaussian blur sfuma il testo; un'ellisse invertita mantiene il centro nitido e sfuma il resto. Lo scatter disperde i bordi.",
+   "passi_ae": [
+    "adjustment layer 'blur', Gaussian Blur 25",
+    "Rectangle Tool, tenere premuto e scegliere Ellipse Tool, creare la forma e invertirla",
+    "Feather 10 per ammorbidire",
+    "effetto Scatter 10"
+   ],
+   "valori": {
+    "gaussian_blur": 25,
+    "feather": 10,
+    "scatter": 10
+   },
+   "minuti": [
+    "1:22",
+    "2:16"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tre effetti di testo per Instagram: contorno con alone, gradient overlay e blur con ellisse invertita e scatter."
+}

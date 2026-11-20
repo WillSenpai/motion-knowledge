@@ -1,0 +1,70 @@
+{
+ "video": "qii2zjYCbx0",
+ "titolo": "3 Editing Mistakes You're Overlooking",
+ "tecniche": [
+  {
+   "nome": "Center successive text on the previous line",
+   "categoria": "testo",
+   "principio": "Quando un testo compare dopo un altro, va centrato esattamente sulla posizione del precedente. Allinearlo alla riga superiore o inferiore crea uno spostamento dello sguardo che stona.",
+   "passi_ae": [
+    "posizionare il secondo testo al centro del precedente",
+    "evitare l'allineamento alla riga superiore o inferiore"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:00",
+    "0:44"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Text placed close to the face",
+   "categoria": "principio",
+   "principio": "Il testo va vicino al volto, appena sotto il mento. Testo e viso restano nello stesso campo visivo e lo sguardo passa dall'uno all'altro senza fatica.",
+   "passi_ae": [
+    "posizionare il testo sotto il mento, non lontano dal volto",
+    "non esagerare con la distanza"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:07",
+    "1:29"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Text cut synced to the transition frame",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Il taglio del layer di testo deve coincidere con il frame della transizione tra talking head e b-roll; anche uno scarto di un frame si nota.",
+   "passi_ae": [
+    "tagliare il b-roll sopra il video",
+    "far coincidere il taglio del testo con il punto della transizione, senza scarti"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:50",
+    "2:12"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Spacing between layers",
+   "categoria": "flusso-di-lavoro",
+   "principio": "I layer di testo e grafica vanno posizionati con uno spazio adeguato tra loro; una collocazione errata rovina la composizione.",
+   "passi_ae": [
+    "posizionare i layer lasciando spazio tra loro, evitando la disposizione mostrata come errata"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:29",
+    "1:29"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tre errori di montaggio su posizione e allineamento del testo, distanza dal volto e sincronia con le transizioni; consigli generici senza effetti specifici di After Effects."
+}

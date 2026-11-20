@@ -1,0 +1,1854 @@
+[
+ {
+  "slug": "range-ramp-text-reveal",
+  "nome": "Rivelazione testo con range selector a rampa",
+  "categoria": "testo",
+  "esito": "variante",
+  "rif": "character-stagger",
+  "capacita": [
+   "translate",
+   "opacity",
+   "scale",
+   "blur",
+   "text-split"
+  ],
+  "membri": [
+   "T0005",
+   "T0019",
+   "T0058",
+   "T0067",
+   "T0120",
+   "T0153",
+   "T0194",
+   "T0249",
+   "T0343",
+   "T0453",
+   "T0491",
+   "T0578",
+   "T0614",
+   "T0667",
+   "T0728",
+   "T0830",
+   "T0841",
+   "T0845",
+   "T0923",
+   "T0978",
+   "T1011",
+   "T1040",
+   "T1096",
+   "T1275",
+   "T1399",
+   "T1542",
+   "T1553"
+  ],
+  "sintesi": "Un animatore di testo sposta le lettere (X da -50 a 125 o Y da 50 a 250, a volte con blur 30 o scala 0%) mentre l'opacità parte da 0%. Il range selector a rampa (Ramp Up, Ease Low 100%, offset da -100% a 100%) le fa comparire in sequenza, stile titoli Apple."
+ },
+ {
+  "slug": "word-based-text-reveal",
+  "nome": "Rivelazione testo per parole",
+  "categoria": "testo",
+  "esito": "variante",
+  "rif": "character-stagger",
+  "capacita": [
+   "translate",
+   "opacity",
+   "text-split-words"
+  ],
+  "membri": [
+   "T0043",
+   "T0178",
+   "T0972",
+   "T0990",
+   "T1048",
+   "T1327",
+   "T1479"
+  ],
+  "sintesi": "Lo stesso animatore di posizione (X -50, o Y da -100 a 30) e opacità 0% agisce su parole intere (Based On Words o selettore a espressione) invece che su caratteri, quindi le parole entrano o cadono una dopo l'altra con ritmo più leggibile."
+ },
+ {
+  "slug": "random-order-char-reveal",
+  "nome": "Lettere in ordine casuale",
+  "categoria": "testo",
+  "esito": "variante",
+  "rif": "character-stagger",
+  "capacita": [
+   "opacity",
+   "text-split"
+  ],
+  "membri": [
+   "T1554"
+  ],
+  "sintesi": "Il range selector con Randomize Order attivo fa comparire le lettere in ordine casuale anziché sequenziale, per un ingresso più movimentato."
+ },
+ {
+  "slug": "text-slide-offset-direction",
+  "nome": "Testo che scorre con offset direzionale",
+  "categoria": "testo",
+  "esito": "variante",
+  "rif": "character-stagger",
+  "capacita": [
+   "translate",
+   "opacity",
+   "text-split"
+  ],
+  "membri": [
+   "T0063",
+   "T0847",
+   "T0991",
+   "T1329"
+  ],
+  "sintesi": "Un animatore sposta il testo con X/Y diversi (X -50 da sinistra, Y 50 dal basso, Y -100 dall'alto, X 100 da destra) con opacità da 0%; la direzione segue il movimento degli altri elementi, e partenze meno distanti (-100 invece di -200) rendono l'ingresso meno brusco."
+ },
+ {
+  "slug": "typewriter-text",
+  "nome": "Testo a macchina da scrivere",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "typewriter",
+   "opacity"
+  ],
+  "membri": [
+   "T0296",
+   "T0308",
+   "T0382",
+   "T0474",
+   "T0598",
+   "T0677",
+   "T0790",
+   "T1133"
+  ],
+  "sintesi": "Il testo appare carattere per carattere con l'effetto Typewriter (o un range selector 0-100% con morbidezza 0). I keyframe di inizio/fine regolano velocità e quanti caratteri restano; F9 rende la scrittura lenta agli estremi e veloce al centro; si può partire dal 50-60% per non attendere."
+ },
+ {
+  "slug": "typewriter-blinking-cursor",
+  "nome": "Typewriter con cursore lampeggiante",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "typewriter",
+   "cursor"
+  ],
+  "membri": [
+   "T1338"
+  ],
+  "sintesi": "Il testo si scrive da sinistra a destra con un cursore lampeggiante automatico, il cui lampeggio viene rallentato."
+ },
+ {
+  "slug": "text-blink",
+  "nome": "Testo che lampeggia",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "opacity",
+   "wiggle",
+   "shadow"
+  ],
+  "membri": [
+   "T0072",
+   "T0141"
+  ],
+  "sintesi": "L'opacità del testo alterna visibile e nascosto (preset blink) oppure sale con una semplice dissolvenza; in una variante l'ombra ha colore e direzione che cambiano con wiggle."
+ },
+ {
+  "slug": "staggered-word-slide-in",
+  "nome": "Parole in cascata con sfasamento di frame",
+  "categoria": "testo",
+  "esito": "variante",
+  "rif": "character-stagger",
+  "capacita": [
+   "translate",
+   "opacity",
+   "text-split-words"
+  ],
+  "membri": [
+   "T0044",
+   "T0271",
+   "T0336",
+   "T0734",
+   "T0748",
+   "T0813",
+   "T1206",
+   "T1355",
+   "T1376",
+   "T1407",
+   "T1436",
+   "T1503"
+  ],
+  "sintesi": "Ogni parola o riga è un livello separato con keyframe di posizione (da sinistra, destra, basso o fuori frame) e opacità da 0%, sfasato di 1-3 frame dal precedente (Ctrl+Alt); curva a picco a sinistra e motion blur rendono la cascata netta."
+ },
+ {
+  "slug": "staggered-letter-layers",
+  "nome": "Lettere in sequenza su livelli separati",
+  "categoria": "testo",
+  "esito": "variante",
+  "rif": "character-stagger",
+  "capacita": [
+   "opacity",
+   "translate",
+   "shadow",
+   "text-split"
+  ],
+  "membri": [
+   "T0508",
+   "T1466"
+  ],
+  "sintesi": "Le lettere di un titolo sono livelli distinti che appaiono con opacità da 0% e distanza di 1-3 frame l'una dall'altra; un drop shadow (distanza 0, morbidezza 150) le stacca dallo sfondo."
+ },
+ {
+  "slug": "split-text-into-layers",
+  "nome": "Dividere il testo in livelli per parola o lettera",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "text-split",
+   "text-split-words"
+  ],
+  "membri": [
+   "T0335",
+   "T0742",
+   "T0940"
+  ],
+  "sintesi": "Si separa la frase in un livello per parola (script gratuito Split Text, o livelli centrati sulla stessa posizione) o per lettera (maschera rettangolare su copie del livello), così ogni parte ha il proprio movimento."
+ },
+ {
+  "slug": "text-bounce-expression",
+  "nome": "Testo con rimbalzo da espressione",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "expression-bounce",
+   "translate"
+  ],
+  "membri": [
+   "T0030",
+   "T0825",
+   "T1341"
+  ],
+  "sintesi": "Un'espressione di rimbalzo sulla posizione fa rimbalzare la parola dopo l'ingresso; un keyframe con easing o lo sfasamento di 1-2 frame tra le parole propaga il rimbalzo."
+ },
+ {
+  "slug": "word-scale-pop",
+  "nome": "Parola che scala da zero",
+  "categoria": "testo",
+  "esito": "variante",
+  "rif": "shape-pop",
+  "capacita": [
+   "scale",
+   "opacity",
+   "expression-bounce"
+  ],
+  "membri": [
+   "T0818",
+   "T1377"
+  ],
+  "sintesi": "Ogni parola cresce da scala 0 con un leggero rimbalzo (ancora in alto a sinistra), sfasata di pochi frame; una parola chiave può ingrandirsi con Shift+S e poi svanire per enfasi."
+ },
+ {
+  "slug": "text-swap-crossfade",
+  "nome": "Cambio testo con dissolvenza",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "text-swap",
+   "opacity",
+   "translate"
+  ],
+  "membri": [
+   "T0031",
+   "T0874"
+  ],
+  "sintesi": "Una parola esce (scende o svanisce in un istante) mentre la successiva entra (sale o sale da 0% a 100%), con un frame di sfasamento tra i due livelli o sull'impatto."
+ },
+ {
+  "slug": "text-slide-eased-peak",
+  "nome": "Testo che entra con keyframe e curva a picco",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "opacity"
+  ],
+  "membri": [
+   "T0523",
+   "T0595",
+   "T0633",
+   "T0797",
+   "T0810",
+   "T0866",
+   "T0898",
+   "T1374"
+  ],
+  "sintesi": "Il testo sale (o scende) da una posizione spostata con keyframe di posizione, Easy Ease F9 e picco di velocità a sinistra nel Graph Editor: partenza rapida e arrivo morbido, spesso con opacità 0-100%."
+ },
+ {
+  "slug": "text-slide-mid-stop",
+  "nome": "Testo con sosta a metà percorso",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "translate"
+  ],
+  "membri": [
+   "T0817"
+  ],
+  "sintesi": "Con Separate Dimensions si dà alla Y un tratto piatto nella curva di velocità: il testo parte veloce, si ferma al centro dello schermo e poi riparte."
+ },
+ {
+  "slug": "text-tracking-expansion",
+  "nome": "Espansione del tracking",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "text-split"
+  ],
+  "membri": [
+   "T0655"
+  ],
+  "sintesi": "Il Tracking Amount viene keyframato con easing a picco su testo centrato, così le lettere si allontanano verso destra e sinistra."
+ },
+ {
+  "slug": "per-letter-color-cycle",
+  "nome": "Colore diverso per lettera",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color",
+   "text-split"
+  ],
+  "membri": [
+   "T0384"
+  ],
+  "sintesi": "Ogni lettera di una parola riceve un colore diverso della palette, in sequenza, per un effetto ritmico."
+ },
+ {
+  "slug": "text-gradient-fill",
+  "nome": "Gradiente sul testo",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "color"
+  ],
+  "membri": [
+   "T0020",
+   "T0394",
+   "T0712",
+   "T0850",
+   "T1060"
+  ],
+  "sintesi": "Un gradiente (Gradient Overlay a -90 gradi, opacità 30%, o Gradient Ramp e 4-Color Gradient) colora il testo con effetto metallico o morbido; il blend with original può animarsi verso il 100%."
+ },
+ {
+  "slug": "outline-stroke-text",
+  "nome": "Testo solo contorno",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color",
+   "translate",
+   "glow"
+  ],
+  "membri": [
+   "T0146",
+   "T0626",
+   "T0711",
+   "T0807",
+   "T0900"
+  ],
+  "sintesi": "Il riempimento viene sostituito dallo stroke (testo solo contorno, a volte con opacità ridotta e scala maggiore); sotto può stare una copia piena che compare quando lo stroke arriva al centro, o un alone sfocato in basso."
+ },
+ {
+  "slug": "text-drop-shadow-glow",
+  "nome": "Testo con ombra e alone",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "shadow",
+   "glow",
+   "blur",
+   "opacity"
+  ],
+  "membri": [
+   "T0001",
+   "T0076",
+   "T0999",
+   "T1164"
+  ],
+  "sintesi": "Ombra esterna intensa (anche rossa) più una copia tenue, blur leggero e Deep Glow separano il testo dallo sfondo; l'opacità animata ne anticipa l'ingresso."
+ },
+ {
+  "slug": "light-sweep-text-cutout",
+  "nome": "Light sweep sul testo in cut out",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "clip",
+   "glow"
+  ],
+  "membri": [
+   "T0227",
+   "T0469"
+  ],
+  "sintesi": "CC Light Sweep con Light Reception su Cut Out lascia trasparente il testo: il riflesso attraversa solo i margini delle lettere."
+ },
+ {
+  "slug": "matte-text-reveal",
+  "nome": "Testo rivelato da maschera o track matte",
+  "categoria": "testo",
+  "esito": "esistente",
+  "rif": "masked-text-reveal",
+  "capacita": [
+   "translate",
+   "clip",
+   "mask-shape"
+  ],
+  "membri": [
+   "T0060",
+   "T0457",
+   "T0604",
+   "T0873",
+   "T1085",
+   "T1109",
+   "T1220"
+  ],
+  "sintesi": "Il testo sale o scorre dentro il frame e resta visibile solo dentro un rettangolo usato come track matte (anche invertito o copia cover), così sembra emergere da dietro il bordo; l'ingresso usa posizione con ease morbido."
+ },
+ {
+  "slug": "feathered-mask-text-reveal",
+  "nome": "Testo con bordo di maschera sfumato",
+  "categoria": "testo",
+  "esito": "variante",
+  "rif": "masked-text-reveal",
+  "capacita": [
+   "translate",
+   "clip",
+   "mask-shape"
+  ],
+  "membri": [
+   "T1378",
+   "T1520"
+  ],
+  "sintesi": "Una maschera rettangolare con feather nasconde la parte alta o il punto di partenza e arrivo del testo, che emerge da una linea morbida invece che da un bordo netto."
+ },
+ {
+  "slug": "line-draw-text-reveal",
+  "nome": "Testo rivelato dalla linea che si disegna",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "trim-path",
+   "clip",
+   "translate"
+  ],
+  "membri": [
+   "T0878",
+   "T1190"
+  ],
+  "sintesi": "Una linea con Trim Paths (End da 0 a 100, curva a campana) si disegna e una sua copia, usata come track matte, rivela il testo mentre avanza."
+ },
+ {
+  "slug": "text-behind-subject",
+  "nome": "Testo dietro al soggetto",
+  "categoria": "testo",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Richiede footage con soggetto separato dallo sfondo (rotoscopia o ombra del video).",
+  "capacita": [
+   "3d",
+   "footage"
+  ],
+  "membri": [
+   "T0357",
+   "T0867",
+   "T0885",
+   "T1371"
+  ],
+  "sintesi": "Il testo 3D viene messo dietro o davanti al soggetto del video, con dissolvenza, glow o blink."
+ },
+ {
+  "slug": "motion-boost-text-presets",
+  "nome": "Preset di animazione testo Motion Boost",
+  "categoria": "testo",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Preset di testo di un pacchetto a pagamento (Motion Boost) senza passi ricostruibili; per un risultato simile usare range-ramp-text-reveal.",
+  "capacita": [
+   "translate",
+   "opacity"
+  ],
+  "membri": [
+   "T0243",
+   "T0386",
+   "T0865",
+   "T1073",
+   "T1125",
+   "T1170",
+   "T1452"
+  ],
+  "sintesi": "Il titolo entra con un preset (Smooth Combo, Polished Up, Smooth Up, stile Apple) di movimento e opacità."
+ },
+ {
+  "slug": "text-material-options",
+  "nome": "Opzioni materiale del testo",
+  "categoria": "testo",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Opzione del renderer 3D di After Effects senza equivalente nel motore web.",
+  "capacita": [
+   "3d"
+  ],
+  "membri": [
+   "T0522"
+  ],
+  "sintesi": "Il testo accetta o non accetta ombre e luci tramite le opzioni materiale."
+ },
+ {
+  "slug": "font-pairing-hierarchy",
+  "nome": "Abbinamento di font e pesi",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [],
+  "membri": [
+   "T0286",
+   "T0326",
+   "T0409",
+   "T0576",
+   "T0592",
+   "T0895",
+   "T1017",
+   "T1480",
+   "T1551",
+   "T0397"
+  ],
+  "sintesi": "Contrasto tipografico: pesi diversi (Black o semibold contro light o regular), dimensioni scalate dal più grande al più piccolo, font display con corsivo per la parola d'accento, maiuscole disattivate per un look discreto."
+ },
+ {
+  "slug": "text-placement-balance",
+  "nome": "Posizionamento e allineamento del testo",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [],
+  "membri": [
+   "T0715",
+   "T1364"
+  ],
+  "sintesi": "Il testo successivo va centrato esattamente sulla posizione del precedente, non allineato alla riga sopra o sotto, e l'a capo, l'allineamento e la dimensione vanno ritoccati finché il blocco appare equilibrato."
+ },
+ {
+  "slug": "number-counter-expression",
+  "nome": "Contatore numerico con espressione",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "counter",
+   "expression-bounce"
+  ],
+  "membri": [
+   "T0206",
+   "T1056"
+  ],
+  "sintesi": "Uno Slider Control pilota l'espressione sul Source Text: i keyframe dello slider (curva a picco) fanno scorrere il numero (da 1 a 50 o da 23 in giù) senza ricostruire il testo."
+ },
+ {
+  "slug": "odometer-number-roll",
+  "nome": "Cifre che scorrono come contachilometri",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "counter",
+   "translate",
+   "clip"
+  ],
+  "membri": [
+   "T1012",
+   "T1051"
+  ],
+  "sintesi": "Colonna di cifre decrescenti o due cifre sovrapposte scorrono in verticale con curva a campana dentro un contenitore mascherato, come un contatore che cambia."
+ },
+ {
+  "slug": "flow-easing-plugin",
+  "nome": "Plugin Flow per curve di easing",
+  "categoria": "flusso-di-lavoro",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Plugin a pagamento di AE Scripts; l'easing si ottiene già con le curve del motore.",
+  "capacita": [],
+  "membri": [
+   "T0741"
+  ],
+  "sintesi": "Applicare e salvare preset di curve di easing sui keyframe selezionati senza aprire il Graph Editor."
+ },
+ {
+  "slug": "mid-easing-curve",
+  "nome": "Curva di easing a campana",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [],
+  "membri": [
+   "T1550"
+  ],
+  "sintesi": "La curva «mid» parte lenta, accelera al centro e rallenta alla fine; si applica ai keyframe selezionati dal Graph Editor."
+ },
+ {
+  "slug": "wiggly-letters-selector",
+  "nome": "Lettere con Wiggly Selector",
+  "categoria": "testo",
+  "esito": "esistente",
+  "rif": "wiggly-letters",
+  "capacita": [
+   "wiggle",
+   "translate",
+   "rotate"
+  ],
+  "membri": [
+   "T1026",
+   "T1288"
+  ],
+  "sintesi": "Un animatore di posizione e rotazione con Wiggly Selector (modalità Add per far saltare le lettere) fa tremare ogni lettera in modo indipendente."
+ },
+ {
+  "slug": "posterized-letter-dance",
+  "nome": "Lettere che ballano con wiggle posterizzato",
+  "categoria": "testo",
+  "esito": "variante",
+  "rif": "wiggly-letters",
+  "capacita": [
+   "wiggle",
+   "posterize",
+   "translate",
+   "rotate",
+   "text-split"
+  ],
+  "membri": [
+   "T0942"
+  ],
+  "sintesi": "Ogni lettera ha posizione X/Y e rotazione guidate da wiggle con Posterize che riduce la frequenza, così il movimento casuale procede a scatti."
+ },
+ {
+  "slug": "trim-path-line-draw",
+  "nome": "Linea o forma disegnata con Trim Paths",
+  "categoria": "forma",
+  "esito": "esistente",
+  "rif": "trim-path-draw",
+  "capacita": [
+   "trim-path"
+  ],
+  "membri": [
+   "T0034",
+   "T0154",
+   "T0342",
+   "T0398",
+   "T0432",
+   "T0510",
+   "T0601",
+   "T0618",
+   "T0653",
+   "T0730",
+   "T0752",
+   "T0784",
+   "T0909",
+   "T0922",
+   "T0977",
+   "T1227"
+  ],
+  "sintesi": "Il tratto (senza fill, line cap rotondo, 3-8 px) si disegna o si cancella animando End da 0 a 100% con easing a picco; vale per linee, sottolineature, cerchi, spunte, frecce, corone e contorni di pulsanti, con sfasamento tra le forme."
+ },
+ {
+  "slug": "progress-bar-fill",
+  "nome": "Barra di avanzamento",
+  "categoria": "grafico",
+  "esito": "variante",
+  "rif": "trim-path-draw",
+  "capacita": [
+   "trim-path",
+   "rounded-rect",
+   "opacity",
+   "mask-shape"
+  ],
+  "membri": [
+   "T0045",
+   "T0117",
+   "T1522"
+  ],
+  "sintesi": "Una base (opacità 20% o colore) con sopra un riempimento che cresce con Trim Paths o maschera rettangolare fino a un punto oltre il centro, con andatura morbida."
+ },
+ {
+  "slug": "trim-path-neon-orbit",
+  "nome": "Linea luminosa che orbita",
+  "categoria": "effetto",
+  "esito": "variante",
+  "rif": "trim-path-draw",
+  "capacita": [
+   "trim-path",
+   "glow"
+  ],
+  "membri": [
+   "T0625"
+  ],
+  "sintesi": "Trim Paths con segmento del 20% (Start/End) e Offset che compie un giro completo fa girare una linea luminosa attorno a un cerchio."
+ },
+ {
+  "slug": "trim-path-frame-brackets",
+  "nome": "Contorno o parentesi che incorniciano",
+  "categoria": "forma",
+  "esito": "variante",
+  "rif": "trim-path-draw",
+  "capacita": [
+   "trim-path"
+  ],
+  "membri": [
+   "T0749",
+   "T0751"
+  ],
+  "sintesi": "Un contorno attorno alla parola, o due forme simmetriche ai lati, si disegnano verso il centro con End da 0% fino a chiudersi attorno al testo."
+ },
+ {
+  "slug": "line-grow-punch-in",
+  "nome": "Linea che parte con uno scatto",
+  "categoria": "forma",
+  "esito": "variante",
+  "rif": "trim-path-draw",
+  "capacita": [
+   "trim-path",
+   "translate",
+   "scale"
+  ],
+  "membri": [
+   "T0131",
+   "T1276"
+  ],
+  "sintesi": "Una linea bianca parte da un punto piccolo o dal basso con un colpo iniziale rapido (picco ripido) e cresce fino alla larghezza o altezza finale; un rettangolo di un solo frame può dare un flash."
+ },
+ {
+  "slug": "trim-path-dashed-line",
+  "nome": "Linea tratteggiata che si disegna",
+  "categoria": "forma",
+  "esito": "variante",
+  "rif": "trim-path-draw",
+  "capacita": [
+   "trim-path"
+  ],
+  "membri": [
+   "T1269"
+  ],
+  "sintesi": "La linea con dashes (vuoti tra i segmenti) si disegna da inizio a fine con End keyframato, dando ritmo grafico."
+ },
+ {
+  "slug": "circle-follows-path",
+  "nome": "Cerchio lungo un tracciato",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "trim-path",
+   "translate"
+  ],
+  "membri": [
+   "T1270"
+  ],
+  "sintesi": "Il path della linea viene copiato sulla posizione del cerchio: il punto percorre la linea mentre questa si disegna, con curva a picco a sinistra."
+ },
+ {
+  "slug": "hand-drawn-stroke-text",
+  "nome": "Testo disegnato a mano",
+  "categoria": "testo",
+  "esito": "variante",
+  "rif": "trim-path-draw",
+  "capacita": [
+   "trim-path",
+   "text-split"
+  ],
+  "membri": [
+   "T0433",
+   "T0643"
+  ],
+  "sintesi": "Il testo viene convertito in forme o maschere a penna per lettera e ogni tracciato è rivelato con End da 0%, invece di disegnare le linee a mano sopra il testo."
+ },
+ {
+  "slug": "in-frame-line-reveal",
+  "nome": "Linea disegnata dentro un riquadro",
+  "categoria": "forma",
+  "esito": "variante",
+  "rif": "trim-path-draw",
+  "capacita": [
+   "trim-path",
+   "clip"
+  ],
+  "membri": [
+   "T1549"
+  ],
+  "sintesi": "Una linea con Trim Paths viene limitata a un riquadro arrotondato con track matte, come una finestra che rivela."
+ },
+ {
+  "slug": "linear-wipe-tape-reveal",
+  "nome": "Nastro rivelato con Linear Wipe",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "clip",
+   "gradient"
+  ],
+  "membri": [
+   "T0630"
+  ],
+  "sintesi": "Un tratto arancione si rivela da un lato con Linear Wipe (completamento da 100% a 0%) e bordo sfumato con Feather."
+ },
+ {
+  "slug": "pen-arrow-shape",
+  "nome": "Freccia a penna con taper",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "trim-path"
+  ],
+  "membri": [
+   "T1250",
+   "T1251"
+  ],
+  "sintesi": "Tracciato aperto con Pen tool, line cap e join rotondi per la punta; il Taper al 100% assottiglia il tratto verso l'inizio come disegnato a mano."
+ },
+ {
+  "slug": "stroke-line-primitives",
+  "nome": "Stroke e linee di base",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [],
+  "membri": [
+   "T0298",
+   "T0785"
+  ],
+  "sintesi": "Linee senza fill con stroke sottile e line cap rotondo danno contorni più puliti; uno stroke più spesso con estremità rotonde resta leggero."
+ },
+ {
+  "slug": "icons-from-shapes",
+  "nome": "Icone costruite con forme semplici",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "mask-shape",
+   "trim-path",
+   "gradient"
+  ],
+  "membri": [
+   "T0114",
+   "T0659",
+   "T0787",
+   "T0975",
+   "T1173",
+   "T1517",
+   "T1518",
+   "T1519",
+   "T1538",
+   "T1556"
+  ],
+  "sintesi": "Icone (play, pausa, frecce, più, badge, glifi, penna, bacchetta, spunta con gradiente radiale) nascono da triangoli, rettangoli arrotondati, tratti rotondi e maschere, con duplicati ruotati o specchiati per le versioni opposte e distanze simmetriche."
+ },
+ {
+  "slug": "magnifier-icon",
+  "nome": "Lente d'ingrandimento",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rotate",
+   "translate",
+   "scale"
+  ],
+  "membri": [
+   "T0465",
+   "T0820"
+  ],
+  "sintesi": "Un cerchio a solo contorno bianco (3-4 px) più un manico con cap rotondo forma la lente; può muoversi con posizione e rotazione e ricevere un breve schiacciamento di scala."
+ },
+ {
+  "slug": "play-button-pop",
+  "nome": "Pulsante play che pulsa",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "opacity",
+   "glow"
+  ],
+  "membri": [
+   "T0675",
+   "T1086"
+  ],
+  "sintesi": "Un triangolo bianco di play (stella a 3 punti) compare con movimento verticale, si schiaccia in scala e svanisce, oppure riceve un deep glow con esposizione ridotta."
+ },
+ {
+  "slug": "folder-icon",
+  "nome": "Cartella da rettangoli",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "gradient",
+   "shadow"
+  ],
+  "membri": [
+   "T0215",
+   "T0216",
+   "T1234"
+  ],
+  "sintesi": "Rettangoli arrotondati duplicati e schiacciati formano fogli, fronte e retro (gradiente giallo a due punti); il fronte si modella convertendo in Bezier e abbassando i due punti superiori, con drop shadow a distanza zero."
+ },
+ {
+  "slug": "envelope-icon",
+  "nome": "Busta con alette",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "gradient"
+  ],
+  "membri": [
+   "T0557",
+   "T0558",
+   "T0561"
+  ],
+  "sintesi": "Rettangoli convertiti in Bezier con un punto trascinato in alto fanno le alette; un biglietto con gradiente lineare a due colori esce dalla busta e linee sottili di 2 px semitrasparenti suggeriscono le pieghe."
+ },
+ {
+  "slug": "bezier-modeled-shape",
+  "nome": "Forme modellate con punti Bezier",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "mask-shape"
+  ],
+  "membri": [
+   "T0236",
+   "T0684"
+  ],
+  "sintesi": "Un triangolo o rettangolo arrotondato viene convertito in Bezier e si eliminano o spostano punti e lati per ottenere sagome come la freccia navigatore o il cestino."
+ },
+ {
+  "slug": "pointer-cursor-shape",
+  "nome": "Forma del cursore a freccia",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "cursor",
+   "rounded-rect",
+   "shadow"
+  ],
+  "membri": [
+   "T0366",
+   "T0663",
+   "T1036"
+  ],
+  "sintesi": "Un triangolo da Star tool (rotazione 180) viene convertito in Bezier, ridotto di punti e arrotondato: puntatore bianco con contorno scuro sottile e ombra morbida, scala circa 75%."
+ },
+ {
+  "slug": "pointer-cursor-move",
+  "nome": "Cursore che si sposta e ruota",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "cursor",
+   "translate",
+   "rotate"
+  ],
+  "membri": [
+   "T0007",
+   "T0023",
+   "T0281",
+   "T0665",
+   "T0691",
+   "T0833",
+   "T0834",
+   "T0869",
+   "T1037",
+   "T1105"
+  ],
+  "sintesi": "Il puntatore entra (a volte in dissolvenza) con keyframe di posizione e rotazione attorno alla punta (anchor in cima), curva a picco a sinistra, guidato da un null controller; il ritorno è la copia dei keyframe invertita nel tempo."
+ },
+ {
+  "slug": "click-press-scale",
+  "nome": "Pressione del click con scala",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "cursor",
+   "opacity"
+  ],
+  "membri": [
+   "T0008",
+   "T0022",
+   "T0179",
+   "T0283",
+   "T0369",
+   "T0664",
+   "T0827",
+   "T0993",
+   "T1053",
+   "T1097",
+   "T1132",
+   "T1238"
+  ],
+  "sintesi": "Il cursore o il pulsante scende a scala 80-96% per 2-3 frame e risale (keyframe copiato), con easing; gli elementi collegati (cornice, tasto, selezione) rispondono nello stesso istante."
+ },
+ {
+  "slug": "click-response-expansion",
+  "nome": "Risposta del layout al click",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "translate",
+   "expression-bounce"
+  ],
+  "membri": [
+   "T0870",
+   "T1038",
+   "T1328"
+  ],
+  "sintesi": "Subito dopo il click il frame si allarga o la mappa sale con un rimbalzo da espressione, sfasato di un frame, così l'evento sembra fisico."
+ },
+ {
+  "slug": "fill-color-change",
+  "nome": "Cambio colore del riempimento",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color",
+   "text-swap"
+  ],
+  "membri": [
+   "T0829",
+   "T0967",
+   "T0992",
+   "T1054"
+  ],
+  "sintesi": "Un keyframe di Fill Color cambia tinta nell'istante dell'azione (nero-bianco, arancione), a volte con il testo che passa da Start a Pause."
+ },
+ {
+  "slug": "chat-bubble-tail",
+  "nome": "Fumetto con coda",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "mask-shape"
+  ],
+  "membri": [
+   "T0486",
+   "T1130"
+  ],
+  "sintesi": "Un rettangolo arrotondato convertito in Bezier con un punto o un triangolo aggiunto per la coda, nello stesso colore del pulsante."
+ },
+ {
+  "slug": "shape-path-morph",
+  "nome": "Morph di tracciato tra forme",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "morph"
+  ],
+  "membri": [
+   "T0202",
+   "T0241",
+   "T0487",
+   "T0765",
+   "T0766"
+  ],
+  "sintesi": "Il keyframe del path di una forma viene copiato sull'altra (cerchio, rettangolo, triangolo, fumetto) e i vertici si interpolano; il vertice più grande va impostato come primo punto in entrambe per evitare torsioni."
+ },
+ {
+  "slug": "mask-path-animation",
+  "nome": "Maschera animata sul path",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "mask-shape",
+   "morph"
+  ],
+  "membri": [
+   "T0340",
+   "T0673",
+   "T1509"
+  ],
+  "sintesi": "Il Mask Path viene keyframato spostando i punti, in modo fluido o a scatti con hold keyframe, per far cambiare proporzioni o rivelare più elementi in tempi diversi."
+ },
+ {
+  "slug": "chart-line-growth-mask",
+  "nome": "Grafico a linea che cresce",
+  "categoria": "grafico",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "chart",
+   "mask-shape",
+   "trim-path"
+  ],
+  "membri": [
+   "T0018",
+   "T1311"
+  ],
+  "sintesi": "La linea del grafico disegnata con la penna si rivela animando in una sola direzione il mask path (con punti aggiunti a mano) con easing morbido."
+ },
+ {
+  "slug": "bar-chart-repeater",
+  "nome": "Grafico a barre",
+  "categoria": "grafico",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "chart",
+   "repeater",
+   "rounded-rect",
+   "scale"
+  ],
+  "membri": [
+   "T0017",
+   "T0919"
+  ],
+  "sintesi": "Una barra si duplica con Repeater (35 copie) o per copia di rettangoli arrotondati a distanza uniforme, poi ogni barra cresce una alla volta con altezza diversa."
+ },
+ {
+  "slug": "staggered-bars-timeline",
+  "nome": "Barre in timeline finta",
+  "categoria": "grafico",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "translate"
+  ],
+  "membri": [
+   "T1500",
+   "T0115"
+  ],
+  "sintesi": "Barre arrotondate di colori e larghezze diverse entrano da lati diversi con opacità e posizione a picco, fermandosi con un rallentamento lungo."
+ },
+ {
+  "slug": "roughen-edge-mask",
+  "nome": "Bordo strappato con Roughen Edges",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "mask-shape",
+   "clip"
+  ],
+  "membri": [
+   "T0088",
+   "T0257",
+   "T0305"
+  ],
+  "sintesi": "Una maschera a punte disegnata con la penna riceve Roughen Edges (Border 45-70, Complexity 10) per bordi sfilacciati, come carta strappata; il path può animarsi."
+ },
+ {
+  "slug": "split-shape-inverted-masks",
+  "nome": "Forma spezzata con maschere invertite",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "mask-shape",
+   "translate",
+   "rotate"
+  ],
+  "membri": [
+   "T0107",
+   "T0551",
+   "T0566",
+   "T1201",
+   "T1202"
+  ],
+  "sintesi": "Una maschera e la copia invertita (espansione di pochi pixel) dividono logo, testo o notifica in due metà che ruotano e si allontanano in direzioni opposte, con curva a picco al centro."
+ },
+ {
+  "slug": "circle-mask-expand-reveal",
+  "nome": "Rivelazione con maschera circolare",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "mask-shape",
+   "clip",
+   "scale"
+  ],
+  "membri": [
+   "T0831",
+   "T0863",
+   "T1069",
+   "T1124",
+   "T1267"
+  ],
+  "sintesi": "Un cerchio mascherato (anche invertito) si espande con Mask Expansion o Mask Path dal centro verso i bordi, rivelando il contenuto, con curva a picco a sinistra."
+ },
+ {
+  "slug": "inverted-mask-color-reveal",
+  "nome": "Rivelazione colore con maschera invertita",
+  "categoria": "transizione",
+  "esito": "variante",
+  "rif": "wipe-color-reveal",
+  "capacita": [
+   "mask-shape",
+   "color"
+  ],
+  "membri": [
+   "T0247"
+  ],
+  "sintesi": "Una maschera sul livello invertito si espande fino a riempire il frame e la zona invertita cresce rivelando il cambio di colore."
+ },
+ {
+  "slug": "feathered-mask-vignette",
+  "nome": "Maschera sfumata",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "mask-shape",
+   "blur",
+   "clip"
+  ],
+  "membri": [
+   "T0231",
+   "T0351",
+   "T0410",
+   "T1061",
+   "T1258",
+   "T1431"
+  ],
+  "sintesi": "Una maschera (ellisse o rettangolo) con feather alto sfuma il bordo di soggetto, logo o immagine; invertita su Radial Blur lascia il centro nitido e sfuma i bordi."
+ },
+ {
+  "slug": "rounded-rect-size-expand",
+  "nome": "Cornice che si espande con Size",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "translate",
+   "scale"
+  ],
+  "membri": [
+   "T0004",
+   "T0041",
+   "T0297",
+   "T0331",
+   "T0344",
+   "T0577",
+   "T0661",
+   "T0819",
+   "T0842",
+   "T0910",
+   "T0970",
+   "T1046",
+   "T1108",
+   "T1129",
+   "T1473"
+  ],
+  "sintesi": "Un rettangolo arrotondato cambia Size con Constrain Proportions disattivato (prima X, poi Y) e Position, con curva a picco a sinistra o centro; il testo o il logo si sposta in sincronia e il contenuto sembra deformarsi."
+ },
+ {
+  "slug": "roundness-morph",
+  "nome": "Morph con Roundness",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "morph"
+  ],
+  "membri": [
+   "T0987",
+   "T1122",
+   "T1169"
+  ],
+  "sintesi": "Roundness passa dal massimo (cerchio) a valori bassi e Size si allarga: cerchio, pillola o angoli netti con keyframe sfasati."
+ },
+ {
+  "slug": "scale-pop-from-zero",
+  "nome": "Forme che scalano da zero",
+  "categoria": "forma",
+  "esito": "variante",
+  "rif": "shape-pop",
+  "capacita": [
+   "scale",
+   "rotate",
+   "expression-bounce"
+  ],
+  "membri": [
+   "T0584",
+   "T1394",
+   "T1397",
+   "T1541"
+  ],
+  "sintesi": "Cerchi, cornici o rettangoli arrotondati scalano da 0 a pieno (Easy Ease, picco a sinistra), a volte con rotazione da espressione, ancora nell'angolo o ritardo che crea cascata."
+ },
+ {
+  "slug": "bounce-expression-ui",
+  "nome": "Elementi UI con rimbalzo da espressione",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "expression-bounce",
+   "translate",
+   "scale",
+   "rotate"
+  ],
+  "membri": [
+   "T0180",
+   "T0242",
+   "T0501",
+   "T0824",
+   "T1104",
+   "T1200",
+   "T1326"
+  ],
+  "sintesi": "Posizione, Size, scala o rotazione di pulsanti, card e miniature oscillano con la stessa espressione di rimbalzo copiata, con tempi sfasati di pochi frame."
+ },
+ {
+  "slug": "track-matte-shape-reveal",
+  "nome": "Rivelazione con track matte a forma",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "clip",
+   "mask-shape",
+   "rounded-rect",
+   "translate"
+  ],
+  "membri": [
+   "T0013",
+   "T0498",
+   "T0602",
+   "T0603",
+   "T1050",
+   "T1084",
+   "T1087",
+   "T1441"
+  ],
+  "sintesi": "Un rettangolo arrotondato o cover fa da track matte (anche invertito) per logo, banner o immagini: il contenuto si vede solo nella sagoma, che si apre con Size o scala orizzontale da zero."
+ },
+ {
+  "slug": "rounded-corner-image-mask",
+  "nome": "Angoli arrotondati su immagini",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "clip",
+   "image"
+  ],
+  "membri": [
+   "T0637",
+   "T1349"
+  ],
+  "sintesi": "Una forma o maschera arrotondata ritaglia screenshot e asset precomposti eliminando gli angoli spigolosi, per leggerli come card."
+ },
+ {
+  "slug": "thumbnail-stagger-slide-in",
+  "nome": "Miniature che salgono in cascata",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "image",
+   "translate",
+   "opacity",
+   "clip"
+  ],
+  "membri": [
+   "T0605",
+   "T0924"
+  ],
+  "sintesi": "Più miniature arrotondate salgono dal basso con opacità da 0 e keyframe sfasati (Ctrl+Alt) con curva a picco a sinistra, mascherate dal frame."
+ },
+ {
+  "slug": "circular-thumbnail-orbit",
+  "nome": "Miniature disposte in cerchio",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "image",
+   "rotate",
+   "translate"
+  ],
+  "membri": [
+   "T0542"
+  ],
+  "sintesi": "Miniature con maschera arrotondata sono ruotate e disposte su un cerchio, con rotazioni opposte che le tengono dritte."
+ },
+ {
+  "slug": "ring-pulse-loop",
+  "nome": "Anello che si espande e svanisce",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "opacity",
+   "expression-bounce"
+  ],
+  "membri": [
+   "T0775",
+   "T0791",
+   "T0918"
+  ],
+  "sintesi": "Un anello o bolla bianca cresce da zero mentre l'opacità cala (100 poi circa 20 o 0) e loopOut lo ripete, come onda d'urto o indicatore live."
+ },
+ {
+  "slug": "label-opacity-fade",
+  "nome": "Etichetta che appare o svanisce",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "opacity"
+  ],
+  "membri": [
+   "T0490",
+   "T1101"
+  ],
+  "sintesi": "Etichette o numeri compaiono in dissolvenza da 0 a 100% nel momento giusto o svaniscono da 100% a 0%, parentati all'elemento a cui appartengono."
+ },
+ {
+  "slug": "pen-tip-draws-frame",
+  "nome": "Penna che disegna una cornice",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "rotate",
+   "translate"
+  ],
+  "membri": [
+   "T1218",
+   "T1219"
+  ],
+  "sintesi": "Una penna guidata da un null (posizione e rotazione) attraversa lo schermo mentre il rettangolo si allarga in X, con mid-graph."
+ },
+ {
+  "slug": "rounded-rect-container",
+  "nome": "Contenitori in rettangolo arrotondato",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "shadow",
+   "color",
+   "gradient"
+  ],
+  "membri": [
+   "T0039",
+   "T0299",
+   "T0325",
+   "T0365",
+   "T0380",
+   "T0463",
+   "T0832",
+   "T0840",
+   "T0966",
+   "T1128",
+   "T1516",
+   "T1531"
+  ],
+  "sintesi": "Rettangoli arrotondati (Roundness 95-145) fanno da cornice, pulsante, barra di ricerca, etichetta prezzo o pannello, con fill pieno o ridotto al 10-20%, stroke sottile, drop shadow morbida a bassa opacità e strati duplicati per il vetro."
+ },
+ {
+  "slug": "outline-frame-shape",
+  "nome": "Cornice solo contorno",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "opacity",
+   "3d"
+  ],
+  "membri": [
+   "T0531",
+   "T0904",
+   "T0998"
+  ],
+  "sintesi": "Un contorno sottile (anche tratteggiato, 5% di opacità o 3D dietro il testo) aggiunge profondità senza competere con il titolo."
+ },
+ {
+  "slug": "grid-background",
+  "nome": "Sfondo a griglia",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "opacity",
+   "color"
+  ],
+  "membri": [
+   "T0431",
+   "T0719"
+  ],
+  "sintesi": "Una griglia sottile (Effetto Grid, Border 2) semitrasparente o di colore quasi uguale allo sfondo struttura il fondo senza distrarre."
+ },
+ {
+  "slug": "feathered-grid-mask",
+  "nome": "Griglia ritagliata da ellisse sfumata",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "mask-shape",
+   "blur",
+   "opacity"
+  ],
+  "membri": [
+   "T0224",
+   "T0955",
+   "T1337"
+  ],
+  "sintesi": "Una griglia precomposta è mascherata da un'ellisse con feather alto: le linee restano visibili al centro e sfumano verso i bordi."
+ },
+ {
+  "slug": "gradient-background",
+  "nome": "Sfondo a gradiente",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "rotate",
+   "blur"
+  ],
+  "membri": [
+   "T0014",
+   "T0036",
+   "T0108"
+  ],
+  "sintesi": "Un gradiente lineare a due-quattro colori su shape layer, una stella a otto punte che ruota o una forma fluida allungata, con blur leggero e bordi sfumati, dà una base morbida."
+ },
+ {
+  "slug": "hypnotic-repeater-ellipses",
+  "nome": "Cerchi concentrici ipnotici",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "repeater",
+   "gradient",
+   "scale",
+   "rotate"
+  ],
+  "membri": [
+   "T0032"
+  ],
+  "sintesi": "Un cerchio con gradiente lineare viene replicato con Repeater in cerchi concentrici con scala e rotazione animate e curve lente."
+ },
+ {
+  "slug": "gradient-stroke-frame",
+  "nome": "Bordo con gradiente",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "rounded-rect"
+  ],
+  "membri": [
+   "T0638"
+  ],
+  "sintesi": "Lo stroke usa un gradiente lineare bianco-grigio; spostare i punti rende il passaggio più morbido o più netto."
+ },
+ {
+  "slug": "repeater-road-lines",
+  "nome": "Linee strada con Repeater",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "repeater",
+   "translate",
+   "opacity"
+  ],
+  "membri": [
+   "T0051"
+  ],
+  "sintesi": "Le linee orizzontali della strada si replicano con Repeater e scorrono, con opacità da 0%, dando l'idea di guida."
+ },
+ {
+  "slug": "burst-triangle-repeater",
+  "nome": "Triangoli a raggiera",
+  "categoria": "effetto",
+  "esito": "variante",
+  "rif": "testo-burst-pop",
+  "capacita": [
+   "repeater",
+   "scale",
+   "rotate",
+   "opacity"
+  ],
+  "membri": [
+   "T1212"
+  ],
+  "sintesi": "Un triangolo replicato 8 volte con Repeater nello stesso punto si apre a raggiera con scala, rotazione e opacità in sequenza."
+ },
+ {
+  "slug": "tape-strip-motion-tile",
+  "nome": "Nastro adesivo con Motion Tile",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "repeater",
+   "clip"
+  ],
+  "membri": [
+   "T1490"
+  ],
+  "sintesi": "Una linea bianca con estremità tonde, ripetuta con Motion Tile in una comp lunga e stretta (10000x150), diventa un nastro adesivo."
+ },
+ {
+  "slug": "scrolling-text-banner",
+  "nome": "Banner di testo scorrevole",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "repeater",
+   "translate",
+   "rounded-rect"
+  ],
+  "membri": [
+   "T1529"
+  ],
+  "sintesi": "Il testo ripetuto con Motion Tile scorre in orizzontale dentro un rettangolo con fill al 10%."
+ },
+ {
+  "slug": "stylized-map-masks",
+  "nome": "Mappa stilizzata con maschere",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "mask-shape"
+  ],
+  "membri": [
+   "T1034"
+  ],
+  "sintesi": "Una forma di mappa è composta da più maschere su livelli duplicati, specchiata e ruotata."
+ },
+ {
+  "slug": "parented-rotation-circle",
+  "nome": "Rotazione collegata con parent",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rotate",
+   "opacity"
+  ],
+  "membri": [
+   "T0460"
+  ],
+  "sintesi": "La rotazione di un cerchio colorato è collegata a quella del logo con parent, così i due girano insieme e il cerchio sfuma."
+ },
+ {
+  "slug": "checkout-card-light-sweep",
+  "nome": "Card di checkout con riflesso",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "opacity",
+   "clip",
+   "gradient"
+  ],
+  "membri": [
+   "T0837"
+  ],
+  "sintesi": "Una card bianca arrotondata con barra verde e testi appare in fade-in; un riflesso di luce scorre sul bordo della barra e i testi sono rivelati da un track matte."
+ },
+ {
+  "slug": "stroke-deep-glow-masked",
+  "nome": "Contorno con Deep Glow mascherato",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "glow",
+   "mask-shape"
+  ],
+  "membri": [
+   "T0759"
+  ],
+  "sintesi": "Un contorno rettangolare con maschera sfumata e Deep Glow illumina solo una parte del riquadro con bordi morbidi."
+ },
+ {
+  "slug": "parenting-rig",
+  "nome": "Collegamenti tra livelli",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [],
+  "membri": [
+   "T0772",
+   "T1478"
+  ],
+  "sintesi": "Parentare testo, icona o frame al livello contenitore (scala, posizione) fa seguire ogni elemento al movimento della forma senza keyframe duplicati."
+ },
+ {
+  "slug": "auto-trace-logo",
+  "nome": "Auto-trace di un logo",
+  "categoria": "effetto",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Richiede tracciamento automatico di un raster, non riproducibile come motion.",
+  "capacita": [
+   "mask-shape",
+   "image"
+  ],
+  "membri": [
+   "T0764"
+  ],
+  "sintesi": "Un'immagine viene convertita in maschere vettoriali in base alla luminanza."
+ },
+ {
+  "slug": "social-handle-template",
+  "nome": "Template badge social",
+  "categoria": "ui",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Template a pagamento da pacchetto esterno.",
+  "capacita": [
+   "translate",
+   "scale"
+  ],
+  "membri": [
+   "T1081"
+  ],
+  "sintesi": "Un badge con nome utente social scorre nello schermo e scala in un lato."
+ },
+ {
+  "slug": "rotobrush-isolation",
+  "nome": "Isolamento con Rotobrush",
+  "categoria": "effetto",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Richiede rotoscopia di footage reale.",
+  "capacita": [
+   "footage"
+  ],
+  "membri": [
+   "T1237",
+   "T1246",
+   "T1302"
+  ],
+  "sintesi": "Cursore, soggetto o silhouette sono isolati dal video con Rotobrush e usati come elemento animato o matte per il testo."
+ },
+ {
+  "slug": "text-base-cut-slit",
+  "nome": "Fessura che taglia la base del testo",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "clip",
+   "mask-shape"
+  ],
+  "membri": [
+   "T0327"
+  ],
+  "sintesi": "Un rettangolo sottrae la parte bassa delle lettere del testo principale, creando una fessura orizzontale che separa le due righe."
+ },
+ {
+  "slug": "rotated-3d-text-fade",
+  "nome": "Testo 3D ruotato con dissolvenza",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "rotate",
+   "opacity"
+  ],
+  "membri": [
+   "T0903"
+  ],
+  "sintesi": "Il testo in 3D, ruotato di lato, compare e svanisce con opacità e easing morbido, visibile solo in alcuni istanti."
+ },
+ {
+  "slug": "timer-ring-stroke",
+  "nome": "Anello timer a contorno",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rounded-rect",
+   "scale",
+   "translate"
+  ],
+  "membri": [
+   "T1055"
+  ],
+  "sintesi": "Un cerchio a contorno (stroke 12, roundness alta) appare sul pulsante e si restringe in orizzontale mentre si sposta, aprendo il conto alla rovescia."
+ },
+ {
+  "slug": "stroke-flash-duplicate",
+  "nome": "Contorno giallo che lampeggia",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "opacity",
+   "color",
+   "rounded-rect"
+  ],
+  "membri": [
+   "T1335"
+  ],
+  "sintesi": "Un duplicato del frame senza fill e con stroke giallo compare solo durante l'espansione, lampeggiando per un istante."
+ }
+]

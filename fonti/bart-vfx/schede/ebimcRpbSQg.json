@@ -1,0 +1,153 @@
+{
+ "video": "ebimcRpbSQg",
+ "titolo": "Minimalistic Animation: Less, but Better",
+ "tecniche": [
+  {
+   "nome": "Spot light colorati sull'immagine",
+   "categoria": "3d",
+   "principio": "Due spot light di colore diverso illuminano l'immagine da posizioni separate: la luce superiore e quella inferiore creano un contrasto cromatico che dà un tono futuristico.",
+   "passi_ae": [
+    "Comp 1920x1080, immagine su camera con null e cam control",
+    "Layer > New > Light > Spot, colore blu come primo tentativo",
+    "Luce posizionata in alto sull'immagine",
+    "Luce duplicata e spostata più in basso, colore viola poi rosso",
+    "Luce superiore provata in verde, poi arancione, scelto come colore finale",
+    "Testo: Accepts Lights disattivato, così non viene colpito dalle luci"
+   ],
+   "valori": {
+    "colori_provati": "blu, viola, rosso, verde, arancione"
+   },
+   "minuti": [
+    "0:30",
+    "3:25"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Gradiente a quattro colori sul testo",
+   "categoria": "testo",
+   "principio": "Il testo riceve un gradiente a quattro colori con passaggi morbidi tra bianco e blu, così le lettere cambiano tonalità in modo uniforme.",
+   "passi_ae": [
+    "Testo 'look ahead' creato",
+    "Effetto 4-Color Gradient applicato al testo",
+    "Primo colore bianco, secondo colore blu"
+   ],
+   "valori": {
+    "colore_1": "bianco",
+    "colore_2": "blu"
+   },
+   "minuti": [
+    "1:29",
+    "1:53"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Maschera rettangolare sfumata (feather)",
+   "categoria": "forma",
+   "principio": "Un rettangolo ritaglia l'ultima parte dell'immagine e il feather sfuma il bordo, così la scena si dissolve senza taglio netto.",
+   "passi_ae": [
+    "Rectangle tool sul livello immagine, ritaglio della parte finale",
+    "Feather della maschera (tasto F) per sfumare il bordo",
+    "Maschera regolata nella posizione"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:53",
+    "1:53"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Deep Glow sul testo",
+   "categoria": "effetto",
+   "principio": "Un bagliore intorno al testo lo fa risaltare sopra lo sfondo, con un risultato che il video giudica già curato.",
+   "passi_ae": [
+    "Deep Glow applicato al livello del testo"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:53",
+    "1:53"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Gaussian Blur sull'immagine",
+   "categoria": "effetto",
+   "principio": "Uno sfondo sfocato attira l'attenzione sul testo a fuoco: più il blur è forte, più l'immagine diventa uno sfondo di colore.",
+   "passi_ae": [
+    "Gaussian Blur applicato all'immagine",
+    "Range detto dall'autore: circa 10-15",
+    "Valore finale ridotto a 9"
+   ],
+   "valori": {
+    "range_detto": "10-15",
+    "valore_finale": 9
+   },
+   "minuti": [
+    "2:15",
+    "3:45"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "CC Plastic sull'immagine",
+   "categoria": "effetto",
+   "principio": "Un effetto plastico (CC Plastic) sull'immagine le dà una resa in rilievo; il video lo indica come l'elemento che fa la differenza nella resa finale.",
+   "passi_ae": [
+    "CC Plastic applicato all'immagine",
+    "Disattivato per confronto, poi riattivato"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:15",
+    "3:45"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Dolly della camera con picco di velocità",
+   "categoria": "camera",
+   "principio": "La camera avanza e poi torna indietro con una curva a picco al centro, mentre l'immagine viene scalata: il movimento accelera e rallenta in modo netto invece di restare costante.",
+   "passi_ae": [
+    "P sul cam control: keyframe di Position, spostamento in avanti, poi indietro",
+    "Scala dell'immagine aumentata dalla posizione finale",
+    "Keyframe selezionati, F9, Graph Editor: picco al centro"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:37",
+    "2:37"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Wiggle sul point of interest della camera",
+   "categoria": "camera",
+   "principio": "Il punto di interesse della camera oscilla in modo casuale, spostando leggermente l'inquadratura mentre il dolly avanza.",
+   "passi_ae": [
+    "Camera impostata su two-node (detto 'two-note')",
+    "Transform: Alt+click sullo stopwatch di Point of Interest",
+    "Espressione wiggle con parametri 1,15"
+   ],
+   "valori": {
+    "parametri_wiggle": "1,15"
+   },
+   "minuti": [
+    "2:37",
+    "3:01"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Animazione minimalista con spot light colorati, dolly di camera con wiggle e testo a gradiente su immagine sfocata; il preset di testo 'smooth up' è citato ma non descritto nel parlato, quindi non è incluso tra le tecniche."
+}

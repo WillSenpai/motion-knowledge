@@ -1,0 +1,63 @@
+{
+ "video": "99R13T6YZ4o",
+ "titolo": "Master the Viral IG Effect",
+ "tecniche": [
+  {
+   "nome": "Invert adjustment layer",
+   "categoria": "effetto",
+   "principio": "Un livello di regolazione con Invert inverte i colori del frame sottostante: su una scena in bianco e nero i testi e le zone invertite appaiono come negativo, e le zone invertite diventano il punto di partenza per il reveal.",
+   "passi_ae": [
+    "Layer > New > Adjustment Layer",
+    "Effetto Invert applicato al livello",
+    "Tint opzionale per colorare i testi se la scena non è in bianco e nero"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:44",
+    "0:44"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Slide di posizione con picco di velocità",
+   "categoria": "principio",
+   "principio": "Il livello invertito scivola in una direzione con un movimento rigido, poi la curva easy ease con picco spostato a sinistra rende lo scatto iniziale rapido e il rallentamento graduale.",
+   "passi_ae": [
+    "Keyframe di Position sul livello invertito",
+    "Posizione spostata in X, verso destra all'inizio",
+    "Selezionare i due keyframe, tasto destro > Keyframe Assistant > Easy Ease",
+    "Graph Editor: trascinare il secondo keyframe a sinistra per creare un picco a sinistra",
+    "Reset della posizione prima di applicare le varianti"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:08",
+    "1:33"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Mask reveal sul livello invertito",
+   "categoria": "forma",
+   "principio": "Una maschera sul livello invertito si espande o si sposta fino a riempire il frame, così la zona invertita cresce gradualmente e rivela il cambio di colore.",
+   "passi_ae": [
+    "Ellipse tool con Shift, poi Ctrl+T per ingrandire e centrare la maschera",
+    "Mask Expansion impostato su un valore negativo, così la maschera non si vede",
+    "Stopwatch dell'espansione, keyframe all'inizio, poi un keyframe con pixel aumentati fino a riempire il frame",
+    "Variante: cerchio spostato in altre posizioni con Ctrl+T e pixel aumentati per ogni posizione",
+    "Variante: Polygon tool, stopwatch sul Mask Path, trascinare un angolo fino a riempire il frame, Ctrl+Shift per scalare in modo uniforme, Easy Ease, picco a sinistra nel Graph Editor",
+    "Motion blur attivo sulla maschera per un'espansione più morbida"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:59",
+    "3:08"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tutorial del viral effect su Instagram: livello di regolazione Invert, slide di posizione con picco e reveal con maschere su una scena 3D; il video inizia con un richiamo promozionale allo shop di asset dell'autore."
+}

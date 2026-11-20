@@ -19,7 +19,7 @@ const leggi = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) 
 
 let n = 0, parole = 0;
 for (const [yt, s] of Object.entries(stato)) {
-  if (s.esito !== 'ok') continue;
+  if (s.esito !== 'ok' || !s.eyes_id) continue; // senza eyes_id l'indicizzazione non è davvero riuscita
   const d = path.join(CACHE, s.eyes_id);
   const src = leggi(path.join(d, 'source.json')) || {};
   const tr = leggi(path.join(d, 'transcript.json'));

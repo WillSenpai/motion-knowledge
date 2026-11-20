@@ -1,0 +1,79 @@
+{
+ "video": "WJIz-d4mQpI",
+ "titolo": "How to Instantly Hook Viewers on Instagram",
+ "tecniche": [
+  {
+   "nome": "3D camera push-in with null control",
+   "categoria": "camera",
+   "principio": "Testo e video sono separati in profondità sull'asse Z; la camera si avvicina e il movimento su Z dà l'impressione di profondità. Un null controlla la camera e i due layer insieme.",
+   "passi_ae": [
+    "Composizione con il testo su due righe, dimensione del font regolata",
+    "Nuova camera, preset 35 mm, tipo Two-Node; nuovo null; parenta la camera al null",
+    "Attiva il 3D su null, testo e video; sposta il video su Z per creare distanza",
+    "Scala il video per riempire il frame",
+    "Keyframe di posizione sul null, avvicinamento; seleziona i keyframe, Easy Ease, Graph Editor: picco a sinistra e fine lenta"
+   ],
+   "valori": {
+    "lunghezza_obiettivo": "35 mm",
+    "vista": "Custom view 1"
+   },
+   "minuti": [
+    "0:29",
+    "2:37"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Camera wiggle shake",
+   "categoria": "camera",
+   "principio": "Un'espressione wiggle sul punto di interesse della camera fa oscillare tutta la scena, con un tremolio leggero e poi più marcato.",
+   "passi_ae": [
+    "Proprietà Camera Transform: Alt+clic sul Point of Interest",
+    "Espressione wiggle(1, 10); poi aumenta a wiggle(1.5, 15)"
+   ],
+   "valori": {
+    "wiggle_iniziale": "1, 10",
+    "wiggle_finale": "1.5, 15"
+   },
+   "minuti": [
+    "2:57",
+    "3:24"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Text downward drift with steep ease",
+   "categoria": "testo",
+   "principio": "Il testo scende verso il basso con una partenza veloce e un rallentamento finale, con una curva a picco a sinistra.",
+   "passi_ae": [
+    "Keyframe di posizione sul testo, poi sposta il testo verso il basso",
+    "Seleziona i keyframe, Easy Ease, Graph Editor: stessa curva a picco a sinistra; regola finché non è giusta"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:24",
+    "3:44"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Motion blur",
+   "categoria": "effetto",
+   "principio": "La sfocatura lungo il movimento rende più fluidi i movimenti veloci.",
+   "passi_ae": [
+    "Attiva il motion blur sui layer in movimento"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:44",
+    "3:44"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Tre tecniche 3D per catturare l'attenzione: push-in con camera e null, wiggle di camera e scorrimento del testo, più motion blur."
+}

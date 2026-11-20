@@ -1,0 +1,63 @@
+{
+ "video": "wee0qqMsHgQ",
+ "titolo": "How to Create Viral Animated Timeline",
+ "tecniche": [
+  {
+   "nome": "Staggered bars timeline",
+   "categoria": "forma",
+   "principio": "Barre arrotondate di colori e larghezze diversi entrano da lati diversi e si fermano con un rallentamento lungo, componendo una timeline fittizia.",
+   "passi_ae": [
+    "Rounded rectangle tool; fill solido, stroke disattivato, arrotondamento ridotto",
+    "Colore campionato dalla forma con il color picker",
+    "Duplica il layer e cambia colore; deseleziona Constraint Proportions e varia X per cambiare la larghezza",
+    "Seleziona tutti i layer, F9, Graph Editor: picco a sinistra e fine molto lenta",
+    "Attiva lo switch Motion Blur; pre-componi tutto come 'timeline'"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:21",
+    "1:46"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Glow on timeline comp",
+   "categoria": "effetto",
+   "principio": "Un alone luminoso attorno alla composizione delle barre le dà un aspetto luminoso, da interfaccia digitale.",
+   "passi_ae": [
+    "Applica l'effetto Glow alla precomp 'timeline' e cerca il punto giusto"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:46",
+    "1:46"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "3D camera with point-of-interest wiggle",
+   "categoria": "camera",
+   "principio": "Gli elementi sono separati in profondità su asse Z; una camera a due nodi li inquadra e un null la controlla. Il punto di interesse oscilla con wiggle, dando un tremolio tridimensionale.",
+   "passi_ae": [
+    "Attiva il 3D sul logo AE e sulla timeline, sposta sotto il logo e separa con l'asse Z",
+    "Nuova camera, preset 35 mm, tipo Two-Node",
+    "Crea un null, attiva il 3D, parenta la camera al null per muoverla",
+    "Ctrl+K: aumenta la larghezza della composizione per evitare tagli",
+    "Graph Editor, Point of Interest: espressione wiggle(1, 15), poi intensità 1.3"
+   ],
+   "valori": {
+    "lunghezza_obiettivo": "35 mm",
+    "wiggle_parametri_detti": "1, 15 poi 1.3"
+   },
+   "minuti": [
+    "2:07",
+    "3:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tutorial di animazione per una timeline fittizia da UI: barre arrotondate con movimento sfalsato, glow e camera 3D con wiggle."
+}

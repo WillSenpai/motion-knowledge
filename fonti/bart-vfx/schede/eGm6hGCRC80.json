@@ -1,0 +1,48 @@
+{
+ "video": "eGm6hGCRC80",
+ "titolo": "How to Create Custom Overlays in After Effects",
+ "tecniche": [
+  {
+   "nome": "Overlay di rumore Turbulent Noise",
+   "categoria": "effetto",
+   "principio": "Rumore frattale in bianco su nero, scalato in verticale ed evoluto nel tempo, produce macchie di luce in movimento che si sovrappongono al video come un overlay vintage.",
+   "passi_ae": [
+    "Solid 'overlay' creato",
+    "Effetto Turbulent Noise applicato",
+    "Fractal Type: turbulent sharp",
+    "Invert attivo, contrasto e luminosità aumentati; Complexity aumentata",
+    "Transform: Uniform Scaling disattivato, Scale Height a circa 300",
+    "Contrasto ridotto per renderlo meno visibile",
+    "Evolution: Alt+click su Random Seed, espressione time*6"
+   ],
+   "valori": {
+    "fractal_type": "turbulent sharp",
+    "scale_height": 300,
+    "random_seed_espressione": "time*6"
+   },
+   "minuti": [
+    "0:00",
+    "0:59"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Blend mode Screen per overlay",
+   "categoria": "effetto",
+   "principio": "In modalità Screen il nero del livello sparisce e il bianco si somma all'immagine sottostante, così l'overlay agisce come una luce sopra il filmato.",
+   "passi_ae": [
+    "Modes del livello overlay impostato su Screen",
+    "Intensità regolata: l'overlay appare troppo intenso con i valori di partenza"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:59",
+    "0:59"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tutorial per creare overlay di rumore procedurale con Turbulent Noise in modalità Screen, applicabile anche sopra testi nei 3D edit; il video non include promozioni."
+}

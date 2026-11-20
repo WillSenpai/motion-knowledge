@@ -1,0 +1,74 @@
+{
+ "video": "iGwW5WHQ9os",
+ "titolo": "How to Create Viral Instagram Paper Fold Effect",
+ "tecniche": [
+  {
+   "nome": "Page turn con CC Page Turn",
+   "categoria": "effetto",
+   "principio": "Una piega si muove lungo il foglio: CC Page Turn gira la pagina attorno a un punto di piega, con un'ombra sulla parte ripiegata e un retro visibile sotto.",
+   "passi_ae": [
+    "Nuovo comp, paper importato, rettangolo di mask sul livello",
+    "Pre-compose 'paper'",
+    "Effetto CC Page Turn applicato",
+    "Fold Position posizionato sul bordo del foglio",
+    "Light Direction a 130 per l'ombra della piega",
+    "Fold Radius a 65 (0 per una piega netta, valori alti per una piega più morbida)",
+    "Back Opacity a 100, così il foglio sotto non si vede attraverso"
+   ],
+   "valori": {
+    "light_direction": 130,
+    "fold_radius": 65,
+    "back_opacity": 100
+   },
+   "minuti": [
+    "0:30",
+    "1:16"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Espressione wiggle con posterizeTime sulla piega",
+   "categoria": "effetto",
+   "principio": "Il tempo dell'espressione viene campionato a scatti e la posizione della piega viene mossa da un wiggle, così la carta sembra mossa dal vento con un tono cartoonesco.",
+   "passi_ae": [
+    "Fold Position: Alt+click sullo stopwatch",
+    "Espressione posterizeTime(10)",
+    "Espressione wiggle con parametri 5,200 su una riga successiva",
+    "Il primo valore del wiggle regola la velocità, il secondo l'ampiezza",
+    "Esempi detti: 8,350 per un movimento più ampio; un valore di 2 detto come scelta più realistica (argomento del wiggle non chiaro dal parlato)"
+   ],
+   "valori": {
+    "posterize_time": 10,
+    "wiggle_iniziale": "5,200",
+    "wiggle_provato_in_seguito": "8,350"
+   },
+   "minuti": [
+    "1:16",
+    "3:03"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Ombra con CC Radial Fast Blur",
+   "categoria": "effetto",
+   "principio": "Un solido sfocato radialmente sotto la carta crea un'ombra morbida che segue la piega, più scura vicino al bordo del foglio.",
+   "passi_ae": [
+    "Nuovo solido sotto il livello della carta",
+    "CC Radial Fast Blur sul solido (nome trascritto dal video come 'CC Rad Yellow Fast Blur')",
+    "Centro dell'effetto trascinato al punto della piega",
+    "Amount regolato fino a un'ombra realistica",
+    "Variante: Tint applicato, con colori scambiati per un look luminoso"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:20",
+    "3:03"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tutorial di page turn su carta con CC Page Turn, espressioni wiggle e posterizeTime, e ombra radiale; il video include anche un richiamo alla risorsa dell'autore."
+}

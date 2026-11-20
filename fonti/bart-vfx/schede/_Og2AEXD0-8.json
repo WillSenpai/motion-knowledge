@@ -1,0 +1,102 @@
+{
+ "video": "_Og2AEXD0-8",
+ "titolo": "Stand Out in 2025 as a Video Editor With This Technique!",
+ "tecniche": [
+  {
+   "nome": "Mixed-font typography",
+   "categoria": "testo",
+   "principio": "Due o più font diversi nella stessa frase, con dimensioni e colori diversi, creano un contrasto tipografico che attira l'occhio.",
+   "passi_ae": [
+    "Testo 'make' in Montserrat, scala ridotta e posizionato",
+    "Testo '2025' in dimensione maggiore",
+    "Testo 'your year' in Dancing Script, minuscolo, scala aumentata",
+    "Colore: giallo o verde per una parola, bianco per un'altra; '2025' in un colore diverso"
+   ],
+   "valori": {
+    "font_1": "Montserrat",
+    "font_2": "Dancing Script",
+    "colore": "giallo o verde"
+   },
+   "minuti": [
+    "0:00",
+    "0:58"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Drop shadow letter separation",
+   "categoria": "effetto",
+   "principio": "Un'ombra con distanza zero e morbidezza alta separa le lettere dallo sfondo, creando un bordo sottile senza sembrare un'ombra vera.",
+   "passi_ae": [
+    "Drop Shadow: opacità 100%, distanza 0, morbidezza aumentata",
+    "Duplica il testo con un'ombra più forte",
+    "Copia l'effetto drop shadow dal primo testo e incollalo sugli altri testi"
+   ],
+   "valori": {
+    "opacita": 100,
+    "distanza": 0
+   },
+   "minuti": [
+    "1:25",
+    "3:23"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Half-letter mask with Deep Glow",
+   "categoria": "effetto",
+   "principio": "La parte superiore delle lettere è nascosta da una maschera, mentre la parte inferiore resta visibile e illuminata da un glow, con un effetto di divisione a metà.",
+   "passi_ae": [
+    "Duplica il layer '2025' (Ctrl+D), elimina due effetti e isola il layer (solo)",
+    "Rectangle tool: maschera sulla parte superiore",
+    "Mask Feather e Expansion regolati per lasciare circa metà delle lettere",
+    "Deep Glow (o Glow standard) sul layer",
+    "Pre-componi i due layer come 'year'"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:47",
+    "2:17"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Slide-up fade-in with peak curve",
+   "categoria": "testo",
+   "principio": "Il testo sale dal basso con curva a picco a sinistra e sfuma da zero all'opacità piena, con un'entrata rapida e una fine morbida.",
+   "passi_ae": [
+    "Keyframe di posizione (P), sposta indietro nel tempo e in basso",
+    "Seleziona i keyframe, F9, Graph Editor: picco a sinistra; allunga il keyframe",
+    "Keyframe di opacità a 0% per la dissolvenza in entrata"
+   ],
+   "valori": {
+    "opacita_iniziale": 0
+   },
+   "minuti": [
+    "2:17",
+    "2:38"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Vertical shake",
+   "categoria": "camera",
+   "principio": "Un tremolio verticale dell'intera clip dà energia al testo finito.",
+   "passi_ae": [
+    "Copia lo shake dal proprio preset e incollalo sul layer"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:03",
+    "3:03"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tipografia mista con separazione tramite ombra, maschera a metà lettere con glow e slide-in del testo, per emergere come video editor nel 2025."
+}

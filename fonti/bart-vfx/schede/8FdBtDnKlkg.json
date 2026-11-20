@@ -1,0 +1,93 @@
+{
+ "video": "8FdBtDnKlkg",
+ "titolo": "I created Apple Style Simple Animation",
+ "tecniche": [
+  {
+   "nome": "Shape morph (path keyframes)",
+   "categoria": "forma",
+   "principio": "Il tracciato di una forma passa da un rettangolo a un cerchio interpolando i punti del path tra due keyframe; la posizione della forma segue una curva con picco al centro.",
+   "passi_ae": [
+    "Ellisse con Shift per ottenere un cerchio perfetto",
+    "Contents > Ellipse: Convert to Bezier Path",
+    "Rettangolo centrato: Convert to Bezier Path",
+    "Keyframe sul path del cerchio, poi incollare il keyframe copiato dal path del rettangolo",
+    "Transform > Position: keyframe al centro del movimento",
+    "Selezionare i keyframe, F9, Graph Editor: picco al centro",
+    "Keyframe Assistant > Time-Reverse Keyframes sui keyframe del path",
+    "Posizione della forma: F9, Graph Editor, picco a sinistra, poi sistemare il timing"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:30",
+    "1:51"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Logo reveal con track matte nel cerchio",
+   "categoria": "effetto",
+   "principio": "Il logo è visibile solo dentro la forma: la forma funziona da track matte e il matte passa da alfa a luma, così la luminanza della forma decide cosa si vede.",
+   "passi_ae": [
+    "Duplicare la forma del cerchio, rinominarla 'shape cover' e ingrandirla leggermente",
+    "Modes del livello logo: Track Matte impostato su 'shape cover'",
+    "Alpha Matte cambiato in Luma Matte",
+    "Keyframe di position sul logo, F9, Graph Editor: picco a sinistra",
+    "Trim del livello logo"
+   ],
+   "valori": {
+    "matte": "luma"
+   },
+   "minuti": [
+    "2:22",
+    "3:04"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Camera shake con wiggle su adjustment layer",
+   "categoria": "camera",
+   "principio": "Un livello di regolazione con Transform oscilla in modo casuale (wiggle) la posizione e aumenta la scala, dando una vibrazione di camera a tutta la scena sotto.",
+   "passi_ae": [
+    "Nuovo adjustment layer rinominato 'shake', con effetto Transform",
+    "Alt+click sullo stopwatch di Position, espressione wiggle con parametri 1,15",
+    "Scala: keyframe con U e zoom in",
+    "F9 sui keyframe, picco trascinato a sinistra",
+    "Motion Blur attivo su tutti i livelli"
+   ],
+   "valori": {
+    "parametri_wiggle": "1,15"
+   },
+   "minuti": [
+    "3:04",
+    "3:52"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Ombra morbida sotto la forma (Drop Shadow)",
+   "categoria": "effetto",
+   "principio": "Un'ombra molto diffusa e senza spostamento, con opacità bassa, dà alla forma una profondità minima senza appesantire il frame.",
+   "passi_ae": [
+    "Drop Shadow applicato alla forma",
+    "Opacità 30%",
+    "Distanza 0",
+    "Morbidezza (softness) 150"
+   ],
+   "valori": {
+    "opacita_percentuale": 30,
+    "distanza": 0,
+    "morbidezza": 150
+   },
+   "minuti": [
+    "0:30",
+    "0:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Animazione minimalista che mostra come far morfare una forma da rettangolo a cerchio con keyframe di path, con logo mascherato, camera shake e ombra; nel video c'è un richiamo promozionale a un corso di editing."
+}

@@ -1,0 +1,90 @@
+{
+ "video": "ECE0Z-mvjQo",
+ "titolo": "This Transition Will Change Your Editing Game!",
+ "tecniche": [
+  {
+   "nome": "Transizione a punte con CC Jaws",
+   "categoria": "transizione",
+   "principio": "Un bordo a punte si espande dal centro con un completamento animato che passa da zero a cento: le punte crescono e poi coprono il frame, creando un cambio di scena a 'spike'.",
+   "passi_ae": [
+    "Solido nero rinominato 'BlackBG'",
+    "Effetto CC Jaws applicato",
+    "Completion: keyframe a 0 e a 100, con stopwatch",
+    "Shape impostato su spikes",
+    "Height aumentato a circa 28",
+    "F9 sui keyframe",
+    "Ctrl+D sul livello e scala del livello inferiore ridotta per correggere la fine della transizione",
+    "Scala dello sfondo: '125 maybe, 26' detto nel parlato; parametro non chiaro, verificare"
+   ],
+   "valori": {
+    "completion_finale": 100,
+    "height_spike": 28
+   },
+   "minuti": [
+    "0:29",
+    "2:19"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Deformazione con Turbulent Displace",
+   "categoria": "effetto",
+   "principio": "Un displacement turbolento deforma le punte in modo organico: con la modalità Bulge e una complessità alta, le punte si gonfiano e si piegano.",
+   "passi_ae": [
+    "Effetto Turbulent Displace aggiunto alle punte",
+    "Displacement impostato su Bulge",
+    "Complexity portato a circa 7",
+    "Seconda istanza di Turbulent Displace, Amount a circa 120, per il finale della transizione"
+   ],
+   "valori": {
+    "displacement": "bulge",
+    "complexity": 7,
+    "amount": 120
+   },
+   "minuti": [
+    "0:59",
+    "1:54"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Twirl",
+   "categoria": "effetto",
+   "principio": "Un twirl ruota il contenuto attorno al centro con un angolo di rotazione, creando un vortice che mescola le punte.",
+   "passi_ae": [
+    "Effetto Twirl aggiunto",
+    "Angle portato a circa 180",
+    "Nella seconda passata il valore di Twirl è ridotto"
+   ],
+   "valori": {
+    "angle": 180
+   },
+   "minuti": [
+    "1:29",
+    "1:54"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Force motion blur su adjustment layer",
+   "categoria": "effetto",
+   "principio": "CC Jaws non supporta il motion blur: un livello di regolazione con motion blur forzato lo applica al livello sottostante, ammorbidendo i bordi delle punte.",
+   "passi_ae": [
+    "Nuovo adjustment layer rinominato 'force motion blur'",
+    "Effetto di motion blur forzato aggiunto (nome dell'effetto non detto esplicitamente nel parlato)",
+    "Motion blur attivo sul livello sotto"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:40",
+    "2:40"
+   ],
+   "osservato_o_stimato": "dedotto",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Transizione nera a punte con CC Jaws, Turbulent Displace e Twirl; il video inizia con un richiamo promozionale allo shop di asset dell'autore."
+}

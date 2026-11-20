@@ -1,0 +1,121 @@
+{
+ "video": "DTKFn7jA6_4",
+ "titolo": "Your Edits Look Cheap? Let's fix it",
+ "tecniche": [
+  {
+   "nome": "Cornice con rettangolo arrotondato",
+   "categoria": "forma",
+   "principio": "Una forma piena, senza contorno e con angoli arrotondati, fa da cornice attorno al testo e in seguito riceve l'effetto di luce sul bordo.",
+   "passi_ae": [
+    "Rounded Rectangle tool: forma creata e centrata",
+    "Stroke impostato su none, Fill su solid"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:00",
+    "0:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Mix di font display e corsivo",
+   "categoria": "testo",
+   "principio": "Un titolo abbina un sans-serif semibold per la parte professionale e un corsivo decorativo per la parola di accento, creando contrasto tipografico.",
+   "passi_ae": [
+    "Type tool: Montserrat SemiBold per il testo principale",
+    "Layer duplicato, testo cambiato; secondo testo in Ephesus, posizionato di lato"
+   ],
+   "valori": {
+    "font_principale": "Montserrat SemiBold",
+    "font_secondario": "Ephesus"
+   },
+   "minuti": [
+    "0:21",
+    "0:43"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Taglio della base delle lettere con rettangolo",
+   "categoria": "testo",
+   "principio": "Un rettangolo sottrae la parte bassa delle lettere del testo principale, creando una fessura orizzontale che separa le due righe.",
+   "passi_ae": [
+    "Rectangle tool sulla parte bassa del testo principale per tagliare le lettere",
+    "Valore 60 detto dopo il taglio ('went overboard, set it to 60'): parametro non chiaro dal parlato"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:43",
+    "1:04"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "CC Light Sweep sul testo",
+   "categoria": "effetto",
+   "principio": "Una luce diagonale scorre sul testo; con la ricezione della luce impostata su Cut Out e lo spessore del bordo a zero, appaiono solo le lettere illuminate in passaggio, con un contorno netto.",
+   "passi_ae": [
+    "Precomp 'text' con i due livelli di testo",
+    "Effetto CC Light Sweep applicato",
+    "Shape: smooth",
+    "Light Reception: cut out",
+    "Sweep Intensity aumentata; Width aumentato per mostrare più testo",
+    "Edge Thickness ridotto a zero",
+    "Center keyframe: trascinato a sinistra, poi attraverso lo schermo",
+    "Keyframe selezionati, Easy Ease, Graph Editor: punto destro trascinato a sinistra per rallentare la fine"
+   ],
+   "valori": {
+    "shape": "smooth",
+    "light_reception": "cut out",
+    "edge_thickness": 0
+   },
+   "minuti": [
+    "1:04",
+    "2:08"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Light sweep sul bordo della cornice",
+   "categoria": "effetto",
+   "principio": "Lo stesso sweep applicato alla cornice produce una luce che corre sul bordo: con intensità bassa e spessore del bordo alto, il contorno si illumina e resta separato dal testo.",
+   "passi_ae": [
+    "Copia del CC Light Sweep incollata sul livello della forma",
+    "Sweep Intensity diminuito; Edge Thickness aumentato",
+    "Velocità diversa dal testo, con i keyframe regolati",
+    "Variante: Sweep Intensity a zero, con solo il bordo visibile"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:08",
+    "2:51"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Tint su precomposizione (map white)",
+   "categoria": "effetto",
+   "principio": "Un livello Tint sostituisce il bianco del composito con un colore, così testo e cornice cambiano tonalità con un solo controllo.",
+   "passi_ae": [
+    "Precomp 'frame plus text' dei due livelli",
+    "Effetto Tint applicato",
+    "Map White impostato su un colore: rosso suggerito; giallo come alternativa premium"
+   ],
+   "valori": {
+    "colore_suggerito": "rosso"
+   },
+   "minuti": [
+    "2:51",
+    "3:11"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Animazione di testo con CC Light Sweep su cornice, con font misti e tint; a fine video c'è una promozione del pacchetto Motion Boost."
+}

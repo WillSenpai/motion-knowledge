@@ -1,0 +1,124 @@
+{
+ "video": "OCmevvDMdtg",
+ "titolo": "Grab Attention with Text Animations",
+ "tecniche": [
+  {
+   "nome": "Text slide-up with eased position",
+   "categoria": "testo",
+   "principio": "Il testo sale dal basso verso il centro con keyframe di posizione con easing. Il picco di velocita nel Graph Editor, spostato a sinistra, rende l'entrata rapida e poi morbida.",
+   "passi_ae": [
+    "strumento Testo, ricentrare, Ctrl+D e posizionare il secondo testo in basso",
+    "selezionare i layer, P e stopwatch per la posizione; spostare i keyframe a destra",
+    "trascinare il testo verso il basso",
+    "Keyframe Assistant > Easy Ease",
+    "Graph Editor: riempire la vista e creare un picco a sinistra"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:08",
+    "0:25"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Staggered opacity offset",
+   "categoria": "transizione",
+   "principio": "Ogni riga di testo sfuma da 0% a 100% con uno sfasamento di qualche frame, cosi le righe compaiono in sequenza.",
+   "passi_ae": [
+    "T per l'opacita, keyframe, avanzare e impostare 0%",
+    "selezionare i keyframe e premere Easy Ease",
+    "sfasare il secondo testo di 4 frame, stessa cosa per il terzo"
+   ],
+   "valori": {
+    "opacita_iniziale": 0,
+    "offset_frame": 4
+   },
+   "minuti": [
+    "0:55",
+    "0:55"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Posterize Time",
+   "categoria": "effetto",
+   "principio": "Riduce i frame distinti al secondo, rendendo il movimento a scatti stile cartone. Il valore piu basso produce uno scatto piu marcato.",
+   "passi_ae": [
+    "adjustment layer sopra il testo, rinominato",
+    "applicare Posterize Time, valore 16",
+    "valore piu basso per un effetto piu forte (es. 11)"
+   ],
+   "valori": {
+    "posterize_time": 16,
+    "alternativa_piu_forte": 11
+   },
+   "minuti": [
+    "1:16",
+    "1:39"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Typewriter with range selector",
+   "categoria": "testo",
+   "principio": "Ogni carattere appare in sequenza: un Range Selector fa salire la percentuale da 0 a 100 e la morbidezza a zero rende lo scatto netto, come una digitazione.",
+   "passi_ae": [
+    "digitare il testo, ricentrare, aprire le proprieta e Animate > Opacity",
+    "Animator 1: opacita 0%",
+    "Range Selector 1: stopwatch su Start, spostarsi nel tempo e portare il valore a 100%",
+    "Advanced > Smoothness 0%"
+   ],
+   "valori": {
+    "opacita_iniziale": 0,
+    "range_fine": 100,
+    "smoothness": 0
+   },
+   "minuti": [
+    "1:39",
+    "2:02"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Two-frame opacity blink with toggle hold",
+   "categoria": "effetto",
+   "principio": "L'opacita alterna 100% e 0% ogni due frame. Il Toggle Hold impedisce l'interpolazione tra keyframe, cosi il lampeggio resta netto e non grigio.",
+   "passi_ae": [
+    "keyframe di opacita con 0% a +2 frame, poi 100% a +2 frame",
+    "copiare gli ultimi due keyframe e incollarli a +1 frame",
+    "selezionare tutti i keyframe, clic destro > Toggle Hold Keyframe"
+   ],
+   "valori": {
+    "opacita_on": 100,
+    "opacita_off": 0,
+    "intervallo_frame": 2
+   },
+   "minuti": [
+    "2:24",
+    "2:46"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Vertical shake",
+   "categoria": "effetto",
+   "principio": "Una leggera vibrazione verticale aggiunge movimento organico al testo fermo, rendendo l'animazione piu fluida.",
+   "passi_ae": [
+    "applicare il preset 'Vertical shake' (copia e incolla sul testo)"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:08",
+    "3:08"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tre animazioni di testo per Instagram (slide-up, typewriter, blink) con offset, posterize e shake; il video promuove anche i template dell'autore."
+}

@@ -1,0 +1,70 @@
+{
+ "video": "iolhKiZL7l8",
+ "titolo": "Add This to Your 3D Edits for Instagram in 2025",
+ "tecniche": [
+  {
+   "nome": "Dolly camera con easing",
+   "categoria": "camera",
+   "principio": "Una camera a 35 mm, parentata a un null, si avvicina e si allontana dal soggetto con una curva di velocità: il movimento accelera e rallenta invece di restare costante.",
+   "passi_ae": [
+    "Nuova camera, preset 35mm, OK",
+    "Nuovo null, camera parentata al null, rinominati e colorati",
+    "Camera e null spostati sotto i livelli per ordine (preferenza dell'autore)",
+    "Layer 3D attivo sul soggetto Motion Essence, scalato in basso",
+    "P sul cam control: keyframe, avvicinamento e poi allontanamento",
+    "Curva del Graph Editor applicata: prima troppo lenta, poi regolata"
+   ],
+   "valori": {
+    "preset_camera_mm": 35
+   },
+   "minuti": [
+    "0:24",
+    "0:45"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Repeater di triangoli esplosivi",
+   "categoria": "forma",
+   "principio": "Un triangolo replicato con il repeater e portato tutto nello stesso punto si apre a raggiera quando scala, ruota e cambia opacità in sequenza, creando un'esplosione.",
+   "passi_ae": [
+    "Star tool: rotella del mouse per il numero di punte (tre, cioè un triangolo); fill bianco, centrato, senza 3D, rinominato 'triangle'",
+    "Effetto Repeater: 8 copie",
+    "Transform del repeater (non del livello): Position impostato a 0",
+    "Keyframe su Scale, Position e Rotation all'inizio; scala e posizione regolate al centro",
+    "Stroke Width ridotto",
+    "Start Opacity del repeater portato a 14"
+   ],
+   "valori": {
+    "copie_repeater": 8,
+    "posizione_repeater": 0,
+    "start_opacity_repeater": 14
+   },
+   "minuti": [
+    "1:11",
+    "2:12"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Curva di velocità condivisa tra livelli",
+   "categoria": "principio",
+   "principio": "Le curve di velocità dei triangoli e della camera vengono allineate: un picco nitido al centro e un finale lento, così tutti i livelli si muovono con lo stesso ritmo.",
+   "passi_ae": [
+    "Keyframe selezionati, F9 (Easy Ease), Graph Editor: punto giallo trascinato a sinistra per un finale lento",
+    "Curva dei triangoli copiata da quella del cam control, con picco nitido al centro",
+    "Motion blur attivo su entrambi i livelli"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:12",
+    "2:55"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tutorial di esplosione di triangoli con repeater e camera 3D per il montaggio 3D; il video cita il pacchetto Motion Essence e una risorsa dell'autore in chiusura."
+}

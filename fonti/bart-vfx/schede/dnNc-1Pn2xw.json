@@ -1,0 +1,133 @@
+{
+ "video": "dnNc-1Pn2xw",
+ "titolo": "I just spilled 3D Sauce",
+ "tecniche": [
+  {
+   "nome": "Camera 3D con null (cam control)",
+   "categoria": "camera",
+   "principio": "Una camera a 28 mm parentata a un null permette di muovere l'intera scena 3D agendo su un solo livello di controllo.",
+   "passi_ae": [
+    "Nuova camera, preset 28mm",
+    "Nuovo null, camera parentata al null, null rinominato e colorato",
+    "3D attivo su tutti i livelli; il cam control viene tenuto sotto i livelli"
+   ],
+   "valori": {
+    "preset_camera_mm": 28
+   },
+   "minuti": [
+    "0:00",
+    "0:29"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Piani di sfondo 3D sfocati",
+   "categoria": "3d",
+   "principio": "Un piano di sfondo viene portato lontano nello spazio 3D e scalato fino a riempire il frame; un Gaussian Blur ne attenua il dettaglio e lo trasforma in atmosfera. Piani laterali orientati in modo diverso aggiungono profondità, e la loro Y position con picco nitido crea un movimento a scatto.",
+   "passi_ae": [
+    "Testo 'Motion Boost' in 3D, font Montserrat SemiBold, maiuscole",
+    "Sfondo BG3 dal pacco asset: 3D attivo, ruotato di 90 gradi (detto; il livello a cui si riferisce non è chiaro dal parlato)",
+    "Sfondo portato lontano in Z e scalato per coprire il frame",
+    "Gaussian Blur sullo sfondo, valore aumentato",
+    "Piani laterali duplicati, posizionati con orientamento e Z position diversi; uno eliminato",
+    "Y position all'inizio, F9 su tutti i keyframe, Graph Editor: picco nitido a sinistra, poi leggermente compresso"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:29",
+    "1:41"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Rotazione Y del cam control con curva copiata",
+   "categoria": "camera",
+   "principio": "Il cam control ruota sull'asse Y con la stessa curva a picco degli altri livelli, così la camera gira intorno alla scena in modo coerente con il resto del movimento.",
+   "passi_ae": [
+    "Cam control 1 selezionato, P, poi Shift+R per keyframe di Position e Y Rotation",
+    "Keyframe iniziale e leggero spostamento sull'asse Y",
+    "Keyframe con U su una curva esistente, 'Read values' per leggere i valori, poi applicazione degli stessi valori al cam control"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:06",
+    "2:06"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Spot light dall'alto",
+   "categoria": "3d",
+   "principio": "Uno spot light posto in alto, con cono regolato e intensità aumentata, illumina la scena dall'alto e crea un contrasto di luce che sottolinea il testo.",
+   "passi_ae": [
+    "Layer > New > Light, tipo Spot, impostazioni di default come punto di partenza",
+    "Vista laterale per portare la luce dall'alto",
+    "Doppio click sulla luce: cone angle modificato e intensity aumentata",
+    "Effetti attivati per vedere il risultato finale"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:52",
+    "3:19"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Layer non influenzato dalle luci",
+   "categoria": "3d",
+   "principio": "Disattivando la ricezione delle luci su un livello, lo spot non lo scurisce: lo sfondo resta visibile e può ricevere un colore che risponde alla luce blu.",
+   "passi_ae": [
+    "Properties > Material Options: Accepts Lights disattivato (detto 'accept slides')",
+    "Sfondo con opacità abbassata con T, colore aggiunto",
+    "Colore della luce cambiato in blu"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:19",
+    "3:40"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Deep Glow sul testo",
+   "categoria": "effetto",
+   "principio": "Un bagliore intorno alle lettere, con raggio aumentato, fa risaltare il testo sopra lo sfondo.",
+   "passi_ae": [
+    "Deep Glow applicato al livello del testo",
+    "Radius aumentato",
+    "Effetto disattivato e riattivato per confronto"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:30",
+    "2:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Movimento secondario con cam control duplicato",
+   "categoria": "camera",
+   "principio": "Un secondo cam control duplicato, parentato al primo, aggiunge un movimento più sottile sopra quello principale: la camera si avvicina al testo e la curva resta smussata.",
+   "passi_ae": [
+    "Ctrl+Shift+D per duplicare il cam control 1",
+    "U, eliminazione dell'ultimo keyframe, Z position per avvicinarsi al testo",
+    "Parent 1 a 2 (come detto nel parlato)",
+    "Stessa curva a metà applicata; poi picco reso più sottile, con easy ease sui keyframe"
+   ],
+   "valori": {},
+   "minuti": [
+    "4:00",
+    "4:40"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tutorial di scena 3D con camera, sfondi, spot e glow, che promuove il pacchetto Motion Boost: la parte finale include un codice sconto per il pacchetto."
+}

@@ -1,0 +1,1128 @@
+[
+ {
+  "slug": "easy-ease-graph-editor-speed-curve",
+  "nome": "Easy Ease e curva di velocità nel Graph Editor",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "scale",
+   "rotate"
+  ],
+  "membri": [
+   "T0027",
+   "T0071",
+   "T0175",
+   "T0188",
+   "T0347",
+   "T0538",
+   "T0544",
+   "T0567",
+   "T0574",
+   "T0620",
+   "T0695",
+   "T0702",
+   "T0768",
+   "T0814",
+   "T0815",
+   "T1083",
+   "T1099",
+   "T1175",
+   "T1213",
+   "T1293",
+   "T1381",
+   "T1412",
+   "T1456",
+   "T1510",
+   "T1523",
+   "T1533"
+  ],
+  "sintesi": "Mai keyframe lineari: applicare sempre Easy Ease (F9) e poi modellare la curva di velocità. Picco spostato a sinistra (o curva «intro») per un ingresso scattante che frena dolcemente; picco al centro («mid graph») per movimenti simmetrici e fluidi; picco ripido e keyframe ravvicinati per un movimento secco. Usare la stessa curva su tutti i livelli di una scena per un ritmo coerente, e spostare di un frame l'ultimo keyframe se il movimento si spegne prima della fine. In motore: easing cubic-bezier con picco asimmetrico (es. ease-out forte per l'ingresso)."
+ },
+ {
+  "slug": "slide-in-eased-entrance",
+  "nome": "Ingresso a scorrimento con easing a picco",
+  "categoria": "effetto",
+  "esito": "variante",
+  "rif": "testo-scorrimento-sfocatura",
+  "capacita": [
+   "translate",
+   "rotate",
+   "opacity",
+   "directional-blur"
+  ],
+  "membri": [
+   "T0089",
+   "T0246",
+   "T0272",
+   "T0354",
+   "T0392",
+   "T0399",
+   "T0417",
+   "T0420",
+   "T0470",
+   "T0471",
+   "T0549",
+   "T0641",
+   "T0805",
+   "T0890",
+   "T0902",
+   "T0961",
+   "T1000",
+   "T1068",
+   "T1119",
+   "T1235",
+   "T1254",
+   "T1558"
+  ],
+  "sintesi": "Un elemento (logo, testo, notifica, cornice, foglio) entra scorrendo dal basso o da destra con keyframe di posizione e picco di velocità a sinistra: parte di colpo e frena morbido, in pochi frame (circa 10-25). Spesso accompagnato da fade di opacità da 0, leggera rotazione (da -90 o da pochi gradi a 0) o scala, e da motion blur per ammorbidire l'entrata. Variante del testo a scorrimento con sfocatura direzionale."
+ },
+ {
+  "slug": "opposite-direction-slide-swap",
+  "nome": "Scambio con scorrimenti in direzioni opposte",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "opacity",
+   "clip"
+  ],
+  "membri": [
+   "T0081",
+   "T0091",
+   "T0454",
+   "T0674",
+   "T0913",
+   "T0974",
+   "T1421",
+   "T1513"
+  ],
+  "sintesi": "Due elementi o gruppi attraversano lo schermo in direzioni opposte (uno esce a sinistra, l'altro entra da destra, o incrocio verticale) con easing a campana o picco a sinistra; il cambio di contenuto avviene a metà corsa, quando il movimento è più veloce, così lo scambio sembra un unico gesto. Si può separare la dimensione X o Y per muovere un solo asse."
+ },
+ {
+  "slug": "cover-object-swap-transition",
+  "nome": "Oggetto che copre lo schermo per cambiare scena",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "scale",
+   "rotate",
+   "3d",
+   "perspective",
+   "opacity",
+   "image"
+  ],
+  "membri": [
+   "T0083",
+   "T1089",
+   "T1193",
+   "T1294"
+  ],
+  "sintesi": "Un oggetto grande (banconota, polaroid, banner, nuvola) vicino alla camera attraversa lo schermo ruotando e ingrandendosi fino a coprire tutto; nel momento di copertura si sostituisce testo o sfondo, e l'oggetto poi si allontana. Il cambio resta invisibile perché nascosto dall'oggetto."
+ },
+ {
+  "slug": "camera-z-scene-transition",
+  "nome": "Transizione 3D con camera sull'asse Z",
+  "categoria": "transizione",
+  "esito": "variante",
+  "rif": "camera:pushIn",
+  "capacita": [
+   "3d",
+   "perspective",
+   "translate",
+   "opacity"
+  ],
+  "membri": [
+   "T0026",
+   "T0028",
+   "T0726"
+  ],
+  "sintesi": "Due scene su piani a profondità diversa: la camera arretra (o avanza) sull'asse Z con easing a picco e lo sfondo B, posto dietro la camera, entra nel campo; il livello uscente sfuma a 0 esattamente nel picco di velocità e quello entrante da 0 a 100 con fade breve, così il cambio non si nota."
+ },
+ {
+  "slug": "overlapping-null-chain",
+  "nome": "Catena di null con keyframe sovrapposti",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "scale",
+   "rotate"
+  ],
+  "membri": [
+   "T0062",
+   "T0073",
+   "T0102",
+   "T0237",
+   "T0306",
+   "T0368",
+   "T0405",
+   "T0472",
+   "T0609",
+   "T0666",
+   "T0757",
+   "T0822",
+   "T0871",
+   "T1010",
+   "T1236",
+   "T1331",
+   "T1351",
+   "T1385",
+   "T1428",
+   "T1455",
+   "T1511",
+   "T1512"
+  ],
+  "sintesi": "Per movimenti (soprattutto di camera) che non si fermano mai: ogni movimento vive su un null controller duplicato dal precedente (Ctrl+D, U, elimina l'ultimo keyframe) e parentato in catena, così il nuovo movimento parte mentre il precedente finisce (entrata circa 20-25 frame con sovrapposizione). Mantiene lo slancio e dà curve morbide; in motore equivale a comporre trasformazioni annidate con offset temporali sovrapposti."
+ },
+ {
+  "slug": "null-controller-parenting",
+  "nome": "Null controller per muovere un gruppo",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "scale",
+   "rotate"
+  ],
+  "membri": [
+   "T0021",
+   "T0061",
+   "T0282",
+   "T0339",
+   "T0579",
+   "T0621",
+   "T0676",
+   "T0957",
+   "T0969",
+   "T0994",
+   "T1042",
+   "T1168",
+   "T1204",
+   "T1380",
+   "T1521",
+   "T1545"
+  ],
+  "sintesi": "Un solo null (o livello cornice) fa da genitore a tutti i livelli di una scena: i keyframe di posizione, scala e rotazione stanno sul controller invece che sui singoli figli, così il gruppo si muove in blocco, i nuovi elementi lo ereditano e si possono sommare più controller. In motore: un gruppo/contenitore con transform animata e figli con movimenti relativi."
+ },
+ {
+  "slug": "elastic-overshoot-scale",
+  "nome": "Scala elastica con overshoot",
+  "categoria": "effetto",
+  "esito": "variante",
+  "rif": "shape-pop",
+  "capacita": [
+   "scale"
+  ],
+  "membri": [
+   "T0049",
+   "T0174",
+   "T0235",
+   "T0332",
+   "T0496",
+   "T0911",
+   "T1041"
+  ],
+  "sintesi": "Forma, logo o blocco parte da scala/dimensione 0 e supera il 100% con un rimbalzo elastico (espressione di bounce o picco nel value graph) prima di assestarsi; gli ultimi keyframe vengono compressi per un effetto più secco. Se concatenato su più blocchi con piccolo ritardo dà un effetto domino."
+ },
+ {
+  "slug": "bounce-expression-position-rotation",
+  "nome": "Rimbalzo via espressione su posizione e rotazione",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "rotate",
+   "wiggle"
+  ],
+  "membri": [
+   "T0116",
+   "T0218",
+   "T0221",
+   "T0660",
+   "T0662",
+   "T1398",
+   "T1482"
+  ],
+  "sintesi": "Dopo un keyframe di posizione (o piccola rotazione di pochi gradi che torna a zero) un'espressione di bounce aggiunge oscillazione smorzata, più ampia quanto più veloce è l'arrivo; applicata su un null controller muove tutti i figli. Icone sfalsate di 2 frame rendono il rimbalzo più naturale."
+ },
+ {
+  "slug": "drag-chain-follow-through",
+  "nome": "Trascinamento a catena e inseguimento ritardato",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "translate"
+  ],
+  "membri": [
+   "T0176",
+   "T0988"
+  ],
+  "sintesi": "Il movimento si trasmette tra livelli: l'elemento anticipato sembra trascinare quello successivo, oppure un secondo elemento ripete il movimento del primo con ritardo (valueAtTime(time - 0.1)). Usare ritardi di 1-6 frame per dare follow-through senza scrivere nuovi keyframe."
+ },
+ {
+  "slug": "squash-and-stretch-scale-y",
+  "nome": "Schiacciamento e allungamento con scala su Y",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "translate",
+   "blur"
+  ],
+  "membri": [
+   "T0568",
+   "T0872"
+  ],
+  "sintesi": "Il soggetto si deforma durante il movimento: frame compresso in altezza/larghezza in caduta con motion blur, o scala solo in Y che schiaccia l'elemento all'impatto mentre un null lo fa seguire un altro elemento."
+ },
+ {
+  "slug": "anchor-point-pivot-motion",
+  "nome": "Movimenti attorno al punto di ancoraggio",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rotate",
+   "scale",
+   "translate"
+  ],
+  "membri": [
+   "T0773",
+   "T0941",
+   "T0965",
+   "T1462"
+  ],
+  "sintesi": "Spostare l'anchor point (al bordo, in basso al centro, al centro di un gruppo) fa ruotare o crescere il layer attorno a quel perno: oscillazione con rotazione negativa e bounce, crescita da zero dal bordo inferiore con rotazione da -50 a 0, orbita di copertine attorno a un centro comune con rotazione del null fino a 90 gradi. Ricentrare gli anchor delle lettere prima di raggrupparle."
+ },
+ {
+  "slug": "stagger-keyframe-offset",
+  "nome": "Sfasamento dei keyframe tra elementi simili",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "opacity",
+   "scale"
+  ],
+  "membri": [
+   "T0177",
+   "T0219",
+   "T0280",
+   "T0348",
+   "T0448",
+   "T0497",
+   "T0514",
+   "T0518",
+   "T0537",
+   "T0543",
+   "T0789",
+   "T0920",
+   "T0971",
+   "T1090",
+   "T1504"
+  ],
+  "sintesi": "Elementi simili non partono insieme: ogni livello, barra o gruppo è ritardato di 1-2 frame (4 frame tra gruppi), con l'intervallo che può restringersi progressivamente per accelerare il ritmo. Si copiano gli stessi keyframe e si sfasano (in AE 26 Ctrl+Alt+trascina). Varia anche la durata per forma (alcune veloci, altre lente) e l'ordine di comparsa. Evita il blocco rigido e crea un effetto a onda."
+ },
+ {
+  "slug": "text-line-word-stagger",
+  "nome": "Sfasamento di parole e righe di testo",
+  "categoria": "testo",
+  "esito": "variante",
+  "rif": "character-stagger",
+  "capacita": [
+   "text-split",
+   "translate",
+   "opacity"
+  ],
+  "membri": [
+   "T0476",
+   "T0596",
+   "T1217",
+   "T1543",
+   "T1555"
+  ],
+  "sintesi": "Parole, righe o voci di lista entrano nella stessa direzione sfalsate di 2 frame (fino a 4 per le ultime) con fade da 0 a 100 e picco a sinistra; il secondo testo parte dopo il primo per mantenere leggibile il ritmo di lettura."
+ },
+ {
+  "slug": "staggered-opacity-crossfade-scenes",
+  "nome": "Dissolvenza incrociata sfalsata tra scene",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "opacity",
+   "translate"
+  ],
+  "membri": [
+   "T0269",
+   "T0888",
+   "T1429",
+   "T1524"
+  ],
+  "sintesi": "Le asset della scena A passano da 100 a 0 e quelle della scena B da 0 a 100 con tempi sfalsati (prima lo sfondo, poi i personaggi, poi il testo): le scene si passano il testimone in ordine di profondità invece di sparire tutte insieme."
+ },
+ {
+  "slug": "opacity-fade-in-out",
+  "nome": "Fade di opacità in entrata e uscita",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "opacity"
+  ],
+  "membri": [
+   "T0012",
+   "T0703",
+   "T0893",
+   "T1230"
+  ],
+  "sintesi": "Fade con due soli keyframe di opacità. Partire da un valore parziale (es. 25%) invece che da 0 rende l'elemento subito visibile e il fade breve; per l'uscita sfumare il testo dopo il passaggio rispettando l'ordine di profondità; i keyframe di opacità si copiano e incollano su altri livelli."
+ },
+ {
+  "slug": "frame-layout-morph",
+  "nome": "Morph di cornice e layout",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "translate",
+   "morph",
+   "opacity"
+  ],
+  "membri": [
+   "T0025",
+   "T0844",
+   "T1049",
+   "T1539"
+  ],
+  "sintesi": "La cornice cambia forma (da verticale a orizzontale, o si allarga) con keyframe di size e posizione su cornice, cover, grafico e testi sugli stessi keyframe e curva a campana compressa; gli elementi interni vanno verso gli angoli e svaniscono a opacità 0, liberando la scena."
+ },
+ {
+  "slug": "counter-rotating-frame-push",
+  "nome": "Controller con rotazioni contrarie su cornice",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rotate",
+   "translate"
+  ],
+  "membri": [
+   "T1474",
+   "T1475",
+   "T1483"
+  ],
+  "sintesi": "Due null in catena ruotano in direzioni opposte (circa da -8 a 8 gradi, poi invertite) con spostamenti laterali contrari e keyframe contrari sovrapposti: il contenitore sembra spingere contro il bordo prima di aprirsi."
+ },
+ {
+  "slug": "shape-track-matte-reveal",
+  "nome": "Rivelazione con forma come track matte",
+  "categoria": "effetto",
+  "esito": "variante",
+  "rif": "masked-text-reveal",
+  "capacita": [
+   "mask-shape",
+   "clip",
+   "scale",
+   "translate"
+  ],
+  "membri": [
+   "T0050",
+   "T0055",
+   "T0279",
+   "T0400",
+   "T0727",
+   "T1043",
+   "T1273"
+  ],
+  "sintesi": "Un rettangolo (anche arrotondato) usato come track matte cresce o si contrae con easing e rivela il contenuto solo nella sua area: da un angolo, da una striscia centrale (size X da 0), o restringendosi per «trascinare» il testo. Duplicare la forma con scarto di un frame per bordi netti."
+ },
+ {
+  "slug": "frame-clip-track-matte",
+  "nome": "Cornice come finestra di ritaglio",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "mask-shape",
+   "clip",
+   "image",
+   "translate",
+   "opacity"
+  ],
+  "membri": [
+   "T0341",
+   "T0640",
+   "T0973",
+   "T1546"
+  ],
+  "sintesi": "Una cornice funge da matte: foto, testi e icone appaiono solo al suo interno e scorrono come dietro una finestra; precomposta può essere un placeholder dove una foto, con matte in modalità Cover, si adatta al riquadro. Poi il contenuto sfuma in uscita."
+ },
+ {
+  "slug": "inverted-matte-text-swap",
+  "nome": "Scambio di testi con matte invertito",
+  "categoria": "transizione",
+  "esito": "variante",
+  "rif": "masked-text-reveal",
+  "capacita": [
+   "mask-shape",
+   "clip",
+   "translate"
+  ],
+  "membri": [
+   "T0359",
+   "T1263"
+  ],
+  "sintesi": "Una forma in movimento maschera il primo testo e, invertita, il secondo: dove passa la forma appare il nuovo contenuto. Stesso principio con una forma di transizione nera e matte invertito che rivela la scena."
+ },
+ {
+  "slug": "organic-expanding-mask-reveal",
+  "nome": "Maschera che si espande con bordo organico",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "mask-shape",
+   "displacement",
+   "blur",
+   "clip",
+   "scale"
+  ],
+  "membri": [
+   "T0029",
+   "T0694",
+   "T0696",
+   "T0699",
+   "T1410"
+  ],
+  "sintesi": "Una maschera ellittica invertita (Expansion negativa e feather alto) o una forma nera si espande dal centro; Turbulent Displace a complessità alta rende il bordo frastagliato e organico. Easy Ease con picco a sinistra: veloce all'inizio, lento alla fine; usata come track matte rivela testo o l'intero frame."
+ },
+ {
+  "slug": "jaws-wipe-color-reveal",
+  "nome": "Tendina a punte e cambio colore",
+  "categoria": "transizione",
+  "esito": "variante",
+  "rif": "wipe-color-reveal",
+  "capacita": [
+   "mask-shape",
+   "color",
+   "translate"
+  ],
+  "membri": [
+   "T0361",
+   "T0782",
+   "T0857"
+  ],
+  "sintesi": "Un bordo a punte (CC Jaws) o una banda triangolare ondulata attraversa lo schermo con completamento da 0 a 100 (o da 100 a 0) e picco sul lato destro: passa un colore (bianco/nero) che scopre il testo della scena successiva."
+ },
+ {
+  "slug": "linear-wipe-reveal",
+  "nome": "Linear wipe e maschera con glow",
+  "categoria": "effetto",
+  "esito": "variante",
+  "rif": "masked-text-reveal",
+  "capacita": [
+   "mask-shape",
+   "glow",
+   "blur",
+   "clip"
+  ],
+  "membri": [
+   "T0109",
+   "T1339"
+  ],
+  "sintesi": "Linear Wipe con angolo 0 e completamento che parte intorno al 55-60% fino a 100%, oppure rettangolo mascherato su livello con Glow animato da sinistra a destra con feather ampio: l'elemento esce dal logo o il testo appare con bordo morbido."
+ },
+ {
+  "slug": "venetian-blinds-wipe",
+  "nome": "Tendina a veneziana",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "mask-shape",
+   "clip",
+   "opacity"
+  ],
+  "membri": [
+   "T0550",
+   "T1184"
+  ],
+  "sintesi": "Strisce orizzontali che si aprono (Venetian Blinds: direzione 90, larghezza circa 90, feather 17) animando il completamento; come track matte mostrano la notifica solo dentro il frame, oppure su un adjustment layer di 2 frame fanno da cambio scena."
+ },
+ {
+  "slug": "page-turn-reveal",
+  "nome": "Rivelazione a giro di pagina",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "mask-shape",
+   "perspective"
+  ],
+  "membri": [
+   "T0731"
+  ],
+  "sintesi": "CC Page Turn con Back Opacity 10% e Fold Radius 200: animando Fold Position dall'alto al basso il testo appare come una pagina che si gira."
+ },
+ {
+  "slug": "directional-blur-adjustment-transition",
+  "nome": "Transizione con sfocatura direzionale su adjustment layer",
+  "categoria": "transizione",
+  "esito": "variante",
+  "rif": "testo-scorrimento-sfocatura",
+  "capacita": [
+   "directional-blur",
+   "blur"
+  ],
+  "membri": [
+   "T0171",
+   "T0193",
+   "T1150",
+   "T1306"
+  ],
+  "sintesi": "Adjustment layer di pochi frame (1-3) tagliato al cambio di scena con Gaussian o Directional Blur (blurriness circa 100-150): prima orizzontale poi verticale più forte, o con direzione animata (es. 40 gradi), per una scia che esce e rientra e ammorbidisce il salto tra le inquadrature."
+ },
+ {
+  "slug": "invert-flash-transition",
+  "nome": "Flash con Invert e Tint",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color",
+   "blur",
+   "displacement"
+  ],
+  "membri": [
+   "T0140",
+   "T0428",
+   "T0934",
+   "T1180"
+  ],
+  "sintesi": "Un adjustment layer di un solo frame con Invert (più Tint e Curves) crea un flash negativo nel punto di cambio; può essere abbinato a blur orizzontale, a un secondo frame con twirl e zoom, a Turbulent Displace duplicato e invertito, o rivelato da una maschera rettangolare che attraversa lo schermo."
+ },
+ {
+  "slug": "zoom-distort-shake-transition",
+  "nome": "Zoom, distorsione e shake di transizione",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "shake",
+   "displacement",
+   "wiggle",
+   "glow"
+  ],
+  "membri": [
+   "T0582",
+   "T0628",
+   "T1179"
+  ],
+  "sintesi": "Per 1-3 frame un adjustment layer scala la scena (circa 115%) con wave warp o glitch, eventualmente limitato da una maschera a striscia e con wiggle sulla posizione per l'impatto: scatto di cambio scena molto secco."
+ },
+ {
+  "slug": "shake-richer-scene",
+  "nome": "Lo shake funziona meglio su scene ricche",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "shake",
+   "glow"
+  ],
+  "membri": [
+   "T1361"
+  ],
+  "sintesi": "Applicare shake su una scena con dettagli (personaggi, Deep Glow) lo fa risaltare; su una scena semplice l'effetto resta debole. Dosare lo shake in funzione della densità visiva."
+ },
+ {
+  "slug": "adjustment-layer-transition-timing",
+  "nome": "Tempistica delle transizioni con adjustment layer",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "blur",
+   "color"
+  ],
+  "membri": [
+   "T1140",
+   "T1155",
+   "T1178"
+  ],
+  "sintesi": "Costruire ogni transizione impilando adjustment layer lunghi 1-2 frame a cavallo del taglio, con più frame prima (circa 4 a sinistra, 2 a destra, o 2 e 1) per creare il buildup; il cambio dura pochi frame e sembra parte del video. Funziona meglio con soggetti evidenziati su sfondo scuro."
+ },
+ {
+  "slug": "glow-circle-flash",
+  "nome": "Cerchio con glow che esplode",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "glow",
+   "scale",
+   "opacity",
+   "color"
+  ],
+  "membri": [
+   "T0214"
+  ],
+  "sintesi": "Un cerchio con Optical Glow (Alpha Channel su Extend) si espande in scala dietro i loghi e si dissolve; un adjustment layer di un frame con Invert aggiunge un flash bianco-nero per dare forza all'impatto."
+ },
+ {
+  "slug": "screen-blend-light-overlay-transition",
+  "nome": "Transizione luminosa con blend Screen",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "footage",
+   "color",
+   "opacity"
+  ],
+  "membri": [
+   "T0293",
+   "T0426",
+   "T0656"
+  ],
+  "sintesi": "Un film burn o light leak sovrapposto al video in modalità Screen: le zone chiare si sommano e danno un bagliore che copre il taglio. Allineare la parte più chiara al punto di stacco, accorciare l'inizio per renderla più veloce, ruotare se serve."
+ },
+ {
+  "slug": "background-color-flip",
+  "nome": "Cambio istantaneo del colore di sfondo",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color",
+   "opacity"
+  ],
+  "membri": [
+   "T0056",
+   "T0488",
+   "T0503",
+   "T1074",
+   "T1103"
+  ],
+  "sintesi": "Sfondo o elemento cambia colore in un istante sul momento giusto: opacità di uno sfondo chiaro che parte da 0 sopra uno scuro mentre un cerchio si espande, solido trimmato, Invert con Blend with Original portato a 100, keyframe sul colore di riempimento di una notifica."
+ },
+ {
+  "slug": "match-cut-text-swap",
+  "nome": "Match cut e cambio testo nascosto dal movimento",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "opacity"
+  ],
+  "membri": [
+   "T0144",
+   "T0356",
+   "T0473"
+  ],
+  "sintesi": "Due soggetti o parole sono allineati nella stessa posizione e con movimento nella stessa direzione: il taglio avviene quando combaciano (es. il numero della maglia) o a circa 23 frame sul movimento, così il cambio sembra un unico movimento; il soggetto uscente può essere tagliato e spostato lateralmente come ponte."
+ },
+ {
+  "slug": "time-reverse-keyframes",
+  "nome": "Inversione temporale dei keyframe",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "opacity",
+   "scale"
+  ],
+  "membri": [
+   "T0303",
+   "T0345",
+   "T0461",
+   "T0880",
+   "T1396",
+   "T1488"
+  ],
+  "sintesi": "Copiare i keyframe e usare Time Reverse Keyframes trasforma un'entrata in un'uscita (o fa tornare un elemento al punto di partenza) con lo stesso ritmo specchiato, senza rifare l'animazione; vale anche per l'opacità di un preset. In motore: riprodurre la stessa curva con tempo invertito."
+ },
+ {
+  "slug": "low-frame-rate-stepped-motion",
+  "nome": "Movimento a frame rate ridotto",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "posterize"
+  ],
+  "membri": [
+   "T0375",
+   "T0441",
+   "T0671",
+   "T0681",
+   "T1005",
+   "T1067",
+   "T1116",
+   "T1188",
+   "T1405"
+  ],
+  "sintesi": "Campionare il tempo a 8-17 fps (Posterize Time o frame rate di composizione a 15, 12 o 8) dà un movimento a scatti da documentario d'epoca o passo uno; per mantenere lo stile togliere il motion blur. Posterize Time a 17 anche solo sui movimenti veloci."
+ },
+ {
+  "slug": "hold-keyframe-stepped-motion",
+  "nome": "Keyframe in hold per salti netti",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "scale"
+  ],
+  "membri": [
+   "T0307",
+   "T0801",
+   "T1135",
+   "T1330"
+  ],
+  "sintesi": "Toggle Hold Keyframe fa saltare il valore senza interpolazione: tagli secchi di scala, o cursori e barre che scattano da una posizione all'altra ogni circa 3 frame come un clic su interfaccia."
+ },
+ {
+  "slug": "blink-one-frame-trim",
+  "nome": "Lampeggio con trim a un frame",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "opacity"
+  ],
+  "membri": [
+   "T0504"
+  ],
+  "sintesi": "Elementi duplicati e tagliati a 1 frame si accendono e spengono a ripetizione dando un effetto lampeggiante."
+ },
+ {
+  "slug": "motion-blur-global-settings",
+  "nome": "Motion blur globale e impostazioni di qualità",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "blur",
+   "directional-blur"
+  ],
+  "membri": [
+   "T0186",
+   "T0358",
+   "T0657",
+   "T0763",
+   "T1245",
+   "T1358",
+   "T1373",
+   "T1406",
+   "T1472",
+   "T1527"
+  ],
+  "sintesi": "Attivare il motion blur su tutti i livelli in movimento e sui precomp (shutter angle 200, shutter phase -100) per rendere fluidi i movimenti veloci; a frame rate basso servono valori più alti. Abbinare Continuously Rasterize per bordi nitidi; in anteprima abbassare la risoluzione e usare piena qualità nel render finale."
+ },
+ {
+  "slug": "render-quality-settings",
+  "nome": "Frame rate e profondità colore del progetto",
+  "categoria": "flusso-di-lavoro",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "color"
+  ],
+  "membri": [
+   "T0985",
+   "T1325"
+  ],
+  "sintesi": "Comporre a 1920x1080 e 60 fps per movimenti più fluidi (30 come base) e portare il progetto a 32 bit per canale per più qualità di colore, accettando render più lenti; sfondo chiaro neutro per il protagonista."
+ },
+ {
+  "slug": "rotoscope-text-behind-subject",
+  "nome": "Rotoscopia del soggetto e testo dietro",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "footage",
+   "mask-shape",
+   "image"
+  ],
+  "membri": [
+   "T0320",
+   "T0509",
+   "T0629",
+   "T1485"
+  ],
+  "sintesi": "Rotobrush su un frame (poi Freeze) o sulla clip isola il soggetto; bordo ripulito con Shift Edge, Chatter e Feather. Il testo inserito tra il soggetto ritagliato e lo sfondo passa dietro la testa; un singolo frame congelato dà un ritaglio fermo."
+ },
+ {
+  "slug": "trim-path-reveal-overlap",
+  "nome": "Rivelazione a ondate sovrapposte del tratto",
+  "categoria": "effetto",
+  "esito": "variante",
+  "rif": "trim-path-draw",
+  "capacita": [
+   "trim-path"
+  ],
+  "membri": [
+   "T0645"
+  ],
+  "sintesi": "Keyframe sovrapposti e sfasati su Start/End del trim path fanno comparire il tratto a ondate con ritmo simile alla scrittura a mano."
+ },
+ {
+  "slug": "time-based-rotation-expression",
+  "nome": "Rotazione continua con espressione sul tempo",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rotate"
+  ],
+  "membri": [
+   "T0092"
+  ],
+  "sintesi": "Espressione time * N sulla rotazione (N circa 20 per rotazione lenta e sottile) fa ruotare un livello senza keyframe; il moltiplicatore ne regola l'intensità."
+ },
+ {
+  "slug": "linked-property-expressions",
+  "nome": "Proprietà collegate con espressioni",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "translate"
+  ],
+  "membri": [
+   "T0739",
+   "T1203"
+  ],
+  "sintesi": "Collegare con pick whip o espressione dimensione, raggio d'angolo e posizione degli elementi secondari alla forma madre: un solo set di keyframe pilota più elementi e i quadratini negli angoli seguono la forma al variare delle dimensioni."
+ },
+ {
+  "slug": "curved-motion-path",
+  "nome": "Traiettoria curva e percorso seguito",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "trim-path"
+  ],
+  "membri": [
+   "T0989",
+   "T1313"
+  ],
+  "sintesi": "La posizione segue un arco piegando la curva tra i keyframe (strumento Penna sul punto di posizione), oppure il percorso copiato da una forma viene incollato sulla Position così un punto segue la linea, con keyframe allineati alla velocità del tratto."
+ },
+ {
+  "slug": "path-morph-tips",
+  "nome": "Consigli per morph di percorsi",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "morph"
+  ],
+  "membri": [
+   "T0767",
+   "T0769"
+  ],
+  "sintesi": "Il morph tra forme è più pulito se il percorso è un unico tracciato composto (Compound Path); per nascondere un morph brusco aggiungere keyframe intermedi o accorciare la distanza tra keyframe: movimento più veloce è meno visibile."
+ },
+ {
+  "slug": "cut-sync-at-motion-peak",
+  "nome": "Taglio sincronizzato sul picco del movimento",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "audio-sync"
+  ],
+  "membri": [
+   "T0309",
+   "T1366"
+  ],
+  "sintesi": "Far cadere il taglio o il cambio nel punto di movimento più rapido (picco della curva) e farlo coincidere al frame con la transizione tra talking head e b-roll: uno scarto di un frame si nota."
+ },
+ {
+  "slug": "keyframe-duration-pacing",
+  "nome": "Durata dei keyframe e ritmo di lettura",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "translate"
+  ],
+  "membri": [
+   "T0525",
+   "T0912",
+   "T1459"
+  ],
+  "sintesi": "Allungare i keyframe (Alt+trascina l'ultimo per estenderli tutti) rallenta il movimento, rende la scena più elegante e lascia più tempo di lettura al testo prima del passaggio successivo."
+ },
+ {
+  "slug": "layer-duplication-variation",
+  "nome": "Duplicare un livello animato con variazioni",
+  "categoria": "flusso-di-lavoro",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "translate"
+  ],
+  "membri": [
+   "T0260",
+   "T1375"
+  ],
+  "sintesi": "Duplicare un livello già animato, farlo partire da un altro punto e usare flip orizzontale o verticale dà un aspetto nuovo senza rifare i keyframe; con il playhead su un keyframe si spostano insieme tenendo la stessa forma."
+ },
+ {
+  "slug": "minimal-slow-hook",
+  "nome": "Apertura minimale con movimenti lenti",
+  "categoria": "hook",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "opacity"
+  ],
+  "membri": [
+   "T0273"
+  ],
+  "sintesi": "Nei primi secondi scegliere movimenti lenti e minimalisti: trattengono lo spettatore più di un'apertura molto dinamica."
+ },
+ {
+  "slug": "open-loop-opening-hook",
+  "nome": "Hook con descrizione e domanda aperta",
+  "categoria": "hook",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "text-split",
+   "opacity"
+  ],
+  "membri": [
+   "T0997"
+  ],
+  "sintesi": "Una breve descrizione iniziale di ciò che seguirà lascia una domanda aperta e spinge a restare fino alla fine; riprenderla in chiusura."
+ },
+ {
+  "slug": "zoom-out-hook-accent",
+  "nome": "Zoom out sul testo come accento di apertura",
+  "categoria": "hook",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "zoom",
+   "scale",
+   "text-split"
+  ],
+  "membri": [
+   "T1439"
+  ],
+  "sintesi": "Uno zoom out sul gruppo di testi rinforza l'apertura del video; ridurre la scala se risulta troppo grande."
+ },
+ {
+  "slug": "clean-composition-layout",
+  "nome": "Composizione pulita e leggibile",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "scale"
+  ],
+  "membri": [
+   "T0714",
+   "T1365",
+   "T1367"
+  ],
+  "sintesi": "Togliere elementi invece di aggiungerli, tenere il testo vicino al volto (appena sotto il mento) e lasciare spazio adeguato tra testo e grafica: il soggetto risalta e lo sguardo passa senza fatica."
+ },
+ {
+  "slug": "reusable-asset-templates",
+  "nome": "Animazioni come template riutilizzabili",
+  "categoria": "flusso-di-lavoro",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "text-split",
+   "color"
+  ],
+  "membri": [
+   "T0163",
+   "T0222",
+   "T0304",
+   "T0495",
+   "T0744",
+   "T0745",
+   "T1363",
+   "T1548"
+  ],
+  "sintesi": "Costruire ogni animazione come precomp autonoma con solo layer e solidi necessari, salvata come progetto separato (Collect Files) o come animation preset: si riusa cambiando testo e colori senza ricostruire. Per la nostra pipeline: ogni effetto va parametrizzato (testo, colori, durata)."
+ },
+ {
+  "slug": "preview-over-reference-footage",
+  "nome": "Verifica su filmato di riferimento",
+  "categoria": "flusso-di-lavoro",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "footage",
+   "opacity"
+  ],
+  "membri": [
+   "T0395"
+  ],
+  "sintesi": "Annidare l'animazione in una composizione sopra il materiale di riferimento a opacità ridotta per verificare come si integra nella scena."
+ },
+ {
+  "slug": "ai-green-screen-cutout-assets",
+  "nome": "Asset ritagliati generati con AI su verde",
+  "categoria": "flusso-di-lavoro",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "image"
+  ],
+  "membri": [
+   "T0938"
+  ],
+  "sintesi": "Generare lettere o soggetti con un modello di immagini su sfondo verde pieno, rigenerando finché lo stile è giusto: il soggetto si separa facilmente dallo sfondo."
+ },
+ {
+  "slug": "ae-workflow-shortcuts-and-tools",
+  "nome": "Scorciatoie e strumenti di After Effects",
+  "categoria": "flusso-di-lavoro",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Gestione dell'interfaccia e del progetto di After Effects (scorciatoie, plugin, import da Premiere): nessun equivalente nel motore web.",
+  "capacita": [],
+  "membri": [
+   "T0285",
+   "T0540",
+   "T0740",
+   "T0743",
+   "T0746",
+   "T0747"
+  ],
+  "sintesi": "Preparazione del progetto, plugin di ricerca (FX Console), rimappatura delle scorciatoie, sostituzione sorgente con Alt+trascina, scalatura proporzionale, copia audio da Premiere."
+ }
+]

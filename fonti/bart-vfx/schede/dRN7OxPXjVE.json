@@ -1,0 +1,33 @@
+{
+ "video": "dRN7OxPXjVE",
+ "titolo": "That Text Animation Will Get You Views",
+ "tecniche": [
+  {
+   "nome": "Wiggly text animator (Wiggly Selector)",
+   "categoria": "testo",
+   "principio": "Ogni lettera riceve un'oscillazione casuale di posizione e rotazione dal selettore Wiggly; con la modalità Add le lettere saltano invece di oscillare dolcemente.",
+   "passi_ae": [
+    "Type tool: testo centrato, poi Animate > Position e Rotation (Add property)",
+    "Add > Selector > Wiggly",
+    "Riproduzione: nessun movimento visibile senza modifiche",
+    "Movimento visibile modificando la Y position",
+    "Wiggly Selector 1: velocità a 2 (scelta); con 5 l'oscillazione è troppo veloce",
+    "Position X e Rotation portati a 0 nelle proprietà del testo",
+    "Tracking ridotto come variante",
+    "Mode del livello impostato su Add: lettere a scatti; intensità aumentata per effetti più forti",
+    "Based on: parola intera invece dei singoli caratteri"
+   ],
+   "valori": {
+    "velocita_wiggle_scelta": 2,
+    "velocita_wiggle_esempio_troppo_veloce": 5
+   },
+   "minuti": [
+    "0:00",
+    "1:24"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tutorial breve su lettere che oscillano con il Wiggly Selector dell'animatore di testo; il video non include altre tecniche."
+}

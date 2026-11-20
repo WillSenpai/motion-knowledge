@@ -1,0 +1,160 @@
+{
+ "video": "F9NYRzG1pRs",
+ "titolo": "That UI Animation came out so SMOOTH",
+ "tecniche": [
+  {
+   "nome": "Light sweep a quattro direzioni",
+   "categoria": "effetto",
+   "principio": "Quattro livelli di CC Light Sweep con direzioni sfasate di 90 gradi producono un bagliore che passa attorno alla forma; l'intensità parte a zero e i keyframe della direzione allungano il movimento in modo sottile.",
+   "passi_ae": [
+    "Forma: rounded rectangle quasi circolare, centrata, con riempimento scuro o grigio e senza contorno",
+    "Adjustment layer con CC Light Sweep, Center al centro, Direction 0, Sweep Intensity a zero, Width aumentato, colore arancione",
+    "Layer duplicato più volte, con Direction 90, 180 e 270",
+    "Keyframe della direzione all'inizio: selezionati, con U trascinati a destra per allungare il movimento"
+   ],
+   "valori": {
+    "direzioni": "0, 90, 180, 270",
+    "sweep_intensity_iniziale": 0,
+    "colore": "arancione"
+   },
+   "minuti": [
+    "0:27",
+    "1:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Logo con tint e Deep Glow",
+   "categoria": "effetto",
+   "principio": "Il logo precomposto viene tinto e poi illuminato con Deep Glow, con esposizione ridotta, così resta visibile senza bruciare.",
+   "passi_ae": [
+    "Logo importato e precomposto come 'logo'",
+    "Effetto Tint applicato",
+    "Deep Glow aggiunto dopo, per ragioni di performance",
+    "Exposure ridotto a 0.3 (detto nel parlato; parametro non chiaro, verificare)"
+   ],
+   "valori": {
+    "exposure": 0.3
+   },
+   "minuti": [
+    "1:35",
+    "2:23"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Testo minimale in light senza maiuscole",
+   "categoria": "testo",
+   "principio": "Il nome del brand è scritto in font light e senza maiuscole, scalato piccolo e duplicato in un angolo: un'impaginazione discreta che non compete con l'animazione.",
+   "passi_ae": [
+    "Type tool: testo 'Bart VFX' in bianco",
+    "Font style: Light",
+    "Maiuscole disattivate",
+    "Scala ridotta, poi duplicato nell'angolo in basso a destra"
+   ],
+   "valori": {
+    "stile_font": "Light",
+    "maiuscole": false
+   },
+   "minuti": [
+    "1:35",
+    "2:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Feather sulla maschera",
+   "categoria": "forma",
+   "principio": "Una maschera rettangolare con feather sfuma il bordo del logo e del testo, concentrando l'attenzione al centro dell'inquadratura.",
+   "passi_ae": [
+    "Rectangle o rounded rectangle sul livello, ritaglio della parte esterna",
+    "Feather della maschera per sfumare il bordo",
+    "Lato scelto in modo che la parte più visibile sia al centro"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:00",
+    "2:23"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Gaussian Blur e feather su adjustment layer",
+   "categoria": "effetto",
+   "principio": "Un livello di regolazione con blur sfuma lo sfondo dell'animazione e una maschera con feather ammorbidisce il taglio, così il centro resta più nitido.",
+   "passi_ae": [
+    "Adjustment layer con Gaussian Blur, valore iniziale 10",
+    "Rettangolo che ritaglia metà del frame, poi spostato più in basso",
+    "Feather della maschera per ammorbidire il taglio",
+    "Valore del blur sul background lasciato a 5 dopo confronto (la direzione orizzontale è stata provata come variante)"
+   ],
+   "valori": {
+    "blur_iniziale": 10,
+    "blur_finale": 5
+   },
+   "minuti": [
+    "2:51",
+    "3:36"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Grana con Noise",
+   "categoria": "effetto",
+   "principio": "Una grana monocromatica sopra tutta la scena dà texture e un aspetto analogico.",
+   "passi_ae": [
+    "Adjustment layer rinominato 'noise' con effetto Noise",
+    "Valore portato a 7",
+    "Use Color Noise disattivato"
+   ],
+   "valori": {
+    "valore": 7,
+    "use_color_noise": false
+   },
+   "minuti": [
+    "2:51",
+    "2:51"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Vignetta",
+   "categoria": "effetto",
+   "principio": "Un'ombra sui bordi del frame concentra lo sguardo al centro della scena.",
+   "passi_ae": [
+    "Vignette applicata come livello sopra l'animazione",
+    "Valore aumentato (valore preciso non detto)"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:16",
+    "3:16"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Color grading con ombre spinte verso il blu",
+   "categoria": "effetto",
+   "principio": "Le ombre vengono spostate verso il blu nelle ruote colore, dando una tonalità fredda e cinematografica.",
+   "passi_ae": [
+    "Lumetri Color applicato",
+    "Color Wheels: ombre spinte verso il blu, poi leggermente ridotte"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:16",
+    "3:16"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Animazione UI moody con quattro light sweep sfalsati, logo e testo sfumati, grana, vignetta e color grading Lumetri."
+}

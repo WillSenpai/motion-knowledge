@@ -1,0 +1,44 @@
+{
+ "video": "E9-HA0EZIDI",
+ "titolo": "Create Text Swap in 3 Minutes",
+ "tecniche": [
+  {
+   "nome": "Text swap con track matte invertito",
+   "categoria": "transizione",
+   "principio": "Due testi si scambiano con una forma in movimento: il primo testo è mascherato dalla forma, il secondo usa la stessa forma invertita, così dove la forma passa appare la parola successiva.",
+   "passi_ae": [
+    "Horizontal Type tool: 'create' centrato, duplicato con la parola 'faster'; visibilità del secondo testo spenta",
+    "Rettangolo creato e rinominato 'cover'",
+    "Primo testo: Track Matte impostato su 'cover'",
+    "Secondo testo: matte 'cover' con Invert attivo, visibilità riattivata",
+    "Variante reveal: solo il primo testo, senza invert, rivelato dalla forma",
+    "Keyframe di Position sulla forma cover (P), spostamento a destra per creare il movimento",
+    "Variante: forma che segue una sfera, come nel pacchetto Motion Essence citato dall'autore"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:00",
+    "2:08"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Motion blur o Fast Box Blur sulla forma in movimento",
+   "categoria": "effetto",
+   "principio": "La sfocatura del movimento sulla forma che scorre ammorbidisce il bordo del cambio testo: il motion blur o un Fast Box Blur con raggio alto rendono lo scatto più morbido.",
+   "passi_ae": [
+    "Motion blur attivo sul livello cover",
+    "Alternativa: motion blur spento, Fast Box Blur applicato al cover e Blur Radius aumentato"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:23",
+    "1:45"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tutorial veloce di text swap con track matte invertito e cover animato, con dimostrazione di un pacchetto Motion Essence e un richiamo promozionale in chiusura."
+}

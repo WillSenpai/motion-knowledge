@@ -1,0 +1,199 @@
+{
+ "video": "WD1fG3W21Ps",
+ "titolo": "These Minimalistic Animations Take Over Instagram! | After Effects Tutorial",
+ "tecniche": [
+  {
+   "nome": "Trim paths outline draw-on",
+   "categoria": "forma",
+   "principio": "Un tratto circolare viene disegnato da zero fino al cerchio completo con un keyframe di fine del percorso; il tratto si chiude progressivamente.",
+   "passi_ae": [
+    "Ellisse con stroke, sposta lo stroke al centro dell'avatar",
+    "Aggiungi Trim Paths, keyframe di End da 0% a 100%",
+    "F9 sui keyframe di inizio e fine"
+   ],
+   "valori": {
+    "end_iniziale": 0,
+    "end_finale": 100
+   },
+   "minuti": [
+    "1:04",
+    "1:24"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Stroke width and round line cap",
+   "categoria": "forma",
+   "principio": "Un tratto più spesso con estremità arrotondate rende il contorno più pulito e leggero.",
+   "passi_ae": [
+    "Aumenta lo stroke width",
+    "Line Cap impostato su Round"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:24",
+    "1:45"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Four-colour gradient stroke",
+   "categoria": "effetto",
+   "principio": "Il contorno assume un gradiente a quattro colori che ricorda le storie di Instagram, con i colori distribuiti in quattro punti.",
+   "passi_ae": [
+    "Applica Four Color Gradient allo stroke",
+    "Assegna viola, blu-viola, arancione, e riduci la distanza tra i punti"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:45",
+    "2:28"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Star-tool verified check badge",
+   "categoria": "forma",
+   "principio": "Un distintivo stellato con punte regolabili, riempito in blu e con un segno di spunta sopra, indica un profilo verificato.",
+   "passi_ae": [
+    "Star tool con numero di punte regolabile con la rotella",
+    "Fill attivo, stroke disattivato, colore blu",
+    "Pen tool per il segno di spunta, poi Fill con Stroke e Line Cap e Line Join impostati su Round"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:49",
+    "3:52"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Bounce expression on avatar position",
+   "categoria": "effetto",
+   "principio": "L'avatar sale o scende con un'espressione di rimbalzo applicata alla posizione, che produce un movimento elastico sullo schermo.",
+   "passi_ae": [
+    "Keyframe di Position, avatar spostato in basso",
+    "Alt+click sullo stopwatch e incolla l'espressione dal commento (non nel digest)",
+    "Comprimi i keyframe per un movimento più rapido"
+   ],
+   "valori": {},
+   "minuti": [
+    "4:15",
+    "4:59"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Staggered position offsets",
+   "categoria": "principio",
+   "principio": "Ogni elemento segue lo stesso movimento con un ritardo di uno o due fotogrammi, per ottenere un ritmo sfalsato senza scrivere nuovi movimenti.",
+   "passi_ae": [
+    "Keyframe di Position sugli elementi sopra il contorno",
+    "Sposta i keyframe di freccia di uno o due frame, spunta di uno, puntini di due",
+    "Riporta indietro di due frame l'ultimo keyframe di ciascun layer"
+   ],
+   "valori": {
+    "sfasamento_spunta_frame": 1,
+    "sfasamento_puntini_frame": 2
+   },
+   "minuti": [
+    "4:59",
+    "6:33"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Typewriter on nicknames",
+   "categoria": "testo",
+   "principio": "Il nome utente compare lettera per lettera con un Typewriter, poi l'animazione viene copiata sull'altro testo per coerenza.",
+   "passi_ae": [
+    "Applica Typewriter a un testo",
+    "Copia l'Animator 1 e incollalo sull'altro testo"
+   ],
+   "valori": {},
+   "minuti": [
+    "5:45",
+    "6:08"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Looping bubble with opacity loop expression",
+   "categoria": "forma",
+   "principio": "Una bolla bianca si apre con un'opacità che sale e poi scende a un livello intermedio; l'espressione loopOut la ripete fino alla fine del clip.",
+   "passi_ae": [
+    "Ellisse piccola, poi una seconda ellisse più piccola, bianca, in basso a sinistra",
+    "Keyframe di Opacity: da 0 a 100 e poi 20",
+    "Alt+click sullo stopwatch di Opacity, espressione loopOut()"
+   ],
+   "valori": {
+    "opacita_iniziale": 0,
+    "opacita_intermedia": 100,
+    "opacita_finale": 20
+   },
+   "minuti": [
+    "6:57",
+    "8:25"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Bubble scale-in with expression",
+   "categoria": "effetto",
+   "principio": "La bolla nasce da zero con una scala che cresce e poi oscilla, con la stessa espressione di rimbalzo degli altri elementi.",
+   "passi_ae": [
+    "Keyframe di Scale a zero",
+    "Incolla la stessa espressione di rimbalzo sul campo espressione"
+   ],
+   "valori": {},
+   "minuti": [
+    "8:25",
+    "8:45"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Background gaussian blur with keyframed blurriness",
+   "categoria": "effetto",
+   "principio": "Lo sfondo si sfuma gradualmente e l'avatar al centro resta nitido, così l'attenzione è sul soggetto.",
+   "passi_ae": [
+    "Adjustment layer blur sopra lo sfondo e sotto avatar e freccia",
+    "Gaussian Blur con keyframe di Blurriness, poi portato a circa 13"
+   ],
+   "valori": {
+    "sfocatura": 13
+   },
+   "minuti": [
+    "9:28",
+    "9:49"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Motion blur on comp",
+   "categoria": "effetto",
+   "principio": "Il motion blur sfuma il movimento di tutti i layer, rendendo più fluida l'animazione.",
+   "passi_ae": [
+    "Attiva il motion blur su tutti i layer"
+   ],
+   "valori": {},
+   "minuti": [
+    "9:07",
+    "9:28"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Animazione di un profilo social minimalista con contorno che si disegna, gradiente, distintivo verificato, rimbalzi sfalsati, testo animato e sfondo sfocato; la parte di presentazione del confronto non è tecnica."
+}

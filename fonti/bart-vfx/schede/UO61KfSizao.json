@@ -1,0 +1,154 @@
+{
+ "video": "UO61KfSizao",
+ "titolo": "5 Ways to Improve Your Editing Workflow | After Effects",
+ "tecniche": [
+  {
+   "nome": "AI-generated expressions for attached elements",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Un'espressione aggancia gli elementi secondari (quadratini agli angoli di un rettangolo) alla forma madre: quando cambia la dimensione, gli elementi seguono da soli senza essere riposizionati a mano.",
+   "passi_ae": [
+    "Chiedi a ChatGPT l'espressione per mantenere i quadratini agganciati agli angoli del rettangolo",
+    "Incolla l'espressione nella proprietà indicata e ridimensiona il rettangolo",
+    "Stesso metodo per generare altre espressioni, come un bounce"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:22",
+    "1:03"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "FX Console effect search",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Una barra di ricerca a comparsa trova gli effetti per nome, più veloce che scorrere il pannello Effects and Presets.",
+   "passi_ae": [
+    "Installa FX Console (gratuito)",
+    "Apri la barra di ricerca e digita il nome dell'effetto"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:03",
+    "1:03"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Flow graph presets",
+   "categoria": "grafico",
+   "principio": "Una curva di easing si applica direttamente ai keyframe selezionati, senza modificare a mano il Graph Editor; le curve usate spesso si salvano come preset.",
+   "passi_ae": [
+    "Installa Flow (plugin di AE Scripts, a pagamento)",
+    "Applica la curva ai keyframe selezionati",
+    "Salva come preset le curve più usate"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:23",
+    "1:23"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Split text into words",
+   "categoria": "testo",
+   "principio": "Una frase viene spezzata in parole singole, ciascuna su un proprio layer, così ogni parola può essere animata separatamente (per esempio testo che rimbalza).",
+   "passi_ae": [
+    "Usa lo script gratuito Split Text (Jake in Motion)",
+    "Anima i layer parola per parola"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:23",
+    "1:23"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Keyboard shortcut remapping",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Le azioni ripetute di frequente (keyframe Easy Ease, centrare layer e anchor point) vengono spostate su tasti comodi o sul mouse, per ridurre i movimenti della mano.",
+   "passi_ae": [
+    "Assegna F9 (Easy Ease dei keyframe) a un pulsante del mouse",
+    "Assegna Shift+W e Shift+E a ricentrare il layer e l'anchor point, al posto di Ctrl+Home e Ctrl+Alt+Home"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:44",
+    "2:04"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Collect files to reuse a precomp",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Una composizione viene estratta con le sue dipendenze in una cartella separata, così si può riusare in un altro progetto senza portarsi dietro file inutili.",
+   "passi_ae": [
+    "Seleziona la precomp da salvare",
+    "File > Dependencies > Collect Files",
+    "Collect source files: selected comps; spunta Reduce Project"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:50",
+    "2:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Animation preset",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Una combinazione di proprietà animate (effetti, movimenti, animazioni di testo) si salva come preset e si applica in un solo passaggio.",
+   "passi_ae": [
+    "Seleziona le proprietà da salvare",
+    "Animation > Save Animation Preset, assegna un nome e salvalo nella cartella presets",
+    "Riavvia After Effects e trova il preset nel pannello Effects and Presets"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:12",
+    "3:32"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Copy audio clip from Premiere",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Una clip audio già tagliata in Premiere si copia e incolla direttamente in After Effects per sincronizzare le animazioni, senza doverla renderizzare e importare.",
+   "passi_ae": [
+    "Copia la clip audio tagliata in Premiere",
+    "Incollala direttamente in After Effects"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:53",
+    "4:15"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Proportional scaling",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Layer e proprietà si ridimensionano in modo proporzionale tenendo premuta una combinazione di tasti, senza bloccare le proporzioni a mano.",
+   "passi_ae": [
+    "Tieni premuto Ctrl+Alt e trascina per modificare in modo proporzionale layer o proprietà"
+   ],
+   "valori": {},
+   "minuti": [
+    "4:37",
+    "4:37"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Cinque consigli di flusso di lavoro in After Effects (espressioni generate con AI, plugin, scorciatoie, riuso di precomp e preset, copia audio da Premiere); non insegna tecniche di movimento."
+}

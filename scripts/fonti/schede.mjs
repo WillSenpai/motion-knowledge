@@ -51,11 +51,26 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     for (let i = 0; i < mancanti.length; i += n) console.log(mancanti.slice(i, i + n).join(' '));
     process.exit(0);
   }
+  // --correggi: normalizza i minuti scritti come elenco di istanti (["0:30","1:00",…] o ["2:13"]) in [primo, ultimo]
+  const correggi = process.argv.includes('--correggi');
+  const sec = (m) => m.split(':').reduce((a, x) => a * 60 + Number(x), 0);
   let errori = 0, tecniche = 0;
   for (const f of fs.readdirSync(SD).filter((x) => x.endsWith('.json'))) {
     const id = f.replace(/\.json$/, '');
     let e;
-    try { const s = JSON.parse(fs.readFileSync(path.join(SD, f), 'utf8')); e = validaScheda(s, id); tecniche += s.tecniche?.length || 0; }
+    try {
+      const s = JSON.parse(fs.readFileSync(path.join(SD, f), 'utf8'));
+      if (correggi) {
+        let mod = false;
+        const ALIAS = {efecto: 'effetto', effect: 'effetto', effects: 'effetto', text: 'testo', transition: 'transizione', shape: 'forma', graph: 'grafico', chart: 'grafico', workflow: 'flusso-di-lavoro', principle: 'principio'};
+        for (const t of s.tecniche || []) {
+          if (ALIAS[t.categoria]) { t.categoria = ALIAS[t.categoria]; mod = true; }
+          const m = (Array.isArray(t.minuti) ? t.minuti : [t.minuti]).filter((x) => typeof x === 'string' && /^\d{1,2}:\d{2}$/.test(x));
+          if (m.length && !(t.minuti.length === 2 && m.length === 2)) { m.sort((a, b) => sec(a) - sec(b)); t.minuti = [m[0], m[m.length - 1]]; mod = true; }
+        }
+        if (mod) fs.writeFileSync(path.join(SD, f), JSON.stringify(s, null, 1));
+      }
+      e = validaScheda(s, id); tecniche += s.tecniche?.length || 0; }
     catch (x) { e = [`JSON non valido: ${x.message}`]; }
     if (e.length) { errori++; console.log(`✗ ${f}\n   ${e.join('\n   ')}`); }
   }

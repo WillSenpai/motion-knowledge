@@ -1,0 +1,140 @@
+{
+ "video": "u0xRtlQGRMA",
+ "titolo": "How to Actually Create Smooth 3D Animation",
+ "tecniche": [
+  {
+   "nome": "35mm camera on control null",
+   "categoria": "camera",
+   "principio": "La camera 3D e parentata a un null: il null comanda l'inquadratura e il movimento della camera nello spazio.",
+   "passi_ae": [
+    "clic destro > New > Camera, preset 35mm, OK",
+    "New Null Object, parentare la camera al null, rinominare 'cam ctrl 1'",
+    "attivare 3D su tutti i layer"
+   ],
+   "valori": {
+    "preset_camera": "35mm"
+   },
+   "minuti": [
+    "0:08",
+    "0:26"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Vertical camera move with eased keyframes",
+   "categoria": "camera",
+   "principio": "La camera scende con un movimento verticale; keyframe di posizione con easy ease e picco spostato a sinistra nel Graph Editor danno un'uscita morbida.",
+   "passi_ae": [
+    "P sul cam control, keyframe, avanzare e abbassarsi",
+    "selezionare i keyframe, Easy Ease",
+    "Graph Editor: spostare il picco a sinistra"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:26",
+    "0:52"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Chained camera controls",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Ogni tratto di movimento nasce da un duplicato del cam control precedente, con il null parentato al precedente: i movimenti si sommano in sequenza.",
+   "passi_ae": [
+    "Ctrl+D sul cam control",
+    "U per i keyframe, eliminare l'ultimo set di keyframe",
+    "parent: 1 a 2, poi 2 a 3, poi 3 a 4",
+    "Shift+R sul primo cam control per i keyframe di rotazione all'inizio"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:52",
+    "3:06"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Mid graph easing",
+   "categoria": "principio",
+   "principio": "Il preset di easing 'mid graph' applicato ai keyframe di posizione da un'accelerazione e una decelerazione morbide.",
+   "passi_ae": [
+    "selezionare i keyframe",
+    "applicare il preset 'mid graph' (nome come detto nel parlato)"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:16",
+    "3:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Y and Z rotation for camera drift",
+   "categoria": "3d",
+   "principio": "Rotazioni Y e Z sul cam control aggiungono una deriva angolare al movimento della camera, rendendolo piu dinamico.",
+   "passi_ae": [
+    "regolare Y rotation del cam control",
+    "regolare Z per la deriva finale"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:16",
+    "4:36"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Text depth pop-in with Z position",
+   "categoria": "3d",
+   "principio": "Il testo entra in profondita con la posizione Z, allontanato per evitare che compaia in modo troppo brusco; X e Y lo ricentrano con la parola precedente.",
+   "passi_ae": [
+    "Z position per portare il testo verso la camera o lontano",
+    "X e Y per ricentrare il testo rispetto alla parola precedente"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:21",
+    "3:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Keyframe dwell time extension",
+   "categoria": "principio",
+   "principio": "Allungare i keyframe di un testo gli lascia piu tempo sullo schermo, cosi la parola si legge prima del passaggio successivo.",
+   "passi_ae": [
+    "U su tutti i layer",
+    "estendere i keyframe trascinandoli a destra"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:52",
+    "3:52"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Motion blur on camera movement",
+   "categoria": "effetto",
+   "principio": "Il motion blur sul movimento della camera rende il passaggio tra le parole piu naturale.",
+   "passi_ae": [
+    "attivare Motion Blur"
+   ],
+   "valori": {},
+   "minuti": [
+    "4:12",
+    "4:12"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Movimento di camera fluido tra parole di testo: null di controllo, keyframe con easing, catena di cam control, profondita Z e motion blur."
+}

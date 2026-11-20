@@ -1,0 +1,186 @@
+{
+ "video": "IsViVfqfEkc",
+ "titolo": "That Text Bubble Animation will Save You Hours  | After Effects Tutorial",
+ "tecniche": [
+  {
+   "nome": "Rounded-rectangle bubble with bezier tail",
+   "categoria": "forma",
+   "principio": "Un rettangolo arrotondato viene convertito in tracciato bezier e gli viene aggiunto un punto per la coda del fumetto.",
+   "passi_ae": [
+    "Round Rectangle tool, stroke e fill attivi, colore scelto",
+    "Tasto destro sul percorso, Convert to Bezier Path",
+    "G per lo strumento Pan, crea un punto e allungalo"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:48",
+    "1:13"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Path morph from circle to bubble via first vertex",
+   "categoria": "forma",
+   "principio": "Un cerchio si trasforma nella forma del fumetto interpolando i vertici; il vertice più grande deve trovarsi nella stessa posizione in entrambe le forme per un morph pulito.",
+   "passi_ae": [
+    "Ellisse piccola al centro, convertita in bezier",
+    "Copia il keyframe del fumetto sul percorso del cerchio e ordina i keyframe in modo che il cerchio parta per primo",
+    "Mask and Shape Path, Set First Vertex sul vertice più grande, in entrambe le forme",
+    "Seleziona i keyframe e applica F9, picco al centro nel graph editor"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:13",
+    "3:06"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Notification colour switch with keyframe",
+   "categoria": "principio",
+   "principio": "Il colore della bolla cambia nel momento giusto con un keyframe di colore, in modo che l'elemento sembri una notifica che entra.",
+   "passi_ae": [
+    "Keyframe del colore del fill",
+    "Parte dal rosso"
+   ],
+   "valori": {
+    "colore_iniziale": "rosso"
+   },
+   "minuti": [
+    "3:26",
+    "3:49"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Stiff upward move with bounce expression",
+   "categoria": "effetto",
+   "principio": "La bolla sale dal basso con un movimento rigido, che un'espressione di rimbalzo rende elastico senza ease.",
+   "passi_ae": [
+    "Keyframe di Position con movimento verso l'alto dal basso, non si applica ease",
+    "Alt+click sullo stopwatch di Position e incolla l'espressione (dal commento del video, non nel digest)",
+    "Comprimi i keyframe per un movimento più rapido"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:49",
+    "4:14"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Number inside bubble with opacity fade",
+   "categoria": "testo",
+   "principio": "Il numero di notifica compare nella bolla e poi sfuma con un keyframe di opacità da 100% a 0%.",
+   "passi_ae": [
+    "Testo «1» centrato, parentato alla bolla con pick whip",
+    "Keyframe di Opacity, avanzare, 0%"
+   ],
+   "valori": {
+    "opacita_finale": 0
+   },
+   "minuti": [
+    "4:14",
+    "4:57"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Apple-style text reveal with range selector",
+   "categoria": "testo",
+   "principio": "Il testo sale e appare lettera per lettera con un'onda di opacità e posizione che scorre dal basso, come nei titoli stile Apple.",
+   "passi_ae": [
+    "Animator: Position Y 250, aggiungi Opacity a 0",
+    "Range Selector 1, Advanced: Low 100%, Shape Ramp Up, Offset da -100% a 100% con keyframe"
+   ],
+   "valori": {
+    "posizione_y_animator": 250,
+    "low": 100,
+    "offset_iniziale": -100,
+    "offset_finale": 100
+   },
+   "minuti": [
+    "5:18",
+    "6:02"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Text clipped to bubble with track matte",
+   "categoria": "effetto",
+   "principio": "Il testo viene visualizzato solo all'interno della bolla grazie al track matte, così non esce dai bordi.",
+   "passi_ae": [
+    "Nei Modes del layer testo, Track Matte impostato sulla bolla",
+    "Riattiva la visibilità della bolla"
+   ],
+   "valori": {},
+   "minuti": [
+    "6:24",
+    "6:45"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "CC Light Sweep on bubble",
+   "categoria": "effetto",
+   "principio": "Un bagliore scorre sulla bolla con un bordo sottile e una forma morbida, che dà un tocco brillante al passaggio.",
+   "passi_ae": [
+    "Adjustment layer con CC Light Sweep",
+    "Edge Thickness (il relatore dice «tall», il valore non è chiaro, verificare), Shape Smooth",
+    "Aumenta Width e Intensity, keyframe del Center"
+   ],
+   "valori": {
+    "shape": "smooth",
+    "edge_thickness": "tall"
+   },
+   "minuti": [
+    "6:45",
+    "7:27"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Opacity fade-in of bubble and number",
+   "categoria": "effetto",
+   "principio": "Bolla e numero entrano insieme con una dissolvenza da zero, che rende l'ingresso meno brusco.",
+   "passi_ae": [
+    "Keyframe di Opacity su bolla e numero, da 0%"
+   ],
+   "valori": {
+    "opacita_iniziale": 0
+   },
+   "minuti": [
+    "8:08",
+    "8:31"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Reusable bubble saved as project asset",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Una bolla salvata come progetto separato e importata quando serve fa risparmiare tempo nei lavori futuri.",
+   "passi_ae": [
+    "Cartella «bubbles» nel pannello progetto, sposta la bolla dentro",
+    "Elimina il resto e salva con Save As",
+    "Per riutilizzarla: tasto destro, Import, scegli il file"
+   ],
+   "valori": {},
+   "minuti": [
+    "8:31",
+    "8:52"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Tutorial per animare una bolla di testo o notifica in After Effects, con morph del tracciato, rimbalzo, testo rivelato e light sweep; la parte finale riguarda asset pronti da acquistare, che non sono tecnica."
+}

@@ -1,0 +1,43 @@
+{
+ "video": "ylGzu2VHCpA",
+ "titolo": "Editing Technique to Draw Attention",
+ "tecniche": [
+  {
+   "nome": "In-frame line reveal with track matte",
+   "categoria": "forma",
+   "principio": "Una linea si disegna dentro un riquadro e il contenuto visibile viene limitato al solo riquadro: l'animazione resta confinata nel frame, come una finestra che rivela.",
+   "passi_ae": [
+    "Rounded rectangle; separa fill e stroke: duplica il layer, fill none e stroke solido, spessore circa 2.5",
+    "Pen tool: linea retta; Add > Trim Paths sullo stroke, keyframe di End all'inizio a 0%",
+    "Comp 'what's in the frame' con la forma; trascinala sulla timeline e imposta la modalità del layer a Track Matte: Fill",
+    "Sposta il layer dello sfondo sotto il fill; keyframe di posizione con la linea che si disegna",
+    "Allinea il secondo keyframe alla posizione del tempo in cui la linea finisce; applica la curva 'mid' a entrambi i keyframe"
+   ],
+   "valori": {
+    "spessore_stroke": 2.5
+   },
+   "minuti": [
+    "0:29",
+    "1:55"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Mid easing curve",
+   "categoria": "grafico",
+   "principio": "Una curva a campana fa partire il movimento lento, lo accelera al centro e lo rallenta alla fine.",
+   "passi_ae": [
+    "Seleziona i keyframe, Graph Editor, applica la curva preset 'mid'"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:55",
+    "1:55"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tutorial che insegna a creare un'animazione dentro un riquadro (una linea che si disegna) con track matte e curva di easing; i riferimenti ai pack sono promozione."
+}

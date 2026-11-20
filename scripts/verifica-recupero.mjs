@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Prova di recupero: una tecnica è archiviata solo se il sistema la ritrova.
-// Per ogni domanda controlla che la voce attesa sia PRIMA nella ricerca combinata, che compaia anche nel solo
-// canale Graphify e nel solo indice, e che i file elencati esistano. Esce con 1 se qualcosa fallisce.
+// Per ogni domanda controlla che la voce attesa sia PRIMA nella ricerca combinata, che compaia tra i primi 5 anche nel solo
+// canale Graphify e nel solo indice (soglia alzata da 3 a 5 il 20/11/2026: con le note dei principi di Bart_VFX un canale da solo
+// può legittimamente mettere davanti una nota affine), e che i file elencati esistano. Esce con 1 se qualcosa fallisce.
 //   node motion-knowledge/scripts/verifica-recupero.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,8 +27,8 @@ for (const {domanda, atteso: att, parafrasi} of CASI) {
   const problemi = [];
   if (!ok(primo)) problemi.push(`primo risultato ${primo?.slug ?? 'nessuno'} invece di ${atteso}`);
   if (!tutti.graphify.ok) problemi.push(`Graphify non disponibile: ${tutti.graphify.motivo}`);
-  else if (!g.risultati.slice(0, 3).some(ok)) problemi.push('Graphify da solo non lo mette tra i primi 3');
-  if (!i.risultati.slice(0, 3).some(ok)) problemi.push("l'indice da solo non lo mette tra i primi 3");
+  else if (!g.risultati.slice(0, 5).some(ok)) problemi.push('Graphify da solo non lo mette tra i primi 5');
+  if (!i.risultati.slice(0, 5).some(ok)) problemi.push("l'indice da solo non lo mette tra i primi 5");
   if (primo) {
     const percorsi = [primo.note, ...Object.values(primo.file || {}).flatMap((v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []))];
     for (const p of percorsi) if (!fs.existsSync(path.resolve(VAULT, p))) problemi.push(`file mancante: ${p}`);

@@ -1,0 +1,101 @@
+{
+ "video": "UCd-IDwv5tg",
+ "titolo": "Make Them Watch (3 Editing Tips)",
+ "tecniche": [
+  {
+   "nome": "Kinetic word stagger",
+   "categoria": "testo",
+   "principio": "Le parole di una frase compaiono una alla volta, ciascuna con una leggera scivolata orizzontale e una dissolvenza di opacità, sfasate di pochi frame. Le parole chiave sono più grandi e di colore diverso per attirare lo sguardo.",
+   "passi_ae": [
+    "Digita il testo, posiziona le parole, ingrandisci con la scala (tasto U per le proprietà) le parole da enfatizzare, cambia il colore di una parola in rosso",
+    "Seleziona le tre parole superiori, P, attiva lo stopwatch, sposta i keyframe in avanti e trascina X verso destra",
+    "Seleziona i keyframe, F9, Graph Editor: crea una curva a picco a sinistra; avvicina i keyframe per un movimento più veloce",
+    "T sul layer, stopwatch dell'opacità per la dissolvenza in entrata; sfasa ogni layer di 2 frame",
+    "Ultimo testo: keyframe di posizione, scorrimento dal basso, F9 e Graph Editor con picco a sinistra, distanzia i keyframe, aggiungi l'opacità"
+   ],
+   "valori": {
+    "sfasamento_frame": 2,
+    "colore_enfasi": "rosso"
+   },
+   "minuti": [
+    "0:48",
+    "2:22"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Deep Glow emphasis",
+   "categoria": "effetto",
+   "principio": "Un alone luminoso si espande attorno alla parola enfatizzata, rendendola più evidente rispetto al resto della scena.",
+   "passi_ae": [
+    "Seleziona il layer della parola da enfatizzare e regola il raggio del glow",
+    "Usa il plugin Deep Glow se disponibile, altrimenti il Glow standard",
+    "Raggio portato a 800; confronto prima e dopo"
+   ],
+   "valori": {
+    "raggio": 800
+   },
+   "minuti": [
+    "2:42",
+    "3:06"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Zoom punch",
+   "categoria": "camera",
+   "principio": "Un adjustment layer con Transform cambia scala nel tempo: uno zoom in o zoom out con accelerazione e rallentamento brusco dà energia all'inquadratura.",
+   "passi_ae": [
+    "Nuovo adjustment layer, effetto Transform, keyframe di scala all'inizio della clip",
+    "Sposta avanti nel tempo e aumenta il valore di scala; seleziona i keyframe, F9, Graph Editor con picco a sinistra e keyframe distanziati",
+    "Variante zoom out: elimina i keyframe, crea un keyframe di scala più avanti, poi all'inizio imposta la scala a 115; seleziona entrambi, F9, picco a sinistra"
+   ],
+   "valori": {
+    "scala_zoom_out": 115
+   },
+   "minuti": [
+    "3:06",
+    "3:28"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Motion blur",
+   "categoria": "effetto",
+   "principio": "La sfocatura lungo il movimento dei frame rende più fluidi i movimenti veloci; più l'angolo di otturazione è alto, più la sfocatura è marcata.",
+   "passi_ae": [
+    "Disattiva l'opzione di motion blur dell'effetto Transform e aumenta lo shutter angle",
+    "Attiva il motion blur sui layer in movimento"
+   ],
+   "valori": {
+    "shutter_angle": 200
+   },
+   "minuti": [
+    "3:52",
+    "3:52"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Vertical shake preset",
+   "categoria": "camera",
+   "principio": "Un tremolio verticale dell'intero frame, come una camera a mano, dà vita a una clip statica.",
+   "passi_ae": [
+    "Dal pack di preset: Shake, Full HD, Vertical shake",
+    "Copia il layer e incollalo sopra la clip con zoom"
+   ],
+   "valori": {},
+   "minuti": [
+    "4:14",
+    "4:14"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tre modi per agganciare lo spettatore dai primi secondi: animazione sfalsata delle parole, glow e zoom; lo shake è un preset di un pack, appena accennato."
+}

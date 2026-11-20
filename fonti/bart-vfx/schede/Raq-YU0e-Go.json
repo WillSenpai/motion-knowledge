@@ -1,0 +1,76 @@
+{
+ "video": "Raq-YU0e-Go",
+ "titolo": "My Effects for 3D Editing",
+ "tecniche": [
+  {
+   "nome": "TV grid scanlines",
+   "categoria": "effetto",
+   "principio": "Righe orizzontali sottili, nere e semitrasparenti sovrapposte alla scena, come le linee di uno schermo TV. Si ottengono con una griglia compressa in verticale e ammorbidita con il feather.",
+   "passi_ae": [
+    "solid 'TV grid' in composizione HD",
+    "Effect > Generate > Grid",
+    "Corners: estendere X, spostare Anchor Point X a destra per eliminare le linee verticali",
+    "Corners Y ridotto a circa 960-970 per comprimere le righe",
+    "Border 1.5",
+    "colore nero",
+    "Opacity 35%",
+    "Feather: aumentare Height per ammorbidire le righe"
+   ],
+   "valori": {
+    "border": 1.5,
+    "opacita": 35,
+    "corner_y": "circa 960-970"
+   },
+   "minuti": [
+    "0:48",
+    "1:57"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Venetian blinds CRT dot pattern",
+   "categoria": "effetto",
+   "principio": "Le persiane veneziane diventano una trama di punti simile al CRT. Ruotate e duplicate, con modalita Overlay, le linee diventano punti piccoli e poco invadenti.",
+   "passi_ae": [
+    "solid 'lines', effetto Venetian Blinds da Effects & Presets",
+    "Transition Completion 50%",
+    "Direction 90, Width circa 6",
+    "Ctrl+D sull'effetto, Direction 0 per i punti",
+    "modalita del layer: Overlay"
+   ],
+   "valori": {
+    "transition_completion": 50,
+    "direction_linee": 90,
+    "width": 6,
+    "direction_punti": 0
+   },
+   "minuti": [
+    "2:18",
+    "2:58"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Fisheye warp for convex screen curvature",
+   "categoria": "effetto",
+   "principio": "Un warp fisheye su adjustment layer incurva la scena in modo convesso, come gli schermi TV di una volta. Il valore Bend puo essere cambiato per ottenere anche un look concavo.",
+   "passi_ae": [
+    "Distort > Warp su un adjustment layer",
+    "Warp Style: Fisheye",
+    "Bend: 25"
+   ],
+   "valori": {
+    "bend": 25
+   },
+   "minuti": [
+    "3:18",
+    "3:38"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tre effetti per il 3D con look da schermo vintage: griglia TV, persiane Venetian come trama CRT e warp fisheye convesso."
+}

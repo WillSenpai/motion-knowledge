@@ -1,0 +1,319 @@
+{
+ "video": "ERzbAhSttC4",
+ "titolo": "This animation opens Iman Gadzhi�s most popular video",
+ "tecniche": [
+  {
+   "nome": "Circle mask expansion with turbulent displace",
+   "categoria": "effetto",
+   "principio": "Un cerchio che si espande, con i bordi deformati da un rumore turbolento, dà un aspetto organico che sembra un fluido che si muove.",
+   "passi_ae": [
+    "Ellisse, Inverted, keyframe della Mask Expansion, il cerchio si chiude",
+    "Applica Turbulent Displace (il relatore dice «Turbulent Displays») e aumenta Complexity",
+    "Regola Amount e Size",
+    "Easy ease e picco a sinistra nel graph editor"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:41",
+    "1:27"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Search bar with light sweep",
+   "categoria": "ui",
+   "principio": "Una barra di ricerca arrotondata con un bagliore che la attraversa, in tono grigio con bordo scuro, imita un'interfaccia reale.",
+   "passi_ae": [
+    "Rounded Rectangle tool, angoli arrotondati, Constrain Proportions disattivato",
+    "Pre-componi e attiva il fill con colore grigio",
+    "CC Light Sweep: Edge Thickness 1.5, Sweep Intensity 0, aumenta la Width",
+    "Keyframe del Center con passaggio da sinistra"
+   ],
+   "valori": {
+    "edge_thickness": 1.5,
+    "sweep_intensity": 0
+   },
+   "minuti": [
+    "1:27",
+    "2:31"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Duplicated sweep layers with cutout light reception",
+   "categoria": "effetto",
+   "principio": "Una copia del layer con opacità ridotta e ricezione di luce tagliata crea un effetto di scia pulita e minimale.",
+   "passi_ae": [
+    "Duplica il layer, opacità 20% sul primo",
+    "Nel secondo, Light Reception impostato su Cutout"
+   ],
+   "valori": {
+    "opacita": 20
+   },
+   "minuti": [
+    "2:51",
+    "3:13"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Typewriter text with eased speed",
+   "categoria": "testo",
+   "principio": "Il testo appare lettera per lettera, più lento all'inizio e alla fine e più veloce al centro.",
+   "passi_ae": [
+    "Applica Typewriter al testo",
+    "Seleziona i keyframe e applica F9"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:36",
+    "3:56"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Camera rig with cam control null",
+   "categoria": "camera",
+   "principio": "Una camera 35mm parentata a un null controlla il movimento; il null porta la camera e i layer in 3D.",
+   "passi_ae": [
+    "Nuova camera Two-Node, preset 35mm",
+    "Nuovo null chiamato cam control, camera parentata al null",
+    "Sfondo sotto la camera, 3D attivo sui layer"
+   ],
+   "valori": {
+    "preset_camera": "35mm"
+   },
+   "minuti": [
+    "4:16",
+    "4:37"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Per-letter colour cycle",
+   "categoria": "testo",
+   "principio": "Ogni lettera di una parola ha un colore diverso della palette, che crea un effetto ritmico e riconoscibile.",
+   "passi_ae": [
+    "Scrivi il testo in minuscolo",
+    "Colora le lettere in sequenza"
+   ],
+   "valori": {
+    "sequenza_colori": "rosso, giallo, blu, verde, rosso"
+   },
+   "minuti": [
+    "5:00",
+    "5:22"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Jitter overlay revealed with track matte",
+   "categoria": "effetto",
+   "principio": "Una texture animata viene rivelata dallo stesso sfondo tramite track matte, quindi appare insieme alla scena e non prima.",
+   "passi_ae": [
+    "Overlay da un pacchetto di texture, ruotato per il formato verticale, opacità 20%",
+    "Duplica BG e chiamalo BG cover",
+    "Nei modi del layer, track matte impostata su BG cover"
+   ],
+   "valori": {
+    "opacita": 20
+   },
+   "minuti": [
+    "5:22",
+    "6:06"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Smooth Combo text animation",
+   "categoria": "testo",
+   "principio": "Il testo entra con una combinazione di movimento e opacità da un preset di animazione, poi viene regolato per peso e scala.",
+   "passi_ae": [
+    "Applica l'animazione Smooth Combo da Motion Boost",
+    "Scala il testo verso l'alto",
+    "Passa lo stile del carattere da semi bold a medium"
+   ],
+   "valori": {},
+   "minuti": [
+    "5:42",
+    "6:26"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Camera move with Y rotation and eased peak",
+   "categoria": "camera",
+   "principio": "La camera si avvicina al centro con un movimento di posizione e una rotazione su Y che rallentano con un picco a sinistra nel grafico.",
+   "passi_ae": [
+    "Keyframe Position sul cam control",
+    "Shift+R per la rotazione Y",
+    "Easy ease e picco a sinistra nel graph editor",
+    "Rallenta il movimento"
+   ],
+   "valori": {},
+   "minuti": [
+    "6:26",
+    "6:47"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Drop shadow separation on search bar",
+   "categoria": "effetto",
+   "principio": "Un'ombra molto morbida e senza distanza separa la barra di ricerca dallo sfondo senza un bordo duro.",
+   "passi_ae": [
+    "Drop Shadow sulla barra di ricerca",
+    "Opacità alta, Distance 0, Softness 150",
+    "Duplica il layer dell'ombra"
+   ],
+   "valori": {
+    "distanza": 0,
+    "morbidezza": 150
+   },
+   "minuti": [
+    "6:47",
+    "7:08"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Deep Glow on text and loop",
+   "categoria": "effetto",
+   "principio": "Un bagliore sul testo e sul loop li fa emergere dallo sfondo con un alone luminoso.",
+   "passi_ae": [
+    "Deep Glow sul testo Google, Source Opacity 50",
+    "Aumenta l'Exposure",
+    "Deep Glow sul loop, aumenta il Radius"
+   ],
+   "valori": {
+    "source_opacity": 50
+   },
+   "minuti": [
+    "7:08",
+    "7:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Lumetri blue colour grade",
+   "categoria": "effetto",
+   "principio": "Una leggera dominante blu sull'intera scena rende il colore coerente; lo slider delle ombre viene abbassato per un contrasto più netto.",
+   "passi_ae": [
+    "Adjustment layer Lumetri Color",
+    "Trascina la ruota dei colori verso il blu",
+    "Abbassa lo slider delle ombre"
+   ],
+   "valori": {},
+   "minuti": [
+    "7:30",
+    "7:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Vignette with inverted gaussian blur",
+   "categoria": "effetto",
+   "principio": "Il bordo viene scurito dal vignette e sfocato tramite una maschera invertita e sfumata, così il centro rimane nitido.",
+   "passi_ae": [
+    "Applica CC Vignette",
+    "Gaussian Blur al valore 25",
+    "Ellisse inverted, Mask Feather 150, leggera espansione della maschera"
+   ],
+   "valori": {
+    "gaussian_blur": 25,
+    "mask_feather": 150
+   },
+   "minuti": [
+    "7:50",
+    "8:11"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Search bar position drop with peak graph",
+   "categoria": "principio",
+   "principio": "La barra di ricerca scende con un movimento ease-in con picco a sinistra, più rapido all'inizio e poi morbido.",
+   "passi_ae": [
+    "Keyframe Position sulla barra",
+    "Spostala più in basso",
+    "Seleziona i keyframe, F9, picco a sinistra nel graph editor"
+   ],
+   "valori": {},
+   "minuti": [
+    "8:11",
+    "8:32"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Posterize time 16 with motion blur",
+   "categoria": "effetto",
+   "principio": "Riduce la frequenza dei fotogrammi percepiti a 16, con scatti e motion blur attivo su tutto per dare un tono futuristico.",
+   "passi_ae": [
+    "Adjustment layer con Posterize Time, valore 16",
+    "Motion blur attivo su tutti i layer"
+   ],
+   "valori": {
+    "posterize_time_frame_rate": 16
+   },
+   "minuti": [
+    "8:32",
+    "8:52"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Metallic gradient overlay on text",
+   "categoria": "testo",
+   "principio": "Un gradiente lineare sul testo, con angolo verticale, dà un aspetto metallico.",
+   "passi_ae": [
+    "Layer Styles, Gradient Overlay sul testo",
+    "Opacità 30",
+    "Angolo -90"
+   ],
+   "valori": {
+    "opacita": 30,
+    "angolo": -90
+   },
+   "minuti": [
+    "8:52",
+    "9:13"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Nested comp over footage at reduced opacity",
+   "categoria": "flusso-di-lavoro",
+   "principio": "L'animazione viene annidata in una composizione e posta sopra un materiale di riferimento a opacità ridotta, per verificare come si integra con la scena.",
+   "passi_ae": [
+    "Nuova composizione Iman, sfondo trasparente",
+    "Materiale di riferimento scalato, opacità ridotta",
+    "Trascina dentro l'animazione"
+   ],
+   "valori": {},
+   "minuti": [
+    "9:13",
+    "9:34"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Ricostruzione in After Effects di un'intro di un altro creator: cerchio espanso con turbolenza, barra di ricerca con light sweep, animazione di testo con colori, camera 3D e stilizzazione finale."
+}

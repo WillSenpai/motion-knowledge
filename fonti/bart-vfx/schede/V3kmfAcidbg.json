@@ -1,0 +1,195 @@
+{
+ "video": "V3kmfAcidbg",
+ "titolo": "How to actually Morph Shapes for UI Animations",
+ "tecniche": [
+  {
+   "nome": "Auto-trace shape to masks",
+   "categoria": "forma",
+   "principio": "Un'immagine viene convertita in tracciati vettoriali con Auto-trace, che genera maschere in base alla luminanza.",
+   "passi_ae": [
+    "Layer, Auto-trace sul logo Apple",
+    "Tolerance 4 (con 1 si creano troppi punti)",
+    "Channel su Luminance per un'immagine in bianco e nero"
+   ],
+   "valori": {
+    "tolleranza": 4,
+    "canale": "luminanza"
+   },
+   "minuti": [
+    "0:46",
+    "1:28"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Path keyframe copy-paste morph",
+   "categoria": "forma",
+   "principio": "Una forma geometrica viene copiata come keyframe del percorso sull'altra forma, così il percorso si interpola da una forma all'altra nel tempo.",
+   "passi_ae": [
+    "Rounded Rectangle tool di dimensione simile alla forma, Convert to Bezier Path",
+    "Ctrl+C del keyframe della forma grande, incolla sul percorso della forma nuova"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:48",
+    "2:34"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "First-vertex matching for smooth morph",
+   "categoria": "forma",
+   "principio": "Il vertice più grande deve essere nella stessa zona in entrambe le forme; impostarlo come primo vertice evita che il percorso si attorcigli durante la trasformazione.",
+   "passi_ae": [
+    "Seleziona il primo keyframe, Mask and Shape Path, Set First Vertex sul vertice più grande",
+    "Stessa operazione sul secondo keyframe, sul punto corrispondente"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:34",
+    "3:44"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Compound path cleanup in Illustrator",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Il percorso viene corretto in un editor vettoriale esterno e riportato in After Effects, dove la forma risulta composta da un solo tracciato.",
+   "passi_ae": [
+    "Copia il keyframe del percorso e incolla in Illustrator",
+    "Object, Compound Path, Make",
+    "Copia il percorso e incollalo nel keyframe di After Effects, poi Ctrl+T per la posizione"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:44",
+    "4:11"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Scale down with eased peak",
+   "categoria": "principio",
+   "principio": "La forma viene rimpicciolita e sollevata, con un'interpolazione a picco al centro che rende il movimento più naturale.",
+   "passi_ae": [
+    "Ctrl+T per la scala del keyframe, riduci con Ctrl+Shift",
+    "Seleziona entrambi i keyframe e applica F9",
+    "Nel graph editor, picco al centro"
+   ],
+   "valori": {},
+   "minuti": [
+    "4:32",
+    "4:59"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Extra keyframes and shorter spacing to hide harsh morph",
+   "categoria": "principio",
+   "principio": "Un morph visibile si può mascherare con keyframe intermedi o accorciando la distanza tra i keyframi: un movimento più veloce è meno evidente.",
+   "passi_ae": [
+    "Aggiungi un keyframe intermedio sul percorso se il morph è brusco",
+    "Accorcia la distanza tra i keyframe per un movimento più veloce"
+   ],
+   "valori": {},
+   "minuti": [
+    "5:27",
+    "5:48"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Scale shake with unconstrained axis",
+   "categoria": "effetto",
+   "principio": "La scala viene vincolata solo su un asse, con un keyframe nel frame iniziale e uno dopo tre o quattro frame, così la forma sobbalza in verticale.",
+   "passi_ae": [
+    "Shift+S per la scala, keyframe all'inizio",
+    "Dopo 3 o 4 frame, Constrain Proportions disattivato e Y a zero"
+   ],
+   "valori": {},
+   "minuti": [
+    "6:11",
+    "6:36"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Bounce expression on scale",
+   "categoria": "effetto",
+   "principio": "Un'espressione di rimbalzo applicata alla scala produce oscillazioni che si smorzano nel tempo, con ampiezza, frequenza e decadimento regolabili.",
+   "passi_ae": [
+    "Alt+click sullo stopwatch di Scale, incolla l'espressione dal commento del video (non nel digest)",
+    "Amplitude 0.25 (il relatore dice «25 0.25», ambiguo)",
+    "Frequency 10",
+    "Decay 1"
+   ],
+   "valori": {
+    "amplitude": 0.25,
+    "frequency": 10,
+    "decay": 1
+   },
+   "minuti": [
+    "6:36",
+    "7:25"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Apple text parented to shape scale",
+   "categoria": "testo",
+   "principio": "Il testo segue la scala della forma tramite un collegamento di scala, così rimpicciolisce e rimbalza insieme alla forma.",
+   "passi_ae": [
+    "Testo centrato sulla forma",
+    "Scorciatoia S per la scala del layer forma, poi parenta la scala del testo"
+   ],
+   "valori": {},
+   "minuti": [
+    "7:25",
+    "7:48"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Anchor point and rotation swing",
+   "categoria": "principio",
+   "principio": "Il punto di ancoraggio spostato sul bordo fa ruotare il layer attorno a quel punto; un keyframe di rotazione negativa e un'espressione di rimbalzo danno l'effetto di oscillazione.",
+   "passi_ae": [
+    "Tasto Y per l'anchor point, trascinalo con Ctrl per lo snap",
+    "Keyframe di Rotation, all'indietro, valore negativo",
+    "Alt+click sullo stopwatch di Rotation e incolla l'espressione di rimbalzo"
+   ],
+   "valori": {},
+   "minuti": [
+    "8:38",
+    "9:02"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Motion blur on morph layers",
+   "categoria": "effetto",
+   "principio": "Il motion blur sfuma il morph e il movimento di scala, rendendo la transizione più fluida.",
+   "passi_ae": [
+    "Attiva il motion blur su tutti i layer dell'animazione"
+   ],
+   "valori": {},
+   "minuti": [
+    "9:26",
+    "9:43"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Morph di una forma (logo Apple) in una forma UI con tracciato, correzione del vertice, scala e rimbalzo; il video cita un creator che ha popolarizzato la tecnica e include una parte di iscrizione all'email che non è tecnica."
+}

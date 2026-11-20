@@ -1,0 +1,142 @@
+{
+ "video": "Sw9Mm78dKlo",
+ "titolo": "5 Design Ideas You Should Try | After Effects",
+ "tecniche": [
+  {
+   "nome": "Less is more: remove elements",
+   "categoria": "principio",
+   "principio": "Togliere elementi invece di aggiungerli: una scena con meno forme e testi e piu leggibile e il soggetto risalta.",
+   "passi_ae": [
+    "rimuovere forme e testi superflui prima di aggiungere altri elementi"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:00",
+    "0:22"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Text placement and line balancing",
+   "categoria": "testo",
+   "principio": "Posizione, allineamento, a capo e dimensione di una riga cambiano l'equilibrio visivo del blocco di testo; va spostato finche non sembra naturale.",
+   "passi_ae": [
+    "spostare il blocco di testo nella composizione",
+    "cambiare allineamento, a capo, dimensione di una riga o stile"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:50",
+    "0:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Soft low-opacity drop shadow",
+   "categoria": "effetto",
+   "principio": "Un'ombra morbida e poco opaca separa l'oggetto dallo sfondo senza appesantire la scena. Puo essere animata per dare impatto.",
+   "passi_ae": [
+    "Drop Shadow con opacita bassa",
+    "distanza ridotta e Softness alta",
+    "colore dell'ombra scelto se l'oggetto e colorato",
+    "animare l'ombra per dare impatto"
+   ],
+   "valori": {
+    "opacita": 20
+   },
+   "minuti": [
+    "1:13",
+    "1:35"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Radial blur edge framing",
+   "categoria": "effetto",
+   "principio": "Il radial blur sui bordi, con il centro mascherato, mantiene nitido il centro e sfuma i bordi, attirando l'attenzione al centro.",
+   "passi_ae": [
+    "adjustment layer con effetto Radial Blur",
+    "maschera al centro",
+    "Mask Feather aumentata"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:57",
+    "1:57"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Blur dissolve for text",
+   "categoria": "effetto",
+   "principio": "Il testo si dissolve gradualmente nella sfocatura, con lo stesso schema del radial blur. Il blur serve per transizioni e profondita di campo nelle scene 3D.",
+   "passi_ae": [
+    "sfocare il testo fino a farlo sparire nello sfondo",
+    "usare il blur per transizioni o depth of field in 3D"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:18",
+    "2:18"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Subtle background grid lines",
+   "categoria": "forma",
+   "principio": "Linee sottili di un colore quasi uguale allo sfondo aggiungono struttura senza distrarre. Una griglia regolabile con espressioni rende il sistema riutilizzabile.",
+   "passi_ae": [
+    "creare alcune linee sottili",
+    "colore quasi uguale allo sfondo",
+    "griglia regolabile con espressioni (link nella descrizione del video, non mostrata)"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:40",
+    "2:40"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Lumetri shadow tint on adjustment layer",
+   "categoria": "effetto",
+   "principio": "Un leggero grading delle ombre verso il blu unifica gli elementi animati con la scena, come una correzione colore sul footage.",
+   "passi_ae": [
+    "Lumetri Color su un adjustment layer",
+    "spingere le ombre leggermente verso i blu"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:03",
+    "3:03"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Texture overlay with blending mode",
+   "categoria": "effetto",
+   "principio": "Una texture (halftone, carta) posta sopra la composizione e miscelata con un blending mode e un'opacita, o regolata con le curve, unisce gli elementi.",
+   "passi_ae": [
+    "scaricare una texture (halftone o carta)",
+    "posizionarla sopra la composizione",
+    "cambiare il blending mode",
+    "regolare l'opacita o usare le curve"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:25",
+    "3:25"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Cinque idee di design per After Effects: meno elementi, posizionamento del testo, ombre, blur e griglie, color grading e texture."
+}

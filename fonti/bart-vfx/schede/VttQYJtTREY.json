@@ -1,0 +1,45 @@
+{
+ "video": "VttQYJtTREY",
+ "titolo": "How to create wavy transitions",
+ "tecniche": [
+  {
+   "nome": "Mask-path wipe with track matte reveal",
+   "categoria": "transizione",
+   "principio": "Una banda bianca triangolare attraversa lo schermo e il suo bordo ondulato rivela il testo della scena successiva: la transizione è un passaggio di colore che scopre il nuovo testo.",
+   "passi_ae": [
+    "Composizione 1920x1080; solid nero 'BlackBG' e solid bianco 'WhiteBG'",
+    "Testo 'After' bianco e 'FX' nero, font diverso, centrato",
+    "Strumento stella: crea un triangolo come maschera sul layer WhiteBG (Mask)",
+    "Keyframe del Mask Path all'inizio; sposta la maschera con Ctrl+T (o doppio clic) fuori frame; Ctrl+Shift per trascinare",
+    "Estendi la maschera sul secondo keyframe, seleziona entrambi, F9",
+    "Duplica WhiteBG come 'white background cover', poi in Track Matte del testo scegli la cover"
+   ],
+   "valori": {
+    "risoluzione": "1920x1080"
+   },
+   "minuti": [
+    "0:00",
+    "2:01"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Turbulent Displace wavy edge",
+   "categoria": "effetto",
+   "principio": "Un rumore turbolento deforma il bordo della banda, che diventa ondulato invece che dritto; le impostazioni vanno decise prima di creare la cover.",
+   "passi_ae": [
+    "Aggiungi Turbulent Displace alla banda bianca",
+    "Regola i parametri prima di duplicare la cover, poi collega il testo alla cover"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:16",
+    "2:01"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Transizione con banda bianca ondulata che rivela il testo successivo, costruita con maschere animate, Turbulent Displace e Track Matte."
+}

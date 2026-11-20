@@ -1,0 +1,2272 @@
+[
+ {
+  "slug": "light-leak-screen-overlay",
+  "nome": "Light leak / film burn in Screen",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "light-leak",
+   "color",
+   "opacity"
+  ],
+  "membri": [
+   "T0003",
+   "T0068",
+   "T0210",
+   "T1268",
+   "T1537"
+  ],
+  "sintesi": "Un overlay di luce calda (light leak, film burn o flash HD) in blend Screen copre brevemente il frame: il nero sparisce e la luce si somma, nascondendo il punto di taglio. Si usa corto (pochi frame, a volte tagliato a metà per velocizzarlo) sul cambio scena o sull'attacco dell'intro."
+ },
+ {
+  "slug": "light-sweep-testo-logo",
+  "nome": "Riflesso di luce su testo e logo",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "clip",
+   "translate",
+   "glow"
+  ],
+  "membri": [
+   "T0111",
+   "T0195",
+   "T0261",
+   "T0328",
+   "T0274",
+   "T0607",
+   "T1075",
+   "T1247",
+   "T1283",
+   "T1333",
+   "T1379",
+   "T1413"
+  ],
+  "sintesi": "Una banda di luce morbida (CC Light Sweep o Shine Shimmer) attraversa lettere o logo con forma Smooth e bordo a zero; con Light Reception su Cutout si illuminano solo le lettere. Il centro viene animato da un lato all'altro, a volte in ping-pong con loopOut, per dare lucentezza."
+ },
+ {
+  "slug": "light-sweep-bordo",
+  "nome": "Riflesso di luce sul bordo / contorno",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "clip",
+   "translate",
+   "glow"
+  ],
+  "membri": [
+   "T0010",
+   "T0155",
+   "T0329",
+   "T0372",
+   "T0381",
+   "T0407",
+   "T0466",
+   "T0467",
+   "T0468",
+   "T0493",
+   "T0686",
+   "T0809",
+   "T0846",
+   "T0959",
+   "T1019",
+   "T1138",
+   "T1316"
+  ],
+  "sintesi": "Con Sweep Intensity a 0 e Edge Thickness alto (circa 2) la luce illumina solo il contorno di barre, cornici, cerchi o bolle, come un riflesso rim. La direzione ruota nel tempo (espressione time*60 o time*100) o si duplica con +180 gradi per avere il riflesso anche sul lato opposto."
+ },
+ {
+  "slug": "light-sweep-passaggio",
+  "nome": "Passaggio di luce su scena o elemento UI",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "translate",
+   "glow",
+   "opacity"
+  ],
+  "membri": [
+   "T0159",
+   "T0563",
+   "T0761",
+   "T0826",
+   "T1001",
+   "T1093",
+   "T1106",
+   "T1317",
+   "T1526",
+   "T1544",
+   "T1562"
+  ],
+  "sintesi": "Un light sweep su adjustment layer o su un elemento (pulsante, miniatura, segno di spunta, barra) attraversa la scena con il centro keyframato, spesso partendo fuori campo e con easing a picco a sinistra. Nei gesti di click l'intensità sale e scende in sincronia con la pressione (scala a 80%)."
+ },
+ {
+  "slug": "luce-segue-linea",
+  "nome": "Luce che segue una linea sul testo",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "glow",
+   "blur",
+   "clip",
+   "translate"
+  ],
+  "membri": [
+   "T1277",
+   "T1278",
+   "T1279"
+  ],
+  "sintesi": "Una linea luminosa attraversa il testo e un radial blur o un light sweep, parentati alla linea, illuminano solo le lettere vicine. Una maschera rettangolare animata rivela il bagliore in una striscia che scorre."
+ },
+ {
+  "slug": "spotlight-ombre-proiettate",
+  "nome": "Spotlight 3D con ombre proiettate",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "shadow",
+   "gradient",
+   "perspective"
+  ],
+  "membri": [
+   "T0095",
+   "T0438",
+   "T0520",
+   "T0521",
+   "T0526"
+  ],
+  "sintesi": "Una luce spot con cono stretto illumina la scena da una direzione; una seconda luce duplicata illumina lo sfondo. Una griglia 3D di linee (persiane) proietta ombre sul testo: con diffusione 0 le ombre sono nette, la darkness le scurisce, e il corner della griglia cambia lamelle da orizzontali a verticali."
+ },
+ {
+  "slug": "luce-puntatore-spot",
+  "nome": "Cono di luce che isola un punto",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "mask-shape",
+   "blur",
+   "translate"
+  ],
+  "membri": [
+   "T0016",
+   "T1020"
+  ],
+  "sintesi": "Un cerchio sfocato (o CC Spotlight con punti From e To) fa da maschera di luce: illumina solo la zona attorno al cursore o all'oggetto, con bordo sfumato. Il cerchio è parentato al puntatore per seguirlo."
+ },
+ {
+  "slug": "raggi-luce-shine",
+  "nome": "Raggi di luce (Shine)",
+  "categoria": "effetto",
+  "esito": "variante",
+  "rif": "testo-burst-pop",
+  "capacita": [
+   "glow",
+   "directional-blur",
+   "gradient",
+   "light-leak"
+  ],
+  "membri": [
+   "T0211",
+   "T0429",
+   "T0756"
+  ],
+  "sintesi": "Raggi luminosi partono da un punto sorgente (Trapcode/Red Giant Shine, Colorize None per il bianco) e si estendono sul testo o sul frame; lo shimmer più alto li rende dettagliati. Resa web con radial blur additivo e gradienti conici."
+ },
+ {
+  "slug": "glow-testo-forme",
+  "nome": "Glow su testo, forme e logo",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "glow",
+   "shadow",
+   "blur"
+  ],
+  "membri": [
+   "T0112",
+   "T0156",
+   "T0168",
+   "T0185",
+   "T0315",
+   "T0353",
+   "T0389",
+   "T0439",
+   "T0532",
+   "T0610",
+   "T0627",
+   "T0634",
+   "T0646",
+   "T0654",
+   "T0690",
+   "T0735",
+   "T0750",
+   "T0852",
+   "T0894",
+   "T0914",
+   "T0933",
+   "T1032",
+   "T1062",
+   "T1146",
+   "T1265",
+   "T1282",
+   "T1299",
+   "T0408",
+   "T1300",
+   "T1309",
+   "T1320",
+   "T1347",
+   "T1416",
+   "T1496",
+   "T1501",
+   "T0953",
+   "T1451"
+  ],
+  "sintesi": "Alone luminoso attorno a testo, linee, forme o logo (Deep Glow a pagamento o Glow standard): raggio ampio (1500-2000) ed esposizione bassa (0.1-0.6) per un bagliore discreto che separa dallo sfondo. Un valore troppo forte cancella il contenuto; con blend Add il glow somma luce senza coprire. Resa web con drop-shadow o blur additivo."
+ },
+ {
+  "slug": "glow-colorato",
+  "nome": "Alone colorato dietro il logo",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "glow",
+   "color",
+   "blur"
+  ],
+  "membri": [
+   "T0704",
+   "T1149"
+  ],
+  "sintesi": "Un glow con colori personalizzati (Glow Colors A e B, o un cerchio del colore del logo con Optical Glow) crea un alone colorato, per esempio blu freddo, attorno al soggetto. Si abbina a un Deep Glow interno."
+ },
+ {
+  "slug": "glow-flash-esposizione",
+  "nome": "Flash di glow con esposizione keyframata",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "glow",
+   "opacity",
+   "expression-bounce"
+  ],
+  "membri": [
+   "T0011",
+   "T0374",
+   "T0422",
+   "T0552",
+   "T0554",
+   "T0706",
+   "T1243",
+   "T1404",
+   "T1534"
+  ],
+  "sintesi": "Un glow ampio (radius 2000) si accende nell'istante del click, della rottura o dello zoom: l'esposizione parte alta e scende a zero in pochi frame, oppure sale da 0 a 1 e cala lentamente. Animare Amount o Exposure invece dell'opacità evita trasparenze sporche; un tint rosso accentua l'impatto."
+ },
+ {
+  "slug": "glow-da-duplicato-sfocato",
+  "nome": "Glow da duplicato sfocato",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "glow",
+   "blur",
+   "directional-blur"
+  ],
+  "membri": [
+   "T0164",
+   "T0226",
+   "T0223",
+   "T0949"
+  ],
+  "sintesi": "Un duplicato del livello sfocato (Fast Box Blur, Gaussian 42 o CC Radial Fast Blur) in blend Add a bassa opacità somma un alone luminoso; con il radial blur la luce si spande dal centro in raggi."
+ },
+ {
+  "slug": "testo-diviso-meta-maschera",
+  "nome": "Testo diviso a metà con maschera sfumata",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "mask-shape",
+   "clip",
+   "glow",
+   "gradient"
+  ],
+  "membri": [
+   "T0897",
+   "T0908",
+   "T0979",
+   "T0593",
+   "T1255",
+   "T1256",
+   "T1257"
+  ],
+  "sintesi": "Un rettangolo con feather alto (circa 50) taglia il testo in una metà superiore e una inferiore, ciascuna con effetti diversi: glow solo su una metà, sweep più intenso sull'altra, dissolvenza sul bordo. Dà un effetto di divisione luminosa."
+ },
+ {
+  "slug": "inner-glow-gradiente-logo",
+  "nome": "Gradiente di sfondo con inner glow",
+  "categoria": "grafico",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "glow",
+   "color"
+  ],
+  "membri": [
+   "T0118",
+   "T1171",
+   "T1540"
+  ],
+  "sintesi": "Gradient Ramp dal colore del brand a una tonalità più scura sullo sfondo e un Inner Glow chiaro (colore preso dal logo o dalla penna) lungo il bordo danno profondità interna; l'opacità del bagliore sale e scende col movimento."
+ },
+ {
+  "slug": "drop-shadow-morbida",
+  "nome": "Drop shadow morbida di separazione",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "shadow",
+   "blur"
+  ],
+  "membri": [
+   "T0048",
+   "T0084",
+   "T0181",
+   "T0205",
+   "T0388",
+   "T0548",
+   "T0560",
+   "T0575",
+   "T0606",
+   "T0668",
+   "T0716",
+   "T0803",
+   "T0812",
+   "T0823",
+   "T0896",
+   "T1094",
+   "T1120",
+   "T1271",
+   "T1284",
+   "T1334",
+   "T1352",
+   "T1354",
+   "T1414",
+   "T1465",
+   "T1557",
+   "T0705",
+   "T0232"
+  ],
+  "sintesi": "Ombra con distanza 0 (o molto bassa), softness alta (100-250) e opacità variabile (15-100%) che crea un alone discreto attorno a testo, bottoni, cornici o soggetti, staccandoli dallo sfondo senza bordo netto. Si può duplicare per rinforzarla o applicarla sopra il glow per non esserne influenzata."
+ },
+ {
+  "slug": "ombra-colorata",
+  "nome": "Ombra bianca o colorata",
+  "categoria": "effetto",
+  "esito": "variante",
+  "rif": "drop-shadow-morbida",
+  "capacita": [
+   "shadow",
+   "color"
+  ],
+  "membri": [
+   "T0404",
+   "T1016"
+  ],
+  "sintesi": "Come la drop shadow morbida ma con colore preso dalla grafica (picker sul logo) o bianco: opacità ridotta e distanza zero danno un alone sottile e colorato attorno all'oggetto."
+ },
+ {
+  "slug": "ombra-realistica-shadow-studio",
+  "nome": "Ombra realistica (Shadow Studio)",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "shadow",
+   "blur"
+  ],
+  "membri": [
+   "T0096",
+   "T1078",
+   "T1289"
+  ],
+  "sintesi": "Il plugin Shadow Studio sostituisce la drop shadow standard con un'ombra più naturale e colorabile secondo la palette. In web si ottiene con ombre multiple a diversa sfocatura e opacità."
+ },
+ {
+  "slug": "ombra-proiettata-duplicato",
+  "nome": "Ombra a terra da duplicato",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "shadow",
+   "blur",
+   "directional-blur",
+   "mask-shape"
+  ],
+  "membri": [
+   "T0033",
+   "T0321",
+   "T0580",
+   "T0854",
+   "T0960",
+   "T1210",
+   "T1340"
+  ],
+  "sintesi": "Un duplicato del soggetto sotto l'originale, riempito di nero e sfocato (radial blur o gaussian), diventa un'ombra: ruotata sull'asse X o di 180 gradi, schiacciata e mascherata. Con CC Radial Fast Blur l'ombra si dirama in raggi e segue il centro; opacità bassa per l'effetto naturale."
+ },
+ {
+  "slug": "profondita-testo-2d-ombra-maschera",
+  "nome": "Profondità su testo 2D con ombre e maschere",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "mask-shape",
+   "shadow",
+   "gradient"
+  ],
+  "membri": [
+   "T0059",
+   "T1018",
+   "T1552",
+   "T0270",
+   "T1353"
+  ],
+  "sintesi": "Maschera rettangolare invertita con feather alto, inner shadow e drop shadow a distanza 0, o Gradient Overlay al 30% a -90 gradi, scuriscono una parte del testo: l'ombra separa righe o livelli e simula profondità 3D."
+ },
+ {
+  "slug": "ombra-interna",
+  "nome": "Ombra interna e vignetta di forma",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "shadow",
+   "gradient"
+  ],
+  "membri": [
+   "T0278",
+   "T0639",
+   "T0864",
+   "T0879",
+   "T1118",
+   "T1207",
+   "T1315"
+  ],
+  "sintesi": "Layer style Inner Shadow con distanza 0 e size aumentata crea una vignetta interna o un bordo in ombra, rendendo la forma incavata. Con la distanza si sceglie il lato; l'opacità keyframata la fa comparire e sparire."
+ },
+ {
+  "slug": "bevel-rilievo",
+  "nome": "Rilievo bevel, emboss e plastica",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "shadow",
+   "gradient",
+   "glow"
+  ],
+  "membri": [
+   "T0244",
+   "T0464",
+   "T1064"
+  ],
+  "sintesi": "Bevel and Emboss (intensità circa 30%), Bevel Alpha o CC Plastic danno un rilievo realistico a cerchi, barre e immagini; in web si imita con ombre interne chiare e scure."
+ },
+ {
+  "slug": "vetro-sfocato-backdrop",
+  "nome": "Vetro smerigliato (glass blur)",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "blur",
+   "shadow",
+   "color",
+   "clip"
+  ],
+  "membri": [
+   "T0024",
+   "T0396",
+   "T0402"
+  ],
+  "sintesi": "Un rettangolo arrotondato semitrasparente (opacità circa 40%, fill chiaro) sopra un adjustment layer con Gaussian Blur (circa 42) sfoca solo ciò che sta dietro; un duplicato grigio chiaro e un'ombra morbida completano l'aspetto da interfaccia software."
+ },
+ {
+  "slug": "vetro-distorsione-displacement",
+  "nome": "Vetro con rifrazione ai bordi",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "displacement",
+   "blur",
+   "clip",
+   "glow",
+   "noise-texture"
+  ],
+  "membri": [
+   "T0037",
+   "T0515",
+   "T0685",
+   "T1137",
+   "T1342",
+   "T1528"
+  ],
+  "sintesi": "Un adjustment layer con blur, esposizione, noise e scala 110-125 deforma lo sfondo con una Displacement Map ricavata dai bordi bianchi della forma (barra, cestino, testo): solo il contorno rifrange, con bordo più chiaro e distorto. Può includere Wave Warp per onde."
+ },
+ {
+  "slug": "contenuto-track-matte-frame",
+  "nome": "Contenuto mascherato da frame (track matte)",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "clip",
+   "mask-shape",
+   "opacity"
+  ],
+  "membri": [
+   "T0047",
+   "T0152",
+   "T0203",
+   "T0217",
+   "T0220",
+   "T0302",
+   "T0559",
+   "T0689",
+   "T1477"
+  ],
+  "sintesi": "Il frame o la forma funziona da track matte (anche invertito o luma): barre, logo, foglio sfocato o numero restano visibili solo dentro la sagoma, mentre il frame entra o sfuma in opacità. Permette effetti a due livelli come il logo che passa dentro e fuori da un contenitore."
+ },
+ {
+  "slug": "testo-clip-nel-frame",
+  "nome": "Testo ritagliato dal frame",
+  "categoria": "testo",
+  "esito": "variante",
+  "rif": "masked-text-reveal",
+  "capacita": [
+   "clip",
+   "mask-shape"
+  ],
+  "membri": [
+   "T0337",
+   "T0492",
+   "T1481"
+  ],
+  "sintesi": "Il testo usa il frame o la bolla come track matte, così le parole escono o entrano solo dentro il contenitore e non appaiono mai fuori dai bordi."
+ },
+ {
+  "slug": "wipe-progress",
+  "nome": "Barra e anello di caricamento con wipe",
+  "categoria": "grafico",
+  "esito": "variante",
+  "rif": "wipe-color-reveal",
+  "capacita": [
+   "clip",
+   "mask-shape",
+   "color"
+  ],
+  "membri": [
+   "T0151",
+   "T0835"
+  ],
+  "sintesi": "Un Linear Wipe (angolo -90) o un Radial Wipe rivela una barra o un anello da 0 a 100% con easing a picco a sinistra: si legge come un caricamento che si completa."
+ },
+ {
+  "slug": "cerchio-espansione-impatto",
+  "nome": "Cerchio che si espande come impatto",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "mask-shape",
+   "opacity",
+   "displacement"
+  ],
+  "membri": [
+   "T0052",
+   "T1039",
+   "T0379"
+  ],
+  "sintesi": "Un cerchio (nero, bianco o con bordo turbolento) si espande da zero fino a riempire lo schermo con picco di velocità a sinistra, come onda d'urto o flash dopo il click; l'espansione della maschera dà il lampo."
+ },
+ {
+  "slug": "shockwave-displacement",
+  "nome": "Onda d'urto con displacement map",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "displacement",
+   "chromatic-aberration",
+   "blur",
+   "scale"
+  ],
+  "membri": [
+   "T0250",
+   "T0776",
+   "T0777",
+   "T0778",
+   "T0779",
+   "T0780"
+  ],
+  "sintesi": "Un cerchio bianco con solo tratto o un grigio sfocato si espande dal centro e fa da mappa di displacement su un adjustment layer: il testo si piega come acqua. Aberrazione cromatica e blur ammorbidiscono il bordo dell'onda, una superficie caustica aggiunge riflessi; sul pulsante simula la pressione."
+ },
+ {
+  "slug": "turbulent-forme-liquide",
+  "nome": "Forme liquide con Turbulent Displace",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "displacement",
+   "noise-texture",
+   "blur"
+  ],
+  "membri": [
+   "T0075",
+   "T0110",
+   "T0238",
+   "T0362",
+   "T0783",
+   "T0855",
+   "T1402"
+  ],
+  "sintesi": "Turbulent Displace (size 50, complexity alta, evolution time*50) deforma bordi di forme piatte in nuvole, onde, nebbia, punte o cerchi liquidi; un feather sul bordo toglie la linea dura. Modalità Bulge o Twist Smoother cambiano la deformazione."
+ },
+ {
+  "slug": "jitter-turbulent-tremolio",
+  "nome": "Tremolio jitter con Turbulent Displace",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "displacement",
+   "noise-texture",
+   "wiggle",
+   "posterize"
+  ],
+  "membri": [
+   "T0436",
+   "T0644",
+   "T1002",
+   "T1249",
+   "T1253",
+   "T1264",
+   "T1345"
+  ],
+  "sintesi": "Turbulent Displace con Amount e Size circa 11-15 e random seed o evolution a scatti fa tremare contorni, cornici e testo come disegnati a mano o futuristici; lo stesso valore, leggermente variato, si copia sugli elementi correlati."
+ },
+ {
+  "slug": "glitch-displacement",
+  "nome": "Glitch con displacement orizzontale",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "displacement",
+   "noise-texture",
+   "posterize",
+   "chromatic-aberration"
+  ],
+  "membri": [
+   "T0622",
+   "T0799",
+   "T0800",
+   "T1186",
+   "T1185",
+   "T1287"
+  ],
+  "sintesi": "Una mappa (fractal noise a blocchi o texture) o un Turbulent Displace orizzontale spostano i pixel di testo e frame a scatti; posterizeTime sull'evoluzione e picchi da 0 a 75 in due frame danno il glitch. Wave Warp noise vibra l'immagine, con un Transform per nascondere i bordi."
+ },
+ {
+  "slug": "rough-edges-mano",
+  "nome": "Contorni ruvidi disegnati a mano",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "displacement",
+   "noise-texture",
+   "color"
+  ],
+  "membri": [
+   "T0434",
+   "T0877",
+   "T0956",
+   "T1191",
+   "T1248"
+  ],
+  "sintesi": "Rough Edges (Border 6-40, Complexity circa 10) rende irregolari linee, frecce, griglie e testo come tratto a mano; con Roughen Color il bordo arancione sembra bruciato."
+ },
+ {
+  "slug": "ritaglio-carta-contorno",
+  "nome": "Ritaglio di carta con contorno bianco",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "shadow",
+   "displacement",
+   "posterize",
+   "wiggle"
+  ],
+  "membri": [
+   "T1461",
+   "T1507"
+  ],
+  "sintesi": "Il soggetto duplicato, riempito di bianco con Rough Edges (Border circa 10, Complexity 10) e maschera netta forma un contorno da ritaglio di carta; posterizeTime e wiggle lo fanno vibrare a scatti."
+ },
+ {
+  "slug": "twirl-vortice",
+  "nome": "Twirl vortice",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rotate",
+   "displacement"
+  ],
+  "membri": [
+   "T0363"
+  ],
+  "sintesi": "Twirl a circa 180 gradi ruota il contenuto attorno al centro creando un vortice che mescola le punte."
+ },
+ {
+  "slug": "directional-blur",
+  "nome": "Sfocatura direzionale per movimento",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "directional-blur",
+   "scale",
+   "translate"
+  ],
+  "membri": [
+   "T1183",
+   "T1388",
+   "T1536"
+  ],
+  "sintesi": "Adjustment layer con Gaussian Blur direzionale (orizzontale e poi verticale, anche scala 117% e direzione keyframata) crea shake o transizioni di sfocatura di due frame tra due scene."
+ },
+ {
+  "slug": "sfocatura-bordi-maschera",
+  "nome": "Sfocatura dei bordi con maschera ellittica invertita",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "blur",
+   "mask-shape",
+   "directional-blur"
+  ],
+  "membri": [
+   "T0149",
+   "T0169",
+   "T0263",
+   "T0391",
+   "T0411",
+   "T0483",
+   "T0485",
+   "T0617",
+   "T0713",
+   "T0717",
+   "T0851",
+   "T0983",
+   "T1023",
+   "T1194",
+   "T1261",
+   "T1297",
+   "T1310"
+  ],
+  "sintesi": "Un adjustment layer con Gaussian, Fast Box o Radial Blur (amount circa 4-25) è limitato da una maschera ellittica invertita con feather ampio: il centro resta nitido e il bordo sfuma, guidando lo sguardo. Repeat Edge Pixels spento evita bordi duri; a volte con Scatter."
+ },
+ {
+  "slug": "radial-blur-animato",
+  "nome": "Radial blur animato (spin, zoom burst)",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "directional-blur",
+   "blur",
+   "scale",
+   "rotate"
+  ],
+  "membri": [
+   "T0139",
+   "T0376",
+   "T1091",
+   "T1147",
+   "T1260"
+  ],
+  "sintesi": "CC Radial (Fast) Blur con Amount keyframato da 0 a un valore piccolo (2-20) e poi di nuovo a 0, o con zoom su Brightest, dà un effetto spin o zoom burst durante il movimento e svanisce a fine corsa."
+ },
+ {
+  "slug": "blur-mappa-rumore",
+  "nome": "Blur guidato da mappa di rumore",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "blur",
+   "noise-texture",
+   "mask-shape"
+  ],
+  "membri": [
+   "T0170",
+   "T0313",
+   "T0586",
+   "T1343",
+   "T1346"
+  ],
+  "sintesi": "Un solid con Fractal o Turbulent Noise animato (evolution time*N, contrasto alto, in bianco e nero) fa da mappa per Compound Blur o da matte: la sfocatura appare solo dove la mappa è chiara e si muove a caso."
+ },
+ {
+  "slug": "blur-keyframe-messa-a-fuoco",
+  "nome": "Sfocatura animata e messa a fuoco",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "blur",
+   "opacity"
+  ],
+  "membri": [
+   "T0066",
+   "T0462",
+   "T0718",
+   "T0793",
+   "T0932",
+   "T1134",
+   "T1403",
+   "T0693"
+  ],
+  "sintesi": "Gaussian o Fast Box Blur keyframato (da circa 30-60 a 0, Repeat Edge Pixels spento) fa uscire testo, emoji o oggetti dalla sfocatura mettendoli a fuoco, o li dissolve nello sfondo; copre il cambio e dà effetto liquido."
+ },
+ {
+  "slug": "blur-flash-transizione",
+  "nome": "Blur flash su adjustment layer",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "blur",
+   "opacity"
+  ],
+  "membri": [
+   "T0097",
+   "T0312"
+  ],
+  "sintesi": "Un adjustment layer con Gaussian Blur (e Levels) si attiva appena prima dello stacco e torna a fuoco, con keyframe copiati e invertiti nel tempo, per un flash di sfocatura e luminosità."
+ },
+ {
+  "slug": "sfondo-sfocato-scurito",
+  "nome": "Sfondo scurito e sfocato per dare risalto",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "blur",
+   "color",
+   "opacity"
+  ],
+  "membri": [
+   "T0288",
+   "T0451",
+   "T0683",
+   "T0868",
+   "T0944",
+   "T1004",
+   "T1357",
+   "T1063",
+   "T1448",
+   "T0197"
+  ],
+  "sintesi": "Exposure negativa (circa -2) e Gaussian Blur (10-50) sul video o sullo sfondo, spesso animati insieme allo zoom, tolgono attenzione allo sfondo e fanno risaltare testo o soggetto."
+ },
+ {
+  "slug": "principio-motion-blur",
+  "nome": "Attivare il motion blur sui livelli in movimento",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "directional-blur"
+  ],
+  "membri": [
+   "T0087",
+   "T0105",
+   "T0125",
+   "T0182",
+   "T0294",
+   "T0346",
+   "T0423",
+   "T0545",
+   "T0697",
+   "T0774",
+   "T0794",
+   "T0798",
+   "T0954",
+   "T0976",
+   "T0995",
+   "T1447",
+   "T1460",
+   "T0360"
+  ],
+  "sintesi": "Il motion blur sui layer animati (anche composizione, 3D e bordi di matte) sfuma il movimento veloce e lo rende fluido; serve movimento con keyframe che accelerano. In alternativa un Fast Box Blur sulla forma."
+ },
+ {
+  "slug": "principio-motion-blur-selettivo",
+  "nome": "Motion blur selettivo",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "directional-blur"
+  ],
+  "membri": [
+   "T1014",
+   "T1044",
+   "T1080",
+   "T1095"
+  ],
+  "sintesi": "Il motion blur va attivato solo sugli elementi in movimento veloce (banner, testo, pulsanti) ed escluso da sfondi e soggetti nitidi, per non sfocare forme che devono restare nette."
+ },
+ {
+  "slug": "principio-motion-blur-otturatore",
+  "nome": "Angolo e fase dell'otturatore",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "directional-blur"
+  ],
+  "membri": [
+   "T0737",
+   "T1423",
+   "T1563"
+  ],
+  "sintesi": "Shutter Angle (200-300) e Shutter Phase (metà dell'angolo, negativa) regolano l'intensità del motion blur: più è alto l'angolo, più marcata la scia."
+ },
+ {
+  "slug": "motion-blur-forzato-adjustment",
+  "nome": "Motion blur forzato (CC Force Motion Blur)",
+  "categoria": "flusso-di-lavoro",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Workaround interno di After Effects per effetti senza motion blur; il motore web applica il motion blur direttamente",
+  "capacita": [
+   "directional-blur"
+  ],
+  "membri": [
+   "T0364",
+   "T0781",
+   "T1305"
+  ],
+  "sintesi": "Un adjustment layer con CC Force Motion Blur applica motion blur a livelli o effetti che non lo supportano, con render molto più lunghi."
+ },
+ {
+  "slug": "posterize-time-scatti",
+  "nome": "Posterize Time: movimento a scatti",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "posterize"
+  ],
+  "membri": [
+   "T0106",
+   "T0126",
+   "T0160",
+   "T0200",
+   "T0213",
+   "T0253",
+   "T0266",
+   "T0275",
+   "T0318",
+   "T0393",
+   "T0556",
+   "T0597",
+   "T0613",
+   "T0984",
+   "T1231",
+   "T1259",
+   "T1301",
+   "T1391",
+   "T1422",
+   "T1499"
+  ],
+  "sintesi": "Un adjustment layer con Posterize Time a 12-19 fps (tipico 16) o una comp a 15 fps riduce i fotogrammi distinti: movimento a scatti stile cartone, documentario o stop-motion; con motion blur e shutter alto resta leggibile. Valore più basso, scatto più marcato."
+ },
+ {
+  "slug": "posterize-noise-sauce",
+  "nome": "Posterize, grana e glow (sauce)",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "posterize",
+   "grain",
+   "glow"
+  ],
+  "membri": [
+   "T0124",
+   "T1176"
+  ],
+  "sintesi": "Adjustment layer con Noise monocromatico (10-14%) e Posterize a 12-14 livelli, più Deep Glow sulle zone chiare: la grana nasconde le bande e l'immagine diventa stilizzata e luminosa."
+ },
+ {
+  "slug": "distorsione-calore",
+  "nome": "Distorsione da calore (heat wave)",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "displacement",
+   "noise-texture",
+   "blur"
+  ],
+  "membri": [
+   "T0430",
+   "T0636"
+  ],
+  "sintesi": "Un adjustment layer con Heat Wave (intensità circa 12, plugin Universe) deforma il livello sotto con ondulazioni che salgono, come aria sopra il fuoco; un blur la ammorbidisce."
+ },
+ {
+  "slug": "lente-fisheye-warp",
+  "nome": "Lente fisheye / grandangolo",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "perspective",
+   "displacement"
+  ],
+  "membri": [
+   "T0123",
+   "T0371",
+   "T0710",
+   "T0804",
+   "T1195",
+   "T0950",
+   "T0135",
+   "T1052"
+  ],
+  "sintesi": "Warp Fish Eye, Optics Compensation (FOV 140) o CC Lens (size 165-170) su adjustment layer incurvano il frame in modo convesso, come grandangolo o vecchio schermo; con Bend negativo raddrizzano le pareti, e un blur masked sfoca la periferia."
+ },
+ {
+  "slug": "color-grade-ombre-blu",
+  "nome": "Color grade con ombre blu e curva a S",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color",
+   "gradient"
+  ],
+  "membri": [
+   "T0078",
+   "T0086",
+   "T0148",
+   "T0225",
+   "T0229",
+   "T0390",
+   "T0414",
+   "T0482",
+   "T0585",
+   "T0611",
+   "T0624",
+   "T0720",
+   "T0935",
+   "T1021",
+   "T1092",
+   "T1433"
+  ],
+  "sintesi": "Adjustment layer Lumetri: ombre spinte verso il blu (leggero è più pulito), curva a S per contrasto, alte luci e saturazione regolate; tono freddo e cinematografico che unifica elementi animati e scena."
+ },
+ {
+  "slug": "color-grade-caldo",
+  "nome": "Color grade caldo con ombre fredde",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color"
+  ],
+  "membri": [
+   "T0437",
+   "T0679",
+   "T1199"
+  ],
+  "sintesi": "Lumetri con temperatura calda (circa 60), saturazione ridotta e ombre virate verso blu, rosso o giallo danno un tono vintage o gloomy; la vignetta scurisce i bordi."
+ },
+ {
+  "slug": "curve-contrasto-ombre",
+  "nome": "Curve: contrasto e ombre abbassate",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color"
+  ],
+  "membri": [
+   "T0161",
+   "T0373",
+   "T0948",
+   "T1145",
+   "T1415"
+  ],
+  "sintesi": "Curves con ombre abbassate o curva a S leggera aumentano contrasto e atmosfera cupa; l'opacità del layer può entrare con keyframe da 0 e una grana si aggiunge per la resa pellicola."
+ },
+ {
+  "slug": "tint-ricolorazione",
+  "nome": "Tint e hue shift per ricolorare",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color"
+  ],
+  "membri": [
+   "T0330",
+   "T0475",
+   "T0652",
+   "T0882",
+   "T0980",
+   "T1113",
+   "T0591",
+   "T1142",
+   "T1348"
+  ],
+  "sintesi": "Tint (map white to colore), Hue/Saturation o Levels uniformano o sostituiscono i colori di testo, sfondo e asset: un solo controllo cambia tinta; l'Amount keyframato dal pieno a zero rivela il colore originale."
+ },
+ {
+  "slug": "desaturazione-selettiva-isolamento",
+  "nome": "Desaturazione selettiva e isolamento",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color",
+   "mask-shape"
+  ],
+  "membri": [
+   "T0133",
+   "T0916",
+   "T1308",
+   "T1386",
+   "T0631"
+  ],
+  "sintesi": "Bianco e nero o desaturazione (Lumetri Hue vs Saturation, Tint, Black and White) su tutto tranne un elemento chiave (canestro, bottone, occhi rossi, polaroid, nastro): il colore guida l'occhio dove serve."
+ },
+ {
+  "slug": "tritone-mappa-colori",
+  "nome": "Tritone: mappatura a tre colori",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color",
+   "gradient"
+  ],
+  "membri": [
+   "T0201",
+   "T0314",
+   "T0516",
+   "T0616",
+   "T0688",
+   "T0843"
+  ],
+  "sintesi": "Tritone assegna colori a ombre, mezzitoni e luci di logo o sfondo (mezzitoni dal marrone al bianco, ombre bluastre) per adattarli alla palette; spesso seguito da glow o sweep."
+ },
+ {
+  "slug": "halftone-retino",
+  "nome": "Retino halftone",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color",
+   "noise-texture"
+  ],
+  "membri": [
+   "T0098",
+   "T0262",
+   "T1076"
+  ],
+  "sintesi": "Halftone (Boris FX, RGB, HD Scale circa 3) su adjustment layer scompone l'immagine in punti stampati; con curves e tritone o ombre blu dà un look grafico e moody."
+ },
+ {
+  "slug": "flash-invert-colori",
+  "nome": "Flash di inversione colori",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color",
+   "opacity",
+   "mask-shape"
+  ],
+  "membri": [
+   "T0172",
+   "T0245",
+   "T0658",
+   "T1143",
+   "T1205",
+   "T1387"
+  ],
+  "sintesi": "Un adjustment layer di un frame con Invert (e Tint), oppure a maschera circolare o contorno arrotondato, inverte i colori sul colpo; il blend con l'originale da 0 a 100 rende il passaggio morbido."
+ },
+ {
+  "slug": "flash-esposizione-keyframe",
+  "nome": "Flash di esposizione con keyframe",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color",
+   "opacity"
+  ],
+  "membri": [
+   "T0284",
+   "T0338",
+   "T0929",
+   "T1187"
+  ],
+  "sintesi": "Un keyframe di Exposure (Toggle Hold per saltare senza interpolare, -2 sullo sfondo) o Curves in modalità Add accende o scurisce un elemento per un istante, come un click o un colpo luminoso."
+ },
+ {
+  "slug": "lampeggio-esposizione-wiggle",
+  "nome": "Lampeggio con wiggle sull'esposizione",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "wiggle",
+   "color"
+  ],
+  "membri": [
+   "T0157",
+   "T0248",
+   "T0311",
+   "T0377",
+   "T0534",
+   "T0672",
+   "T0917",
+   "T1214",
+   "T1233"
+  ],
+  "sintesi": "Un'espressione wiggle (es. wiggle(12,0.5), frequenza prima, ampiezza poi) sull'Exposure di un adjustment layer o di un layer fa lampeggiare la luce a intervalli irregolari come flicker."
+ },
+ {
+  "slug": "lampeggio-opacita-hold",
+  "nome": "Lampeggio di opacità a scatti",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "opacity",
+   "expression-bounce"
+  ],
+  "membri": [
+   "T0599",
+   "T0615",
+   "T1136"
+  ],
+  "sintesi": "L'opacità alterna 0% e 100% ogni uno o due frame con Toggle Hold, oppure in ping-pong con loopOut('pingpong'), per un cursore o una texture che lampeggia netta senza grigi."
+ },
+ {
+  "slug": "vignette-bordi",
+  "nome": "Vignetta sui bordi",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "shadow",
+   "color"
+  ],
+  "membri": [
+   "T0150",
+   "T0413",
+   "T0856",
+   "T0892",
+   "T1025",
+   "T1215",
+   "T1224",
+   "T1390",
+   "T1449",
+   "T1013",
+   "T1417",
+   "T1497"
+  ],
+  "sintesi": "Un adjustment layer con Vignette (amount alto, Pin Highlights per tenere le luci) scurisce angoli e bordi, concentra lo sguardo al centro e nasconde bordi duri."
+ },
+ {
+  "slug": "sfondo-gradiente-radiale",
+  "nome": "Sfondo con gradiente radiale",
+  "categoria": "grafico",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "color"
+  ],
+  "membri": [
+   "T0528",
+   "T0565",
+   "T1323"
+  ],
+  "sintesi": "Gradient Ramp radiale con centro al centro del quadro: dal blu chiaro al scuro o dal bianco al nero, a bassa opacità, per dare profondità e far risaltare il soggetto; invertito funge da vignetta."
+ },
+ {
+  "slug": "sfondo-gradiente-colori",
+  "nome": "Gradiente a due o più colori",
+  "categoria": "grafico",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "color"
+  ],
+  "membri": [
+   "T1024",
+   "T1515",
+   "T0921",
+   "T0786"
+  ],
+  "sintesi": "Gradiente lineare o a quattro colori tra toni chiari dello stesso colore per sfondi puliti, oppure applicato a barre o stroke tramite track matte; mescolare chiari e scuri dà sfumature sporche."
+ },
+ {
+  "slug": "vignette-linee-tv",
+  "nome": "Vignetta con linee TV",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "shadow",
+   "noise-texture"
+  ],
+  "membri": [
+   "T0230",
+   "T0452",
+   "T0762",
+   "T1114"
+  ],
+  "sintesi": "Vignetta più linee TV o griglia nera sottile in Soft Light scuriscono i bordi e aggiungono texture a scansione da schermo vecchio."
+ },
+ {
+  "slug": "stack-finitura-vignette-grana",
+  "nome": "Stack di finitura: vignetta, grana, posterize",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "grain",
+   "posterize",
+   "color"
+  ],
+  "membri": [
+   "T0594",
+   "T0292",
+   "T1077",
+   "T1126",
+   "T1274",
+   "T1321",
+   "T0137"
+  ],
+  "sintesi": "Più adjustment layer sovrapposti (vignette, noise 10, curves, posterize time, shake, ombre blu) danno un look sporco e cinematografico finale."
+ },
+ {
+  "slug": "grana-rumore-monocromatico",
+  "nome": "Grana monocromatica (Noise)",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "grain",
+   "noise-texture"
+  ],
+  "membri": [
+   "T0158",
+   "T0412",
+   "T0915",
+   "T1144",
+   "T1285",
+   "T1464"
+  ],
+  "sintesi": "Noise monocromatico (Use Color Noise spento, amount 7-15, o solid in Dissolve a bassa opacità) aggiunge grana vintage e fonde testo e sfondo."
+ },
+ {
+  "slug": "texture-overlay-blend",
+  "nome": "Texture in blend mode",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "grain",
+   "noise-texture",
+   "color"
+  ],
+  "membri": [
+   "T0077",
+   "T0085",
+   "T0147",
+   "T0165",
+   "T0228",
+   "T0587",
+   "T0721",
+   "T0733",
+   "T0963",
+   "T1079",
+   "T1197",
+   "T1469"
+  ],
+  "sintesi": "Texture di carta, grunge, polvere o halftone sopra la scena in Screen, Overlay, Multiply, Add o Hard Light, con opacità 18-50% e Curves, aggiungono grana e aspetto da poster senza coprire il soggetto."
+ },
+ {
+  "slug": "texture-track-matte-wiggle",
+  "nome": "Texture come matte con wiggle a scatti",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "grain",
+   "clip",
+   "wiggle",
+   "posterize"
+  ],
+  "membri": [
+   "T0943",
+   "T1286",
+   "T1508"
+  ],
+  "sintesi": "Una texture grunge in Overlay usa il testo o il soggetto come track matte e salta a scatti con wiggle e posterizeTime, dando un effetto sporco e vivo."
+ },
+ {
+  "slug": "overlay-jitter-pellicola",
+  "nome": "Overlay jitter e rumore animato",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "grain",
+   "noise-texture",
+   "light-leak"
+  ],
+  "membri": [
+   "T0291",
+   "T0385",
+   "T0680",
+   "T1117",
+   "T1057",
+   "T1058"
+  ],
+  "sintesi": "Una texture animata di graffi o macchie (jitter, Turbulent Noise scalato in verticale) in Screen aggiunge polvere e segni di pellicola; si ruota per il formato e si può rivelare dietro track matte."
+ },
+ {
+  "slug": "aberrazione-cromatica",
+  "nome": "Aberrazione cromatica / RGB split",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "chromatic-aberration"
+  ],
+  "membri": [
+   "T0138",
+   "T0484",
+   "T0802",
+   "T0853",
+   "T1022",
+   "T1198",
+   "T1216",
+   "T1307",
+   "T1336",
+   "T1471",
+   "T0310",
+   "T1344"
+  ],
+  "sintesi": "VR Chromatic Aberrations o Quick Chroma separano i canali rosso e blu ai bordi (aberration red 2, blue 0, FOV 60) per un aspetto futuristico o glitch; uno zoom o Transform nasconde i bordi scoperti e Add rende la frangia luce colorata."
+ },
+ {
+  "slug": "crt-tv-look",
+  "nome": "Look CRT e schermo TV",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "chromatic-aberration",
+   "gradient",
+   "noise-texture",
+   "color"
+  ],
+  "membri": [
+   "T0167",
+   "T0623",
+   "T1470"
+  ],
+  "sintesi": "Griglia sottile in Soft Light, vignetta, CC Lens convesso, aberrazione cromatica e ombre blu ricreano lo schermo bombato di una vecchia TV; uno zoom elimina i bordi neri."
+ },
+ {
+  "slug": "linee-tv-scanline",
+  "nome": "Linee TV e scanline",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "noise-texture",
+   "opacity"
+  ],
+  "membri": [
+   "T0136",
+   "T0254",
+   "T0650",
+   "T0678",
+   "T0708",
+   "T0709",
+   "T0937",
+   "T1182"
+  ],
+  "sintesi": "Solid con Grid compresso in verticale o Venetian Blinds (completion 10-50%, width 3) in Overlay o Soft Light al 50% crea righe orizzontali sottili o puntini CRT sopra la scena."
+ },
+ {
+  "slug": "led-pixel-griglia",
+  "nome": "Schermo LED a pixel",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "noise-texture",
+   "chromatic-aberration"
+  ],
+  "membri": [
+   "T0166",
+   "T0951"
+  ],
+  "sintesi": "Una griglia di punti sovrapposta all'immagine, anche in tre griglie sfasate verdi, blu e rosse, simula uno schermo LED con split RGB visibile."
+ },
+ {
+  "slug": "mosaico-pixelazione",
+  "nome": "Mosaico di blocchi",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "posterize",
+   "blur"
+  ],
+  "membri": [
+   "T0808",
+   "T1141",
+   "T1281"
+  ],
+  "sintesi": "Mosaic con blocchi orizzontali e verticali collegati (80x80) pixelizza immagine o testo per un buildup digitale o una texture a bassa risoluzione, a volte con glow."
+ },
+ {
+  "slug": "griglia-sfondo",
+  "nome": "Griglia di sfondo e accensione",
+  "categoria": "grafico",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "noise-texture",
+   "mask-shape",
+   "opacity"
+  ],
+  "membri": [
+   "T0806",
+   "T1314",
+   "T1467",
+   "T1181"
+  ],
+  "sintesi": "Un solid con effetto Grid (bordo 1-2.5) dà un riferimento di fondo, concentrato al centro da una maschera ellittica sfumata o irregolarizzato con Rough Edges; in Overlay si accende prima del cambio."
+ },
+ {
+  "slug": "find-edges-flash",
+  "nome": "Flash Find Edges",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color",
+   "opacity"
+  ],
+  "membri": [
+   "T0134",
+   "T0619"
+  ],
+  "sintesi": "Find Edges mescolato all'originale con Blend with Original che scatta a 100% per un fotogramma alterna immagine e contorni in un flash."
+ },
+ {
+  "slug": "extract-sagoma",
+  "nome": "Extract per isolare sagome",
+  "categoria": "flusso-di-lavoro",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Pulizia di asset raster tramite black point di After Effects; nel web si usa direttamente un asset con canale alfa",
+  "capacita": [
+   "image"
+  ],
+  "membri": [
+   "T0608",
+   "T1167"
+  ],
+  "sintesi": "Extract alza il black point per eliminare frame scuro o sfondo di un logo e lasciare la sagoma bianca delle lettere."
+ },
+ {
+  "slug": "pannello-descrizione-casella",
+  "nome": "Testo su pannello semitrasparente",
+  "categoria": "ui",
+  "esito": "variante",
+  "rif": "testo-casella-adattiva",
+  "capacita": [
+   "shadow",
+   "color",
+   "clip"
+  ],
+  "membri": [
+   "T0729"
+  ],
+  "sintesi": "Il testo, isolato dallo sfondo, viene appoggiato su un rettangolo arrotondato semitrasparente così resta leggibile."
+ },
+ {
+  "slug": "threshold-add-highlight",
+  "nome": "CC Threshold con Add",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color"
+  ],
+  "membri": [
+   "T1148"
+  ],
+  "sintesi": "CC Threshold (60-70) isola il soggetto luminoso e la modalità Add rimuove i neri, lasciando solo il soggetto evidenziato."
+ },
+ {
+  "slug": "bounce-posizione",
+  "nome": "Rimbalzo elastico sulla posizione",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "expression-bounce",
+   "translate"
+  ],
+  "membri": [
+   "T0300",
+   "T0489",
+   "T0788",
+   "T1131",
+   "T1438",
+   "T1100"
+  ],
+  "sintesi": "Un movimento di posizione con pochi keyframe (anche rigido, senza ease) più un'espressione di rimbalzo fa salire o scendere testo, bolle, avatar e icone con oscillazione smorzata; gli elementi possono essere sfalsati di due frame."
+ },
+ {
+  "slug": "bounce-scala-dimensione",
+  "nome": "Rimbalzo elastico su scala e dimensione",
+  "categoria": "forma",
+  "esito": "variante",
+  "rif": "shape-pop",
+  "capacita": [
+   "expression-bounce",
+   "scale"
+  ],
+  "membri": [
+   "T0006",
+   "T0456",
+   "T0771",
+   "T0792",
+   "T0986",
+   "T1047",
+   "T1172",
+   "T0770"
+  ],
+  "sintesi": "Espressione di rimbalzo (ampiezza 0.25, frequenza e decadimento regolabili) su scala o Size del rettangolo (Constrain Proportions spento, Y a 0) produce overshoot elastico quando elemento o frame appare; anche scale che scatta su un solo asse."
+ },
+ {
+  "slug": "bounce-posizione-rotazione",
+  "nome": "Rimbalzo su posizione e rotazione",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "expression-bounce",
+   "translate",
+   "rotate"
+  ],
+  "membri": [
+   "T0040",
+   "T0301",
+   "T0968",
+   "T1463",
+   "T1505",
+   "T1393"
+  ],
+  "sintesi": "La stessa espressione di rimbalzo su Position, Scale e Rotation (copiata dai commenti) con keyframe a intervalli irregolari e picco nel graph editor dà un movimento elastico e vivo, per cuori, bottoni, cartelle e flick."
+ },
+ {
+  "slug": "null-controller-spinta",
+  "nome": "Null controller con spinta e rotazione",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rotate",
+   "scale",
+   "translate",
+   "expression-bounce"
+  ],
+  "membri": [
+   "T0349",
+   "T0573",
+   "T1525"
+  ],
+  "sintesi": "Tutti i livelli sono parentati a un null con colpo di posizione, rotazione di circa 2 gradi che torna a zero e scala che scende a 98%, con espressione di rimbalzo: elementi insieme in un unico movimento."
+ },
+ {
+  "slug": "shake-verticale-preset",
+  "nome": "Shake verticale (preset)",
+  "categoria": "camera",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "rotate",
+   "directional-blur",
+   "scale"
+  ],
+  "membri": [
+   "T0277",
+   "T0424",
+   "T0427",
+   "T0511",
+   "T0535",
+   "T0553",
+   "T0571",
+   "T0600",
+   "T0698",
+   "T1003",
+   "T1362",
+   "T0500",
+   "T0583",
+   "T0459",
+   "T1174",
+   "T0862"
+  ],
+  "sintesi": "Un preset di shake (pack Motion Essence, Boost, VHD) su adjustment layer o sul logo scuote la scena in una raffica iniziale che poi si ferma; la scala del fondo aumenta per coprire i bordi e lo shake si sfasa di un frame sul rimbalzo."
+ },
+ {
+  "slug": "shake-transform-espressione",
+  "nome": "Shake con keyframe o espressione sul Transform",
+  "categoria": "camera",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "rotate",
+   "wiggle"
+  ],
+  "membri": [
+   "T1152",
+   "T1153",
+   "T1154",
+   "T1359"
+  ],
+  "sintesi": "Posizione e rotazione con piccoli valori alternati ogni 2 frame, o un'espressione sul Transform di un adjustment layer, scuotono la scena; il picco in graph editor regola l'intensità e lo shutter angle lo ammorbidisce."
+ },
+ {
+  "slug": "wiggle-posizione-tremolio",
+  "nome": "Wiggle continuo sulla posizione",
+  "categoria": "camera",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "wiggle",
+   "translate"
+  ],
+  "membri": [
+   "T0581",
+   "T0839",
+   "T0849",
+   "T0907",
+   "T1158",
+   "T1322",
+   "T1324",
+   "T1332",
+   "T0252"
+  ],
+  "sintesi": "wiggle(1,8), wiggle(0.7,13) o simili su Position di un controller, di un adjustment layer o del punto di interesse della camera dà un tremolio organico stile camera a mano; uno slider ne regola l'ampiezza."
+ },
+ {
+  "slug": "motion-tile-copri-bordi",
+  "nome": "Coprire i bordi scoperti (Motion Tile)",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "scale"
+  ],
+  "membri": [
+   "T0130",
+   "T0539",
+   "T0758",
+   "T0887",
+   "T1151",
+   "T1494"
+  ],
+  "sintesi": "Quando shake o movimenti scoprono i bordi del layer, Motion Tile con Mirror Edges e output 150% (o una scala maggiore) riempie lo spazio vuoto."
+ },
+ {
+  "slug": "espressioni-loop-tempo",
+  "nome": "Espressioni loopOut e time",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "rotate",
+   "translate",
+   "expression-bounce"
+  ],
+  "membri": [
+   "T0512",
+   "T0513"
+  ],
+  "sintesi": "loopOut() ripete all'infinito il movimento di posizione di un keyframe; time*N sulla rotazione con moltiplicatori diversi (25, 50) fa ruotare ogni forma a velocità e direzione diverse."
+ },
+ {
+  "slug": "zoom-out-adjustment-scala",
+  "nome": "Zoom out con adjustment layer",
+  "categoria": "camera",
+  "esito": "variante",
+  "rif": "camera:pullOut",
+  "capacita": [
+   "scale",
+   "blur",
+   "glow"
+  ],
+  "membri": [
+   "T0276",
+   "T0562",
+   "T1262",
+   "T1280"
+  ],
+  "sintesi": "Adjustment layer con Transform parte da scala 140% e torna a 100% con picco a sinistra nel graph editor: stacco rapido e assestamento; spesso con radial blur masked o Deep Glow."
+ },
+ {
+  "slug": "zoom-punch-in-scala",
+  "nome": "Zoom punch-in con picco smorzato",
+  "categoria": "camera",
+  "esito": "variante",
+  "rif": "camera:pushIn",
+  "capacita": [
+   "scale"
+  ],
+  "membri": [
+   "T1360",
+   "T1560"
+  ],
+  "sintesi": "La scala di un adjustment layer cresce con easy ease e grafico a picco smorzato: la spinta parte veloce e frena, come un impatto che si spegne."
+ },
+ {
+  "slug": "lancio-esplosione-elementi",
+  "nome": "Elementi lanciati ed esplosione",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "rotate",
+   "scale"
+  ],
+  "membri": [
+   "T1350",
+   "T1395"
+  ],
+  "sintesi": "Elementi duplicati salgono o partono dal centro in direzioni diverse con posizione e rotazione keyframate a ventaglio e picco a sinistra nel grafico: lancio rapido che poi decelera."
+ },
+ {
+  "slug": "dissolvenza-opacita",
+  "nome": "Dissolvenza di opacità",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "opacity"
+  ],
+  "membri": [
+   "T0009",
+   "T0494",
+   "T1484",
+   "T1559"
+  ],
+  "sintesi": "L'opacità sale da 0% (o da 50%) sincronizzata col movimento d'ingresso o scende a 0 in uscita, con easy ease: l'ingresso o l'uscita risulta meno brusco."
+ },
+ {
+  "slug": "miniatura-sincronizzata-frame",
+  "nome": "Miniatura sincronizzata al frame",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "opacity"
+  ],
+  "membri": [
+   "T0333",
+   "T0334"
+  ],
+  "sintesi": "La miniatura cambia scala in Y insieme al frame che si schiaccia e compare con opacità da 0, con motion blur per un passaggio morbido."
+ },
+ {
+  "slug": "cambio-colore-fill-keyframe",
+  "nome": "Cambio colore a scatto di fill e stroke",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color"
+  ],
+  "membri": [
+   "T0042",
+   "T0499",
+   "T1437",
+   "T1476",
+   "T0875"
+  ],
+  "sintesi": "Keyframe di Fill e Stroke portano la forma o il testo a un colore più chiaro per qualche frame e poi la riportano al colore originale, accentuando impatto, rimbalzo o espansione; un nero può comparire e sfumare."
+ },
+ {
+  "slug": "sfondo-duplicato-cresce-sfocato",
+  "nome": "Duplicato di sfondo che cresce e svanisce",
+  "categoria": "forma",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "blur",
+   "opacity"
+  ],
+  "membri": [
+   "T0046"
+  ],
+  "sintesi": "Un duplicato dell'oggetto sullo sfondo, sfocato e al 40% di opacità, scala più in fretta dell'originale e svanisce lasciando una scia."
+ },
+ {
+  "slug": "bordo-hover-gradiente-glow",
+  "nome": "Bordo che si accende al passaggio del puntatore",
+  "categoria": "ui",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "gradient",
+   "glow",
+   "trim-path"
+  ],
+  "membri": [
+   "T0015"
+  ],
+  "sintesi": "Un duplicato dello stroke con larghezza 3 e gradiente lineare (chiaro a sinistra, arancio al centro) con glow si accende lungo i lati della cornice quando il cursore passa."
+ },
+ {
+  "slug": "apertura-cc-jaws",
+  "nome": "Apertura a sipario (CC Jaws)",
+  "categoria": "transizione",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "clip",
+   "mask-shape",
+   "translate"
+  ],
+  "membri": [
+   "T0754"
+  ],
+  "sintesi": "CC Jaws con altezza che cresce da 0% e direzione 90 apre la scena dai lati come un sipario."
+ },
+ {
+  "slug": "wave-warp-sfondo",
+  "nome": "Sfondo con Wave Warp",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "displacement",
+   "gradient",
+   "clip"
+  ],
+  "membri": [
+   "T0836"
+  ],
+  "sintesi": "Wave Warp su un solid verde con maschera rettangolare crea onde che si allargano e si muovono in verticale."
+ },
+ {
+  "slug": "solido-bianco-3d-testo",
+  "nome": "Solido bianco 3D con testo nero",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "opacity",
+   "rotate",
+   "perspective"
+  ],
+  "membri": [
+   "T0906"
+  ],
+  "sintesi": "Un solid bianco 3D ruotato copre la scena e sfuma mentre un testo nero 3D scala a circa 30 e lo attraversa con opacità e movimento."
+ },
+ {
+  "slug": "banconota-cilindro-3d",
+  "nome": "Piega a cilindro (CC Cylinder)",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "rotate",
+   "perspective",
+   "image"
+  ],
+  "membri": [
+   "T0074",
+   "T0080",
+   "T0093"
+  ],
+  "sintesi": "CC Cylinder piega foglio o banconota come un cilindro con rotazione keyframata su X, Y e Z; fronte e retro come due livelli separati e comp allargata per non tagliare."
+ },
+ {
+  "slug": "page-turn-carta",
+  "nome": "Piega di pagina (CC Page Turn)",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "rotate",
+   "wiggle",
+   "shadow",
+   "image"
+  ],
+  "membri": [
+   "T0251",
+   "T0265",
+   "T1070",
+   "T1208",
+   "T1209"
+  ],
+  "sintesi": "CC Page Turn piega l'angolo di foglio, giornale o banconota con retro visibile e ombra; la Fold Position è animata da un wiggle (anche con posterizeTime(10)) per un'aria mossa dal vento."
+ },
+ {
+  "slug": "puppet-pin",
+  "nome": "Animazione con Puppet Pin",
+  "categoria": "flusso-di-lavoro",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Deformazione mesh di illustrazione raster con strumento di After Effects (Puppet Pin)",
+  "capacita": [
+   "morph"
+  ],
+  "membri": [
+   "T0127",
+   "T0570",
+   "T1430"
+  ],
+  "sintesi": "Pin dello strumento Puppet su ginocchia, mani, testa o capelli deformano un'immagine fissa con keyframe come ossa."
+ },
+ {
+  "slug": "logo-frantumazione-shutter",
+  "nome": "Logo che si frantuma (Shutter)",
+  "categoria": "3d",
+  "esito": "variante",
+  "rif": "smaterializzazione-logo-3d",
+  "capacita": [
+   "particles",
+   "3d",
+   "opacity",
+   "scale",
+   "directional-blur"
+  ],
+  "membri": [
+   "T0415",
+   "T0425",
+   "T0421"
+  ],
+  "sintesi": "Il logo si spezza in frammenti vetrosi che si separano per rotazione ed estrusione (viscosità 0.5, gravità regolata); il logo sfuma e riduce la scala dopo la rottura lasciando spazio al video."
+ },
+ {
+  "slug": "tracking-footage-logo",
+  "nome": "Tracking e dietro al soggetto",
+  "categoria": "flusso-di-lavoro",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Richiede footage reale con rotoscoping o tracciamento",
+  "capacita": [
+   "footage"
+  ],
+  "membri": [
+   "T1486",
+   "T1487",
+   "T1489"
+  ],
+  "sintesi": "Rotobrush o motion tracking agganciano un logo al corpo di una figura in un filmato, con shake e Deep Glow sopra."
+ },
+ {
+  "slug": "keying-chroma",
+  "nome": "Green screen keying",
+  "categoria": "flusso-di-lavoro",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Richiede footage reale su green screen",
+  "capacita": [
+   "footage"
+  ],
+  "membri": [
+   "T0939"
+  ],
+  "sintesi": "Key Light rende trasparente il verde lasciando solo le lettere."
+ },
+ {
+  "slug": "echo-scia-copie",
+  "nome": "Echo: scia di copie",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "repeater",
+   "opacity",
+   "translate"
+  ],
+  "membri": [
+   "T0035",
+   "T0811",
+   "T1435"
+  ],
+  "sintesi": "L'effetto Echo ripete copie sfasate nel tempo (ritardo negativo, 1-10 copie, operatore massimo) dietro linee o testo che si muove: scia che si attenua e sostituisce il motion blur."
+ },
+ {
+  "slug": "linee-sfondo-repeater",
+  "nome": "Linee di sfondo con Repeater",
+  "categoria": "grafico",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "repeater",
+   "opacity",
+   "trim-path"
+  ],
+  "membri": [
+   "T1272"
+  ],
+  "sintesi": "Linee ripetute con Repeater (circa 17 copie, spostate in X, opacità da zero) riempiono lo sfondo gradualmente con ritmo di striature."
+ },
+ {
+  "slug": "trim-path-freccia",
+  "nome": "Freccia disegnata con Trim Paths",
+  "categoria": "forma",
+  "esito": "esistente",
+  "rif": "trim-path-draw",
+  "capacita": [
+   "trim-path"
+  ],
+  "membri": [
+   "T1252"
+  ],
+  "sintesi": "Trim Paths End da 0 a 100% con easy ease disegna la freccia dal punto di partenza."
+ },
+ {
+  "slug": "punto-lungo-tracciato",
+  "nome": "Punto che scorre lungo la linea",
+  "categoria": "forma",
+  "esito": "variante",
+  "rif": "trim-path-draw",
+  "capacita": [
+   "trim-path",
+   "translate"
+  ],
+  "membri": [
+   "T1312"
+  ],
+  "sintesi": "Un punto bianco segue il percorso copiato mentre l'End di Trim Paths parte da 0%."
+ },
+ {
+  "slug": "acqua-tramonto-riflesso",
+  "nome": "Acqua al tramonto con riflesso",
+  "categoria": "grafico",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "displacement",
+   "noise-texture",
+   "gradient",
+   "glow",
+   "blur",
+   "color"
+  ],
+  "membri": [
+   "T1161",
+   "T1162",
+   "T1163",
+   "T1166"
+  ],
+  "sintesi": "L'acqua è un solid con gradiente da arancione scuro a nero deformato da Turbulent Displace con evoluzione animata; il riflesso del sole è Fractal Noise Dynamic Twist stirato in larghezza, il glow limitato da track matte e blurato, e un Tritone sposta le ombre sul blu."
+ },
+ {
+  "slug": "banner-testo-scorrevole",
+  "nome": "Banner di testo scorrevole (Motion Tile)",
+  "categoria": "testo",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "translate",
+   "clip"
+  ],
+  "membri": [
+   "T1440"
+  ],
+  "sintesi": "Un banner largo e basso viene ripetuto con Motion Tile e spostato in orizzontale: il testo scorre senza fine."
+ },
+ {
+  "slug": "principio-comp-60fps",
+  "nome": "Composizione a 60 fps",
+  "categoria": "principio",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [],
+  "membri": [
+   "T0038"
+  ],
+  "sintesi": "Una composizione 4K a 60 fps dà il movimento fluido e nitido tipico delle animazioni di prodotto in stile Apple."
+ }
+]

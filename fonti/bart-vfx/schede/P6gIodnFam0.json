@@ -1,0 +1,90 @@
+{
+ "video": "P6gIodnFam0",
+ "titolo": "Create Unique Handwritten Text in After Effects",
+ "tecniche": [
+  {
+   "nome": "Hand-drawn stroke reveal from pen masks",
+   "categoria": "testo",
+   "principio": "Ogni lettera viene mascherata con la penna; l'effetto Stroke su paint style trasparente trasforma le maschere in tratti. Il keyframe End da 0% fa rivelare il tratto come una scrittura a mano.",
+   "passi_ae": [
+    "Ctrl+T, scrivere 'Stroke', font Gabriola, ricentrare e ingrandire",
+    "solid 'Masks', visibilita disattivata, usato solo come riferimento",
+    "strumento Pen: maschera separata per ogni lettera",
+    "effetto Stroke, All Masks, Paint Style = On Transparent",
+    "keyframe End con stopwatch, portato a 0% per la rivelazione del tratto"
+   ],
+   "valori": {
+    "font": "Gabriola",
+    "end_iniziale": 0
+   },
+   "minuti": [
+    "0:28",
+    "1:48"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Turbulent Displace wobble with stepped evolution",
+   "categoria": "effetto",
+   "principio": "Il Turbulent Displace deforma il tratto come se fosse disegnato a mano. Random seed animata a scatti (Evolution) fa tremare il tratto come in un cartone animato.",
+   "passi_ae": [
+    "applicare Turbulent Displace",
+    "Amount tra 4 e 6 (valori provati dal relatore)",
+    "Size 8, poi aumentata",
+    "Complexity 2 (da 3)",
+    "Evolution: Alt+clic su Random Seed, inserire 'time'; valore provato 20, scelto 5"
+   ],
+   "valori": {
+    "amount": "4 o 6",
+    "size": 8,
+    "complexity": 2,
+    "evolution_seed": 5
+   },
+   "minuti": [
+    "1:48",
+    "2:46"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Overlapping keyframe reveal for handwriting rhythm",
+   "categoria": "principio",
+   "principio": "Keyframe di rivelazione sovrapposti e sfasati fanno comparire il tratto a ondate, con un ritmo simile alla scrittura.",
+   "passi_ae": [
+    "stopwatch su Start, sul secondo keyframe premere U",
+    "keyframe successivo a 100%",
+    "sfasare i keyframe di qualche frame; Easy Ease o mid graph",
+    "aumentare Brush Size per un tratto piu spesso"
+   ],
+   "valori": {
+    "keyframe_successivo": 100
+   },
+   "minuti": [
+    "2:46",
+    "3:29"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Deep Glow on strokes",
+   "categoria": "effetto",
+   "principio": "Un alone luminoso intorno al tratto rende il testo leggibile e con un tono misterioso.",
+   "passi_ae": [
+    "applicare Deep Glow",
+    "aumentare Radius",
+    "ridurre Exposure"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:49",
+    "3:49"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Effetto di scrittura a mano: maschere a penna, stroke rivelato con keyframe End, deformazione turbolenta a scatti e glow."
+}

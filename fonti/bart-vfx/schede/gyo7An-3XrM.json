@@ -1,0 +1,307 @@
+{
+ "video": "gyo7An-3XrM",
+ "titolo": "How to actually make Banger Transitions | After Effects",
+ "tecniche": [
+  {
+   "nome": "Adjustment layer transition with frame split",
+   "categoria": "transizione",
+   "principio": "Un adjustment layer a cavallo del taglio, con più frame a sinistra che a destra, costruisce il buildup della transizione prima dello stacco.",
+   "passi_ae": [
+    "Nuovo adjustment layer sopra le due clip",
+    "Conta i frame dal centro: 4 frame sul clip di sinistra, 2 su quello di destra"
+   ],
+   "valori": {
+    "frame_sinistra": 4,
+    "frame_destra": 2
+   },
+   "minuti": [
+    "0:24",
+    "0:49"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Mosaic buildup",
+   "categoria": "effetto",
+   "principio": "L'immagine si pixelizza in blocchi quadrati, che preparano lo stacco e danno un tono digitale al buildup.",
+   "passi_ae": [
+    "Mosaic sull'adjustment layer",
+    "Horizontal Blocks 80, Vertical Blocks 80"
+   ],
+   "valori": {
+    "blocchi_orizzontali": 80,
+    "blocchi_verticali": 80
+   },
+   "minuti": [
+    "0:49",
+    "1:14"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Tint and levels colour pop",
+   "categoria": "effetto",
+   "principio": "Un tint colora l'immagine e i livelli la rendono più viva, spostando i toni chiari verso sinistra.",
+   "passi_ae": [
+    "Applica Tint",
+    "Applica Levels e sposta la freccia dei toni chiari verso sinistra"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:14",
+    "1:36"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Invert with blend keyframes",
+   "categoria": "effetto",
+   "principio": "I colori si invertono avanti e indietro durante la transizione; un blend con l'originale che va da 0 a 100 rende il passaggio morbido.",
+   "passi_ae": [
+    "Applica Invert",
+    "Keyframe Blend with Original a un frame dal layer, poi 100%",
+    "Copia e incolla i keyframe nella posizione successiva"
+   ],
+   "valori": {
+    "blend_with_original": 100
+   },
+   "minuti": [
+    "1:36",
+    "2:21"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Noise for vintage grain",
+   "categoria": "effetto",
+   "principio": "Una grana di rumore aggiunge un aspetto vintage e sporca leggermente l'immagine.",
+   "passi_ae": [
+    "Applica Noise",
+    "Amount 70%"
+   ],
+   "valori": {
+    "amount": 70
+   },
+   "minuti": [
+    "2:21",
+    "2:42"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Curves shadow contrast",
+   "categoria": "effetto",
+   "principio": "Abbassando le ombre con la curva l'immagine diventa più contrastata.",
+   "passi_ae": [
+    "Applica Curves",
+    "Trascina in basso le ombre"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:21",
+    "2:42"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Glow for brightness bloom",
+   "categoria": "effetto",
+   "principio": "Un alone luminoso intorno ai chiari aggiunge brillantezza; l'intensità va regolata in base alla luminosità del materiale.",
+   "passi_ae": [
+    "Applica Glow",
+    "Radius intorno a 300",
+    "Intensity 1.3"
+   ],
+   "valori": {
+    "raggio": 300,
+    "intensita": 1.3
+   },
+   "minuti": [
+    "2:42",
+    "3:03"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "CC Radial Blur spin",
+   "categoria": "effetto",
+   "principio": "Una sfocatura radiale dà l'impressione di una rotazione o uno spin, anche se l'immagine non ruota.",
+   "passi_ae": [
+    "Applica CC Radial Blur",
+    "Amount 2.5"
+   ],
+   "valori": {
+    "amount": 2.5
+   },
+   "minuti": [
+    "3:03",
+    "3:23"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "CC Threshold with Add mode highlight",
+   "categoria": "effetto",
+   "principio": "Una soglia isola il soggetto luminoso; la modalità Add rimuove i neri e lascia solo il soggetto evidenziato.",
+   "passi_ae": [
+    "Adjustment layer con CC Threshold, tra 60 e 70 per l'intensità",
+    "Modalità del layer su Add"
+   ],
+   "valori": {
+    "soglia_cc_threshold": "60-70"
+   },
+   "minuti": [
+    "3:45",
+    "4:07"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Coloured glow radius for the second transition",
+   "categoria": "effetto",
+   "principio": "Un bagliore con colori personalizzati viene esteso intorno al soggetto, con un tono blu per dare un'atmosfera fredda.",
+   "passi_ae": [
+    "Glow con Radius 230",
+    "Glow Colors impostato su A and B, colore A bluastro"
+   ],
+   "valori": {
+    "raggio": 230
+   },
+   "minuti": [
+    "4:07",
+    "4:27"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Directional blur sweep with keyframed direction",
+   "categoria": "transizione",
+   "principio": "Una sfocatura direzionale lunga disegna una scia che passa sul soggetto; la direzione cambia nel tempo, così la scia sembra raccoglierlo dall'alto e portarlo in posizione.",
+   "passi_ae": [
+    "Directional Blur: Blur Length 150",
+    "Direction 40 all'inizio dell'adjustment layer",
+    "Keyframe della direzione: 100 e poi 90",
+    "La direzione dipende dal materiale"
+   ],
+   "valori": {
+    "lunghezza_blur": 150,
+    "direzione_iniziale": 40,
+    "direzione_intermedia": 100,
+    "direzione_finale": 90
+   },
+   "minuti": [
+    "4:27",
+    "5:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Motion Tile edge cover for shake",
+   "categoria": "effetto",
+   "principio": "Quando un layer viene spostato dallo shake, il Motion Tile con bordi specchiati riempie lo spazio vuoto che resterebbe ai lati.",
+   "passi_ae": [
+    "Adjustment layer per lo shake, un frame più lungo",
+    "Motion Tile con Output Width 150 e Output Height 150",
+    "Attiva Mirror Edges"
+   ],
+   "valori": {
+    "output_width": 150,
+    "output_height": 150
+   },
+   "minuti": [
+    "5:52",
+    "6:33"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Transform keyframe shake",
+   "categoria": "effetto",
+   "principio": "Posizione e rotazione vengono spostate a brevi intervalli di fotogrammi, con valori piccoli e alternati, per uno scuotimento rapido.",
+   "passi_ae": [
+    "Transform con keyframe di Position e Rotation all'inizio",
+    "Dopo 2 frame: Rotation 0.4",
+    "Dopo un altro frame: Position spostata leggermente in basso e a sinistra",
+    "Dopo 2 frame: copia il primo keyframe di posizione",
+    "Dopo 3 frame: Rotation 0"
+   ],
+   "valori": {
+    "rotazione": 0.4,
+    "frame_di_intervallo": 2
+   },
+   "minuti": [
+    "6:33",
+    "7:16"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Shake expression on transform",
+   "categoria": "effetto",
+   "principio": "Un'espressione sul transform genera lo scuotimento in automatico, che va poi controllato con l'intensità.",
+   "passi_ae": [
+    "Alt+click sullo stopwatch del Transform",
+    "Incolla l'espressione dal commento del video (non nel digest)"
+   ],
+   "valori": {},
+   "minuti": [
+    "7:16",
+    "7:36"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Eased shake intensity via graph editor and motion blur",
+   "categoria": "effetto",
+   "principio": "Con F9 e il graph editor si regola la forza dello shake: abbassando il picco finale lo scuotimento diminuisce, e lo shutter angle con motion blur lo rende più fluido.",
+   "passi_ae": [
+    "Seleziona i keyframe di Position e applica F9 (easy ease)",
+    "Graph editor: sposta la maniglia gialla dell'ultimo keyframe verso sinistra per diminuire l'intensità",
+    "Disattiva composition shutter e imposta Shutter Angle 200"
+   ],
+   "valori": {
+    "shutter_angle": 200
+   },
+   "minuti": [
+    "7:36",
+    "8:40"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Second transition threshold on the highlight",
+   "categoria": "transizione",
+   "principio": "Il soggetto evidenziato viene separato dallo sfondo scuro; se lo sfondo è chiaro l'effetto funziona peggio.",
+   "passi_ae": [
+    "Adjustment layer, 2 frame a sinistra e 1 a destra del taglio",
+    "Usa solo su soggetti evidenziati su fondo scuro"
+   ],
+   "valori": {
+    "frame_sinistra": 2,
+    "frame_destra": 1
+   },
+   "minuti": [
+    "3:23",
+    "3:45"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Due transizioni costruite con adjustment layer e effetti (mosaic, invert, glow, threshold, directional blur) e uno shake stabilizzato con motion tile e transform; il relatore dice che il risultato dipende dal materiale."
+}

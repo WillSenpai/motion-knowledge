@@ -1,0 +1,159 @@
+{
+ "video": "Ql5giJKHQIc",
+ "titolo": "Emphasize Assets with that Glow Technique",
+ "tecniche": [
+  {
+   "nome": "35mm camera on null control (1080x1920)",
+   "categoria": "camera",
+   "principio": "Una camera 35mm parentata a un null: muovendo il null la camera avanza verso i loghi, che sono layer 3D a profondita diverse.",
+   "passi_ae": [
+    "composizione 1080x1920",
+    "New > Camera, preset 35mm",
+    "New > Null Object rinominato 'cam control', camera parentata al null",
+    "attivare 3D su tutti i layer, cambiarne il colore",
+    "P sul cam control: avvicinare Instagram e YouTube alla camera"
+   ],
+   "valori": {
+    "risoluzione": "1080x1920",
+    "preset_camera": "35mm"
+   },
+   "minuti": [
+    "0:08",
+    "0:24"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Rotation and position keyframes on camera control",
+   "categoria": "camera",
+   "principio": "Keyframe di rotazione e posizione sul cam control: la camera parte con una leggera rotazione e si avvicina al logo.",
+   "passi_ae": [
+    "Shift+R sul cam control per keyframe di rotazione a zero e posizione",
+    "spostare il keyframe iniziale e avvicinarsi al logo AE"
+   ],
+   "valori": {
+    "rotazione_iniziale": 0
+   },
+   "minuti": [
+    "0:24",
+    "0:46"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Intro Graph easing",
+   "categoria": "principio",
+   "principio": "Una curva di easing veloce all'inizio che rallenta leggermente, con movimento d'ingresso scattante ma non brusco.",
+   "passi_ae": [
+    "applicare Intro Graph ai keyframe",
+    "rallentare leggermente il movimento"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:46",
+    "0:46"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Logo fade-in from partial opacity",
+   "categoria": "transizione",
+   "principio": "Il logo sfuma da una opacita parziale invece che da zero, cosi compare subito visibile e la dissolvenza resta breve.",
+   "passi_ae": [
+    "keyframe di opacita sul logo AE",
+    "partire da 25% e spostare il keyframe all'inizio",
+    "Easy Ease"
+   ],
+   "valori": {
+    "opacita_iniziale": 25
+   },
+   "minuti": [
+    "0:46",
+    "1:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Colored glow halo (Deep Glow and Optical Glow)",
+   "categoria": "effetto",
+   "principio": "Il logo ha un alone luminoso: Deep Glow lo illumina dall'interno, e un cerchio con il colore preso dal logo riceve Optical Glow, creando un bagliore colorato alle spalle.",
+   "passi_ae": [
+    "applicare Deep Glow al logo",
+    "creare un'ellisse al centro, ricentrarla",
+    "prendere il colore dal logo con il picker, cerchio sotto il logo",
+    "applicare Optical Glow (Red Giant) al cerchio, aumentare Amount e Size",
+    "keyframe di opacita sul glow, Easy Ease"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:10",
+    "1:34"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Drop shadow above glow for separation",
+   "categoria": "effetto",
+   "principio": "L'ombra posta sopra il Deep Glow non ne viene influenzata e separa il logo dallo sfondo. Distanza 0 con morbidezza alta crea un alone discreto.",
+   "passi_ae": [
+    "Drop Shadow sopra Deep Glow",
+    "Opacity alta, Distance 0, Softness aumentata",
+    "poi Softness 0 e distanza regolata"
+   ],
+   "valori": {
+    "distanza": 0
+   },
+   "minuti": [
+    "1:34",
+    "1:56"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Glow Amount keyframes instead of opacity",
+   "categoria": "effetto",
+   "principio": "Animare l'Amount del glow invece dell'opacita da un risultato piu pulito: il bagliore cresce e si spegne senza trasparenze sporche.",
+   "passi_ae": [
+    "keyframe su Amount, portato a zero",
+    "Easy Ease sui keyframe"
+   ],
+   "valori": {
+    "amount_finale": 0
+   },
+   "minuti": [
+    "2:17",
+    "2:17"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Wiggle on camera point of interest",
+   "categoria": "camera",
+   "principio": "Un'espressione wiggle sul Point of Interest della camera fa tremare l'inquadratura; valori piu alti danno uno scuotimento piu forte.",
+   "passi_ae": [
+    "Alt sul Point of Interest, espressione wiggle(1, 10)",
+    "valori piu alti (500-600) per uno scuotimento piu forte",
+    "selezionare due keyframe e spostarli a sinistra",
+    "motion blur attivo"
+   ],
+   "valori": {
+    "wiggle_frequenza": 1,
+    "wiggle_ampiezza": 10
+   },
+   "minuti": [
+    "2:17",
+    "2:42"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Logo con alone luminoso in 3D: camera su null, fade parziale, glow colorato con ombra e wiggle sull'inquadratura."
+}

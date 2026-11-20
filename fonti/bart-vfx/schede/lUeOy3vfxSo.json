@@ -1,0 +1,29 @@
+{
+ "video": "lUeOy3vfxSo",
+ "titolo": "How to Create Epic Text Effect Under 2 Minutes",
+ "tecniche": [
+  {
+   "nome": "Text revealed through rotoscoped subject (track matte)",
+   "categoria": "testo",
+   "principio": "Il testo viene visto solo dentro la silhouette di un soggetto ritagliato. Il riempimento e il contorno usano due copie del testo come track matte; invertendo il matte, il testo esclude la testa del soggetto.",
+   "passi_ae": [
+    "doppio clic sulla clip, strumento Rotobrush, selezionare il corpo (la testa e la parte piu importante)",
+    "Freeze del Rotobrush",
+    "Ctrl+D sul layer, rimuovere il Rotobrush dal primo",
+    "scrivere il testo 'Editing', ricentrarlo e ingrandirlo",
+    "sostituire Fill con Stroke",
+    "Modes: rinominare Stroke e Fill",
+    "Fill: Track Matte = secondo layer di testo (nasconderne la visibilita)",
+    "Stroke: Track Matte = terzo layer di testo, poi Invert"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:08",
+    "1:09"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Un effetto di testo sagomato sul soggetto tramite Rotobrush e track matte, con variante invertita; breve tutorial senza altre tecniche."
+}

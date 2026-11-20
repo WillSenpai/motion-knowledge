@@ -1,0 +1,72 @@
+{
+ "video": "it7uboiWSQo",
+ "titolo": "3 Effects Everyone Should Use",
+ "tecniche": [
+  {
+   "nome": "Exposure flicker via wiggle expression",
+   "categoria": "effetto",
+   "principio": "Il valore di esposizione oscilla in modo casuale attorno a un valore base, facendo lampeggiare l'immagine. La prima cifra del wiggle regola la velocita del lampeggio, la seconda l'intensita; il valore base decide da dove parte l'oscillazione.",
+   "passi_ae": [
+    "Alt+clic sullo stopwatch di Exposure",
+    "espressione wiggle(12, 0.5) per un lampeggio leggero",
+    "primo valore = velocita (100 per un test molto rapido), secondo valore = intensita (es. 3 per un effetto piu forte)",
+    "cambiare il valore base modifica il punto di partenza dell'oscillazione; impostarlo a 0 sull'animazione",
+    "copiare l'effetto sull'animazione e adattare i valori alla scena"
+   ],
+   "valori": {
+    "wiggle_velocita": 12,
+    "wiggle_intensita": 0.5,
+    "valore_base_animazione": 0
+   },
+   "minuti": [
+    "0:20",
+    "1:24"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Vignette",
+   "categoria": "effetto",
+   "principio": "Gli angoli del frame si scuriscono, portando lo sguardo verso il centro della scena. Pin Highlights ammorbidisce il passaggio dagli angoli al centro.",
+   "passi_ae": [
+    "applicare l'effetto Vignette",
+    "aumentare Amount fino a un look cinematografico",
+    "regolare Pin Highlights per ammorbidire gli angoli"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:44",
+    "2:06"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "VR chromatic aberration",
+   "categoria": "effetto",
+   "principio": "I canali rosso, verde e blu vengono separati lungo i bordi, creando frange colorate di aspetto futuristico. Red e Blue controllano lo spostamento dei canali; il campo visivo ridotto accentua l'effetto.",
+   "passi_ae": [
+    "applicare VR Chromatic Aberrations",
+    "ridurre Horizontal e Vertical Field of View fino a 60",
+    "Red circa -4, Blue ridotto; per meno intensita Red -2 e Blue 1",
+    "scalare il video per eliminare i bordi duri creati dall'effetto",
+    "su un adjustment layer con lo stesso effetto, Follow-up Distance a 0 per il contorno blu sull'animazione"
+   ],
+   "valori": {
+    "field_of_view": 60,
+    "red": -4,
+    "red_soft": -2,
+    "blue_soft": 1,
+    "follow_up_distance": 0
+   },
+   "minuti": [
+    "2:28",
+    "3:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tre effetti di post-produzione (flicker di esposizione con wiggle, vignettatura, aberrazione cromatica VR) con valori indicativi da regolare per scena."
+}

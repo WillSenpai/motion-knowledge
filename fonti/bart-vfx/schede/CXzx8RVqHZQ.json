@@ -1,0 +1,69 @@
+{
+ "video": "CXzx8RVqHZQ",
+ "titolo": "How to Create Viral Camera Switch",
+ "tecniche": [
+  {
+   "nome": "Camera switch con cam control",
+   "categoria": "camera",
+   "principio": "Un null con camera 3D si sposta verso il basso con una curva a metà; una seconda camera duplicata si avvicina con lo zoom sull'asse Z, così la scena cambia inquadratura con un movimento netto.",
+   "passi_ae": [
+    "Nuova camera, preset 35mm",
+    "Camera parentata a un null (cam control), rinominato e colorato",
+    "3D attivo sul cam control e sul livello IG; sfondo lasciato com'è",
+    "P sul cam control: keyframe e spostamento verso il basso",
+    "Selezionare i keyframe, Easy Ease, Graph Editor: curva a metà (mid graph), estesa per renderla più morbida",
+    "Ctrl+Shift+D per duplicare il cam control e modificare la Z position per lo zoom",
+    "Duplicare di nuovo, eliminare l'ultimo keyframe, parentare 1 a 2, applicare la stessa curva a metà",
+    "Motion blur attivo"
+   ],
+   "valori": {
+    "preset_camera_mm": 35
+   },
+   "minuti": [
+    "0:21",
+    "1:27"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Posterize Time",
+   "categoria": "effetto",
+   "principio": "Un livello di regolazione con Posterize Time riduce la frequenza di aggiornamento dei livelli sotto, così il movimento della camera diventa a scatti, come un cambio di inquadratura.",
+   "passi_ae": [
+    "Nuovo adjustment layer rinominato 'posterize time'",
+    "Effetto Posterize Time aggiunto",
+    "Valore impostato a 15"
+   ],
+   "valori": {
+    "posterize_time": 15
+   },
+   "minuti": [
+    "1:48",
+    "1:48"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Wiggle su adjustment layer sopra i livelli",
+   "categoria": "camera",
+   "principio": "Un livello di regolazione con Transform e wiggle sulla posizione aggiunge oscillazione a tutta la scena sotto; trovandosi in cima, il movimento persiste durante lo switch della camera e lo rende più fluido.",
+   "passi_ae": [
+    "Nuovo adjustment layer sotto 'posterize time', con effetto Transform rinominato 'wiggle'",
+    "Alt+click sullo stopwatch di Position, espressione wiggle con parametri 1.3,15",
+    "Trim del livello e motion blur attivo"
+   ],
+   "valori": {
+    "parametri_wiggle": "1.3,15"
+   },
+   "minuti": [
+    "2:13",
+    "2:36"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tutorial di camera switch su una schermata IG con cam control in 3D, posterize time e wiggle per il look virale; il video non ha promozioni rilevanti."
+}

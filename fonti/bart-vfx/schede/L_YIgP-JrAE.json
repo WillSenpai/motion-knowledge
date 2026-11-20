@@ -1,0 +1,114 @@
+{
+ "video": "L_YIgP-JrAE",
+ "titolo": "Use Opacity to Grab Attention",
+ "tecniche": [
+  {
+   "nome": "35mm camera dolly on null control",
+   "categoria": "camera",
+   "principio": "Una camera 3D parentata a un null: il null porta la camera verso il logo, con un movimento sull'asse Z che ingrandisce la scena.",
+   "passi_ae": [
+    "clic destro > New > Camera, preset 35mm, OK",
+    "New Null Object, parentare la camera al null",
+    "rinominare il null 'cam control 1', cambiare colore",
+    "attivare 3D su tutti i layer",
+    "P per la posizione del null: keyframe, avanzare e aumentare Z per zoomare"
+   ],
+   "valori": {
+    "preset_camera": "35mm"
+   },
+   "minuti": [
+    "0:08",
+    "0:59"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Staggered opacity fade-in",
+   "categoria": "transizione",
+   "principio": "I layer compaiono da opacita 0% con keyframe sfalsati nel tempo: il logo appare per primo, lo sfondo subito dopo. Lo sfasamento dei fade crea un ritmo fluido.",
+   "passi_ae": [
+    "selezionare i layer superiori, T per l'opacita, keyframe",
+    "spostarsi avanti e impostare l'opacita a 0%",
+    "Easy Ease sui keyframe",
+    "sfasare il background rispetto al logo"
+   ],
+   "valori": {
+    "opacita_iniziale": 0
+   },
+   "minuti": [
+    "0:59",
+    "1:49"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Easing peak moved left",
+   "categoria": "principio",
+   "principio": "Nel Graph Editor il picco di velocita della curva viene spostato a sinistra: il movimento parte rapido e rallenta gradualmente.",
+   "passi_ae": [
+    "Graph Editor: trascinare il picco verso sinistra",
+    "estendere il movimento e ridurre la distanza del primo keyframe"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:13",
+    "2:13"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Motion Tile with mirrored edges",
+   "categoria": "effetto",
+   "principio": "Motion Tile replica il layer e, con Mirror Edges, specchia i bordi: i margini duri diventano continui quando il layer e scalato o si muove.",
+   "passi_ae": [
+    "applicare Motion Tile al layer",
+    "aumentare Output Width e Output Height",
+    "spuntare Mirror Edges"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:13",
+    "2:13"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Layer source replacement with Alt-drag",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Trascinando con Alt un layer sopra un altro se ne sostituisce la sorgente, mantenendo gli effetti e l'animazione gia impostati.",
+   "passi_ae": [
+    "selezionare il layer di sfondo",
+    "tenere Alt e trascinarlo sul layer da sostituire"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:35",
+    "2:35"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Depth push with Z and tint",
+   "categoria": "3d",
+   "principio": "Il layer viene scalato, portato in 3D e spinto in profondita con Z; un Tint lo distingue dallo sfondo.",
+   "passi_ae": [
+    "applicare Tint",
+    "scalare il layer e attivare 3D",
+    "scalare ancora e allontanare con Z"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:35",
+    "2:35"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tecniche per attirare l'attenzione con l'opacita: camera su null, fade sfasati, curve di easing, Motion Tile per i bordi e sostituzione dello sfondo."
+}

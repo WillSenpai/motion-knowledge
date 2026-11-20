@@ -1,0 +1,237 @@
+{
+ "video": "zC1TBSXD-20",
+ "titolo": "Make Your Reels Feel Premium with these Editing Tricks | After Effects Tutorial",
+ "tecniche": [
+  {
+   "nome": "Mixed-font text hierarchy",
+   "categoria": "testo",
+   "principio": "Due righe di testo con caratteri di peso diverso creano gerarchia e attirano l'attenzione sul numero.",
+   "passi_ae": [
+    "Type tool per «I gained 50k», font Monster Art Black",
+    "Ctrl+D, la seconda riga («followers») in un altro peso, semi-bold, con dimensione maggiore"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:21",
+    "0:47"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Mask feather separation on text",
+   "categoria": "effetto",
+   "principio": "Una maschera rettangolare invertita con bordo sfumato separa due testi che si sovrappongono e dà un senso di profondità.",
+   "passi_ae": [
+    "Rectangle tool sul testo inferiore, invertito",
+    "F per la Mask Feather, aumenta il valore"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:08",
+    "1:32"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Apple-style text reveal with range selector",
+   "categoria": "testo",
+   "principio": "Il testo sale da sotto con un'opacità che cresce insieme alla posizione, con un'onda che scorre lungo il testo come nei titoli di Apple.",
+   "passi_ae": [
+    "Animate, Position Y 50, Add Property Opacity a 0%",
+    "Range Selector 1, Advanced: Shape Ramp Up, High -20%, Low 100%",
+    "Offset da -100% a 100% con keyframe, rallentare dopo"
+   ],
+   "valori": {
+    "posizione_y": 50,
+    "high": -20,
+    "low": 100,
+    "offset_iniziale": -100,
+    "offset_finale": 100
+   },
+   "minuti": [
+    "1:32",
+    "3:03"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Random-order character reveal",
+   "categoria": "testo",
+   "principio": "Le lettere del testo compaiono in ordine casuale, più movimentato di un'animazione sequenziale.",
+   "passi_ae": [
+    "Range Selector 1, Advanced: Randomize Order attivo sul secondo testo"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:25",
+    "3:46"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Staggered text timing",
+   "categoria": "principio",
+   "principio": "Il secondo testo parte più tardi del primo, così il ritmo della lettura resta chiaro e i due elementi non si sovrappongono.",
+   "passi_ae": [
+    "Sfalsa i keyframe del secondo testo per farlo comparire dopo il primo"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:46",
+    "4:07"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Radial gradient check with round stroke",
+   "categoria": "forma",
+   "principio": "Un segno di spunta blu brillante con gradiente radiale e tratto spesso e arrotondato è un elemento grafico che rinforza il messaggio.",
+   "passi_ae": [
+    "Rounded Rectangle con gradiente radiale, colore brillante blu",
+    "Pen tool per la spunta, Fill disattivato, Stroke attivato",
+    "Stroke width 17, poi 19; Line Cap e Line Join su Round"
+   ],
+   "valori": {
+    "stroke_width_iniziale": 17,
+    "stroke_width_finale": 19
+   },
+   "minuti": [
+    "4:07",
+    "5:34"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Soft drop shadow on check",
+   "categoria": "effetto",
+   "principio": "Un'ombra morbida e senza distanza separa l'elemento dallo sfondo, senza un bordo netto.",
+   "passi_ae": [
+    "Drop Shadow sul layer, Distance 0, Softness 100",
+    "Aumenta l'opacità per intensificare, duplica il layer"
+   ],
+   "valori": {
+    "distanza": 0,
+    "morbidezza": 100
+   },
+   "minuti": [
+    "5:34",
+    "5:56"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Position and rotation entry with eased graph",
+   "categoria": "principio",
+   "principio": "L'elemento entra da destra con posizione e rotazione animate insieme; il graph editor rende l'arrivo più morbido.",
+   "passi_ae": [
+    "Alt+Shift+P per Position, Alt+Shift+R per Rotation, posizione finale e poi entrata da destra",
+    "F9 e graph editor per regolare la curva",
+    "Accelera il movimento"
+   ],
+   "valori": {},
+   "minuti": [
+    "6:17",
+    "6:40"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Opacity fade-in on check with timing",
+   "categoria": "effetto",
+   "principio": "L'elemento compare con un'opacità che sale da zero, sincronizzata al movimento d'ingresso.",
+   "passi_ae": [
+    "Alt+Shift+T per l'opacità, da 0%",
+    "Sposta i keyframe all'indietro per migliorare il tempo"
+   ],
+   "valori": {
+    "opacita_iniziale": 0
+   },
+   "minuti": [
+    "6:40",
+    "7:01"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Scale punch-in with smoothed graph",
+   "categoria": "effetto",
+   "principio": "Un adjustment layer scala l'intera scena con un picco smorzato, così la spinta iniziale non è brusca.",
+   "passi_ae": [
+    "Adjustment layer Transform, keyframe di Scale, aumenta il valore",
+    "Seleziona i keyframe, F9, graph editor per attenuare la spinta iniziale",
+    "Scala più ampia alla fine per la posizione finale"
+   ],
+   "valori": {},
+   "minuti": [
+    "7:26",
+    "7:47"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Camera shake via position wiggle",
+   "categoria": "camera",
+   "principio": "La posizione della scena è mossa da un wiggle leggero, che simula un tremolio di camera a mano senza una vera camera.",
+   "passi_ae": [
+    "Alt+click sullo stopwatch di Position dell'adjustment layer",
+    "Espressione: wiggle(0.7,8)"
+   ],
+   "valori": {
+    "wiggle_primo_argomento": 0.7,
+    "wiggle_secondo_argomento": 8
+   },
+   "minuti": [
+    "8:08",
+    "8:28"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Light sweep on check above drop shadow",
+   "categoria": "effetto",
+   "principio": "Un bagliore scorre sul segno di spunta dopo l'ombra, con un movimento da sinistra verso destra che attira l'occhio sul dettaglio.",
+   "passi_ae": [
+    "Light Sweep sopra la drop shadow",
+    "Keyframe del Center partendo da sinistra, aumenta l'intensità",
+    "Anticipa e allunga il movimento"
+   ],
+   "valori": {},
+   "minuti": [
+    "8:28",
+    "8:52"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Motion blur with shutter angle 200",
+   "categoria": "effetto",
+   "principio": "Il motion blur sfuma il movimento; disattivare lo shutter della composizione e impostare un angolo di 200 gradi rende lo sfocato più marcato.",
+   "passi_ae": [
+    "Attiva il motion blur sui layer",
+    "Transform: disattiva Use Composition Shutter, Shutter Angle 200"
+   ],
+   "valori": {
+    "shutter_angle": 200
+   },
+   "minuti": [
+    "9:12",
+    "9:32"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Consigli di montaggio per reel: font misti, maschera per separare il testo, animazione Apple, forma-spunta, transform e camera shake, light sweep e motion blur."
+}

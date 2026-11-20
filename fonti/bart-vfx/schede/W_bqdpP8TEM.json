@@ -1,0 +1,80 @@
+{
+ "video": "W_bqdpP8TEM",
+ "titolo": "Glitch Effect Made Easy",
+ "tecniche": [
+  {
+   "nome": "Fractal noise displacement glitch",
+   "categoria": "effetto",
+   "principio": "Un rumore frattale dinamico a blocchi viene usato come mappa di displacement: sposta i pixel del testo a scatti, con scostamenti che variano nel tempo e creano il glitch.",
+   "passi_ae": [
+    "Nuovo solid 'fractal noise' con effetto Fractal Noise: Fractal Type dynamic, Noise Type block",
+    "Transform: deseleziona Uniform Scaling, aumenta scala in altezza e leggermente in larghezza",
+    "Aumenta il contrasto",
+    "Evolution: Alt+clic sullo stopwatch del Random Seed, espressione time*15",
+    "Pre-componi il layer 'fractal'",
+    "Adjustment layer 'displacement' con effetto Displacement Map, mappa impostata su 'fractal'; testo sotto il layer, centrato",
+    "Keyframe sui valori del displacement e sulle proprietà del rumore"
+   ],
+   "valori": {
+    "fractal_type": "dynamic",
+    "noise_type": "block",
+    "random_seed_espressione": "time*15"
+   },
+   "minuti": [
+    "0:20",
+    "2:21"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Posterize Time",
+   "categoria": "effetto",
+   "principio": "Riduce la frequenza di aggiornamento dell'animazione, così il glitch cambia a scatti invece che in modo fluido.",
+   "passi_ae": [
+    "Espressione su Evolution: posterizeTime(8), poi cambiato a posterizeTime(12)"
+   ],
+   "valori": {
+    "posterize_time_finale": 12
+   },
+   "minuti": [
+    "1:11",
+    "1:11"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Hold keyframes",
+   "categoria": "principio",
+   "principio": "Con i keyframe in hold il valore resta fermo tra un keyframe e l'altro e cambia solo sul keyframe, quindi ogni cambio è uno scatto netto.",
+   "passi_ae": [
+    "Seleziona tutti i keyframe, clic destro > Toggle Hold Keyframe"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:21",
+    "2:21"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Chromatic aberration",
+   "categoria": "effetto",
+   "principio": "I canali di colore si separano ai bordi del frame, come un'interferenza cromatica che accompagna lo scatto del glitch.",
+   "passi_ae": [
+    "Adjustment layer sopra il glitch con Unichromatic Aberration (plugin Red Giant Universe)",
+    "Alternativa: VR Chromatic Aberrations; per il testo, pre-composizione per isolarlo"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:46",
+    "4:06"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Glitch costruito con rumore frattale, displacement map, posterize time, keyframe hold e aberrazione cromatica."
+}

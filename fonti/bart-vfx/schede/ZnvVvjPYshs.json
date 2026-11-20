@@ -1,0 +1,94 @@
+{
+ "video": "ZnvVvjPYshs",
+ "titolo": "Draw Attention with that Text Animation",
+ "tecniche": [
+  {
+   "nome": "Rough Edges hand-drawn line",
+   "categoria": "effetto",
+   "principio": "Il contorno della linea diventa irregolare e instabile, con un bordo tremolante simile a un tratto disegnato a mano.",
+   "passi_ae": [
+    "Crea una linea con il pen tool, centrata, con stroke più spesso",
+    "Effetto Rough Edges: Border 30-40, Complexity alzata, Scale a 100",
+    "Evolution: Alt+clic sul Random Seed, espressione time*6"
+   ],
+   "valori": {
+    "border": "30-40",
+    "scale": 100,
+    "random_seed_espressione": "time*6"
+   },
+   "minuti": [
+    "0:29",
+    "0:59"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Line reveal with trim paths and mid curve",
+   "categoria": "forma",
+   "principio": "La linea si disegna con Trim Paths in una curva a campana, e il testo appare insieme a lei perché è rivelato da una copia della stessa linea usata come track matte.",
+   "passi_ae": [
+    "Add > Trim Paths sulla linea; keyframe di End spostato in avanti e impostato a 0%; seleziona entrambi e applica Easy Ease",
+    "Graph Editor: curva 'mid' (picco al centro)",
+    "Duplica il layer 'line' (F4), in Modes imposta il track matte del testo su 'line 2'"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:59",
+    "1:47"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Inner shadow vignette",
+   "categoria": "effetto",
+   "principio": "Un'ombra interna ai bordi della forma crea un effetto vignetta che concentra lo sguardo al centro.",
+   "passi_ae": [
+    "Clic destro sul layer 'line' > Layer Styles > Inner Shadow",
+    "Distance a 0, Size aumentata"
+   ],
+   "valori": {
+    "distanza": 0
+   },
+   "minuti": [
+    "1:47",
+    "1:47"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Time reverse keyframes",
+   "categoria": "principio",
+   "principio": "I keyframe copiati vengono invertiti nel tempo, così l'animazione torna indietro: l'elemento che è entrato esce nel senso opposto.",
+   "passi_ae": [
+    "Copia i keyframe dei layer e incollali",
+    "Clic destro > Keyframe Assistant > Time Reverse Keyframes"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:34",
+    "2:34"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Vertical shake",
+   "categoria": "camera",
+   "principio": "Un tremolio verticale dell'intera clip dà energia alla scena.",
+   "passi_ae": [
+    "Dal proprio preset: Vertical, copia e incolla sulla clip"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:10",
+    "2:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tutorial di enfasi testuale con una linea a mano (Rough Edges e Trim Paths), vignetta e shake, più il riuso di keyframe invertiti."
+}

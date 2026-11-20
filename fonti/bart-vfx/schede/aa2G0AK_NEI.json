@@ -1,0 +1,305 @@
+{
+ "video": "aa2G0AK_NEI",
+ "titolo": "Master That Editing Style in 10 minutes | After Effects",
+ "tecniche": [
+  {
+   "nome": "AI-generated cut-out letters on green screen",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Le lettere ritagliate vengono generate con un modello di immagini su sfondo verde pieno, così il soggetto si separa facilmente dallo sfondo.",
+   "passi_ae": [
+    "Genera le lettere con un modello AI (Nano Banana Pro in Google AI Studio) su sfondo verde",
+    "Rigenera più volte finché lo stile è quello giusto",
+    "Importa l'immagine in After Effects"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:24",
+    "1:07"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Green screen keying",
+   "categoria": "effetto",
+   "principio": "Il colore verde viene reso trasparente con un keyer, lasciando solo le lettere.",
+   "passi_ae": [
+    "Applica Key Light 1.2 al layer",
+    "Usa il picker del Screen Colour e seleziona il verde"
+   ],
+   "valori": {
+    "screen_colour": "verde"
+   },
+   "minuti": [
+    "1:07",
+    "1:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Rectangle-mask letter splitting",
+   "categoria": "forma",
+   "principio": "Ogni lettera viene isolata con una maschera rettangolare su una copia del layer, così può essere animata separatamente.",
+   "passi_ae": [
+    "Rectangle tool sulla prima lettera",
+    "Ctrl+D per duplicare il layer, doppio click sulla maschera e spostala a destra",
+    "Ripeti per tutte le lettere, regolando la maschera per mostrare solo la lettera"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:30",
+    "1:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Anchor point recentering before grouping",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Centrare il punto di ancoraggio di ogni lettera permette di selezionarle tutte insieme e di scalarle o ruotarle attorno allo stesso centro.",
+   "passi_ae": [
+    "Ricentra l'anchor point di ogni lettera con una scorciatoia personalizzata (il relatore la indica come Ctrl+Alt+Home, con dubbio)"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:50",
+    "2:12"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Letter dance with posterized wiggle expressions",
+   "categoria": "testo",
+   "principio": "Ogni lettera si muove in X e Y e ruota con un movimento casuale a scatti, che dà l'effetto di lettere che ballano. Il Posterize riduce la frequenza del wiggle.",
+   "passi_ae": [
+    "Alt+click sullo stopwatch di Position, espressione posterizeTime(6) e poi wiggle(5,6)",
+    "Copia l'espressione su Rotation (Shift+R) con intensità ridotta (il relatore dice «up to two», non è chiaro il valore)",
+    "Incolla le espressioni sulle posizioni e rotazioni delle altre lettere",
+    "Stringi le lettere e scalale con S"
+   ],
+   "valori": {
+    "posterize_time": 6,
+    "wiggle_posizione_primo_argomento": 5,
+    "wiggle_posizione_secondo_argomento": 6
+   },
+   "minuti": [
+    "2:12",
+    "3:25"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Texture overlay with track matte",
+   "categoria": "effetto",
+   "principio": "Una texture applicata come track matte e in modalità Overlay dà grana e variazione di luce al testo, con un wiggle a scatti che la fa vibrare.",
+   "passi_ae": [
+    "Pre-componi il testo",
+    "Trascina la texture (Crunch 340) sopra il testo e impostala come track matte",
+    "Imposta la modalità del layer texture su Overlay",
+    "Espressione: posterizeTime(6) e wiggle(4,150)"
+   ],
+   "valori": {
+    "posterize_time": 6,
+    "wiggle_primo_argomento": 4,
+    "wiggle_secondo_argomento": 150
+   },
+   "minuti": [
+    "3:25",
+    "4:14"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Background blur with exposure reduction",
+   "categoria": "effetto",
+   "principio": "Lo sfondo viene sfocato e reso meno luminoso, così il testo resta il punto di attenzione.",
+   "passi_ae": [
+    "Sfondo: duplica uno screenshot come layer sotto il testo",
+    "Applica Fast Box Blur e aumenta la sfocatura",
+    "Applica Exposure e abbassa il valore"
+   ],
+   "valori": {},
+   "minuti": [
+    "4:14",
+    "5:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Two-node camera with cam control null",
+   "categoria": "camera",
+   "principio": "Una camera a due nodi, parentata a un null, dà profondità: il null controlla il movimento e la camera lo segue.",
+   "passi_ae": [
+    "Nuova camera Two-Node con preset 35mm, depth of field attivo",
+    "Nuovo null chiamato cam control 1, camera parentata al null tramite pick whip",
+    "Attiva il 3D su tutti i layer"
+   ],
+   "valori": {
+    "preset_camera": "35mm"
+   },
+   "minuti": [
+    "5:00",
+    "5:21"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Snappy camera move with prolonging null",
+   "categoria": "camera",
+   "principio": "Un keyframe di posizione ease-in con picco spostato a sinistra dà un movimento veloce all'inizio; un secondo null con un picco simile prolunga il movimento e lo rende più morbido.",
+   "passi_ae": [
+    "Alt+Shift+P per il keyframe di Position, avanzare e avvicinarsi al testo",
+    "Seleziona i due keyframe, F9 per easy ease",
+    "Nel graph editor clicca fit graph e crea un picco a sinistra",
+    "Duplica il layer (U per i keyframe), elimina l'ultimo keyframe e parenta 1 a 2",
+    "Ripeti con un picco simile per prolungare il movimento"
+   ],
+   "valori": {},
+   "minuti": [
+    "5:21",
+    "6:29"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Background push-back for 3D depth",
+   "categoria": "3d",
+   "principio": "Lo sfondo viene spostato indietro lungo l'asse Z per far emergere la profondità tra sfondo e testo in primo piano.",
+   "passi_ae": [
+    "Apri la vista Custom View 1 per lavorare in 3D",
+    "Trascina lo sfondo con la freccia blu, oppure usa Position e modifica il terzo valore (Z)",
+    "Aumenta la scala dello sfondo e del testo"
+   ],
+   "valori": {},
+   "minuti": [
+    "6:29",
+    "7:18"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Curves contrast",
+   "categoria": "effetto",
+   "principio": "Le ombre vengono abbassate con la curva, aumentando il contrasto.",
+   "passi_ae": [
+    "Applica Curves",
+    "Trascina in basso la curva delle ombre"
+   ],
+   "valori": {},
+   "minuti": [
+    "7:18",
+    "7:40"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "CC Radial Fast Blur on duplicate layer",
+   "categoria": "effetto",
+   "principio": "Una copia del layer sotto viene sfocata in modo radiale, creando una scia dal centro che dà dinamismo.",
+   "passi_ae": [
+    "Ctrl+D sul layer inferiore e rinominalo (slight race)",
+    "Applica CC Radial Fast Blur e aumenta l'Amount"
+   ],
+   "valori": {},
+   "minuti": [
+    "7:40",
+    "8:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "CC Lens stretch",
+   "categoria": "effetto",
+   "principio": "L'effetto lente aumenta la dimensione e distorce i bordi, allungando i lati dell'immagine.",
+   "passi_ae": [
+    "Nuovo adjustment layer chiamato CC lens",
+    "Applica CC Lens e aumenta la Size per allungare i lati"
+   ],
+   "valori": {},
+   "minuti": [
+    "7:40",
+    "8:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "LED pixel look preset",
+   "categoria": "effetto",
+   "principio": "Un preset applica una griglia di pixel luminosi che dà un aspetto da schermo LED.",
+   "passi_ae": [
+    "Nuovo adjustment layer chiamato LED",
+    "Applica il preset LED salvato"
+   ],
+   "valori": {},
+   "minuti": [
+    "8:00",
+    "8:25"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Camera shake via point of interest wiggle",
+   "categoria": "camera",
+   "principio": "Il Point of Interest di una camera Tunnel viene scosso da un wiggle, dando un tremolio leggero all'inquadratura.",
+   "passi_ae": [
+    "Camera Tunnel, Transform, Alt+click sullo stopwatch di Point of Interest",
+    "Espressione: wiggle(1,8)"
+   ],
+   "valori": {
+    "wiggle_primo_argomento": 1,
+    "wiggle_secondo_argomento": 8
+   },
+   "minuti": [
+    "8:25",
+    "8:48"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Deep Glow with Add blend mode",
+   "categoria": "effetto",
+   "principio": "Un bagliore morbido viene aggiunto sopra l'immagine in modalità Add, che schiarisce le zone luminose senza coprirle.",
+   "passi_ae": [
+    "Applica Deep Glow (plugin a pagamento; il relatore cita anche il Glow standard)",
+    "Abbassa Exposure",
+    "Imposta la modalità del layer su Add"
+   ],
+   "valori": {},
+   "minuti": [
+    "8:48",
+    "9:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Motion blur on all layers",
+   "categoria": "effetto",
+   "principio": "Il motion blur sfuma il movimento tra un fotogramma e l'altro, rendendo più fluidi i layer in movimento.",
+   "passi_ae": [
+    "Attiva il motion blur su tutti i layer"
+   ],
+   "valori": {},
+   "minuti": [
+    "9:10",
+    "9:26"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Tutorial su un'intro stile magazine: lettere generate con AI su green screen, animazione del testo con espressioni, camera 3D con null e stilizzazione finale con effetti; ha una parte promozionale che non è tecnica."
+}

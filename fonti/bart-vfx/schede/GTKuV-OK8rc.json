@@ -1,0 +1,77 @@
+{
+ "video": "GTKuV-OK8rc",
+ "titolo": "Hook Your Viewers with These Effects",
+ "tecniche": [
+  {
+   "nome": "Transizione flash in un frame",
+   "categoria": "transizione",
+   "principio": "Un livello di un frame con Invert e blur orizzontale inverte e sfoca il frame prima del taglio; un livello successivo di un frame con twirl e zoom ruota e ingrandisce, creando un passaggio rapido tra due scene.",
+   "passi_ae": [
+    "Layer > New > Adjustment Layer, durata ridotta a un frame, posto un frame prima del cambio scena",
+    "Effetto Invert, Tint opzionale",
+    "Gaussian Blur con Blur Dimensions su Horizontal e Blurriness a circa 350",
+    "Livello duplicato, spostato un frame avanti, Gaussian Blur eliminato",
+    "Effetto Twirl con Angle aumentato",
+    "Transform > Scale per lo zoom",
+    "Livello esteso di un frame e poi tagliato",
+    "Tint con colori scambiati (Swap Colors)",
+    "Variante: duplicare il primo livello e metterlo in fondo, eliminando l'Invert"
+   ],
+   "valori": {
+    "durata_livello_frame": 1,
+    "blur_orizzontale": 350
+   },
+   "minuti": [
+    "0:20",
+    "1:25"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Raggi di luce con Trapcode Shine",
+   "categoria": "effetto",
+   "principio": "Raggi luminosi partono da un punto della scena e si diffondono sul frame; lasciando il colore bianco e aumentando lo shimmer si ottengono raggi più dettagliati.",
+   "passi_ae": [
+    "Nuovo adjustment layer, Effect > Trapcode > Shine",
+    "Colorize impostato su None, per un raggio bianco",
+    "Shimmer: amount aumentato per raggi più dettagliati",
+    "Detail aumentato per renderli più definiti",
+    "Source Point scelto per decidere la direzione dei raggi"
+   ],
+   "valori": {
+    "colorize": "None"
+   },
+   "minuti": [
+    "1:45",
+    "2:08"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Distorsione di calore con Heat Wave",
+   "categoria": "effetto",
+   "principio": "Il livello sotto viene distorto da ondulazioni che salgono verso l'alto, come aria calda sopra un fuoco; con un blur aumentato il tremolio diventa più morbido.",
+   "passi_ae": [
+    "Nuovo adjustment layer sopra tutto, Effect > Universe Distort > Heat Wave",
+    "Heat Intensity: circa 12 (detto 'stick with 12 maybe'); valori alti troppo intensi",
+    "Flow Speed portato a 25 (il valore di partenza era troppo veloce)",
+    "Blur Amount aumentato a 50",
+    "Heat Size e Detail regolabili; Detail incide sulle prestazioni del PC"
+   ],
+   "valori": {
+    "heat_intensity": 12,
+    "flow_speed": 25,
+    "blur_amount": 50
+   },
+   "minuti": [
+    "2:30",
+    "3:12"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Tre effetti per il montaggio: transizione flash a un frame, Trapcode Shine e Universe Heat Wave; Trapcode e Universe sono plugin a pagamento citati dall'autore."
+}

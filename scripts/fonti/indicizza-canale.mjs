@@ -41,10 +41,11 @@ if (!fs.existsSync(F_ELENCO)) {
 }
 const {voci} = JSON.parse(fs.readFileSync(F_ELENCO, 'utf8'));
 const stato = fs.existsSync(F_STATO) ? JSON.parse(fs.readFileSync(F_STATO, 'utf8')) : {};
-const salva = () => fs.writeFileSync(F_STATO, JSON.stringify(stato, null, 2));
+// scrittura atomica: file temporaneo + rinomina (un'interruzione a metà non lascia stato.json troncato)
+const salva = () => { fs.writeFileSync(F_STATO + '.tmp', JSON.stringify(stato, null, 2)); fs.renameSync(F_STATO + '.tmp', F_STATO); };
 
 // 2. coda: dal più breve al più lungo, così i primi risultati arrivano presto
-const coda = voci.filter((v) => stato[v.id]?.esito !== 'ok').sort((a, b) => (a.durata || 0) - (b.durata || 0));
+const coda = voci.filter((v) => !(stato[v.id]?.esito === 'ok' && stato[v.id]?.eyes_id)) // senza eyes_id: riprova.sort((a, b) => (a.durata || 0) - (b.durata || 0));
 log(`da indicizzare: ${coda.length}/${voci.length}, ${PARALLELI} in parallelo, OCR ${OCR ? 'sì' : 'no'}`);
 
 function indicizza(v) {
@@ -61,10 +62,12 @@ function indicizza(v) {
       const secondi = Math.round((Date.now() - t0) / 1000);
       try {
         const j = JSON.parse(out);
+        if (!j.id) throw new Error(j.error || 'risposta senza id'); // eyes --json segnala gli errori come {"error": …}
         stato[v.id] = {esito: 'ok', eyes_id: j.id, titolo: v.titolo, durata: j.duration, trascrizione: j.transcript, ocr: OCR, secondi};
         log(`ok   ${v.id} (${secondi}s, ${j.transcript}) ${v.titolo}`);
       } catch {
-        const msg = (err.split('\n').filter((l) => l && !l.includes('RapidOCR')).slice(-3).join(' | ') || `uscita ${code}`).slice(0, 400);
+        let jerr = ''; try { jerr = JSON.parse(out).error || ''; } catch {}
+        const msg = (jerr || err.split('\n').filter((l) => l && !l.includes('RapidOCR')).slice(-3).join(' | ') || `uscita ${code}`).slice(0, 400);
         stato[v.id] = {esito: 'errore', titolo: v.titolo, errore: msg, secondi};
         log(`ERR  ${v.id} ${v.titolo}: ${msg}`);
       }

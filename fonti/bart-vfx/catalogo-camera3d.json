@@ -1,0 +1,941 @@
+[
+ {
+  "slug": "null-camera-rig",
+  "nome": "Rig camera 3D con null controller",
+  "categoria": "flusso-di-lavoro",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "camera",
+   "null-parent",
+   "3d",
+   "perspective"
+  ],
+  "membri": [
+   "T0053",
+   "T0064",
+   "T0069",
+   "T0099",
+   "T0128",
+   "T0142",
+   "T0190",
+   "T0287",
+   "T0383",
+   "T0442",
+   "T0536",
+   "T0546",
+   "T0647",
+   "T0700",
+   "T0722",
+   "T0753",
+   "T0858",
+   "T0901",
+   "T0925",
+   "T0927",
+   "T0945",
+   "T1006",
+   "T1027",
+   "T1082",
+   "T1121",
+   "T1239",
+   "T1382",
+   "T1424",
+   "T1453"
+  ],
+  "sintesi": "Si crea una camera (di solito preset 35 mm, two-node) e un null «cam control» con la camera in parent; tutti i livelli passano in 3D e ogni movimento si anima sul null invece che sulla camera. Il null diventa il singolo punto di controllo, con sfondo eventualmente lasciato 2D."
+ },
+ {
+  "slug": "focale-e-prospettiva",
+  "nome": "Focale della camera e prospettiva",
+  "categoria": "camera",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "camera",
+   "perspective"
+  ],
+  "membri": [
+   "T0324",
+   "T0506",
+   "T1420"
+  ],
+  "sintesi": "La focale cambia la resa dello spazio: 15-28 mm danno prospettiva ampia e bordi allungati, 50-80 mm la appiattiscono e comprimono le ombre. Si sceglie il preset in base a quanto si vuole enfatizzare la distanza tra i piani."
+ },
+ {
+  "slug": "cam-control-catena-sovrapposta",
+  "nome": "Catena di cam control con movimenti sovrapposti",
+  "categoria": "camera",
+  "esito": "variante",
+  "rif": "camera:dolly",
+  "capacita": [
+   "camera",
+   "null-parent",
+   "translate",
+   "3d"
+  ],
+  "membri": [
+   "T0082",
+   "T0090",
+   "T0100",
+   "T0132",
+   "T0143",
+   "T0189",
+   "T0207",
+   "T0258",
+   "T0350",
+   "T0418",
+   "T0479",
+   "T0649",
+   "T0860",
+   "T0891",
+   "T0946",
+   "T1033",
+   "T1098",
+   "T1192",
+   "T1226",
+   "T1400",
+   "T1418",
+   "T1468",
+   "T1498"
+  ],
+  "sintesi": "Si duplica il cam control (Ctrl+D), si elimina l'ultimo keyframe e si fa il parent del primo al secondo: il nuovo movimento parte prima che il precedente finisca, così lo slancio non si interrompe. Ogni null ha la sua curva (easy ease F9 con picco a sinistra o a metà) e i tempi si sfasano al punto di picco."
+ },
+ {
+  "slug": "taglio-camera-su-picco",
+  "nome": "Taglio di camera sul picco di velocità",
+  "categoria": "camera",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "camera",
+   "null-parent",
+   "translate"
+  ],
+  "membri": [
+   "T0192",
+   "T0317",
+   "T0926",
+   "T1319",
+   "T1369"
+  ],
+  "sintesi": "Il movimento di una camera termina a velocità alta e la camera successiva (cam control duplicato) riprende da quel punto, con un taglio netto tra le due inquadrature. Il picco del grafico cade sul cut per renderlo invisibile e più incisivo."
+ },
+ {
+  "slug": "camera-loop-ripartenza",
+  "nome": "Movimento di camera in loop",
+  "categoria": "camera",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "camera",
+   "null-parent",
+   "translate",
+   "scale"
+  ],
+  "membri": [
+   "T1177",
+   "T1225",
+   "T1434"
+  ],
+  "sintesi": "Un ultimo cam control duplicato, parentato ai precedenti, riporta la camera (uscita verso il basso o zoom-out finale con picco al centro) sulla posizione iniziale, così la fine si ricollega all'inizio e l'animazione può ripetersi."
+ },
+ {
+  "slug": "camera-segue-elemento",
+  "nome": "Camera che segue un elemento o il puntatore",
+  "categoria": "camera",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "camera",
+   "null-parent",
+   "translate",
+   "scale"
+  ],
+  "membri": [
+   "T0113",
+   "T0669",
+   "T0838",
+   "T1107"
+  ],
+  "sintesi": "Un controller principale con controller secondari parentati in catena sposta la scena in 2D o in 3D in sincronia con il puntatore del mouse o con un oggetto (onda, cursore), così l'inquadratura sembra inseguirlo. Le sovrapposizioni dei keyframe mantengono il movimento continuo."
+ },
+ {
+  "slug": "cam-control-rotazione-y",
+  "nome": "Rotazione Y del cam control (arco)",
+  "categoria": "camera",
+  "esito": "variante",
+  "rif": "camera:arco",
+  "capacita": [
+   "camera",
+   "null-parent",
+   "rotate",
+   "translate",
+   "3d"
+  ],
+  "membri": [
+   "T0103",
+   "T0239",
+   "T0290",
+   "T0387",
+   "T0701",
+   "T0886",
+   "T1029"
+  ],
+  "sintesi": "Il cam control riceve keyframe di rotazione (di norma Shift+R su Y, anche 90°) insieme alla posizione: la camera gira attorno alla scena e si sposta lateralmente. La curva a picco di solito è copiata dagli altri keyframe per coerenza di ritmo."
+ },
+ {
+  "slug": "cam-control-rollio-z",
+  "nome": "Rotazione Z del cam control (rollio)",
+  "categoria": "camera",
+  "esito": "variante",
+  "rif": "camera:rollio",
+  "capacita": [
+   "camera",
+   "null-parent",
+   "rotate",
+   "translate"
+  ],
+  "membri": [
+   "T0936",
+   "T1292",
+   "T1457",
+   "T1492"
+  ],
+  "sintesi": "Il cam control avanza e ruota sull'asse Z (circa -30°, fino al giro completo) con easy ease e picco a sinistra: la scena ruota a scatto durante lo zoom e poi si ammorbidisce."
+ },
+ {
+  "slug": "push-in-picco-sinistra",
+  "nome": "Push-in con curva a picco",
+  "categoria": "camera",
+  "esito": "esistente",
+  "rif": "camera:pushIn",
+  "capacita": [
+   "camera",
+   "null-parent",
+   "translate",
+   "3d"
+  ],
+  "membri": [
+   "T0065",
+   "T0129",
+   "T0234",
+   "T0289",
+   "T0322",
+   "T0419",
+   "T0458",
+   "T0555",
+   "T0725",
+   "T0884",
+   "T1102",
+   "T1244",
+   "T1356",
+   "T1409",
+   "T1411",
+   "T1444"
+  ],
+  "sintesi": "Il cam control avanza in Z verso il soggetto con due keyframe, F9 easy ease e un picco spostato a sinistra nel Graph Editor: partenza veloce o a fionda e frenata morbida. Durate tipiche di 2-3 secondi, lente 35 mm."
+ },
+ {
+  "slug": "dolly-avanti-indietro-easing",
+  "nome": "Dolly in/out con easing",
+  "categoria": "camera",
+  "esito": "esistente",
+  "rif": "camera:dolly",
+  "capacita": [
+   "camera",
+   "null-parent",
+   "translate",
+   "3d"
+  ],
+  "membri": [
+   "T0367",
+   "T0416",
+   "T0569",
+   "T0755",
+   "T1065",
+   "T1211",
+   "T1318",
+   "T1532"
+  ],
+  "sintesi": "Una camera 35 mm parentata a un null si allontana e si riavvicina al logo o al soggetto con keyframe di Z morbidi: il movimento accelera e rallenta invece di restare lineare, dando profondità."
+ },
+ {
+  "slug": "pull-out-camera",
+  "nome": "Pull-out di camera con picco",
+  "categoria": "camera",
+  "esito": "esistente",
+  "rif": "camera:pullOut",
+  "capacita": [
+   "camera",
+   "null-parent",
+   "translate",
+   "3d"
+  ],
+  "membri": [
+   "T0507",
+   "T0519",
+   "T0524",
+   "T1110",
+   "T1427"
+  ],
+  "sintesi": "Il null di controllo porta la camera indietro su Z con una curva a picco (anche al centro), a volte con un null duplicato che tiene il movimento in corso: lo zoom-out rivela la scena."
+ },
+ {
+  "slug": "camera-sale-scende-y",
+  "nome": "Movimento verticale della camera",
+  "categoria": "camera",
+  "esito": "esistente",
+  "rif": "camera:gru",
+  "capacita": [
+   "camera",
+   "null-parent",
+   "translate"
+  ],
+  "membri": [
+   "T0478",
+   "T0981",
+   "T1007",
+   "T1159",
+   "T1454"
+  ],
+  "sintesi": "Il cam control sale o scende su Y (spesso insieme a un avanzamento in Z) con keyframe distanziati circa 2,5 s, easy ease e picco a sinistra: la camera passa alla scena successiva con un movimento verticale."
+ },
+ {
+  "slug": "carrellata-laterale",
+  "nome": "Carrellata laterale lenta",
+  "categoria": "camera",
+  "esito": "variante",
+  "rif": "camera:dolly",
+  "capacita": [
+   "camera",
+   "null-parent",
+   "translate"
+  ],
+  "membri": [
+   "T0446",
+   "T0859"
+  ],
+  "sintesi": "Il cam control scorre lungo X con un solo keyframe lungo (movimento lento e costante) oppure con grafico intro e picco a sinistra, facendo scorrere lo sfondo in parallasse."
+ },
+ {
+  "slug": "parallasse-livelli-z",
+  "nome": "Parallasse a livelli Z con camera",
+  "categoria": "camera",
+  "esito": "esistente",
+  "rif": "camera:parallasse",
+  "capacita": [
+   "camera",
+   "3d",
+   "perspective",
+   "null-parent",
+   "translate",
+   "scale"
+  ],
+  "membri": [
+   "T0119",
+   "T0191",
+   "T0208",
+   "T0233",
+   "T0255",
+   "T0401",
+   "T0435",
+   "T0447",
+   "T0455",
+   "T0632",
+   "T0795",
+   "T0883",
+   "T0928",
+   "T1156",
+   "T1189",
+   "T1221",
+   "T1368",
+   "T1502",
+   "T1506"
+  ],
+  "sintesi": "Sfondo, soggetto e testi sono distribuiti a profondità Z diverse (vista Custom View di lato); lo sfondo si allontana e si scala (Shift+S) per riempire il frame. Quando il cam control si muove gli strati scorrono a velocità diverse creando parallasse e profondità."
+ },
+ {
+  "slug": "separazione-z-con-scala",
+  "nome": "Separazione in profondità con scala compensata",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "perspective",
+   "scale",
+   "translate"
+  ],
+  "membri": [
+   "T0070",
+   "T0352",
+   "T0477",
+   "T0588",
+   "T0642",
+   "T0947",
+   "T1008",
+   "T1384",
+   "T1408",
+   "T1425",
+   "T1426",
+   "T1458"
+  ],
+  "sintesi": "Un livello (testo, sfondo, soggetto) viene spinto indietro su Z e ingrandito per mantenere la stessa dimensione a schermo, oppure avanzato verso la camera: la distanza tra i piani crea il senso di profondità anche senza movimento di camera."
+ },
+ {
+  "slug": "allineamento-profondita-match",
+  "nome": "Allineamento 3D copiando posizione e scala",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "translate",
+   "scale"
+  ],
+  "membri": [
+   "T0145",
+   "T0724"
+  ],
+  "sintesi": "Due elementi che si scambiano (canestro/logo, corde/anello) vengono allineati copiando Position, stessa Z e stessa scala, con piccole correzioni su Y: il passaggio sembra continuo."
+ },
+ {
+  "slug": "verifica-profondita-vista-custom",
+  "nome": "Verifica della profondità in Custom View e ricentratura",
+  "categoria": "flusso-di-lavoro",
+  "esito": "principio",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "camera"
+  ],
+  "membri": [
+   "T0445",
+   "T0723"
+  ],
+  "sintesi": "Si controlla la profondità in una Custom View laterale con Orbit, trascinando la freccia blu dell'asse Z, e si ricentra il livello 3D davanti alla camera così il controllo resta semplice."
+ },
+ {
+  "slug": "piano-sfondo-3d-atmosfera",
+  "nome": "Piano di sfondo 3D sfocato o attenuato",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "blur",
+   "opacity",
+   "shadow",
+   "color",
+   "image"
+  ],
+  "membri": [
+   "T0541",
+   "T0651",
+   "T1028",
+   "T1295",
+   "T1389"
+  ],
+  "sintesi": "Il piano di sfondo è portato in 3D, allontanato e scalato; sfocato (Gaussian Blur), tinto o reso semitrasparente (20-40%) con drop shadow morbida diventa atmosfera e separa gli asset. Un motion tile copre i bordi scoperti dal movimento."
+ },
+ {
+  "slug": "card-3d-entrata-sfasata",
+  "nome": "Card 3D con keyframe di posizione sfasati",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "translate",
+   "rotate",
+   "opacity"
+  ],
+  "membri": [
+   "T0094",
+   "T0209",
+   "T0256",
+   "T0480",
+   "T1111",
+   "T1291"
+  ],
+  "sintesi": "Più copie di un elemento (banconote, loghi, fogli, polaroid, icone) partono sovrapposte e si aprono in direzioni diverse con keyframe di posizione e rotazione sfasati, anche invertiti; ogni copia entra in un momento diverso e crea una scia o un ventaglio."
+ },
+ {
+  "slug": "scatter-3d-casuale",
+  "nome": "Elementi sparsi in 3D a profondità casuali",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "translate",
+   "rotate",
+   "perspective"
+  ],
+  "membri": [
+   "T0101",
+   "T0295",
+   "T0589",
+   "T1157",
+   "T1222",
+   "T1491"
+  ],
+  "sintesi": "Gli elementi (banconote, nastri, polaroid, pagine) sono duplicati e dispersi cambiando solo Z e orientation (scala identica) così non sembrano di misure diverse; la camera li attraversa per creare stratificazione tridimensionale."
+ },
+ {
+  "slug": "tunnel-3d",
+  "nome": "Tunnel 3D di pannelli",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "camera",
+   "null-parent",
+   "translate",
+   "rotate",
+   "repeater"
+  ],
+  "membri": [
+   "T0183",
+   "T0184",
+   "T0828",
+   "T1290",
+   "T1442",
+   "T1443",
+   "T1445",
+   "T1446"
+  ],
+  "sintesi": "Copie di strisce, banner, polaroid o griglia sono disposte a distanze uguali su Z, con rotazione ±90° sui lati a formare le pareti; la camera (80-135 mm) le attraversa e una rotazione del null da zero accentua il tunnel, con keyframe estremi se serve."
+ },
+ {
+  "slug": "livelli-ruotati-opposti",
+  "nome": "Livelli ruotati in direzioni opposte",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "rotate",
+   "translate",
+   "perspective"
+  ],
+  "membri": [
+   "T0443",
+   "T0648",
+   "T1229",
+   "T1383",
+   "T1419",
+   "T1530"
+  ],
+  "sintesi": "Due gruppi di livelli ruotati con segni opposti (±15° su X, ±30° su Y o Z) e spostati lateralmente si aprono ai lati: un lato si avvicina alla camera, l'altro si allontana, e la scena acquista profondità come in uno zoom."
+ },
+ {
+  "slug": "rotazione-z-livello-3d",
+  "nome": "Rotazione Z di un livello 3D con ease",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "rotate",
+   "translate"
+  ],
+  "membri": [
+   "T0199",
+   "T0564",
+   "T1123",
+   "T1228",
+   "T1266"
+  ],
+  "sintesi": "Un livello 3D (logo, testo, riquadro, freccia) ruota sull'asse Z fino a 40° o a un giro completo mentre si sposta in profondità o verso la camera, con un picco a sinistra nel grafico per un ingresso netto."
+ },
+ {
+  "slug": "scorrimento-livelli-3d",
+  "nome": "Scorrimento di livelli con gradiente o anchor point",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "translate",
+   "gradient",
+   "clip"
+  ],
+  "membri": [
+   "T0240",
+   "T0547"
+  ],
+  "sintesi": "Un rettangolo con gradiente lineare bianco-blu scorre dall'alto verso il centro in 3D, oppure livelli alternati scorrono in direzioni opposte tramite l'anchor point come un'apertura laterale, con movimento secco al centro e curve morbide ai lati."
+ },
+ {
+  "slug": "tumble-banconota-cc-cylinder",
+  "nome": "Tumble 3D di banconota avvolta",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "rotate",
+   "translate"
+  ],
+  "membri": [
+   "T0259",
+   "T0962",
+   "T1009"
+  ],
+  "sintesi": "Un piano (banconota da 100 dollari) è avvolto in un cilindro con CC Cylinder e ruotato sui tre assi con keyframe e picco a sinistra, mentre scorre nello spazio: approssimabile con una card 3D che ruota su X, Y, Z."
+ },
+ {
+  "slug": "globo-cc-sphere",
+  "nome": "Globo con mappa avvolta in sfera",
+  "categoria": "3d",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Richiede la mappatura di una texture su una sfera reale (CC Sphere), non ottenibile con piani CSS 3D",
+  "capacita": [
+   "3d",
+   "rotate"
+  ],
+  "membri": [
+   "T1035"
+  ],
+  "sintesi": "Una mappa piatta viene avvolta in una sfera (CC Sphere) e ruotata su Y con accelerazione a picco a sinistra."
+ },
+ {
+  "slug": "carosello-cilindrico-polaroid",
+  "nome": "Cilindro di polaroid che orbita",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "rotate",
+   "image",
+   "depth-of-field"
+  ],
+  "membri": [
+   "T1304"
+  ],
+  "sintesi": "Polaroid precomposte disposte su un cilindro (CC Cylinder) ruotano attorno al soggetto con Y Rotation animata; il rendering diviso Inside/Outside fa passare le immagini posteriori dietro il soggetto. Approssimabile con card su un anello ruotato in CSS 3D."
+ },
+ {
+  "slug": "camera-shake-wiggle-poi",
+  "nome": "Shake di camera con wiggle sul Point of Interest",
+  "categoria": "camera",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "camera",
+   "wiggle",
+   "noise-texture"
+  ],
+  "membri": [
+   "T0057",
+   "T0104",
+   "T0121",
+   "T0187",
+   "T0212",
+   "T0264",
+   "T0323",
+   "T0355",
+   "T0378",
+   "T0440",
+   "T0450",
+   "T0505",
+   "T0529",
+   "T0572",
+   "T0590",
+   "T0635",
+   "T0707",
+   "T0760",
+   "T0796",
+   "T0861",
+   "T0889",
+   "T0952",
+   "T0982",
+   "T1015",
+   "T1066",
+   "T1088",
+   "T1112",
+   "T1160",
+   "T1232",
+   "T1242",
+   "T1401",
+   "T1432",
+   "T1493",
+   "T1535"
+  ],
+  "sintesi": "Alt+clic sullo stopwatch del Point of Interest della camera two-node con un'espressione wiggle a bassa ampiezza (tipicamente wiggle(1,8)-(1.5,20), sporadicamente (0.2,20) o (3,10)): tremolio da camera a mano, più evidente quando la camera si ferma; con motion blur sembra fisico."
+ },
+ {
+  "slug": "shake-wiggle-posizione",
+  "nome": "Shake con wiggle sulla posizione (adjustment layer o null)",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "wiggle",
+   "translate",
+   "scale",
+   "blur"
+  ],
+  "membri": [
+   "T0198",
+   "T0204",
+   "T0268",
+   "T0319",
+   "T0406",
+   "T0481",
+   "T0517",
+   "T0612",
+   "T0682",
+   "T0692",
+   "T0931",
+   "T0964",
+   "T1045",
+   "T1072",
+   "T1127",
+   "T1196",
+   "T1372",
+   "T1514",
+   "T1561"
+  ],
+  "sintesi": "Un adjustment layer con Transform scalato al 105-110% (per evitare bordi neri) o un controller/null riceve wiggle sulla posizione (wiggle(1,8) circa): l'intera scena sotto trema come una ripresa a mano, senza camera vera. Con motion blur il tremolio è più realistico."
+ },
+ {
+  "slug": "shake-preset-libreria",
+  "nome": "Shake da preset o plugin",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "wiggle",
+   "translate",
+   "rotate",
+   "noise-texture"
+  ],
+  "membri": [
+   "T0316",
+   "T0670",
+   "T0738",
+   "T0881",
+   "T0899",
+   "T0930",
+   "T1296"
+  ],
+  "sintesi": "Un adjustment layer con uno shake da pacchetto (Motion Boost, H4K, Universe handheld, vertical shake) applicato alla scena o al taglio, con ampiezza X maggiore di Y; duplicare lo shake ne raddoppia l'impatto. Riproducibile con noise/wiggle sulla posizione."
+ },
+ {
+  "slug": "rack-focus-profondita-di-campo",
+  "nome": "Rack focus con profondità di campo",
+  "categoria": "camera",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "camera",
+   "depth-of-field",
+   "blur"
+  ],
+  "membri": [
+   "T0079",
+   "T0196",
+   "T0267",
+   "T0449",
+   "T0533",
+   "T1115",
+   "T1165",
+   "T1298",
+   "T1370",
+   "T1392",
+   "T1450",
+   "T1495"
+  ],
+  "sintesi": "Con Depth of Field attivo (Aperture 150-500) il piano a fuoco è deciso dal Focus Distance (rettangolo in Custom View): tutto il resto sfuma. Keyframando il Focus Distance il fuoco passa da sfondo a soggetto a testo o logo."
+ },
+ {
+  "slug": "apertura-dof-animata",
+  "nome": "Apertura della profondità di campo animata",
+  "categoria": "camera",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "camera",
+   "depth-of-field",
+   "blur"
+  ],
+  "membri": [
+   "T0122",
+   "T0732",
+   "T1223"
+  ],
+  "sintesi": "L'Aperture della camera è animata (0 → 200/300, o 150 → 0) con piano di fuoco fisso sul logo o sul pulsante: la scena passa da nitida a sfocata e viceversa, guidando lo sguardo."
+ },
+ {
+  "slug": "spotlight-drammatico",
+  "nome": "Spot light che isola il soggetto",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "light",
+   "3d",
+   "shadow",
+   "gradient"
+  ],
+  "membri": [
+   "T0370",
+   "T0403",
+   "T0502",
+   "T1030"
+  ],
+  "sintesi": "Uno o più spot light 3D dall'alto, con cono ristretto e intensità regolata, illuminano solo il soggetto o il testo lasciando i lati nel buio: atmosfera cupa, drammatica o misteriosa."
+ },
+ {
+  "slug": "spot-colorati-contrasto",
+  "nome": "Spot colorati e livelli che ignorano le luci",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "light",
+   "3d",
+   "color",
+   "opacity"
+  ],
+  "membri": [
+   "T1031",
+   "T1059"
+  ],
+  "sintesi": "Due spot di colore diverso (blu sopra, altro sotto) illuminano l'immagine da posizioni separate per un contrasto cromatico futuristico; Accepts Lights disattivato su un livello lo mantiene visibile e colorabile."
+ },
+ {
+  "slug": "zoom-scala-controller",
+  "nome": "Zoom con scala su adjustment layer o null",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "scale",
+   "null-parent",
+   "translate",
+   "blur"
+  ],
+  "membri": [
+   "T0162",
+   "T0173",
+   "T0736",
+   "T0816",
+   "T0821",
+   "T0848",
+   "T0876",
+   "T0905",
+   "T0958",
+   "T1547"
+  ],
+  "sintesi": "Un adjustment layer con Transform o un null master anima la scala (zoom in o out) con easy ease e picco ripido a sinistra o al centro: scatto iniziale rapido e frenata. Spesso accompagna una transizione o la chiusura della scena, con motion blur."
+ },
+ {
+  "slug": "null-controller-globale",
+  "nome": "Null controller globale per muovere tutto",
+  "categoria": "flusso-di-lavoro",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "null-parent",
+   "translate",
+   "scale",
+   "rotate"
+  ],
+  "membri": [
+   "T0444",
+   "T0687",
+   "T0996",
+   "T1071",
+   "T1139"
+  ],
+  "sintesi": "Tutti i livelli sono parentati a un null unico: spostarlo, scalarlo (140%) o ruotarlo leggermente muove l'intera composizione in blocco con easing (drift lento, bounce, tilt), senza intersezioni tra i livelli."
+ },
+ {
+  "slug": "tracking-footage",
+  "nome": "Tracking su footage",
+  "categoria": "effetto",
+  "esito": "non-implementabile",
+  "rif": null,
+  "motivo": "Richiede analisi del movimento del footage (tracker AE) e non è un movimento sintetico",
+  "capacita": [
+   "footage"
+  ],
+  "membri": [
+   "T0002",
+   "T1303"
+  ],
+  "sintesi": "Il movimento di un punto del video viene tracciato e usato per agganciare testi o solidi al soggetto."
+ },
+ {
+  "slug": "oggetti-agganciati-keyframe-copiati",
+  "nome": "Oggetti agganciati alla camera copiando i keyframe",
+  "categoria": "flusso-di-lavoro",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "null-parent",
+   "translate",
+   "rotate"
+  ],
+  "membri": [
+   "T1240",
+   "T1241"
+  ],
+  "sintesi": "I keyframe di posizione e rotazione del cam control si copiano sul null del puntatore e sul logo, così gli oggetti restano agganciati alla scena mentre la camera si muove."
+ },
+ {
+  "slug": "pin-testo-3d-preset",
+  "nome": "Pin e testo 3D con preset di animazione",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "text-split",
+   "translate",
+   "opacity"
+  ],
+  "membri": [
+   "T0054"
+  ],
+  "sintesi": "Pin e testo «New York» vengono portati in 3D con la stessa trasformazione; un preset di animazione di testo (Motion Boost) ne dà l'ingresso con profondità."
+ },
+ {
+  "slug": "forma-duplicata-flip-3d",
+  "nome": "Forme duplicate con flip 3D",
+  "categoria": "3d",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "3d",
+   "translate",
+   "rotate"
+  ],
+  "membri": [
+   "T0530"
+  ],
+  "sintesi": "Due forme precomposte con motion blur sono duplicate; una copia in 3D viene avvicinata alla camera e specchiata orizzontalmente o verticalmente per variare la composizione."
+ },
+ {
+  "slug": "forme-contorno-tre-tonalita",
+  "nome": "Forme a contorno in tre tonalità",
+  "categoria": "effetto",
+  "esito": "nuova",
+  "rif": null,
+  "capacita": [
+   "color",
+   "3d",
+   "scale"
+  ],
+  "membri": [
+   "T0527"
+  ],
+  "sintesi": "Due forme solo Stroke a profondità diverse prendono tre tonalità dello stesso blu (scura sul fondo, media nel mezzo, chiara sul testo): il colore comunica la profondità."
+ }
+]

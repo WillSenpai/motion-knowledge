@@ -1,0 +1,182 @@
+{
+ "video": "dHj6WflTmdE",
+ "titolo": "10 Stupidly Easy Editing Tricks You Should Try | After Effects",
+ "tecniche": [
+  {
+   "nome": "Colored drop shadow",
+   "categoria": "effetto",
+   "principio": "L'ombra prende il colore di un elemento della grafica invece del nero, e distanza zero con morbidezza alta la rende un alone sottile intorno all'oggetto.",
+   "passi_ae": [
+    "Applica Drop Shadow al layer",
+    "Prendi il colore dal logo con il picker",
+    "Distanza 0, poi aumenta la morbidezza"
+   ],
+   "valori": {
+    "distanza": 0
+   },
+   "minuti": [
+    "0:28",
+    "0:57"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Mixing fonts from the same family",
+   "categoria": "testo",
+   "principio": "Due pesi diversi dello stesso carattere affiancati creano contrasto gerarchico senza cambiare la famiglia tipografica.",
+   "passi_ae": [
+    "Duplica il testo, scrivi la seconda parola",
+    "Prima riga in extra bold, seconda in medium",
+    "Regola la dimensione e allinea al centro"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:57",
+    "1:25"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Mask feather depth cut on text",
+   "categoria": "effetto",
+   "principio": "Una maschera rettangolare con bordo sfumato taglia il testo in due parti, una in ombra, dando un'illusione di profondità 3D.",
+   "passi_ae": [
+    "Rectangle tool su un layer di testo",
+    "Premi F e aumenta la Mask Feather",
+    "Facoltativo: anima il testo con un'animazione che scorre dentro la maschera (random up o random down)"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:25",
+    "2:51"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Light sweep edges with glow",
+   "categoria": "effetto",
+   "principio": "Un bordo luminoso scorre su una forma nera, lasciando visibili solo i contorni, che poi vengono illuminati da un glow colorato.",
+   "passi_ae": [
+    "Forma nera al centro su sfondo scuro",
+    "CC Light Sweep con Sweep Intensity 0",
+    "Aumenta Width e diminuisci Edge Thickness",
+    "Keyframe del centro per il movimento, applica Deep Glow o Glow sopra",
+    "Scegli il colore: il relatore indica il verde come il migliore"
+   ],
+   "valori": {
+    "sweep_intensity": 0
+   },
+   "minuti": [
+    "2:51",
+    "3:56"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Spotlight with CC Spotlight",
+   "categoria": "effetto",
+   "principio": "Un cono di luce sopra l'oggetto ne isola il centro, con un bordo sfumato che rende l'area illuminata più evidente.",
+   "passi_ae": [
+    "Adjustment layer con CC Spotlight sopra un oggetto (checkbox da Motion Essence)",
+    "Sposta il punto From sull'oggetto e il punto To",
+    "Altezza 0",
+    "Aumenta Cone Angle e regola la morbidezza e l'intensità"
+   ],
+   "valori": {
+    "altezza": 0
+   },
+   "minuti": [
+    "3:56",
+    "5:43"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Subtle blue tint with Lumetri color wheels",
+   "categoria": "effetto",
+   "principio": "Una leggera dominante blu sull'intera scena rende l'immagine più coerente; una quantità piccola è più pulita di una forte.",
+   "passi_ae": [
+    "Adjustment layer con Lumetri Color",
+    "Trascina la ruota dei colori verso il blu, in modo leggero",
+    "Facoltativo: regola le ombre"
+   ],
+   "valori": {},
+   "minuti": [
+    "5:43",
+    "6:47"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Chromatic aberration",
+   "categoria": "effetto",
+   "principio": "La separazione di colore ai bordi, con rosso e blu spostati in direzioni opposte, dà un aspetto futuristico se usata con misura.",
+   "passi_ae": [
+    "Adjustment layer con VR Chromatic Aberration (o Quick Chromatic Aberration)",
+    "Aumenta la posizione leggermente, con un tocco di rosso e blu ai lati"
+   ],
+   "valori": {},
+   "minuti": [
+    "6:47",
+    "7:55"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Blur with mask feather",
+   "categoria": "effetto",
+   "principio": "Una sfocatura applicata solo in parte della scena, con bordi sfumati, crea profondità e attira lo sguardo sull'area nitida.",
+   "passi_ae": [
+    "Adjustment layer con Fast Box Blur, sfocatura leggera",
+    "Rectangle mask, F per la feather, aumenta la Mask Feather"
+   ],
+   "valori": {},
+   "minuti": [
+    "7:55",
+    "8:36"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "Gradient ramp with light colours",
+   "categoria": "effetto",
+   "principio": "Un gradiente tra due colori chiari (per esempio un tono di colore e bianco) dà uno sfondo pulito e minimale; mescolare chiari e scuri crea sfumature sporche.",
+   "passi_ae": [
+    "Gradient Ramp sullo sfondo",
+    "Colore iniziale: un tono chiaro (per esempio un rosso leggero) invece del bianco",
+    "Accoppia colori chiari con il bianco, non scuri con chiari"
+   ],
+   "valori": {},
+   "minuti": [
+    "8:36",
+    "9:41"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  },
+  {
+   "nome": "CC Vignette",
+   "categoria": "effetto",
+   "principio": "Il bordo dell'immagine si scurisce, spingendo l'attenzione verso il centro della scena.",
+   "passi_ae": [
+    "Applica CC Vignette e regola le impostazioni"
+   ],
+   "valori": {},
+   "minuti": [
+    "9:41",
+    "10:01"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Dieci trucchi di stilizzazione veloci: ombra colorata, font della stessa famiglia, mask feather, light sweep, spotlight, colore, aberrazione cromatica, sfocatura, gradiente e vignette."
+}
