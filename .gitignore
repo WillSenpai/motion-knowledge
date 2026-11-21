@@ -13,3 +13,8 @@ library/techniques/*/hyperframes/
 fonti/*/digest/
 fonti/*/indicizzazione.log
 fonti-*.out
+
+# variabili d'ambiente e segreti
+.env
+.env.*
+!.env.example
