@@ -8,8 +8,8 @@ version: 1.0.0
 source_type: tutorial-reconstruction
 source_reference: "bart-vfx: 5 video (voce di catalogo «outline-stroke-text»)"
 source_license: tecnica ricostruita da tutorial; nessun materiale dei video incluso
-status_remotion: implemented
-status_hyperframes: implemented
+status_remotion: prototyped
+status_hyperframes: prototyped
 requires:
   - easing-curves
 related: []
@@ -121,6 +121,7 @@ Runtime della libreria.
 - [libreria.test.mjs](../tests/libreria.test.mjs)
 - [confronto default](../library/techniques/outline-stroke-text/previews/default/confronto.json)
 - [confronto rosso](../library/techniques/outline-stroke-text/previews/rosso/confronto.json)
+- [confronto spesso](../library/techniques/outline-stroke-text/previews/spesso/confronto.json)
 
 ## 17. Esempi di composizione
 Nessuna ricetta ancora.
@@ -129,11 +130,11 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 2 casi × 5 fotogrammi per motore | SSIM minimo 0.9964 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9949 |
 | Estetica | fogli guardati | no (solo controlli automatici) |
 | Video | render | non eseguito (serve approvazione) |
 
-Anteprime: [default](../library/techniques/outline-stroke-text/previews/default/foglio.jpg) · [rosso](../library/techniques/outline-stroke-text/previews/rosso/foglio.jpg)
+Anteprime: [default](../library/techniques/outline-stroke-text/previews/default/foglio.jpg) · [rosso](../library/techniques/outline-stroke-text/previews/rosso/foglio.jpg) · [spesso](../library/techniques/outline-stroke-text/previews/spesso/foglio.jpg)
 
 ## 19. Problemi noti
 - Nessuno rilevato.

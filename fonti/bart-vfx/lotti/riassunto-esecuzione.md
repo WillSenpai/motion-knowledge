@@ -8,3 +8,5 @@
 - lotto 10: agente esito già presente · automatico-ok 1, da guardare 5 (light-leak-screen-overlay, profondita-testo-2d-ombra-maschera, rough-edges-mano, curve-contrasto-ombre, desaturazione-selettiva-isolamento), non scritte 0
 - lotto 09: agente ok: lotto 09: 6 scritte, 0 non esprimibili. · automatico-ok 3, da guardare 3 (overlay-jitter-pellicola, taglio-camera-su-picco, null-controller-globale), non scritte 0
 fine
+- lotto 11: agente esito già presente · automatico-ok 4, da guardare 2 (outline-stroke-text, glitch-displacement), non scritte 0
+fine

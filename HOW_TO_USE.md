@@ -55,7 +55,7 @@ strumenti\graphify.cmd query "domanda" --graph motion-knowledge/graphify-out/gra
 ```bash
 node motion-knowledge/scripts/aggiorna.mjs --hf
 ```
-Il riepilogo deve mostrare tutti ✓, compresa la prova di recupero «6/6 domande superate». Le parafrasi sono riportate a parte, come misura, e non bloccano.
+Il riepilogo deve mostrare tutti ✓, comprese tutte le domande bloccanti della prova di recupero. Il totale cresce quando si aggiungono casi. Le parafrasi sono riportate a parte, come misura, e non bloccano.
 
 ## 12. Problemi e regressioni
 - Un'animazione peggiorata: chiedi «migliora `<slug>`: al fotogramma N il testo …» (IMPROVE). Prima di cambiarla, Claude conserva le anteprime precedenti in `previews/_v<versione>/`.
@@ -81,6 +81,11 @@ Il riepilogo deve mostrare tutti ✓, compresa la prova di recupero «6/6 domand
 - **La skill** si modifica in `.claude/skills/motion-knowledge-system/`; `aggiorna.mjs` la copia in `.agents/skills/` per Codex.
 
 ## Prompt pronti
+
+Per le emoji Telegram e i player Lottie locali: [[telegram-emoji-lottie-pipeline]], [[lottie-deterministic-seek]], [[telegram-download-resilience]]. Le implementazioni restano nel progetto `telegram-emoji-dl`; le note riportano controlli e limiti reali, non una certificazione dell'intero catalogo.
+
+La ricerca dà priorità alla copertura dei termini della domanda; a parità di copertura usa il punteggio combinato indice/Graphify. Evita che un titolo generico molto collegato superi una voce che risponde anche ai vincoli specifici.
+
 - «Cerca nella libreria un'entrata di testo con maschera e dimmi stato e limiti per Remotion.»
 - «Usa `masked-text-reveal` con testo "NUOVO", entrata da sinistra in 18 fotogrammi, easing `power4.out`: crea la variante e le anteprime.»
 - «Componi un'apertura di 3 secondi con due righe, la seconda lettera per lettera, uscita verso l'alto. Archiviala come ricetta.»

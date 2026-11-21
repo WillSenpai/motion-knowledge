@@ -22,6 +22,13 @@ const parole = (s) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && 
 // confronto tollerante: radice comune di almeno 5 lettere (maschera/maschere, uscita/uscite, lettere/lettera)
 const simile = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && a.slice(0, Math.min(a.length, b.length) - 1) === b.slice(0, Math.min(a.length, b.length) - 1));
 
+function coperturaDomanda(domanda, voce) {
+  const termini = [...new Set(parole(domanda))];
+  if (!termini.length) return 0;
+  const contenuto = parole([voce.name, voce.slug, voce.category, ...voce.keywords, ...voce.tags].join(' '));
+  return termini.filter((termine) => contenuto.some((parola) => simile(termine, parola))).length / termini.length;
+}
+
 function caricaIndice() {
   const f = path.join(VAULT, 'index.json');
   if (!fs.existsSync(f)) throw new Error('index.json assente: esegui node motion-knowledge/scripts/build-index.mjs');
@@ -84,9 +91,13 @@ export function cerca(domanda, {motore = null, n = 5, solo = null} = {}) {
   const PESO_GRAPHIFY = solo === 'graphify' ? 1 : 0.4, PESO_INDICE = solo === 'indice' ? 1 : 0.6;
   for (const [k, v] of Object.entries(g.punteggi)) tot[k] = (tot[k] || 0) + PESO_GRAPHIFY * v / max(g.punteggi);
   for (const [k, v] of Object.entries(i.punteggi)) tot[k] = (tot[k] || 0) + PESO_INDICE * v / max(i.punteggi);
-  let risultati = Object.entries(tot).map(([slug, s]) => ({...voci.find((v) => v.slug === slug), punteggio: +s.toFixed(3), graphify: +(g.punteggi[slug] || 0).toFixed(3), indice: i.punteggi[slug] || 0}));
+  let risultati = Object.entries(tot).map(([slug, s]) => {
+    const voce = voci.find((v) => v.slug === slug);
+    return {...voce, copertura: coperturaDomanda(domanda, voce), punteggio: +s.toFixed(3), graphify: +(g.punteggi[slug] || 0).toFixed(3), indice: i.punteggi[slug] || 0};
+  });
   if (motore) risultati = risultati.filter((r) => r.type !== 'technique' || (r[`status_${motore}`] && r[`status_${motore}`] !== 'not_implemented'));
-  risultati.sort((a, b) => b.punteggio - a.punteggio);
+  // Un titolo generico molto connesso non deve superare una voce che copre più intenti della domanda.
+  risultati.sort((a, b) => b.copertura - a.copertura || b.punteggio - a.punteggio);
   return {domanda, graphify: {ok: g.ok, motivo: g.motivo, semi: g.semi}, risultati: risultati.slice(0, n)};
 }
 
@@ -104,7 +115,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(r.graphify.ok ? `Graphify: ok (${(r.graphify.semi || []).length} nodi iniziali)` : `Graphify: NON usato (${r.graphify.motivo}) → solo indice`);
   if (!r.risultati.length) console.log('Nessun risultato.');
   for (const x of r.risultati) {
-    console.log(`\n${x.id || ''}  ${x.name}  [${x.type}${x.reference_only ? ', riferimento' : ''}]  punteggio ${x.punteggio} (graphify ${x.graphify}, indice ${x.indice})`);
+    console.log(`\n${x.id || ''}  ${x.name}  [${x.type}${x.reference_only ? ', riferimento' : ''}]  copertura ${Math.round(x.copertura * 100)}% · punteggio ${x.punteggio} (graphify ${x.graphify}, indice ${x.indice})`);
     if (x.type !== 'knowledge') console.log(`  stato: remotion=${x.status_remotion} · hyperframes=${x.status_hyperframes}`);
     console.log(`  nota: motion-knowledge/${x.note}`);
     for (const [k, v] of Object.entries(x.file || {})) console.log(`  ${k}: ${typeof v === 'string' ? v : Array.isArray(v) ? v.join(', ') : JSON.stringify(v)}`);

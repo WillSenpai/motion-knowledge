@@ -76,5 +76,17 @@
   {
     "domanda": "rettangolo arrotondato che si allarga",
     "atteso": "rounded-rect-expand"
+  },
+  {
+    "domanda": "scaricare emoji animate Telegram in JSON Lottie",
+    "atteso": "telegram-emoji-lottie-pipeline"
+  },
+  {
+    "domanda": "seek Lottie deterministico con autoplay loop disattivati",
+    "atteso": "lottie-deterministic-seek"
+  },
+  {
+    "domanda": "riprendere download Telegram WinError 5 FloodWait gzip",
+    "atteso": "telegram-download-resilience"
   }
 ]
