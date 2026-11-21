@@ -1,0 +1,82 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «null-controller-globale»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "null-controller-globale",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "H5rGPLmVjhs",
+   "titolo": "Slow It Down (3D Editing) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=H5rGPLmVjhs&t=141s",
+   "minuti": [
+    "2:21",
+    "2:46"
+   ]
+  },
+  {
+   "id": "Pcpr6hhqB_M",
+   "titolo": "How to create Glass Effect in Apple Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Pcpr6hhqB_M&t=284s",
+   "minuti": [
+    "4:44",
+    "5:32"
+   ]
+  },
+  {
+   "id": "cpQzSKuEAkM",
+   "titolo": "Learn Apple Style Motion Graphics in 20 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cpQzSKuEAkM&t=1166s",
+   "minuti": [
+    "19:26",
+    "20:27"
+   ]
+  },
+  {
+   "id": "feVFs8OMfmg",
+   "titolo": "How to Make Documentary Editing Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=feVFs8OMfmg&t=269s",
+   "minuti": [
+    "4:29",
+    "5:36"
+   ]
+  },
+  {
+   "id": "gr-znnBnhpk",
+   "titolo": "How to make iMessage Text Bubble Animation in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gr-znnBnhpk&t=1149s",
+   "minuti": [
+    "19:09",
+    "19:53"
+   ]
+  }
+ ],
+ "principio": "Tutti i livelli sono parentati a un null unico: spostarlo, scalarlo (140%) o ruotarlo leggermente muove l'intera composizione in blocco con easing (drift lento, bounce, tilt), senza intersezioni tra i livelli.",
+ "passi_ae": [
+  "Nuovo null, selezione dei livelli e parent al null",
+  "Conversione in 3D e scala del null a 140",
+  "Creare un null chiamato bin controller e parentarvi i livelli del cestino (escludendo quelli disattivati).",
+  "Creare un keyframe di Position e spostarlo verso l'alto in un secondo momento.",
+  "Selezionare i keyframe, F9, Graph Editor, picco a sinistra.",
+  "Tenere il cestino al centro perché la luce è posizionata lì.",
+  "Creare un null all one e parentarvi tutti i livelli non ancora collegati, tranne lo sfondo",
+  "Tasto R per i keyframe di Rotation",
+  "Espressione presa da una fonte esterna, applicata con Alt+click",
+  "Keyframe centrale con rotazione negativa"
+ ],
+ "keywords": [
+  "null",
+  "controller",
+  "globale",
+  "per",
+  "muovere",
+  "tutto"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

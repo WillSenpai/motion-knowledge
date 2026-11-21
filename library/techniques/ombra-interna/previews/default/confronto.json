@@ -1,0 +1,33 @@
+{
+  "compId": "ombra-interna",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998919
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.998825
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.998676
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.998534
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.998543
+    }
+  ],
+  "creato": "2026-11-20T23:38:49.630Z",
+  "ssimMinimo": 0.998534
+}

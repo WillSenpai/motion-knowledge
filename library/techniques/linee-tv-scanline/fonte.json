@@ -1,0 +1,87 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 7 video (voce di catalogo «linee-tv-scanline»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "linee-tv-scanline",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 7
+ },
+ "video": [
+  {
+   "id": "579g9MPOkBs",
+   "titolo": "The Editing Style Every Editor Should Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=579g9MPOkBs&t=1016s",
+   "minuti": [
+    "16:56",
+    "17:38"
+   ]
+  },
+  {
+   "id": "9LRSmiTwqwY",
+   "titolo": "5 Editing Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=9LRSmiTwqwY&t=497s",
+   "minuti": [
+    "8:17",
+    "9:20"
+   ]
+  },
+  {
+   "id": "PIVW7eS1kZ8",
+   "titolo": "I Will Recreate the First Reel That Pops Up on my Instagram Feed (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PIVW7eS1kZ8&t=260s",
+   "minuti": [
+    "4:20",
+    "5:04"
+   ]
+  },
+  {
+   "id": "PbBBClzQDUE",
+   "titolo": "How to actually edit in Documentary Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PbBBClzQDUE&t=695s",
+   "minuti": [
+    "11:35",
+    "11:58"
+   ]
+  },
+  {
+   "id": "Raq-YU0e-Go",
+   "titolo": "My Effects for 3D Editing (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Raq-YU0e-Go&t=48s",
+   "minuti": [
+    "0:48",
+    "1:57"
+   ]
+  },
+  {
+   "id": "aBG8Or7xBng",
+   "titolo": "How to actually edit Viral 3D Reels (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=aBG8Or7xBng&t=811s",
+   "minuti": [
+    "13:31",
+    "13:52"
+   ]
+  }
+ ],
+ "principio": "Solid con Grid compresso in verticale o Venetian Blinds (completion 10-50%, width 3) in Overlay o Soft Light al 50% crea righe orizzontali sottili o puntini CRT sopra la scena.",
+ "passi_ae": [
+  "Solido bianco chiamato 'Venetian Blinds'",
+  "Effetto Venetian Blinds: Transition Completion 88%, Direction 90 gradi, Width 7, Feather 1.4",
+  "Modalità del layer: Soft Light",
+  "Creare un livello di regolazione chiamato grid e applicare Grid",
+  "Impostare la modalita' di fusione su Overlay",
+  "Cambiare Size From da Corner Point a Width Slider",
+  "Impostare Width a 6 e Border a 6.2",
+  "Impostare Feather Width e Height a 1 e invertire la griglia",
+  "Impostare il colore su nero e Opacity a 50%",
+  "New solid chiamato TV lines, effetto Generate > Grid"
+ ],
+ "keywords": [
+  "linee",
+  "scanline"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "light-leak-screen-overlay--flash-corto",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994504
+    },
+    {
+      "frame": 1,
+      "secondi": 0.0333,
+      "ssim": 0.992149
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.992243
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.992107
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.994504
+    }
+  ],
+  "creato": "2026-11-21T00:01:24.888Z",
+  "ssimMinimo": 0.992107
+}

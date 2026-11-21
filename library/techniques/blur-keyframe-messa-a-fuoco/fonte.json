@@ -88,5 +88,5 @@
  ],
  "related": [],
  "difficolta": "intermediate",
- "guardato": "lotto 4 (20/11/2026): fogli dei 6 default e dell'uscita guardati, identici nei due motori; l'uscita finisce vuota per costruzione"
+ "guardato": "Foglio del caso default guardato (21/11): effetto visibile e uguale nei due motori; SSIM sotto 0,995 per differenze di antialiasing/sfumatura"
 }

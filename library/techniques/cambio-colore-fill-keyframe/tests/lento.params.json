@@ -1,0 +1,5 @@
+{
+ "durationInFrames": 60,
+ "tScatto": 0.5,
+ "easing": "power2.inOut"
+}

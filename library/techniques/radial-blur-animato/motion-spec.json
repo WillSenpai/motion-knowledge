@@ -1,0 +1,786 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-072",
+ "slug": "radial-blur-animato",
+ "name": "Radial blur animato (spin, zoom burst)",
+ "category": "effetto",
+ "description": "CC Radial Blur con Amount che sale da 0 a un valore piccolo e torna a 0 mentre il soggetto si muove: spin (rotazione) o zoom burst (scala). Resa con tre copie fantasma del soggetto, via via più scalate o ruotate, la cui opacità sale al picco e svanisce a fine corsa: l'effetto compare nel movimento e scompare quando il soggetto è fermo.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SPIN",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 230,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "modo": {
+   "type": "enum",
+   "default": "zoom",
+   "label": "Tipo di radial blur",
+   "options": [
+    "zoom",
+    "rotazione"
+   ]
+  },
+  "picco": {
+   "type": "number",
+   "default": 0.35,
+   "label": "Momento del picco dell'Amount (0-1; Bart: picco spostato a sinistra nel grafico)",
+   "min": 0.1,
+   "max": 0.9,
+   "step": 0.05
+  },
+  "opacitaCopie": {
+   "type": "number",
+   "default": 0.45,
+   "label": "Opacità della prima copia al picco (0-1)",
+   "min": 0.05,
+   "max": 1,
+   "step": 0.05
+  },
+  "zoom1": {
+   "type": "number",
+   "default": 1.03,
+   "label": "Zoom burst: scala della copia 1 al picco",
+   "min": 1,
+   "max": 1.4,
+   "step": 0.005
+  },
+  "zoom2": {
+   "type": "number",
+   "default": 1.06,
+   "label": "Zoom burst: scala della copia 2 al picco",
+   "min": 1,
+   "max": 1.6,
+   "step": 0.005
+  },
+  "zoom3": {
+   "type": "number",
+   "default": 1.1,
+   "label": "Zoom burst: scala della copia 3 al picco",
+   "min": 1,
+   "max": 1.8,
+   "step": 0.005
+  },
+  "gradi": {
+   "type": "number",
+   "default": 3,
+   "label": "Spin: gradi di rotazione per copia al picco (copia 2 = 2×, copia 3 = 3×)",
+   "min": 0,
+   "max": 30,
+   "step": 0.5,
+   "unit": "deg"
+  },
+  "scalaIniziale": {
+   "type": "number",
+   "default": 0.6,
+   "label": "Zoom burst: scala iniziale del soggetto",
+   "min": 0.1,
+   "max": 1.5,
+   "step": 0.05
+  },
+  "rotazioneIniziale": {
+   "type": "number",
+   "default": -120,
+   "label": "Spin: rotazione iniziale del soggetto (gradi)",
+   "min": -720,
+   "max": 720,
+   "step": 5,
+   "unit": "deg"
+  },
+  "easingMoto": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing del movimento del soggetto",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ]
+  },
+  "easingIn": {
+   "type": "easing",
+   "default": "power2.out",
+   "label": "Easing della salita dell'Amount",
+   "suggested": [
+    "power2.out",
+    "expo.out",
+    "sine.out"
+   ]
+  },
+  "easingOut": {
+   "type": "easing",
+   "default": "power3.in",
+   "label": "Easing della discesa dell'Amount a 0",
+   "suggested": [
+    "power3.in",
+    "power2.in",
+    "sine.in"
+   ]
+  },
+  "coloreAnello": {
+   "type": "color",
+   "default": "#ff5a3c",
+   "label": "Colore dell'anello"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "soggetto",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "copia1",
+   "type": "group",
+   "parent": "soggetto",
+   "style": {
+    "opacity": 0
+   }
+  },
+  {
+   "id": "copia1Anello",
+   "type": "shape",
+   "parent": "copia1",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "width": "560px",
+    "height": "560px",
+    "marginLeft": "-280px",
+    "marginTop": "-280px",
+    "borderRadius": "50%",
+    "border": {
+     "template": "18px solid {coloreAnello}"
+    },
+    "boxSizing": "border-box",
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "copia1Testo",
+   "type": "text",
+   "parent": "copia1",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia2",
+   "type": "group",
+   "parent": "soggetto",
+   "style": {
+    "opacity": 0
+   }
+  },
+  {
+   "id": "copia2Anello",
+   "type": "shape",
+   "parent": "copia2",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "width": "560px",
+    "height": "560px",
+    "marginLeft": "-280px",
+    "marginTop": "-280px",
+    "borderRadius": "50%",
+    "border": {
+     "template": "18px solid {coloreAnello}"
+    },
+    "boxSizing": "border-box",
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "copia2Testo",
+   "type": "text",
+   "parent": "copia2",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia3",
+   "type": "group",
+   "parent": "soggetto",
+   "style": {
+    "opacity": 0
+   }
+  },
+  {
+   "id": "copia3Anello",
+   "type": "shape",
+   "parent": "copia3",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "width": "560px",
+    "height": "560px",
+    "marginLeft": "-280px",
+    "marginTop": "-280px",
+    "borderRadius": "50%",
+    "border": {
+     "template": "18px solid {coloreAnello}"
+    },
+    "boxSizing": "border-box",
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "copia3Testo",
+   "type": "text",
+   "parent": "copia3",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "nitido",
+   "type": "group",
+   "parent": "soggetto"
+  },
+  {
+   "id": "nitidoAnello",
+   "type": "shape",
+   "parent": "nitido",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "width": "560px",
+    "height": "560px",
+    "marginLeft": "-280px",
+    "marginTop": "-280px",
+    "borderRadius": "50%",
+    "border": {
+     "template": "18px solid {coloreAnello}"
+    },
+    "boxSizing": "border-box",
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "nitidoTesto",
+   "type": "text",
+   "parent": "nitido",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "soggetto",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "modo",
+      "map": {
+       "zoom": {
+        "param": "scalaIniziale"
+       },
+       "rotazione": 1
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easingMoto"
+     }
+    }
+   ]
+  },
+  {
+   "element": "soggetto",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "modo",
+      "map": {
+       "zoom": 0,
+       "rotazione": {
+        "param": "rotazioneIniziale"
+       }
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easingMoto"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": {
+      "param": "opacitaCopie",
+      "scale": 1
+     },
+     "easing": {
+      "param": "easingIn"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easingOut"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia1",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": {
+      "param": "modo",
+      "map": {
+       "zoom": {
+        "param": "zoom1"
+       },
+       "rotazione": 1
+      }
+     },
+     "easing": {
+      "param": "easingIn"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easingOut"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia1",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": {
+      "param": "modo",
+      "map": {
+       "zoom": 0,
+       "rotazione": {
+        "param": "gradi",
+        "scale": 1
+       }
+      }
+     },
+     "easing": {
+      "param": "easingIn"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easingOut"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": {
+      "param": "opacitaCopie",
+      "scale": 0.75
+     },
+     "easing": {
+      "param": "easingIn"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easingOut"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia2",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": {
+      "param": "modo",
+      "map": {
+       "zoom": {
+        "param": "zoom2"
+       },
+       "rotazione": 1
+      }
+     },
+     "easing": {
+      "param": "easingIn"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easingOut"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia2",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": {
+      "param": "modo",
+      "map": {
+       "zoom": 0,
+       "rotazione": {
+        "param": "gradi",
+        "scale": 2
+       }
+      }
+     },
+     "easing": {
+      "param": "easingIn"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easingOut"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia3",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": {
+      "param": "opacitaCopie",
+      "scale": 0.5
+     },
+     "easing": {
+      "param": "easingIn"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easingOut"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia3",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": {
+      "param": "modo",
+      "map": {
+       "zoom": {
+        "param": "zoom3"
+       },
+       "rotazione": 1
+      }
+     },
+     "easing": {
+      "param": "easingIn"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easingOut"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia3",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": {
+      "param": "modo",
+      "map": {
+       "zoom": 0,
+       "rotazione": {
+        "param": "gradi",
+        "scale": 3
+       }
+      }
+     },
+     "easing": {
+      "param": "easingIn"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easingOut"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Soggetto piccolo (zoom) o ruotato (spin), copie invisibili.",
+  "final": "Soggetto fermo e nitido, copie di nuovo a opacità 0: nessun blur residuo."
+ },
+ "constraints": [
+  "CC Radial Blur non esiste come filtro nei motori: è approssimato con tre copie semitrasparenti del soggetto (scalate per lo zoom burst, ruotate per lo spin) che stanno dietro al soggetto nitido. Con soggetto semplice (testo e anello) il risultato è una scia radiale; su immagini complesse i gradini delle copie si vedrebbero.",
+  "Valori di Bart: Amount 2,5-20 per la versione leggera, 60 con zoom Brightest e modalità Add nella scena 2 (non modellati: «Brightest» e «Add»), Amount iniziale e finale a 0 con picco spostato a sinistra nel Graph Editor. Qui Amount = opacità e scala delle copie: stimati 0,45 di opacità, scale 1,03 / 1,06 / 1,10, 3° per copia.",
+  "Il picco a 0,35 (a sinistra) riproduce lo spostamento del picco nel Graph Editor; per l'arrivo si usa un easing di coda lunga sul movimento (expo.out), per la discesa dell'Amount power3.in.",
+  "Vignette (Angle of View 80), Tint e Motion Tile dello sfondo della scena 2 non sono modellati.",
+  "Le copie sono figlie di un gruppo «soggetto»: ne ereditano scala e rotazione. Il tipo di movimento («modo») cambia sia le copie che il soggetto."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "copia1",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "copia1",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "copia3",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "soggetto",
+    "property": "scale",
+    "equals": 0.6,
+    "when": {
+     "modo": "zoom",
+     "scalaIniziale": 0.6
+    }
+   },
+   {
+    "frame": 0,
+    "element": "soggetto",
+    "property": "rotate",
+    "equals": -120,
+    "when": {
+     "modo": "rotazione",
+     "rotazioneIniziale": -120
+    }
+   },
+   {
+    "frame": "end",
+    "element": "soggetto",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "soggetto",
+    "property": "rotate",
+    "equals": 0
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

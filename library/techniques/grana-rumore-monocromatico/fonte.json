@@ -1,0 +1,90 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 6 video (voce di catalogo «grana-rumore-monocromatico»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "grana-rumore-monocromatico",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 6
+ },
+ "video": [
+  {
+   "id": "5nX_ru8QBqA",
+   "titolo": "Animation That Works for You Forever | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=5nX_ru8QBqA&t=549s",
+   "minuti": [
+    "9:09",
+    "9:32"
+   ]
+  },
+  {
+   "id": "F9NYRzG1pRs",
+   "titolo": "That UI Animation came out so SMOOTH (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=F9NYRzG1pRs&t=171s",
+   "minuti": [
+    "2:51",
+    "2:51"
+   ]
+  },
+  {
+   "id": "_ouYvlbiyOs",
+   "titolo": "Turn Your IG into Magnetic Animation in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_ouYvlbiyOs&t=312s",
+   "minuti": [
+    "5:12",
+    "5:33"
+   ]
+  },
+  {
+   "id": "gyo7An-3XrM",
+   "titolo": "How to actually make Banger Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gyo7An-3XrM&t=141s",
+   "minuti": [
+    "2:21",
+    "2:42"
+   ]
+  },
+  {
+   "id": "nLrhFft-lS8",
+   "titolo": "Stop Making Flat Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=nLrhFft-lS8&t=283s",
+   "minuti": [
+    "4:43",
+    "5:04"
+   ]
+  },
+  {
+   "id": "vYrYocFsONw",
+   "titolo": "Every Editor Should Know This | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=vYrYocFsONw&t=305s",
+   "minuti": [
+    "5:05",
+    "5:49"
+   ]
+  }
+ ],
+ "principio": "Noise monocromatico (Use Color Noise spento, amount 7-15, o solid in Dissolve a bassa opacità) aggiunge grana vintage e fonde testo e sfondo.",
+ "passi_ae": [
+  "Adjustment layer 'noise' con Noise: Amount 8, Use Color Noise disattivato",
+  "Adjustment layer rinominato 'noise' con effetto Noise",
+  "Valore portato a 7",
+  "Use Color Noise disattivato",
+  "Nuovo livello di regolazione chiamato noise con effetto Noise",
+  "Amount impostato al 10%",
+  "Applica Noise",
+  "Amount 70%",
+  "Applicare Noise al testo.",
+  "Impostare Amount a circa 10."
+ ],
+ "keywords": [
+  "grana",
+  "monocromatica",
+  "noise",
+  "rumore",
+  "monocromatico"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

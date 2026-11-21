@@ -1,0 +1,80 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «rotazione-z-livello-3d»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "rotazione-z-livello-3d",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "7uu3rbpD2vM",
+   "titolo": "Creating 3D Scene from Scratch (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=7uu3rbpD2vM&t=498s",
+   "minuti": [
+    "8:18",
+    "9:05"
+   ]
+  },
+  {
+   "id": "N1Eu8GK40R8",
+   "titolo": "How to Smoothly Slide Out Assets (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=N1Eu8GK40R8&t=373s",
+   "minuti": [
+    "6:13",
+    "6:33"
+   ]
+  },
+  {
+   "id": "gqNfYCC_J7k",
+   "titolo": "ChatGPT told me what to EDIT in only 15 minutes (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gqNfYCC_J7k&t=360s",
+   "minuti": [
+    "6:00",
+    "6:20"
+   ]
+  },
+  {
+   "id": "jd9Js7zWVwM",
+   "titolo": "How to Actually Create Smooth 3D Camera Movement (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=jd9Js7zWVwM&t=72s",
+   "minuti": [
+    "1:12",
+    "1:38"
+   ]
+  },
+  {
+   "id": "m59_0u0J7Kc",
+   "titolo": "12 FPS for 3D Editing is Epic (Part 2 of Recreating Intro) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=m59_0u0J7Kc&t=247s",
+   "minuti": [
+    "4:07",
+    "4:47"
+   ]
+  }
+ ],
+ "principio": "Un livello 3D (logo, testo, riquadro, freccia) ruota sull'asse Z fino a 40° o a un giro completo mentre si sposta in profondità o verso la camera, con un picco a sinistra nel grafico per un ingresso netto.",
+ "passi_ae": [
+  "Importare il logo, scalarlo, precomporlo e attivare il 3D",
+  "Posizionare il logo vicino alla camera con Z",
+  "Keyframe di Position e Z Rotation (P + Shift+R)",
+  "Applicare easy ease e nel Graph Editor creare un picco a sinistra, allungando il movimento",
+  "Tasto R e rotazione a 180",
+  "Testo con font light e dimensione ridotta",
+  "Ricentrare il testo e spostarlo più in basso",
+  "Null 'planet controller' con il riquadro collegato e 3D attivo",
+  "Keyframe di movimento verso la camera",
+  "Rotazione sull'asse Z con keyframe"
+ ],
+ "keywords": [
+  "rotazione",
+  "livello",
+  "con",
+  "ease"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

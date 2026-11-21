@@ -1,0 +1,79 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «curve-contrasto-ombre»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "curve-contrasto-ombre",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "5nX_ru8QBqA",
+   "titolo": "Animation That Works for You Forever | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=5nX_ru8QBqA&t=634s",
+   "minuti": [
+    "10:34",
+    "10:55"
+   ]
+  },
+  {
+   "id": "EGbdyIUKCgk",
+   "titolo": "Banger Animation Step by Step | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=EGbdyIUKCgk&t=995s",
+   "minuti": [
+    "16:35",
+    "17:20"
+   ]
+  },
+  {
+   "id": "aa2G0AK_NEI",
+   "titolo": "Master That Editing Style in 10 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=aa2G0AK_NEI&t=438s",
+   "minuti": [
+    "7:18",
+    "7:40"
+   ]
+  },
+  {
+   "id": "gyo7An-3XrM",
+   "titolo": "How to actually make Banger Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gyo7An-3XrM&t=141s",
+   "minuti": [
+    "2:21",
+    "2:42"
+   ]
+  },
+  {
+   "id": "ro5HD25Lwdw",
+   "titolo": "Revealing My Secrets to 3D Intro Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ro5HD25Lwdw&t=408s",
+   "minuti": [
+    "6:48",
+    "7:10"
+   ]
+  }
+ ],
+ "principio": "Curves con ombre abbassate o curva a S leggera aumentano contrasto e atmosfera cupa; l'opacità del layer può entrare con keyframe da 0 e una grana si aggiunge per la resa pellicola.",
+ "passi_ae": [
+  "Adjustment layer 'curves' con Curves: ombre abbassate",
+  "Keyframe di opacity con T, all'inizio 0; Keyframe Assistant > Easy Ease",
+  "Adjustment layer curves con una S-curve",
+  "Adjustment layer noise, Amount 12",
+  "Deselezionare Use Color Noise per avere un rumore monocromatico",
+  "Applica Curves",
+  "Trascina in basso la curva delle ombre",
+  "Trascina in basso le ombre",
+  "Curves sul logo: alzate le ombre; presets provati ma scartati"
+ ],
+ "keywords": [
+  "curve",
+  "contrasto",
+  "ombre",
+  "abbassate"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

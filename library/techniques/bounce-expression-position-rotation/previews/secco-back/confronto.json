@@ -1,0 +1,33 @@
+{
+  "compId": "bounce-expression-position-rotation--secco-back",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999586
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999844
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999844
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.999559
+    }
+  ],
+  "creato": "2026-11-21T00:03:03.372Z",
+  "ssimMinimo": 0.999559
+}

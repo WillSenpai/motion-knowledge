@@ -1,0 +1,149 @@
+[
+ {
+  "slug": "bounce-expression-position-rotation",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "bounce-expression-position-rotation",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/bounce-expression-position-rotation/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "bounce-expression-position-rotation--morbido-lento",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/bounce-expression-position-rotation/previews/morbido-lento/foglio.jpg"
+   },
+   {
+    "caso": "bounce-expression-position-rotation--secco-back",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/bounce-expression-position-rotation/previews/secco-back/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "overlay-jitter-pellicola",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "overlay-jitter-pellicola",
+    "errore": "\r | Node.js v24.22.1\r"
+   },
+   {
+    "caso": "overlay-jitter-pellicola--a-scatti-12fps",
+    "ssimMinimo": 0.9908,
+    "foglio": "library/techniques/overlay-jitter-pellicola/previews/a-scatti-12fps/foglio.jpg"
+   },
+   {
+    "caso": "overlay-jitter-pellicola--discreto-20",
+    "ssimMinimo": 0.9905,
+    "foglio": "library/techniques/overlay-jitter-pellicola/previews/discreto-20/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "overlay-jitter-pellicola",
+   "overlay-jitter-pellicola--a-scatti-12fps",
+   "overlay-jitter-pellicola--discreto-20"
+  ]
+ },
+ {
+  "slug": "taglio-camera-su-picco",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "taglio-camera-su-picco",
+    "errore": "\r | Node.js v24.22.1\r"
+   },
+   {
+    "caso": "taglio-camera-su-picco--spostamento-forte",
+    "ssimMinimo": 0.9944,
+    "foglio": "library/techniques/taglio-camera-su-picco/previews/spostamento-forte/foglio.jpg"
+   },
+   {
+    "caso": "taglio-camera-su-picco--taglio-tardi",
+    "ssimMinimo": 0.9935,
+    "foglio": "library/techniques/taglio-camera-su-picco/previews/taglio-tardi/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "taglio-camera-su-picco",
+   "taglio-camera-su-picco--spostamento-forte",
+   "taglio-camera-su-picco--taglio-tardi"
+  ]
+ },
+ {
+  "slug": "piano-sfondo-3d-atmosfera",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "piano-sfondo-3d-atmosfera",
+    "ssimMinimo": 0.9969,
+    "foglio": "library/techniques/piano-sfondo-3d-atmosfera/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "piano-sfondo-3d-atmosfera--atmosfera-forte",
+    "ssimMinimo": 0.998,
+    "foglio": "library/techniques/piano-sfondo-3d-atmosfera/previews/atmosfera-forte/foglio.jpg"
+   },
+   {
+    "caso": "piano-sfondo-3d-atmosfera--ferma-nitida",
+    "ssimMinimo": 0.9958,
+    "foglio": "library/techniques/piano-sfondo-3d-atmosfera/previews/ferma-nitida/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "rotazione-z-livello-3d",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "rotazione-z-livello-3d",
+    "ssimMinimo": 0.998,
+    "foglio": "library/techniques/rotazione-z-livello-3d/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "rotazione-z-livello-3d--antiorario-90",
+    "ssimMinimo": 0.998,
+    "foglio": "library/techniques/rotazione-z-livello-3d/previews/antiorario-90/foglio.jpg"
+   },
+   {
+    "caso": "rotazione-z-livello-3d--giro-completo",
+    "ssimMinimo": 0.9982,
+    "foglio": "library/techniques/rotazione-z-livello-3d/previews/giro-completo/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "null-controller-globale",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "null-controller-globale",
+    "ssimMinimo": 0.9949,
+    "foglio": "library/techniques/null-controller-globale/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "null-controller-globale--bounce-e-tilt",
+    "ssimMinimo": 0.995,
+    "foglio": "library/techniques/null-controller-globale/previews/bounce-e-tilt/foglio.jpg"
+   },
+   {
+    "caso": "null-controller-globale--drift-lieve",
+    "ssimMinimo": 0.9948,
+    "foglio": "library/techniques/null-controller-globale/previews/drift-lieve/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "null-controller-globale",
+   "null-controller-globale--drift-lieve"
+  ]
+ }
+]

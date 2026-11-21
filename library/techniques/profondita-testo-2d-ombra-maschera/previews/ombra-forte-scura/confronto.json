@@ -1,0 +1,33 @@
+{
+  "compId": "profondita-testo-2d-ombra-maschera--ombra-forte-scura",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.996606
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.996581
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.996433
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.995817
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.995166
+    }
+  ],
+  "creato": "2026-11-21T00:03:03.724Z",
+  "ssimMinimo": 0.995166
+}

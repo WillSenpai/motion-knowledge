@@ -1,0 +1,33 @@
+{
+  "compId": "outline-stroke-text",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.996897
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.996632
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.996374
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.997164
+    }
+  ],
+  "creato": "2026-11-21T00:14:06.521Z",
+  "ssimMinimo": 0.996374
+}

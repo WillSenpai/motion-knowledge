@@ -1,0 +1,33 @@
+{
+  "compId": "bounce-posizione-rotazione--rapido-back",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999754
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999804
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999794
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.999657
+    }
+  ],
+  "creato": "2026-11-20T20:46:32.770Z",
+  "ssimMinimo": 0.999657
+}

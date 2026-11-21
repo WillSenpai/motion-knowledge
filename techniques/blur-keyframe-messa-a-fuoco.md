@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["sfocatura","animata","messa","fuoco","blur","keyframe","a"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Blur Keyframe Messa A Fuoco
 
@@ -126,7 +126,7 @@ Nessuna ricetta ancora.
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
 | Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9977 |
-| Estetica | fogli guardati | sì (lotto 4 (20/11/2026): fogli dei 6 default e dell'uscita guardati, identici nei due motori; l'uscita finisce vuota per costruzione) |
+| Estetica | fogli guardati | sì (Foglio del caso default guardato (21/11): effetto visibile e uguale nei due motori; SSIM sotto 0,995 per differenze di antialiasing/sfumatura) |
 | Video | render | non eseguito (serve approvazione) |
 
 Anteprime: [default](../library/techniques/blur-keyframe-messa-a-fuoco/previews/default/foglio.jpg) · [forte-60](../library/techniques/blur-keyframe-messa-a-fuoco/previews/forte-60/foglio.jpg) · [uscita](../library/techniques/blur-keyframe-messa-a-fuoco/previews/uscita/foglio.jpg)
@@ -137,4 +137,4 @@ Anteprime: [default](../library/techniques/blur-keyframe-messa-a-fuoco/previews/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

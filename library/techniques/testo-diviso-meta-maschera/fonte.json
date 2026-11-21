@@ -1,0 +1,83 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «testo-diviso-meta-maschera»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "testo-diviso-meta-maschera",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "_Og2AEXD0-8",
+   "titolo": "Stand Out in 2025 as a Video Editor With This Technique! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_Og2AEXD0-8&t=107s",
+   "minuti": [
+    "1:47",
+    "2:17"
+   ]
+  },
+  {
+   "id": "_X2sGlpk7a4",
+   "titolo": "Creating From Scratch by BartVFX (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_X2sGlpk7a4&t=788s",
+   "minuti": [
+    "13:08",
+    "13:52"
+   ]
+  },
+  {
+   "id": "cpI6ako87Uk",
+   "titolo": "Make Eye-Catching 3D Lists in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cpI6ako87Uk&t=85s",
+   "minuti": [
+    "1:25",
+    "1:49"
+   ]
+  },
+  {
+   "id": "Nf586dnwrl8",
+   "titolo": "I Spilled My 3D Editing Secrets (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Nf586dnwrl8&t=237s",
+   "minuti": [
+    "3:57",
+    "4:40"
+   ]
+  },
+  {
+   "id": "levu6s1YWS4",
+   "titolo": "How to edit a Banger Hook for Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=levu6s1YWS4&t=295s",
+   "minuti": [
+    "4:55",
+    "5:36"
+   ]
+  }
+ ],
+ "principio": "Un rettangolo con feather alto (circa 50) taglia il testo in una metà superiore e una inferiore, ciascuna con effetti diversi: glow solo su una metà, sweep più intenso sull'altra, dissolvenza sul bordo. Dà un effetto di divisione luminosa.",
+ "passi_ae": [
+  "Duplica il layer '2025' (Ctrl+D), elimina due effetti e isola il layer (solo)",
+  "Rectangle tool: maschera sulla parte superiore",
+  "Mask Feather e Expansion regolati per lasciare circa metà delle lettere",
+  "Deep Glow (o Glow standard) sul layer",
+  "Pre-componi i due layer come 'year'",
+  "Duplicare il testo, tenere solo il contorno bianco; maschera nella parte bassa con feather",
+  "Deep Glow sulla copia illuminata",
+  "Screenshot in opacita 20%; keyframe di opacita; Time Reverse Keyframes per la dissolvenza in uscita",
+  "Motion blur attivo su tutti i layer",
+  "Strumento rettangolo sul testo; tasto F per la sfumatura (Feather) del bordo"
+ ],
+ "keywords": [
+  "testo",
+  "diviso",
+  "metà",
+  "con",
+  "maschera",
+  "sfumata",
+  "meta"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

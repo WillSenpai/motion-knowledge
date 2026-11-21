@@ -1,0 +1,44 @@
+[
+ {
+  "slug": "bounce-expression-position-rotation",
+  "esito": "scritta",
+  "motivo": "Controller (null) con rimbalzo spring su Position e Rotation (-5° → -3,5°) e icone con secondo rimbalzo sfalsato di 2 fotogrammi. L'espressione di bounce non è nel parlato: approssimata con spring(0.4-0.6) / back.out(1.4-1.7).",
+  "casi": ["morbido-lento", "secco-back"],
+  "stime": ["distanza di partenza 520 px", "rimbalzo aggiuntivo icone 140 px", "forme e colori delle icone", "rotazione d'impatto 8° non come keyframe a parte (lo spring oltrepassa il valore finale)", "motion blur e track matte non modellati"]
+ },
+ {
+  "slug": "overlay-jitter-pellicola",
+  "esito": "scritta",
+  "motivo": "Texture di graffi (procedurale o immagine) in Screen + rumore fractalNoise con seed a scatti (time*6) in Screen. Il Turbulent Noise scalato in verticale non è riprodotto (filtro con stessa frequenza nei due assi).",
+  "casi": ["discreto-20", "a-scatti-12fps"],
+  "stime": ["opacità del rumore 20%", "frequenza del rumore 0,35", "graffi procedurali al posto della texture del pacchetto di Bart", "track matte su BG cover, 3D in Z e solido overlay non modellati", "con posterizeFps > 0 i check finali non valgono (il movimento resta sull'ultimo scatto)"]
+ },
+ {
+  "slug": "taglio-camera-su-picco",
+  "esito": "scritta",
+  "motivo": "Due gruppi (cam control duplicato) con taglio netto di un fotogramma sul picco di velocità: camera 1 power3.in, camera 2 expo.out con zoom. Orbita, Z e preset 35 mm richiedono 3D reale e non sono modellati.",
+  "casi": ["taglio-tardi", "spostamento-forte"],
+  "stime": ["distanza 900 px", "zoom camera 2 a 1,15", "taglio al fotogramma 14 (tTaglio 0,482759, tDopo 0,517241: da ricalcolare se cambia la durata)", "colori e barre dimostrative"]
+ },
+ {
+  "slug": "piano-sfondo-3d-atmosfera",
+  "esito": "scritta",
+  "motivo": "Piano di sfondo oversize spostato in Z con prospettiva CSS, scalato, sfocato, al 40% e con wiggle lento; card in primo piano con drop shadow morbida (distanza 0). Motion Tile e piani laterali ruotati non modellati.",
+  "casi": ["atmosfera-forte", "ferma-nitida"],
+  "stime": ["profondità 700 px", "scala 1,6", "sfocatura 14 px", "ombra 60 px al 50%", "Tint reso dal colore del fondo che traspare", "sfondo di default: gradiente con cerchi gialli"]
+ },
+ {
+  "slug": "rotazione-z-livello-3d",
+  "esito": "scritta",
+  "motivo": "Livello 3D (logo con testo) con rotazione Z da 40° (o 360°, -90°) a 0 e avvicinamento in Z con expo.out, più testo leggero sotto. Asse della rotazione a -90 non indicato nel parlato: reso come Z.",
+  "casi": ["giro-completo", "antiorario-90"],
+  "stime": ["profondità di partenza 900 px", "forma e colore del livello", "sottotitolo Arial peso 300", "planet controller e frecce non modellati"]
+ },
+ {
+  "slug": "null-controller-globale",
+  "esito": "scritta",
+  "motivo": "Un gruppo (null) con tre card e un testo si sposta verso l'alto (picco a sinistra), scala fino a 1,4 e ruota con keyframe centrale negativo; lo sfondo resta fuori dal controller.",
+  "casi": ["drift-lieve", "bounce-e-tilt"],
+  "stime": ["spostamento 140 px", "rotazione centrale -3°", "dimensioni e colori delle card", "motion blur (shutter 100 / phase -50) ed espressione esterna non modellati"]
+ }
+]

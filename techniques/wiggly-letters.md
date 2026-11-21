@@ -8,8 +8,8 @@ version: 1.0.0
 source_type: tutorial-reconstruction
 source_reference: "Bart_VFX, «That Text Animation Will Get You Views» (0:00-1:30)"
 source_license: tecnica ricostruita da tutorial; nessun materiale del video incluso
-status_remotion: implemented
-status_hyperframes: implemented
+status_remotion: validated
+status_hyperframes: validated
 requires:
   - easing-curves
 related:
@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["lettere","tremolio","oscillazione","saltellanti","wiggle","wiggly selector","text animator","jumpy","letters","wiggly"]
 tags: [motion-design, after-effects-inspired, kinetic-typography]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Wiggly Letters
 
@@ -133,4 +133,4 @@ Anteprime: [default](../library/techniques/wiggly-letters/previews/default/fogli
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

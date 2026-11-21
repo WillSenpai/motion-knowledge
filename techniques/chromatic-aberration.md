@@ -8,8 +8,8 @@ version: 1.0.0
 source_type: tutorial-reconstruction
 source_reference: "bart-vfx: 12 video (voce di catalogo «aberrazione-cromatica»)"
 source_license: tecnica ricostruita da tutorial; nessun materiale dei video incluso
-status_remotion: implemented
-status_hyperframes: implemented
+status_remotion: validated
+status_hyperframes: validated
 requires:
   - easing-curves
 related: []
@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["aberrazione","blu","canali","cromatica","frange","futuristico","glitch","rgb","rosso","separazione","split","chromatic","aberration"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Chromatic Aberration
 
@@ -133,4 +133,4 @@ Anteprime: [default](../library/techniques/chromatic-aberration/previews/default
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

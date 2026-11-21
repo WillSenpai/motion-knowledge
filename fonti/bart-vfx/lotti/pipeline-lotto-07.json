@@ -1,0 +1,147 @@
+[
+ {
+  "slug": "jitter-turbulent-tremolio",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "jitter-turbulent-tremolio",
+    "ssimMinimo": 0.9995,
+    "foglio": "library/techniques/jitter-turbulent-tremolio/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "jitter-turbulent-tremolio--forte",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/jitter-turbulent-tremolio/previews/forte/foglio.jpg"
+   },
+   {
+    "caso": "jitter-turbulent-tremolio--sottile",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/jitter-turbulent-tremolio/previews/sottile/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "card-3d-entrata-sfasata",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "card-3d-entrata-sfasata",
+    "ssimMinimo": 0.9995,
+    "foglio": "library/techniques/card-3d-entrata-sfasata/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "card-3d-entrata-sfasata--ampio",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/card-3d-entrata-sfasata/previews/ampio/foglio.jpg"
+   },
+   {
+    "caso": "card-3d-entrata-sfasata--stretto",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/card-3d-entrata-sfasata/previews/stretto/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "scatter-3d-casuale",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "scatter-3d-casuale",
+    "ssimMinimo": 0.9976,
+    "foglio": "library/techniques/scatter-3d-casuale/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "scatter-3d-casuale--leggera",
+    "ssimMinimo": 0.9989,
+    "foglio": "library/techniques/scatter-3d-casuale/previews/leggera/foglio.jpg"
+   },
+   {
+    "caso": "scatter-3d-casuale--profonda",
+    "ssimMinimo": 0.9983,
+    "foglio": "library/techniques/scatter-3d-casuale/previews/profonda/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "livelli-ruotati-opposti",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "livelli-ruotati-opposti",
+    "ssimMinimo": 0.9977,
+    "foglio": "library/techniques/livelli-ruotati-opposti/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "livelli-ruotati-opposti--delicato",
+    "ssimMinimo": 0.9976,
+    "foglio": "library/techniques/livelli-ruotati-opposti/previews/delicato/foglio.jpg"
+   },
+   {
+    "caso": "livelli-ruotati-opposti--forte",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/livelli-ruotati-opposti/previews/forte/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "vetro-distorsione-displacement",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "vetro-distorsione-displacement",
+    "ssimMinimo": 0.9946,
+    "foglio": "library/techniques/vetro-distorsione-displacement/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "vetro-distorsione-displacement--forte",
+    "ssimMinimo": 0.9946,
+    "foglio": "library/techniques/vetro-distorsione-displacement/previews/forte/foglio.jpg"
+   },
+   {
+    "caso": "vetro-distorsione-displacement--pillola",
+    "ssimMinimo": 0.9957,
+    "foglio": "library/techniques/vetro-distorsione-displacement/previews/pillola/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "vetro-distorsione-displacement",
+   "vetro-distorsione-displacement--forte"
+  ]
+ },
+ {
+  "slug": "tritone-mappa-colori",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "tritone-mappa-colori",
+    "ssimMinimo": 0.9897,
+    "foglio": "library/techniques/tritone-mappa-colori/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "tritone-mappa-colori--freddo",
+    "ssimMinimo": 0.9937,
+    "foglio": "library/techniques/tritone-mappa-colori/previews/freddo/foglio.jpg"
+   },
+   {
+    "caso": "tritone-mappa-colori--sfumato",
+    "ssimMinimo": 0.9938,
+    "foglio": "library/techniques/tritone-mappa-colori/previews/sfumato/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "tritone-mappa-colori",
+   "tritone-mappa-colori--freddo",
+   "tritone-mappa-colori--sfumato"
+  ]
+ }
+]

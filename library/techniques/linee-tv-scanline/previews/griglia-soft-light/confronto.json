@@ -1,0 +1,33 @@
+{
+  "compId": "linee-tv-scanline--griglia-soft-light",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994589
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.994589
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.995004
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.998161
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999092
+    }
+  ],
+  "creato": "2026-11-20T20:29:08.273Z",
+  "ssimMinimo": 0.994589
+}

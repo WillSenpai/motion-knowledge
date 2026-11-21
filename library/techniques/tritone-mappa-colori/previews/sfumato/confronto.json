@@ -1,0 +1,33 @@
+{
+  "compId": "tritone-mappa-colori--sfumato",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.995217
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.995006
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.994717
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.994411
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.993831
+    }
+  ],
+  "creato": "2026-11-20T20:40:18.278Z",
+  "ssimMinimo": 0.993831
+}

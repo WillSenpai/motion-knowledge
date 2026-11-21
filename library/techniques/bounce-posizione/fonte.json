@@ -1,0 +1,90 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 6 video (voce di catalogo «bounce-posizione»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "bounce-posizione",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 6
+ },
+ "video": [
+  {
+   "id": "BVfJAGPIvG0",
+   "titolo": "How to Animate IPhone Calendar (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BVfJAGPIvG0&t=310s",
+   "minuti": [
+    "5:10",
+    "5:32"
+   ]
+  },
+  {
+   "id": "IsViVfqfEkc",
+   "titolo": "That Text Bubble Animation will Save You Hours  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=IsViVfqfEkc&t=229s",
+   "minuti": [
+    "3:49",
+    "4:14"
+   ]
+  },
+  {
+   "id": "WD1fG3W21Ps",
+   "titolo": "These Minimalistic Animations Take Over Instagram! | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=WD1fG3W21Ps&t=255s",
+   "minuti": [
+    "4:15",
+    "4:59"
+   ]
+  },
+  {
+   "id": "gr-znnBnhpk",
+   "titolo": "How to make iMessage Text Bubble Animation in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gr-znnBnhpk&t=392s",
+   "minuti": [
+    "6:32",
+    "7:13"
+   ]
+  },
+  {
+   "id": "tHhk8QhImQA",
+   "titolo": "3 Editing Tricks to Hook Viewers (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=tHhk8QhImQA&t=287s",
+   "minuti": [
+    "4:47",
+    "5:28"
+   ]
+  },
+  {
+   "id": "gD-ypLsKls4",
+   "titolo": "How to actually make UI Editing Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gD-ypLsKls4&t=533s",
+   "minuti": [
+    "8:53",
+    "10:37"
+   ]
+  }
+ ],
+ "principio": "Un movimento di posizione con pochi keyframe (anche rigido, senza ease) più un'espressione di rimbalzo fa salire o scendere testo, bolle, avatar e icone con oscillazione smorzata; gli elementi possono essere sfalsati di due frame.",
+ "passi_ae": [
+  "Keyframe di posizione e spostamento verso il basso",
+  "Alt+click sullo stopwatch di Position e incolla l'espressione (dal commento del video, non nel digest)",
+  "Comprimi i keyframe per un movimento più intenso",
+  "Keyframe di Position con movimento verso l'alto dal basso, non si applica ease",
+  "Comprimi i keyframe per un movimento più rapido",
+  "Keyframe di Position, avatar spostato in basso",
+  "Alt+click sullo stopwatch e incolla l'espressione dal commento (non nel digest)",
+  "Keyframe di Position: giu e a sinistra",
+  "Alt+click sullo stopwatch e incollare l'espressione di rimbalzo fornita nei commenti del video",
+  "Keyframe di posizione a 3 frame in avanti"
+ ],
+ "keywords": [
+  "rimbalzo",
+  "elastico",
+  "sulla",
+  "posizione",
+  "bounce"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

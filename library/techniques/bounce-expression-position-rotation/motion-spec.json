@@ -1,0 +1,503 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-063",
+ "slug": "bounce-expression-position-rotation",
+ "name": "Rimbalzo via espressione su posizione e rotazione",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Un null controller muove in blocco tre icone: il gruppo arriva dal basso con un rimbalzo smorzato e una piccola rotazione (da -5° a -3,5°) che si assesta, mentre le icone al suo interno hanno un secondo rimbalzo sfalsato di 2 fotogrammi, che rende l'insieme più naturale. Approssima l'espressione di bounce di After Effects applicata a Position e Rotation del controller.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 31,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 520,
+   "label": "Partenza del controller in basso (px)",
+   "min": 0,
+   "max": 1400,
+   "step": 10,
+   "unit": "px"
+  },
+  "distanzaIcone": {
+   "type": "number",
+   "default": 140,
+   "label": "Rimbalzo aggiuntivo delle icone (px)",
+   "min": 0,
+   "max": 600,
+   "step": 10,
+   "unit": "px"
+  },
+  "rotazioneIniziale": {
+   "type": "number",
+   "default": -5,
+   "label": "Rotazione di partenza (gradi)",
+   "min": -90,
+   "max": 90,
+   "step": 0.5,
+   "unit": "deg"
+  },
+  "rotazioneFinale": {
+   "type": "number",
+   "default": -3.5,
+   "label": "Rotazione finale (gradi)",
+   "min": -90,
+   "max": 90,
+   "step": 0.5,
+   "unit": "deg"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "spring(0.5)",
+   "suggested": [
+    "spring(0.5)",
+    "spring(0.4)",
+    "spring(0.6)",
+    "back.out(1.5)",
+    "back.out(1.7)"
+   ],
+   "label": "Rimbalzo (approssima l'espressione di Bart)"
+  },
+  "sfasamento": {
+   "type": "number",
+   "default": 0.0667,
+   "label": "Sfasamento tra icone (frazione della durata; 0,0667 = 2 fotogrammi a durata 31)",
+   "min": 0,
+   "max": 0.2,
+   "step": 0.0033
+  },
+  "coloreIcona1": {
+   "type": "color",
+   "default": "#ff4d6d",
+   "label": "Colore icona 1"
+  },
+  "coloreIcona2": {
+   "type": "color",
+   "default": "#ffb347",
+   "label": "Colore icona 2"
+  },
+  "coloreIcona3": {
+   "type": "color",
+   "default": "#4dc3ff",
+   "label": "Colore icona 3"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "controller",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "70px"
+   }
+  },
+  {
+   "id": "icona1",
+   "type": "shape",
+   "parent": "controller",
+   "style": {
+    "width": "240px",
+    "height": "240px",
+    "borderRadius": "60px",
+    "background": {
+     "param": "coloreIcona1"
+    },
+    "boxShadow": "0 20px 40px rgba(0,0,0,0.4)"
+   }
+  },
+  {
+   "id": "icona2",
+   "type": "shape",
+   "parent": "controller",
+   "style": {
+    "width": "240px",
+    "height": "240px",
+    "borderRadius": "60px",
+    "background": {
+     "param": "coloreIcona2"
+    },
+    "boxShadow": "0 20px 40px rgba(0,0,0,0.4)"
+   }
+  },
+  {
+   "id": "icona3",
+   "type": "shape",
+   "parent": "controller",
+   "style": {
+    "width": "240px",
+    "height": "240px",
+    "borderRadius": "60px",
+    "background": {
+     "param": "coloreIcona3"
+    },
+    "boxShadow": "0 20px 40px rgba(0,0,0,0.4)"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "controller",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "controller",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "controller",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.2,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "icona1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanzaIcone"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 0
+     },
+     "value": [
+      0,
+      {
+       "param": "distanzaIcone"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "icona1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 0
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1.5
+     },
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "icona2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanzaIcone"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": [
+      0,
+      {
+       "param": "distanzaIcone"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "icona2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2.5
+     },
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "icona3",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanzaIcone"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": [
+      0,
+      {
+       "param": "distanzaIcone"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "icona3",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 3.5
+     },
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Controller e icone in basso e invisibili, inclinati di -5°.",
+  "final": "Tre icone ferme al centro, controller inclinato di -3,5°."
+ },
+ "constraints": [
+  "L'espressione di rimbalzo (testo incollato dai commenti del video, non nel parlato) è approssimata da spring(0.4-0.6) o back.out(1.4-1.7): approssimazione dichiarata. Il rimbalzo è più ampio quanto più veloce è l'arrivo, come nell'originale, perché lo spring parte da una distanza maggiore.",
+  "Il controller è un gruppo (null): le icone ereditano posizione e rotazione. Lo sfasamento di 2 fotogrammi (valore di Bart) è una frazione della durata: a durata D vale 2/(D-1).",
+  "Stimati: distanza 520 px, rimbalzo icone 140 px, forme e colori delle icone. La rotazione d'impatto di 8° detta nel video non è un keyframe a parte: lo spring oltrepassa il valore finale da solo.",
+  "Il motion blur sul livello e il track matte sul Folder BG non sono modellati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "controller",
+    "property": "translate",
+    "equals": [
+     0,
+     520
+    ],
+    "when": {
+     "distanza": 520
+    }
+   },
+   {
+    "frame": 0,
+    "element": "controller",
+    "property": "rotate",
+    "equals": -5,
+    "when": {
+     "rotazioneIniziale": -5
+    }
+   },
+   {
+    "frame": "end",
+    "element": "controller",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "controller",
+    "property": "rotate",
+    "equals": -3.5,
+    "when": {
+     "rotazioneFinale": -3.5
+    }
+   },
+   {
+    "frame": "end",
+    "element": "icona3",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "icona3",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

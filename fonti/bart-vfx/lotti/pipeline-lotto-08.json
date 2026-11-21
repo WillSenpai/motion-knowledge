@@ -1,0 +1,151 @@
+[
+ {
+  "slug": "flash-invert-colori",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "flash-invert-colori",
+    "sospetto": "nessun cambiamento tra i fotogrammi (fermo?)",
+    "ssimMinimo": 0.9938,
+    "foglio": "library/techniques/flash-invert-colori/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "flash-invert-colori--cerchio",
+    "sospetto": "nessun cambiamento tra i fotogrammi (fermo?)",
+    "ssimMinimo": 0.9939,
+    "foglio": "library/techniques/flash-invert-colori/previews/cerchio/foglio.jpg"
+   },
+   {
+    "caso": "flash-invert-colori--rettangolo-morbido",
+    "sospetto": "nessun cambiamento tra i fotogrammi (fermo?)",
+    "ssimMinimo": 0.9938,
+    "foglio": "library/techniques/flash-invert-colori/previews/rettangolo-morbido/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "flash-invert-colori",
+   "flash-invert-colori--cerchio",
+   "flash-invert-colori--rettangolo-morbido"
+  ]
+ },
+ {
+  "slug": "grana-rumore-monocromatico",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "grana-rumore-monocromatico",
+    "ssimMinimo": 0.7421,
+    "foglio": "library/techniques/grana-rumore-monocromatico/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "grana-rumore-monocromatico--a-scatti",
+    "ssimMinimo": 0.991,
+    "foglio": "library/techniques/grana-rumore-monocromatico/previews/a-scatti/foglio.jpg"
+   },
+   {
+    "caso": "grana-rumore-monocromatico--pesante",
+    "ssimMinimo": 0.5901,
+    "foglio": "library/techniques/grana-rumore-monocromatico/previews/pesante/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "grana-rumore-monocromatico",
+   "grana-rumore-monocromatico--a-scatti",
+   "grana-rumore-monocromatico--pesante"
+  ]
+ },
+ {
+  "slug": "bounce-posizione",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "bounce-posizione",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/bounce-posizione/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "bounce-posizione--da-sinistra-morbido",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/bounce-posizione/previews/da-sinistra-morbido/foglio.jpg"
+   },
+   {
+    "caso": "bounce-posizione--dall-alto-back",
+    "ssimMinimo": 0.9997,
+    "foglio": "library/techniques/bounce-posizione/previews/dall-alto-back/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "bounce-posizione-rotazione",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "bounce-posizione-rotazione",
+    "ssimMinimo": 0.9997,
+    "foglio": "library/techniques/bounce-posizione-rotazione/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "bounce-posizione-rotazione--morbido",
+    "ssimMinimo": 0.9989,
+    "foglio": "library/techniques/bounce-posizione-rotazione/previews/morbido/foglio.jpg"
+   },
+   {
+    "caso": "bounce-posizione-rotazione--rapido-back",
+    "ssimMinimo": 0.9997,
+    "foglio": "library/techniques/bounce-posizione-rotazione/previews/rapido-back/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "feathered-mask-vignette",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "feathered-mask-vignette",
+    "ssimMinimo": 0.9974,
+    "foglio": "library/techniques/feathered-mask-vignette/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "feathered-mask-vignette--feather-largo",
+    "ssimMinimo": 0.9977,
+    "foglio": "library/techniques/feathered-mask-vignette/previews/feather-largo/foglio.jpg"
+   },
+   {
+    "caso": "feathered-mask-vignette--feather-stretto",
+    "ssimMinimo": 0.9974,
+    "foglio": "library/techniques/feathered-mask-vignette/previews/feather-stretto/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "testo-diviso-meta-maschera",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "testo-diviso-meta-maschera",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/testo-diviso-meta-maschera/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "testo-diviso-meta-maschera--glow-sotto",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/testo-diviso-meta-maschera/previews/glow-sotto/foglio.jpg"
+   },
+   {
+    "caso": "testo-diviso-meta-maschera--taglio-alto",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/testo-diviso-meta-maschera/previews/taglio-alto/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

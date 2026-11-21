@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["drop","shadow","morbida","separazione"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Drop Shadow Morbida
 
@@ -137,4 +137,4 @@ Anteprime: [default](../library/techniques/drop-shadow-morbida/previews/default/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

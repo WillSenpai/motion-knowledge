@@ -8,8 +8,8 @@ version: 1.0.0
 source_type: original
 source_reference: "Originale: reveal a tendina con cambio di colore, comune nelle transizioni UI (da collegare ai video nel catalogo)."
 source_license: tecnica ricostruita; nessun materiale della fonte incluso
-status_remotion: implemented
-status_hyperframes: implemented
+status_remotion: validated
+status_hyperframes: validated
 requires:
   - easing-curves
   - masking
@@ -22,7 +22,7 @@ replaced_by: []
 keywords: ["tendina","wipe","reveal","rivelazione","colore","maschera","pannello","transizione","clip","color"]
 tags: [motion-design, after-effects-inspired, transition]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Wipe Color Reveal
 
@@ -128,4 +128,4 @@ Anteprime: [dal-basso](../library/techniques/wipe-color-reveal/previews/dal-bass
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

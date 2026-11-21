@@ -1,0 +1,389 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-067",
+ "slug": "rotazione-z-livello-3d",
+ "name": "Rotazione Z di un livello 3D con ease",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Un livello 3D (logo con testo) ruota sull'asse Z fino a 40° (o a un giro completo) mentre si avvicina alla camera dalla profondità, con una curva a picco a sinistra: ingresso netto e frenata lunga. Sotto il logo un testo leggero compare con una piccola rotazione.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LOGO",
+   "label": "Testo del livello 3D"
+  },
+  "sottotitolo": {
+   "type": "string",
+   "default": "rotazione z",
+   "label": "Testo leggero sotto il livello"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 40,
+   "label": "Rotazione Z di partenza (gradi; 360 = un giro, negativo = antiorario)",
+   "min": -720,
+   "max": 720,
+   "step": 1,
+   "unit": "deg"
+  },
+  "profondita": {
+   "type": "number",
+   "default": 900,
+   "label": "Partenza lontano dalla camera (Z, px)",
+   "min": 0,
+   "max": 3000,
+   "step": 10,
+   "unit": "px"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1400,
+   "label": "Prospettiva (px)",
+   "min": 200,
+   "max": 6000,
+   "step": 50,
+   "unit": "px"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out",
+    "power2.inOut"
+   ],
+   "label": "Easing (picco a sinistra)"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 620,
+   "label": "Larghezza del livello (px)",
+   "min": 80,
+   "max": 1080,
+   "step": 1,
+   "unit": "px"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 620,
+   "label": "Altezza del livello (px)",
+   "min": 80,
+   "max": 1920,
+   "step": 1,
+   "unit": "px"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 120,
+   "label": "Raggio degli angoli (px)",
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "px"
+  },
+  "coloreLivello": {
+   "type": "color",
+   "default": "#ff4d6d",
+   "label": "Colore del livello"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 150,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "coloreSottotitolo": {
+   "type": "color",
+   "default": "#cfc8bc",
+   "label": "Colore del sottotitolo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "130px"
+   }
+  },
+  {
+   "id": "livello",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreLivello"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "boxShadow": "0 30px 60px rgba(0,0,0,0.45)"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "livello",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "sottotitolo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "sottotitolo"
+   },
+   "style": {
+    "fontFamily": "Arial",
+    "fontWeight": 300,
+    "fontSize": "64px",
+    "color": {
+     "param": "coloreSottotitolo"
+    },
+    "letterSpacing": "0.2em"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "livello",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazione"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "livello",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "livello",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.25,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "sottotitolo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.4,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "sottotitolo",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      40
+     ]
+    },
+    {
+     "t": 0.4,
+     "value": [
+      0,
+      40
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": "expo.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Livello lontano, ruotato di 40° e invisibile.",
+  "final": "Livello dritto (rotazione 0) in Z = 0, sottotitolo visibile."
+ },
+ "constraints": [
+  "Rotazione sull'asse Z (in piano) con ordine di trasformazione identico nei due motori; la profondità dà l'effetto di avvicinamento alla camera (prospettiva CSS sul frame, non una camera 3D).",
+  "Valori di Bart: rotazione Z di 40° nell'ingresso del logo, anche 180° e -90° (asse non indicato nel parlato) e il giro completo (360 come test); qui il default è 40°. Easy Ease con picco a sinistra nel Graph Editor reso con expo.out.",
+  "Il livello parte da una profondità di 900 px e da 0 di opacità (stima); il testo leggero è Arial peso 300 (nel tutorial un font light a dimensione ridotta). Le frecce, il planet controller e le rotazioni di riquadri non sono modellati: si ottengono cambiando forma e colore del livello.",
+  "Non c'è sfasamento di Position e Rotation: partono insieme con la stessa curva."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "livello",
+    "property": "rotate",
+    "equals": 40,
+    "when": {
+     "rotazione": 40
+    }
+   },
+   {
+    "frame": 0,
+    "element": "livello",
+    "property": "translateZ",
+    "equals": -900,
+    "when": {
+     "profondita": 900
+    }
+   },
+   {
+    "frame": 0,
+    "element": "livello",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "livello",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "livello",
+    "property": "translateZ",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "sottotitolo",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 6 video (voce di catalogo «track-matte-shape-reveal»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "track-matte-shape-reveal",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 6
+ },
+ "video": [
+  {
+   "id": "-vOouetMTno",
+   "titolo": "How to make Viral SAAS Editing Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-vOouetMTno&t=163s",
+   "minuti": [
+    "2:43",
+    "3:51"
+   ]
+  },
+  {
+   "id": "JgQrFKR6LGk",
+   "titolo": "Every Editor Uses that Bounce Effect - You Should Too (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=JgQrFKR6LGk&t=89s",
+   "minuti": [
+    "1:29",
+    "3:39"
+   ]
+  },
+  {
+   "id": "OGGCp4Q6S6Q",
+   "titolo": "I made a FAKE APPLE AD for Severance and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=OGGCp4Q6S6Q&t=89s",
+   "minuti": [
+    "1:29",
+    "1:51"
+   ]
+  },
+  {
+   "id": "e8PBPn6G73w",
+   "titolo": "How to actually make Apple UI Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=e8PBPn6G73w&t=309s",
+   "minuti": [
+    "5:09",
+    "6:50"
+   ]
+  },
+  {
+   "id": "gCE4T6ebYy8",
+   "titolo": "I made NETFLIX AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gCE4T6ebYy8&t=263s",
+   "minuti": [
+    "4:23",
+    "6:05"
+   ]
+  },
+  {
+   "id": "tT2KzNIVyhk",
+   "titolo": "I Accidentally Created a SICK 3D Edit (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=tT2KzNIVyhk&t=84s",
+   "minuti": [
+    "1:24",
+    "1:49"
+   ]
+  }
+ ],
+ "principio": "Un rettangolo arrotondato o cover fa da track matte (anche invertito) per logo, banner o immagini: il contenuto si vede solo nella sagoma, che si apre con Size o scala orizzontale da zero.",
+ "passi_ae": [
+  "Round rectangle tool con constraint proportions disattivato, dimensioni 705 e 920",
+  "Il livello BG usa la cornice come track matte, così lo sfondo è visibile solo dentro la forma",
+  "Ridurre il roundness degli angoli per avvicinarsi allo stile Stripe",
+  "Duplicare la cornice in stroke: fill disattivato, stroke grigio chiaro, stroke width 1",
+  "Modes: track matte del logo impostato sul layer 'logo BG', riabilitare il layer",
+  "Keyframe di posizione del logo e dimensione X del rettangolo impostata a 50 all'inizio",
+  "Nel secondo movimento espandere X del rettangolo e spostare il logo nell'angolo sinistro",
+  "Creare un rettangolo di copertura (Cover) senza stroke e con fill.",
+  "Nel livello del logo, impostare il Track Matte su Cover.",
+  "Invertire il matte e spostare la copertura per rivelare il logo."
+ ],
+ "keywords": [
+  "rivelazione",
+  "con",
+  "track",
+  "matte",
+  "forma",
+  "shape",
+  "reveal"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

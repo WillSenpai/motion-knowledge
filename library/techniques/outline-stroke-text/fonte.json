@@ -1,0 +1,82 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «outline-stroke-text»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "outline-stroke-text",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "5BUKcZuUNP4",
+   "titolo": "This Transition Makes Your Edits 10x Better | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=5BUKcZuUNP4&t=687s",
+   "minuti": [
+    "11:27",
+    "12:48"
+   ]
+  },
+  {
+   "id": "Oc9OO2oStQQ",
+   "titolo": "This Editing Niche is Underrated | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Oc9OO2oStQQ&t=1262s",
+   "minuti": [
+    "21:02",
+    "22:08"
+   ]
+  },
+  {
+   "id": "SjHOJHyC4QM",
+   "titolo": "Use These 3 Text Effects to Grab Attention! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=SjHOJHyC4QM&t=0s",
+   "minuti": [
+    "0:00",
+    "0:28"
+   ]
+  },
+  {
+   "id": "Wad0DnIHg3s",
+   "titolo": "Simple Techniques I Use to Make Fire Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Wad0DnIHg3s&t=198s",
+   "minuti": [
+    "3:18",
+    "3:40"
+   ]
+  },
+  {
+   "id": "_X2sGlpk7a4",
+   "titolo": "Creating From Scratch by BartVFX (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_X2sGlpk7a4&t=27s",
+   "minuti": [
+    "0:27",
+    "0:56"
+   ]
+  }
+ ],
+ "principio": "Il riempimento viene sostituito dallo stroke (testo solo contorno, a volte con opacità ridotta e scala maggiore); sotto può stare una copia piena che compare quando lo stroke arriva al centro, o un alone sfocato in basso.",
+ "passi_ae": [
+  "White BG sotto il terzo soggetto, trim al suo livello",
+  "Type tool, fill disattivato e stroke attivato con colore dal codice",
+  "Keyframe di position con picco ripido a sinistra",
+  "Duplicare il testo, cambiarlo in un secondo cognome e spostarlo da sinistra (X verso sinistra) con keyframe; ridurre lo stroke",
+  "Ctrl+D sul layer testo '3 pointer'; sul layer inferiore attivare Stroke col colore del fill e disattivare il Fill; scalare un po'",
+  "Keyframe di posizione dello stroke spostato di 3 frame verso destra; movimento da destra a sinistra",
+  "Fill riattivato quando lo stroke arriva al centro, con trim; sfasamento di un frame",
+  "Deep Glow applicato quando il fill si attiva",
+  "Ctrl+T, scrivere 'stroke', ricentrare, ingrandire",
+  "sostituire Fill con Stroke"
+ ],
+ "keywords": [
+  "testo",
+  "solo",
+  "contorno",
+  "outline",
+  "stroke",
+  "text"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

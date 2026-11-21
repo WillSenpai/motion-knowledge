@@ -1,0 +1,252 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-078",
+ "slug": "circle-mask-expand-reveal",
+ "name": "Rivelazione con maschera circolare",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Un cerchio mascherato si espande dal centro verso i bordi e rivela il contenuto (Mask Expansion o Mask Path di After Effects) con curva a picco a sinistra. Il cerchio finale supera la diagonale del quadro.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "REVEAL",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "raggioFinale": {
+   "type": "number",
+   "default": 75,
+   "label": "Raggio finale del cerchio (% del riferimento: 75 copre gli angoli)",
+   "min": 10,
+   "max": 150,
+   "step": 1
+  },
+  "centroX": {
+   "type": "number",
+   "default": 50,
+   "label": "Centro X (%)",
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  "centroY": {
+   "type": "number",
+   "default": 50,
+   "label": "Centro Y (%)",
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ]
+  },
+  "colore1": {
+   "type": "color",
+   "default": "#ff3b30",
+   "label": "Contenuto: colore 1"
+  },
+  "colore2": {
+   "type": "color",
+   "default": "#ffcc00",
+   "label": "Contenuto: colore 2"
+  },
+  "color": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "contenuto",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "fondo",
+   "type": "shape",
+   "parent": "contenuto",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1920px",
+    "backgroundImage": {
+     "template": "linear-gradient(160deg, {colore1} 0%, {colore2} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "contenuto",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "angolo",
+   "type": "text",
+   "parent": "contenuto",
+   "text": "●",
+   "style": {
+    "position": "absolute",
+    "left": "60px",
+    "top": "60px",
+    "fontSize": "120px",
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "contenuto",
+   "property": "clipCircle",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "centroX"
+      },
+      {
+       "param": "centroY"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "centroX"
+      },
+      {
+       "param": "centroY"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Solo lo sfondo: il cerchio ha raggio 0.",
+  "final": "Contenuto interamente visibile."
+ },
+ "constraints": [
+  "clip-path: circle(r% at x% y%): il raggio è in % del riferimento sqrt((w²+h²)/2) ≈ 1553 px, quindi circa 71% copre l'angolo dal centro: il default 75 lascia margine.",
+  "La variante invertita (cerchio che si apre dentro una copertura) non è modellata a parte.",
+  "Il motion blur citato non è modellato. I punti Bézier (parte superiore della tazza) non sono modellati: la forma è sempre un cerchio.",
+  "Il centro è parametrico: nel lotto è il centro del quadro o un punto più in basso."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "contenuto",
+    "property": "clipCircle",
+    "equals": [
+     0,
+     50,
+     50
+    ],
+    "when": {
+     "centroX": 50,
+     "centroY": 50
+    }
+   },
+   {
+    "frame": "end",
+    "element": "contenuto",
+    "property": "clipCircle",
+    "equals": [
+     75,
+     50,
+     50
+    ],
+    "when": {
+     "raggioFinale": 75,
+     "centroX": 50,
+     "centroY": 50
+    }
+   }
+  ]
+ }
+}

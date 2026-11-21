@@ -8,8 +8,8 @@ version: 1.0.1
 source_type: tutorial-reconstruction
 source_reference: "bart-vfx: 16 video (voce di catalogo «sfocatura-bordi-maschera»)"
 source_license: tecnica ricostruita da tutorial; nessun materiale dei video incluso
-status_remotion: implemented
-status_hyperframes: implemented
+status_remotion: validated
+status_hyperframes: validated
 requires:
   - easing-curves
   - masking
@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["adjustment","bordi","centro","con","dei","ellittica","invertita","maschera","nitido","regolazione","sfocatura","vignetta","edge","blur","mask"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Edge Blur Mask
 
@@ -143,4 +143,4 @@ Anteprime: [default](../library/techniques/edge-blur-mask/previews/default/fogli
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.1 | 2026-11-20 | Prima versione |
+| 1.0.1 | 2026-11-21 | Prima versione |

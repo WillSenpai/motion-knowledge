@@ -1,0 +1,33 @@
+{
+  "compId": "turbulent-forme-liquide--onda-forte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998405
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.99838
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.998334
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.998238
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.998133
+    }
+  ],
+  "creato": "2026-11-20T23:43:13.192Z",
+  "ssimMinimo": 0.998133
+}

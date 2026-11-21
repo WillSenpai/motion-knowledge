@@ -1,0 +1,33 @@
+{
+  "compId": "circle-mask-expand-reveal--centro-basso",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.996213
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.995188
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.99503
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.99503
+    }
+  ],
+  "creato": "2026-11-20T23:47:16.328Z",
+  "ssimMinimo": 0.99503
+}

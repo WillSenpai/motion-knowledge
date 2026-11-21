@@ -1,0 +1,33 @@
+{
+  "compId": "rotazione-z-livello-3d--antiorario-90",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999824
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999767
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999741
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.997955
+    }
+  ],
+  "creato": "2026-11-21T00:08:47.618Z",
+  "ssimMinimo": 0.997955
+}

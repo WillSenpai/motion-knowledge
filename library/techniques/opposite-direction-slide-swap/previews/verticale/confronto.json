@@ -1,0 +1,33 @@
+{
+  "compId": "opposite-direction-slide-swap--verticale",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999257
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.998652
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999243
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.998673
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.999161
+    }
+  ],
+  "creato": "2026-11-20T20:28:07.809Z",
+  "ssimMinimo": 0.998652
+}

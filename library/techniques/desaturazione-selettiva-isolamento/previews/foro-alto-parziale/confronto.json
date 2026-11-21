@@ -1,0 +1,33 @@
+{
+  "compId": "desaturazione-selettiva-isolamento--foro-alto-parziale",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994711
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.99431
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.994031
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.993487
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.993886
+    }
+  ],
+  "creato": "2026-11-21T00:09:33.762Z",
+  "ssimMinimo": 0.993487
+}

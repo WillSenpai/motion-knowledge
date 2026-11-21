@@ -1,0 +1,511 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-065",
+ "slug": "taglio-camera-su-picco",
+ "name": "Taglio di camera sul picco di velocità",
+ "category": "camera",
+ "version": "1.0.0",
+ "description": "La prima camera sale e termina a velocità massima; al fotogramma del taglio una seconda inquadratura (il cam control duplicato) riprende da quel punto con la stessa direzione e la stessa velocità, frenando con una curva a picco e un leggero zoom. Il taglio netto cade sul picco, quindi si nasconde nel movimento.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "testoA": {
+   "type": "string",
+   "default": "CAM 1",
+   "label": "Testo dell'inquadratura 1"
+  },
+  "testoB": {
+   "type": "string",
+   "default": "CAM 2",
+   "label": "Testo dell'inquadratura 2"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "tTaglio": {
+   "type": "number",
+   "default": 0.482759,
+   "label": "Ultimo istante della camera 1 (frazione della durata: fotogramma / (durata - 1); 0,482759 = fotogramma 14 a durata 30)",
+   "min": 0.05,
+   "max": 0.95,
+   "step": 0.000001
+  },
+  "tDopo": {
+   "type": "number",
+   "default": 0.517241,
+   "label": "Primo istante della camera 2 (frazione: un fotogramma dopo il taglio; 0,517241 = fotogramma 15)",
+   "min": 0.05,
+   "max": 0.99,
+   "step": 0.000001
+  },
+  "distanza": {
+   "type": "number",
+   "default": 900,
+   "label": "Spostamento di ciascuna camera (px)",
+   "min": 100,
+   "max": 3000,
+   "step": 10,
+   "unit": "px"
+  },
+  "zoomB": {
+   "type": "number",
+   "default": 1.15,
+   "label": "Zoom di partenza della camera 2",
+   "min": 1,
+   "max": 2,
+   "step": 0.01
+  },
+  "easingIn": {
+   "type": "easing",
+   "default": "power3.in",
+   "suggested": [
+    "power3.in",
+    "power4.in",
+    "expo.in"
+   ],
+   "label": "Easing della camera 1 (arriva al picco di velocità)"
+  },
+  "easingOut": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing della camera 2 (frena dal picco)"
+  },
+  "coloreA1": {
+   "type": "color",
+   "default": "#2b5fd9",
+   "label": "Camera 1: colore in alto"
+  },
+  "coloreA2": {
+   "type": "color",
+   "default": "#0e1a4a",
+   "label": "Camera 1: colore in basso"
+  },
+  "coloreB1": {
+   "type": "color",
+   "default": "#e8553d",
+   "label": "Camera 2: colore in alto"
+  },
+  "coloreB2": {
+   "type": "color",
+   "default": "#3d0f26",
+   "label": "Camera 2: colore in basso"
+  },
+  "coloreBarra": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore delle barre (riferimento del movimento)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "camera1",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "camera1Sfondo",
+   "type": "shape",
+   "parent": "camera1",
+   "style": {
+    "position": "absolute",
+    "left": "-200px",
+    "top": "-1500px",
+    "width": "1480px",
+    "height": "4920px",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreA1} 0%, {coloreA2} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "camera1Barra",
+   "type": "shape",
+   "parent": "camera1",
+   "style": {
+    "position": "absolute",
+    "left": "120px",
+    "top": "1450px",
+    "width": "840px",
+    "height": "110px",
+    "borderRadius": "55px",
+    "background": {
+     "param": "coloreBarra"
+    },
+    "opacity": 0.9
+   }
+  },
+  {
+   "id": "camera1Testo",
+   "type": "text",
+   "parent": "camera1",
+   "text": {
+    "param": "testoA"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "camera2",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "camera2Sfondo",
+   "type": "shape",
+   "parent": "camera2",
+   "style": {
+    "position": "absolute",
+    "left": "-200px",
+    "top": "-1500px",
+    "width": "1480px",
+    "height": "4920px",
+    "backgroundImage": {
+     "template": "linear-gradient(135deg, {coloreB1} 0%, {coloreB2} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "camera2Barra",
+   "type": "shape",
+   "parent": "camera2",
+   "style": {
+    "position": "absolute",
+    "left": "120px",
+    "top": "360px",
+    "width": "840px",
+    "height": "110px",
+    "borderRadius": "55px",
+    "background": {
+     "param": "coloreBarra"
+    },
+    "opacity": 0.9
+   }
+  },
+  {
+   "id": "camera2Testo",
+   "type": "text",
+   "parent": "camera2",
+   "text": {
+    "param": "testoB"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "camera1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "tTaglio"
+     },
+     "value": [
+      0,
+      {
+       "param": "distanza",
+       "scale": -1
+      }
+     ],
+     "easing": {
+      "param": "easingIn"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "distanza",
+       "scale": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "camera1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "tTaglio"
+     },
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "tDopo"
+     },
+     "value": 0,
+     "easing": "none"
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "camera2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "tTaglio"
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "tDopo"
+     },
+     "value": 1,
+     "easing": "none"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "camera2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "tTaglio"
+     },
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easingOut"
+     }
+    }
+   ]
+  },
+  {
+   "element": "camera2",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "zoomB"
+     }
+    },
+    {
+     "t": {
+      "param": "tTaglio"
+     },
+     "value": {
+      "param": "zoomB"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easingOut"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Camera 1 ferma e visibile.",
+  "final": "Camera 2 ferma al centro, zoom 1."
+ },
+ "constraints": [
+  "Il taglio è netto: camera 1 resta visibile fino a «tTaglio» incluso e da «tDopo» c'è solo la camera 2 (opacità a gradino di un fotogramma, easing none).",
+  "I tempi dei keyframe sono frazioni della durata: fotogramma × 0,034483 = 1/(durata-1) per durata 30. Con un'altra durata la spec va ricalibrata (scala del tempo) oppure si lasciano durata 30 e si sposta il taglio.",
+  "La camera 1 arriva al taglio con power3.in (velocità massima proprio sul taglio); la camera 2 riparte nella stessa direzione con expo.out (picco a sinistra) e un leggero zoom out. Orbita, Z e posizione «dietro la spalla del personaggio» della camera 2 richiedono 3D reale e non sono modellati; il preset 35 mm non ha effetto in 2D.",
+  "Stimati: distanza 900 px, zoom 1,15, taglio al fotogramma 14, colori e barre (servono a far vedere il movimento). Il cam control duplicato è reso con due gruppi (null) con contenuti diversi per mostrare il taglio.",
+  "Gli sfondi sono più grandi del quadro (1480 × 4920 px) così nessuna camera scopre il fondo spostandosi di 900-1400 px, e hanno zIndex -1 per non coprire barre e testo (position:absolute copre i fratelli non posizionati). Con «distanza» oltre 1500 px alzare anche l'altezza degli sfondi."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "camera1",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "camera2",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 14,
+    "element": "camera1",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "tTaglio": 0.482759
+    }
+   },
+   {
+    "frame": 15,
+    "element": "camera1",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "tDopo": 0.517241
+    }
+   },
+   {
+    "frame": 15,
+    "element": "camera2",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "tDopo": 0.517241
+    }
+   },
+   {
+    "frame": 14,
+    "element": "camera1",
+    "property": "translate",
+    "equals": [
+     0,
+     -900
+    ],
+    "when": {
+     "tTaglio": 0.482759,
+     "distanza": 900
+    }
+   },
+   {
+    "frame": "end",
+    "element": "camera2",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "camera2",
+    "property": "scale",
+    "equals": 1
+   }
+  ]
+ }
+}

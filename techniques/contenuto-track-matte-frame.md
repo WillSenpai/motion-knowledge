@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["contenuto","mascherato","frame","track","matte"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Contenuto Track Matte Frame
 
@@ -151,4 +151,4 @@ Anteprime: [cerchio](../library/techniques/contenuto-track-matte-frame/previews/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

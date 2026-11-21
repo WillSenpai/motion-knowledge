@@ -1,0 +1,33 @@
+{
+  "compId": "rough-edges-mano--bordo-forte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.996825
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.996825
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.996434
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.996521
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.996689
+    }
+  ],
+  "creato": "2026-11-21T00:04:11.182Z",
+  "ssimMinimo": 0.996434
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "scatter-3d-casuale--profonda",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999437
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999131
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999098
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.998262
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.999106
+    }
+  ],
+  "creato": "2026-11-20T20:35:31.508Z",
+  "ssimMinimo": 0.998262
+}

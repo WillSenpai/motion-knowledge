@@ -1,0 +1,89 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 7 video (voce di catalogo «ombra-interna»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "ombra-interna",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 7
+ },
+ "video": [
+  {
+   "id": "BDXRuLqf1dk",
+   "titolo": "Make Animated PC Menu (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BDXRuLqf1dk&t=0s",
+   "minuti": [
+    "0:00",
+    "0:59"
+   ]
+  },
+  {
+   "id": "OpCXGcGm9Ww",
+   "titolo": "Turn Anything Into Eye-Catching Asset (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=OpCXGcGm9Ww&t=136s",
+   "minuti": [
+    "2:16",
+    "2:16"
+   ]
+  },
+  {
+   "id": "ZdTzeKZKWKI",
+   "titolo": "Complex 3D Edit Made Easy (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ZdTzeKZKWKI&t=320s",
+   "minuti": [
+    "5:20",
+    "5:41"
+   ]
+  },
+  {
+   "id": "ZnvVvjPYshs",
+   "titolo": "Draw Attention with that Text Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ZnvVvjPYshs&t=107s",
+   "minuti": [
+    "1:47",
+    "1:47"
+   ]
+  },
+  {
+   "id": "ghKIjJfIGyo",
+   "titolo": "Steal My Editing Workflow (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ghKIjJfIGyo&t=688s",
+   "minuti": [
+    "11:28",
+    "11:48"
+   ]
+  },
+  {
+   "id": "hrMDzK2v2bA",
+   "titolo": "This animation is not for beginners (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hrMDzK2v2bA&t=954s",
+   "minuti": [
+    "15:54",
+    "16:14"
+   ]
+  }
+ ],
+ "principio": "Layer style Inner Shadow con distanza 0 e size aumentata crea una vignetta interna o un bordo in ombra, rendendo la forma incavata. Con la distanza si sceglie il lato; l'opacità keyframata la fa comparire e sparire.",
+ "passi_ae": [
+  "Tasto destro sul livello > Layer Styles > Inner Shadow",
+  "Per effetto vignetta: Distance = 0, poi aumentare Size",
+  "Per ombra solo da sinistra: Distance = 2.5",
+  "Aggiungere un secondo colore, ad esempio grigio",
+  "Layer Styles > Inner Shadow sullo screenshot",
+  "Distance 0, Size aumentata",
+  "Layer Styles > Inner Shadow sul solido: Opacity 100 percento, distanza ridotta, dimensione aumentata",
+  "Clic destro sul layer 'line' > Layer Styles > Inner Shadow",
+  "Distance a 0, Size aumentata",
+  "Effetto Inner Shadow applicato ai blocchi"
+ ],
+ "keywords": [
+  "ombra",
+  "interna",
+  "vignetta",
+  "forma"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

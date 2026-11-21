@@ -8,8 +8,8 @@ version: 1.0.0
 source_type: original
 source_reference: "Originale: gesto 3D di base delle animazioni UI in stile Apple, tema ricorrente del canale Bart_VFX (da collegare ai video nel catalogo)."
 source_license: tecnica ricostruita; nessun materiale della fonte incluso
-status_remotion: implemented
-status_hyperframes: implemented
+status_remotion: validated
+status_hyperframes: validated
 requires:
   - easing-curves
 related:
@@ -22,7 +22,7 @@ replaced_by: []
 keywords: ["carta","card","3d","rotazione","prospettiva","flip","ui","apple","ombra","shadow","profondità"]
 tags: [motion-design, after-effects-inspired, ui-animation]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Card Flip 3D
 
@@ -136,4 +136,4 @@ Anteprime: [default](../library/techniques/card-flip-3d/previews/default/foglio.
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

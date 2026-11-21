@@ -1,0 +1,82 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «text-gradient-fill»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "text-gradient-fill",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "-vOouetMTno",
+   "titolo": "How to make Viral SAAS Editing Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-vOouetMTno&t=654s",
+   "minuti": [
+    "10:54",
+    "12:01"
+   ]
+  },
+  {
+   "id": "ERzbAhSttC4",
+   "titolo": "This animation opens Iman Gadzhi�s most popular video (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ERzbAhSttC4&t=532s",
+   "minuti": [
+    "8:52",
+    "9:13"
+   ]
+  },
+  {
+   "id": "SjHOJHyC4QM",
+   "titolo": "Use These 3 Text Effects to Grab Attention! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=SjHOJHyC4QM&t=58s",
+   "minuti": [
+    "0:58",
+    "1:22"
+   ]
+  },
+  {
+   "id": "ZUD77on2az0",
+   "titolo": "Use These 3 Text Effects for Your Videos (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ZUD77on2az0&t=0s",
+   "minuti": [
+    "0:00",
+    "0:59"
+   ]
+  },
+  {
+   "id": "ebimcRpbSQg",
+   "titolo": "Minimalistic Animation: Less, but Better (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ebimcRpbSQg&t=89s",
+   "minuti": [
+    "1:29",
+    "1:53"
+   ]
+  }
+ ],
+ "principio": "Un gradiente (Gradient Overlay a -90 gradi, opacità 30%, o Gradient Ramp e 4-Color Gradient) colora il testo con effetto metallico o morbido; il blend with original può animarsi verso il 100%.",
+ "passi_ae": [
+  "Applicare l'effetto Gradient Ramp al testo del numero",
+  "Impostare il colore iniziale e quello finale del ramp, poi spostare i punti: il colore finale all'inizio del testo e quello iniziale alla fine",
+  "Keyframe su Blend with Original, da 0% a 100% sul secondo keyframe",
+  "Applicare il preset Flow \"mid graph\" a tutti i keyframe",
+  "Layer Styles, Gradient Overlay sul testo",
+  "Opacità 30",
+  "Angolo -90",
+  "Ctrl+T, scrivere 'gradient', sostituire Fill",
+  "clic destro > Layer Styles > Gradient Overlay",
+  "Opacity 30%, Angle -90 gradi"
+ ],
+ "keywords": [
+  "gradiente",
+  "sul",
+  "testo",
+  "text",
+  "gradient",
+  "fill"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

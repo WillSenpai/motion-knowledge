@@ -1,0 +1,232 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-079",
+ "slug": "background-color-flip",
+ "name": "Cambio istantaneo del colore di sfondo",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Lo sfondo cambia colore in un istante (circa 2 fotogrammi) sul momento giusto, come un solido chiaro che compare sopra uno scuro, un Invert con Blend with Original a 100 o un keyframe sul fill. Il testo cambia colore insieme per restare leggibile.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "FLIP",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "tCambio": {
+   "type": "number",
+   "default": 0.5,
+   "label": "Istante del cambio (0-0,85)",
+   "min": 0.05,
+   "max": 0.85,
+   "step": 0.05
+  },
+  "colore1": {
+   "type": "color",
+   "default": "#d8231f",
+   "label": "Sfondo prima del cambio (rosso)"
+  },
+  "colore2": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Sfondo dopo il cambio"
+  },
+  "coloreTesto1": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Testo prima del cambio"
+  },
+  "coloreTesto2": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Testo dopo il cambio"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 260,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Colore del quadro"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fondo",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1920px",
+    "background": {
+     "param": "colore1"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreTesto1"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fondo",
+   "property": "background",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "colore1"
+     }
+    },
+    {
+     "t": {
+      "param": "tCambio"
+     },
+     "value": {
+      "param": "colore1"
+     }
+    },
+    {
+     "t": {
+      "param": "tCambio",
+      "scale": 1.15
+     },
+     "value": {
+      "param": "colore2"
+     },
+     "easing": "power3.out"
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "color",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "coloreTesto1"
+     }
+    },
+    {
+     "t": {
+      "param": "tCambio"
+     },
+     "value": {
+      "param": "coloreTesto1"
+     }
+    },
+    {
+     "t": {
+      "param": "tCambio",
+      "scale": 1.15
+     },
+     "value": {
+      "param": "coloreTesto2"
+     },
+     "easing": "power3.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Sfondo del primo colore.",
+  "final": "Sfondo del secondo colore."
+ },
+ "constraints": [
+  "Il cambio dura circa 2 fotogrammi a 30 fotogrammi (t finale = tCambio × 1,15): con durate molto lunghe diventa più lento, quindi tenere la durata corta.",
+  "Modella la variante «keyframe di colore»: le varianti Invert, opacità con cerchio e solido trimmato producono lo stesso stato finale.",
+  "Rosso è l'unico colore citato dal lotto; il resto è stimato."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "fondo",
+    "property": "background",
+    "equals": "#d8231f",
+    "when": {
+     "colore1": "#d8231f"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "fondo",
+    "property": "background",
+    "equals": "#ffffff",
+    "when": {
+     "colore2": "#ffffff"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "color",
+    "equals": "#0b0909",
+    "when": {
+     "coloreTesto2": "#0b0909"
+    }
+   }
+  ]
+ }
+}

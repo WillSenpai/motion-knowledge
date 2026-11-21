@@ -1,0 +1,147 @@
+[
+ {
+  "slug": "ombra-proiettata-duplicato",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "ombra-proiettata-duplicato",
+    "ssimMinimo": 0.9983,
+    "foglio": "library/techniques/ombra-proiettata-duplicato/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "ombra-proiettata-duplicato--lunga-sfumata",
+    "ssimMinimo": 0.9987,
+    "foglio": "library/techniques/ombra-proiettata-duplicato/previews/lunga-sfumata/foglio.jpg"
+   },
+   {
+    "caso": "ombra-proiettata-duplicato--netta-sottile",
+    "ssimMinimo": 0.998,
+    "foglio": "library/techniques/ombra-proiettata-duplicato/previews/netta-sottile/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "ombra-interna",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "ombra-interna",
+    "ssimMinimo": 0.9985,
+    "foglio": "library/techniques/ombra-interna/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "ombra-interna--grigia-debole",
+    "ssimMinimo": 0.9982,
+    "foglio": "library/techniques/ombra-interna/previews/grigia-debole/foglio.jpg"
+   },
+   {
+    "caso": "ombra-interna--laterale",
+    "ssimMinimo": 0.9989,
+    "foglio": "library/techniques/ombra-interna/previews/laterale/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "turbulent-forme-liquide",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "turbulent-forme-liquide",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/turbulent-forme-liquide/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "turbulent-forme-liquide--nebbia",
+    "ssimMinimo": 0.9971,
+    "foglio": "library/techniques/turbulent-forme-liquide/previews/nebbia/foglio.jpg"
+   },
+   {
+    "caso": "turbulent-forme-liquide--onda-forte",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/turbulent-forme-liquide/previews/onda-forte/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "stack-finitura-vignette-grana",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "stack-finitura-vignette-grana",
+    "ssimMinimo": 0.9909,
+    "foglio": "library/techniques/stack-finitura-vignette-grana/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "stack-finitura-vignette-grana--pesante",
+    "ssimMinimo": 0.9915,
+    "foglio": "library/techniques/stack-finitura-vignette-grana/previews/pesante/foglio.jpg"
+   },
+   {
+    "caso": "stack-finitura-vignette-grana--pulito-continuo",
+    "ssimMinimo": 0.9896,
+    "foglio": "library/techniques/stack-finitura-vignette-grana/previews/pulito-continuo/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "stack-finitura-vignette-grana",
+   "stack-finitura-vignette-grana--pesante",
+   "stack-finitura-vignette-grana--pulito-continuo"
+  ]
+ },
+ {
+  "slug": "bounce-expression-ui",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "bounce-expression-ui",
+    "ssimMinimo": 0.9989,
+    "foglio": "library/techniques/bounce-expression-ui/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "bounce-expression-ui--back-lento",
+    "ssimMinimo": 0.9989,
+    "foglio": "library/techniques/bounce-expression-ui/previews/back-lento/foglio.jpg"
+   },
+   {
+    "caso": "bounce-expression-ui--spring-morbido",
+    "ssimMinimo": 0.9989,
+    "foglio": "library/techniques/bounce-expression-ui/previews/spring-morbido/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "track-matte-shape-reveal",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "track-matte-shape-reveal",
+    "ssimMinimo": 0.9944,
+    "foglio": "library/techniques/track-matte-shape-reveal/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "track-matte-shape-reveal--copri-sinistra",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/track-matte-shape-reveal/previews/copri-sinistra/foglio.jpg"
+   },
+   {
+    "caso": "track-matte-shape-reveal--pillola",
+    "ssimMinimo": 0.9945,
+    "foglio": "library/techniques/track-matte-shape-reveal/previews/pillola/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "track-matte-shape-reveal",
+   "track-matte-shape-reveal--pillola"
+  ]
+ }
+]

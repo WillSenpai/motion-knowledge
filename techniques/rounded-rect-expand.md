@@ -8,8 +8,8 @@ version: 1.0.0
 source_type: tutorial-reconstruction
 source_reference: "bart-vfx: 15 video (voce di catalogo «rounded-rect-size-expand»)"
 source_license: tecnica ricostruita da tutorial; nessun materiale dei video incluso
-status_remotion: implemented
-status_hyperframes: implemented
+status_remotion: validated
+status_hyperframes: validated
 requires:
   - easing-curves
 related: []
@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["allarga","allargare","angoli","arrotondato","che","con","cornice","cresce","espande","espansione","expand","pannello","rect","rettangolo","riquadro","rounded","scatola","size"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Rounded Rect Expand
 
@@ -130,4 +130,4 @@ Anteprime: [default](../library/techniques/rounded-rect-expand/previews/default/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

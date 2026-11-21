@@ -1,0 +1,158 @@
+[
+ {
+  "slug": "light-leak-screen-overlay",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "light-leak-screen-overlay",
+    "ssimMinimo": 0.9922,
+    "foglio": "library/techniques/light-leak-screen-overlay/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "light-leak-screen-overlay--film-burn-lungo-add",
+    "ssimMinimo": 0.9899,
+    "foglio": "library/techniques/light-leak-screen-overlay/previews/film-burn-lungo-add/foglio.jpg"
+   },
+   {
+    "caso": "light-leak-screen-overlay--flash-corto",
+    "ssimMinimo": 0.9921,
+    "foglio": "library/techniques/light-leak-screen-overlay/previews/flash-corto/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "light-leak-screen-overlay",
+   "light-leak-screen-overlay--film-burn-lungo-add",
+   "light-leak-screen-overlay--flash-corto"
+  ]
+ },
+ {
+  "slug": "profondita-testo-2d-ombra-maschera",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "profondita-testo-2d-ombra-maschera",
+    "ssimMinimo": 0.9943,
+    "foglio": "library/techniques/profondita-testo-2d-ombra-maschera/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "profondita-testo-2d-ombra-maschera--feather-30",
+    "ssimMinimo": 0.9911,
+    "foglio": "library/techniques/profondita-testo-2d-ombra-maschera/previews/feather-30/foglio.jpg"
+   },
+   {
+    "caso": "profondita-testo-2d-ombra-maschera--ombra-forte-scura",
+    "ssimMinimo": 0.9952,
+    "foglio": "library/techniques/profondita-testo-2d-ombra-maschera/previews/ombra-forte-scura/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "profondita-testo-2d-ombra-maschera",
+   "profondita-testo-2d-ombra-maschera--feather-30"
+  ]
+ },
+ {
+  "slug": "rough-edges-mano",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "rough-edges-mano",
+    "ssimMinimo": 0.9978,
+    "foglio": "library/techniques/rough-edges-mano/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "rough-edges-mano--bordo-forte",
+    "ssimMinimo": 0.9964,
+    "foglio": "library/techniques/rough-edges-mano/previews/bordo-forte/foglio.jpg"
+   },
+   {
+    "caso": "rough-edges-mano--tratto-fermo",
+    "sospetto": "nessun cambiamento tra i fotogrammi (fermo?)",
+    "ssimMinimo": 0.998,
+    "foglio": "library/techniques/rough-edges-mano/previews/tratto-fermo/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "rough-edges-mano--tratto-fermo"
+  ]
+ },
+ {
+  "slug": "radial-blur-animato",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "radial-blur-animato",
+    "ssimMinimo": 0.9978,
+    "foglio": "library/techniques/radial-blur-animato/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "radial-blur-animato--spin",
+    "ssimMinimo": 0.9978,
+    "foglio": "library/techniques/radial-blur-animato/previews/spin/foglio.jpg"
+   },
+   {
+    "caso": "radial-blur-animato--zoom-forte",
+    "ssimMinimo": 0.9972,
+    "foglio": "library/techniques/radial-blur-animato/previews/zoom-forte/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "curve-contrasto-ombre",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "curve-contrasto-ombre",
+    "ssimMinimo": 0.5911,
+    "foglio": "library/techniques/curve-contrasto-ombre/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "curve-contrasto-ombre--ombre-profonde",
+    "ssimMinimo": 0.5971,
+    "foglio": "library/techniques/curve-contrasto-ombre/previews/ombre-profonde/foglio.jpg"
+   },
+   {
+    "caso": "curve-contrasto-ombre--s-leggera",
+    "ssimMinimo": 0.7504,
+    "foglio": "library/techniques/curve-contrasto-ombre/previews/s-leggera/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "curve-contrasto-ombre",
+   "curve-contrasto-ombre--ombre-profonde",
+   "curve-contrasto-ombre--s-leggera"
+  ]
+ },
+ {
+  "slug": "desaturazione-selettiva-isolamento",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "desaturazione-selettiva-isolamento",
+    "ssimMinimo": 0.9931,
+    "foglio": "library/techniques/desaturazione-selettiva-isolamento/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "desaturazione-selettiva-isolamento--foro-alto-parziale",
+    "ssimMinimo": 0.9935,
+    "foglio": "library/techniques/desaturazione-selettiva-isolamento/previews/foro-alto-parziale/foglio.jpg"
+   },
+   {
+    "caso": "desaturazione-selettiva-isolamento--foro-largo-sfumato",
+    "ssimMinimo": 0.9919,
+    "foglio": "library/techniques/desaturazione-selettiva-isolamento/previews/foro-largo-sfumato/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "desaturazione-selettiva-isolamento",
+   "desaturazione-selettiva-isolamento--foro-alto-parziale",
+   "desaturazione-selettiva-isolamento--foro-largo-sfumato"
+  ]
+ }
+]

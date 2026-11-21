@@ -1,0 +1,495 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-074",
+ "slug": "desaturazione-selettiva-isolamento",
+ "name": "Desaturazione selettiva e isolamento",
+ "category": "effetto",
+ "description": "La scena passa in bianco e nero tranne un elemento chiave (qui un bottone rosso): il colore guida l'occhio. Come in After Effects, il livello sotto resta a colori e sopra c'è una copia in bianco e nero (Black and White / Tint) con una maschera ellittica invertita e sfumata che lascia un foro attorno all'elemento. L'opacità della copia grigia entra da 0 a 1.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "FOCUS",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo"
+  },
+  "centroX": {
+   "type": "number",
+   "default": 50,
+   "label": "Elemento chiave: posizione X (% del quadro)",
+   "min": 5,
+   "max": 95,
+   "step": 1,
+   "unit": "%"
+  },
+  "centroY": {
+   "type": "number",
+   "default": 60,
+   "label": "Elemento chiave: posizione Y (% del quadro)",
+   "min": 5,
+   "max": 95,
+   "step": 1,
+   "unit": "%"
+  },
+  "raggioX": {
+   "type": "number",
+   "default": 28,
+   "label": "Foro: raggio orizzontale (% della larghezza)",
+   "min": 5,
+   "max": 90,
+   "step": 1,
+   "unit": "%"
+  },
+  "raggioY": {
+   "type": "number",
+   "default": 16,
+   "label": "Foro: raggio verticale (% dell'altezza)",
+   "min": 3,
+   "max": 90,
+   "step": 1,
+   "unit": "%"
+  },
+  "sfumatura": {
+   "type": "number",
+   "default": 40,
+   "label": "Feather del foro (%)",
+   "min": 5,
+   "max": 100,
+   "step": 1,
+   "unit": "%"
+  },
+  "grigio": {
+   "type": "number",
+   "default": 1,
+   "label": "Quantità di bianco e nero (0-1; 1 = tutto grigio)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "intensita": {
+   "type": "number",
+   "default": 1,
+   "label": "Opacità finale della copia grigia (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing della desaturazione",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "expo.out"
+   ]
+  },
+  "coloreChiave": {
+   "type": "color",
+   "default": "#e0262b",
+   "label": "Colore dell'elemento chiave (rosso)"
+  },
+  "coloreVerde": {
+   "type": "color",
+   "default": "#2fa36b",
+   "label": "Colore del quadrato"
+  },
+  "coloreGiallo": {
+   "type": "color",
+   "default": "#f2c230",
+   "label": "Colore del cerchio"
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#1f6fa5",
+   "label": "Sfondo (alto)"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#16264a",
+   "label": "Sfondo (basso)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "colore",
+   "type": "group",
+   "parent": "frame",
+   "style": {}
+  },
+  {
+   "id": "coloreSfondo",
+   "type": "shape",
+   "parent": "colore",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -2,
+    "backgroundImage": {
+     "template": "linear-gradient(170deg, {coloreA} 0%, {coloreB} 100%)"
+    }
+   }
+  },
+  {
+   "id": "coloreVerde",
+   "type": "shape",
+   "parent": "colore",
+   "style": {
+    "position": "absolute",
+    "left": "90px",
+    "top": "300px",
+    "width": "340px",
+    "height": "340px",
+    "borderRadius": "50px",
+    "background": {
+     "param": "coloreVerde"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "coloreGiallo",
+   "type": "shape",
+   "parent": "colore",
+   "style": {
+    "position": "absolute",
+    "left": "660px",
+    "top": "1330px",
+    "width": "320px",
+    "height": "320px",
+    "borderRadius": "160px",
+    "background": {
+     "param": "coloreGiallo"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "coloreBottone",
+   "type": "shape",
+   "parent": "colore",
+   "style": {
+    "position": "absolute",
+    "left": {
+     "param": "centroX",
+     "unit": "%"
+    },
+    "top": {
+     "param": "centroY",
+     "unit": "%"
+    },
+    "width": "300px",
+    "height": "300px",
+    "marginLeft": "-150px",
+    "marginTop": "-150px",
+    "borderRadius": "150px",
+    "background": {
+     "param": "coloreChiave"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "coloreTesto",
+   "type": "text",
+   "parent": "colore",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "position": "absolute",
+    "top": "15%"
+   }
+  },
+  {
+   "id": "grigia",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": {
+     "template": "grayscale({grigio})"
+    },
+    "opacity": 0
+   }
+  },
+  {
+   "id": "grigiaSfondo",
+   "type": "shape",
+   "parent": "grigia",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -2,
+    "backgroundImage": {
+     "template": "linear-gradient(170deg, {coloreA} 0%, {coloreB} 100%)"
+    }
+   }
+  },
+  {
+   "id": "grigiaVerde",
+   "type": "shape",
+   "parent": "grigia",
+   "style": {
+    "position": "absolute",
+    "left": "90px",
+    "top": "300px",
+    "width": "340px",
+    "height": "340px",
+    "borderRadius": "50px",
+    "background": {
+     "param": "coloreVerde"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "grigiaGiallo",
+   "type": "shape",
+   "parent": "grigia",
+   "style": {
+    "position": "absolute",
+    "left": "660px",
+    "top": "1330px",
+    "width": "320px",
+    "height": "320px",
+    "borderRadius": "160px",
+    "background": {
+     "param": "coloreGiallo"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "grigiaBottone",
+   "type": "shape",
+   "parent": "grigia",
+   "style": {
+    "position": "absolute",
+    "left": {
+     "param": "centroX",
+     "unit": "%"
+    },
+    "top": {
+     "param": "centroY",
+     "unit": "%"
+    },
+    "width": "300px",
+    "height": "300px",
+    "marginLeft": "-150px",
+    "marginTop": "-150px",
+    "borderRadius": "150px",
+    "background": {
+     "param": "coloreChiave"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "grigiaTesto",
+   "type": "text",
+   "parent": "grigia",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "position": "absolute",
+    "top": "15%"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "grigia",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "grigia",
+   "property": "maskInv",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "centroX"
+      },
+      {
+       "param": "centroY"
+      },
+      {
+       "param": "raggioX"
+      },
+      {
+       "param": "raggioY"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "centroX"
+      },
+      {
+       "param": "centroY"
+      },
+      {
+       "param": "raggioX"
+      },
+      {
+       "param": "raggioY"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena a colori.",
+  "final": "Scena in bianco e nero con un foro sfumato a colori attorno all'elemento chiave."
+ },
+ "constraints": [
+  "Lumetri Hue vs Saturation (quattro punti sulla curva) non è modellato: il bianco e nero è un grayscale() CSS su una copia della scena; il foro è una maschera ellittica invertita e sfumata (le maschere sono sempre ellittiche, niente forma libera).",
+  "Il foro deve coprire l'elemento: raggioX/raggioY sono % del quadro (28% × 16% ≈ 300 × 307 px, con feather 40 resta pieno il 60% interno) e vanno aggiornati se si sposta l'elemento (centroX/centroY).",
+  "Nessun valore numerico di Bart se non i 4 punti della curva: i raggi, il feather e il colore dei vari elementi sono stimati. Tint, Black and White e Hue vs Saturation danno gli stessi grigi solo in modo approssimato.",
+  "Per un contenuto diverso duplicare gli elementi nel gruppo «grigia» (stessi elementi, stesso ordine). L'elemento chiave è nei due gruppi con gli stessi parametri di posizione.",
+  "La maschera della copia grigia è statica: non segue un elemento in movimento (l'animazione in tutorial è sul colore, non sulla maschera)."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "grigia",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "grigia",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "intensita": 1
+    }
+   },
+   {
+    "frame": "end",
+    "element": "grigia",
+    "property": "maskInv",
+    "equals": [
+     50,
+     60,
+     28,
+     16,
+     40
+    ],
+    "when": {
+     "centroX": 50,
+     "centroY": 60,
+     "raggioX": 28,
+     "raggioY": 16,
+     "sfumatura": 40
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

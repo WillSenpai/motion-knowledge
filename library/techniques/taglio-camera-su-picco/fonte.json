@@ -1,0 +1,81 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «taglio-camera-su-picco»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "taglio-camera-su-picco",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "7uu3rbpD2vM",
+   "titolo": "Creating 3D Scene from Scratch (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=7uu3rbpD2vM&t=123s",
+   "minuti": [
+    "2:03",
+    "3:09"
+   ]
+  },
+  {
+   "id": "CXzx8RVqHZQ",
+   "titolo": "How to Create Viral Camera Switch (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=CXzx8RVqHZQ&t=21s",
+   "minuti": [
+    "0:21",
+    "1:27"
+   ]
+  },
+  {
+   "id": "_x-8yElZwkY",
+   "titolo": "Watch Me Edit with New After Effects BETA (much faster) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_x-8yElZwkY&t=910s",
+   "minuti": [
+    "15:10",
+    "18:43"
+   ]
+  },
+  {
+   "id": "oEPz3vCSvGo",
+   "titolo": "Edit Like Iman Gadzhi in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=oEPz3vCSvGo&t=283s",
+   "minuti": [
+    "4:43",
+    "5:07"
+   ]
+  },
+  {
+   "id": "qnMmGx6_fbM",
+   "titolo": "These Minimalistic Animations are The Viral Code (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=qnMmGx6_fbM&t=110s",
+   "minuti": [
+    "1:50",
+    "2:56"
+   ]
+  }
+ ],
+ "principio": "Il movimento di una camera termina a velocità alta e la camera successiva (cam control duplicato) riprende da quel punto, con un taglio netto tra le due inquadrature. Il picco del grafico cade sul cut per renderlo invisibile e più incisivo.",
+ "passi_ae": [
+  "Duplicare il cam controller, eliminare l'ultimo keyframe e parentarlo al precedente",
+  "Spostare la camera con X, selezionare i keyframe, F9 e applicare un grafico con picco molto appuntito",
+  "Tagliare al momento del movimento veloce con Ctrl+Shift+D (split layer)",
+  "Regolare la camera 2 con lo zoom e il tool di orbita per stare dietro la spalla del personaggio",
+  "Creare un ulteriore movimento sulla camera 2 con keyframe ravvicinati e grafico a picco a sinistra",
+  "Nuova camera, preset 35mm",
+  "Camera parentata a un null (cam control), rinominato e colorato",
+  "3D attivo sul cam control e sul livello IG; sfondo lasciato com'è",
+  "P sul cam control: keyframe e spostamento verso il basso",
+  "Selezionare i keyframe, Easy Ease, Graph Editor: curva a metà (mid graph), estesa per renderla più morbida"
+ ],
+ "keywords": [
+  "taglio",
+  "camera",
+  "sul",
+  "picco",
+  "velocità"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

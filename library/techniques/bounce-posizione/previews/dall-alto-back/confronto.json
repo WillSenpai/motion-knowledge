@@ -1,0 +1,33 @@
+{
+  "compId": "bounce-posizione--dall-alto-back",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 1
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999727
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999816
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.99984
+    }
+  ],
+  "creato": "2026-11-20T20:45:03.489Z",
+  "ssimMinimo": 0.999727
+}

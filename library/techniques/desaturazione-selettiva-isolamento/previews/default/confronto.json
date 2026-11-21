@@ -1,0 +1,33 @@
+{
+  "compId": "desaturazione-selettiva-isolamento",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994117
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.993673
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.993254
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.993099
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.993868
+    }
+  ],
+  "creato": "2026-11-21T00:08:59.522Z",
+  "ssimMinimo": 0.993099
+}

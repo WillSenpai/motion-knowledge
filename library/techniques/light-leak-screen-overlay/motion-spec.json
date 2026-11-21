@@ -1,0 +1,351 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-069",
+ "slug": "light-leak-screen-overlay",
+ "name": "Light leak / film burn in Screen",
+ "category": "effetto",
+ "description": "Un overlay di luce calda (light leak, film burn, flash) in fusione Screen copre per pochi fotogrammi la scena: il nero sparisce, la luce si somma e nasconde il punto di taglio. L'opacità sale in fretta al picco e scende; la luce scorre di lato. Senza file la luce è procedurale (gradienti radiali caldi); con un file reale in «immagine» si usa il vero light leak.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "CUT",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 12,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 260,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "immagine": {
+   "type": "string",
+   "default": "",
+   "label": "Light leak: file o URL (vuoto = luce procedurale)"
+  },
+  "modalita": {
+   "type": "enum",
+   "default": "screen",
+   "label": "Fusione",
+   "options": [
+    "screen",
+    "add"
+   ]
+  },
+  "intensita": {
+   "type": "number",
+   "default": 1,
+   "label": "Opacità al picco (0-1)",
+   "min": 0.1,
+   "max": 1,
+   "step": 0.05
+  },
+  "picco": {
+   "type": "number",
+   "default": 0.4,
+   "label": "Momento del picco (0-1 della durata)",
+   "min": 0.1,
+   "max": 0.9,
+   "step": 0.05
+  },
+  "scorrimento": {
+   "type": "number",
+   "default": 260,
+   "label": "Scorrimento laterale della luce (px)",
+   "min": 0,
+   "max": 800,
+   "step": 10,
+   "unit": "px"
+  },
+  "tonalita": {
+   "type": "number",
+   "default": 0,
+   "label": "Rotazione di tonalità della luce (gradi; 0 = arancio caldo)",
+   "min": -180,
+   "max": 180,
+   "step": 5,
+   "unit": "deg"
+  },
+  "easingIn": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing dell'arrivo",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.out"
+   ]
+  },
+  "easingOut": {
+   "type": "easing",
+   "default": "power3.in",
+   "label": "Easing dell'uscita",
+   "suggested": [
+    "power3.in",
+    "power2.in",
+    "sine.in"
+   ]
+  },
+  "easingMoto": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing dello scorrimento",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "linear"
+   ]
+  },
+  "coloreScena1": {
+   "type": "color",
+   "default": "#1a2a4a",
+   "label": "Scena (alto)"
+  },
+  "coloreScena2": {
+   "type": "color",
+   "default": "#07090f",
+   "label": "Scena (basso)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "isolation": "isolate"
+   }
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "backgroundImage": {
+     "template": "linear-gradient(170deg, {coloreScena1} 0%, {coloreScena2} 100%)"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "leak",
+   "type": "image",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "-210px",
+    "top": "-190px",
+    "width": "1500px",
+    "height": "2300px",
+    "backgroundImage": {
+     "param": "immagine",
+     "url": true,
+     "fallback": "radial-gradient(ellipse 45% 30% at 35% 40%, #ffd98a 0%, #ff6a1a 45%, transparent 100%), radial-gradient(ellipse 35% 45% at 72% 70%, #ff6a1a 0%, transparent 100%), radial-gradient(ellipse 30% 20% at 55% 12%, #ffd98a 0%, transparent 100%)"
+    },
+    "filter": {
+     "template": "hue-rotate({tonalita|deg})"
+    },
+    "mixBlendMode": {
+     "param": "modalita",
+     "map": {
+      "screen": "screen",
+      "add": "plus-lighter"
+     }
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "leak",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": {
+      "param": "intensita"
+     },
+     "easing": {
+      "param": "easingIn"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easingOut"
+     }
+    }
+   ]
+  },
+  {
+   "element": "leak",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "scorrimento",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "scorrimento"
+      },
+      0
+     ],
+     "easing": {
+      "param": "easingMoto"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena pulita, luce invisibile (opacità 0).",
+  "final": "Luce uscita: scena pulita; al picco la luce calda copre il quadro in Screen."
+ },
+ "constraints": [
+  "Light leak, film burn e flash HD del Pro Edit Pack / Credit Pack sono video proprietari: non inclusi. Senza file il livello usa gradienti radiali caldi (arancio con nucleo giallo, colori fissi; «tonalita» ruota il colore). Con un file reale in «immagine» si ottiene il vero light leak.",
+  "Stimati: durata di 12 fotogrammi (Bart: «pochi frame», a volte il leak è tagliato a metà per velocizzarlo), picco al 40%, scorrimento laterale di 260 px, easing in expo.out / out power3.in. Nessun valore numerico è dato nel tutorial per questi.",
+  "Exposure master 8 (poi 0,2-0,3, detto con incertezza) è un controllo dell'effetto del pacchetto, non modellato: l'intensità si regola con l'opacità del picco.",
+  "Add di After Effects = mix-blend-mode plus-lighter. Il leak è più grande del quadro (1500×2300 px) per poter scorrere senza mostrare i bordi.",
+  "Il taglio nascosto è la scena stessa (qui statica): in una produzione il leak va messo sopra due clip e il picco sul punto di taglio. L'estensione del keyframe («estendere il keyframe per coprire il taglio») si ottiene allungando la durata."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "leak",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 4,
+    "element": "leak",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "intensita": 1,
+     "picco": 0.4,
+     "durationInFrames": 12
+    }
+   },
+   {
+    "frame": "end",
+    "element": "leak",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "leak",
+    "property": "translate",
+    "equals": [
+     -260,
+     0
+    ],
+    "when": {
+     "scorrimento": 260
+    }
+   },
+   {
+    "frame": "end",
+    "element": "leak",
+    "property": "translate",
+    "equals": [
+     260,
+     0
+    ],
+    "when": {
+     "scorrimento": 260
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

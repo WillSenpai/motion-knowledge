@@ -1,0 +1,33 @@
+{
+  "compId": "testo-diviso-meta-maschera--taglio-alto",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999794
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999448
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999232
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999034
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999047
+    }
+  ],
+  "creato": "2026-11-20T20:49:35.488Z",
+  "ssimMinimo": 0.999034
+}

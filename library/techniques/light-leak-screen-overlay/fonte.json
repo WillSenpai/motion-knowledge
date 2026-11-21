@@ -1,0 +1,82 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «light-leak-screen-overlay»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "light-leak-screen-overlay",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "-U2IxcHq16w",
+   "titolo": "3 Editing Tricks to Stand Out on Instagram in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-U2IxcHq16w&t=320s",
+   "minuti": [
+    "5:20",
+    "6:02"
+   ]
+  },
+  {
+   "id": "3E9IqnLcy9Q",
+   "titolo": "This Editing Method Makes Any Reel Look Premium (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=3E9IqnLcy9Q&t=595s",
+   "minuti": [
+    "9:55",
+    "10:16"
+   ]
+  },
+  {
+   "id": "8GgQYioIewc",
+   "titolo": "How I Edited 3D Smooth Animation in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8GgQYioIewc&t=510s",
+   "minuti": [
+    "8:30",
+    "8:51"
+   ]
+  },
+  {
+   "id": "m59_0u0J7Kc",
+   "titolo": "12 FPS for 3D Editing is Epic (Part 2 of Recreating Intro) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=m59_0u0J7Kc&t=456s",
+   "minuti": [
+    "7:36",
+    "7:57"
+   ]
+  },
+  {
+   "id": "yh-qxpzAE7s",
+   "titolo": "Steal my Viral 3D Editing Tricks (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=yh-qxpzAE7s&t=707s",
+   "minuti": [
+    "11:47",
+    "12:29"
+   ]
+  }
+ ],
+ "principio": "Un overlay di luce calda (light leak, film burn o flash HD) in blend Screen copre brevemente il frame: il nero sparisce e la luce si somma, nascondendo il punto di taglio. Si usa corto (pochi frame, a volte tagliato a metà per velocizzarlo) sul cambio scena o sull'attacco dell'intro.",
+ "passi_ae": [
+  "Inserire un light leak (detto: 'light leak long', dal pack dell'autore) sopra il video",
+  "Modalita di fusione del layer: Screen",
+  "Posizionarlo sopra la testa o dove serve",
+  "Pro Edit Pack, categoria Light Leaks HD, versione long",
+  "Trascinare il light leak sulla timeline",
+  "Modalita: Screen",
+  "Posizionarlo all'inizio, quando lo schermo e coperto",
+  "Aggiungere una film burn dalla libreria Credit Pack in HD",
+  "Impostare la modalita' di fusione del livello su Screen",
+  "Tagliare la film burn con Ctrl+Shift+D e spostare la parte utile all'inizio"
+ ],
+ "keywords": [
+  "light",
+  "leak",
+  "film",
+  "burn",
+  "screen",
+  "overlay"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

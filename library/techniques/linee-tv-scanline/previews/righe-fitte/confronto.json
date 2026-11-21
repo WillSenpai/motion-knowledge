@@ -1,0 +1,33 @@
+{
+  "compId": "linee-tv-scanline--righe-fitte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994589
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.993524
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.993699
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.998117
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999058
+    }
+  ],
+  "creato": "2026-11-20T20:29:37.872Z",
+  "ssimMinimo": 0.993524
+}

@@ -1,0 +1,85 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «bounce-expression-position-rotation»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "bounce-expression-position-rotation",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "4Bv00LnTXQ4",
+   "titolo": "I made SPOTIFY AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=4Bv00LnTXQ4&t=376s",
+   "minuti": [
+    "6:16",
+    "7:20"
+   ]
+  },
+  {
+   "id": "8n2GSK9ZZLk",
+   "titolo": "Create Once. Reuse Forever. Folder Template for AE Projects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8n2GSK9ZZLk&t=228s",
+   "minuti": [
+    "3:48",
+    "4:51"
+   ]
+  },
+  {
+   "id": "PInsfrmov2s",
+   "titolo": "Steal that Interactive UI Animation! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PInsfrmov2s&t=127s",
+   "minuti": [
+    "2:07",
+    "2:47"
+   ]
+  },
+  {
+   "id": "qwCMFqPTF88",
+   "titolo": "When You Make Apple Style Dynamic (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=qwCMFqPTF88&t=528s",
+   "minuti": [
+    "8:48",
+    "10:23"
+   ]
+  },
+  {
+   "id": "wKRW5QTLs7k",
+   "titolo": "How to create Animated Messages for Instagram | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=wKRW5QTLs7k&t=408s",
+   "minuti": [
+    "6:48",
+    "7:08"
+   ]
+  }
+ ],
+ "principio": "Dopo un keyframe di posizione (o piccola rotazione di pochi gradi che torna a zero) un'espressione di bounce aggiunge oscillazione smorzata, più ampia quanto più veloce è l'arrivo; applicata su un null controller muove tutti i figli. Icone sfalsate di 2 frame rendono il rimbalzo più naturale.",
+ "passi_ae": [
+  "Selezionare tutte le icone, P per position, keyframe e poi cinque frame dopo con valore più in basso",
+  "Alt+clic sullo stopwatch e incollare l'espressione di rimbalzo dai commenti del video (il testo non è nel parlato)",
+  "Keyframe sfasati di circa due frame tra le icone",
+  "P per il keyframe di Position, sposta il playhead all'inizio e cambia Y",
+  "Alt+clic sul cronometro di Position e incolla l'espressione (il testo dell'espressione non è nel digest)",
+  "Track matte cambiato sul Folder BG per risolvere il fuori-cornice",
+  "Keyframe Position sul precomp Folder, poi sposta Y più in basso",
+  "Alt+clic sul cronometro e incolla l'espressione; l'intensità è stata aumentata (il digest non dà valori)",
+  "Keyframe di opacità per la dissolvenza in entrata; F9 sui due keyframe",
+  "Motion blur sul livello, poi nuovo precomp Folder"
+ ],
+ "keywords": [
+  "rimbalzo",
+  "via",
+  "espressione",
+  "posizione",
+  "rotazione",
+  "bounce",
+  "expression",
+  "position",
+  "rotation"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

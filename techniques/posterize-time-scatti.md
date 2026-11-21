@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["posterize","time","movimento","scatti"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Posterize Time Scatti
 
@@ -138,4 +138,4 @@ Anteprime: [12fps](../library/techniques/posterize-time-scatti/previews/12fps/fo
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

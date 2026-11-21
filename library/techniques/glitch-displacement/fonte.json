@@ -1,0 +1,71 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «glitch-displacement»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "glitch-displacement",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "Oc9OO2oStQQ",
+   "titolo": "This Editing Niche is Underrated | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Oc9OO2oStQQ&t=691s",
+   "minuti": [
+    "11:31",
+    "18:35"
+   ]
+  },
+  {
+   "id": "W_bqdpP8TEM",
+   "titolo": "Glitch Effect Made Easy (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=W_bqdpP8TEM&t=20s",
+   "minuti": [
+    "0:20",
+    "2:21"
+   ]
+  },
+  {
+   "id": "hHrHLDZt5aE",
+   "titolo": "How to Create Expensive Looking Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hHrHLDZt5aE&t=506s",
+   "minuti": [
+    "8:26",
+    "8:47"
+   ]
+  },
+  {
+   "id": "nLrhFft-lS8",
+   "titolo": "Stop Making Flat Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=nLrhFft-lS8&t=367s",
+   "minuti": [
+    "6:07",
+    "8:18"
+   ]
+  }
+ ],
+ "principio": "Una mappa (fractal noise a blocchi o texture) o un Turbulent Displace orizzontale spostano i pixel di testo e frame a scatti; posterizeTime sull'evoluzione e picchi da 0 a 75 in due frame danno il glitch. Wave Warp noise vibra l'immagine, con un Transform per nascondere i bordi.",
+ "passi_ae": [
+  "Adjustment layer 'partial glitch' con Rectangle tool, Transform scale 125, Invert, Glow con raggio alzato",
+  "Turbulent Displace: Size 30, Displacement orizzontale, Complexity 10",
+  "Alt+clic sullo stopwatch dell'Offset e scrivere: posterize time(8); poi wiggle(200,800)",
+  "Seed random: riga aggiunta con un numero casuale per cambiare l'aspetto",
+  "Trim a circa 5 frame",
+  "Variante full glitch: copia del Turbulent Displace su adjustment layer a schermo intero, tenuto per 2 frame",
+  "Variante sulla corona: Amount e Size a 13, Evolution con espressione time*6",
+  "Nuovo solid 'fractal noise' con effetto Fractal Noise: Fractal Type dynamic, Noise Type block",
+  "Transform: deseleziona Uniform Scaling, aumenta scala in altezza e leggermente in larghezza",
+  "Aumenta il contrasto"
+ ],
+ "keywords": [
+  "glitch",
+  "con",
+  "displacement",
+  "orizzontale"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

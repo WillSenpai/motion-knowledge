@@ -1,0 +1,82 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «cambio-colore-fill-keyframe»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "cambio-colore-fill-keyframe",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "2qYGJ_xTGiQ",
+   "titolo": "Master Viral Apple Motion Graphics in 20 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=2qYGJ_xTGiQ&t=482s",
+   "minuti": [
+    "8:02",
+    "8:46"
+   ]
+  },
+  {
+   "id": "JgQrFKR6LGk",
+   "titolo": "Every Editor Uses that Bounce Effect - You Should Too (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=JgQrFKR6LGk&t=289s",
+   "minuti": [
+    "4:49",
+    "5:12"
+   ]
+  },
+  {
+   "id": "tHhk8QhImQA",
+   "titolo": "3 Editing Tricks to Hook Viewers (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=tHhk8QhImQA&t=201s",
+   "minuti": [
+    "3:21",
+    "4:04"
+   ]
+  },
+  {
+   "id": "wKRW5QTLs7k",
+   "titolo": "How to create Animated Messages for Instagram | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=wKRW5QTLs7k&t=190s",
+   "minuti": [
+    "3:10",
+    "3:30"
+   ]
+  },
+  {
+   "id": "Zg4QAyt-izY",
+   "titolo": "Smooth Movement + Bounce = Insane Edits | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Zg4QAyt-izY&t=694s",
+   "minuti": [
+    "11:34",
+    "12:35"
+   ]
+  }
+ ],
+ "principio": "Keyframe di Fill e Stroke portano la forma o il testo a un colore più chiaro per qualche frame e poi la riportano al colore originale, accentuando impatto, rimbalzo o espansione; un nero può comparire e sfumare.",
+ "passi_ae": [
+  "Keyframe di fill color e stroke all'inizio",
+  "Qualche frame dopo: fill con codice hex, stroke con un colore più chiaro (hex)",
+  "Keyframe copiati per riportare il colore al bianco",
+  "Tempi allargati",
+  "Keyframe di fill color sul logo con gradiente lineare",
+  "Cambiare uno dei colori del gradiente in uno più chiaro e allungare il keyframe",
+  "Effetto Fill sul layer (il colore predefinito diventa rosso)",
+  "Colore riportato a bianco",
+  "Keyframe di colore a un punto e colore iniziale giallo",
+  "F9 sui keyframe e ripetizione su altri layer, con colore che cambia da rosso a viola"
+ ],
+ "keywords": [
+  "cambio",
+  "colore",
+  "scatto",
+  "fill",
+  "stroke",
+  "keyframe"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

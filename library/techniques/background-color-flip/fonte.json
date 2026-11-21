@@ -1,0 +1,84 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «background-color-flip»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "background-color-flip",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "2uqByzETpYU",
+   "titolo": "I Edited 3D GPS Map and showed you how | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=2uqByzETpYU&t=841s",
+   "minuti": [
+    "14:01",
+    "15:03"
+   ]
+  },
+  {
+   "id": "IsViVfqfEkc",
+   "titolo": "That Text Bubble Animation will Save You Hours  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=IsViVfqfEkc&t=206s",
+   "minuti": [
+    "3:26",
+    "3:49"
+   ]
+  },
+  {
+   "id": "Jjp3zvT_sso",
+   "titolo": "How to create 3D Dark Scenes in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Jjp3zvT_sso&t=138s",
+   "minuti": [
+    "2:18",
+    "2:40"
+   ]
+  },
+  {
+   "id": "feVFs8OMfmg",
+   "titolo": "How to Make Documentary Editing Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=feVFs8OMfmg&t=563s",
+   "minuti": [
+    "9:23",
+    "9:44"
+   ]
+  },
+  {
+   "id": "gD-ypLsKls4",
+   "titolo": "How to actually make UI Editing Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gD-ypLsKls4&t=847s",
+   "minuti": [
+    "14:07",
+    "14:51"
+   ]
+  }
+ ],
+ "principio": "Sfondo o elemento cambia colore in un istante sul momento giusto: opacità di uno sfondo chiaro che parte da 0 sopra uno scuro mentre un cerchio si espande, solido trimmato, Invert con Blend with Original portato a 100, keyframe sul colore di riempimento di una notifica.",
+ "passi_ae": [
+  "Solid dark background (darkpg) sotto tutto, con il cerchio con track matte car BG",
+  "Solid bright background sopra il dark: keyframe di opacità, poi 0% all'espansione del cerchio",
+  "Copiare i keyframe e usare Time Reverse Keyframes per il ritorno",
+  "Keyframe del colore del fill",
+  "Parte dal rosso",
+  "Nuovo solido bianco chiamato white BG sotto il testo",
+  "Trim del solido bianco in corrispondenza della svolta",
+  "Estensione del solido per coprire la fine",
+  "Effetto Invert sul livello di sfondo",
+  "Keyframe di Blend with Original, portato a 100 dopo un movimento in avanti per la transizione"
+ ],
+ "keywords": [
+  "cambio",
+  "istantaneo",
+  "del",
+  "colore",
+  "sfondo",
+  "background",
+  "color",
+  "flip"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

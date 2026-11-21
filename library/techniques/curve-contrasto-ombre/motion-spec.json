@@ -1,0 +1,413 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-073",
+ "slug": "curve-contrasto-ombre",
+ "name": "Curve: contrasto e ombre abbassate",
+ "category": "effetto",
+ "description": "Un livello di regolazione Curves con ombre abbassate (o curva a S leggera) aumenta contrasto e atmosfera cupa; l'opacità del livello entra da 0 con Easy Ease e una grana monocromatica (Noise Amount 12) dà la resa pellicola. Resa con una copia della scena con contrast() e brightness() sopra l'originale, che entra in dissolvenza, più un livello di grana.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "MOOD",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 240,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f1e2bf",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo"
+  },
+  "contrasto": {
+   "type": "number",
+   "default": 1.25,
+   "label": "Contrasto (curva a S / ombre abbassate)",
+   "min": 0.5,
+   "max": 2,
+   "step": 0.01
+  },
+  "luminosita": {
+   "type": "number",
+   "default": 0.9,
+   "label": "Luminosità (sotto 1 = ombre abbassate)",
+   "min": 0.3,
+   "max": 1.5,
+   "step": 0.01
+  },
+  "intensita": {
+   "type": "number",
+   "default": 1,
+   "label": "Opacità finale del livello Curves (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "rumore": {
+   "type": "number",
+   "default": 12,
+   "label": "Noise Amount (Bart: 12; 0 = nessuna grana)",
+   "min": 0,
+   "max": 70,
+   "step": 1,
+   "unit": "%"
+  },
+  "grana": {
+   "type": "number",
+   "default": 0.8,
+   "label": "Finezza della grana (frequenza)",
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05
+  },
+  "fusione": {
+   "type": "enum",
+   "default": "overlay",
+   "label": "Fusione della grana",
+   "options": [
+    "overlay",
+    "soft-light",
+    "normal"
+   ]
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing dell'opacità (Easy Ease)",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "expo.out"
+   ]
+  },
+  "coloreChiaro": {
+   "type": "color",
+   "default": "#8a7a63",
+   "label": "Scena (alto)"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#3b3027",
+   "label": "Scena (basso)"
+  },
+  "coloreSole": {
+   "type": "color",
+   "default": "#d9b36c",
+   "label": "Colore del disco chiaro"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fxGrana",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "grain"
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {}
+  },
+  {
+   "id": "scenaSfondo",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -2,
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    }
+   }
+  },
+  {
+   "id": "scenaSole",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "620px",
+    "top": "320px",
+    "width": "300px",
+    "height": "300px",
+    "borderRadius": "150px",
+    "background": {
+     "param": "coloreSole"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "scenaTesto",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "curve",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": {
+     "template": "contrast({contrasto}) brightness({luminosita})"
+    },
+    "opacity": 0
+   }
+  },
+  {
+   "id": "curveSfondo",
+   "type": "shape",
+   "parent": "curve",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -2,
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    }
+   }
+  },
+  {
+   "id": "curveSole",
+   "type": "shape",
+   "parent": "curve",
+   "style": {
+    "position": "absolute",
+    "left": "620px",
+    "top": "320px",
+    "width": "300px",
+    "height": "300px",
+    "borderRadius": "150px",
+    "background": {
+     "param": "coloreSole"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "curveTesto",
+   "type": "text",
+   "parent": "curve",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "granaLivello",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "filter": "url(#fxGrana)",
+    "mixBlendMode": {
+     "param": "fusione"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "curve",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "granaLivello",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rumore",
+      "scale": 0.06
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rumore",
+      "scale": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "element": "fxGrana",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "grana"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "grana"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fxGrana",
+   "property": "seed",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "durationInFrames"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena originale con la sola grana (la curva è a opacità 0).",
+  "final": "Scena con ombre abbassate e contrasto alzato, con grana."
+ },
+ "constraints": [
+  "Curves non è modellato punto per punto: la curva a S / ombre abbassate è approssimata da contrast() e brightness() CSS sulla copia della scena. Valori stimati: contrasto 1,25 e luminosità 0,9 (Bart non dà numeri, solo «trascina in basso le ombre»).",
+  "Il livello Curves è una copia opaca della scena sovrapposta, che entra in dissolvenza (opacità 0 → 1 con Easy Ease). Per un contenuto diverso vanno duplicati gli elementi nel gruppo «curve».",
+  "Valori di Bart: opacità iniziale 0, Noise Amount 12 con Use Color Noise spento (grana monocromatica). L'opacità della grana è Noise × 0,06 (stimata, vedi grana-rumore-monocromatico); il seme avanza di 1 a fotogramma.",
+  "Non modellate: le curve del logo con ombre alzate e i preset provati e scartati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "curve",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "curve",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "intensita": 1
+    }
+   },
+   {
+    "frame": 0,
+    "element": "granaLivello",
+    "property": "opacity",
+    "equals": 0.72,
+    "when": {
+     "rumore": 12
+    }
+   },
+   {
+    "frame": 0,
+    "element": "fxGrana",
+    "property": "seed",
+    "equals": 1
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

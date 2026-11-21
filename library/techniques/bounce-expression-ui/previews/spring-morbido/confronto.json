@@ -1,0 +1,33 @@
+{
+  "compId": "bounce-expression-ui--spring-morbido",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999582
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.998974
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.999125
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 0.998898
+    }
+  ],
+  "creato": "2026-11-20T23:47:29.613Z",
+  "ssimMinimo": 0.998898
+}

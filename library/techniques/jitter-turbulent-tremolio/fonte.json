@@ -1,0 +1,90 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 6 video (voce di catalogo «jitter-turbulent-tremolio»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "jitter-turbulent-tremolio",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 6
+ },
+ "video": [
+  {
+   "id": "GlARDZv3ZAI",
+   "titolo": "Crispy Editing Style You Need. (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=GlARDZv3ZAI&t=366s",
+   "minuti": [
+    "6:06",
+    "6:28"
+   ]
+  },
+  {
+   "id": "P6gIodnFam0",
+   "titolo": "Create Unique Handwritten Text in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=P6gIodnFam0&t=108s",
+   "minuti": [
+    "1:48",
+    "2:46"
+   ]
+  },
+  {
+   "id": "cxLqNIKZnMU",
+   "titolo": "Use that Viral Editing Trick for Instagram Reels (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cxLqNIKZnMU&t=238s",
+   "minuti": [
+    "3:58",
+    "4:39"
+   ]
+  },
+  {
+   "id": "levu6s1YWS4",
+   "titolo": "How to edit a Banger Hook for Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=levu6s1YWS4&t=106s",
+   "minuti": [
+    "1:46",
+    "2:27"
+   ]
+  },
+  {
+   "id": "m59_0u0J7Kc",
+   "titolo": "12 FPS for 3D Editing is Epic (Part 2 of Recreating Intro) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=m59_0u0J7Kc&t=160s",
+   "minuti": [
+    "2:40",
+    "3:23"
+   ]
+  },
+  {
+   "id": "oveMo0zgiqI",
+   "titolo": "5 Text Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=oveMo0zgiqI&t=784s",
+   "minuti": [
+    "13:04",
+    "13:46"
+   ]
+  }
+ ],
+ "principio": "Turbulent Displace con Amount e Size circa 11-15 e random seed o evolution a scatti fa tremare contorni, cornici e testo come disegnati a mano o futuristici; lo stesso valore, leggermente variato, si copia sugli elementi correlati.",
+ "passi_ae": [
+  "Livello di regolazione 'jitter' con Turbulent Displace",
+  "Amount a 12 e Size a 12",
+  "Evolution: Random Seed con Alt+click sullo stopwatch, espressione time*6",
+  "applicare Turbulent Displace",
+  "Amount tra 4 e 6 (valori provati dal relatore)",
+  "Size 8, poi aumentata",
+  "Complexity 2 (da 3)",
+  "Evolution: Alt+clic su Random Seed, inserire 'time'; valore provato 20, scelto 5",
+  "Adjustment Layer 'turbulent' con effetto Turbulent Displace",
+  "Amount 12 e Size 12 (il video dice che l'aspetto di partenza non e quello voluto e lo porta a 12)"
+ ],
+ "keywords": [
+  "tremolio",
+  "jitter",
+  "con",
+  "turbulent",
+  "displace"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

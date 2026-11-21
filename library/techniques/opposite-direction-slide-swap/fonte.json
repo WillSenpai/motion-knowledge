@@ -1,0 +1,94 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 8 video (voce di catalogo «opposite-direction-slide-swap»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "opposite-direction-slide-swap",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 8
+ },
+ "video": [
+  {
+   "id": "3yMu6A5u4Kc",
+   "titolo": "Master Realistic Edits in 10 Minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=3yMu6A5u4Kc&t=150s",
+   "minuti": [
+    "2:30",
+    "3:13"
+   ]
+  },
+  {
+   "id": "490urb9DaxU",
+   "titolo": "Steal that Viral 3D Editing Technique (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=490urb9DaxU&t=301s",
+   "minuti": [
+    "5:01",
+    "5:47"
+   ]
+  },
+  {
+   "id": "HCYJBOWvTRw",
+   "titolo": "Make Minimalistic UI Animations to gain attention (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=HCYJBOWvTRw&t=159s",
+   "minuti": [
+    "2:39",
+    "3:47"
+   ]
+  },
+  {
+   "id": "PbBBClzQDUE",
+   "titolo": "How to actually edit in Documentary Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PbBBClzQDUE&t=223s",
+   "minuti": [
+    "3:43",
+    "4:26"
+   ]
+  },
+  {
+   "id": "_ouYvlbiyOs",
+   "titolo": "Turn Your IG into Magnetic Animation in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_ouYvlbiyOs&t=229s",
+   "minuti": [
+    "3:49",
+    "4:31"
+   ]
+  },
+  {
+   "id": "cXbcQuS2frM",
+   "titolo": "The actual breakdown of Apple UI Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cXbcQuS2frM&t=844s",
+   "minuti": [
+    "14:04",
+    "14:25"
+   ]
+  }
+ ],
+ "principio": "Due elementi o gruppi attraversano lo schermo in direzioni opposte (uno esce a sinistra, l'altro entra da destra, o incrocio verticale) con easing a campana o picco a sinistra; il cambio di contenuto avviene a metà corsa, quando il movimento è più veloce, così lo scambio sembra un unico gesto. Si può separare la dimensione X o Y per muovere un solo asse.",
+ "passi_ae": [
+  "P per la position: keyframe in alto a sinistra e poi a circa 3 secondi nella posizione finale",
+  "Selezionare i keyframe, easy ease e grafico con picco al centro (oppure ricreare il grafico a mano)",
+  "Keyframe di position, poi tasto destro > Separate Dimensions, lasciando solo X",
+  "Passare dal speed graph al value graph e deselezionare Y per vedere solo X",
+  "Curva a forma di U: partenza veloce, centro piatto, fine veloce; poi accelerare il tempo",
+  "Keyframe di Position su tutti i livelli selezionati con P",
+  "Click destro sulle posizioni > Separate Dimensions, eliminare X",
+  "Graph Editor in modalita Value Graph (non Speed): punto superiore verso il basso e inferiore verso l'alto, senza appiattire il centro",
+  "Selezionare tutti i poster, premere P e creare keyframe di posizione.",
+  "Tornare all'inizio e spostare i poster di destra, centro e sinistra in basso, quelli in alto in verso opposto."
+ ],
+ "keywords": [
+  "scambio",
+  "con",
+  "scorrimenti",
+  "direzioni",
+  "opposte",
+  "opposite",
+  "direction",
+  "slide",
+  "swap"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

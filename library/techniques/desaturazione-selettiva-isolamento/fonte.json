@@ -1,0 +1,79 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «desaturazione-selettiva-isolamento»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "desaturazione-selettiva-isolamento",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "579g9MPOkBs",
+   "titolo": "The Editing Style Every Editor Should Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=579g9MPOkBs&t=860s",
+   "minuti": [
+    "14:20",
+    "14:48"
+   ]
+  },
+  {
+   "id": "_ouYvlbiyOs",
+   "titolo": "Turn Your IG into Magnetic Animation in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_ouYvlbiyOs&t=333s",
+   "minuti": [
+    "5:33",
+    "5:54"
+   ]
+  },
+  {
+   "id": "o9WsUnpWj_Y",
+   "titolo": "You won't believe the results! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=o9WsUnpWj_Y&t=599s",
+   "minuti": [
+    "9:59",
+    "10:19"
+   ]
+  },
+  {
+   "id": "qsFpXYhL15A",
+   "titolo": "Full 3D Animation Tutorial (Watch me edit) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=qsFpXYhL15A&t=278s",
+   "minuti": [
+    "4:38",
+    "5:00"
+   ]
+  },
+  {
+   "id": "Od7ERuG9mX4",
+   "titolo": "BartVFX 3D Viral Reel Recreated (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Od7ERuG9mX4&t=107s",
+   "minuti": [
+    "1:47",
+    "2:33"
+   ]
+  }
+ ],
+ "principio": "Bianco e nero o desaturazione (Lumetri Hue vs Saturation, Tint, Black and White) su tutto tranne un elemento chiave (canestro, bottone, occhi rossi, polaroid, nastro): il colore guida l'occhio dove serve.",
+ "passi_ae": [
+  "Layer del canestro duplicato; Tint applicato al layer inferiore",
+  "Ellipse tool per la maschera sul layer",
+  "Tasto F e sfumatura della feather",
+  "Lumetri Color su un livello sopra gli altri",
+  "Curves, Hue vs Saturation",
+  "Quattro punti sulla curva e abbassamento dei colori vicini a quello del follow",
+  "Copiare l'effetto Black and White sui livelli video.",
+  "Duplicare il livello video con Ctrl+Shift+D e trimmarlo.",
+  "Applicare Black and White al duplicato sottostante e rimuoverlo dalla copia dove serve.",
+  "Aggiungere Lumetri Color al layer del drago"
+ ],
+ "keywords": [
+  "desaturazione",
+  "selettiva",
+  "isolamento"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

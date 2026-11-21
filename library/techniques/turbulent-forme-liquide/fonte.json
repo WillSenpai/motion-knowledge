@@ -1,0 +1,90 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 7 video (voce di catalogo «turbulent-forme-liquide»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "turbulent-forme-liquide",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 7
+ },
+ "video": [
+  {
+   "id": "3dCImrHBHD0",
+   "titolo": "The Editing Style Every Editor Should Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=3dCImrHBHD0&t=863s",
+   "minuti": [
+    "14:23",
+    "15:50"
+   ]
+  },
+  {
+   "id": "4BqeKvrP-N8",
+   "titolo": "Boost Your Edits with This Must-Have Effect (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=4BqeKvrP-N8&t=210s",
+   "minuti": [
+    "3:30",
+    "4:14"
+   ]
+  },
+  {
+   "id": "8xRhfmUNeRU",
+   "titolo": "How to make Trending UI Animations in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8xRhfmUNeRU&t=387s",
+   "minuti": [
+    "6:27",
+    "7:32"
+   ]
+  },
+  {
+   "id": "ECE0Z-mvjQo",
+   "titolo": "This Transition Will Change Your Editing Game! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ECE0Z-mvjQo&t=59s",
+   "minuti": [
+    "0:59",
+    "1:54"
+   ]
+  },
+  {
+   "id": "VttQYJtTREY",
+   "titolo": "How to create wavy transitions (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=VttQYJtTREY&t=76s",
+   "minuti": [
+    "1:16",
+    "2:01"
+   ]
+  },
+  {
+   "id": "ZdTzeKZKWKI",
+   "titolo": "Complex 3D Edit Made Easy (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ZdTzeKZKWKI&t=103s",
+   "minuti": [
+    "1:43",
+    "2:07"
+   ]
+  }
+ ],
+ "principio": "Turbulent Displace (size 50, complexity alta, evolution time*50) deforma bordi di forme piatte in nuvole, onde, nebbia, punte o cerchi liquidi; un feather sul bordo toglie la linea dura. Modalità Bulge o Twist Smoother cambiano la deformazione.",
+ "passi_ae": [
+  "Solid bianco pre-comp, maschera con pen tool a forma di nuvola, Feather a 150",
+  "Turbulent Displace: size 50, complexity 10 (copia nel layer principale con complexity 2.5 e amount 70)",
+  "Alt+clic sullo stopwatch di evolution con espressione time * 15 per il movimento",
+  "Il valore dell'amount di 70 è stato scelto per l'effetto più realistico",
+  "Feather della forma a 120 per eliminare la linea dura",
+  "Effetto Turbulent Displace sull'onda",
+  "Alt+clic sul cronometro di Evolution",
+  "Espressione time*100",
+  "Allungare i keyframe di Transition Completion per rallentare l'onda",
+  "F9 e Graph Editor per renderla più netta all'inizio"
+ ],
+ "keywords": [
+  "forme",
+  "liquide",
+  "con",
+  "turbulent",
+  "displace"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

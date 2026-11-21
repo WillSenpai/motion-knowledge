@@ -1,0 +1,126 @@
+[
+ {
+  "slug": "lente-fisheye-warp",
+  "stato": "non-scritta",
+  "motivo": "Il fisheye è una distorsione radiale non lineare dei pixel (Warp Fish Eye, Optics Compensation, CC Lens). Gli adapter offrono solo trasformazioni affini, prospettiva CSS e displacement a rumore (feTurbulence): nessuna lente a barilotto. Una scala o un blur ai bordi non sarebbe un fisheye. La sola parte esprimibile, il blur masked in periferia, esiste già in edge-blur-mask."
+ },
+ {
+  "slug": "typewriter-text",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "typewriter-text",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/typewriter-text/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "typewriter-text--dal-50-percento",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/typewriter-text/previews/dal-50-percento/foglio.jpg"
+   },
+   {
+    "caso": "typewriter-text--lenta",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/typewriter-text/previews/lenta/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "text-slide-eased-peak",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "text-slide-eased-peak",
+    "ssimMinimo": 0.9978,
+    "foglio": "library/techniques/text-slide-eased-peak/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "text-slide-eased-peak--da-sinistra",
+    "ssimMinimo": 0.998,
+    "foglio": "library/techniques/text-slide-eased-peak/previews/da-sinistra/foglio.jpg"
+   },
+   {
+    "caso": "text-slide-eased-peak--scende-lenta",
+    "ssimMinimo": 0.9978,
+    "foglio": "library/techniques/text-slide-eased-peak/previews/scende-lenta/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "opposite-direction-slide-swap",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "opposite-direction-slide-swap",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/opposite-direction-slide-swap/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "opposite-direction-slide-swap--rapida",
+    "ssimMinimo": 0.9988,
+    "foglio": "library/techniques/opposite-direction-slide-swap/previews/rapida/foglio.jpg"
+   },
+   {
+    "caso": "opposite-direction-slide-swap--verticale",
+    "ssimMinimo": 0.9987,
+    "foglio": "library/techniques/opposite-direction-slide-swap/previews/verticale/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "linee-tv-scanline",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "linee-tv-scanline",
+    "ssimMinimo": 0.9939,
+    "foglio": "library/techniques/linee-tv-scanline/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "linee-tv-scanline--griglia-soft-light",
+    "ssimMinimo": 0.9946,
+    "foglio": "library/techniques/linee-tv-scanline/previews/griglia-soft-light/foglio.jpg"
+   },
+   {
+    "caso": "linee-tv-scanline--righe-fitte",
+    "ssimMinimo": 0.9935,
+    "foglio": "library/techniques/linee-tv-scanline/previews/righe-fitte/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "linee-tv-scanline",
+   "linee-tv-scanline--griglia-soft-light",
+   "linee-tv-scanline--righe-fitte"
+  ]
+ },
+ {
+  "slug": "shake-preset-libreria",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "shake-preset-libreria",
+    "ssimMinimo": 0.9962,
+    "foglio": "library/techniques/shake-preset-libreria/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "shake-preset-libreria--camera-poi",
+    "ssimMinimo": 0.9976,
+    "foglio": "library/techniques/shake-preset-libreria/previews/camera-poi/foglio.jpg"
+   },
+   {
+    "caso": "shake-preset-libreria--duplicato",
+    "ssimMinimo": 0.9965,
+    "foglio": "library/techniques/shake-preset-libreria/previews/duplicato/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

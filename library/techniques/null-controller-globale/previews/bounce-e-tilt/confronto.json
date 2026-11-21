@@ -1,0 +1,33 @@
+{
+  "compId": "null-controller-globale--bounce-e-tilt",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99576
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.995388
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.995007
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.995013
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.995572
+    }
+  ],
+  "creato": "2026-11-21T00:10:29.479Z",
+  "ssimMinimo": 0.995007
+}

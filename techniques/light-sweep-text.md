@@ -8,8 +8,8 @@ version: 1.0.0
 source_type: tutorial-reconstruction
 source_reference: "bart-vfx: 12 video (voce di catalogo «light-sweep-testo-logo»)"
 source_license: tecnica ricostruita da tutorial; nessun materiale dei video incluso
-status_remotion: implemented
-status_hyperframes: implemented
+status_remotion: validated
+status_hyperframes: validated
 requires:
   - easing-curves
 related: []
@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["attraversa","banda","brillantezza","lettere","light","logo","luce","luminosa","passaggio","riflesso","scintillio","sweep","testo","text"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Light Sweep Text
 
@@ -132,4 +132,4 @@ Anteprime: [default](../library/techniques/light-sweep-text/previews/default/fog
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

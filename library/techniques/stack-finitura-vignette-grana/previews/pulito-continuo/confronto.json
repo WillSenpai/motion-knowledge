@@ -1,0 +1,33 @@
+{
+  "compId": "stack-finitura-vignette-grana--pulito-continuo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.993802
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.993667
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.989976
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.989626
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.989943
+    }
+  ],
+  "creato": "2026-11-20T23:45:30.482Z",
+  "ssimMinimo": 0.989626
+}

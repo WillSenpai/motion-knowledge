@@ -1,0 +1,33 @@
+{
+  "compId": "flash-invert-colori",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.993759
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.993759
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.993759
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.993759
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.993759
+    }
+  ],
+  "creato": "2026-11-20T20:40:49.491Z",
+  "ssimMinimo": 0.993759
+}

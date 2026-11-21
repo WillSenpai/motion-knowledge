@@ -1,0 +1,91 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 7 video (voce di catalogo «stack-finitura-vignette-grana»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "stack-finitura-vignette-grana",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 7
+ },
+ "video": [
+  {
+   "id": "Nf586dnwrl8",
+   "titolo": "I Spilled My 3D Editing Secrets (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Nf586dnwrl8&t=280s",
+   "minuti": [
+    "4:40",
+    "5:02"
+   ]
+  },
+  {
+   "id": "BMkp7LLVqvY",
+   "titolo": "Making Animation in 10 minutes (Editing Challenge) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BMkp7LLVqvY&t=282s",
+   "minuti": [
+    "4:42",
+    "5:02"
+   ]
+  },
+  {
+   "id": "feVFs8OMfmg",
+   "titolo": "How to Make Documentary Editing Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=feVFs8OMfmg&t=651s",
+   "minuti": [
+    "10:51",
+    "11:35"
+   ]
+  },
+  {
+   "id": "gqNfYCC_J7k",
+   "titolo": "ChatGPT told me what to EDIT in only 15 minutes (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gqNfYCC_J7k&t=703s",
+   "minuti": [
+    "11:43",
+    "12:05"
+   ]
+  },
+  {
+   "id": "mMkDoQKY8VE",
+   "titolo": "How to Edit that Cinematic Chart  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=mMkDoQKY8VE&t=473s",
+   "minuti": [
+    "7:53",
+    "8:17"
+   ]
+  },
+  {
+   "id": "oEPz3vCSvGo",
+   "titolo": "Edit Like Iman Gadzhi in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=oEPz3vCSvGo&t=328s",
+   "minuti": [
+    "5:28",
+    "5:50"
+   ]
+  }
+ ],
+ "principio": "Più adjustment layer sovrapposti (vignette, noise 10, curves, posterize time, shake, ombre blu) danno un look sporco e cinematografico finale.",
+ "passi_ae": [
+  "Adjustment Layer 'vignette' con effetto Vignette",
+  "Secondo Adjustment Layer rinominato 'noise' con effetto rumore",
+  "Amount del rumore al 10%; deselezionare 'Use Color Noise'",
+  "Motion blur attivo sul layer delle banconote",
+  "Aggiungi shake alla composizione",
+  "Vignette su adjustment layer",
+  "Livello 'curves': abbassare le ombre, tenere i mezzi toni sulla linea",
+  "Livello 'vignette' con CC Vignette",
+  "Livello 'radial blur': ellisse, maschera invertita, feather alto, Amount a 5",
+  "Livello di regolazione con Vignette"
+ ],
+ "keywords": [
+  "stack",
+  "finitura",
+  "vignetta",
+  "grana",
+  "posterize",
+  "vignette"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

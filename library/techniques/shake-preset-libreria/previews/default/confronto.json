@@ -1,0 +1,33 @@
+{
+  "compId": "shake-preset-libreria",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.996224
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.997796
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.997402
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.998439
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.997989
+    }
+  ],
+  "creato": "2026-11-20T20:30:07.920Z",
+  "ssimMinimo": 0.996224
+}

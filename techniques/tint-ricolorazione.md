@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["tint","hue","shift","per","ricolorare","ricolorazione"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Tint Ricolorazione
 
@@ -135,7 +135,7 @@ Nessuna ricetta ancora.
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
 | Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9714 |
-| Estetica | fogli guardati | no (solo controlli automatici) |
+| Estetica | fogli guardati | sì (Foglio del caso default guardato (21/11): effetto visibile e uguale nei due motori; SSIM sotto 0,995 per differenze di antialiasing/sfumatura) |
 | Video | render | non eseguito (serve approvazione) |
 
 Anteprime: [default](../library/techniques/tint-ricolorazione/previews/default/foglio.jpg) · [giallo-inverso](../library/techniques/tint-ricolorazione/previews/giallo-inverso/foglio.jpg) · [verde-parziale](../library/techniques/tint-ricolorazione/previews/verde-parziale/foglio.jpg)
@@ -146,4 +146,4 @@ Anteprime: [default](../library/techniques/tint-ricolorazione/previews/default/f
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

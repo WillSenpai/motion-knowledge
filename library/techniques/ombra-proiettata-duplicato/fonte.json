@@ -1,0 +1,89 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 7 video (voce di catalogo «ombra-proiettata-duplicato»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "ombra-proiettata-duplicato",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 7
+ },
+ "video": [
+  {
+   "id": "201iywIy74c",
+   "titolo": "5 Editing Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=201iywIy74c&t=352s",
+   "minuti": [
+    "5:52",
+    "6:56"
+   ]
+  },
+  {
+   "id": "CgaCC9IBpaw",
+   "titolo": "Make Your Videos Pop With That Shadow Trick (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=CgaCC9IBpaw&t=129s",
+   "minuti": [
+    "2:09",
+    "3:36"
+   ]
+  },
+  {
+   "id": "N4PYgoJudbk",
+   "titolo": "Make your Edits look Premium (Editing Starbucks AD)  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=N4PYgoJudbk&t=560s",
+   "minuti": [
+    "9:20",
+    "10:01"
+   ]
+  },
+  {
+   "id": "ZdTzeKZKWKI",
+   "titolo": "Complex 3D Edit Made Easy (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ZdTzeKZKWKI&t=30s",
+   "minuti": [
+    "0:30",
+    "1:21"
+   ]
+  },
+  {
+   "id": "blCH-34Y6yo",
+   "titolo": "How to Actually Create Viral Instagram Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=blCH-34Y6yo&t=350s",
+   "minuti": [
+    "5:50",
+    "7:42"
+   ]
+  },
+  {
+   "id": "iGwW5WHQ9os",
+   "titolo": "How to Create Viral Instagram Paper Fold Effect (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=iGwW5WHQ9os&t=140s",
+   "minuti": [
+    "2:20",
+    "3:03"
+   ]
+  }
+ ],
+ "principio": "Un duplicato del soggetto sotto l'originale, riempito di nero e sfocato (radial blur o gaussian), diventa un'ombra: ruotata sull'asse X o di 180 gradi, schiacciata e mascherata. Con CC Radial Fast Blur l'ombra si dirama in raggi e segue il centro; opacità bassa per l'effetto naturale.",
+ "passi_ae": [
+  "Duplicare il livello, rinominare il livello inferiore shadow e disattivarne la visibilità per lavorare meglio",
+  "Fill effect: colore nero",
+  "CC Radial Fast Blur, con amount e centro da regolare per decidere dove cade l'ombra",
+  "Opacità del livello a 35%",
+  "Alternativa a pagamento: Shadow Studio 3 per la stessa ombra con più opzioni",
+  "Duplicare il layer del soggetto, rinominarlo 'Shadow', tasto R e ruotare la X per appoggiarlo al pavimento",
+  "Avvicinare i talloni; eventualmente abbassarlo",
+  "Scale: sbloccare le proporzioni, aumentare X e diminuire Y per accorciare l'ombra; riattivare le proporzioni",
+  "Effetto Fill con colore nero",
+  "Maschera con lo strumento penna intorno alla scarpa e all'ombra"
+ ],
+ "keywords": [
+  "ombra",
+  "terra",
+  "duplicato",
+  "proiettata"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

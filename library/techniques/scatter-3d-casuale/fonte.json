@@ -1,0 +1,91 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 6 video (voce di catalogo «scatter-3d-casuale»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "scatter-3d-casuale",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 6
+ },
+ "video": [
+  {
+   "id": "49Mta68ZNH0",
+   "titolo": "BartVFX Secret to 3D Editing (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=49Mta68ZNH0&t=116s",
+   "minuti": [
+    "1:56",
+    "2:40"
+   ]
+  },
+  {
+   "id": "BMkp7LLVqvY",
+   "titolo": "Making Animation in 10 minutes (Editing Challenge) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BMkp7LLVqvY&t=388s",
+   "minuti": [
+    "6:28",
+    "7:11"
+   ]
+  },
+  {
+   "id": "Nf586dnwrl8",
+   "titolo": "I Spilled My 3D Editing Secrets (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Nf586dnwrl8&t=67s",
+   "minuti": [
+    "1:07",
+    "2:10"
+   ]
+  },
+  {
+   "id": "h9iER4TgUDg",
+   "titolo": "Steal that 3D Animation to get views on Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=h9iER4TgUDg&t=176s",
+   "minuti": [
+    "2:56",
+    "5:42"
+   ]
+  },
+  {
+   "id": "jczP2euorYc",
+   "titolo": "Creating UI Animation that feels 3D (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=jczP2euorYc&t=510s",
+   "minuti": [
+    "8:30",
+    "10:12"
+   ]
+  },
+  {
+   "id": "wPUDhGWc8-w",
+   "titolo": "Full 3D Viral Editing by BartVFX (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=wPUDhGWc8-w&t=196s",
+   "minuti": [
+    "3:16",
+    "4:43"
+   ]
+  }
+ ],
+ "principio": "Gli elementi (banconote, nastri, polaroid, pagine) sono duplicati e dispersi cambiando solo Z e orientation (scala identica) così non sembrano di misure diverse; la camera li attraversa per creare stratificazione tridimensionale.",
+ "passi_ae": [
+  "Duplica l'asset (Motion Essence 8) e spostalo in alto a destra e verso il fondo",
+  "Ripeti con più copie in posizioni diverse",
+  "Ruota gli oggetti per variare l'orientamento",
+  "Polaroid convertite in 3D e messe davanti allo schermo",
+  "Scala aumentata e modifica di Orientation per girarle",
+  "Posizione nello sfondo, con un secondo livello spostato sullo schermo",
+  "Bloccare gli altri layer; scalare le banconote; posizionarle in punti casuali",
+  "Duplicare una banconota e avvicinarla alla camera; modificare orientamento e posizione",
+  "Selezionare tutte, tasto P, keyframe di posizione e spostare; scalare il gruppo",
+  "Sbloccare i layer; keyframe Position del Cam Control all'inizio e avvicinarsi al personaggio"
+ ],
+ "keywords": [
+  "elementi",
+  "sparsi",
+  "profondità",
+  "casuali",
+  "scatter",
+  "casuale"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

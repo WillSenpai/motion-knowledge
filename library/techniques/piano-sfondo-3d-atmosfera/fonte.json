@@ -1,0 +1,81 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «piano-sfondo-3d-atmosfera»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "piano-sfondo-3d-atmosfera",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "L_YIgP-JrAE",
+   "titolo": "Use Opacity to Grab Attention (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=L_YIgP-JrAE&t=155s",
+   "minuti": [
+    "2:35",
+    "2:35"
+   ]
+  },
+  {
+   "id": "PIVW7eS1kZ8",
+   "titolo": "I Will Recreate the First Reel That Pops Up on my Instagram Feed (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PIVW7eS1kZ8&t=327s",
+   "minuti": [
+    "5:27",
+    "6:09"
+   ]
+  },
+  {
+   "id": "dnNc-1Pn2xw",
+   "titolo": "I just spilled 3D Sauce (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=dnNc-1Pn2xw&t=29s",
+   "minuti": [
+    "0:29",
+    "1:41"
+   ]
+  },
+  {
+   "id": "o99OBn458K0",
+   "titolo": "BartVFX creates 3D Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=o99OBn458K0&t=345s",
+   "minuti": [
+    "5:45",
+    "6:08"
+   ]
+  },
+  {
+   "id": "qsFpXYhL15A",
+   "titolo": "Full 3D Animation Tutorial (Watch me edit) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=qsFpXYhL15A&t=636s",
+   "minuti": [
+    "10:36",
+    "11:49"
+   ]
+  }
+ ],
+ "principio": "Il piano di sfondo è portato in 3D, allontanato e scalato; sfocato (Gaussian Blur), tinto o reso semitrasparente (20-40%) con drop shadow morbida diventa atmosfera e separa gli asset. Un motion tile copre i bordi scoperti dal movimento.",
+ "passi_ae": [
+  "applicare Tint",
+  "scalare il layer e attivare 3D",
+  "scalare ancora e allontanare con Z",
+  "Attivare 3D, Re-center, spostare la posizione su Z per allontanare",
+  "Scalare il background e riportarlo più vicino",
+  "Aggiungere Motion Tile per coprire i bordi",
+  "Testo 'Motion Boost' in 3D, font Montserrat SemiBold, maiuscole",
+  "Sfondo BG3 dal pacco asset: 3D attivo, ruotato di 90 gradi (detto; il livello a cui si riferisce non è chiaro dal parlato)",
+  "Sfondo portato lontano in Z e scalato per coprire il frame",
+  "Gaussian Blur sullo sfondo, valore aumentato"
+ ],
+ "keywords": [
+  "piano",
+  "sfondo",
+  "sfocato",
+  "attenuato",
+  "atmosfera"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

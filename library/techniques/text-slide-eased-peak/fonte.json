@@ -1,0 +1,96 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 8 video (voce di catalogo «text-slide-eased-peak»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "text-slide-eased-peak",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 8
+ },
+ "video": [
+  {
+   "id": "KYsaHAj3LAo",
+   "titolo": "How To Make Trendy 3D Shadows (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=KYsaHAj3LAo&t=254s",
+   "minuti": [
+    "4:14",
+    "4:36"
+   ]
+  },
+  {
+   "id": "OCmevvDMdtg",
+   "titolo": "Grab Attention with Text Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=OCmevvDMdtg&t=8s",
+   "minuti": [
+    "0:08",
+    "0:25"
+   ]
+  },
+  {
+   "id": "Od7ERuG9mX4",
+   "titolo": "BartVFX 3D Viral Reel Recreated (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Od7ERuG9mX4&t=180s",
+   "minuti": [
+    "3:00",
+    "3:43"
+   ]
+  },
+  {
+   "id": "WJIz-d4mQpI",
+   "titolo": "How to Instantly Hook Viewers on Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=WJIz-d4mQpI&t=204s",
+   "minuti": [
+    "3:24",
+    "3:44"
+   ]
+  },
+  {
+   "id": "WsZ2mgLG1t8",
+   "titolo": "Use This Animation to Gain Attention on Instagram in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=WsZ2mgLG1t8&t=0s",
+   "minuti": [
+    "0:00",
+    "0:22"
+   ]
+  },
+  {
+   "id": "ZdTzeKZKWKI",
+   "titolo": "Complex 3D Edit Made Easy (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ZdTzeKZKWKI&t=363s",
+   "minuti": [
+    "6:03",
+    "6:43"
+   ]
+  }
+ ],
+ "principio": "Il testo sale (o scende) da una posizione spostata con keyframe di posizione, Easy Ease F9 e picco di velocità a sinistra nel Graph Editor: partenza rapida e arrivo morbido, spesso con opacità 0-100%.",
+ "passi_ae": [
+  "Alt+Shift+P per keyframe di posizione",
+  "Spostare il testo in basso e farlo scorrere in posizione",
+  "Applicare un grafico preimpostato",
+  "strumento Testo, ricentrare, Ctrl+D e posizionare il secondo testo in basso",
+  "selezionare i layer, P e stopwatch per la posizione; spostare i keyframe a destra",
+  "trascinare il testo verso il basso",
+  "Keyframe Assistant > Easy Ease",
+  "Graph Editor: riempire la vista e creare un picco a sinistra",
+  "Ritipare il testo originale; font indicato come 'Laura' (trascrizione incerta)",
+  "Righe superiori: maiuscole disattivate, dimensione ridotta"
+ ],
+ "keywords": [
+  "testo",
+  "che",
+  "entra",
+  "con",
+  "keyframe",
+  "curva",
+  "picco",
+  "text",
+  "slide",
+  "eased",
+  "peak"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

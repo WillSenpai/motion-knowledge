@@ -1,0 +1,92 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 6 video (voce di catalogo «card-3d-entrata-sfasata»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "card-3d-entrata-sfasata",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 6
+ },
+ "video": [
+  {
+   "id": "490urb9DaxU",
+   "titolo": "Steal that Viral 3D Editing Technique (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=490urb9DaxU&t=596s",
+   "minuti": [
+    "9:56",
+    "11:26"
+   ]
+  },
+  {
+   "id": "8GgQYioIewc",
+   "titolo": "How I Edited 3D Smooth Animation in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8GgQYioIewc&t=348s",
+   "minuti": [
+    "5:48",
+    "7:22"
+   ]
+  },
+  {
+   "id": "ACz18GHdbjI",
+   "titolo": "Documentary Editing + 3D is Insane! | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ACz18GHdbjI&t=253s",
+   "minuti": [
+    "4:13",
+    "5:59"
+   ]
+  },
+  {
+   "id": "I5_TTAhPrxI",
+   "titolo": "How to actually make eye-catching 3D Scenes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=I5_TTAhPrxI&t=535s",
+   "minuti": [
+    "8:55",
+    "10:35"
+   ]
+  },
+  {
+   "id": "ghKIjJfIGyo",
+   "titolo": "Steal My Editing Workflow (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ghKIjJfIGyo&t=392s",
+   "minuti": [
+    "6:32",
+    "8:41"
+   ]
+  },
+  {
+   "id": "o99OBn458K0",
+   "titolo": "BartVFX creates 3D Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=o99OBn458K0&t=128s",
+   "minuti": [
+    "2:08",
+    "2:55"
+   ]
+  }
+ ],
+ "principio": "Più copie di un elemento (banconote, loghi, fogli, polaroid, icone) partono sovrapposte e si aprono in direzioni diverse con keyframe di posizione e rotazione sfasati, anche invertiti; ogni copia entra in un momento diverso e crea una scia o un ventaglio.",
+ "passi_ae": [
+  "Selezionare due livelli banconota e Ctrl+Shift+D per averne quattro",
+  "Attivare 3D sulle copie, espandere i keyframe all'inizio e spostarle",
+  "Keyframe di position con P per spostare le banconote dietro la camera e poi in avanti",
+  "Offset dei keyframe per allinearli alla fine della transizione, poi Z per avvicinare alla camera",
+  "Mascherare il logo, ridimensionarlo e precomporlo",
+  "Attivare il 3D sui loghi e posizionarli dietro il numero 50 con la Z",
+  "Creare keyframe di posizione (P) per ciascun logo, facendoli esplodere in direzioni diverse",
+  "Selezionare i keyframe e usare un grafico a picco",
+  "Allontanare la camera con Position se i loghi sono troppo vicini",
+  "Selezionare tutti e quattro i fogli incluso lo sfondo e creare keyframe di posizione e di Z rotation con Shift+R"
+ ],
+ "keywords": [
+  "card",
+  "con",
+  "keyframe",
+  "posizione",
+  "sfasati",
+  "entrata",
+  "sfasata"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

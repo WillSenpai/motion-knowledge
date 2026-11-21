@@ -1,0 +1,199 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-076",
+ "slug": "text-gradient-fill",
+ "name": "Gradiente sul testo",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Un gradiente verticale (bianco → blu) colora il testo come Gradient Overlay o Gradient Ramp di After Effects. Il «blend with original» è modellato con la copia a gradiente che sale di opacità da 0 a 1 sopra il testo piatto.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "editing",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "colore1": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore in basso del gradiente"
+  },
+  "colore2": {
+   "type": "color",
+   "default": "#2f6bff",
+   "label": "Colore in alto del gradiente"
+  },
+  "opacitaFinale": {
+   "type": "number",
+   "default": 1,
+   "label": "Intensità finale del gradiente (blend with original 0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo piatto"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing del blend",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power3.out"
+   ]
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 260,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "blocco",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "base",
+   "type": "text",
+   "parent": "blocco",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "gradiente",
+   "type": "text",
+   "parent": "blocco",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "position": "absolute",
+    "color": "transparent",
+    "WebkitTextFillColor": "transparent",
+    "backgroundImage": {
+     "template": "linear-gradient(0deg, {colore1} 0%, {colore2} 100%)"
+    },
+    "WebkitBackgroundClip": "text",
+    "backgroundClip": "text",
+    "opacity": 0
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "gradiente",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo piatto, gradiente non visibile (blend 0).",
+  "final": "Testo con gradiente verticale alla piena intensità."
+ },
+ "constraints": [
+  "Il gradiente è ritagliato sul testo (background-clip: text). Angolo −90° di AE = dal basso verso l'alto (0deg in CSS).",
+  "Valori del lotto: opacità 30% del Gradient Overlay e opacità gradiente 66 sono stime: qui l'intensità è il parametro opacitaFinale (default 1 = blend with original 100).",
+  "Il 4-Color Gradient e il preset Flow «mid graph» non sono modellati: due colori e un easing."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "gradiente",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "gradiente",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "opacitaFinale": 1
+    }
+   }
+  ]
+ }
+}

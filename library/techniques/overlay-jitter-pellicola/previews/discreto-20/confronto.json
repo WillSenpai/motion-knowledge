@@ -1,0 +1,33 @@
+{
+  "compId": "overlay-jitter-pellicola--discreto-20",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994029
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.990507
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.990534
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.990855
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.99091
+    }
+  ],
+  "creato": "2026-11-21T00:04:39.955Z",
+  "ssimMinimo": 0.990507
+}

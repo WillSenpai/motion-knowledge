@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["separazione","profondità","con","scala","compensata","z"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Separazione in profondità con scala compensata
 
@@ -157,4 +157,4 @@ Anteprime: [default](../library/techniques/separazione-z-con-scala/previews/defa
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

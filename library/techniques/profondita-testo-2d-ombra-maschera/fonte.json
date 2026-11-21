@@ -1,0 +1,84 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «profondita-testo-2d-ombra-maschera»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "profondita-testo-2d-ombra-maschera",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "3E9IqnLcy9Q",
+   "titolo": "This Editing Method Makes Any Reel Look Premium (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=3E9IqnLcy9Q&t=136s",
+   "minuti": [
+    "2:16",
+    "2:38"
+   ]
+  },
+  {
+   "id": "dHj6WflTmdE",
+   "titolo": "10 Stupidly Easy Editing Tricks You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=dHj6WflTmdE&t=85s",
+   "minuti": [
+    "1:25",
+    "2:51"
+   ]
+  },
+  {
+   "id": "zC1TBSXD-20",
+   "titolo": "Make Your Reels Feel Premium with these Editing Tricks | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=zC1TBSXD-20&t=68s",
+   "minuti": [
+    "1:08",
+    "1:32"
+   ]
+  },
+  {
+   "id": "AKuqqPuciy0",
+   "titolo": "How To Edit Perfect Visual Hooks for Instagram in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=AKuqqPuciy0&t=42s",
+   "minuti": [
+    "0:42",
+    "1:27"
+   ]
+  },
+  {
+   "id": "pNvvrtCLxXM",
+   "titolo": "Eye-Catching Text Made Easy (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=pNvvrtCLxXM&t=29s",
+   "minuti": [
+    "0:29",
+    "0:59"
+   ]
+  }
+ ],
+ "principio": "Maschera rettangolare invertita con feather alto, inner shadow e drop shadow a distanza 0, o Gradient Overlay al 30% a -90 gradi, scuriscono una parte del testo: l'ombra separa righe o livelli e simula profondità 3D.",
+ "passi_ae": [
+  "Selezionare il layer 'clean' (testo ingrandito, duplicato)",
+  "Strumento Rettangolo: disegnare la maschera che ritaglia parte del testo",
+  "Premere F per il feather e alzarlo",
+  "Attivare Inverted sulla maschera: compare l'ombra",
+  "Ripetuta a 6:11 sulla parte alta del testo con feather 30 (variante)",
+  "Rectangle tool su un layer di testo",
+  "Premi F e aumenta la Mask Feather",
+  "Facoltativo: anima il testo con un'animazione che scorre dentro la maschera (random up o random down)",
+  "Rectangle tool sul testo inferiore, invertito",
+  "F per la Mask Feather, aumenta il valore"
+ ],
+ "keywords": [
+  "profondità",
+  "testo",
+  "con",
+  "ombre",
+  "maschere",
+  "profondita",
+  "ombra",
+  "maschera"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "curve-contrasto-ombre--ombre-profonde",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99344
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.59708
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.992875
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.992615
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.990926
+    }
+  ],
+  "creato": "2026-11-21T00:07:46.339Z",
+  "ssimMinimo": 0.59708
+}

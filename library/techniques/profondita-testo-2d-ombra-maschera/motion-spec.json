@@ -1,0 +1,469 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-070",
+ "slug": "profondita-testo-2d-ombra-maschera",
+ "name": "Profondità su testo 2D con ombre e maschere",
+ "category": "testo",
+ "description": "Due righe di testo piatto, sovrapposte, ricevono profondità da un'ombra che ne scurisce solo una parte: una copia scura del testo con maschera a gradiente sfumato (la maschera rettangolare invertita con feather alto di After Effects, o il Gradient Overlay al 30%) e una drop shadow a distanza 0 e softness alta. L'ombra separa le righe come fossero su piani diversi.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "DEPTH",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 230,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#7d8299",
+   "label": "Sfondo"
+  },
+  "testo2": {
+   "type": "string",
+   "default": "LAYERS",
+   "label": "Testo (riga 2)"
+  },
+  "spaziatura": {
+   "type": "number",
+   "default": -50,
+   "label": "Distanza tra le righe (px; negativa = righe sovrapposte)",
+   "min": -200,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "opacitaOmbra": {
+   "type": "number",
+   "default": 0.3,
+   "label": "Opacità dell'ombra sul testo (0-1; Bart: 30%)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "ombraSolida": {
+   "type": "number",
+   "default": 20,
+   "label": "Dove finisce la parte piena dell'ombra (% altezza)",
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "unit": "%"
+  },
+  "ombraFine": {
+   "type": "number",
+   "default": 70,
+   "label": "Dove l'ombra è sfumata del tutto (% altezza; feather = fine - solida; variante Bart: feather 30)",
+   "min": 10,
+   "max": 100,
+   "step": 1,
+   "unit": "%"
+  },
+  "angolo1": {
+   "type": "number",
+   "default": 0,
+   "label": "Direzione ombra riga 1 (gradi CSS: 0 = scura in basso, 180 = scura in alto)",
+   "min": 0,
+   "max": 360,
+   "step": 90,
+   "unit": "deg"
+  },
+  "angolo2": {
+   "type": "number",
+   "default": 180,
+   "label": "Direzione ombra riga 2",
+   "min": 0,
+   "max": 360,
+   "step": 90,
+   "unit": "deg"
+  },
+  "coloreOmbra": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Colore dell'ombra"
+  },
+  "morbidezza": {
+   "type": "number",
+   "default": 75,
+   "label": "Softness della drop shadow (px)",
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px"
+  },
+  "opacitaDrop": {
+   "type": "number",
+   "default": 0.6,
+   "label": "Opacità della drop shadow (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing dell'ombra",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "sine.inOut"
+   ]
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": {
+     "param": "spaziatura",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "riga1",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "relative",
+    "display": "block"
+   }
+  },
+  {
+   "id": "testo1",
+   "type": "text",
+   "parent": "riga1",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "ombra1",
+   "type": "text",
+   "parent": "riga1",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreOmbra"
+    },
+    "textAlign": "center",
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "opacity": 0,
+    "WebkitMaskImage": {
+     "template": "linear-gradient({angolo1|deg}, #000 {ombraSolida|%}, transparent {ombraFine|%})"
+    },
+    "maskImage": {
+     "template": "linear-gradient({angolo1|deg}, #000 {ombraSolida|%}, transparent {ombraFine|%})"
+    }
+   }
+  },
+  {
+   "id": "riga2",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "relative",
+    "display": "block"
+   }
+  },
+  {
+   "id": "testo2",
+   "type": "text",
+   "parent": "riga2",
+   "text": {
+    "param": "testo2"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "ombra2",
+   "type": "text",
+   "parent": "riga2",
+   "text": {
+    "param": "testo2"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreOmbra"
+    },
+    "textAlign": "center",
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "opacity": 0,
+    "WebkitMaskImage": {
+     "template": "linear-gradient({angolo2|deg}, #000 {ombraSolida|%}, transparent {ombraFine|%})"
+    },
+    "maskImage": {
+     "template": "linear-gradient({angolo2|deg}, #000 {ombraSolida|%}, transparent {ombraFine|%})"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "ombra1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaOmbra"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "ombra2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaOmbra"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo1",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreOmbra"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "morbidezza"
+      },
+      {
+       "param": "opacitaDrop"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo2",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreOmbra"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "morbidezza"
+      },
+      {
+       "param": "opacitaDrop"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Due righe di testo piatto, senza ombre.",
+  "final": "Le righe hanno una parte scurita dal gradiente e una drop shadow morbida: separazione in profondità."
+ },
+ "constraints": [
+  "La maschera rettangolare invertita con feather di After Effects è resa con una copia scura del testo con maschera a gradiente lineare (CSS mask-image, statica): è l'equivalente della parte «Gradient Overlay» (Bart: 30% a -90°). La maschera a forma libera non esiste nei motori.",
+  "Valori di Bart: Gradient Overlay 30%, feather della variante 30, drop shadow con distanza 0 e softness circa 150. Softness 150 di After Effects non ha la stessa scala del raggio CSS: 75 px è una stima (dichiarata). Opacità della drop shadow 0,6 e posizioni dell'ombra (20% pieno, sfuma a 70%) stimate.",
+  "L'Inner Shadow sul testo è assorbita dall'ombra a gradiente; l'animazione del testo che scorre dentro la maschera (random up / down) non è modellata: per quella vedi masked-text-reveal.",
+  "L'ombra scura è una copia sovrapposta del testo con lo stesso font: cambiando font o corpo si aggiornano entrambi (sono pilotati dagli stessi parametri).",
+  "Lo sfondo di default è chiaro (#7d8299) perché una drop shadow nera su fondo nero non si vede."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "ombra1",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "ombra1",
+    "property": "opacity",
+    "equals": 0.3,
+    "when": {
+     "opacitaOmbra": 0.3
+    }
+   },
+   {
+    "frame": "end",
+    "element": "ombra2",
+    "property": "opacity",
+    "equals": 0.3,
+    "when": {
+     "opacitaOmbra": 0.3
+    }
+   },
+   {
+    "frame": 0,
+    "element": "testo1",
+    "property": "shadow",
+    "equals": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "testo1",
+    "property": "shadow",
+    "equals": [
+     0,
+     0,
+     75,
+     0.6
+    ],
+    "when": {
+     "morbidezza": 75,
+     "opacitaDrop": 0.6
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

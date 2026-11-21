@@ -1,0 +1,82 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «radial-blur-animato»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "radial-blur-animato",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "579g9MPOkBs",
+   "titolo": "The Editing Style Every Editor Should Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=579g9MPOkBs&t=1225s",
+   "minuti": [
+    "20:25",
+    "26:06"
+   ]
+  },
+  {
+   "id": "EGbdyIUKCgk",
+   "titolo": "Banger Animation Step by Step | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=EGbdyIUKCgk&t=1196s",
+   "minuti": [
+    "19:56",
+    "20:19"
+   ]
+  },
+  {
+   "id": "gCE4T6ebYy8",
+   "titolo": "I made NETFLIX AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gCE4T6ebYy8&t=1097s",
+   "minuti": [
+    "18:17",
+    "19:02"
+   ]
+  },
+  {
+   "id": "gyo7An-3XrM",
+   "titolo": "How to actually make Banger Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gyo7An-3XrM&t=183s",
+   "minuti": [
+    "3:03",
+    "3:23"
+   ]
+  },
+  {
+   "id": "levu6s1YWS4",
+   "titolo": "How to edit a Banger Hook for Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=levu6s1YWS4&t=439s",
+   "minuti": [
+    "7:19",
+    "8:03"
+   ]
+  }
+ ],
+ "principio": "CC Radial (Fast) Blur con Amount keyframato da 0 a un valore piccolo (2-20) e poi di nuovo a 0, o con zoom su Brightest, dà un effetto spin o zoom burst durante il movimento e svanisce a fine corsa.",
+ "passi_ae": [
+  "Adjustment layer 'CC Radial Fast Blur', zoom Brightest, Amount keyframato da 0 al valore voluto",
+  "F9 sul keyframe e picco spostato a sinistra nel Graph Editor",
+  "Scena 2: CC Radial Fast Blur su soggetto (Ctrl+D), Amount 60, zoom Brightest, modalità Add, keyframe a 0 per il picco",
+  "Sfondo: Tint, poi Vignette con Angle of View intorno a 80",
+  "Motion Tile sullo sfondo",
+  "Adjustment layer blur con effetto Radial Blur",
+  "Amount = 20",
+  "Keyframe iniziale e finale impostati a 0",
+  "Livello di regolazione 'Radial blur' con l'effetto Radial Blur",
+  "Keyframe di Amount da 0 a 5 (con U)"
+ ],
+ "keywords": [
+  "radial",
+  "blur",
+  "animato",
+  "spin",
+  "zoom",
+  "burst"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["movimento","frame","rate","ridotto","low","stepped","motion"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Low Frame Rate Stepped Motion
 
@@ -143,4 +143,4 @@ Anteprime: [default](../library/techniques/low-frame-rate-stepped-motion/preview
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

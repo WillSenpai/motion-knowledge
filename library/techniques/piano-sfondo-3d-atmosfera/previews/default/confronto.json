@@ -1,0 +1,33 @@
+{
+  "compId": "piano-sfondo-3d-atmosfera",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.997444
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.996904
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.998095
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.998046
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.997877
+    }
+  ],
+  "creato": "2026-11-21T00:06:29.945Z",
+  "ssimMinimo": 0.996904
+}

@@ -1,0 +1,354 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-064",
+ "slug": "overlay-jitter-pellicola",
+ "name": "Overlay jitter e rumore animato",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Una texture di graffi e un rumore animato (jitter) sovrapposti alla scena in modalità Screen aggiungono polvere e segni di pellicola. Il rumore cambia seme a scatti (time*6 = 6 variazioni al secondo); la texture dei graffi può essere sostituita da un'immagine reale.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "FILM",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "immagine": {
+   "type": "string",
+   "default": "",
+   "label": "Texture graffi/macchie: file o URL (vuoto = graffi procedurali)"
+  },
+  "opacitaTexture": {
+   "type": "number",
+   "default": 0.5,
+   "label": "Opacità della texture (0-1; Bart 20% o 50%)",
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  "opacitaRumore": {
+   "type": "number",
+   "default": 0.2,
+   "label": "Opacità del rumore jitter (0-1; stimata)",
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  "grana": {
+   "type": "number",
+   "default": 0.35,
+   "label": "Frequenza del rumore (più alta = più fine)",
+   "min": 0.02,
+   "max": 1.5,
+   "step": 0.01
+  },
+  "variazioni": {
+   "type": "integer",
+   "default": 6,
+   "min": 0,
+   "max": 200,
+   "label": "Cambi di seme nella durata (time*6: 6 al secondo)"
+  },
+  "posterizeFps": {
+   "type": "integer",
+   "default": 0,
+   "min": 0,
+   "max": 30,
+   "label": "Movimento a scatti (fps, 0 = continuo)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.out",
+   "suggested": [
+    "power2.out",
+    "expo.out",
+    "sine.inOut"
+   ],
+   "label": "Easing della dissolvenza"
+  },
+  "coloreScena1": {
+   "type": "color",
+   "default": "#3a2a52",
+   "label": "Scena: colore in alto"
+  },
+  "coloreScena2": {
+   "type": "color",
+   "default": "#14101f",
+   "label": "Scena: colore in basso"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 250,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo"
+  }
+ },
+ "posterizeFps": {
+  "param": "posterizeFps"
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fxJitter",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "grain"
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "isolation": "isolate"
+   }
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(160deg, {coloreScena1} 0%, {coloreScena2} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "graffi",
+   "type": "image",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "mixBlendMode": "screen",
+    "opacity": 0,
+    "backgroundImage": {
+     "param": "immagine",
+     "url": true,
+     "fallback": "repeating-linear-gradient(90deg, transparent 0px, transparent 61px, rgba(255,255,255,0.55) 61px, rgba(255,255,255,0.55) 62px, transparent 62px, transparent 173px), repeating-linear-gradient(90deg, transparent 0px, transparent 97px, rgba(255,255,255,0.3) 97px, rgba(255,255,255,0.3) 99px, transparent 99px, transparent 311px), radial-gradient(circle at 22% 31%, rgba(255,255,255,0.8) 0, rgba(255,255,255,0.8) 1.4%, transparent 1.8%), radial-gradient(circle at 71% 58%, rgba(255,255,255,0.7) 0, rgba(255,255,255,0.7) 2%, transparent 2.4%), radial-gradient(circle at 44% 83%, rgba(255,255,255,0.8) 0, rgba(255,255,255,0.8) 1%, transparent 1.4%), linear-gradient(180deg, #000, #000)"
+    }
+   }
+  },
+  {
+   "id": "jitter",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "filter": "url(#fxJitter)",
+    "mixBlendMode": "screen",
+    "opacity": 0
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "graffi",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaTexture"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "jitter",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaRumore"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fxJitter",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "grana"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "grana"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fxJitter",
+   "property": "seed",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "variazioni"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena pulita, texture e rumore a opacità 0.",
+  "final": "Scena con graffi in Screen (50%) e rumore jitter (20%); il rumore cambia a ogni seme."
+ },
+ "constraints": [
+  "Nessuna texture reale è inclusa (viene dal pacchetto di Bart): senza immagine i graffi sono procedurali (linee verticali sottili e macchie in CSS). Per usarne una vera passare il file in «immagine»; se è orizzontale ruotarla prima (Rotazione Z 90 nel tutorial: le linee del fallback sono già verticali per il 9:16).",
+  "Il jitter è rumore fractalNoise uniforme con seed a scatti. Il Turbulent Noise di After Effects scalato in verticale (Scale Height 300, fractal type turbulent sharp) non è riprodotto: il filtro ha la stessa frequenza nei due assi.",
+  "Con posterizeFps > 0 l'ultimo fotogramma non coincide con quello finale (il movimento resta sull'ultimo scatto): i check finali valgono a posterizeFps 0. Il seed va da 0 a «variazioni» nella durata (time*6 = 6 cambi al secondo, perciò 6 su 30 fotogrammi); con durate più lunghe aumentare in proporzione. In HyperFrames usa il campionatore.",
+  "Valori di Bart: modalità Screen; opacità 20% o 50% per la texture; l'opacità del rumore (20%) è stimata. Track matte su BG cover, 3D con spostamento in Z e solido «overlay» non sono modellati.",
+  "Un elemento position:absolute viene disegnato sopra i fratelli non posizionati: sfondoScena ha zIndex -1 e le texture stanno sopra il testo di proposito."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "graffi",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "graffi",
+    "property": "opacity",
+    "equals": 0.5,
+    "when": {
+     "opacitaTexture": 0.5,
+     "posterizeFps": 0
+    }
+   },
+   {
+    "frame": "end",
+    "element": "jitter",
+    "property": "opacity",
+    "equals": 0.2,
+    "when": {
+     "opacitaRumore": 0.2,
+     "posterizeFps": 0
+    }
+   },
+   {
+    "frame": 0,
+    "element": "fxJitter",
+    "property": "seed",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "fxJitter",
+    "property": "seed",
+    "equals": 6,
+    "when": {
+     "variazioni": 6,
+     "posterizeFps": 0
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "livelli-ruotati-opposti--forte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998765
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.998592
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.998485
+    },
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 0.998071
+    },
+    {
+      "frame": 39,
+      "secondi": 1.3,
+      "ssim": 0.998226
+    }
+  ],
+  "creato": "2026-11-20T20:37:05.470Z",
+  "ssimMinimo": 0.998071
+}

@@ -1,0 +1,89 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 6 video (voce di catalogo «bounce-posizione-rotazione»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "bounce-posizione-rotazione",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 6
+ },
+ "video": [
+  {
+   "id": "2qYGJ_xTGiQ",
+   "titolo": "Master Viral Apple Motion Graphics in 20 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=2qYGJ_xTGiQ&t=112s",
+   "minuti": [
+    "1:52",
+    "4:55"
+   ]
+  },
+  {
+   "id": "BVfJAGPIvG0",
+   "titolo": "How to Animate IPhone Calendar (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BVfJAGPIvG0&t=428s",
+   "minuti": [
+    "7:08",
+    "7:50"
+   ]
+  },
+  {
+   "id": "cXbcQuS2frM",
+   "titolo": "The actual breakdown of Apple UI Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cXbcQuS2frM&t=148s",
+   "minuti": [
+    "2:28",
+    "3:35"
+   ]
+  },
+  {
+   "id": "vYrYocFsONw",
+   "titolo": "Every Editor Should Know This | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=vYrYocFsONw&t=240s",
+   "minuti": [
+    "4:00",
+    "4:43"
+   ]
+  },
+  {
+   "id": "x25TWuXAn1E",
+   "titolo": "5 Editing Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=x25TWuXAn1E&t=154s",
+   "minuti": [
+    "2:34",
+    "4:29"
+   ]
+  },
+  {
+   "id": "qwCMFqPTF88",
+   "titolo": "When You Make Apple Style Dynamic (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=qwCMFqPTF88&t=88s",
+   "minuti": [
+    "1:28",
+    "2:18"
+   ]
+  }
+ ],
+ "principio": "La stessa espressione di rimbalzo su Position, Scale e Rotation (copiata dai commenti) con keyframe a intervalli irregolari e picco nel graph editor dà un movimento elastico e vivo, per cuori, bottoni, cartelle e flick.",
+ "passi_ae": [
+  "Pick whip dal cuore al frame",
+  "Espressione di rimbalzo copiata dal materiale del tutorial, incollata con Alt+clic sullo stopwatch di rotation, scale e position del frame, e rotation e position del cuore",
+  "Position: keyframe più avanti, Y più in basso all'inizio",
+  "Keyframe Assistant > Easy Ease; Graph Editor: handle spinto a sinistra e sollevato",
+  "Rotation e scale: F9, picco spostato a sinistra e sollevato",
+  "Cuore: rotation copiata dal frame, position con keyframe più in basso; keyframe spostati di due frame",
+  "Keyframe di Rotation sul flick: spostamento a sinistra e ritorno a zero",
+  "Espressione di Position copiata con Alt+click su Rotation",
+  "Seleziona i primi due keyframe di rotazione e applica F9",
+  "Alt+click sul cronometro di Position, Scale e Rotation"
+ ],
+ "keywords": [
+  "rimbalzo",
+  "posizione",
+  "rotazione",
+  "bounce"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

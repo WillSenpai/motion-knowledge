@@ -1,0 +1,323 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-071",
+ "slug": "rough-edges-mano",
+ "name": "Contorni ruvidi disegnati a mano",
+ "category": "effetto",
+ "description": "Rough Edges di After Effects: i contorni di linee, cerchi e testo diventano irregolari come un tratto a mano. Resa con un filtro SVG di displacement (rumore frattale che sposta i bordi); la «complessità» è la frequenza del rumore, il «border» l'ampiezza dello spostamento, e l'Evolution (espressione time*6) fa avanzare il seme del rumore: il tratto «ribolle».",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "ROUGH",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "intensita": {
+   "type": "number",
+   "default": 12,
+   "label": "Ampiezza dei bordi ruvidi (px di spostamento; Bart: Border 6 → circa 12)",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "px"
+  },
+  "complessita": {
+   "type": "number",
+   "default": 10,
+   "label": "Complexity (Bart: 10)",
+   "min": 1,
+   "max": 30,
+   "step": 0.5
+  },
+  "evoluzione": {
+   "type": "boolean",
+   "default": true,
+   "label": "Evolution animata (Bart: time*6; falso = tratto fermo)"
+  },
+  "velocitaEvoluzione": {
+   "type": "number",
+   "default": 6,
+   "label": "Seme raggiunto a fine durata (Bart: time*6 = 6 in un secondo)",
+   "min": 1,
+   "max": 60,
+   "step": 1
+  },
+  "coloreTratto": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del tratto"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 18,
+   "label": "Spessore del tratto (px)",
+   "min": 4,
+   "max": 60,
+   "step": 1,
+   "unit": "px"
+  },
+  "diametro": {
+   "type": "number",
+   "default": 520,
+   "label": "Diametro del cerchio (px)",
+   "min": 100,
+   "max": 900,
+   "step": 10,
+   "unit": "px"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "displace"
+   }
+  },
+  {
+   "id": "disegno",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "display": "flex",
+    "flexDirection": "column",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "gap": "70px",
+    "filter": "url(#fx)"
+   }
+  },
+  {
+   "id": "cerchio",
+   "type": "shape",
+   "parent": "disegno",
+   "style": {
+    "width": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "height": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "borderRadius": "50%",
+    "border": {
+     "template": "{spessore|px} solid {coloreTratto}"
+    },
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "linea",
+   "type": "shape",
+   "parent": "disegno",
+   "style": {
+    "width": "760px",
+    "height": {
+     "param": "spessore",
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreTratto"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "disegno",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fx",
+   "property": "displaceScale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "intensita"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "complessita",
+      "scale": 0.004
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "complessita",
+      "scale": 0.004
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "seed",
+   "enabledBy": "evoluzione",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "velocitaEvoluzione"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Cerchio, linea e testo con contorni già ruvidi (seme 1).",
+  "final": "Stesso disegno con un altro seme del rumore: contorni diversi (tratto che ribolle)."
+ },
+ "constraints": [
+  "Rough Edges non esiste come effetto nei motori: è un feDisplacementMap con feTurbulence (fractalNoise, 2 ottave). Il bordo è spostato, non «mangiato»: il risultato è un tratto irregolare, non identico a quello di After Effects.",
+  "Stimati: Border 6 → ampiezza 12 px (scala 2×); Complexity 10 → frequenza 0,04 (0,004 per punto di complessità). Bart dà Border 6-40 e Complexity circa 10, Scale 100: nessuna taratura numerica sul risultato.",
+  "Evolution con espressione time*6: il seme (intero) sale da 1 a «velocitaEvoluzione» lungo la durata (6 = valore dopo 1 s con time*6). Con 30 fotogrammi coincide con il tutorial; per durate diverse regolare il parametro. Per un tratto fermo spegnere «evoluzione».",
+  "Non modellati: Roughen Color (bordo arancione «bruciato»), Fast Box Blur 1 per addolcire, Drop Shadow per la separazione, applicazione a griglie o stripe (qui: cerchio, linea e testo).",
+  "In HyperFrames le tracce del filtro usano il campionatore (come displacement e chromatic)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 12,
+    "when": {
+     "intensita": 12
+    }
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 12,
+    "when": {
+     "intensita": 12
+    }
+   },
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "baseFrequency",
+    "equals": 0.04,
+    "when": {
+     "complessita": 10
+    }
+   },
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "seed",
+    "equals": 1,
+    "when": {
+     "evoluzione": true
+    }
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "seed",
+    "equals": 6,
+    "when": {
+     "evoluzione": true,
+     "velocitaEvoluzione": 6
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 6 video (voce di catalogo «vetro-distorsione-displacement»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "vetro-distorsione-displacement",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 6
+ },
+ "video": [
+  {
+   "id": "201iywIy74c",
+   "titolo": "5 Editing Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=201iywIy74c&t=773s",
+   "minuti": [
+    "12:53",
+    "15:41"
+   ]
+  },
+  {
+   "id": "KIwWPYDEMsc",
+   "titolo": "I made PlayStation AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=KIwWPYDEMsc&t=409s",
+   "minuti": [
+    "6:49",
+    "8:13"
+   ]
+  },
+  {
+   "id": "Pcpr6hhqB_M",
+   "titolo": "How to create Glass Effect in Apple Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Pcpr6hhqB_M&t=130s",
+   "minuti": [
+    "2:10",
+    "3:36"
+   ]
+  },
+  {
+   "id": "gr-znnBnhpk",
+   "titolo": "How to make iMessage Text Bubble Animation in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gr-znnBnhpk&t=946s",
+   "minuti": [
+    "15:46",
+    "16:47"
+   ]
+  },
+  {
+   "id": "oveMo0zgiqI",
+   "titolo": "5 Text Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=oveMo0zgiqI&t=481s",
+   "minuti": [
+    "8:01",
+    "10:33"
+   ]
+  },
+  {
+   "id": "ybI9bjMJgqE",
+   "titolo": "Master UI Animations in Apple Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ybI9bjMJgqE&t=1301s",
+   "minuti": [
+    "21:41",
+    "25:39"
+   ]
+  }
+ ],
+ "principio": "Un adjustment layer con blur, esposizione, noise e scala 110-125 deforma lo sfondo con una Displacement Map ricavata dai bordi bianchi della forma (barra, cestino, testo): solo il contorno rifrange, con bordo più chiaro e distorto. Può includere Wave Warp per onde.",
+ "passi_ae": [
+  "Round rectangle nero rinominato bar; duplicare con Ctrl+D come edge",
+  "Collegare la size di entrambi con il pick whip, poi deselezionare constraint proportions per cambiare solo X",
+  "Keyframe di size e picco a sinistra nel graph editor",
+  "Inner Glow dagli Layer Styles di edge, con size aumentato e colore bianco",
+  "Bar come adjustment layer e Fast Box Blur con radius 9, poi Exposure a 0.5",
+  "Displacement Map con layer edge; Max Horizontal Displacement 70, Max Vertical Displacement 45",
+  "Testo bianco e preset di animazione da Motion Essence (blur up)",
+  "Forma a onda, applicare Wave Warp con valore -180, pinning centrale, velocità 3,5",
+  "Precomporre e aggiungere Exposure -1,5, Transform 125, Noise 8, Gaussian Blur 30",
+  "Trasformare il livello in livello di regolazione"
+ ],
+ "keywords": [
+  "vetro",
+  "con",
+  "rifrazione",
+  "bordi",
+  "distorsione",
+  "displacement"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso default guardato (21/11): effetto visibile e uguale nei due motori; SSIM sotto 0,995 per differenze di antialiasing/sfumatura"
+}

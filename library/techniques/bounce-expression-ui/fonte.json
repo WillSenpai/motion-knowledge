@@ -1,0 +1,91 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 7 video (voce di catalogo «bounce-expression-ui»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "bounce-expression-ui",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 7
+ },
+ "video": [
+  {
+   "id": "6NzEuOXCS10",
+   "titolo": "Your Edits Look CHEAP? Watch This | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=6NzEuOXCS10&t=784s",
+   "minuti": [
+    "13:04",
+    "14:47"
+   ]
+  },
+  {
+   "id": "8xRhfmUNeRU",
+   "titolo": "How to make Trending UI Animations in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8xRhfmUNeRU&t=773s",
+   "minuti": [
+    "12:53",
+    "13:35"
+   ]
+  },
+  {
+   "id": "JgQrFKR6LGk",
+   "titolo": "Every Editor Uses that Bounce Effect - You Should Too (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=JgQrFKR6LGk&t=219s",
+   "minuti": [
+    "3:39",
+    "4:28"
+   ]
+  },
+  {
+   "id": "YXOSnWXWo_I",
+   "titolo": "How to actually make Trending UI Animations in After Effects! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=YXOSnWXWo_I&t=783s",
+   "minuti": [
+    "13:03",
+    "17:56"
+   ]
+  },
+  {
+   "id": "gD-ypLsKls4",
+   "titolo": "How to actually make UI Editing Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gD-ypLsKls4&t=1041s",
+   "minuti": [
+    "17:21",
+    "20:10"
+   ]
+  },
+  {
+   "id": "hrMDzK2v2bA",
+   "titolo": "This animation is not for beginners (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hrMDzK2v2bA&t=23s",
+   "minuti": [
+    "0:23",
+    "1:08"
+   ]
+  }
+ ],
+ "principio": "Posizione, Size, scala o rotazione di pulsanti, card e miniature oscillano con la stessa espressione di rimbalzo copiata, con tempi sfasati di pochi frame.",
+ "passi_ae": [
+  "Disegnare un rettangolo arrotondato per il bottone, rinominarlo button e applicare l'espressione di rimbalzo alla posizione copiandola dal livello artista",
+  "Creare una precomp con bottone e testo (tasto destro > Precompose)",
+  "Nel testo del bottone impostare Animator 1 Y a -100 per una animazione piu' sottile rispetto a quella del titolo",
+  "Collegare il testo al bottone tramite Pattern and Link (Parent and Link)",
+  "Applicare un keyframe di opacita' da 0% a 100% con easy ease",
+  "Creare un rettangolo con Rounded Rectangle Tool e deselezionare Constrain Proportions",
+  "Keyframe della scala in X a un valore maggiore",
+  "Copiare l'espressione di scala dal navigatore 1 e incollarla con Alt+clic sullo stopwatch",
+  "Eliminare l'effetto Round Corners quando il rettangolo si allunga e impostare un keyframe di posizione",
+  "Mascherare la miniatura con angoli arrotondati"
+ ],
+ "keywords": [
+  "elementi",
+  "con",
+  "rimbalzo",
+  "espressione",
+  "bounce",
+  "expression"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

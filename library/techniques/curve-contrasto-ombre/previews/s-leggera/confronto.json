@@ -1,0 +1,33 @@
+{
+  "compId": "curve-contrasto-ombre--s-leggera",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.990989
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.750404
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.990581
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.990151
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.989568
+    }
+  ],
+  "creato": "2026-11-21T00:08:24.265Z",
+  "ssimMinimo": 0.750404
+}

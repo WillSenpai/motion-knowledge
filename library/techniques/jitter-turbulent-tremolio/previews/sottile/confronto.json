@@ -1,0 +1,33 @@
+{
+  "compId": "jitter-turbulent-tremolio--sottile",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999864
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999864
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999864
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999848
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999862
+    }
+  ],
+  "creato": "2026-11-20T20:32:33.180Z",
+  "ssimMinimo": 0.999848
+}

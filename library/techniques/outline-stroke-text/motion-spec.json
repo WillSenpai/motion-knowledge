@@ -1,0 +1,315 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-077",
+ "slug": "outline-stroke-text",
+ "name": "Testo solo contorno",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Il testo ha solo lo stroke (riempimento disattivato). Entra da sinistra con coda lunga; sotto resta una copia piena che compare quando il contorno arriva al centro, e un alone (Deep Glow) si accende con il riempimento.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "STROKE",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "spessore": {
+   "type": "number",
+   "default": 5,
+   "label": "Spessore del contorno (px)",
+   "min": 1,
+   "max": 30,
+   "step": 0.5,
+   "unit": "px"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 60,
+   "label": "Distanza di partenza da sinistra (% della larghezza del testo)",
+   "min": 0,
+   "max": 200,
+   "step": 5
+  },
+  "glow": {
+   "type": "number",
+   "default": 40,
+   "label": "Raggio dell'alone quando il riempimento si accende (px; 0 = nessuno)",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "colorStroke": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del contorno"
+  },
+  "colorFill": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del riempimento"
+  },
+  "coloreGlow": {
+   "type": "color",
+   "default": "#7aa8ff",
+   "label": "Colore dell'alone"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing dell'arrivo",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ]
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "blocco",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "pieno",
+   "type": "text",
+   "parent": "blocco",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "position": "absolute",
+    "color": {
+     "param": "colorFill"
+    },
+    "opacity": 0
+   }
+  },
+  {
+   "id": "contorno",
+   "type": "text",
+   "parent": "blocco",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": "transparent",
+    "WebkitTextFillColor": "transparent",
+    "WebkitTextStroke": {
+     "template": "{spessore|px} {colorStroke}"
+    },
+    "opacity": 0
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "contorno",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "distanza",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "contorno",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.2,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "pieno",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.7,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "pieno",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreGlow"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.7,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "glow"
+      },
+      0.8
+     ],
+     "easing": "power2.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Niente: il contorno non è ancora entrato.",
+  "final": "Contorno al centro con la copia piena e l'alone sotto."
+ },
+ "constraints": [
+  "Stroke con -webkit-text-stroke (centrato sul bordo del glifo).",
+  "Lo sfasamento di 1 fotogramma e lo spostamento di 3 fotogrammi del lotto sono stimati nel 70% di durata in cui il riempimento resta spento.",
+  "Deep Glow è a pagamento: l'alone è un drop-shadow, approssimazione.",
+  "Lo stroke del secondo cognome da sinistra e la maschera sfumata in basso non sono modellati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "contorno",
+    "property": "translate",
+    "equals": [
+     -60,
+     0
+    ],
+    "when": {
+     "distanza": 60
+    }
+   },
+   {
+    "frame": "end",
+    "element": "contorno",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "pieno",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "pieno",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

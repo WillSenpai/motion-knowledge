@@ -1,0 +1,33 @@
+{
+  "compId": "ombra-proiettata-duplicato--lunga-sfumata",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998935
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.998746
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.998732
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.998726
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.998726
+    }
+  ],
+  "creato": "2026-11-20T23:37:33.059Z",
+  "ssimMinimo": 0.998726
+}

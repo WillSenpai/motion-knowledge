@@ -1,0 +1,367 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-068",
+ "slug": "null-controller-globale",
+ "name": "Null controller globale per muovere tutto",
+ "category": "flusso-di-lavoro",
+ "version": "1.0.0",
+ "description": "Tutti i livelli (tre card e un testo) sono figli di un unico null controller; lo sfondo resta fuori. Spostare, scalare (fino a 140%) e inclinare leggermente il null muove l'intera composizione in blocco: drift verso l'alto con picco a sinistra, rotazione che passa per un valore negativo al centro e torna a zero, senza che i livelli si intersechino.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "ALL",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "spostamento": {
+   "type": "number",
+   "default": 140,
+   "label": "Spostamento verso l'alto (px)",
+   "min": -800,
+   "max": 800,
+   "step": 10,
+   "unit": "px"
+  },
+  "scala": {
+   "type": "number",
+   "default": 1.4,
+   "label": "Scala finale del controller (Bart: 140%)",
+   "min": 0.5,
+   "max": 2,
+   "step": 0.01
+  },
+  "rotazioneCentro": {
+   "type": "number",
+   "default": -3,
+   "label": "Rotazione al keyframe centrale (gradi, negativa)",
+   "min": -30,
+   "max": 30,
+   "step": 0.5,
+   "unit": "deg"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power3.inOut"
+   ],
+   "label": "Easing di scala e rotazione"
+  },
+  "easingDrift": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing dello spostamento (picco a sinistra)"
+  },
+  "coloreCard1": {
+   "type": "color",
+   "default": "#ff4d6d",
+   "label": "Card 1"
+  },
+  "coloreCard2": {
+   "type": "color",
+   "default": "#ffb347",
+   "label": "Card 2"
+  },
+  "coloreCard3": {
+   "type": "color",
+   "default": "#4dc3ff",
+   "label": "Card 3"
+  },
+  "sfondoA": {
+   "type": "color",
+   "default": "#241a3d",
+   "label": "Sfondo (fuori dal controller): colore in alto"
+  },
+  "sfondoB": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo (fuori dal controller): colore in basso"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 150,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Colore del quadro"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "sfondoFisso",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {sfondoA} 0%, {sfondoB} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "controller",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "60px"
+   }
+  },
+  {
+   "id": "card1",
+   "type": "shape",
+   "parent": "controller",
+   "style": {
+    "width": "700px",
+    "height": "200px",
+    "borderRadius": "50px",
+    "background": {
+     "param": "coloreCard1"
+    },
+    "boxShadow": "0 16px 32px rgba(0,0,0,0.35)"
+   }
+  },
+  {
+   "id": "card2",
+   "type": "shape",
+   "parent": "controller",
+   "style": {
+    "width": "700px",
+    "height": "200px",
+    "borderRadius": "50px",
+    "background": {
+     "param": "coloreCard2"
+    },
+    "boxShadow": "0 16px 32px rgba(0,0,0,0.35)"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "controller",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "card3",
+   "type": "shape",
+   "parent": "controller",
+   "style": {
+    "width": "700px",
+    "height": "200px",
+    "borderRadius": "50px",
+    "background": {
+     "param": "coloreCard3"
+    },
+    "boxShadow": "0 16px 32px rgba(0,0,0,0.35)"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "controller",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "spostamento",
+       "scale": -1
+      }
+     ],
+     "easing": {
+      "param": "easingDrift"
+     }
+    }
+   ]
+  },
+  {
+   "element": "controller",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scala"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "controller",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": {
+      "param": "rotazioneCentro"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Composizione intera al centro, scala 100%, senza rotazione.",
+  "final": "Composizione intera spostata in alto di 140 px e ingrandita al 140%, rotazione tornata a 0."
+ },
+ "constraints": [
+  "Il controller è un gruppo (null object): tutti i figli seguono lo spostamento, la scala e la rotazione. Lo sfondo, come nel tutorial («tranne lo sfondo»), è fuori dal gruppo e non si muove.",
+  "Valori di Bart: scala 140% (detta, spesso «leggero» in altre fonti), keyframe centrale di rotazione negativo, picco a sinistra sul movimento. Stimati: spostamento 140 px, rotazione -3°, dimensioni e colori delle card, il testo.",
+  "A scala 1,4 le card da 700 px diventano 980 px e restano nel quadro; per scale più alte ridurre la larghezza delle card.",
+  "Motion blur (shutter angle 100, phase -50) e l'espressione esterna applicata con Alt+clic non sono modellati. Il bounce si ottiene impostando easingDrift su spring(0.5) o back.out(1.5).",
+  "sfondoFisso ha zIndex -1: un elemento position:absolute coprirebbe i fratelli non posizionati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "controller",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "controller",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "controller",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "controller",
+    "property": "translate",
+    "equals": [
+     0,
+     -140
+    ],
+    "when": {
+     "spostamento": 140
+    }
+   },
+   {
+    "frame": "end",
+    "element": "controller",
+    "property": "scale",
+    "equals": 1.4,
+    "when": {
+     "scala": 1.4
+    }
+   },
+   {
+    "frame": "end",
+    "element": "controller",
+    "property": "rotate",
+    "equals": 0
+   }
+  ]
+ }
+}

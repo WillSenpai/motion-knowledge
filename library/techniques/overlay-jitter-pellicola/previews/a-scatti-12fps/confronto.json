@@ -1,0 +1,33 @@
+{
+  "compId": "overlay-jitter-pellicola--a-scatti-12fps",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994405
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.990823
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.992433
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.992877
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.99305
+    }
+  ],
+  "creato": "2026-11-21T00:04:02.637Z",
+  "ssimMinimo": 0.990823
+}

@@ -1,0 +1,90 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 6 video (voce di catalogo «livelli-ruotati-opposti»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "livelli-ruotati-opposti",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 6
+ },
+ "video": [
+  {
+   "id": "H5rGPLmVjhs",
+   "titolo": "Slow It Down (3D Editing) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=H5rGPLmVjhs&t=98s",
+   "minuti": [
+    "1:38",
+    "2:21"
+   ]
+  },
+  {
+   "id": "PIVW7eS1kZ8",
+   "titolo": "I Will Recreate the First Reel That Pops Up on my Instagram Feed (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PIVW7eS1kZ8&t=115s",
+   "minuti": [
+    "1:55",
+    "2:37"
+   ]
+  },
+  {
+   "id": "jd9Js7zWVwM",
+   "titolo": "How to Actually Create Smooth 3D Camera Movement (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=jd9Js7zWVwM&t=142s",
+   "minuti": [
+    "2:22",
+    "2:45"
+   ]
+  },
+  {
+   "id": "qsFpXYhL15A",
+   "titolo": "Full 3D Animation Tutorial (Watch me edit) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=qsFpXYhL15A&t=30s",
+   "minuti": [
+    "0:30",
+    "0:51"
+   ]
+  },
+  {
+   "id": "sCyGTSEbpUU",
+   "titolo": "BartVFX Rules for 3D Editing (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=sCyGTSEbpUU&t=28s",
+   "minuti": [
+    "0:28",
+    "1:17"
+   ]
+  },
+  {
+   "id": "yh-qxpzAE7s",
+   "titolo": "Steal my Viral 3D Editing Tricks (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=yh-qxpzAE7s&t=131s",
+   "minuti": [
+    "2:11",
+    "3:19"
+   ]
+  }
+ ],
+ "principio": "Due gruppi di livelli ruotati con segni opposti (±15° su X, ±30° su Y o Z) e spostati lateralmente si aprono ai lati: un lato si avvicina alla camera, l'altro si allontana, e la scena acquista profondità come in uno zoom.",
+ "passi_ae": [
+  "Ctrl+D due volte sul livello, posizioni speculari",
+  "Z position del null per allontanare, Shift+R per Y rotation e inclinazione",
+  "X position per regolare, tenendo Shift per valori più rapidi",
+  "Selezionare tre layer, premere R e ruotare a -15 (prima si prova -20, troppo)",
+  "Gruppo opposto ruotato a 15",
+  "Trascinare un gruppo a destra e l'altro a sinistra, poi regolare separatamente ogni layer",
+  "Duplicare start e rinominarlo mid",
+  "Aumentare la scala",
+  "Rotazione Y per la profondità, poi piccole rotazioni Z e X",
+  "Ridurre la scala"
+ ],
+ "keywords": [
+  "livelli",
+  "ruotati",
+  "direzioni",
+  "opposte",
+  "opposti"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

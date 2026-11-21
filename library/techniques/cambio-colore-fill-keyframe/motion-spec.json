@@ -1,0 +1,229 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-075",
+ "slug": "cambio-colore-fill-keyframe",
+ "name": "Cambio colore a scatto di fill",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Il riempimento di testo e forma parte da un colore (giallo) e dopo qualche fotogramma scatta a un altro (bianco), come i keyframe di Fill Color di After Effects usati per accentuare un impatto o un'espansione. Il cambio è rapido, con arrivo a coda lunga.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "IMPACT",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "colorIniziale": {
+   "type": "color",
+   "default": "#ffd400",
+   "label": "Colore iniziale (giallo)"
+  },
+  "colorFinale": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore finale (bianco)"
+  },
+  "tScatto": {
+   "type": "number",
+   "default": 0.3,
+   "label": "Istante in cui parte il cambio (0-1)",
+   "min": 0.05,
+   "max": 0.8,
+   "step": 0.05
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing del cambio",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ]
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "flexDirection": "column",
+    "gap": "90px"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colorIniziale"
+    }
+   }
+  },
+  {
+   "id": "forma",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "width": "360px",
+    "height": "360px",
+    "borderRadius": "70px",
+    "background": {
+     "param": "colorIniziale"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "testo",
+   "property": "color",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "colorIniziale"
+     }
+    },
+    {
+     "t": {
+      "param": "tScatto"
+     },
+     "value": {
+      "param": "colorIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "colorFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "forma",
+   "property": "background",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "colorIniziale"
+     }
+    },
+    {
+     "t": {
+      "param": "tScatto"
+     },
+     "value": {
+      "param": "colorIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "colorFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo e forma nel colore iniziale.",
+  "final": "Testo e forma nel colore finale."
+ },
+ "constraints": [
+  "Keyframe di Fill/Stroke in AE (F9, tempi allargati): qui due colori e un istante di partenza. Lo stroke e il gradiente del logo non sono modellati: il cambio vale per il riempimento.",
+  "Giallo → bianco dal lotto; gli altri colori citati (rosso, viola, blu) si ottengono cambiando i parametri. L'interpolazione è lineare in RGB come in GSAP.",
+  "Il tempo di partenza del cambio (0,3) è stimato."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "color",
+    "equals": "#ffd400",
+    "when": {
+     "colorIniziale": "#ffd400"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "color",
+    "equals": "rgba(255, 255, 255, 1)",
+    "when": {
+     "colorFinale": "#ffffff"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "forma",
+    "property": "background",
+    "equals": "rgba(255, 255, 255, 1)",
+    "when": {
+     "colorFinale": "#ffffff"
+    }
+   }
+  ]
+ }
+}

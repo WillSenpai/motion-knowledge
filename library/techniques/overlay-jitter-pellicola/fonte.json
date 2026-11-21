@@ -1,0 +1,81 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «overlay-jitter-pellicola»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "overlay-jitter-pellicola",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "BMkp7LLVqvY",
+   "titolo": "Making Animation in 10 minutes (Editing Challenge) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BMkp7LLVqvY&t=260s",
+   "minuti": [
+    "4:20",
+    "4:42"
+   ]
+  },
+  {
+   "id": "ERzbAhSttC4",
+   "titolo": "This animation opens Iman Gadzhi�s most popular video (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ERzbAhSttC4&t=322s",
+   "minuti": [
+    "5:22",
+    "6:06"
+   ]
+  },
+  {
+   "id": "PbBBClzQDUE",
+   "titolo": "How to actually edit in Documentary Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PbBBClzQDUE&t=781s",
+   "minuti": [
+    "13:01",
+    "13:42"
+   ]
+  },
+  {
+   "id": "ghKIjJfIGyo",
+   "titolo": "Steal My Editing Workflow (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ghKIjJfIGyo&t=667s",
+   "minuti": [
+    "11:07",
+    "11:28"
+   ]
+  },
+  {
+   "id": "eGm6hGCRC80",
+   "titolo": "How to Create Custom Overlays in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=eGm6hGCRC80&t=0s",
+   "minuti": [
+    "0:00",
+    "0:59"
+   ]
+  }
+ ],
+ "principio": "Una texture animata di graffi o macchie (jitter, Turbulent Noise scalato in verticale) in Screen aggiunge polvere e segni di pellicola; si ruota per il formato e si può rivelare dietro track matte.",
+ "passi_ae": [
+  "Livello jitter convertito in 3D, messo sopra e spostato in Z",
+  "Rotazione Z di 90 gradi e offset leggero",
+  "Overlay da un pacchetto di texture, ruotato per il formato verticale, opacità 20%",
+  "Duplica BG e chiamalo BG cover",
+  "Nei modi del layer, track matte impostata su BG cover",
+  "Aggiungere l'asset animato Jitter dal pacchetto e ruotarlo se serve.",
+  "Impostare la modalità di fusione su Screen.",
+  "Abbassare l'Opacity a 50%.",
+  "Posizionarlo sotto il livello blinds per ricevere il colore.",
+  "Texture jitter dal Pre-Edit Pack sopra la scena"
+ ],
+ "keywords": [
+  "overlay",
+  "jitter",
+  "rumore",
+  "animato",
+  "pellicola"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

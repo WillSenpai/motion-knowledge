@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["shake","camera","con","wiggle","sul","point","interest","poi"]
 tags: [motion-design, after-effects-inspired, camera]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Camera Shake Wiggle POI
 
@@ -147,4 +147,4 @@ Anteprime: [default](../library/techniques/camera-shake-wiggle-poi/previews/defa
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

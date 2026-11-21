@@ -1,0 +1,33 @@
+{
+  "compId": "vetro-distorsione-displacement--pillola",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.995839
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.995789
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.995726
+    },
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 0.995711
+    },
+    {
+      "frame": 39,
+      "secondi": 1.3,
+      "ssim": 0.995659
+    }
+  ],
+  "creato": "2026-11-20T20:38:43.369Z",
+  "ssimMinimo": 0.995659
+}

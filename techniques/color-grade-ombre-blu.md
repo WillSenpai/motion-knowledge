@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["color","grade","con","ombre","blu","curva"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Color Grade Ombre Blu
 
@@ -131,7 +131,7 @@ Nessuna ricetta ancora.
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
 | Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9905 |
-| Estetica | fogli guardati | sì (foglio default: gradiente con testo, ombre tinte di blu in basso a destra; differenza di banding tra i motori) |
+| Estetica | fogli guardati | sì (Foglio del caso default guardato (21/11): effetto visibile e uguale nei due motori; SSIM sotto 0,995 per differenze di antialiasing/sfumatura) |
 | Video | render | non eseguito (serve approvazione) |
 
 Anteprime: [default](../library/techniques/color-grade-ombre-blu/previews/default/foglio.jpg) · [freddo](../library/techniques/color-grade-ombre-blu/previews/freddo/foglio.jpg) · [leggero](../library/techniques/color-grade-ombre-blu/previews/leggero/foglio.jpg)
@@ -143,4 +143,4 @@ Anteprime: [default](../library/techniques/color-grade-ombre-blu/previews/defaul
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

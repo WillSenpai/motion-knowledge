@@ -1,0 +1,33 @@
+{
+  "compId": "text-gradient-fill--caldo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99816
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.99815
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.998128
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.998097
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.997866
+    }
+  ],
+  "creato": "2026-11-21T00:12:56.998Z",
+  "ssimMinimo": 0.997866
+}

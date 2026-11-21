@@ -8,8 +8,8 @@ version: 1.0.0
 source_type: tutorial-reconstruction
 source_reference: "bart-vfx: 21 video (voce di catalogo «slide-in-eased-entrance»)"
 source_license: tecnica ricostruita da tutorial; nessun materiale dei video incluso
-status_remotion: implemented
-status_hyperframes: implemented
+status_remotion: validated
+status_hyperframes: validated
 requires:
   - easing-curves
 related:
@@ -22,7 +22,7 @@ replaced_by: []
 keywords: ["con","direzionale","direzione","eased","easing","entrance","entrata","ingresso","motion blur","movimento","picco","scorre","scorrimento","sfocatura","slide","testo","directional","blur"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 # Slide Directional Blur
 
@@ -142,4 +142,4 @@ Anteprime: [basso](../library/techniques/slide-directional-blur/previews/basso/f
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-20 | Prima versione |
+| 1.0.0 | 2026-11-21 | Prima versione |

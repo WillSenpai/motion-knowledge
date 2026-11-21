@@ -1,0 +1,305 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-080",
+ "slug": "glitch-displacement",
+ "name": "Glitch con displacement",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Una mappa di rumore sposta i pixel del testo con picchi da 0 al massimo in due fotogrammi e movimento a scatti (Posterize Time). Il seme del rumore cambia a ogni scatto, così il glitch cambia aspetto; un'aberrazione cromatica lo accompagna.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "GLITCH",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "ampiezza": {
+   "type": "number",
+   "default": 75,
+   "label": "Spostamento massimo (px)",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "frequenza": {
+   "type": "number",
+   "default": 0.03,
+   "label": "Frequenza del rumore (valore basso = blocchi grandi)",
+   "min": 0.002,
+   "max": 0.1,
+   "step": 0.002
+  },
+  "scatti": {
+   "type": "integer",
+   "default": 10,
+   "label": "Scatti al secondo (Posterize Time)",
+   "min": 5,
+   "max": 30
+  },
+  "aberrazione": {
+   "type": "number",
+   "default": 8,
+   "label": "Aberrazione cromatica al picco (px)",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "px"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power3.out",
+   "label": "Easing del ritorno",
+   "suggested": [
+    "power3.out",
+    "expo.out",
+    "power2.inOut"
+   ]
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "displace"
+   }
+  },
+  {
+   "id": "cr",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "chromatic"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "filter": "url(#fx) url(#cr)"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fx",
+   "property": "displaceScale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.07,
+     "value": {
+      "param": "ampiezza"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 0.4,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.57,
+     "value": {
+      "param": "ampiezza"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 0.7,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "frequenza"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "frequenza"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "seed",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 24
+    }
+   ]
+  },
+  {
+   "element": "cr",
+   "property": "shift",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.07,
+     "value": {
+      "param": "aberrazione"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 0.4,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.57,
+     "value": {
+      "param": "aberrazione"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 0.7,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  }
+ ],
+ "posterizeFps": {
+  "param": "scatti"
+ },
+ "states": {
+  "initial": "Testo integro (spostamento 0).",
+  "final": "Testo integro dopo il secondo picco di glitch."
+ },
+ "constraints": [
+  "feTurbulence + feDisplacementMap: lo spostamento è sui canali R e G, quindi non è solo orizzontale come il Turbulent Displace con Displacement «Horizontal» di AE (approssimazione dichiarata).",
+  "Posterize Time 8-12 del lotto = parametro scatti (10, stimato); wiggle(200,800) sostituito dal seme che avanza linearmente ed è campionato a scatti.",
+  "Fractal Noise a blocchi, Wave Warp noise, adjustment layer parziale con maschera rettangolare e Transform 125 per nascondere i bordi non sono modellati: il filtro agisce sul testo.",
+  "Due picchi di circa 2 fotogrammi (0-0,07 di 30): il lotto cita 2 fotogrammi (full) e 5 (partial)."
+ ],
+ "requires": [
+  "easing-curves",
+  "posterize-time-scatti"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "cr",
+    "property": "shift",
+    "equals": 0
+   }
+  ]
+ }
+}

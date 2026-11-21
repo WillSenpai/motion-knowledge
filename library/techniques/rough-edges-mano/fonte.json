@@ -1,0 +1,82 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 5 video (voce di catalogo «rough-edges-mano»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "rough-edges-mano",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "GlARDZv3ZAI",
+   "titolo": "Crispy Editing Style You Need. (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=GlARDZv3ZAI&t=258s",
+   "minuti": [
+    "4:18",
+    "4:39"
+   ]
+  },
+  {
+   "id": "ZnvVvjPYshs",
+   "titolo": "Draw Attention with that Text Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ZnvVvjPYshs&t=29s",
+   "minuti": [
+    "0:29",
+    "0:59"
+   ]
+  },
+  {
+   "id": "blCH-34Y6yo",
+   "titolo": "How to Actually Create Viral Instagram Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=blCH-34Y6yo&t=171s",
+   "minuti": [
+    "2:51",
+    "3:37"
+   ]
+  },
+  {
+   "id": "hkuX84lHDa8",
+   "titolo": "I recreated Vox Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hkuX84lHDa8&t=420s",
+   "minuti": [
+    "7:00",
+    "8:04"
+   ]
+  },
+  {
+   "id": "levu6s1YWS4",
+   "titolo": "How to edit a Banger Hook for Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=levu6s1YWS4&t=85s",
+   "minuti": [
+    "1:25",
+    "1:46"
+   ]
+  }
+ ],
+ "principio": "Rough Edges (Border 6-40, Complexity circa 10) rende irregolari linee, frecce, griglie e testo come tratto a mano; con Roughen Color il bordo arancione sembra bruciato.",
+ "passi_ae": [
+  "Effetto Rough Edges sulla freccia e copiato sul cerchio",
+  "Border a circa 6, Complexity a 10",
+  "Drop Shadow sulla freccia per la separazione",
+  "Crea una linea con il pen tool, centrata, con stroke più spesso",
+  "Effetto Rough Edges: Border 30-40, Complexity alzata, Scale a 100",
+  "Evolution: Alt+clic sul Random Seed, espressione time*6",
+  "Applicare Rough Edges sul livello grid",
+  "Border = 0.3 per rendere visibile l'effetto",
+  "Complexity = 10",
+  "Espandere ulteriormente la maschera (tasto M)"
+ ],
+ "keywords": [
+  "contorni",
+  "ruvidi",
+  "disegnati",
+  "mano",
+  "rough",
+  "edges"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

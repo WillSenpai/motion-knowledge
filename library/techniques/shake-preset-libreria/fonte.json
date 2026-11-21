@@ -1,0 +1,89 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 7 video (voce di catalogo «shake-preset-libreria»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "shake-preset-libreria",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 7
+ },
+ "video": [
+  {
+   "id": "BcqgBZDSzKQ",
+   "titolo": "Use these Effects to create Banger Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BcqgBZDSzKQ&t=771s",
+   "minuti": [
+    "12:51",
+    "13:13"
+   ]
+  },
+  {
+   "id": "PInsfrmov2s",
+   "titolo": "Steal that Interactive UI Animation! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PInsfrmov2s&t=1234s",
+   "minuti": [
+    "20:34",
+    "21:20"
+   ]
+  },
+  {
+   "id": "UCd-IDwv5tg",
+   "titolo": "Make Them Watch (3 Editing Tips) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=UCd-IDwv5tg&t=254s",
+   "minuti": [
+    "4:14",
+    "4:14"
+   ]
+  },
+  {
+   "id": "ZnvVvjPYshs",
+   "titolo": "Draw Attention with that Text Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ZnvVvjPYshs&t=130s",
+   "minuti": [
+    "2:10",
+    "2:10"
+   ]
+  },
+  {
+   "id": "_Og2AEXD0-8",
+   "titolo": "Stand Out in 2025 as a Video Editor With This Technique! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_Og2AEXD0-8&t=183s",
+   "minuti": [
+    "3:03",
+    "3:03"
+   ]
+  },
+  {
+   "id": "aBG8Or7xBng",
+   "titolo": "How to actually edit Viral 3D Reels (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=aBG8Or7xBng&t=510s",
+   "minuti": [
+    "8:30",
+    "9:30"
+   ]
+  }
+ ],
+ "principio": "Un adjustment layer con uno shake da pacchetto (Motion Boost, H4K, Universe handheld, vertical shake) applicato alla scena o al taglio, con ampiezza X maggiore di Y; duplicare lo shake ne raddoppia l'impatto. Riproducibile con noise/wiggle sulla posizione.",
+ "passi_ae": [
+  "Creare un livello di regolazione sotto il Displacer e chiamarlo shake",
+  "Applicare uno shake dalla libreria H4K (subtle breeze)",
+  "Posizionare lo shake esattamente al momento della transizione",
+  "Creare un adjustment layer e applicare uno shake dal pacchetto (il video cita 'sallow breeze').",
+  "Nella camera, Transform, Alt+clic sullo stopwatch di Point of Interest e scrivere wiggle(1,12).",
+  "Dal pack di preset: Shake, Full HD, Vertical shake",
+  "Copia il layer e incollalo sopra la clip con zoom",
+  "Dal proprio preset: Vertical, copia e incolla sulla clip",
+  "Copia lo shake dal proprio preset e incollalo sul layer",
+  "Creare un livello di regolazione chiamato shake"
+ ],
+ "keywords": [
+  "shake",
+  "preset",
+  "plugin",
+  "libreria"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

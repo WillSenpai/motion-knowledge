@@ -1,0 +1,33 @@
+{
+  "compId": "grana-rumore-monocromatico--pesante",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.993292
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.590094
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.993313
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.993478
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.993531
+    }
+  ],
+  "creato": "2026-11-20T20:43:32.393Z",
+  "ssimMinimo": 0.590094
+}

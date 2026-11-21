@@ -1,0 +1,33 @@
+{
+  "compId": "track-matte-shape-reveal--copri-sinistra",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999305
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999003
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999003
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.999003
+    }
+  ],
+  "creato": "2026-11-20T23:48:47.271Z",
+  "ssimMinimo": 0.999003
+}

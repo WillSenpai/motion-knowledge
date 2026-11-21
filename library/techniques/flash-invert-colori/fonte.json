@@ -1,0 +1,89 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 6 video (voce di catalogo «flash-invert-colori»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "flash-invert-colori",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 6
+ },
+ "video": [
+  {
+   "id": "6LUWine037A",
+   "titolo": "Perfect Transition for 3D Editing (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=6LUWine037A&t=68s",
+   "minuti": [
+    "1:08",
+    "1:36"
+   ]
+  },
+  {
+   "id": "99R13T6YZ4o",
+   "titolo": "Master the Viral IG Effect (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=99R13T6YZ4o&t=44s",
+   "minuti": [
+    "0:44",
+    "0:44"
+   ]
+  },
+  {
+   "id": "PIVW7eS1kZ8",
+   "titolo": "I Will Recreate the First Reel That Pops Up on my Instagram Feed (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PIVW7eS1kZ8&t=729s",
+   "minuti": [
+    "12:09",
+    "12:30"
+   ]
+  },
+  {
+   "id": "gyo7An-3XrM",
+   "titolo": "How to actually make Banger Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gyo7An-3XrM&t=96s",
+   "minuti": [
+    "1:36",
+    "2:21"
+   ]
+  },
+  {
+   "id": "hrMDzK2v2bA",
+   "titolo": "This animation is not for beginners (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hrMDzK2v2bA&t=552s",
+   "minuti": [
+    "9:12",
+    "10:19"
+   ]
+  },
+  {
+   "id": "qsFpXYhL15A",
+   "titolo": "Full 3D Animation Tutorial (Watch me edit) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=qsFpXYhL15A&t=470s",
+   "minuti": [
+    "7:50",
+    "8:56"
+   ]
+  }
+ ],
+ "principio": "Un adjustment layer di un frame con Invert (e Tint), oppure a maschera circolare o contorno arrotondato, inverte i colori sul colpo; il blend con l'originale da 0 a 100 rende il passaggio morbido.",
+ "passi_ae": [
+  "Aggiungere un terzo livello di regolazione trimmato a 1 frame, posizionato dietro gli altri livelli di regolazione",
+  "Applicare l'effetto Invert",
+  "Applicare l'effetto Tint sullo stesso livello per correggere la dominante rosa generata dall'inversione",
+  "Layer > New > Adjustment Layer",
+  "Effetto Invert applicato al livello",
+  "Tint opzionale per colorare i testi se la scena non è in bianco e nero",
+  "Nuovo adjustment layer in cima alla timeline, aggiungere Invert e Tint",
+  "Tagliare il layer a un frame",
+  "Applica Invert",
+  "Keyframe Blend with Original a un frame dal layer, poi 100%"
+ ],
+ "keywords": [
+  "flash",
+  "inversione",
+  "colori",
+  "invert"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

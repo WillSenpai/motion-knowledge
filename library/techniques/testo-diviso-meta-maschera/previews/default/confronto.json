@@ -1,0 +1,33 @@
+{
+  "compId": "testo-diviso-meta-maschera",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999822
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999435
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999186
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999001
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999026
+    }
+  ],
+  "creato": "2026-11-20T20:48:35.843Z",
+  "ssimMinimo": 0.999001
+}

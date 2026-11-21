@@ -1,0 +1,33 @@
+{
+  "compId": "card-3d-entrata-sfasata--stretto",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.99986
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.999833
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.999823
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 0.999824
+    }
+  ],
+  "creato": "2026-11-20T20:34:01.906Z",
+  "ssimMinimo": 0.999823
+}

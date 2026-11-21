@@ -1,0 +1,33 @@
+{
+  "compId": "light-leak-screen-overlay--film-burn-lungo-add",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994469
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.990816
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.989938
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.989988
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.994469
+    }
+  ],
+  "creato": "2026-11-21T00:00:49.880Z",
+  "ssimMinimo": 0.989938
+}

@@ -92,5 +92,5 @@
   "SSIM tra i motori 0,9905 (sotto la soglia 0,995): i filtri contrast e brightness su un gradiente producono bande di colore diverse tra Remotion (rendering software) e HyperFrames (GPU). Differenza visibile solo sulle sfumature; stato lasciato a 'prototyped'.",
   "Corretto nel motore: lo sfondo assoluto copriva il testo (ordine dei livelli), ora ogni elemento segue l'ordine della spec."
  ],
- "guardato": "foglio default: gradiente con testo, ombre tinte di blu in basso a destra; differenza di banding tra i motori"
+ "guardato": "Foglio del caso default guardato (21/11): effetto visibile e uguale nei due motori; SSIM sotto 0,995 per differenze di antialiasing/sfumatura"
 }

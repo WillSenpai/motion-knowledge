@@ -1,0 +1,90 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 6 video (voce di catalogo «feathered-mask-vignette»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "feathered-mask-vignette",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 6
+ },
+ "video": [
+  {
+   "id": "8w9MPl3e9lE",
+   "titolo": "How to Actually Stylize Your Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8w9MPl3e9lE&t=793s",
+   "minuti": [
+    "13:13",
+    "13:56"
+   ]
+  },
+  {
+   "id": "DzSmyKPqCa0",
+   "titolo": "Learn Movement and Transitions for 3D Scenes (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DzSmyKPqCa0&t=47s",
+   "minuti": [
+    "0:47",
+    "1:54"
+   ]
+  },
+  {
+   "id": "F9NYRzG1pRs",
+   "titolo": "That UI Animation came out so SMOOTH (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=F9NYRzG1pRs&t=120s",
+   "minuti": [
+    "2:00",
+    "2:23"
+   ]
+  },
+  {
+   "id": "ebimcRpbSQg",
+   "titolo": "Minimalistic Animation: Less, but Better (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ebimcRpbSQg&t=113s",
+   "minuti": [
+    "1:53",
+    "1:53"
+   ]
+  },
+  {
+   "id": "levu6s1YWS4",
+   "titolo": "How to edit a Banger Hook for Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=levu6s1YWS4&t=378s",
+   "minuti": [
+    "6:18",
+    "6:59"
+   ]
+  },
+  {
+   "id": "sebd9Y_g3g4",
+   "titolo": "Master 3D Editing Under 20 Minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=sebd9Y_g3g4&t=940s",
+   "minuti": [
+    "15:40",
+    "16:25"
+   ]
+  }
+ ],
+ "principio": "Una maschera (ellisse o rettangolo) con feather alto sfuma il bordo di soggetto, logo o immagine; invertita su Radial Blur lascia il centro nitido e sfuma i bordi.",
+ "passi_ae": [
+  "Creare un cerchio con Ellipse Tool tenendo premuto Shift",
+  "Aprire la maschera e premere F per la sfumatura, impostando Feather a 150",
+  "Invertire la maschera",
+  "Strumento ellisse per selezionare il soggetto senza la parte bassa",
+  "Tasto F per mask feather, aumentando il valore",
+  "Stesso ritaglio sul secondo soggetto, con la parte bassa lasciata fuori",
+  "Rectangle o rounded rectangle sul livello, ritaglio della parte esterna",
+  "Feather della maschera per sfumare il bordo",
+  "Lato scelto in modo che la parte più visibile sia al centro",
+  "Rectangle tool sul livello immagine, ritaglio della parte finale"
+ ],
+ "keywords": [
+  "maschera",
+  "sfumata",
+  "feathered",
+  "mask",
+  "vignette"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}
