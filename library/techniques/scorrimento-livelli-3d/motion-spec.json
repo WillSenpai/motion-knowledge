@@ -1,0 +1,639 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-134",
+ "slug": "scorrimento-livelli-3d",
+ "name": "Scorrimento di livelli con gradiente o anchor point",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Sei fasce con gradiente lineare bianco-blu scorrono dai lati verso il centro, in direzioni opposte a fasce alterne (come livelli che si aprono con l'anchor point), con ombra a distanza zero. Partono in sequenza con un movimento di arrivo morbido. Con «direzione» tutte le fasce possono arrivare dallo stesso lato (il rettangolo singolo del tutorial).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 8,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "direzione": {
+   "type": "enum",
+   "default": "alternata",
+   "options": [
+    "alternata",
+    "sinistra",
+    "destra"
+   ],
+   "label": "Da dove arrivano (alternata = fasce a lati opposti)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "expo.inOut"
+   ],
+   "label": "Easing di arrivo"
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Gradiente: bianco"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#1f6bff",
+   "label": "Gradiente: blu"
+  },
+  "angolo": {
+   "type": "number",
+   "default": 90,
+   "min": 0,
+   "max": 360,
+   "step": 1,
+   "unit": "deg",
+   "label": "Angolo del gradiente (°)"
+  },
+  "ombraSfumatura": {
+   "type": "number",
+   "default": 100,
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Morbidezza dell'ombra (px)"
+  },
+  "ombraOpacita": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità dell'ombra (0-1)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b1020",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "bande",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "12px"
+   }
+  },
+  {
+   "id": "banda1",
+   "type": "shape",
+   "parent": "bande",
+   "style": {
+    "width": "1080px",
+    "height": "310px",
+    "background": {
+     "template": "linear-gradient({angolo|deg}, {coloreA} 0%, {coloreB} 100%)"
+    },
+    "boxShadow": {
+     "template": "0px 0px {ombraSfumatura|px} rgba(0, 0, 0, {ombraOpacita})"
+    }
+   }
+  },
+  {
+   "id": "banda2",
+   "type": "shape",
+   "parent": "bande",
+   "style": {
+    "width": "1080px",
+    "height": "310px",
+    "background": {
+     "template": "linear-gradient({angolo|deg}, {coloreA} 0%, {coloreB} 100%)"
+    },
+    "boxShadow": {
+     "template": "0px 0px {ombraSfumatura|px} rgba(0, 0, 0, {ombraOpacita})"
+    }
+   }
+  },
+  {
+   "id": "banda3",
+   "type": "shape",
+   "parent": "bande",
+   "style": {
+    "width": "1080px",
+    "height": "310px",
+    "background": {
+     "template": "linear-gradient({angolo|deg}, {coloreA} 0%, {coloreB} 100%)"
+    },
+    "boxShadow": {
+     "template": "0px 0px {ombraSfumatura|px} rgba(0, 0, 0, {ombraOpacita})"
+    }
+   }
+  },
+  {
+   "id": "banda4",
+   "type": "shape",
+   "parent": "bande",
+   "style": {
+    "width": "1080px",
+    "height": "310px",
+    "background": {
+     "template": "linear-gradient({angolo|deg}, {coloreA} 0%, {coloreB} 100%)"
+    },
+    "boxShadow": {
+     "template": "0px 0px {ombraSfumatura|px} rgba(0, 0, 0, {ombraOpacita})"
+    }
+   }
+  },
+  {
+   "id": "banda5",
+   "type": "shape",
+   "parent": "bande",
+   "style": {
+    "width": "1080px",
+    "height": "310px",
+    "background": {
+     "template": "linear-gradient({angolo|deg}, {coloreA} 0%, {coloreB} 100%)"
+    },
+    "boxShadow": {
+     "template": "0px 0px {ombraSfumatura|px} rgba(0, 0, 0, {ombraOpacita})"
+    }
+   }
+  },
+  {
+   "id": "banda6",
+   "type": "shape",
+   "parent": "bande",
+   "style": {
+    "width": "1080px",
+    "height": "310px",
+    "background": {
+     "template": "linear-gradient({angolo|deg}, {coloreA} 0%, {coloreB} 100%)"
+    },
+    "boxShadow": {
+     "template": "0px 0px {ombraSfumatura|px} rgba(0, 0, 0, {ombraOpacita})"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "banda1",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "alternata": [
+        -110,
+        0
+       ],
+       "sinistra": [
+        -110,
+        0
+       ],
+       "destra": [
+        110,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "alternata": [
+        -110,
+        0
+       ],
+       "sinistra": [
+        -110,
+        0
+       ],
+       "destra": [
+        110,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.55,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "banda2",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "alternata": [
+        110,
+        0
+       ],
+       "sinistra": [
+        -110,
+        0
+       ],
+       "destra": [
+        110,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.06,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "alternata": [
+        110,
+        0
+       ],
+       "sinistra": [
+        -110,
+        0
+       ],
+       "destra": [
+        110,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.61,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "banda3",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "alternata": [
+        -110,
+        0
+       ],
+       "sinistra": [
+        -110,
+        0
+       ],
+       "destra": [
+        110,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.12,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "alternata": [
+        -110,
+        0
+       ],
+       "sinistra": [
+        -110,
+        0
+       ],
+       "destra": [
+        110,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.67,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "banda4",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "alternata": [
+        110,
+        0
+       ],
+       "sinistra": [
+        -110,
+        0
+       ],
+       "destra": [
+        110,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.18,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "alternata": [
+        110,
+        0
+       ],
+       "sinistra": [
+        -110,
+        0
+       ],
+       "destra": [
+        110,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.73,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "banda5",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "alternata": [
+        -110,
+        0
+       ],
+       "sinistra": [
+        -110,
+        0
+       ],
+       "destra": [
+        110,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.24,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "alternata": [
+        -110,
+        0
+       ],
+       "sinistra": [
+        -110,
+        0
+       ],
+       "destra": [
+        110,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.79,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "banda6",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "alternata": [
+        110,
+        0
+       ],
+       "sinistra": [
+        -110,
+        0
+       ],
+       "destra": [
+        110,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.3,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "alternata": [
+        110,
+        0
+       ],
+       "sinistra": [
+        -110,
+        0
+       ],
+       "destra": [
+        110,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.85,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Fasce fuori dal quadro (110% a sinistra o a destra): sfondo vuoto.",
+  "final": "Fasce a riposo al centro: gradiente bianco-blu a tutto quadro con sottili spazi tra una fascia e l’altra."
+ },
+ "constraints": [
+  "Resa 2D: l'attivazione del 3D e la Rotation Z a 90° del tutorial non sono modellate (le fasce scorrono in orizzontale; un rettangolo che scende dall'alto richiederebbe un secondo asse). L'anchor point è reso con lo scorrimento a lati opposti.",
+  "Il «mid graph» (movimento secco al centro, curve morbide ai lati) è approssimato da un unico easing di arrivo (expo.out); expo.inOut è tra i suggeriti per avvicinarsi alla forma originale.",
+  "Valori di Bart: gradiente lineare bianco-blu, drop shadow distanza 0, softness circa 100. Valori stimati: sei fasce da 310 px con spazio di 12 px, sfasamento di avvio 0,06 della durata per fascia, opacità dell'ombra 0,5, blu #1f6bff.",
+  "Gli sfasamenti di avvio (0, 0,06, …, 0,3) e l'arrivo a 0,55 + 0,06 x indice sono fissi nei keyframe: con durate molto brevi le fasce partono a fotogrammi vicini.",
+  "Le ombre di fasce adiacenti si sovrappongono (distanza 0, sfumatura ampia): è voluto, rende l'effetto di livelli impilati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "banda1",
+    "property": "translate",
+    "equals": [
+     -110,
+     0
+    ],
+    "when": {
+     "direzione": "alternata"
+    }
+   },
+   {
+    "frame": 0,
+    "element": "banda2",
+    "property": "translate",
+    "equals": [
+     110,
+     0
+    ],
+    "when": {
+     "direzione": "alternata"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "banda1",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "banda6",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «ring-pulse-loop»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "ring-pulse-loop",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "VUbcW_Y2dKM",
+   "titolo": "You need this Premium Effect from Apple | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=VUbcW_Y2dKM&t=109s",
+   "minuti": [
+    "1:49",
+    "2:31"
+   ]
+  },
+  {
+   "id": "WD1fG3W21Ps",
+   "titolo": "These Minimalistic Animations Take Over Instagram! | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=WD1fG3W21Ps&t=417s",
+   "minuti": [
+    "6:57",
+    "8:25"
+   ]
+  },
+  {
+   "id": "_x-8yElZwkY",
+   "titolo": "Watch Me Edit with New After Effects BETA (much faster) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_x-8yElZwkY&t=63s",
+   "minuti": [
+    "1:03",
+    "2:52"
+   ]
+  }
+ ],
+ "principio": "Un anello o bolla bianca cresce da zero mentre l'opacità cala (100 poi circa 20 o 0) e loopOut lo ripete, come onda d'urto o indicatore live.",
+ "passi_ae": [
+  "Ellipse tool al centro con Shift; fill disattivato, stroke grande",
+  "Keyframe di Scale a circa 2 secondi, scala aumentata fino a uscire dallo schermo; primo keyframe a 0",
+  "Ellisse piccola, poi una seconda ellisse più piccola, bianca, in basso a sinistra",
+  "Keyframe di Opacity: da 0 a 100 e poi 20",
+  "Alt+click sullo stopwatch di Opacity, espressione loopOut()",
+  "Ellisse con fill blu come dot; duplicare l'ellisse dentro lo stesso layer con stroke e fill disattivato",
+  "Keyframe di scala e opacita sull'anello; cresce e poi la curva a picco a sinistra",
+  "Opacita da 0 a 100%, copiare i keyframe e invertirli nel tempo (Time Reverse Keyframes) per la dissolvenza",
+  "Alt+click sul cronometro della scala e opacita, espressione loopOut() per la ripetizione"
+ ],
+ "keywords": [
+  "anello",
+  "che",
+  "espande",
+  "svanisce",
+  "ring",
+  "pulse",
+  "loop"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

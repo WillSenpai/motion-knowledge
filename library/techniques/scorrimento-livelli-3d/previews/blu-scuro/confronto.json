@@ -1,0 +1,33 @@
+{
+  "compId": "scorrimento-livelli-3d--blu-scuro",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999885
+    },
+    {
+      "frame": 8,
+      "secondi": 0.2667,
+      "ssim": 0.998207
+    },
+    {
+      "frame": 16,
+      "secondi": 0.5333,
+      "ssim": 0.996702
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.99624
+    },
+    {
+      "frame": 53,
+      "secondi": 1.7667,
+      "ssim": 0.994889
+    }
+  ],
+  "creato": "2026-11-22T20:30:41.163Z",
+  "ssimMinimo": 0.994889
+}

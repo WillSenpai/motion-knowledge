@@ -1,0 +1,51 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «distorsione-calore»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "distorsione-calore",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "GTKuV-OK8rc",
+   "titolo": "Hook Your Viewers with These Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=GTKuV-OK8rc&t=150s",
+   "minuti": [
+    "2:30",
+    "3:12"
+   ]
+  },
+  {
+   "id": "Od7ERuG9mX4",
+   "titolo": "BartVFX 3D Viral Reel Recreated (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Od7ERuG9mX4&t=288s",
+   "minuti": [
+    "4:48",
+    "5:13"
+   ]
+  }
+ ],
+ "principio": "Un adjustment layer con Heat Wave (intensità circa 12, plugin Universe) deforma il livello sotto con ondulazioni che salgono, come aria sopra il fuoco; un blur la ammorbidisce.",
+ "passi_ae": [
+  "Nuovo adjustment layer sopra tutto, Effect > Universe Distort > Heat Wave",
+  "Heat Intensity: circa 12 (detto 'stick with 12 maybe'); valori alti troppo intensi",
+  "Flow Speed portato a 25 (il valore di partenza era troppo veloce)",
+  "Blur Amount aumentato a 50",
+  "Heat Size e Detail regolabili; Detail incide sulle prestazioni del PC",
+  "Adjustment Layer 'vignette' con effetto Vignette",
+  "Adjustment Layer 'heatwave' sotto, con effetto Universe (Red Giant, plugin di terze parti)",
+  "Motion blur attivo"
+ ],
+ "keywords": [
+  "distorsione",
+  "calore",
+  "heat",
+  "wave"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

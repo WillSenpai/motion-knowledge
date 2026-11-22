@@ -1,0 +1,128 @@
+[
+ {
+  "slug": "shockwave-displacement",
+  "stato": "non-scritta",
+  "motivo": "La tecnica richiede una Displacement Map con mappa a forma di anello che si espande (cerchio con solo tratto sfocato su grigio 50%) applicata al testo. Il motore ha solo il filtro «displace» con feTurbulence (rumore), non una mappa arbitraria né ad anello: un anello bianco che si espande o un rumore sul testo non sarebbero la tecnica."
+ },
+ {
+  "slug": "shake-transform-espressione",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "shake-transform-espressione",
+    "ssimMinimo": 0.998,
+    "foglio": "library/techniques/shake-transform-espressione/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "shake-transform-espressione--espressione",
+    "ssimMinimo": 0.9978,
+    "foglio": "library/techniques/shake-transform-espressione/previews/espressione/foglio.jpg"
+   },
+   {
+    "caso": "shake-transform-espressione--intenso",
+    "ssimMinimo": 0.9984,
+    "foglio": "library/techniques/shake-transform-espressione/previews/intenso/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "vetro-sfocato-backdrop",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "vetro-sfocato-backdrop",
+    "ssimMinimo": 0.9912,
+    "foglio": "library/techniques/vetro-sfocato-backdrop/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "vetro-sfocato-backdrop--scuro",
+    "ssimMinimo": 0.9928,
+    "foglio": "library/techniques/vetro-sfocato-backdrop/previews/scuro/foglio.jpg"
+   },
+   {
+    "caso": "vetro-sfocato-backdrop--trasparente",
+    "ssimMinimo": 0.9918,
+    "foglio": "library/techniques/vetro-sfocato-backdrop/previews/trasparente/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "vetro-sfocato-backdrop",
+   "vetro-sfocato-backdrop--scuro",
+   "vetro-sfocato-backdrop--trasparente"
+  ]
+ },
+ {
+  "slug": "folder-icon",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "folder-icon",
+    "ssimMinimo": 0.9978,
+    "foglio": "library/techniques/folder-icon/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "folder-icon--aperta-lenta",
+    "ssimMinimo": 0.9978,
+    "foglio": "library/techniques/folder-icon/previews/aperta-lenta/foglio.jpg"
+   },
+   {
+    "caso": "folder-icon--blu",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/folder-icon/previews/blu/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "allineamento-profondita-match",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "allineamento-profondita-match",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/allineamento-profondita-match/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "allineamento-profondita-match--prospettiva-corta",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/allineamento-profondita-match/previews/prospettiva-corta/foglio.jpg"
+   },
+   {
+    "caso": "allineamento-profondita-match--testo-lungo",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/allineamento-profondita-match/previews/testo-lungo/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "scorrimento-livelli-3d",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "scorrimento-livelli-3d",
+    "ssimMinimo": 0.9959,
+    "foglio": "library/techniques/scorrimento-livelli-3d/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "scorrimento-livelli-3d--blu-scuro",
+    "ssimMinimo": 0.9949,
+    "foglio": "library/techniques/scorrimento-livelli-3d/previews/blu-scuro/foglio.jpg"
+   },
+   {
+    "caso": "scorrimento-livelli-3d--da-destra",
+    "ssimMinimo": 0.9959,
+    "foglio": "library/techniques/scorrimento-livelli-3d/previews/da-destra/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "scorrimento-livelli-3d--blu-scuro"
+  ]
+ }
+]

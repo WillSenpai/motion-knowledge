@@ -1,0 +1,33 @@
+{
+  "compId": "glow-colorato",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999148
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999011
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.997684
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.996955
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.99532
+    }
+  ],
+  "creato": "2026-11-22T20:16:42.671Z",
+  "ssimMinimo": 0.99532
+}

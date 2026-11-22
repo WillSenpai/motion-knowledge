@@ -1,0 +1,401 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-137",
+ "slug": "ritaglio-carta-contorno",
+ "name": "Ritaglio di carta con contorno bianco",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Il soggetto duplicato e riempito di bianco, con Rough Edges (bordi irregolari) e uno spessore di contorno, forma un ritaglio di carta attorno al testo; un secondo foglio grigio sta dietro. Posterize Time a 5 fps e wiggle (3 Hz) fanno vibrare i fogli a scatti, ognuno con ampiezza diversa.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "posterizeFps": {
+  "param": "posterizeFps"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "PAPER",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "posterizeFps": {
+   "type": "number",
+   "default": 5,
+   "min": 1,
+   "max": 30,
+   "step": 1,
+   "label": "Posterize Time (fps)"
+  },
+  "contorno": {
+   "type": "number",
+   "default": 28,
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "label": "Spessore del contorno (px)"
+  },
+  "ruvidezza": {
+   "type": "number",
+   "default": 11,
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "label": "Border Rough Edges (px di spostamento)"
+  },
+  "complessita": {
+   "type": "number",
+   "default": 10,
+   "min": 1,
+   "max": 30,
+   "step": 0.5,
+   "label": "Complexity"
+  },
+  "wiggleHz": {
+   "type": "number",
+   "default": 3,
+   "min": 0.5,
+   "max": 12,
+   "step": 0.5,
+   "label": "Frequenza wiggle (Hz)"
+  },
+  "ampiezza1": {
+   "type": "number",
+   "default": 3,
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "label": "Ampiezza wiggle primo foglio (px)"
+  },
+  "ampiezza2": {
+   "type": "number",
+   "default": 5,
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "label": "Ampiezza wiggle secondo foglio (px)"
+  },
+  "coloreCarta": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del foglio"
+  },
+  "coloreOmbra": {
+   "type": "color",
+   "default": "#9b9ea6",
+   "label": "Colore del secondo foglio"
+  },
+  "color": {
+   "type": "color",
+   "default": "#14161c",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 230,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#3b6bd6",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "displace"
+   }
+  },
+  {
+   "id": "foglio2",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": "url(#fx)"
+   }
+  },
+  {
+   "id": "testoFoglio2",
+   "type": "text",
+   "parent": "foglio2",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreOmbra"
+    },
+    "WebkitTextStroke": {
+     "template": "{contorno|px} {coloreOmbra}"
+    },
+    "paintOrder": "stroke fill",
+    "transform": "translate(22px, 26px)"
+   }
+  },
+  {
+   "id": "foglio1",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": "url(#fx)"
+   }
+  },
+  {
+   "id": "testoFoglio1",
+   "type": "text",
+   "parent": "foglio1",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreCarta"
+    },
+    "WebkitTextStroke": {
+     "template": "{contorno|px} {coloreCarta}"
+    },
+    "paintOrder": "stroke fill"
+   }
+  },
+  {
+   "id": "soggetto",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fx",
+   "property": "displaceScale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "ruvidezza"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "ruvidezza"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "complessita",
+      "scale": 0.004
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "complessita",
+      "scale": 0.004
+     }
+    }
+   ]
+  },
+  {
+   "element": "foglio1",
+   "property": "wiggle",
+   "seed": 2,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "ampiezza1"
+      },
+      {
+       "param": "ampiezza1"
+      },
+      {
+       "param": "wiggleHz"
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "ampiezza1"
+      },
+      {
+       "param": "ampiezza1"
+      },
+      {
+       "param": "wiggleHz"
+      },
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "foglio2",
+   "property": "wiggle",
+   "seed": 5,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "ampiezza1"
+      },
+      {
+       "param": "ampiezza2"
+      },
+      {
+       "param": "wiggleHz"
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "ampiezza1"
+      },
+      {
+       "param": "ampiezza2"
+      },
+      {
+       "param": "wiggleHz"
+      },
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo nitido con due fogli (bianco e grigio) dai bordi ruvidi dietro, già vibranti.",
+  "final": "Stesso aspetto con i fogli spostati dal wiggle a scatti."
+ },
+ "constraints": [
+  "Valori di Bart: Rough Edges Border 10,8 e Complexity 10; posterize(5); wiggle(3,3) sul primo foglio e wiggle(3,5) sul secondo. Contorno 28 px e scostamento 22/26 px del foglio grigio sono stimati.",
+  "Rough Edges è un feDisplacementMap con feTurbulence (come rough-edges-mano): bordo spostato, non «mangiato». Edge Sharpness e la pila di fogli a destra, sinistra e sotto non sono modellati (due fogli).",
+  "La maschera netta a penna attorno al soggetto è sostituita dal contorno del testo (WebkitTextStroke): il soggetto è un testo, non un'immagine ritagliata.",
+  "Il wiggle usa la funzione deterministica del runtime (seme per foglio), non l'espressione di After Effects; il posterize a 5 fps vale per tutto il movimento."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 11,
+    "when": {
+     "ruvidezza": 11
+    }
+   },
+   {
+    "frame": 0,
+    "element": "foglio1",
+    "property": "wiggle",
+    "equals": [
+     3,
+     3,
+     3,
+     0
+    ],
+    "when": {
+     "ampiezza1": 3,
+     "wiggleHz": 3
+    }
+   },
+   {
+    "frame": "end",
+    "element": "foglio2",
+    "property": "wiggle",
+    "equals": [
+     3,
+     5,
+     3,
+     0
+    ],
+    "when": {
+     "ampiezza1": 3,
+     "ampiezza2": 5,
+     "wiggleHz": 3
+    }
+   }
+  ]
+ }
+}

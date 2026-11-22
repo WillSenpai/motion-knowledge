@@ -1,0 +1,128 @@
+[
+ {
+  "slug": "luce-puntatore-spot",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "luce-puntatore-spot",
+    "ssimMinimo": 0.9937,
+    "foglio": "library/techniques/luce-puntatore-spot/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "luce-puntatore-spot--cono-largo-morbido",
+    "ssimMinimo": 0.9687,
+    "foglio": "library/techniques/luce-puntatore-spot/previews/cono-largo-morbido/foglio.jpg"
+   },
+   {
+    "caso": "luce-puntatore-spot--salita-destra",
+    "ssimMinimo": 0.9938,
+    "foglio": "library/techniques/luce-puntatore-spot/previews/salita-destra/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "luce-puntatore-spot",
+   "luce-puntatore-spot--cono-largo-morbido",
+   "luce-puntatore-spot--salita-destra"
+  ]
+ },
+ {
+  "slug": "glow-colorato",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "glow-colorato",
+    "ssimMinimo": 0.9953,
+    "foglio": "library/techniques/glow-colorato/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "glow-colorato--alone-ristretto",
+    "ssimMinimo": 0.9964,
+    "foglio": "library/techniques/glow-colorato/previews/alone-ristretto/foglio.jpg"
+   },
+   {
+    "caso": "glow-colorato--rosso-caldo",
+    "ssimMinimo": 0.9952,
+    "foglio": "library/techniques/glow-colorato/previews/rosso-caldo/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "ritaglio-carta-contorno",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "ritaglio-carta-contorno",
+    "ssimMinimo": 0.9948,
+    "foglio": "library/techniques/ritaglio-carta-contorno/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "ritaglio-carta-contorno--contorno-sottile",
+    "ssimMinimo": 0.9955,
+    "foglio": "library/techniques/ritaglio-carta-contorno/previews/contorno-sottile/foglio.jpg"
+   },
+   {
+    "caso": "ritaglio-carta-contorno--fogli-nervosi",
+    "ssimMinimo": 0.9968,
+    "foglio": "library/techniques/ritaglio-carta-contorno/previews/fogli-nervosi/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "ritaglio-carta-contorno"
+  ]
+ },
+ {
+  "slug": "blur-flash-transizione",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "blur-flash-transizione",
+    "ssimMinimo": 0.9979,
+    "foglio": "library/techniques/blur-flash-transizione/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "blur-flash-transizione--picco-forte-tardivo",
+    "ssimMinimo": 0.9988,
+    "foglio": "library/techniques/blur-flash-transizione/previews/picco-forte-tardivo/foglio.jpg"
+   },
+   {
+    "caso": "blur-flash-transizione--solo-sfocatura",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/blur-flash-transizione/previews/solo-sfocatura/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "posterize-noise-sauce",
+  "stato": "non-scritta",
+  "motivo": "Il cuore dell'effetto è il Posterize di colore (12-14 livelli): il runtime non ha filtro di quantizzazione dei livelli (primitive solo directional-blur, displace, grain, chromatic) né un'espressione onesta con CSS. La sola grana esiste già in grana-rumore-monocromatico e il glow in text-glow."
+ },
+ {
+  "slug": "distorsione-calore",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "distorsione-calore",
+    "ssimMinimo": 0.9982,
+    "foglio": "library/techniques/distorsione-calore/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "distorsione-calore--intensa-veloce",
+    "ssimMinimo": 0.9986,
+    "foglio": "library/techniques/distorsione-calore/previews/intensa-veloce/foglio.jpg"
+   },
+   {
+    "caso": "distorsione-calore--lieve-larga",
+    "ssimMinimo": 0.9978,
+    "foglio": "library/techniques/distorsione-calore/previews/lieve-larga/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

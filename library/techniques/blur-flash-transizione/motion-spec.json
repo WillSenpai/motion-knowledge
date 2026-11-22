@@ -1,0 +1,422 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-138",
+ "slug": "blur-flash-transizione",
+ "name": "Blur flash su adjustment layer",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Un adjustment layer con Gaussian Blur e Levels si attiva appena prima dello stacco e torna a fuoco: la sfocatura sale al picco e poi scende (keyframe copiati e invertiti nel tempo), mentre un lampo bianco accompagna il picco, spostato leggermente prima della metà come dopo una modifica nel Graph Editor. Sul picco il contenuto cambia da una scena all'altra.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "testoA": {
+   "type": "string",
+   "default": "SCENA A",
+   "label": "Testo scena A"
+  },
+  "testoB": {
+   "type": "string",
+   "default": "SCENA B",
+   "label": "Testo scena B"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "picco": {
+   "type": "number",
+   "default": 0.45,
+   "min": 0.1,
+   "max": 0.9,
+   "step": 0.05,
+   "label": "Posizione del picco e del taglio (0-1 della durata)"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 60,
+   "min": 0,
+   "max": 150,
+   "step": 1,
+   "label": "Sfocatura al picco (px)"
+  },
+  "luminosita": {
+   "type": "number",
+   "default": 0.6,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Lampo bianco al picco (0-1)"
+  },
+  "easingEntrata": {
+   "type": "easing",
+   "default": "power3.in",
+   "suggested": [
+    "power3.in",
+    "power2.in",
+    "expo.in"
+   ],
+   "label": "Easing di salita"
+  },
+  "easingUscita": {
+   "type": "easing",
+   "default": "power3.out",
+   "suggested": [
+    "power3.out",
+    "expo.out",
+    "power2.out"
+   ],
+   "label": "Easing di discesa"
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore testo A"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore testo B"
+  },
+  "coloreSfondoA": {
+   "type": "color",
+   "default": "#14233f",
+   "label": "Sfondo scena A"
+  },
+  "coloreSfondoB": {
+   "type": "color",
+   "default": "#3a1530",
+   "label": "Sfondo scena B"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": "#000000"
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "sfondoA",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreSfondoA"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "sfondoB",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreSfondoB"
+    },
+    "zIndex": -1,
+    "opacity": 0
+   }
+  },
+  {
+   "id": "a",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "testoA"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreA"
+    }
+   }
+  },
+  {
+   "id": "b",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "testoB"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreB"
+    },
+    "opacity": 0
+   }
+  },
+  {
+   "id": "lampo",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": "#ffffff",
+    "opacity": 0,
+    "pointerEvents": "none"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "scena",
+   "property": "blur",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": {
+      "param": "sfocatura"
+     },
+     "easing": {
+      "param": "easingEntrata"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easingUscita"
+     }
+    }
+   ]
+  },
+  {
+   "element": "lampo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": {
+      "param": "luminosita"
+     },
+     "easing": {
+      "param": "easingEntrata"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easingUscita"
+     }
+    }
+   ]
+  },
+  {
+   "element": "a",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "sfondoA",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "b",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "sfondoB",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena A a fuoco, nessun lampo.",
+  "final": "Scena B a fuoco: il picco di sfocatura e di luce è passato."
+ },
+ "constraints": [
+  "Il tutorial non dà valori numerici: sfocatura 60 px, lampo 0,6, picco al 45% (un po' a sinistra della metà, come «sposta il picco a sinistra» nel Graph Editor) ed easing power3 sono stimati.",
+  "Levels con Histogram al massimo è reso da un velo bianco con opacità animata, non da una curva di livelli.",
+  "Le due scene sono due testi con due sfondi che si scambiano di colpo sul picco, dove il blur nasconde il taglio; il blur sta sul gruppo, quindi funziona anche con altro contenuto.",
+  "Il «Time Reverse Keyframes» è incorporato: i keyframe vanno 0 → picco → 0."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scena",
+    "property": "blur",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "scena",
+    "property": "blur",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "a",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "b",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

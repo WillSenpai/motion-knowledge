@@ -1,0 +1,56 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «vetro-sfocato-backdrop»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "vetro-sfocato-backdrop",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "-vOouetMTno",
+   "titolo": "How to make Viral SAAS Editing Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-vOouetMTno&t=2046s",
+   "minuti": [
+    "34:06",
+    "35:31"
+   ]
+  },
+  {
+   "id": "F6t0c6EhEUw",
+   "titolo": "You Need This Editing Style in Your Videos (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=F6t0c6EhEUw&t=321s",
+   "minuti": [
+    "5:21",
+    "6:26"
+   ]
+  }
+ ],
+ "principio": "Un rettangolo arrotondato semitrasparente (opacità circa 40%, fill chiaro) sopra un adjustment layer con Gaussian Blur (circa 42) sfoca solo ciò che sta dietro; un duplicato grigio chiaro e un'ombra morbida completano l'aspetto da interfaccia software.",
+ "passi_ae": [
+  "Round rectangle con roundness 50 e stroke disattivato, poi duplicato e rinominato window",
+  "Opacità della finestra a 40%",
+  "Drop Shadow: distanza 0, softness 150, opacità 50%",
+  "Livello adjustment (window adjustment) con Gaussian Blur di circa 15-20 per sfocare ciò che sta sotto",
+  "Rounded Rectangle come forma del vetro, con fill colorato e stroke disattivato",
+  "Adjustment layer blur con Gaussian Blur intorno a 42",
+  "Track matte dell'adjustment layer impostato sulla forma del vetro",
+  "Testo dietro il vetro, con il livello rasterizzato",
+  "Scalare il vetro per renderlo più visibile",
+  "Duplicare il livello glass e rinominarlo fill"
+ ],
+ "keywords": [
+  "vetro",
+  "smerigliato",
+  "glass",
+  "blur",
+  "sfocato",
+  "backdrop"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

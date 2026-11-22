@@ -1,0 +1,51 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «blur-flash-transizione»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "blur-flash-transizione",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "490urb9DaxU",
+   "titolo": "Steal that Viral 3D Editing Technique (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=490urb9DaxU&t=969s",
+   "minuti": [
+    "16:09",
+    "16:31"
+   ]
+  },
+  {
+   "id": "BcqgBZDSzKQ",
+   "titolo": "Use these Effects to create Banger Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BcqgBZDSzKQ&t=472s",
+   "minuti": [
+    "7:52",
+    "8:55"
+   ]
+  }
+ ],
+ "principio": "Un adjustment layer con Gaussian Blur (e Levels) si attiva appena prima dello stacco e torna a fuoco, con keyframe copiati e invertiti nel tempo, per un flash di sfocatura e luminosità.",
+ "passi_ae": [
+  "Adjustment layer rinominato Blur, con Gaussian Blur",
+  "Keyframe di blur prima della transizione, poi copiati e incollati più avanti",
+  "Keyframe Assistant > Time Reverse Keyframes per il passaggio da sfocato a nitido",
+  "Creare un livello di regolazione chiamato Levels plus blur con Levels e Gaussian Blur",
+  "Creare keyframe di Histogram e Blurriness e portare la sfocatura e la luminosita' al massimo",
+  "Copiare i keyframe, incollarli nel punto del taglio e applicare Keyframe Assistant > Time Reverse",
+  "Applicare F9 e nel Graph Editor spostare il picco a sinistra"
+ ],
+ "keywords": [
+  "blur",
+  "flash",
+  "adjustment",
+  "layer",
+  "transizione"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

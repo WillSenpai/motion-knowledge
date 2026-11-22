@@ -1,0 +1,66 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «feathered-grid-mask»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "feathered-grid-mask",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "8w9MPl3e9lE",
+   "titolo": "How to Actually Stylize Your Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8w9MPl3e9lE&t=250s",
+   "minuti": [
+    "4:10",
+    "5:16"
+   ]
+  },
+  {
+   "id": "blCH-34Y6yo",
+   "titolo": "How to Actually Create Viral Instagram Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=blCH-34Y6yo&t=109s",
+   "minuti": [
+    "1:49",
+    "2:51"
+   ]
+  },
+  {
+   "id": "ogPJfbh9W5c",
+   "titolo": "How to actually make Viral UI Animations | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ogPJfbh9W5c&t=1291s",
+   "minuti": [
+    "21:31",
+    "21:51"
+   ]
+  }
+ ],
+ "principio": "Una griglia precomposta è mascherata da un'ellisse con feather alto: le linee restano visibili al centro e sfumano verso i bordi.",
+ "passi_ae": [
+  "Creare un solid Grid con effetto Grid, colore blu",
+  "Impostare Size From su Width Slider, Width a 110 e Border a 2.5",
+  "Posizionare la griglia sotto il Glow e precomporla",
+  "Creare una maschera ellittica sulla precomp e sfumarla con F (Feather) a 180",
+  "Creare un solido, duplicarlo con Ctrl+D e rinominarlo grid",
+  "Applicare l'effetto Grid allo stesso modo, colore nero, Border = 2",
+  "Pre-comporre il livello grid per poter usare la maschera",
+  "Creare una maschera ellittica, poi Feather aumentato e Expansion leggera (tasto F e M per le proprietà)",
+  "Duplicare il background, rinominarlo grid e precomporlo.",
+  "Applicare l'effetto Grid con i valori impostati."
+ ],
+ "keywords": [
+  "griglia",
+  "ritagliata",
+  "ellisse",
+  "sfumata",
+  "feathered",
+  "grid",
+  "mask"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

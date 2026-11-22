@@ -1,0 +1,33 @@
+{
+  "compId": "luce-puntatore-spot--cono-largo-morbido",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.968816
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.969049
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.970504
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.970461
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 0.968658
+    }
+  ],
+  "creato": "2026-11-22T20:15:38.882Z",
+  "ssimMinimo": 0.968658
+}

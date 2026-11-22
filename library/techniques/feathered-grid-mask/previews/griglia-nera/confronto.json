@@ -1,0 +1,33 @@
+{
+  "compId": "feathered-grid-mask--griglia-nera",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998805
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.998811
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.998823
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.998874
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.998883
+    }
+  ],
+  "creato": "2026-11-22T20:35:12.667Z",
+  "ssimMinimo": 0.998805
+}

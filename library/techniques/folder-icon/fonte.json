@@ -1,0 +1,53 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «folder-icon»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "folder-icon",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "8n2GSK9ZZLk",
+   "titolo": "Create Once. Reuse Forever. Folder Template for AE Projects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8n2GSK9ZZLk&t=0s",
+   "minuti": [
+    "0:00",
+    "1:45"
+   ]
+  },
+  {
+   "id": "jik00NtT4zc",
+   "titolo": "Use that 3D Camera Movement to Draw Attention (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=jik00NtT4zc&t=0s",
+   "minuti": [
+    "0:00",
+    "2:14"
+   ]
+  }
+ ],
+ "principio": "Rettangoli arrotondati duplicati e schiacciati formano fogli, fronte e retro (gradiente giallo a due punti); il fronte si modella convertendo in Bezier e abbassando i due punti superiori, con drop shadow a distanza zero.",
+ "passi_ae": [
+  "Round Rectangle tool: crea la forma base tenendo Shift, centrala e rinominala Folder BG",
+  "Crea i fogli con un secondo Round Rectangle dentro la prima forma, colore bianco, poi una terza forma grigia",
+  "Ctrl+D sul rettangolo e spostalo in basso; ripeti deselezionando Constrain Proportions e schiaccia in X",
+  "Position in Shape Transform per spostare il foglio a sinistra; Ctrl per regolazioni precise",
+  "Drop Shadow sul foglio lasciando i valori di default",
+  "Clic destro sul Rectangle Path 1 e Convert to Bezier Path",
+  "Elimina i punti in eccesso, poi seleziona i due punti superiori e trascinali in basso con doppio clic",
+  "Attiva i righelli e trascina una guida; con Alt e lo Pen tool allinea i punti alla guida",
+  "Tieni Shift sul punto destro per una linea retta",
+  "Ctrl+R per chiudere il percorso"
+ ],
+ "keywords": [
+  "cartella",
+  "rettangoli",
+  "folder",
+  "icon"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

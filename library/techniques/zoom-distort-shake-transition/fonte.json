@@ -1,0 +1,63 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «zoom-distort-shake-transition»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "zoom-distort-shake-transition",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "N4PYgoJudbk",
+   "titolo": "Make your Edits look Premium (Editing Starbucks AD)  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=N4PYgoJudbk&t=663s",
+   "minuti": [
+    "11:03",
+    "11:26"
+   ]
+  },
+  {
+   "id": "Oc9OO2oStQQ",
+   "titolo": "This Editing Niche is Underrated | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Oc9OO2oStQQ&t=1602s",
+   "minuti": [
+    "26:42",
+    "29:30"
+   ]
+  },
+  {
+   "id": "hHrHLDZt5aE",
+   "titolo": "How to Create Expensive Looking Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hHrHLDZt5aE&t=86s",
+   "minuti": [
+    "1:26",
+    "1:52"
+   ]
+  }
+ ],
+ "principio": "Per 1-3 frame un adjustment layer scala la scena (circa 115%) con wave warp o glitch, eventualmente limitato da una maschera a striscia e con wiggle sulla posizione per l'impatto: scatto di cambio scena molto secco.",
+ "passi_ae": [
+  "Creare un adjustment layer.",
+  "Applicare il plugin BCC con l'effetto glitch (il video cita 'cross glitch obsolete') e regolarne i parametri fino al punto giusto.",
+  "Adjustment layer 'zoom' con Transform: scala aumentata",
+  "Rettangolo mascherato su una parte del layer, trim a circa 3 frame (o 2)",
+  "Adjustment layer 'shake' di pochi frame: Transform scala aumentata; Position con espressione wiggle(15,10)",
+  "Posizione del soggetto 2 con wiggle(1,10) per un leggero movimento",
+  "Nuovo adjustment layer, trim a 1 frame, Ctrl+D e spostato di 1 frame",
+  "Effects > Transform: scala 115",
+  "Wave Warp (detto 'wave orb'): direzione 0 gradi"
+ ],
+ "keywords": [
+  "zoom",
+  "distorsione",
+  "shake",
+  "transizione",
+  "distort",
+  "transition"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

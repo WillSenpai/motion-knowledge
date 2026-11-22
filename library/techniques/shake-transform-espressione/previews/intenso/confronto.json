@@ -1,0 +1,33 @@
+{
+  "compId": "shake-transform-espressione--intenso",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998624
+    },
+    {
+      "frame": 1,
+      "secondi": 0.0333,
+      "ssim": 0.998404
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.99842
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.998366
+    },
+    {
+      "frame": 8,
+      "secondi": 0.2667,
+      "ssim": 0.998624
+    }
+  ],
+  "creato": "2026-11-22T20:25:05.760Z",
+  "ssimMinimo": 0.998366
+}

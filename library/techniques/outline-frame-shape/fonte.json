@@ -1,0 +1,64 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «outline-frame-shape»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "outline-frame-shape",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "LFlr05B9crM",
+   "titolo": "Steal This 3D Technique to SKYROCKET Engagement on Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=LFlr05B9crM&t=236s",
+   "minuti": [
+    "3:56",
+    "4:18"
+   ]
+  },
+  {
+   "id": "_X2sGlpk7a4",
+   "titolo": "Creating From Scratch by BartVFX (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_X2sGlpk7a4&t=190s",
+   "minuti": [
+    "3:10",
+    "3:52"
+   ]
+  },
+  {
+   "id": "cxLqNIKZnMU",
+   "titolo": "Use that Viral Editing Trick for Instagram Reels (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cxLqNIKZnMU&t=21s",
+   "minuti": [
+    "0:21",
+    "0:41"
+   ]
+  }
+ ],
+ "principio": "Un contorno sottile (anche tratteggiato, 5% di opacità o 3D dietro il testo) aggiunge profondità senza competere con il titolo.",
+ "passi_ae": [
+  "Duplicare il layer 'Shift', metterlo sotto e convertire lo stroke in blu",
+  "Tasto P, allontanare e scalare",
+  "Tasto T: opacita 5%, eventualmente un po' di piu",
+  "Rounded rectangle con stroke attivo e fill disattivato; spessore ridotto",
+  "Layer in 3D, scala aumentata",
+  "Keyframe di opacita sul testo e Easy Ease",
+  "Strumento rettangolo arrotondato; creare la cornice sotto il mento",
+  "Fill e Stroke entrambi attivi, bianchi",
+  "Properties > Fill: opacita 10%",
+  "Stroke > Dashes: premere + e impostare il valore dei trattini a circa 60"
+ ],
+ "keywords": [
+  "cornice",
+  "solo",
+  "contorno",
+  "outline",
+  "frame",
+  "shape"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

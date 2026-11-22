@@ -1,0 +1,419 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-132",
+ "slug": "folder-icon",
+ "name": "Cartella da rettangoli",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Icona di cartella costruita con rettangoli arrotondati: retro e linguetta con gradiente giallo, fogli bianchi e grigi di larghezza diversa (rettangoli duplicati e schiacciati) con ombra a distanza zero, fronte con gradiente a due punti. La cartella compare con una crescita morbida e i fogli escono da dietro il fronte.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 42,
+   "min": 6,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "salita": {
+   "type": "number",
+   "default": 150,
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Quanto salgono i fogli (px)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing di entrata"
+  },
+  "coloreRetro": {
+   "type": "color",
+   "default": "#d9961a",
+   "label": "Retro e linguetta: colore scuro"
+  },
+  "coloreRetro2": {
+   "type": "color",
+   "default": "#f0b323",
+   "label": "Retro: colore chiaro"
+  },
+  "coloreFronteA": {
+   "type": "color",
+   "default": "#ffe27a",
+   "label": "Fronte: punto alto del gradiente"
+  },
+  "coloreFronteB": {
+   "type": "color",
+   "default": "#ffb62e",
+   "label": "Fronte: punto basso del gradiente"
+  },
+  "coloreFoglio1": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Foglio 1 (bianco)"
+  },
+  "coloreFoglio2": {
+   "type": "color",
+   "default": "#d6dbe3",
+   "label": "Foglio 2 (grigio)"
+  },
+  "coloreFoglio3": {
+   "type": "color",
+   "default": "#f4f6fa",
+   "label": "Foglio 3 (bianco sporco)"
+  },
+  "ombraSfumatura": {
+   "type": "number",
+   "default": 150,
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Morbidezza dell'ombra (px)"
+  },
+  "ombraOpacita": {
+   "type": "number",
+   "default": 0.35,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità dell'ombra (0-1)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#e8ecf2",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "cartella",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "width": "640px",
+    "height": "520px"
+   }
+  },
+  {
+   "id": "retro",
+   "type": "shape",
+   "parent": "cartella",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "60px",
+    "width": "640px",
+    "height": "460px",
+    "borderRadius": "48px",
+    "background": {
+     "template": "linear-gradient(180deg, {coloreRetro} 0%, {coloreRetro2} 100%)"
+    }
+   }
+  },
+  {
+   "id": "linguetta",
+   "type": "shape",
+   "parent": "cartella",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "280px",
+    "height": "130px",
+    "borderRadius": "44px 44px 0px 0px",
+    "background": {
+     "param": "coloreRetro"
+    }
+   }
+  },
+  {
+   "id": "foglio3",
+   "type": "shape",
+   "parent": "cartella",
+   "style": {
+    "position": "absolute",
+    "left": "130px",
+    "top": "230px",
+    "width": "380px",
+    "height": "300px",
+    "borderRadius": "28px",
+    "background": {
+     "param": "coloreFoglio3"
+    },
+    "boxShadow": {
+     "template": "0px 0px {ombraSfumatura|px} rgba(0, 0, 0, {ombraOpacita})"
+    }
+   }
+  },
+  {
+   "id": "foglio2",
+   "type": "shape",
+   "parent": "cartella",
+   "style": {
+    "position": "absolute",
+    "left": "80px",
+    "top": "215px",
+    "width": "470px",
+    "height": "320px",
+    "borderRadius": "28px",
+    "background": {
+     "param": "coloreFoglio2"
+    },
+    "boxShadow": {
+     "template": "0px 0px {ombraSfumatura|px} rgba(0, 0, 0, {ombraOpacita})"
+    }
+   }
+  },
+  {
+   "id": "foglio1",
+   "type": "shape",
+   "parent": "cartella",
+   "style": {
+    "position": "absolute",
+    "left": "40px",
+    "top": "200px",
+    "width": "560px",
+    "height": "340px",
+    "borderRadius": "28px",
+    "background": {
+     "param": "coloreFoglio1"
+    },
+    "boxShadow": {
+     "template": "0px 0px {ombraSfumatura|px} rgba(0, 0, 0, {ombraOpacita})"
+    }
+   }
+  },
+  {
+   "id": "fronte",
+   "type": "shape",
+   "parent": "cartella",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "200px",
+    "width": "640px",
+    "height": "320px",
+    "borderRadius": "48px",
+    "background": {
+     "template": "linear-gradient(180deg, {coloreFronteA} 0%, {coloreFronteB} 100%)"
+    },
+    "boxShadow": {
+     "template": "0px 0px {ombraSfumatura|px} rgba(0, 0, 0, {ombraOpacita})"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "cartella",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.6
+    },
+    {
+     "t": 0.7,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "cartella",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.3,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "foglio1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.35,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "salita",
+       "scale": -1
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "foglio2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.45,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "salita",
+       "scale": -0.72
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "foglio3",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.55,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "salita",
+       "scale": -0.45
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Cartella invisibile e piccola, fogli nascosti dietro il fronte.",
+  "final": "Cartella a scala 1, fogli saliti di «salita» (foglio 1), 0,72 volte e 0,45 volte."
+ },
+ "constraints": [
+  "Il fronte di Bart è un rettangolo convertito in Bezier con i due punti superiori abbassati; qui è reso come un rettangolo arrotondato più basso (approssimazione): una curva di Bezier a forma libera non è espressa dal motore con un gradiente a due punti.",
+  "Valori di Bart: drop shadow distanza 0, softness 150, opacità 100% (nel digest) sul foglio. Con softness 150 e opacità piena l'ombra copre tutto: l'opacità di default è 0,35 (valore stimato, regolabile), la morbidezza resta 150 px (la softness di After Effects è resa 1:1 come raggio di sfocatura).",
+  "Colori, dimensioni (640x520), posizioni e larghezze dei fogli sono stimati: il tutorial mostra una cartella gialla con fogli bianchi e grigi senza dare i valori.",
+  "Il gradiente giallo a due punti è un linear-gradient verticale tra i parametri; la salita dei fogli e la crescita sono un'animazione aggiunta (nel tutorial la cartella è statica).",
+  "I fogli e il fronte hanno ordine di sovrapposizione dall'elenco degli elementi (foglio 3, foglio 2, foglio 1, fronte): il fronte copre la base dei fogli mentre salgono."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "cartella",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "foglio1",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "cartella",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "foglio1",
+    "property": "translate",
+    "equals": [
+     0,
+     -150
+    ],
+    "when": {
+     "salita": 150
+    }
+   }
+  ]
+ }
+}

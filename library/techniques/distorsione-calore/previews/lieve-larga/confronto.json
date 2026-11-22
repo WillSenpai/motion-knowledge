@@ -1,0 +1,33 @@
+{
+  "compId": "distorsione-calore--lieve-larga",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.997797
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.997861
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.997795
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.997769
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 0.997853
+    }
+  ],
+  "creato": "2026-11-22T20:23:30.439Z",
+  "ssimMinimo": 0.997769
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "blur-flash-transizione--solo-sfocatura",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999228
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999251
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999613
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999363
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999634
+    }
+  ],
+  "creato": "2026-11-22T20:21:52.327Z",
+  "ssimMinimo": 0.999228
+}

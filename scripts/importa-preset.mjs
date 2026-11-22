@@ -20,8 +20,10 @@ const indice = JSON.parse(fs.readFileSync(path.join(PRESET, 'indice.json'), 'utf
 const chiavi = Object.fromEntries(indice.preset.map((p) => [p.id, p.parole_chiave || []]));
 const rel = (p) => path.relative(path.join(VAULT, 'techniques'), p).split(path.sep).join('/');
 
-// id stabili: si riusa quello già scritto nella nota; i nuovi preset prendono il primo motion-1NN libero
-const usati = new Set(fs.readdirSync(path.join(VAULT, 'techniques')).map((f) => (fs.readFileSync(path.join(VAULT, 'techniques', f), 'utf8').match(/^id: (motion-\d+)/m) || [])[1]).filter(Boolean));
+// Mantiene gli ID esistenti se univoci; una nuova MotionSpec può occupare un vecchio ID di riferimento.
+const perFile = new Map(fs.readdirSync(path.join(VAULT, 'techniques')).filter((f) => f.endsWith('.md'))
+  .map((f) => [f, (fs.readFileSync(path.join(VAULT, 'techniques', f), 'utf8').match(/^id: (motion-\d+)/m) || [])[1]]));
+const usati = new Set([...perFile.values()].filter(Boolean));
 const nuovoId = () => { let k = 101; while (usati.has(`motion-${k}`)) k++; usati.add(`motion-${k}`); return k; };
 for (const d of fs.readdirSync(PRESET).sort()) {
   const mf = path.join(PRESET, d, 'preset.json');
@@ -30,7 +32,11 @@ for (const d of fs.readdirSync(PRESET).sort()) {
   const dest = path.join(VAULT, 'techniques', `${p.id}.md`);
   const esistente = fs.existsSync(dest) ? fs.readFileSync(dest, 'utf8') : null;
   if (esistente && !esistente.includes('generated_by: importa-preset')) continue;
-  const n = esistente ? Number(esistente.match(/^id: motion-(\d+)/m)[1]) : nuovoId();
+  const precedente = esistente?.match(/^id: motion-(\d+)/m)?.[1];
+  const collisione = precedente && [...perFile].some(([file, id]) => file !== `${p.id}.md` && id === `motion-${precedente}`);
+  const n = precedente && !collisione ? Number(precedente) : nuovoId();
+  perFile.set(`${p.id}.md`, `motion-${n}`);
+  if (collisione) console.log(`ID del riferimento ${p.id}: motion-${precedente} → motion-${n} (collisione risolta; slug invariato)`);
   const kw = [...new Set([...(chiavi[p.id] || []), ...(EN[p.id] || [])])];
   const origine = typeof p.origine === 'string' ? p.origine : `${p.origine.video} — ${p.origine.canale} (${p.origine.url}, ${p.origine.tempi_del_video}); studiato con ${p.origine.studiato_con}`;
   const verifiche = (p.verifiche?.eseguite || []).map((v) => `- ${v}`).join('\n') || '- (nessuna registrata nel manifest)';

@@ -1,0 +1,391 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-130",
+ "slug": "shake-transform-espressione",
+ "name": "Shake con keyframe o espressione sul Transform",
+ "category": "camera",
+ "version": "1.0.0",
+ "description": "Scossa secca di tutta la scena: Position e Rotation del Transform di un adjustment layer con pochi keyframe a distanza di 2-3 fotogrammi (rotazione 0,4°, posizione spostata in basso a sinistra, ritorno all'origine) e Easy Ease sui keyframe. In alternativa (parametro «espressione») un wiggle continuo come l'espressione incollata nel Transform.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "wiggle": "[ampiezza X px, ampiezza Y px, oscillazioni al secondo, rollio °]"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SHAKE",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 9,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi; i keyframe della scossa sono in proporzione: 9 = 0, 2, 3, 5, 8)"
+  },
+  "ampiezza": {
+   "type": "number",
+   "default": 14,
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "unit": "px",
+   "label": "Spostamento della scossa (px, verso sinistra e in basso)"
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 0.4,
+   "min": 0,
+   "max": 10,
+   "step": 0.1,
+   "unit": "deg",
+   "label": "Rotazione del picco (°)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "linear"
+   ],
+   "label": "Easing dei keyframe (Easy Ease = power2.inOut)"
+  },
+  "espressione": {
+   "type": "boolean",
+   "default": false,
+   "label": "Aggiungi il wiggle continuo (l'espressione sul Transform)"
+  },
+  "ampiezzaWiggle": {
+   "type": "number",
+   "default": 12,
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "unit": "px",
+   "label": "Ampiezza del wiggle (px)"
+  },
+  "frequenzaWiggle": {
+   "type": "number",
+   "default": 8,
+   "min": 0.1,
+   "max": 30,
+   "step": 0.1,
+   "label": "Frequenza del wiggle (oscillazioni al secondo)"
+  },
+  "rollioWiggle": {
+   "type": "number",
+   "default": 0.4,
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "unit": "deg",
+   "label": "Rollio del wiggle (°)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "colorAccento": {
+   "type": "color",
+   "default": "#ff8a3d",
+   "label": "Colore dei bordi e della barra"
+  },
+  "background": {
+   "type": "color",
+   "default": "#1b1613",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "48px"
+   }
+  },
+  {
+   "id": "bordoAlto",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "60px",
+    "top": "120px",
+    "width": "960px",
+    "height": "14px",
+    "background": {
+     "param": "colorAccento"
+    }
+   }
+  },
+  {
+   "id": "bordoBasso",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "60px",
+    "top": "1786px",
+    "width": "960px",
+    "height": "14px",
+    "background": {
+     "param": "colorAccento"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "barra",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "width": "560px",
+    "height": "16px",
+    "borderRadius": "8px",
+    "background": {
+     "param": "colorAccento"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "scena",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.375,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": -1
+      },
+      {
+       "param": "ampiezza"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.625,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "scena",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.25,
+     "value": {
+      "param": "rotazione"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena",
+   "property": "wiggle",
+   "seed": 3,
+   "enabledBy": "espressione",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "ampiezzaWiggle"
+      },
+      {
+       "param": "ampiezzaWiggle"
+      },
+      {
+       "param": "frequenzaWiggle"
+      },
+      {
+       "param": "rollioWiggle"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "ampiezzaWiggle"
+      },
+      {
+       "param": "ampiezzaWiggle"
+      },
+      {
+       "param": "frequenzaWiggle"
+      },
+      {
+       "param": "rollioWiggle"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena ferma, in posizione e rotazione 0.",
+  "final": "Scena di nuovo ferma in posizione e rotazione 0 (la scossa è un picco, non un'entrata). Con «espressione» il wiggle continua fino alla fine."
+ },
+ "constraints": [
+  "Keyframe di Bart in fotogrammi: Rotation 0,4 dopo 2, Position spostata dopo 3 (in basso e a sinistra), ritorno alla posizione iniziale dopo 5, Rotation 0 dopo 8. Con durata 9 i valori t (0,25 / 0,375 / 0,625 / 1) cadono su quei fotogrammi; con un'altra durata la scossa si dilata in proporzione.",
+  "Valore stimato: lo spostamento (14 px) e il verso preciso (sinistra/basso) non sono dati dal tutorial; la rotazione 0,4° e l'intervallo di 2 fotogrammi sì.",
+  "Il picco del graph editor (maniglia gialla verso sinistra per diminuire l'intensità) è reso con il parametro «ampiezza»; Easy Ease (F9) con «easing» power2.inOut.",
+  "Lo shutter angle 200 (motion blur) non è modellato: i fotogrammi restano nitidi.",
+  "L'espressione incollata da Bart non è nel digest: «espressione» aggiunge un wiggle generico a rumore deterministico (seme 3), valori stimati; è un'approssimazione, non l'espressione originale. In HyperFrames richiede il campionatore.",
+  "I bordi arancioni a 60 px dai margini rendono visibile lo spostamento; il testo e la barra sono contenuto dimostrativo."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scena",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 2,
+    "element": "scena",
+    "property": "rotate",
+    "equals": 0.4,
+    "when": {
+     "durationInFrames": 9,
+     "rotazione": 0.4
+    }
+   },
+   {
+    "frame": 3,
+    "element": "scena",
+    "property": "translate",
+    "equals": [
+     -14,
+     14
+    ],
+    "when": {
+     "durationInFrames": 9,
+     "ampiezza": 14
+    }
+   },
+   {
+    "frame": "end",
+    "element": "scena",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "scena",
+    "property": "rotate",
+    "equals": 0
+   }
+  ]
+ }
+}

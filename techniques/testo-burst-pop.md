@@ -1,5 +1,5 @@
 ---
-id: motion-102
+id: motion-115
 slug: testo-burst-pop
 name: Burst pop su una parola
 category: kinetic-typography

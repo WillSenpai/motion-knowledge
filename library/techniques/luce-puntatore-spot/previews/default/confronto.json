@@ -1,0 +1,33 @@
+{
+  "compId": "luce-puntatore-spot",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99392
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.993918
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.993873
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.993746
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 0.993857
+    }
+  ],
+  "creato": "2026-11-22T20:15:06.352Z",
+  "ssimMinimo": 0.993746
+}

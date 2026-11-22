@@ -1,0 +1,33 @@
+{
+  "compId": "allineamento-profondita-match--testo-lungo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999953
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999948
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999967
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999878
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999957
+    }
+  ],
+  "creato": "2026-11-22T20:29:40.332Z",
+  "ssimMinimo": 0.999878
+}

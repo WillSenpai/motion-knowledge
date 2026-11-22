@@ -1,0 +1,33 @@
+{
+  "compId": "gradient-background--tramonto",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.997612
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.997411
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.997795
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.9973
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.997526
+    }
+  ],
+  "creato": "2026-11-22T20:37:13.420Z",
+  "ssimMinimo": 0.9973
+}

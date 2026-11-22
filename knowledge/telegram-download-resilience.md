@@ -9,7 +9,7 @@ source_type: local-implementation
 related: ["telegram-emoji-lottie-pipeline"]
 keywords: ["Telegram", "download", "riprendere", "WinError 5", "PermissionError", "FloodWait", "timeout", "gzip", "CRC", "retry", "resumable", "atomic write", "4 KiB"]
 tags: [telegram, python, windows, resilience]
-updated: 2026-11-21
+updated: 2026-11-22
 ---
 # Download Telegram riprendibile: timeout e scrittura atomica Windows
 
@@ -37,6 +37,8 @@ Sorgenti: [common.py](../../telegram-emoji-dl/common.py), [download.py](../../te
 ## Esito e limiti
 
 La ripresa ha completato 719 TGS validi senza nuovi arresti su `WinError 5`. Il documento `🤚` continua a fallire per timeout Telegram anche con blocchi piccoli. Il fallback è quindi verificato nei test simulati, ma non ha recuperato questo documento reale: non presentarlo come soluzione garantita ai problemi server.
+
+Aggiornamento del 22 novembre: il documento è stato recuperato separatamente da un mirror GitHub, dopo controllo gzip/JSON e tre frame Chrome. Questo non è un successo del retry Telethon e non prova che il timeout del server sia risolto. Il catalogo locale ora ha tutti i 720 documenti; la provenienza distinta è registrata in [github-recovery.json](../../telegram-emoji-dl/output/github-recovery.json). Vedi [[telegram-emoji-lottie-pipeline]] per dettagli e fonte a commit fissato.
 
 Test offline: blocco transitorio, blocco persistente con conservazione di vecchi/nuovi dati, collisioni di nomi, CRC e gzip troncato, conversione che continua dopo errori, skip senza nuovo download, FloodWait simulato, retry temporanei limitati e trasferimento a piccoli blocchi. Le prove non autorizzano la condivisione delle sessioni.
 

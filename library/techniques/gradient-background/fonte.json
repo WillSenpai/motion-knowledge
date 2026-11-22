@@ -1,0 +1,63 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «gradient-background»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "gradient-background",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "-vOouetMTno",
+   "titolo": "How to make Viral SAAS Editing Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-vOouetMTno&t=68s",
+   "minuti": [
+    "1:08",
+    "2:22"
+   ]
+  },
+  {
+   "id": "201iywIy74c",
+   "titolo": "5 Editing Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=201iywIy74c&t=666s",
+   "minuti": [
+    "11:06",
+    "12:53"
+   ]
+  },
+  {
+   "id": "4BqeKvrP-N8",
+   "titolo": "Boost Your Edits with This Must-Have Effect (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=4BqeKvrP-N8&t=94s",
+   "minuti": [
+    "1:34",
+    "2:45"
+   ]
+  }
+ ],
+ "principio": "Un gradiente lineare a due-quattro colori su shape layer, una stella a otto punte che ruota o una forma fluida allungata, con blur leggero e bordi sfumati, dà una base morbida.",
+ "passi_ae": [
+  "Shape layer con gradiente lineare",
+  "Click nel gradiente per aggiungere uno stop",
+  "Stop: bianco, poi arancio al centro, poi viola-blu all'ultimo stop",
+  "Trascinare i punti del gradiente per impostare la rampa dall'alto verso il basso",
+  "Star tool, tipo stella, 8 punti, raggi interno ed esterno ridotti",
+  "Fill da solid a linear gradient con quattro stop su colori chiari",
+  "Rinominare BG, poi R per la rotazione e Alt+clic sullo stopwatch con espressione \"time * 20\"",
+  "Fast Box Blur con radius 15",
+  "Wave Warp: wave type Uncircle, altezza 200, larghezza 200, direzione 0, wave speed 0",
+  "Strumento forma per disegnare una forma che scende verso il basso"
+ ],
+ "keywords": [
+  "sfondo",
+  "gradiente",
+  "gradient",
+  "background"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

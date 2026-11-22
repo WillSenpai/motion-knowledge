@@ -1,0 +1,33 @@
+{
+  "compId": "outline-frame-shape",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999825
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999951
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999886
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999935
+    }
+  ],
+  "creato": "2026-11-22T20:33:11.960Z",
+  "ssimMinimo": 0.999825
+}

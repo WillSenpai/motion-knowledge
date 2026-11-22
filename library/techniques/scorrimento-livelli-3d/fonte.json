@@ -1,0 +1,55 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «scorrimento-livelli-3d»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "scorrimento-livelli-3d",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "8xRhfmUNeRU",
+   "titolo": "How to make Trending UI Animations in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8xRhfmUNeRU&t=603s",
+   "minuti": [
+    "10:03",
+    "11:07"
+   ]
+  },
+  {
+   "id": "LgWP29N54e0",
+   "titolo": "Create Epic Smooth Animations That Grab Attention (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=LgWP29N54e0&t=159s",
+   "minuti": [
+    "2:39",
+    "3:26"
+   ]
+  }
+ ],
+ "principio": "Un rettangolo con gradiente lineare bianco-blu scorre dall'alto verso il centro in 3D, oppure livelli alternati scorrono in direzioni opposte tramite l'anchor point come un'apertura laterale, con movimento secco al centro e curve morbide ai lati.",
+ "passi_ae": [
+  "Creare un rettangolo con Fill su Linear Gradient, colore bianco e blu",
+  "Attivare il 3D sul livello VG",
+  "Impostare Rotation Z a 90 gradi e spostarlo in alto",
+  "Creare un keyframe di posizione e spostarlo a sinistra per portarlo al centro",
+  "Applicare Drop Shadow con distanza 0 e softness di circa 100",
+  "aprire Anchor Point e creare keyframe per tutti i valori",
+  "selezionare un layer su due e trascinare a sinistra; l'altro gruppo a destra",
+  "applicare mid graph e regolare i tempi",
+  "duplicare il cam control (U per i keyframe), eliminare l'ultimo keyframe, parent 2 a 3"
+ ],
+ "keywords": [
+  "scorrimento",
+  "livelli",
+  "con",
+  "gradiente",
+  "anchor",
+  "point"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

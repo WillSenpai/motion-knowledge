@@ -1,0 +1,351 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-128",
+ "slug": "match-cut-text-swap",
+ "name": "Match cut e cambio testo nascosto dal movimento",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Due parole sono allineate nella stessa posizione e si muovono nella stessa direzione: il taglio avviene a circa 23 fotogrammi, sul picco del movimento, così il cambio sembra un unico gesto. La parola uscente viene spostata lateralmente come ponte.",
+ "parameters": {
+  "testoA": {
+   "type": "string",
+   "default": "FORMA",
+   "label": "Testo A (uscente)"
+  },
+  "testoB": {
+   "type": "string",
+   "default": "FORMA",
+   "label": "Testo B (entrante)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 46,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 900,
+   "min": 0,
+   "max": 2000,
+   "step": 10,
+   "unit": "px",
+   "label": "Distanza di spostamento (px)"
+  },
+  "direzione": {
+   "type": "enum",
+   "default": "sinistra",
+   "options": [
+    "sinistra",
+    "destra"
+   ],
+   "label": "Direzione del movimento"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.inOut"
+   ],
+   "label": "Easing del movimento"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "colorA": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore A"
+  },
+  "colorB": {
+   "type": "color",
+   "default": "#ff8a3d",
+   "label": "Colore B"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "gruppoA",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "testoA",
+   "type": "text",
+   "parent": "gruppoA",
+   "text": {
+    "param": "testoA"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colorA"
+    }
+   }
+  },
+  {
+   "id": "gruppoB",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "testoB",
+   "type": "text",
+   "parent": "gruppoB",
+   "text": {
+    "param": "testoB"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colorB"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "gruppoA",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "sinistra": [
+        {
+         "param": "distanza",
+         "scale": -1
+        },
+        0
+       ],
+       "destra": [
+        {
+         "param": "distanza"
+        },
+        0
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "gruppoB",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "sinistra": [
+        {
+         "param": "distanza"
+        },
+        0
+       ],
+       "destra": [
+        {
+         "param": "distanza",
+         "scale": -1
+        },
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "gruppoA",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.5,
+     "value": 1
+    },
+    {
+     "t": 0.52,
+     "value": 0,
+     "easing": "linear"
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "gruppoB",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": 0
+    },
+    {
+     "t": 0.52,
+     "value": 1,
+     "easing": "linear"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo A al centro; B fuori dal quadro, nascosto.",
+  "final": "Testo B al centro; A uscito."
+ },
+ "constraints": [
+  "Valore dichiarato: taglio a circa 23 fotogrammi (t=0,5 su 46 fotogrammi = fotogramma 23). Il taglio è fisso a metà durata.",
+  "Il match su un oggetto reale (numero della maglia, scala e rotazione Z in 3D) non è modellato: qui è un movimento 2D condiviso dalle due parole.",
+  "Distanza e easing stimati; Graph Editor «curva a sinistra» ≈ expo.out."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "gruppoA",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "gruppoA",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "gruppoB",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "gruppoB",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "gruppoB",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "gruppoA",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "gruppoB",
+    "property": "translate",
+    "equals": [
+     900,
+     0
+    ],
+    "when": {
+     "distanza": 900,
+     "direzione": "sinistra"
+    }
+   }
+  ]
+ },
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

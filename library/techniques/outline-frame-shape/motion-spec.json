@@ -1,0 +1,461 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-124",
+ "slug": "outline-frame-shape",
+ "name": "Outline Frame Shape",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Cornice a rettangolo arrotondato solo contorno (opzionalmente tratteggiato, riempimento al 10%) dietro il titolo, più una seconda cornice ingrandita e quasi invisibile (5%) che dà profondità senza competere con il testo.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SHIFT",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 860,
+   "min": 100,
+   "max": 1080,
+   "step": 10,
+   "unit": "px",
+   "label": "Larghezza cornice (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 380,
+   "min": 60,
+   "max": 1200,
+   "step": 10,
+   "unit": "px",
+   "label": "Altezza cornice (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 60,
+   "min": 0,
+   "max": 300,
+   "step": 2,
+   "unit": "px",
+   "label": "Raggio angoli (px)"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 6,
+   "min": 1,
+   "max": 30,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore contorno (px)"
+  },
+  "stile": {
+   "type": "enum",
+   "default": "dashed",
+   "options": [
+    "solid",
+    "dashed",
+    "dotted"
+   ],
+   "label": "Tratto del contorno"
+  },
+  "coloreContorno": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore contorno"
+  },
+  "coloreFill": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore riempimento"
+  },
+  "opacitaFill": {
+   "type": "number",
+   "default": 0.1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "label": "Opacità riempimento (0-1)"
+  },
+  "opacitaEco": {
+   "type": "number",
+   "default": 0.05,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "label": "Opacità cornice di profondità (0-1)"
+  },
+  "scalaEco": {
+   "type": "number",
+   "default": 1.35,
+   "min": 1,
+   "max": 3,
+   "step": 0.05,
+   "label": "Scala cornice di profondità"
+  },
+  "scalaIniziale": {
+   "type": "number",
+   "default": 0.92,
+   "min": 0.5,
+   "max": 1,
+   "step": 0.01,
+   "label": "Scala iniziale"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ],
+   "label": "Easing"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 150,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#101319",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "eco",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "marginLeft": {
+     "param": "larghezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "marginTop": {
+     "param": "altezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "boxSizing": "border-box",
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "borderStyle": "solid",
+    "borderWidth": {
+     "param": "spessore",
+     "unit": "px"
+    },
+    "borderColor": {
+     "param": "coloreContorno"
+    }
+   }
+  },
+  {
+   "id": "cornice",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "marginLeft": {
+     "param": "larghezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "marginTop": {
+     "param": "altezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "boxSizing": "border-box",
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "borderStyle": {
+     "param": "stile"
+    },
+    "borderWidth": {
+     "param": "spessore",
+     "unit": "px"
+    },
+    "borderColor": {
+     "param": "coloreContorno"
+    }
+   }
+  },
+  {
+   "id": "riempimento",
+   "type": "shape",
+   "parent": "cornice",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "borderRadius": "inherit",
+    "background": {
+     "param": "coloreFill"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "cornice",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "cornice",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "riempimento",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "opacitaFill"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaFill"
+     }
+    }
+   ]
+  },
+  {
+   "element": "eco",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.6,
+     "value": {
+      "param": "opacitaEco"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaEco"
+     }
+    }
+   ]
+  },
+  {
+   "element": "eco",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaEco"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": 1,
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Cornice e testo invisibili, cornice leggermente più piccola.",
+  "final": "Cornice tratteggiata al 100% con riempimento al 10%, cornice di profondità ingrandita al 5%, testo pieno."
+ },
+ "constraints": [
+  "Valori dichiarati: contorno al 5% per l'eco, riempimento 10%, tratti ~60 (in CSS il tratteggio dashed ha lunghezza fissa dal browser, non regolabile).",
+  "Il «3D» dietro il testo è reso con una seconda cornice ingrandita (scala 1,35, stimata): niente profondità Z reale.",
+  "Spessore 6 px, raggio 60 px, dimensioni, easing e durata stimati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "cornice",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "cornice",
+    "property": "scale",
+    "equals": 0.92,
+    "when": {
+     "scalaIniziale": 0.92
+    }
+   },
+   {
+    "frame": "end",
+    "element": "cornice",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "eco",
+    "property": "opacity",
+    "equals": 0.05,
+    "when": {
+     "opacitaEco": 0.05
+    }
+   },
+   {
+    "frame": "end",
+    "element": "riempimento",
+    "property": "opacity",
+    "equals": 0.1,
+    "when": {
+     "opacitaFill": 0.1
+    }
+   }
+  ]
+ },
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

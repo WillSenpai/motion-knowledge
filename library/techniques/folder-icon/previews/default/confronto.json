@@ -1,0 +1,33 @@
+{
+  "compId": "folder-icon",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.998371
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.997786
+    },
+    {
+      "frame": 21,
+      "secondi": 0.7,
+      "ssim": 0.998078
+    },
+    {
+      "frame": 41,
+      "secondi": 1.3667,
+      "ssim": 0.998122
+    }
+  ],
+  "creato": "2026-11-22T20:27:10.325Z",
+  "ssimMinimo": 0.997786
+}

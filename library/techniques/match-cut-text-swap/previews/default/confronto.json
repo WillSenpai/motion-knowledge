@@ -1,0 +1,33 @@
+{
+  "compId": "match-cut-text-swap",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998422
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999281
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.999819
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.951859
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.999044
+    }
+  ],
+  "creato": "2026-11-22T20:39:16.599Z",
+  "ssimMinimo": 0.951859
+}

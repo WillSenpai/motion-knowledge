@@ -1,0 +1,497 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-127",
+ "slug": "zoom-distort-shake-transition",
+ "name": "Zoom, distorsione e shake di transizione",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Per pochi fotogrammi la scena viene scalata (~115%) con distorsione turbolenta e wiggle sulla posizione: scatto secco di cambio scena. Prima e dopo lo scatto la scena è a riposo; a metà impatto il contenuto passa dalla scena A alla B.",
+ "parameters": {
+  "testoA": {
+   "type": "string",
+   "default": "PRIMA",
+   "label": "Testo scena A"
+  },
+  "testoB": {
+   "type": "string",
+   "default": "DOPO",
+   "label": "Testo scena B"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "scala": {
+   "type": "number",
+   "default": 115,
+   "min": 100,
+   "max": 200,
+   "step": 1,
+   "label": "Scala durante lo scatto (%)"
+  },
+  "ampiezza": {
+   "type": "number",
+   "default": 15,
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "label": "Ampiezza wiggle (px)"
+  },
+  "frequenza": {
+   "type": "number",
+   "default": 10,
+   "min": 0.1,
+   "max": 30,
+   "step": 0.1,
+   "label": "Frequenza wiggle (Hz)"
+  },
+  "distorsione": {
+   "type": "number",
+   "default": 40,
+   "min": 0,
+   "max": 150,
+   "step": 1,
+   "label": "Intensità distorsione"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power3.in",
+   "suggested": [
+    "power3.in",
+    "power2.out"
+   ],
+   "label": "Easing di entrata nello scatto"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "colorA": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore testo A"
+  },
+  "colorB": {
+   "type": "color",
+   "default": "#ff8a3d",
+   "label": "Colore testo B"
+  },
+  "sfondoA": {
+   "type": "color",
+   "default": "#1f2a3a",
+   "label": "Sfondo scena A"
+  },
+  "sfondoB": {
+   "type": "color",
+   "default": "#3a1f2a",
+   "label": "Sfondo scena B"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": "#000000"
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "displace"
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": "url(#fx)"
+   }
+  },
+  {
+   "id": "gruppoA",
+   "type": "group",
+   "parent": "scena"
+  },
+  {
+   "id": "fondoA",
+   "type": "shape",
+   "parent": "gruppoA",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "sfondoA"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testoA",
+   "type": "text",
+   "parent": "gruppoA",
+   "text": {
+    "param": "testoA"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colorA"
+    }
+   }
+  },
+  {
+   "id": "gruppoB",
+   "type": "group",
+   "parent": "scena"
+  },
+  {
+   "id": "fondoB",
+   "type": "shape",
+   "parent": "gruppoB",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "sfondoB"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testoB",
+   "type": "text",
+   "parent": "gruppoB",
+   "text": {
+    "param": "testoB"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colorB"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "scena",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.4,
+     "value": 1
+    },
+    {
+     "t": 0.45,
+     "value": {
+      "param": "scala",
+      "scale": 0.01
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.55,
+     "value": {
+      "param": "scala",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.6,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "scena",
+   "property": "wiggle",
+   "seed": 7,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      {
+       "param": "frequenza"
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.4,
+     "value": [
+      0,
+      0,
+      {
+       "param": "frequenza"
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.45,
+     "value": [
+      {
+       "param": "ampiezza"
+      },
+      {
+       "param": "ampiezza"
+      },
+      {
+       "param": "frequenza"
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.55,
+     "value": [
+      {
+       "param": "ampiezza"
+      },
+      {
+       "param": "ampiezza"
+      },
+      {
+       "param": "frequenza"
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.6,
+     "value": [
+      0,
+      0,
+      {
+       "param": "frequenza"
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "frequenza"
+      },
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "displaceScale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.4,
+     "value": 0
+    },
+    {
+     "t": 0.45,
+     "value": {
+      "param": "distorsione"
+     }
+    },
+    {
+     "t": 0.55,
+     "value": {
+      "param": "distorsione"
+     }
+    },
+    {
+     "t": 0.6,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.01
+    },
+    {
+     "t": 1,
+     "value": 0.01
+    }
+   ]
+  },
+  {
+   "element": "gruppoA",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.5,
+     "value": 1
+    },
+    {
+     "t": 0.51,
+     "value": 0,
+     "easing": "linear"
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "gruppoB",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": 0
+    },
+    {
+     "t": 0.51,
+     "value": 1,
+     "easing": "linear"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena A a riposo, scala 100%.",
+  "final": "Scena B a riposo, scala 100%."
+ },
+ "constraints": [
+  "Valori dichiarati: scala 115%, durata scatto 1-3 fotogrammi, wiggle(15,10) sulla posizione, Wave Warp direzione 0°.",
+  "Il momento dell'impatto (t=0,45-0,55) è fisso nei keyframe: con durata maggiore lo scatto si allunga proporzionalmente (a 30 fotogrammi dura circa 3).",
+  "Il wiggle(15,10) di AE è reso come ampiezza 15 px e frequenza 10 Hz (stima della coppia).",
+  "Il plugin BCC cross glitch e la maschera a striscia non sono modellati: la distorsione è un displacement turbolento (SVG feTurbulence).",
+  "Il glow citato nelle capacità non è modellato."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scena",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "scena",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "gruppoA",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "gruppoB",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "gruppoA",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "gruppoB",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 0
+   }
+  ]
+ },
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

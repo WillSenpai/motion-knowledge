@@ -1,0 +1,317 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-135",
+ "slug": "luce-puntatore-spot",
+ "name": "Cono di luce che isola un punto",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Un cerchio sfocato fa da maschera di luce: la scena è scura (esposizione ridotta) e solo la zona attorno al punto resta illuminata, con bordo sfumato. Il punto si sposta da un oggetto all'altro come un cerchio parentato al puntatore (o CC Spotlight con From e To). Resa con un velo scuro e una maschera ellittica invertita animata.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SPOT",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 48,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power3.inOut"
+   ],
+   "label": "Easing del movimento"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 22,
+   "min": 5,
+   "max": 80,
+   "step": 1,
+   "label": "Raggio del cono (% del riquadro)"
+  },
+  "sfumatura": {
+   "type": "number",
+   "default": 70,
+   "min": 5,
+   "max": 100,
+   "step": 1,
+   "label": "Sfumatura del bordo (%)"
+  },
+  "oscurita": {
+   "type": "number",
+   "default": 0.75,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Oscurità fuori dal cono (0-1)"
+  },
+  "xInizio": {
+   "type": "number",
+   "default": 30,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "label": "Punto iniziale X (%)"
+  },
+  "yInizio": {
+   "type": "number",
+   "default": 25,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "label": "Punto iniziale Y (%)"
+  },
+  "xFine": {
+   "type": "number",
+   "default": 65,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "label": "Punto finale X (%)"
+  },
+  "yFine": {
+   "type": "number",
+   "default": 75,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "label": "Punto finale Y (%)"
+  },
+  "colore": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo e delle forme"
+  },
+  "coloreOggetto": {
+   "type": "color",
+   "default": "#ff6a3d",
+   "label": "Colore degli oggetti"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#1a1c22",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colore"
+    }
+   }
+  },
+  {
+   "id": "oggettoAlto",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "14%",
+    "top": "18%",
+    "width": "260px",
+    "height": "260px",
+    "borderRadius": "50%",
+    "background": {
+     "param": "coloreOggetto"
+    }
+   }
+  },
+  {
+   "id": "oggettoBasso",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "58%",
+    "top": "68%",
+    "width": "300px",
+    "height": "300px",
+    "borderRadius": "24px",
+    "background": {
+     "param": "coloreOggetto"
+    }
+   }
+  },
+  {
+   "id": "velo",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": "#000000",
+    "opacity": {
+     "param": "oscurita"
+    },
+    "pointerEvents": "none"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "velo",
+   "property": "maskInv",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "xInizio"
+      },
+      {
+       "param": "yInizio"
+      },
+      {
+       "param": "raggio"
+      },
+      {
+       "param": "raggio"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "xFine"
+      },
+      {
+       "param": "yFine"
+      },
+      {
+       "param": "raggio"
+      },
+      {
+       "param": "raggio"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena scura con il cono di luce sul primo oggetto (in alto a sinistra).",
+  "final": "Il cono ha raggiunto il secondo oggetto (in basso a destra): il resto è nel buio."
+ },
+ "constraints": [
+  "Il cerchio di luce è una maschera ellittica sfumata invertita su un velo nero: la zona dentro il cono resta alla luce piena, fuori scende alla «oscurità». Il blur radius 70 di Bart è reso dalla sfumatura (stimata 70%).",
+  "L'«increased exposure» (bianco al 75%) e il bordo glow dello stroke non sono modellati: l'effetto è solo isolamento per oscuramento. CC Spotlight (From/To, Cone Angle) non esiste: il cono è un'ellisse.",
+  "Il movimento del cursore è stimato: due punti con easing power2.inOut; per più tappe comporre più istanze."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "velo",
+    "property": "maskInv",
+    "equals": [
+     30,
+     25,
+     22,
+     22,
+     70
+    ],
+    "when": {
+     "xInizio": 30,
+     "yInizio": 25,
+     "raggio": 22,
+     "sfumatura": 70
+    }
+   },
+   {
+    "frame": "end",
+    "element": "velo",
+    "property": "maskInv",
+    "equals": [
+     65,
+     75,
+     22,
+     22,
+     70
+    ],
+    "when": {
+     "xFine": 65,
+     "yFine": 75,
+     "raggio": 22,
+     "sfumatura": 70
+    }
+   }
+  ]
+ }
+}

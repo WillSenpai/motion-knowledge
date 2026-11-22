@@ -1,0 +1,559 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-131",
+ "slug": "vetro-sfocato-backdrop",
+ "name": "Vetro smerigliato (glass blur)",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Pannello di vetro smerigliato: un rettangolo arrotondato semitrasparente con ombra morbida che sfoca solo ciò che sta dietro (adjustment layer con Gaussian Blur e track matte sulla forma del vetro). Il pannello entra con una crescita morbida mentre la sfocatura sale da 0. Implementato con una copia sfocata del contenuto dentro il pannello (overflow nascosto, angoli arrotondati) più una velatura chiara.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "testoSfondo": {
+   "type": "string",
+   "default": "COLOR\nBLOCKS",
+   "label": "Testo dietro il vetro (a capo con \\n)"
+  },
+  "testoVetro": {
+   "type": "string",
+   "default": "GLASS",
+   "label": "Testo sul vetro"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 800,
+   "min": 200,
+   "max": 1080,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza del vetro (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 640,
+   "min": 200,
+   "max": 1920,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza del vetro (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 80,
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 42,
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "unit": "px",
+   "label": "Sfocatura dello sfondo (px)"
+  },
+  "opacitaFinestra": {
+   "type": "number",
+   "default": 0.4,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità della velatura bianca (0-1)"
+  },
+  "opacitaFill": {
+   "type": "number",
+   "default": 0.35,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità del riempimento grigio chiaro (0-1)"
+  },
+  "coloreFinestra": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore della velatura"
+  },
+  "coloreFill": {
+   "type": "color",
+   "default": "#c9ced6",
+   "label": "Colore del riempimento"
+  },
+  "ombraSfumatura": {
+   "type": "number",
+   "default": 150,
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Morbidezza dell'ombra (px)"
+  },
+  "ombraOpacita": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità dell'ombra (0-1)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing di entrata"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo di sfondo"
+  },
+  "colorVetro": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del testo sul vetro"
+  },
+  "colorAccento1": {
+   "type": "color",
+   "default": "#ff5d8f",
+   "label": "Colore barra 1"
+  },
+  "colorAccento2": {
+   "type": "color",
+   "default": "#ffd166",
+   "label": "Colore barra 2"
+  },
+  "coloreFondoA": {
+   "type": "color",
+   "default": "#1d3b8b",
+   "label": "Sfondo: colore alto"
+  },
+  "coloreFondoB": {
+   "type": "color",
+   "default": "#0b1020",
+   "label": "Sfondo: colore basso"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 210,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione del testo di sfondo (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b1020",
+   "label": "Sfondo del quadro"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scenaNitida",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "40px"
+   }
+  },
+  {
+   "id": "fondoNitida",
+   "type": "shape",
+   "parent": "scenaNitida",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "background": {
+     "template": "linear-gradient(160deg, {coloreFondoA} 0%, {coloreFondoB} 100%)"
+    }
+   }
+  },
+  {
+   "id": "barraAltaNitida",
+   "type": "shape",
+   "parent": "scenaNitida",
+   "style": {
+    "width": "1080px",
+    "height": "120px",
+    "background": {
+     "param": "colorAccento1"
+    }
+   }
+  },
+  {
+   "id": "testoNitida",
+   "type": "text",
+   "parent": "scenaNitida",
+   "text": {
+    "param": "testoSfondo"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "lineHeight": 1
+   }
+  },
+  {
+   "id": "barraBassaNitida",
+   "type": "shape",
+   "parent": "scenaNitida",
+   "style": {
+    "width": "720px",
+    "height": "120px",
+    "borderRadius": "60px",
+    "background": {
+     "param": "colorAccento2"
+    }
+   }
+  },
+  {
+   "id": "vetro",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "overflow": "hidden",
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "boxShadow": {
+     "template": "0px 0px {ombraSfumatura|px} rgba(0, 0, 0, {ombraOpacita})"
+    }
+   }
+  },
+  {
+   "id": "scenaSfocata",
+   "type": "group",
+   "parent": "vetro",
+   "style": {
+    "flexDirection": "column",
+    "gap": "40px",
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "width": "1080px",
+    "height": "1920px",
+    "marginLeft": "-540px",
+    "marginTop": "-960px"
+   }
+  },
+  {
+   "id": "fondoSfocata",
+   "type": "shape",
+   "parent": "scenaSfocata",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "background": {
+     "template": "linear-gradient(160deg, {coloreFondoA} 0%, {coloreFondoB} 100%)"
+    }
+   }
+  },
+  {
+   "id": "barraAltaSfocata",
+   "type": "shape",
+   "parent": "scenaSfocata",
+   "style": {
+    "width": "1080px",
+    "height": "120px",
+    "background": {
+     "param": "colorAccento1"
+    }
+   }
+  },
+  {
+   "id": "testoSfocata",
+   "type": "text",
+   "parent": "scenaSfocata",
+   "text": {
+    "param": "testoSfondo"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "lineHeight": 1
+   }
+  },
+  {
+   "id": "barraBassaSfocata",
+   "type": "shape",
+   "parent": "scenaSfocata",
+   "style": {
+    "width": "720px",
+    "height": "120px",
+    "borderRadius": "60px",
+    "background": {
+     "param": "colorAccento2"
+    }
+   }
+  },
+  {
+   "id": "finestra",
+   "type": "shape",
+   "parent": "vetro",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreFinestra"
+    },
+    "opacity": {
+     "param": "opacitaFinestra"
+    }
+   }
+  },
+  {
+   "id": "riempimento",
+   "type": "shape",
+   "parent": "vetro",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreFill"
+    },
+    "opacity": {
+     "param": "opacitaFill"
+    }
+   }
+  },
+  {
+   "id": "testoVetro",
+   "type": "text",
+   "parent": "vetro",
+   "text": {
+    "param": "testoVetro"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "scale": 0.55,
+     "unit": "px"
+    },
+    "color": {
+     "param": "colorVetro"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "vetro",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.35,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "vetro",
+   "property": "width",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "larghezza",
+      "scale": 0.7
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "larghezza"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "vetro",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "altezza",
+      "scale": 0.7
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "altezza"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scenaSfocata",
+   "property": "blur",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "sfocatura"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Solo il contenuto nitido: il vetro è invisibile.",
+  "final": "Vetro smerigliato centrato: ciò che sta dietro è sfocato, il resto resta nitido."
+ },
+ "constraints": [
+  "Il vetro è l'unico elemento in flusso del frame (i gruppi sono absolute), quindi il frame lo centra mentre width e height crescono; la copia sfocata, larga quanto il quadro e posta con margini negativi al centro del vetro, resta allineata al contenuto nitido (entrambi centrati nel quadro).",
+  "Niente backdrop-filter: Remotion non lo disegna. Dentro il vetro (overflow nascosto + angoli arrotondati, come il track matte di After Effects) sta una COPIA del contenuto con blur(): se si cambia il contenuto, duplicarlo identico nei gruppi «Nitida» e «Sfocata».",
+  "Gaussian Blur 42 di After Effects (Blurriness) non coincide esattamente con blur(px) CSS (deviazione standard): 42 è il valore di Bart usato come default, l'aspetto è un'approssimazione.",
+  "Valori di Bart: finestra opacità 40%, Gaussian Blur 42 (o 15-20 nell'altro tutorial), drop shadow distanza 0, softness 150, opacità 50%, riempimento grigio chiaro 35%. Le due ricette (velatura bianca al 40% e riempimento grigio al 35%) sono qui sovrapposte: per un vetro più trasparente porta uno dei due a 0.",
+  "Sono valori stimati: dimensioni del vetro (800x640), raggio 80 px (roundness 50 di After Effects), durata e curva di entrata (il tutorial non anima l'ingresso).",
+  "Il fondo nitido e la sua copia hanno un gradiente assoluto con zIndex -1 (elemento position:absolute disegnato sopra i fratelli non posizionati)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "vetro",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "vetro",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "scenaSfocata",
+    "property": "blur",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "scenaSfocata",
+    "property": "blur",
+    "equals": 42,
+    "when": {
+     "sfocatura": 42
+    }
+   },
+   {
+    "frame": "end",
+    "element": "vetro",
+    "property": "width",
+    "equals": 800,
+    "when": {
+     "larghezza": 800
+    }
+   }
+  ]
+ }
+}

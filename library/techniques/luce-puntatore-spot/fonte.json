@@ -1,0 +1,56 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «luce-puntatore-spot»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "luce-puntatore-spot",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "-vOouetMTno",
+   "titolo": "How to make Viral SAAS Editing Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-vOouetMTno&t=2318s",
+   "minuti": [
+    "38:38",
+    "41:47"
+   ]
+  },
+  {
+   "id": "dHj6WflTmdE",
+   "titolo": "10 Stupidly Easy Editing Tricks You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=dHj6WflTmdE&t=236s",
+   "minuti": [
+    "3:56",
+    "5:43"
+   ]
+  }
+ ],
+ "principio": "Un cerchio sfocato (o CC Spotlight con punti From e To) fa da maschera di luce: illumina solo la zona attorno al cursore o all'oggetto, con bordo sfumato. Il cerchio è parentato al puntatore per seguirlo.",
+ "passi_ae": [
+  "Ellipse tool con shift per creare un cerchio, poi Fast Box Blur con blur radius 70",
+  "Parent and link del cerchio al livello pointer, così lo segue",
+  "Duplicare lo stroke light-up e rinominarlo increased exposure: fill bianco, opacità 75%, glow rimosso",
+  "Track matte su increased exposure con il cerchio come sorgente",
+  "Lo stroke light-up resta visibile per il glow sul bordo",
+  "Adjustment layer con CC Spotlight sopra un oggetto (checkbox da Motion Essence)",
+  "Sposta il punto From sull'oggetto e il punto To",
+  "Altezza 0",
+  "Aumenta Cone Angle e regola la morbidezza e l'intensità"
+ ],
+ "keywords": [
+  "cono",
+  "luce",
+  "che",
+  "isola",
+  "punto",
+  "puntatore",
+  "spot"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

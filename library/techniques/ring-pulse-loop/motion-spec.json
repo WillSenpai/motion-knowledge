@@ -1,0 +1,373 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-123",
+ "slug": "ring-pulse-loop",
+ "name": "Ring Pulse Loop",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Anello bianco (solo stroke) che cresce da zero fino a uscire dal quadro mentre l'opacità cala: onda d'urto o indicatore live. Il loopOut() di After Effects è approssimato con 2 cicli fissi scritti nei keyframe.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LIVE",
+   "label": "Testo al centro (vuoto = nessuno)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "diametro": {
+   "type": "number",
+   "default": 300,
+   "min": 20,
+   "max": 1200,
+   "step": 10,
+   "unit": "px",
+   "label": "Diametro iniziale (px)"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 150,
+   "min": 2,
+   "max": 300,
+   "step": 2,
+   "unit": "px",
+   "label": "Spessore stroke (px)"
+  },
+  "scalaFinale": {
+   "type": "number",
+   "default": 8,
+   "min": 1,
+   "max": 20,
+   "step": 0.5,
+   "label": "Scala finale (esce dallo schermo)"
+  },
+  "opacitaFinale": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità a fine ciclo (0-1)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.out"
+   ],
+   "label": "Easing della crescita"
+  },
+  "coloreAnello": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore anello"
+  },
+  "coloreDot": {
+   "type": "color",
+   "default": "#2b6bff",
+   "label": "Colore del punto centrale"
+  },
+  "dotDiametro": {
+   "type": "number",
+   "default": 90,
+   "min": 0,
+   "max": 400,
+   "step": 2,
+   "unit": "px",
+   "label": "Diametro punto (px, 0 = nascosto)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 90,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "anello",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "width": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "height": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "marginLeft": {
+     "param": "diametro",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "marginTop": {
+     "param": "diametro",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "borderRadius": "50%",
+    "boxSizing": "border-box",
+    "borderStyle": "solid",
+    "borderColor": {
+     "param": "coloreAnello"
+    },
+    "borderWidth": {
+     "param": "spessore",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "dot",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "width": {
+     "param": "dotDiametro",
+     "unit": "px"
+    },
+    "height": {
+     "param": "dotDiametro",
+     "unit": "px"
+    },
+    "marginLeft": {
+     "param": "dotDiametro",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "marginTop": {
+     "param": "dotDiametro",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "borderRadius": "50%",
+    "background": {
+     "param": "coloreDot"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "anello",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.48,
+     "value": {
+      "param": "scalaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.5,
+     "value": 0,
+     "easing": "linear"
+    },
+    {
+     "t": 0.98,
+     "value": {
+      "param": "scalaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaFinale"
+     }
+    }
+   ]
+  },
+  {
+   "element": "anello",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.48,
+     "value": {
+      "param": "opacitaFinale"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 0.5,
+     "value": 1,
+     "easing": "linear"
+    },
+    {
+     "t": 0.98,
+     "value": {
+      "param": "opacitaFinale"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaFinale"
+     }
+    }
+   ]
+  },
+  {
+   "element": "dot",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.6
+    },
+    {
+     "t": 0.25,
+     "value": 1,
+     "easing": "sine.inOut"
+    },
+    {
+     "t": 0.5,
+     "value": 0.6,
+     "easing": "sine.inOut"
+    },
+    {
+     "t": 0.75,
+     "value": 1,
+     "easing": "sine.inOut"
+    },
+    {
+     "t": 1,
+     "value": 0.6,
+     "easing": "sine.inOut"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Anello a scala 0 e opacità piena; punto al 60%.",
+  "final": "Anello a fine del secondo ciclo, ingrandito e con opacità finale."
+ },
+ "constraints": [
+  "Valori dichiarati dal tutorial: diametro 300, stroke 150, opacità 0→100→(20|0). Scala finale 8 e fine ciclo a opacità 0 sono stimati.",
+  "loopOut() di After Effects approssimato con 2 cicli fissi (il secondo riparte da scala 0 a metà durata): non è un loop infinito. Per più cicli allungare la durata e duplicare i keyframe.",
+  "L'«ellisse blu come dot» è un punto centrale che pulsa a ciclo."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "anello",
+    "property": "scale",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "anello",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "anello",
+    "property": "scale",
+    "equals": 8,
+    "when": {
+     "scalaFinale": 8
+    }
+   },
+   {
+    "frame": "end",
+    "element": "anello",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "opacitaFinale": 0
+    }
+   }
+  ]
+ },
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

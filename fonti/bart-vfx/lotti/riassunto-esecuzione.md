@@ -28,3 +28,9 @@ fine
 - lotto 18: agente codice 1: You've hit your 5-hour limit · resets 9:10pm (Europe/Rome) · out of usage credits · automatico-ok 5, da guardare 1 (click-response-expansion), non scritte 0
 - lotto 20: agente codice 1: You've hit your 5-hour limit · resets 9:10pm (Europe/Rome) · out of usage credits · automatico-ok 0, da guardare 0, non scritte 6
 fine
+
+## Esecuzione 2026-11-22T20:11 · lotti 19-21 · sonnet · 3 in parallelo
+- lotto 21: agente ok: lotto 21: 5 scritte, 1 non esprimibile (`posterize-noise-sauce`: il runtime non ha il posterize di colore). Validazione e test passano (496/496), ma non ho generato le anteprime, quindi l'aspetto non  · automatico-ok 3, da guardare 2 (luce-puntatore-spot, ritaglio-carta-contorno), non scritte 1
+- lotto 20: agente ok: lotto 20: 5 scritte, 1 non esprimibile (shockwave-displacement: serve una displacement map ad anello, il motore ha solo il rumore). · automatico-ok 3, da guardare 2 (vetro-sfocato-backdrop, scorrimento-livelli-3d), non scritte 1
+- lotto 19: agente ok: lotto 19: 6 scritte, 0 non esprimibili (`valida.mjs` e 524/524 test passano; i fogli non sono stati verificati con le anteprime). · automatico-ok 3, da guardare 3 (feathered-grid-mask, gradient-background, match-cut-text-swap), non scritte 0
+fine

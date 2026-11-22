@@ -1,0 +1,33 @@
+{
+  "compId": "ritaglio-carta-contorno--contorno-sottile",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.996384
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.996384
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.995876
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.995521
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.996019
+    }
+  ],
+  "creato": "2026-11-22T20:19:27.986Z",
+  "ssimMinimo": 0.995521
+}

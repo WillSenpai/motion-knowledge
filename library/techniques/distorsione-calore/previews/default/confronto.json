@@ -1,0 +1,33 @@
+{
+  "compId": "distorsione-calore",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998182
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.998177
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.998169
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.998177
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 0.998189
+    }
+  ],
+  "creato": "2026-11-22T20:22:26.828Z",
+  "ssimMinimo": 0.998169
+}

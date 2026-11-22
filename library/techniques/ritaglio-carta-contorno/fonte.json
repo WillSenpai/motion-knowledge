@@ -1,0 +1,55 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «ritaglio-carta-contorno»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "ritaglio-carta-contorno",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "vYrYocFsONw",
+   "titolo": "Every Editor Should Know This | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=vYrYocFsONw&t=124s",
+   "minuti": [
+    "2:04",
+    "2:50"
+   ]
+  },
+  {
+   "id": "x25TWuXAn1E",
+   "titolo": "5 Editing Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=x25TWuXAn1E&t=588s",
+   "minuti": [
+    "9:48",
+    "11:33"
+   ]
+  }
+ ],
+ "principio": "Il soggetto duplicato, riempito di bianco con Rough Edges (Border circa 10, Complexity 10) e maschera netta forma un contorno da ritaglio di carta; posterizeTime e wiggle lo fanno vibrare a scatti.",
+ "passi_ae": [
+  "Ctrl+D sul livello, rinominare il livello inferiore in paper, effetto Fill colore bianco",
+  "Effetto Rough Edges, Border 10.8, Complexity 10",
+  "Duplicare e spostare a destra, sinistra e in basso per creare la pila di carta",
+  "Penna per una maschera netta (non curva) attorno al soggetto, duplicare e applicare Fill grigio al livello inferiore",
+  "Alt+clic sullo stopwatch della posizione, scrivere posterize(5) e wiggle(3,3) (sul secondo livello wiggle(3,5))",
+  "Effetto Roughen Edges: Complexity 10, Edge Sharpness 10, Border 18, copiato su paper 1",
+  "Precomp del soggetto e pre-compose con nome Mr Beast"
+ ],
+ "keywords": [
+  "ritaglio",
+  "carta",
+  "con",
+  "contorno",
+  "bianco"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "problemi": [
+  "Il foglio mostra il testo praticamente fermo: il contorno a carta ritagliata è poco visibile a questa scala. Da verificare con un caso più marcato."
+ ],
+ "guardato": "Foglio guardato (22/11): motori coerenti, effetto appena visibile"
+}

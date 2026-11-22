@@ -1,0 +1,51 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «glow-colorato»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "glow-colorato",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "Ql5giJKHQIc",
+   "titolo": "Emphasize Assets with that Glow Technique (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Ql5giJKHQIc&t=70s",
+   "minuti": [
+    "1:10",
+    "1:34"
+   ]
+  },
+  {
+   "id": "gyo7An-3XrM",
+   "titolo": "How to actually make Banger Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gyo7An-3XrM&t=247s",
+   "minuti": [
+    "4:07",
+    "4:27"
+   ]
+  }
+ ],
+ "principio": "Un glow con colori personalizzati (Glow Colors A e B, o un cerchio del colore del logo con Optical Glow) crea un alone colorato, per esempio blu freddo, attorno al soggetto. Si abbina a un Deep Glow interno.",
+ "passi_ae": [
+  "applicare Deep Glow al logo",
+  "creare un'ellisse al centro, ricentrarla",
+  "prendere il colore dal logo con il picker, cerchio sotto il logo",
+  "applicare Optical Glow (Red Giant) al cerchio, aumentare Amount e Size",
+  "keyframe di opacita sul glow, Easy Ease",
+  "Glow con Radius 230",
+  "Glow Colors impostato su A and B, colore A bluastro"
+ ],
+ "keywords": [
+  "alone",
+  "colorato",
+  "dietro",
+  "logo",
+  "glow"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

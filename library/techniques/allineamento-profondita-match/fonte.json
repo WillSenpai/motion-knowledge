@@ -1,0 +1,51 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «allineamento-profondita-match»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "allineamento-profondita-match",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "5BUKcZuUNP4",
+   "titolo": "This Transition Makes Your Edits 10x Better | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=5BUKcZuUNP4&t=470s",
+   "minuti": [
+    "7:50",
+    "8:54"
+   ]
+  },
+  {
+   "id": "TAVb4EzhP1M",
+   "titolo": "How to Animate Storytelling Visuals (IShowSpeed at WrestleMania) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=TAVb4EzhP1M&t=243s",
+   "minuti": [
+    "4:03",
+    "4:45"
+   ]
+  }
+ ],
+ "principio": "Due elementi che si scambiano (canestro/logo, corde/anello) vengono allineati copiando Position, stessa Z e stessa scala, con piccole correzioni su Y: il passaggio sembra continuo.",
+ "passi_ae": [
+  "Basket in 3D sotto il secondo soggetto, poi spostato lontano dalla camera nella vista laterale",
+  "Scala regolata per allinearlo al logo",
+  "Z position più lontana con scala aumentata per più profondità 3D",
+  "Conteggio dei frame sui layer (10, 15, 16) e trim di due layer di un frame per il taglio verso la terza scena",
+  "Attivare 3D sulle corde, copiare Position dal ring e incollarla sulle corde",
+  "Regolare Scale e Y position fino all'allineamento"
+ ],
+ "keywords": [
+  "allineamento",
+  "copiando",
+  "posizione",
+  "scala",
+  "profondita",
+  "match"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

@@ -133,7 +133,7 @@ Nessuna ricetta ancora.
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
 | Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9893 |
-| Estetica | fogli guardati | no (solo controlli automatici) |
+| Estetica | fogli guardati | sì (Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori) |
 | Video | render | non eseguito (serve approvazione) |
 
 Anteprime: [back-largo](../library/techniques/click-response-expansion/previews/back-largo/foglio.jpg) · [default](../library/techniques/click-response-expansion/previews/default/foglio.jpg) · [rimbalzo-forte](../library/techniques/click-response-expansion/previews/rimbalzo-forte/foglio.jpg)

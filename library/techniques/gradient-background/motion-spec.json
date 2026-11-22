@@ -1,0 +1,248 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-126",
+ "slug": "gradient-background",
+ "name": "Gradient Background",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Sfondo a gradiente lineare con tre colori (bianco, arancio, viola-blu) su un piano sovradimensionato che ruota lentamente (espressione time*20) con blur leggero: base morbida e fluida dietro il titolo.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SOFT",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 90,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "colore1": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore 1 (alto)"
+  },
+  "colore2": {
+   "type": "color",
+   "default": "#ff9a3d",
+   "label": "Colore 2 (centro)"
+  },
+  "colore3": {
+   "type": "color",
+   "default": "#5a3cff",
+   "label": "Colore 3 (basso)"
+  },
+  "posizione2": {
+   "type": "number",
+   "default": 45,
+   "min": 5,
+   "max": 95,
+   "step": 1,
+   "label": "Posizione colore centrale (%)"
+  },
+  "angolo": {
+   "type": "number",
+   "default": 180,
+   "min": 0,
+   "max": 360,
+   "step": 1,
+   "unit": "deg",
+   "label": "Angolo del gradiente (°)"
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 60,
+   "min": -720,
+   "max": 720,
+   "step": 5,
+   "unit": "deg",
+   "label": "Rotazione totale (°; time*20 a 90 fotogrammi = 60)"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 15,
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px",
+   "label": "Sfocatura (px)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "sine.inOut",
+   "suggested": [
+    "sine.inOut",
+    "power2.inOut",
+    "linear"
+   ],
+   "label": "Easing della rotazione"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#101319",
+   "label": "Colore testo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "colore2"
+    }
+   }
+  },
+  {
+   "id": "piano",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "-760px",
+    "top": "-340px",
+    "width": "2600px",
+    "height": "2600px",
+    "zIndex": -1,
+    "backgroundImage": {
+     "template": "linear-gradient({angolo|deg}, {colore1} 0%, {colore2} {posizione2}%, {colore3} 100%)"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "piano",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazione"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "piano",
+   "property": "blur",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "sfocatura"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "sfocatura"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Gradiente non ruotato con blur.",
+  "final": "Gradiente ruotato di «rotazione» gradi."
+ },
+ "constraints": [
+  "Valori dichiarati: 3 colori (bianco → arancio → viola-blu), rotazione time*20 (°/s), Fast Box Blur radius 15. Colori esatti, angolo e posizione dello stop centrale stimati.",
+  "La stella a 8 punte e il Wave Warp (altezza 200, larghezza 200, velocità 0) non sono modellati: il piano è un quadrato ruotato con gradiente lineare.",
+  "time*20 = 20°/s: con 90 fotogrammi (3 s) sono 60°; per altre durate adattare «rotazione». L'easing sine.inOut è una scelta: l'espressione originale è lineare (usa «linear» per fedeltà).",
+  "Il bordo sfumato è ottenuto dalla sfocatura del piano più grande del quadro."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "piano",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "piano",
+    "property": "rotate",
+    "equals": 60,
+    "when": {
+     "rotazione": 60
+    }
+   },
+   {
+    "frame": 0,
+    "element": "piano",
+    "property": "blur",
+    "equals": 15,
+    "when": {
+     "sfocatura": 15
+    }
+   },
+   {
+    "frame": "end",
+    "element": "piano",
+    "property": "blur",
+    "equals": 15,
+    "when": {
+     "sfocatura": 15
+    }
+   }
+  ]
+ },
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

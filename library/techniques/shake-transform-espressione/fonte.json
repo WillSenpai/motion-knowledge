@@ -1,0 +1,55 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «shake-transform-espressione»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "shake-transform-espressione",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "gyo7An-3XrM",
+   "titolo": "How to actually make Banger Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gyo7An-3XrM&t=393s",
+   "minuti": [
+    "6:33",
+    "7:16"
+   ]
+  },
+  {
+   "id": "qRYWElNNQfc",
+   "titolo": "That Shake Effect is the Sauce for Transitions (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=qRYWElNNQfc&t=82s",
+   "minuti": [
+    "1:22",
+    "2:14"
+   ]
+  }
+ ],
+ "principio": "Posizione e rotazione con piccoli valori alternati ogni 2 frame, o un'espressione sul Transform di un adjustment layer, scuotono la scena; il picco in graph editor regola l'intensità e lo shutter angle lo ammorbidisce.",
+ "passi_ae": [
+  "Transform con keyframe di Position e Rotation all'inizio",
+  "Dopo 2 frame: Rotation 0.4",
+  "Dopo un altro frame: Position spostata leggermente in basso e a sinistra",
+  "Dopo 2 frame: copia il primo keyframe di posizione",
+  "Dopo 3 frame: Rotation 0",
+  "Alt+click sullo stopwatch del Transform",
+  "Incolla l'espressione dal commento del video (non nel digest)",
+  "Seleziona i keyframe di Position e applica F9 (easy ease)",
+  "Graph editor: sposta la maniglia gialla dell'ultimo keyframe verso sinistra per diminuire l'intensità",
+  "Disattiva composition shutter e imposta Shutter Angle 200"
+ ],
+ "keywords": [
+  "shake",
+  "con",
+  "keyframe",
+  "espressione",
+  "sul",
+  "transform"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

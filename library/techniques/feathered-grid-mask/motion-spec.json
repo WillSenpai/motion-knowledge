@@ -1,0 +1,294 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-125",
+ "slug": "feathered-grid-mask",
+ "name": "Feathered Grid Mask",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Griglia di linee (effetto Grid: passo 110, bordo 2,5) mascherata da un'ellisse con feather alto: le linee restano visibili al centro e sfumano verso i bordi. La maschera cresce da piccola alla dimensione finale mentre l'opacità sale.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "GRID",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "passo": {
+   "type": "number",
+   "default": 110,
+   "min": 20,
+   "max": 400,
+   "step": 2,
+   "unit": "px",
+   "label": "Larghezza cella (px)"
+  },
+  "bordo": {
+   "type": "number",
+   "default": 2.5,
+   "min": 0.5,
+   "max": 12,
+   "step": 0.5,
+   "unit": "px",
+   "label": "Spessore linee (px)"
+  },
+  "coloreGriglia": {
+   "type": "color",
+   "default": "#2b6bff",
+   "label": "Colore griglia"
+  },
+  "opacita": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità griglia (0-1)"
+  },
+  "raggioFinale": {
+   "type": "number",
+   "default": 55,
+   "min": 10,
+   "max": 100,
+   "step": 1,
+   "label": "Raggio finale dell'ellisse (% del riquadro)"
+  },
+  "sfumatura": {
+   "type": "number",
+   "default": 70,
+   "min": 5,
+   "max": 100,
+   "step": 1,
+   "label": "Feather della maschera (%)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power3.inOut"
+   ],
+   "label": "Easing"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#080b14",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "griglia",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "linee",
+   "type": "shape",
+   "parent": "griglia",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "repeating-linear-gradient(0deg, {coloreGriglia} 0px, {coloreGriglia} {bordo|px}, transparent {bordo|px}, transparent {passo|px}), repeating-linear-gradient(90deg, {coloreGriglia} 0px, {coloreGriglia} {bordo|px}, transparent {bordo|px}, transparent {passo|px})"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "griglia",
+   "property": "mask",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      50,
+      50,
+      8,
+      8,
+      {
+       "param": "sfumatura"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      50,
+      50,
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "griglia",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": {
+      "param": "opacita"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacita"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Griglia invisibile con maschera minuscola.",
+  "final": "Griglia visibile al centro, sfumata verso i bordi."
+ },
+ "constraints": [
+  "Valori dichiarati: Width 110, Border 2,5 (blu) o 2 (nero), Feather 180 px. Il feather 180 px di After Effects è reso con una sfumatura in % del riquadro (70, stimata).",
+  "Il raggio finale dell'ellisse (55%) è stimato.",
+  "Esiste già griglia-sfondo (passo 16, con displace): questa tecnica ha il passo del tutorial e nessuna distorsione.",
+  "La maschera è ellittica sfumata (nessuna Expansion separata)."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "griglia",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "griglia",
+    "property": "mask",
+    "equals": [
+     50,
+     50,
+     8,
+     8,
+     70
+    ],
+    "when": {
+     "sfumatura": 70
+    }
+   },
+   {
+    "frame": "end",
+    "element": "griglia",
+    "property": "mask",
+    "equals": [
+     50,
+     50,
+     55,
+     55,
+     70
+    ],
+    "when": {
+     "raggioFinale": 55,
+     "sfumatura": 70
+    }
+   },
+   {
+    "frame": "end",
+    "element": "griglia",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "opacita": 1
+    }
+   }
+  ]
+ },
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

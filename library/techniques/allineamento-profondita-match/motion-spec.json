@@ -1,0 +1,501 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-133",
+ "slug": "allineamento-profondita-match",
+ "name": "Allineamento 3D copiando posizione e scala",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Match cut tra due elementi che si scambiano (un anello e un disco con testo): il primo arriva dalla profondità, al taglio (fotogramma 16 di 30) il secondo prende il suo posto con la stessa posizione sullo schermo e la stessa dimensione apparente, ottenuta mettendolo più lontano in Z con scala maggiorata, e prosegue il movimento: il passaggio sembra continuo.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LOGO",
+   "label": "Testo sul disco"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 8,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "quotaTaglio": {
+   "type": "number",
+   "default": 0.55,
+   "min": 0.1,
+   "max": 0.9,
+   "step": 0.01,
+   "label": "Ultimo fotogramma dell'anello (frazione della durata: 0,55 su 30 = fotogramma 16)"
+  },
+  "quotaB": {
+   "type": "number",
+   "default": 0.586,
+   "min": 0.1,
+   "max": 0.95,
+   "step": 0.001,
+   "label": "Primo fotogramma del disco (= quotaTaglio + 1 fotogramma: 0,586 su 30 = fotogramma 17)"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1000,
+   "min": 200,
+   "max": 4000,
+   "step": 10,
+   "unit": "px",
+   "label": "Prospettiva (px)"
+  },
+  "zIniziale": {
+   "type": "number",
+   "default": -900,
+   "min": -3000,
+   "max": 0,
+   "step": 10,
+   "unit": "px",
+   "label": "Profondità di partenza dell'anello (px; negativo = lontano)"
+  },
+  "zB": {
+   "type": "number",
+   "default": -300,
+   "min": -3000,
+   "max": 0,
+   "step": 10,
+   "unit": "px",
+   "label": "Profondità del disco al taglio (px)"
+  },
+  "scalaB": {
+   "type": "number",
+   "default": 1.3,
+   "min": 0.2,
+   "max": 4,
+   "step": 0.01,
+   "label": "Scala del disco: (prospettiva - zB) / prospettiva compensa la profondità"
+  },
+  "zBFinale": {
+   "type": "number",
+   "default": -50,
+   "min": -3000,
+   "max": 1000,
+   "step": 10,
+   "unit": "px",
+   "label": "Profondità finale del disco (px): avanza da zB"
+  },
+  "yA": {
+   "type": "number",
+   "default": -120,
+   "min": -900,
+   "max": 900,
+   "step": 1,
+   "unit": "px",
+   "label": "Posizione verticale dell'anello (px)"
+  },
+  "yB": {
+   "type": "number",
+   "default": -156,
+   "min": -1200,
+   "max": 1200,
+   "step": 1,
+   "unit": "px",
+   "label": "Posizione verticale del disco (px): yA x scalaB, la correzione di Y"
+  },
+  "easingA": {
+   "type": "easing",
+   "default": "power3.in",
+   "suggested": [
+    "power3.in",
+    "power2.in",
+    "power4.in"
+   ],
+   "label": "Easing dell'anello (arriva accelerando)"
+  },
+  "easingB": {
+   "type": "easing",
+   "default": "power3.out",
+   "suggested": [
+    "power3.out",
+    "power4.out",
+    "expo.out"
+   ],
+   "label": "Easing del disco (parte dalla velocità finale)"
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#ff8a3d",
+   "label": "Colore dell'anello"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del disco"
+  },
+  "colorTesto": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 110,
+   "min": 12,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione del testo (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "a",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "width": "360px",
+    "height": "360px",
+    "marginLeft": "-180px",
+    "marginTop": "-180px",
+    "boxSizing": "border-box",
+    "borderRadius": "50%",
+    "border": {
+     "template": "36px solid {coloreA}"
+    }
+   }
+  },
+  {
+   "id": "b",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "width": "360px",
+    "height": "360px",
+    "marginLeft": "-180px",
+    "marginTop": "-180px",
+    "borderRadius": "50%",
+    "background": {
+     "param": "coloreB"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "bTesto",
+   "type": "text",
+   "parent": "b",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colorTesto"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "a",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "yA"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "yA"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "a",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "zIniziale"
+     }
+    },
+    {
+     "t": {
+      "param": "quotaTaglio"
+     },
+     "value": 0,
+     "easing": {
+      "param": "easingA"
+     }
+    }
+   ]
+  },
+  {
+   "element": "a",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "quotaTaglio"
+     },
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "quotaB"
+     },
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "b",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "yB"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "yB"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "b",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaB"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaB"
+     }
+    }
+   ]
+  },
+  {
+   "element": "b",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "zB"
+     }
+    },
+    {
+     "t": {
+      "param": "quotaB"
+     },
+     "value": {
+      "param": "zB"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "zBFinale"
+     },
+     "easing": {
+      "param": "easingB"
+     }
+    }
+   ]
+  },
+  {
+   "element": "b",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "quotaTaglio"
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "quotaB"
+     },
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Solo l'anello, lontano in profondità e piccolo.",
+  "final": "Solo il disco con il testo, avanzato in Z, nella stessa posizione sullo schermo in cui l'anello è scomparso."
+ },
+ "constraints": [
+  "Non è un'animazione ma una ricetta di allineamento: la copia di Position e Scale di After Effects è resa con gli stessi parametri sui due elementi, calcolati insieme: dimensione apparente = scala x prospettiva / (prospettiva - z); con prospettiva 1000, z -300 e scala 1,3 il disco è alto quanto l'anello a z 0.",
+  "Anche la posizione sullo schermo cambia con Z (la proiezione scala la traslazione): yB = yA x scalaB (-156 = -120 x 1,3). È la «piccola correzione su Y» del tutorial.",
+  "Il taglio di Bart a 16 fotogrammi (valore citato) è resa da quotaTaglio 0,55 su 30 fotogrammi (fotogramma 16) e quotaB 0,586 (fotogramma 17): i due valori sono frazioni della durata, con un'altra durata il fotogramma cambia.",
+  "I due oggetti del tutorial (canestro/logo, corde/anello) sono sostituiti da un anello e un disco con testo; colori, dimensioni (360 px), profondità di partenza (-900), profondità finale (-50), easing e testo sono stimati.",
+  "Gli easing sono scelti perché la velocità di arrivo dell'anello (power3.in, massima al taglio) coincida con quella di partenza del disco (power3.out, massima all'inizio).",
+  "La prospettiva è CSS sul frame (come card-flip-3d): equivale a una camera di After Effects con focale fissa."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "a",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "a",
+    "property": "translateZ",
+    "equals": -900,
+    "when": {
+     "zIniziale": -900
+    }
+   },
+   {
+    "frame": 16,
+    "element": "a",
+    "property": "translateZ",
+    "equals": 0,
+    "when": {
+     "durationInFrames": 30,
+     "quotaTaglio": 0.55
+    }
+   },
+   {
+    "frame": 16,
+    "element": "b",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "durationInFrames": 30,
+     "quotaTaglio": 0.55
+    }
+   },
+   {
+    "frame": 17,
+    "element": "b",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "durationInFrames": 30,
+     "quotaB": 0.586
+    }
+   },
+   {
+    "frame": 17,
+    "element": "a",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "durationInFrames": 30,
+     "quotaB": 0.586
+    }
+   },
+   {
+    "frame": "end",
+    "element": "b",
+    "property": "translate",
+    "equals": [
+     0,
+     -156
+    ],
+    "when": {
+     "yB": -156
+    }
+   },
+   {
+    "frame": "end",
+    "element": "b",
+    "property": "translateZ",
+    "equals": -50,
+    "when": {
+     "zBFinale": -50
+    }
+   }
+  ]
+ }
+}

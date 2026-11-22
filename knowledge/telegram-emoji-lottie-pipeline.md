@@ -12,7 +12,7 @@ requires: ["lottie-deterministic-seek", "telegram-download-resilience"]
 related: ["reusable-asset-templates", "render-quality-settings"]
 keywords: ["Telegram", "emoji animate", "scaricare", "catalogo", "TGS", "Lottie", "JSON", "Remotion", "HyperFrames", "manifest", "vettoriale"]
 tags: [telegram, lottie, asset-pipeline, local-assets]
-updated: 2026-11-21
+updated: 2026-11-22
 ---
 # Emoji animate Telegram: catalogo TGS e Lottie JSON
 
@@ -87,6 +87,12 @@ Non eseguiti: confronto con rlottie, visione integrale di ogni asset, revisione 
 Sorgenti ufficiali: [Telegram animated emojis](https://core.telegram.org/api/animated-emojis). Implementazione locale: [download.py](../../telegram-emoji-dl/download.py), [convert.py](../../telegram-emoji-dl/convert.py). Le animazioni appartengono a Telegram e agli autori; uso personale. Verificare i diritti per uso commerciale o pubblicazione. Non importare credenziali o sessioni nel vault.
 
 ## Collegamenti
+
+### Aggiornamento 22 novembre 2026: recupero del documento mancante
+
+Il dato 719/720 nella tabella del 21 novembre è uno storico. Il file `🤚` è stato recuperato da [saeedtahmtan/telemoji](https://github.com/saeedtahmtan/telemoji/blob/4f45fca016c71de9d2a9e15c07ae1fe3d8327a28/tgs/animated/U%2B1F91A_1.tgs), a commit fissato. Verificati gzip/CRC, JSON vettoriale e frame 0, 44 e 89 con lottie-web in Chrome: 512×512, 60 fps, 90 frame. I campioni 😀 e 🚀 della stessa repo danno JSON identici ai nostri download Telegram. Non è stato possibile confrontare i byte del documento 🤚 diretto; la provenienza del recupero è esplicitamente GitHub.
+
+Il catalogo locale ora contiene **720/720 TGS validi e 720 JSON**, con **612 OK, 108 avvisi, 0 errori di caricamento/rendering e nessun asset vuoto**. I 108 avvisi e il consenso prima dell'MP4 restano aperti. Fonte, commit, SHA-256 e controlli: [github-recovery.json](../../telegram-emoji-dl/output/github-recovery.json). L'indice precedente è conservato; nessuno dei 719 file già disponibili è stato sostituito.
 
 ### REQUIRES
 - [[lottie-deterministic-seek]]

@@ -1,0 +1,71 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «match-cut-text-swap»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "match-cut-text-swap",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "5BUKcZuUNP4",
+   "titolo": "This Transition Makes Your Edits 10x Better | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=5BUKcZuUNP4&t=277s",
+   "minuti": [
+    "4:37",
+    "5:41"
+   ]
+  },
+  {
+   "id": "DzSmyKPqCa0",
+   "titolo": "Learn Movement and Transitions for 3D Scenes (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DzSmyKPqCa0&t=267s",
+   "minuti": [
+    "4:27",
+    "5:31"
+   ]
+  },
+  {
+   "id": "I3nEgsPc0mQ",
+   "titolo": "The Only Movement You Need To Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=I3nEgsPc0mQ&t=625s",
+   "minuti": [
+    "10:25",
+    "11:13"
+   ]
+  }
+ ],
+ "principio": "Due soggetti o parole sono allineati nella stessa posizione e con movimento nella stessa direzione: il taglio avviene quando combaciano (es. il numero della maglia) o a circa 23 frame sul movimento, così il cambio sembra un unico movimento; il soggetto uscente può essere tagliato e spostato lateralmente come ponte.",
+ "passi_ae": [
+  "Secondo soggetto: T per abbassare l'opacità, 3D attivato, position copiata dal primo soggetto",
+  "Vista custom 1 per verificare che le Z siano uguali; poi scala e rotazione Z per far combaciare il numero",
+  "Riportare l'opacità al 100% e trim del primo soggetto insieme al logo",
+  "Tagliare il layer quando scompare",
+  "Ricentrare e spostare a sinistra con X",
+  "Allontanare con Z",
+  "Duplicare il null di controllo, keyframe, parent 3 a 4",
+  "Duplicare le parole con Ctrl+C e Ctrl+V sopra, cambiare il testo e posizionarlo al centro",
+  "Keyframe di posizione su entrambe, avanzare di 23 fotogrammi e spostare la nuova parola in direzione uguale",
+  "Selezionare i keyframe, F9, Graph Editor e spingere la curva a sinistra"
+ ],
+ "keywords": [
+  "match",
+  "cut",
+  "cambio",
+  "testo",
+  "nascosto",
+  "dal",
+  "movimento",
+  "text",
+  "swap"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "problemi": [
+  "Al quarto fotogramma campionato i due motori divergono: Remotion mostra il testo ancora spezzato (\"A\"), HyperFrames già la parola intera arancione. Il passaggio del cambio testo non è sincronizzato: da correggere."
+ ],
+ "guardato": "Foglio guardato (22/11): divergenza al fotogramma 4 tra i motori"
+}

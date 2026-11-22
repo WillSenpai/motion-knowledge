@@ -1,0 +1,150 @@
+[
+ {
+  "slug": "ring-pulse-loop",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "ring-pulse-loop",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/ring-pulse-loop/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "ring-pulse-loop--dissolvenza-20",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/ring-pulse-loop/previews/dissolvenza-20/foglio.jpg"
+   },
+   {
+    "caso": "ring-pulse-loop--piccolo-blu",
+    "ssimMinimo": 0.9995,
+    "foglio": "library/techniques/ring-pulse-loop/previews/piccolo-blu/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "outline-frame-shape",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "outline-frame-shape",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/outline-frame-shape/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "outline-frame-shape--eco-forte",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/outline-frame-shape/previews/eco-forte/foglio.jpg"
+   },
+   {
+    "caso": "outline-frame-shape--pieno-continuo",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/outline-frame-shape/previews/pieno-continuo/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "feathered-grid-mask",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "feathered-grid-mask",
+    "ssimMinimo": 0.9674,
+    "foglio": "library/techniques/feathered-grid-mask/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "feathered-grid-mask--griglia-nera",
+    "ssimMinimo": 0.9988,
+    "foglio": "library/techniques/feathered-grid-mask/previews/griglia-nera/foglio.jpg"
+   },
+   {
+    "caso": "feathered-grid-mask--maschera-stretta",
+    "ssimMinimo": 0.9926,
+    "foglio": "library/techniques/feathered-grid-mask/previews/maschera-stretta/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "feathered-grid-mask",
+   "feathered-grid-mask--maschera-stretta"
+  ]
+ },
+ {
+  "slug": "gradient-background",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "gradient-background",
+    "ssimMinimo": 0.9964,
+    "foglio": "library/techniques/gradient-background/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "gradient-background--ferma",
+    "sospetto": "nessun cambiamento tra i fotogrammi (fermo?)",
+    "ssimMinimo": 0.9965,
+    "foglio": "library/techniques/gradient-background/previews/ferma/foglio.jpg"
+   },
+   {
+    "caso": "gradient-background--tramonto",
+    "ssimMinimo": 0.9973,
+    "foglio": "library/techniques/gradient-background/previews/tramonto/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "gradient-background--ferma"
+  ]
+ },
+ {
+  "slug": "zoom-distort-shake-transition",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "zoom-distort-shake-transition",
+    "ssimMinimo": 0.9977,
+    "foglio": "library/techniques/zoom-distort-shake-transition/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "zoom-distort-shake-transition--scatto-lungo",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/zoom-distort-shake-transition/previews/scatto-lungo/foglio.jpg"
+   },
+   {
+    "caso": "zoom-distort-shake-transition--solo-zoom",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/zoom-distort-shake-transition/previews/solo-zoom/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "match-cut-text-swap",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "match-cut-text-swap",
+    "ssimMinimo": 0.9519,
+    "foglio": "library/techniques/match-cut-text-swap/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "match-cut-text-swap--destra-corto",
+    "ssimMinimo": 0.9495,
+    "foglio": "library/techniques/match-cut-text-swap/previews/destra-corto/foglio.jpg"
+   },
+   {
+    "caso": "match-cut-text-swap--parole-diverse",
+    "ssimMinimo": 0.9642,
+    "foglio": "library/techniques/match-cut-text-swap/previews/parole-diverse/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "match-cut-text-swap",
+   "match-cut-text-swap--destra-corto",
+   "match-cut-text-swap--parole-diverse"
+  ]
+ }
+]

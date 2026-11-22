@@ -1,0 +1,294 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-140",
+ "slug": "distorsione-calore",
+ "name": "Distorsione da calore (heat wave)",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Un adjustment layer con Heat Wave (Universe, intensità circa 12) deforma la scena sotto con ondulazioni come aria sopra il fuoco; un blur la ammorbidisce. Resa con un filtro SVG di displacement (rumore frattale) il cui seme avanza nel tempo, più una sfocatura leggera sul gruppo.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "HEAT",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 48,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "intensita": {
+   "type": "number",
+   "default": 12,
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "label": "Heat Intensity"
+  },
+  "velocita": {
+   "type": "number",
+   "default": 25,
+   "min": 1,
+   "max": 120,
+   "step": 1,
+   "label": "Flow Speed (seme raggiunto a fine durata)"
+  },
+  "dimensione": {
+   "type": "number",
+   "default": 1.2,
+   "min": 0.4,
+   "max": 4,
+   "step": 0.1,
+   "label": "Heat Size (più alto = onde più strette)"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 2,
+   "min": 0,
+   "max": 20,
+   "step": 0.5,
+   "unit": "px",
+   "label": "Blur Amount (px; Bart 50 → 2 px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#fff1d6",
+   "label": "Colore del testo"
+  },
+  "coloreFuoco": {
+   "type": "color",
+   "default": "#ff5a1f",
+   "label": "Colore base del fuoco"
+  },
+  "coloreCaldo": {
+   "type": "color",
+   "default": "#ffb02e",
+   "label": "Colore alto del fuoco"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 260,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#120805",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "displace"
+   }
+  },
+  {
+   "id": "ammorbidita",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "calore",
+   "type": "group",
+   "parent": "ammorbidita",
+   "style": {
+    "filter": "url(#fx)"
+   }
+  },
+  {
+   "id": "sfondoFuoco",
+   "type": "shape",
+   "parent": "calore",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(0deg, {coloreFuoco} 0%, {coloreCaldo} 35%, transparent 70%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "calore",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fx",
+   "property": "displaceScale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "intensita",
+      "scale": 2
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita",
+      "scale": 2
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "dimensione",
+      "scale": 0.005
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "dimensione",
+      "scale": 0.005
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "seed",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "velocita"
+     }
+    }
+   ]
+  },
+  {
+   "element": "ammorbidita",
+   "property": "blur",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "sfocatura"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "sfocatura"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo e fiamme già deformati dal rumore (seme 1), con sfocatura leggera.",
+  "final": "Stesse forme con un seme diverso: le ondulazioni sono cambiate."
+ },
+ "constraints": [
+  "Valori di Bart: Heat Intensity circa 12, Flow Speed 25, Blur Amount 50. L'intensità è moltiplicata ×2 per lo spostamento in px (stimato); il Blur Amount 50 diventa 2 px (stimato, scala 1:25).",
+  "Universe Heat Wave è un plugin di terze parti: resa con feDisplacementMap e feTurbulence. L'ascesa delle onde NON è modellata: il seme cambia a scatti, quindi le onde «ribollono» sul posto invece di salire.",
+  "Heat Size: solo la frequenza del rumore. Detail, motion blur e vignette non sono modellati.",
+  "Il seme è intero: Flow Speed 25 è usato come seme finale, da regolare per durate diverse."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 24,
+    "when": {
+     "intensita": 12
+    }
+   },
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "seed",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "seed",
+    "equals": 25,
+    "when": {
+     "velocita": 25
+    }
+   },
+   {
+    "frame": 0,
+    "element": "ammorbidita",
+    "property": "blur",
+    "equals": 2,
+    "when": {
+     "sfocatura": 2
+    }
+   }
+  ]
+ }
+}
