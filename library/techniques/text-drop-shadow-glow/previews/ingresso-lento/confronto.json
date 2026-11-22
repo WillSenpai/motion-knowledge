@@ -1,0 +1,33 @@
+{
+  "compId": "text-drop-shadow-glow--ingresso-lento",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999211
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.998907
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.997162
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.996604
+    }
+  ],
+  "creato": "2026-11-22T15:39:39.808Z",
+  "ssimMinimo": 0.996604
+}

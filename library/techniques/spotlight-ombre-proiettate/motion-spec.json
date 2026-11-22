@@ -1,0 +1,494 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-097",
+ "slug": "spotlight-ombre-proiettate",
+ "name": "Spotlight Ombre Proiettate",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Approssimazione 2D di una luce spot con cono stretto che illumina il testo mentre una griglia di lamelle (persiane) proietta ombre nette sul testo e sulla parete: il cono si stringe dal pieno quadro, fuori dal cono la scena è scura, dentro il cono le lamelle sono visibili con scurezza e diffusione regolabili e, orizzontali o verticali, scorrono lentamente come il corner della griglia trascinato. Una seconda luce colora la parete.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LUCE",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "label": "Durata (fotogrammi)",
+   "min": 8,
+   "max": 600
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "expo.out"
+   ]
+  },
+  "cono": {
+   "type": "number",
+   "default": 42,
+   "label": "Larghezza finale del cono (% del quadro; il raggio verticale è il 70%)",
+   "min": 10,
+   "max": 120,
+   "step": 1
+  },
+  "sfumaturaCono": {
+   "type": "number",
+   "default": 35,
+   "label": "Sfumatura del bordo del cono (%)",
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  "buio": {
+   "type": "number",
+   "default": 0.88,
+   "label": "Oscurità fuori dal cono (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.02
+  },
+  "lamelle": {
+   "type": "enum",
+   "default": "orizzontali",
+   "label": "Orientamento delle lamelle (Grid: corner a linee orizzontali o verticali)",
+   "options": [
+    "orizzontali",
+    "verticali"
+   ]
+  },
+  "spessoreLamella": {
+   "type": "number",
+   "default": 44,
+   "label": "Spessore dell'ombra di ogni lamella (px)",
+   "min": 4,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "passoLamelle": {
+   "type": "number",
+   "default": 88,
+   "label": "Passo delle lamelle (px)",
+   "min": 10,
+   "max": 300,
+   "step": 1,
+   "unit": "px"
+  },
+  "scurezza": {
+   "type": "number",
+   "default": 0.2,
+   "label": "Scurezza delle ombre (Shadow Darkness 20% = 0,2)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "diffusione": {
+   "type": "number",
+   "default": 0,
+   "label": "Diffusione dell'ombra (px; 0 = ombre nette)",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "px"
+  },
+  "spostamento": {
+   "type": "number",
+   "default": 120,
+   "label": "Scorrimento delle lamelle durante l'animazione (px)",
+   "min": 0,
+   "max": 300,
+   "step": 5,
+   "unit": "px"
+  },
+  "coloreParete": {
+   "type": "color",
+   "default": "#1d2433",
+   "label": "Colore della parete"
+  },
+  "coloreLuceSfondo": {
+   "type": "color",
+   "default": "#5d6b82",
+   "label": "Colore della seconda luce sulla parete"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 230,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#05060a",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "isolation": "isolate"
+   }
+  },
+  {
+   "id": "parete",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "template": "radial-gradient(ellipse 80% 55% at 72% 18%, {coloreLuceSfondo} 0%, {coloreParete} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "ombre",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%"
+   }
+  },
+  {
+   "id": "persiane",
+   "type": "shape",
+   "parent": "ombre",
+   "style": {
+    "position": "absolute",
+    "left": "-300px",
+    "top": "-300px",
+    "width": "1680px",
+    "height": "2520px",
+    "filter": {
+     "template": "blur({diffusione|px})"
+    },
+    "backgroundImage": {
+     "param": "lamelle",
+     "map": {
+      "orizzontali": {
+       "template": "repeating-linear-gradient(180deg, rgba(0,0,0,{scurezza}) 0px, rgba(0,0,0,{scurezza}) {spessoreLamella}px, transparent {spessoreLamella}px, transparent {passoLamelle}px)"
+      },
+      "verticali": {
+       "template": "repeating-linear-gradient(90deg, rgba(0,0,0,{scurezza}) 0px, rgba(0,0,0,{scurezza}) {spessoreLamella}px, transparent {spessoreLamella}px, transparent {passoLamelle}px)"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "buio",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "template": "rgba(0,0,0,{buio})"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "buio",
+   "property": "maskInv",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      50,
+      45,
+      160,
+      160,
+      {
+       "param": "sfumaturaCono"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      50,
+      45,
+      {
+       "param": "cono"
+      },
+      {
+       "param": "cono",
+       "scale": 0.7
+      },
+      {
+       "param": "sfumaturaCono"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "ombre",
+   "property": "mask",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      50,
+      45,
+      160,
+      160,
+      {
+       "param": "sfumaturaCono"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      50,
+      45,
+      {
+       "param": "cono"
+      },
+      {
+       "param": "cono",
+       "scale": 0.7
+      },
+      {
+       "param": "sfumaturaCono"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "persiane",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "lamelle",
+      "map": {
+       "orizzontali": [
+        0,
+        {
+         "param": "spostamento"
+        }
+       ],
+       "verticali": [
+        {
+         "param": "spostamento"
+        },
+        0
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena tutta illuminata con le lamelle d'ombra su tutto il quadro.",
+  "final": "Cono stretto al centro: fuori è scuro, dentro il testo porta le ombre nette delle lamelle."
+ },
+ "constraints": [
+  "APPROSSIMAZIONE 2D: gli adapter non hanno luci, ombre proiettate né 3D reale (niente WebGL/three.js). Il cono è una maschera ellittica sfumata che stringe la luce (maskInv sul buio); le ombre sono una trama repeating-linear-gradient mascherata dallo stesso cono. Non c'è calcolo di ombra dal solido «blinds» con rotazione Y 90 né cast shadows reale.",
+  "Valori di Bart non convertibili: cone angle 140° e intensity 100% non hanno equivalente diretto (qui: larghezza del cono in % e oscurità fuori dal cono); Shadow Diffusion 0 → ombre nette (diffusione 0 px); Shadow Darkness 20% → scurezza 0,2 (altri tutorial usano 100%: più forte). Spessore e passo delle lamelle stimati.",
+  "Il corner della griglia che passa da lamelle orizzontali a verticali è l'enum lamelle; il corner trascinato è approssimato da uno scorrimento delle lamelle (spostamento px). La seconda luce sulla parete è un gradiente radiale fisso, non una luce.",
+  "«Accepts Lights» (disattivato sui livelli banconota) e la terza luce in transizione non sono modellati; il parlato non ne chiarisce il criterio.",
+  "persiane è più grande del quadro (300 px per lato) per non lasciare bordi liberi quando scorre; il mask di ombre è nelle coordinate del quadro.",
+  "parete ha zIndex -1; ombre e buio sono sopra il testo per scurirlo."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "buio",
+    "property": "maskInv",
+    "equals": [
+     50,
+     45,
+     160,
+     160,
+     35
+    ],
+    "when": {
+     "sfumaturaCono": 35
+    }
+   },
+   {
+    "frame": "end",
+    "element": "buio",
+    "property": "maskInv",
+    "equals": [
+     50,
+     45,
+     42,
+     29.4,
+     35
+    ],
+    "when": {
+     "cono": 42,
+     "sfumaturaCono": 35
+    }
+   },
+   {
+    "frame": 0,
+    "element": "ombre",
+    "property": "mask",
+    "equals": [
+     50,
+     45,
+     160,
+     160,
+     35
+    ],
+    "when": {
+     "sfumaturaCono": 35
+    }
+   },
+   {
+    "frame": "end",
+    "element": "ombre",
+    "property": "mask",
+    "equals": [
+     50,
+     45,
+     42,
+     29.4,
+     35
+    ],
+    "when": {
+     "cono": 42,
+     "sfumaturaCono": 35
+    }
+   },
+   {
+    "frame": 0,
+    "element": "persiane",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "persiane",
+    "property": "translate",
+    "equals": [
+     0,
+     120
+    ],
+    "when": {
+     "lamelle": "orizzontali",
+     "spostamento": 120
+    }
+   },
+   {
+    "frame": "end",
+    "element": "persiane",
+    "property": "translate",
+    "equals": [
+     120,
+     0
+    ],
+    "when": {
+     "lamelle": "verticali",
+     "spostamento": 120
+    }
+   }
+  ]
+ }
+}

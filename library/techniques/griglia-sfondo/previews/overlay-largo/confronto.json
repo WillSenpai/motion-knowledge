@@ -1,0 +1,33 @@
+{
+  "compId": "griglia-sfondo--overlay-largo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998161
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.998177
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.998194
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.998232
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.99826
+    }
+  ],
+  "creato": "2026-11-22T15:38:11.315Z",
+  "ssimMinimo": 0.998161
+}

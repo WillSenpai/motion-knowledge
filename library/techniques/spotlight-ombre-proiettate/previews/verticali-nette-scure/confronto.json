@@ -1,0 +1,33 @@
+{
+  "compId": "spotlight-ombre-proiettate--verticali-nette-scure",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.995898
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.996075
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.996027
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.996025
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.992631
+    }
+  ],
+  "creato": "2026-11-22T15:34:07.115Z",
+  "ssimMinimo": 0.992631
+}

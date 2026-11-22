@@ -1,0 +1,33 @@
+{
+  "compId": "vignette-linee-tv--linee-fitte-overlay",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994853
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.994097
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.993928
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.998062
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999151
+    }
+  ],
+  "creato": "2026-11-22T15:36:42.066Z",
+  "ssimMinimo": 0.993928
+}

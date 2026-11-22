@@ -1,0 +1,33 @@
+{
+  "compId": "vignette-linee-tv",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994853
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.994444
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.994185
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.997335
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.998859
+    }
+  ],
+  "creato": "2026-11-22T15:36:11.968Z",
+  "ssimMinimo": 0.994185
+}

@@ -1,0 +1,450 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-098",
+ "slug": "organic-expanding-mask-reveal",
+ "name": "Organic Expanding Mask Reveal",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Una maschera ellittica invertita (Expansion che parte negativa, feather 200 → 250) o una forma si espande dal centro; Turbulent Displace a complessità alta rende il bordo frastagliato e organico. L'espansione è veloce all'inizio e lenta alla fine (Easy Ease con picco a sinistra) e rivela la scena B, titolo compreso, sopra la scena A.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "VENOM",
+   "label": "Testo della scena A"
+  },
+  "textB": {
+   "type": "string",
+   "default": "SPREAD",
+   "label": "Testo della scena B"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "label": "Durata (fotogrammi)",
+   "min": 12,
+   "max": 600
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power3.out",
+   "label": "Easing",
+   "suggested": [
+    "power3.out",
+    "power4.out",
+    "expo.out"
+   ]
+  },
+  "sfumaturaIniziale": {
+   "type": "number",
+   "default": 50,
+   "label": "Sfumatura iniziale del bordo (%; Mask Feather 200)",
+   "min": 5,
+   "max": 90,
+   "step": 1
+  },
+  "sfumaturaFinale": {
+   "type": "number",
+   "default": 62,
+   "label": "Sfumatura finale del bordo (%; Mask Feather 250)",
+   "min": 5,
+   "max": 90,
+   "step": 1
+  },
+  "raggioFinale": {
+   "type": "number",
+   "default": 220,
+   "label": "Raggio finale della maschera (% del riquadro: deve coprire gli angoli)",
+   "min": 120,
+   "max": 400,
+   "step": 5
+  },
+  "displaceAmount": {
+   "type": "number",
+   "default": 60,
+   "label": "Turbulent Displace: Amount (px)",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "frequenza": {
+   "type": "number",
+   "default": 0.012,
+   "label": "Frequenza del rumore (più alta = bordo più frastagliato)",
+   "min": 0.002,
+   "max": 0.08,
+   "step": 0.001
+  },
+  "seme": {
+   "type": "integer",
+   "default": 1,
+   "label": "Seme del rumore (Random Seed)",
+   "min": 0,
+   "max": 1000
+  },
+  "coloreA1": {
+   "type": "color",
+   "default": "#1d2b53",
+   "label": "Scena A: colore in alto"
+  },
+  "coloreA2": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Scena A: colore in basso"
+  },
+  "coloreB1": {
+   "type": "color",
+   "default": "#7e2553",
+   "label": "Scena B: colore in alto"
+  },
+  "coloreB2": {
+   "type": "color",
+   "default": "#ff004d",
+   "label": "Scena B: colore in basso"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "displace"
+   }
+  },
+  {
+   "id": "scenaA",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "sfondoA",
+   "type": "shape",
+   "parent": "scenaA",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreA1} 0%, {coloreA2} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testoA",
+   "type": "text",
+   "parent": "scenaA",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "zona",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "-150px",
+    "top": "-150px",
+    "width": "1380px",
+    "height": "2220px",
+    "filter": "url(#fx)"
+   }
+  },
+  {
+   "id": "macchia",
+   "type": "shape",
+   "parent": "zona",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreB1} 0%, {coloreB2} 100%)"
+    },
+    "opacity": 0
+   }
+  },
+  {
+   "id": "testoB",
+   "type": "text",
+   "parent": "macchia",
+   "text": {
+    "param": "textB"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "macchia",
+   "property": "mask",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      50,
+      50,
+      1,
+      1,
+      {
+       "param": "sfumaturaIniziale"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      50,
+      50,
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "sfumaturaFinale"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "macchia",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.04,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "displaceScale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.3,
+     "value": {
+      "param": "displaceAmount"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "displaceAmount"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "frequenza"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "frequenza",
+      "scale": 1.4
+     },
+     "easing": "power1.inOut"
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "seed",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "seme"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "seme"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Solo la scena A: la macchia è chiusa (opacità 0).",
+  "final": "La scena B copre tutto il quadro: la macchia ha raggio abbastanza grande da superare gli angoli."
+ },
+ "constraints": [
+  "La maschera è ellittica sfumata (radial-gradient) sulla scena B, non una forma libera; il bordo frastagliato viene da un filtro displace (feTurbulence + feDisplacementMap) applicato al contenitore «zona», che deforma la maschera già disegnata. Come in turbulent-forme-liquide, complessità fissa a 2 ottave, seed costante e lenta variazione di frequenza al posto di Evolution time*200; Twist Smoother non modellato.",
+  "Il titolo della scena B sta nella macchia: viene deformato dal displace insieme al bordo (con Amount alto le lettere ondeggiano). Con displaceAmount 0 resta nitido.",
+  "Feather 200 → 250 di Bart (px) tradotti in 50% → 62% del raggio, stimati; la sfumatura è in % del raggio (non in px) quindi cresce con la maschera. Il raggio finale (220%) deve superare la diagonale per coprire gli angoli (serve raggio ≥ 71% / (100% - sfumatura): con sfumatura 62 → ≥ 186%); con una sfumatura maggiore alzarlo.",
+  "«zona» è più grande del quadro (150 px per lato) perché il displace non peschi pixel esterni e non lasci un bordo vuoto agli estremi.",
+  "Easing: Easy Ease con picco a sinistra = arrivo con coda lunga (power3.out; il bordo attraversa il quadro nei primi ~10 fotogrammi su 60, poi la maschera finisce di coprire lentamente gli angoli).",
+  "La variante «forma nera come track matte di testo» non è modellata separatamente: basta scegliere colori di B scuri e testo B chiaro."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking",
+  "turbulent-forme-liquide"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "macchia",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "macchia",
+    "property": "mask",
+    "equals": [
+     50,
+     50,
+     1,
+     1,
+     50
+    ],
+    "when": {
+     "sfumaturaIniziale": 50
+    }
+   },
+   {
+    "frame": "end",
+    "element": "macchia",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "macchia",
+    "property": "mask",
+    "equals": [
+     50,
+     50,
+     220,
+     220,
+     62
+    ],
+    "when": {
+     "raggioFinale": 220,
+     "sfumaturaFinale": 62
+    }
+   },
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 60,
+    "when": {
+     "displaceAmount": 60
+    }
+   }
+  ]
+ }
+}

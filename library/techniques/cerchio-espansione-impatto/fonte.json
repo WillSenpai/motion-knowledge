@@ -1,0 +1,64 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «cerchio-espansione-impatto»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "cerchio-espansione-impatto",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "2uqByzETpYU",
+   "titolo": "I Edited 3D GPS Map and showed you how | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=2uqByzETpYU&t=289s",
+   "minuti": [
+    "4:49",
+    "5:55"
+   ]
+  },
+  {
+   "id": "dxObKpp2_3o",
+   "titolo": "Your Edits need that Trending UI style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=dxObKpp2_3o&t=413s",
+   "minuti": [
+    "6:53",
+    "7:38"
+   ]
+  },
+  {
+   "id": "ERzbAhSttC4",
+   "titolo": "This animation opens Iman Gadzhi�s most popular video (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ERzbAhSttC4&t=41s",
+   "minuti": [
+    "0:41",
+    "1:27"
+   ]
+  }
+ ],
+ "principio": "Un cerchio (nero, bianco o con bordo turbolento) si espande da zero fino a riempire lo schermo con picco di velocità a sinistra, come onda d'urto o flash dopo il click; l'espansione della maschera dà il lampo.",
+ "passi_ae": [
+  "Ellipse tool al centro, fill nero, rinominato circle, sotto l'auto",
+  "Keyframe di size da zero, poi scala più grande; aumentare lo stroke width per più impatto",
+  "Selezionare i keyframe, F9 e graph editor con picco a sinistra per l'impatto iniziale",
+  "Track matte su car BG per non uscire dal rettangolo",
+  "Nuovo solido bianco sotto la mappa",
+  "Ellisse come maschera",
+  "Keyframe di Expansion della maschera, partendo da un valore molto piccolo",
+  "Espansione fino a riempire lo schermo",
+  "Ellisse, Inverted, keyframe della Mask Expansion, il cerchio si chiude",
+  "Applica Turbulent Displace (il relatore dice «Turbulent Displays») e aumenta Complexity"
+ ],
+ "keywords": [
+  "cerchio",
+  "che",
+  "espande",
+  "come",
+  "impatto",
+  "espansione"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

@@ -1,0 +1,62 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «tumble-banconota-cc-cylinder»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "tumble-banconota-cc-cylinder",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "ACz18GHdbjI",
+   "titolo": "Documentary Editing + 3D is Insane! | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ACz18GHdbjI&t=813s",
+   "minuti": [
+    "13:33",
+    "15:41"
+   ]
+  },
+  {
+   "id": "blCH-34Y6yo",
+   "titolo": "How to Actually Create Viral Instagram Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=blCH-34Y6yo&t=1058s",
+   "minuti": [
+    "17:38",
+    "19:05"
+   ]
+  },
+  {
+   "id": "d1FsMwbLVi4",
+   "titolo": "The only Editing Style you need to Learn | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=d1FsMwbLVi4&t=375s",
+   "minuti": [
+    "6:15",
+    "7:18"
+   ]
+  }
+ ],
+ "principio": "Un piano (banconota da 100 dollari) è avvolto in un cilindro con CC Cylinder e ruotato sui tre assi con keyframe e picco a sinistra, mentre scorre nello spazio: approssimabile con una card 3D che ruota su X, Y, Z.",
+ "passi_ae": [
+  "Scalare il biglietto, creare keyframe di rotazione con R e partire da una rotazione di circa 250 gradi",
+  "Applicare F9 e nel Graph Editor creare un picco a sinistra",
+  "Precomporre il livello e applicare CC Cylinder",
+  "Precomporre di nuovo per evitare che l'effetto legga la camera e regolare scala e rotazione sui tre assi",
+  "Pre-comporre il livello e applicare CC Cylinder",
+  "Keyframe di Rotation su X, Y e Z",
+  "Valore iniziale impostato a 140 (anche su Z)",
+  "Valore finale: X -35, Y -40, Z -35",
+  "Keyframe di Position per far viaggiare la banconota da sinistra a destra, con grafico a picco a sinistra",
+  "Keyframe di Position e Rotation a circa 2 secondi"
+ ],
+ "keywords": [
+  "tumble",
+  "banconota",
+  "avvolta",
+  "cylinder"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

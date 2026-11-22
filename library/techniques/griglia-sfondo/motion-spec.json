@@ -1,0 +1,391 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-088",
+ "slug": "griglia-sfondo",
+ "name": "Griglia di sfondo e accensione",
+ "category": "grafico",
+ "version": "1.0.0",
+ "description": "Griglia di riferimento dietro il soggetto: un solido con effetto Grid (Width 16, Border 2, grigio) concentrato al centro da una maschera ellittica sfumata (Mask Feather ed Expansion) e, se serve, irregolarizzato con Rough Edges (Complexity 10). La griglia si accende crescendo dal centro e in dissolvenza (modo Overlay opzionale).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "GRID",
+   "label": "Testo del soggetto"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "passo": {
+   "type": "number",
+   "default": 16,
+   "label": "Larghezza della cella (px; Width)",
+   "min": 4,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "bordo": {
+   "type": "number",
+   "default": 2,
+   "label": "Spessore della linea (px; Border)",
+   "min": 0.5,
+   "max": 12,
+   "step": 0.5,
+   "unit": "px"
+  },
+  "coloreGriglia": {
+   "type": "color",
+   "default": "#8a94a6",
+   "label": "Colore della griglia"
+  },
+  "modalita": {
+   "type": "enum",
+   "default": "normal",
+   "label": "Fusione della griglia",
+   "options": [
+    "normal",
+    "overlay",
+    "soft-light"
+   ]
+  },
+  "opacita": {
+   "type": "number",
+   "default": 0.85,
+   "label": "Opacità finale della griglia (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "raggioFinale": {
+   "type": "number",
+   "default": 45,
+   "label": "Raggio finale della maschera ellittica (% del quadro)",
+   "min": 10,
+   "max": 120,
+   "step": 1
+  },
+  "sfumatura": {
+   "type": "number",
+   "default": 55,
+   "label": "Sfumatura del bordo della maschera (%; Mask Feather)",
+   "min": 5,
+   "max": 100,
+   "step": 1
+  },
+  "ruvidita": {
+   "type": "number",
+   "default": 0,
+   "label": "Ruvidità del bordo (px; Rough Edges, 0 = linee pulite)",
+   "min": 0,
+   "max": 20,
+   "step": 0.5,
+   "unit": "px"
+  },
+  "complessita": {
+   "type": "number",
+   "default": 10,
+   "label": "Complessità della ruvidità (Complexity)",
+   "min": 1,
+   "max": 30,
+   "step": 1
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing dell'accensione",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "sine.inOut"
+   ]
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#101319",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "displace"
+   }
+  },
+  {
+   "id": "griglia",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "linee",
+   "type": "shape",
+   "parent": "griglia",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "repeating-linear-gradient(0deg, {coloreGriglia} 0px, {coloreGriglia} {bordo|px}, transparent {bordo|px}, transparent {passo|px}), repeating-linear-gradient(90deg, {coloreGriglia} 0px, {coloreGriglia} {bordo|px}, transparent {bordo|px}, transparent {passo|px})"
+    },
+    "mixBlendMode": {
+     "param": "modalita"
+    },
+    "filter": "url(#fx)"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "griglia",
+   "property": "mask",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      50,
+      50,
+      5,
+      5,
+      {
+       "param": "sfumatura"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      50,
+      50,
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "griglia",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": {
+      "param": "opacita"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacita"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "displaceScale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "ruvidita"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "ruvidita"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "complessita",
+      "scale": 0.004
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "complessita",
+      "scale": 0.004
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Solo il testo su fondo scuro: la griglia è spenta (maschera quasi chiusa, opacità 0).",
+  "final": "Griglia visibile attorno al soggetto, sfumata verso i bordi del quadro."
+ },
+ "constraints": [
+  "Valori dal tutorial: Width 16, Border 2 (anche 1 e 2.5), colore grigio. Su 1080x1920 sono pixel diretti: la griglia risulta fitta (stima di resa).",
+  "La maschera ellittica sfumata è ottenuta con mask (radial-gradient): è la stessa dell'originale (strumento ellisse, Feather F, Expansion M). Raggio finale 45% e feather 55% sono stimati.",
+  "Rough Edges è approssimato con feTurbulence + feDisplacementMap (come in rough-edges-mano): bordo spostato, non «mangiato». Con ruvidità 0 (default) le linee sono pulite; Border 0,32 e Complexity 10 del tutorial corrispondono a ruvidita ≈ 6 e complessita 10 (stima).",
+  "«noise_pct» 75, «bordo_griglia» 7, l'effetto Invert sul fondo nero e la precomp con maschera rettangolare non sono modellati.",
+  "L'accensione «prima del cambio» in Overlay è un'opacità animata 0 → opacita nella prima metà della durata; con sfondo scuro Overlay rende poco: il default è fusione normale.",
+  "Il gruppo «griglia» ha zIndex -1: sta dietro il testo."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "griglia",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "griglia",
+    "property": "mask",
+    "equals": [
+     50,
+     50,
+     5,
+     5,
+     55
+    ],
+    "when": {
+     "sfumatura": 55
+    }
+   },
+   {
+    "frame": "end",
+    "element": "griglia",
+    "property": "opacity",
+    "equals": 0.85,
+    "when": {
+     "opacita": 0.85
+    }
+   },
+   {
+    "frame": "end",
+    "element": "griglia",
+    "property": "mask",
+    "equals": [
+     50,
+     50,
+     45,
+     45,
+     55
+    ],
+    "when": {
+     "raggioFinale": 45,
+     "sfumatura": 55
+    }
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 0,
+    "when": {
+     "ruvidita": 0
+    }
+   },
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "baseFrequency",
+    "equals": 0.04,
+    "when": {
+     "complessita": 10
+    }
+   }
+  ]
+ }
+}

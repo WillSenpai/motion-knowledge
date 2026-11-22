@@ -1,0 +1,33 @@
+{
+  "compId": "cerchio-espansione-impatto--nero",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99966
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999823
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 1
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 1
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.99966
+    }
+  ],
+  "creato": "2026-11-22T16:26:03.140Z",
+  "ssimMinimo": 0.99966
+}

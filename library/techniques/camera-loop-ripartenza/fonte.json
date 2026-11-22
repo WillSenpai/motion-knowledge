@@ -1,0 +1,60 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «camera-loop-ripartenza»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "camera-loop-ripartenza",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "hG32mk5VVp4",
+   "titolo": "I made After Effects AD and showed you how (Full Tutorial) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hG32mk5VVp4&t=741s",
+   "minuti": [
+    "12:21",
+    "12:42"
+   ]
+  },
+  {
+   "id": "jczP2euorYc",
+   "titolo": "Creating UI Animation that feels 3D (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=jczP2euorYc&t=735s",
+   "minuti": [
+    "12:15",
+    "12:35"
+   ]
+  },
+  {
+   "id": "sebd9Y_g3g4",
+   "titolo": "Master 3D Editing Under 20 Minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=sebd9Y_g3g4&t=1046s",
+   "minuti": [
+    "17:26",
+    "17:46"
+   ]
+  }
+ ],
+ "principio": "Un ultimo cam control duplicato, parentato ai precedenti, riporta la camera (uscita verso il basso o zoom-out finale con picco al centro) sulla posizione iniziale, così la fine si ricollega all'inizio e l'animazione può ripetersi.",
+ "passi_ae": [
+  "Keyframe di Position sul controller e spostamento verso il basso in Y",
+  "Graph Editor in modalita Speed con picco al centro, esteso e accelerato alla fine",
+  "Duplicato di 'cam control 1', ultimo keyframe eliminato",
+  "Keyframe al centro; parent di 1 a 2",
+  "Mid-graph, spostamento più in basso per compensare il movimento della penna",
+  "Loop verificato con anteprima",
+  "Ctrl+D su cam control 2, U, eliminare l'ultimo keyframe, parentare 2 a 3",
+  "Grafico a picco nel centro, spostare avanti per il loop"
+ ],
+ "keywords": [
+  "movimento",
+  "camera",
+  "loop",
+  "ripartenza"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

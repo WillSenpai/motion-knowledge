@@ -1,0 +1,650 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-092",
+ "slug": "staggered-opacity-crossfade-scenes",
+ "name": "Dissolvenza incrociata sfalsata tra scene",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Le asset della scena A passano da 100 a 0 e quelle della scena B da 0 a 100 con tempi sfalsati: prima lo sfondo, poi il personaggio, poi il testo. Le scene si passano il testimone in ordine di profondità invece di sparire tutte insieme; la scena B entra con un leggero scorrimento. Ogni finestra di dissolvenza è un parametro (t 0-1).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 48,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "testoA": {
+   "type": "string",
+   "default": "SCENA A",
+   "label": "Testo della scena A"
+  },
+  "testoB": {
+   "type": "string",
+   "default": "SCENA B",
+   "label": "Testo della scena B"
+  },
+  "sfondoA": {
+   "type": "color",
+   "default": "#2b3a67",
+   "label": "Sfondo A"
+  },
+  "sfondoB": {
+   "type": "color",
+   "default": "#c04a5d",
+   "label": "Sfondo B"
+  },
+  "personaggioA": {
+   "type": "color",
+   "default": "#f2b84b",
+   "label": "Personaggio A"
+  },
+  "personaggioB": {
+   "type": "color",
+   "default": "#6ad1c0",
+   "label": "Personaggio B"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing delle dissolvenze (Easy Ease)",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power3.in"
+   ]
+  },
+  "scorrimento": {
+   "type": "number",
+   "default": 60,
+   "label": "Spostamento verticale in ingresso della scena B (px)",
+   "min": 0,
+   "max": 300,
+   "step": 5,
+   "unit": "px"
+  },
+  "aSfondoDa": {
+   "type": "number",
+   "default": 0,
+   "label": "A · sfondo: inizio dissolvenza (t)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "aSfondoA": {
+   "type": "number",
+   "default": 0.5,
+   "label": "A · sfondo: fine (t)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "aPersDa": {
+   "type": "number",
+   "default": 0.15,
+   "label": "A · personaggio: inizio (t)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "aPersA": {
+   "type": "number",
+   "default": 0.65,
+   "label": "A · personaggio: fine (t)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "aTestoDa": {
+   "type": "number",
+   "default": 0.3,
+   "label": "A · testo: inizio (t)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "aTestoA": {
+   "type": "number",
+   "default": 0.8,
+   "label": "A · testo: fine (t)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "bSfondoDa": {
+   "type": "number",
+   "default": 0.1,
+   "label": "B · sfondo: inizio dissolvenza in entrata (t)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "bSfondoA": {
+   "type": "number",
+   "default": 0.6,
+   "label": "B · sfondo: fine (t)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "bPersDa": {
+   "type": "number",
+   "default": 0.3,
+   "label": "B · personaggio: inizio (t)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "bPersA": {
+   "type": "number",
+   "default": 0.8,
+   "label": "B · personaggio: fine (t)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "bTestoDa": {
+   "type": "number",
+   "default": 0.5,
+   "label": "B · testo: inizio (t)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "bTestoA": {
+   "type": "number",
+   "default": 1,
+   "label": "B · testo: fine (t)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo del quadro"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scenaA",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "80px"
+   }
+  },
+  {
+   "id": "sfondoA",
+   "type": "shape",
+   "parent": "scenaA",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "sfondoA"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "personaggioA",
+   "type": "shape",
+   "parent": "scenaA",
+   "style": {
+    "width": "420px",
+    "height": "420px",
+    "borderRadius": "50%",
+    "background": {
+     "param": "personaggioA"
+    }
+   }
+  },
+  {
+   "id": "testoA",
+   "type": "text",
+   "parent": "scenaA",
+   "text": {
+    "param": "testoA"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "scenaB",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "80px"
+   }
+  },
+  {
+   "id": "sfondoB",
+   "type": "shape",
+   "parent": "scenaB",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "sfondoB"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "personaggioB",
+   "type": "shape",
+   "parent": "scenaB",
+   "style": {
+    "width": "420px",
+    "height": "420px",
+    "borderRadius": "50%",
+    "background": {
+     "param": "personaggioB"
+    }
+   }
+  },
+  {
+   "id": "testoB",
+   "type": "text",
+   "parent": "scenaB",
+   "text": {
+    "param": "testoB"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "sfondoA",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "aSfondoDa"
+     },
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "aSfondoA"
+     },
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "personaggioA",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "aPersDa"
+     },
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "aPersA"
+     },
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testoA",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "aTestoDa"
+     },
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "aTestoA"
+     },
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "sfondoB",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "bSfondoDa"
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "bSfondoA"
+     },
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "personaggioB",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "bPersDa"
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "bPersA"
+     },
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testoB",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "bTestoDa"
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "bTestoA"
+     },
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "personaggioB",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "scorrimento"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "bPersDa"
+     },
+     "value": [
+      0,
+      {
+       "param": "scorrimento"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "bPersA"
+     },
+     "value": [
+      0,
+      0
+     ],
+     "easing": "expo.out"
+    }
+   ]
+  },
+  {
+   "element": "testoB",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "scorrimento"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "bTestoDa"
+     },
+     "value": [
+      0,
+      {
+       "param": "scorrimento"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "bTestoA"
+     },
+     "value": [
+      0,
+      0
+     ],
+     "easing": "expo.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena A completa (sfondo, personaggio, testo), scena B invisibile.",
+  "final": "Scena B completa, scena A invisibile."
+ },
+ "constraints": [
+  "Valori dal tutorial: opacità A 100 → 0, B 0 → 100, Easy Ease, ordine sfondo → personaggi → testo con finestre sfalsate. Le finestre di default (0-0,5 / 0,15-0,65 / 0,3-0,8 per A e 0,1-0,6 / 0,3-0,8 / 0,5-1 per B) sono stime: nel tutorial gli sfasamenti sono a occhio.",
+  "Ogni livello ha inizio e fine esplicite (12 parametri in t) perché la spec non ha aritmetica sui tempi; i valori devono restare ordinati (inizio ≤ fine).",
+  "Con i default a metà durata alcuni livelli di A e B sono contemporaneamente semi-visibili: si vede il fondo del quadro nei punti dove nessuno sfondo copre.",
+  "Lo scorrimento della scena B è un'aggiunta (capacità translate della voce): con scorrimento 0 resta una dissolvenza pura.",
+  "I tag da eliminare tagliando e sfumando i testi sovrapposti, il livello Bluetooth e F9 non sono modellati.",
+  "Gli sfondi hanno zIndex -1 dentro il gruppo: senza, un elemento assoluto coprirebbe personaggio e testo."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "sfondoA",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "testoA",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "sfondoB",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "testoB",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "sfondoA",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "personaggioA",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "testoA",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "sfondoB",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "personaggioB",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "testoB",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "testoB",
+    "property": "translate",
+    "equals": [
+     0,
+     60
+    ],
+    "when": {
+     "scorrimento": 60
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testoB",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   }
+  ]
+ }
+}

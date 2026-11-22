@@ -1,0 +1,557 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-090",
+ "slug": "cover-object-swap-transition",
+ "name": "Oggetto che copre lo schermo per cambiare scena",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Un oggetto grande vicino alla camera (banconota, polaroid, banner, nuvola) attraversa lo schermo ruotando e ingrandendosi fino a coprirlo del tutto; mentre lo copre si sostituisce il testo (o lo sfondo) e poi l'oggetto si allontana. Il cambio resta invisibile perché nascosto dall'oggetto. Il contenuto dell'oggetto è un'immagine (parametro) con un gradiente di ripiego.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "testoA": {
+   "type": "string",
+   "default": "PRIMA",
+   "label": "Testo prima del cambio"
+  },
+  "testoB": {
+   "type": "string",
+   "default": "DOPO",
+   "label": "Testo dopo il cambio"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 48,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "immagine": {
+   "type": "string",
+   "default": "",
+   "label": "Immagine dell'oggetto (vuoto = gradiente)"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 760,
+   "label": "Larghezza dell'oggetto (px)",
+   "min": 100,
+   "max": 1500,
+   "step": 10,
+   "unit": "px"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 480,
+   "label": "Altezza dell'oggetto (px)",
+   "min": 100,
+   "max": 1500,
+   "step": 10,
+   "unit": "px"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 24,
+   "label": "Raggio degli angoli (px)",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "scalaIniziale": {
+   "type": "number",
+   "default": 0.35,
+   "label": "Scala all'ingresso e all'uscita",
+   "min": 0.05,
+   "max": 2,
+   "step": 0.05
+  },
+  "scalaCopertura": {
+   "type": "number",
+   "default": 6,
+   "label": "Scala che copre tutto lo schermo",
+   "min": 2,
+   "max": 15,
+   "step": 0.5
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 180,
+   "label": "Rotazione totale (gradi; 180 nel tutorial, 90 nella variante banner)",
+   "min": -720,
+   "max": 720,
+   "step": 1
+  },
+  "inclinazione": {
+   "type": "number",
+   "default": 25,
+   "label": "Inclinazione 3D agli estremi (gradi)",
+   "min": 0,
+   "max": 80,
+   "step": 1
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1400,
+   "label": "Prospettiva (px)",
+   "min": 400,
+   "max": 4000,
+   "step": 50,
+   "unit": "px"
+  },
+  "inizioCopertura": {
+   "type": "number",
+   "default": 0.4,
+   "label": "Inizio della copertura completa (t 0-1)",
+   "min": 0.1,
+   "max": 0.5,
+   "step": 0.05
+  },
+  "fineCopertura": {
+   "type": "number",
+   "default": 0.6,
+   "label": "Fine della copertura completa (t 0-1)",
+   "min": 0.5,
+   "max": 0.9,
+   "step": 0.05
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing del passaggio",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power3.inOut"
+   ]
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 260,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "colorSfondo1": {
+   "type": "color",
+   "default": "#27324a",
+   "label": "Scena: colore alto"
+  },
+  "colorSfondo2": {
+   "type": "color",
+   "default": "#0f1524",
+   "label": "Scena: colore basso"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "template": "linear-gradient(180deg, {colorSfondo1} 0%, {colorSfondo2} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testoA",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "testoA"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "position": "absolute"
+   }
+  },
+  {
+   "id": "testoB",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "testoB"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "position": "absolute"
+   }
+  },
+  {
+   "id": "oggetto",
+   "type": "image",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "boxShadow": "0 40px 90px rgba(0,0,0,0.5)",
+    "backgroundImage": {
+     "param": "immagine",
+     "url": true,
+     "fallback": "linear-gradient(135deg, #3fae6b 0%, #1f7a4a 55%, #bfe8c8 100%)"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "oggetto",
+   "property": "translate",
+   "unit": "%",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      150,
+      90
+     ]
+    },
+    {
+     "t": {
+      "param": "inizioCopertura"
+     },
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": {
+      "param": "fineCopertura"
+     },
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      -150,
+      -90
+     ],
+     "easing": "power3.in"
+    }
+   ]
+  },
+  {
+   "element": "oggetto",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": {
+      "param": "inizioCopertura"
+     },
+     "value": {
+      "param": "scalaCopertura"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": {
+      "param": "fineCopertura"
+     },
+     "value": {
+      "param": "scalaCopertura"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaIniziale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "oggetto",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazione"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "oggetto",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione"
+     }
+    },
+    {
+     "t": {
+      "param": "inizioCopertura"
+     },
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": {
+      "param": "fineCopertura"
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "oggetto",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.1,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 0.9,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "power3.in"
+    }
+   ]
+  },
+  {
+   "element": "testoA",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.45,
+     "value": 1
+    },
+    {
+     "t": 0.55,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "testoB",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.45,
+     "value": 0
+    },
+    {
+     "t": 0.55,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo di partenza visibile, oggetto piccolo e trasparente fuori dal quadro.",
+  "final": "Testo nuovo visibile, oggetto uscito e invisibile."
+ },
+ "constraints": [
+  "Valori dal tutorial: rotazione di transizione 180°, variante banner con rotazione 90°; 3 banner e le nuvole 3D a velocità diverse (la più vicina più veloce) non sono modellati: serve un solo oggetto.",
+  "Scambio nascosto: il testo cambia tra t 0,45 e 0,55, dentro la finestra di copertura completa (0,4-0,6 con i default). Se si restringe la finestra, tenere la sostituzione dentro di essa.",
+  "Con scalaCopertura 6 su un oggetto 760x480 la copertura è piena anche ruotato: abbassarla o ridurre l'oggetto lascia scoperti gli angoli.",
+  "La profondità è simulata con scala + rotateY e CSS perspective sul frame, non una camera 3D (nessuna Z reale).",
+  "Rotazione e inclinazione sono stime: il tutorial dà solo gli estremi (180°).",
+  "Il fallback senza immagine è un gradiente verde a rettangolo: la banconota reale va passata con il parametro «immagine». Back/front e render su full invece che outside non sono modellati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testoA",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "testoB",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "testoA",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "testoB",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "oggetto",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "oggetto",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "oggetto",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "oggetto",
+    "property": "rotate",
+    "equals": 180,
+    "when": {
+     "rotazione": 180
+    }
+   },
+   {
+    "frame": 0,
+    "element": "oggetto",
+    "property": "scale",
+    "equals": 0.35,
+    "when": {
+     "scalaIniziale": 0.35
+    }
+   }
+  ]
+ }
+}

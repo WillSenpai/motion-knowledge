@@ -1,0 +1,612 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-096",
+ "slug": "hold-keyframe-stepped-motion",
+ "name": "Hold Keyframe Stepped Motion",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Toggle Hold Keyframe: il valore salta senza interpolazione. Un taglio secco di scala sul titolo, un cursore su una guida e una barra che scattano da una posizione all'altra ogni 3 fotogrammi, come un clic su interfaccia. Ogni salto avviene in un solo fotogramma e il valore resta fermo fino al salto successivo.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "CUT",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 30,
+   "max": 90
+  },
+  "passo": {
+   "type": "number",
+   "default": 90,
+   "label": "Passo del cursore (px)",
+   "min": 20,
+   "max": 90,
+   "step": 1,
+   "unit": "px"
+  },
+  "passoY": {
+   "type": "number",
+   "default": 30,
+   "label": "Passo della barra in verticale (px)",
+   "min": 5,
+   "max": 36,
+   "step": 1,
+   "unit": "px"
+  },
+  "scalaTaglio": {
+   "type": "number",
+   "default": 1.35,
+   "label": "Scala del taglio secco",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.05
+  },
+  "coloreForma": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore del cursore"
+  },
+  "coloreGuida": {
+   "type": "color",
+   "default": "#4a4458",
+   "label": "Colore della guida"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "110px"
+   }
+  },
+  {
+   "id": "guida",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "width": "760px",
+    "height": "14px",
+    "borderRadius": "7px",
+    "background": {
+     "param": "coloreGuida"
+    },
+    "position": "relative"
+   }
+  },
+  {
+   "id": "cursore",
+   "type": "shape",
+   "parent": "guida",
+   "style": {
+    "position": "absolute",
+    "left": "-32px",
+    "top": "-25px",
+    "width": "64px",
+    "height": "64px",
+    "borderRadius": "32px",
+    "background": {
+     "param": "coloreForma"
+    }
+   }
+  },
+  {
+   "id": "barra",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "width": "28px",
+    "height": "130px",
+    "borderRadius": "6px",
+    "background": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "titolo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "cursore",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 0
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.068966,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 0
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.103448,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.172414,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.206897,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 2
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.275862,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 2
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.310345,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 3
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.37931,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 3
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.413793,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 4
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.482759,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 4
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.517241,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 5
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.586207,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 5
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.62069,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 6
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.689655,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 6
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.724138,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 7
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.793103,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 7
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.827586,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 8
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "passo",
+       "scale": 8
+      },
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "barra",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "passoY",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "t": 0.172414,
+     "value": [
+      0,
+      {
+       "param": "passoY",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "t": 0.206897,
+     "value": [
+      0,
+      {
+       "param": "passoY",
+       "scale": -1
+      }
+     ]
+    },
+    {
+     "t": 0.275862,
+     "value": [
+      0,
+      {
+       "param": "passoY",
+       "scale": -1
+      }
+     ]
+    },
+    {
+     "t": 0.310345,
+     "value": [
+      0,
+      {
+       "param": "passoY",
+       "scale": -2
+      }
+     ]
+    },
+    {
+     "t": 0.37931,
+     "value": [
+      0,
+      {
+       "param": "passoY",
+       "scale": -2
+      }
+     ]
+    },
+    {
+     "t": 0.413793,
+     "value": [
+      0,
+      {
+       "param": "passoY",
+       "scale": -3
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "passoY",
+       "scale": -3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "titolo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.37931,
+     "value": 1
+    },
+    {
+     "t": 0.413793,
+     "value": {
+      "param": "scalaTaglio"
+     }
+    },
+    {
+     "t": 0.689655,
+     "value": {
+      "param": "scalaTaglio"
+     }
+    },
+    {
+     "t": 0.724138,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Cursore a sinistra della guida, barra in basso, titolo a scala 1.",
+  "final": "Cursore all'ottavo scatto, barra salita di tre passi, titolo a scala 1 dopo il taglio."
+ },
+ "constraints": [
+  "Hold Keyframe = due keyframe a un fotogramma di distanza (fotogramma f-1 con il valore vecchio, f con il nuovo) e valore costante fino al salto successivo: nessuna interpolazione visibile. Nei tutorial si seleziona tutto, clic destro, Toggle Hold Keyframe.",
+  "Il ritmo di Bart è un salto ogni circa 3 fotogrammi: cursore sui fotogrammi 3, 6, … 24, barra su 6, 9, 12, taglio di scala sul 12 e di ritorno sul 21. I fotogrammi sono fissi per durata 30 (t = f / 29): con una durata maggiore, il ritmo si dilata e i salti non sono più di un solo fotogramma (durata minima 30).",
+  "Posizioni dei cursori, passi, scala del taglio e colori sono stimati: nei tutorial i keyframe sono posti a ogni lettera (barra verticale) o ogni 3 fotogrammi (selezione che sale).",
+  "Alternativa con passo regolare: posterize-time-scatti e low-frame-rate-stepped-motion campionano il tempo (posterizeFps) invece di tenere posizioni scelte."
+ ],
+ "requires": [
+  "easing-curves",
+  "low-frame-rate-stepped-motion"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "cursore",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 2,
+    "element": "cursore",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 3,
+    "element": "cursore",
+    "property": "translate",
+    "equals": [
+     90,
+     0
+    ],
+    "when": {
+     "passo": 90
+    }
+   },
+   {
+    "frame": 5,
+    "element": "cursore",
+    "property": "translate",
+    "equals": [
+     90,
+     0
+    ],
+    "when": {
+     "passo": 90
+    }
+   },
+   {
+    "frame": 6,
+    "element": "cursore",
+    "property": "translate",
+    "equals": [
+     180,
+     0
+    ],
+    "when": {
+     "passo": 90
+    }
+   },
+   {
+    "frame": "end",
+    "element": "cursore",
+    "property": "translate",
+    "equals": [
+     720,
+     0
+    ],
+    "when": {
+     "passo": 90
+    }
+   },
+   {
+    "frame": 5,
+    "element": "barra",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "barra",
+    "property": "translate",
+    "equals": [
+     0,
+     -90
+    ],
+    "when": {
+     "passoY": 30
+    }
+   },
+   {
+    "frame": 11,
+    "element": "titolo",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": 12,
+    "element": "titolo",
+    "property": "scale",
+    "equals": 1.35,
+    "when": {
+     "scalaTaglio": 1.35
+    }
+   },
+   {
+    "frame": 21,
+    "element": "titolo",
+    "property": "scale",
+    "equals": 1
+   }
+  ]
+ }
+}

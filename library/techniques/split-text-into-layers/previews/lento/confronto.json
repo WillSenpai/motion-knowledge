@@ -1,0 +1,33 @@
+{
+  "compId": "split-text-into-layers--lento",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 1
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 1
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 0.999999
+    }
+  ],
+  "creato": "2026-11-22T16:24:05.476Z",
+  "ssimMinimo": 0.999999
+}

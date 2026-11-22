@@ -1,0 +1,72 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «organic-expanding-mask-reveal»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "organic-expanding-mask-reveal",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "0cqvUn_ju5I",
+   "titolo": "Create Seamless 3D Transition (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=0cqvUn_ju5I&t=251s",
+   "minuti": [
+    "4:11",
+    "5:17"
+   ]
+  },
+  {
+   "id": "PuZM4zkp4q0",
+   "titolo": "Make Epic Transtion in a Few Clicks! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PuZM4zkp4q0&t=81s",
+   "minuti": [
+    "1:21",
+    "3:01"
+   ]
+  },
+  {
+   "id": "ro5HD25Lwdw",
+   "titolo": "Revealing My Secrets to 3D Intro Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ro5HD25Lwdw&t=193s",
+   "minuti": [
+    "3:13",
+    "4:00"
+   ]
+  }
+ ],
+ "principio": "Una maschera ellittica invertita (Expansion negativa e feather alto) o una forma nera si espande dal centro; Turbulent Displace a complessità alta rende il bordo frastagliato e organico. Easy Ease con picco a sinistra: veloce all'inizio, lento alla fine; usata come track matte rivela testo o l'intero frame.",
+ "passi_ae": [
+  "Strumento Ellisse: cerchio piccolo al centro, spuntare Inverted; disattivare la visibilita del layer per vedere la maschera",
+  "Properties > Mask: Expansion su un valore negativo (maschera chiusa)",
+  "Cronometro dell'Expansion; in un punto successivo aumentare i pixel",
+  "Mask Feather 200, poi 250 per evitare un bordo duro",
+  "Ease dei keyframe e spazio tra i keyframe; spostare indietro il layer",
+  "Riaccendere la visibilita della scena B",
+  "Nuova composizione HD, 30 fps, circa 10 secondi; testo 'Venom' centrato, duplicato per un'altra parola",
+  "New > Solid 'Venom'; effetto Turbulent Displace (disattivato per ora)",
+  "Strumento ellisse con maschera; Ctrl+Shift per scalare il cerchio fino a renderlo piccolissimo; cronometro sul Mask Path per l'animazione",
+  "Displacement: Twist Smoother; Complexity 10; aumentare Amount"
+ ],
+ "keywords": [
+  "maschera",
+  "che",
+  "espande",
+  "con",
+  "bordo",
+  "organico",
+  "organic",
+  "expanding",
+  "mask",
+  "reveal"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "problemi": [
+  "Al fotogramma finale il testo resta con i bordi deformati dal filtro (leggibile ma non pulito): la deformazione dovrebbe sparire a rivelazione finita. Da correggere (ampiezza del displacement a 0 in uscita)."
+ ],
+ "guardato": "Foglio guardato (22/11): motori coerenti, ma il bordo organico resta a fine animazione"
+}

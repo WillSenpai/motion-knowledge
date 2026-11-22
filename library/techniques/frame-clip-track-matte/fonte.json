@@ -1,0 +1,76 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «frame-clip-track-matte»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "frame-clip-track-matte",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "DZ8wARtYT1A",
+   "titolo": "Your animations don't feel smooth? Watch This. (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DZ8wARtYT1A&t=149s",
+   "minuti": [
+    "2:29",
+    "2:50"
+   ]
+  },
+  {
+   "id": "OpCXGcGm9Ww",
+   "titolo": "Turn Anything Into Eye-Catching Asset (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=OpCXGcGm9Ww&t=136s",
+   "minuti": [
+    "2:16",
+    "2:41"
+   ]
+  },
+  {
+   "id": "cXbcQuS2frM",
+   "titolo": "The actual breakdown of Apple UI Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cXbcQuS2frM&t=804s",
+   "minuti": [
+    "13:24",
+    "13:44"
+   ]
+  },
+  {
+   "id": "yhouCS4nWUs",
+   "titolo": "Create this animation once and use it forever | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=yhouCS4nWUs&t=565s",
+   "minuti": [
+    "9:25",
+    "9:46"
+   ]
+  }
+ ],
+ "principio": "Una cornice funge da matte: foto, testi e icone appaiono solo al suo interno e scorrono come dietro una finestra; precomposta può essere un placeholder dove una foto, con matte in modalità Cover, si adatta al riquadro. Poi il contenuto sfuma in uscita.",
+ "passi_ae": [
+  "Impostare il track matte di foto e testi su frame",
+  "Riattivare la visibilità dei livelli",
+  "Keyframe di Position e movimento in Y",
+  "selezionare i layer, clic destro > Pre-compose, nome 'frame'",
+  "inserire il layer (es. una foto polaroid), Track Matte impostato su Cover",
+  "Selezionare icone, testi e freccia",
+  "Impostare il track matte come mode del livello",
+  "Collegare il matte al frame per ereditarne il movimento",
+  "Riaccendere la visibilità dei livelli",
+  "Attivare il motion blur sui layer"
+ ],
+ "keywords": [
+  "cornice",
+  "come",
+  "finestra",
+  "ritaglio",
+  "frame",
+  "clip",
+  "track",
+  "matte"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

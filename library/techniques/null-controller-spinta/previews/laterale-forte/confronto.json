@@ -1,0 +1,33 @@
+{
+  "compId": "null-controller-spinta--laterale-forte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999002
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.998825
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.998196
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.997702
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.99885
+    }
+  ],
+  "creato": "2026-11-22T16:22:36.952Z",
+  "ssimMinimo": 0.997702
+}

@@ -1,0 +1,370 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-103",
+ "slug": "ombra-realistica-shadow-studio",
+ "name": "Ombra realistica (Shadow Studio)",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Ombra più naturale della drop shadow standard, colorata secondo la palette (arancio o rosso al posto del nero): tre ombre sovrapposte a diversa distanza, sfocatura e opacità (contatto netto, media, lontana e diffusa), più una piccola ombra sul testo. L'intensità cresce da 0.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SHADOW",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.out",
+   "label": "Easing",
+   "suggested": [
+    "power2.out",
+    "expo.out",
+    "sine.inOut"
+   ]
+  },
+  "coloreOmbra": {
+   "type": "color",
+   "default": "#7a3b10",
+   "label": "Colore dell'ombra (arancio scuro; es. rosso #8a1c14)"
+  },
+  "intensita": {
+   "type": "number",
+   "default": 1,
+   "label": "Intensità complessiva (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "distanza": {
+   "type": "number",
+   "default": 40,
+   "label": "Distanza dell'ombra media (px)",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 50,
+   "label": "Sfocatura dell'ombra media (px)",
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 820,
+   "label": "Larghezza del foglio (px)",
+   "min": 200,
+   "max": 1040,
+   "step": 1,
+   "unit": "px"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 480,
+   "label": "Altezza del foglio (px)",
+   "min": 100,
+   "max": 1400,
+   "step": 1,
+   "unit": "px"
+  },
+  "coloreFoglio": {
+   "type": "color",
+   "default": "#fbf8f1",
+   "label": "Colore del foglio"
+  },
+  "color": {
+   "type": "color",
+   "default": "#2a2430",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 150,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 500,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#e4ddd0",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "foglio",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": "24px",
+    "background": {
+     "param": "coloreFoglio"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "ombraContatto",
+   "type": "shape",
+   "parent": "foglio",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "borderRadius": "24px",
+    "boxShadow": {
+     "template": "0px 4px 6px 0px {coloreOmbra}"
+    }
+   }
+  },
+  {
+   "id": "ombraMedia",
+   "type": "shape",
+   "parent": "foglio",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "borderRadius": "24px",
+    "boxShadow": {
+     "template": "0px {distanza|px} {sfocatura|px} -6px {coloreOmbra}"
+    }
+   }
+  },
+  {
+   "id": "ombraLontana",
+   "type": "shape",
+   "parent": "foglio",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "borderRadius": "24px",
+    "boxShadow": {
+     "template": "0px 90px 140px -30px {coloreOmbra}"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "foglio",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "ombraContatto",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita",
+      "scale": 0.45
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "ombraMedia",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita",
+      "scale": 0.3
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "ombraLontana",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita",
+      "scale": 0.2
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreOmbra"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      6,
+      10,
+      {
+       "param": "intensita",
+       "scale": 0.35
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Foglio e testo senza ombra.",
+  "final": "Foglio con ombra a tre strati del colore scelto e ombra leggera sul testo."
+ },
+ "constraints": [
+  "Shadow Studio 3 è un plugin a pagamento: l'aspetto è un'approssimazione con tre box-shadow (un livello trasparente ciascuno, con opacità propria) invece di uno solo, come suggerisce la sintesi («ombre multiple a diversa sfocatura e opacità»).",
+  "La fonte non cita valori numerici: contatto 4px/6px, media 40px/50px, lontana 90px/140px e opacità 45%/30%/20% sono stimati. Il colore predefinito è l'arancio scuro (la fonte cita arancio, poi rosso, come variante).",
+  "Il testo bianco su sfondo del video originale è reso con testo scuro su foglio chiaro, perché l'ombra sia visibile: dimostrativo.",
+  "Le ombre sono figli assoluti del foglio con zIndex -1 (dietro al testo); l'ombra esterna di box-shadow non è disegnata sotto il foglio, che è opaco."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "ombraMedia",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "ombraContatto",
+    "property": "opacity",
+    "equals": 0.45,
+    "when": {
+     "intensita": 1
+    }
+   },
+   {
+    "frame": "end",
+    "element": "ombraMedia",
+    "property": "opacity",
+    "equals": 0.3,
+    "when": {
+     "intensita": 1
+    }
+   },
+   {
+    "frame": "end",
+    "element": "ombraLontana",
+    "property": "opacity",
+    "equals": 0.2,
+    "when": {
+     "intensita": 1
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "hold-keyframe-stepped-motion--passo-corto-taglio-forte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999119
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999123
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999123
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.997754
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999119
+    }
+  ],
+  "creato": "2026-11-22T15:32:37.256Z",
+  "ssimMinimo": 0.997754
+}

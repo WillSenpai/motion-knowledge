@@ -1,0 +1,33 @@
+{
+  "compId": "spotlight-ombre-proiettate",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.995388
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.99548
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.995389
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.995281
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.991756
+    }
+  ],
+  "creato": "2026-11-22T15:33:06.782Z",
+  "ssimMinimo": 0.991756
+}

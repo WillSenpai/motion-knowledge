@@ -1,0 +1,33 @@
+{
+  "compId": "flash-esposizione-keyframe",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998014
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.999266
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999266
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.998074
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.998014
+    }
+  ],
+  "creato": "2026-11-22T15:23:00.541Z",
+  "ssimMinimo": 0.998014
+}

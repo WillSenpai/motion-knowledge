@@ -8,8 +8,8 @@ version: 1.0.0
 source_type: tutorial-reconstruction
 source_reference: "bart-vfx: 5 video (voce di catalogo «rough-edges-mano»)"
 source_license: tecnica ricostruita da tutorial; nessun materiale dei video incluso
-status_remotion: implemented
-status_hyperframes: implemented
+status_remotion: validated
+status_hyperframes: validated
 requires:
   - easing-curves
 related: []
@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["contorni","ruvidi","disegnati","mano","rough","edges"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-22
 ---
 # Contorni ruvidi disegnati a mano
 
@@ -134,7 +134,7 @@ Nessuna ricetta ancora.
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
 | Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9964 |
-| Estetica | fogli guardati | no (solo controlli automatici) |
+| Estetica | fogli guardati | sì (Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori; SSIM sotto soglia per antialiasing e grana) |
 | Video | render | non eseguito (serve approvazione) |
 
 Anteprime: [bordo-forte](../library/techniques/rough-edges-mano/previews/bordo-forte/foglio.jpg) · [default](../library/techniques/rough-edges-mano/previews/default/foglio.jpg) · [tratto-fermo](../library/techniques/rough-edges-mano/previews/tratto-fermo/foglio.jpg)
@@ -145,4 +145,4 @@ Anteprime: [bordo-forte](../library/techniques/rough-edges-mano/previews/bordo-f
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-22 | Prima versione |

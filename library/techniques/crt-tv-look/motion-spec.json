@@ -1,0 +1,445 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-112",
+ "slug": "crt-tv-look",
+ "name": "Look CRT e schermo TV",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Look di vecchia TV a tubo catodico: aberrazione cromatica sul contenuto, griglia sottile in Soft Light, vignetta scura ai bordi, ombre virate al blu e uno zoom che elimina i bordi neri. Equivale allo stack di adjustment layer di Bart (VR Chromatic Aberrations, Grid, CC Vignette, Lumetri) senza la deformazione convessa di CC Lens.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "CRT",
+   "label": "Testo della scena"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "aberrazione": {
+   "type": "number",
+   "default": 6,
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "px",
+   "label": "Separazione dei canali rosso/blu (px)"
+  },
+  "zoom": {
+   "type": "number",
+   "default": 1.15,
+   "min": 1,
+   "max": 1.6,
+   "step": 0.01,
+   "label": "Zoom che nasconde i bordi (1,15 = scala 115)"
+  },
+  "passoGriglia": {
+   "type": "number",
+   "default": 6,
+   "min": 2,
+   "max": 40,
+   "step": 0.5,
+   "unit": "px",
+   "label": "Passo della griglia (px; Width 6)"
+  },
+  "spessoreGriglia": {
+   "type": "number",
+   "default": 3,
+   "min": 1,
+   "max": 20,
+   "step": 0.5,
+   "unit": "px",
+   "label": "Spessore delle righe (px; Border 3)"
+  },
+  "opacitaGriglia": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità della griglia (0,5 = 50%)"
+  },
+  "vignetta": {
+   "type": "number",
+   "default": 0.85,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità della vignetta (0-1)"
+  },
+  "inizioVignetta": {
+   "type": "number",
+   "default": 45,
+   "min": 0,
+   "max": 95,
+   "step": 1,
+   "label": "Dove inizia la vignetta (% dal centro)"
+  },
+  "coloreTinta": {
+   "type": "color",
+   "default": "#5a7fd0",
+   "label": "Colore delle ombre (blu)"
+  },
+  "intensitaTinta": {
+   "type": "number",
+   "default": 0.4,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità della tinta blu (0-1)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power3.out"
+   ],
+   "label": "Easing"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 300,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo del quadro (bordi dello schermo)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "chromatic"
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": "url(#fx)",
+    "isolation": "isolate"
+   }
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": "linear-gradient(180deg, #8f6a58 0%, #3d2a50 55%, #1a1a30 100%)",
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "cornice",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "60px",
+    "top": "80px",
+    "right": "60px",
+    "bottom": "80px",
+    "border": "8px solid rgba(244,239,230,0.85)",
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "tinta",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreTinta"
+    },
+    "mixBlendMode": "multiply",
+    "pointerEvents": "none"
+   }
+  },
+  {
+   "id": "griglia",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "pointerEvents": "none",
+    "mixBlendMode": "soft-light",
+    "backgroundImage": {
+     "template": "repeating-linear-gradient(0deg, #000 0px, #000 {spessoreGriglia|px}, transparent {spessoreGriglia|px}, transparent {passoGriglia|px}), repeating-linear-gradient(90deg, #000 0px, #000 {spessoreGriglia|px}, transparent {spessoreGriglia|px}, transparent {passoGriglia|px})"
+    }
+   }
+  },
+  {
+   "id": "vignetta",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "pointerEvents": "none",
+    "backgroundImage": {
+     "template": "radial-gradient(ellipse at 50% 50%, transparent {inizioVignetta}%, #000 100%)"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fx",
+   "property": "shift",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aberrazione"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "zoom"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "griglia",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaGriglia"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "vignetta",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "vignetta"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "tinta",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensitaTinta"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena pulita: nessuna aberrazione, griglia, vignetta o tinta; scala 1.",
+  "final": "Look CRT completo: canali separati, griglia a righe e colonne, bordi scuri, ombre blu, scena ingrandita."
+ },
+ "constraints": [
+  "Non modellata la deformazione convessa di CC Lens (size 163-165, convergence -54/-80): richiederebbe un displacement a barile che gli adapter non hanno. Resta lo zoom (scala 115) che nel tutorial serviva a coprire i bordi neri.",
+  "Aberrazione cromatica = filtro SVG «chromatic» (rosso +shift, blu -shift, verde fermo). I valori di Bart (VR Chromatic: red 2/1, green -2, blue 0, FOV 210) sono unità del plugin: 6 px a 1080 è una stima.",
+  "Griglia: Grid Width 6, Border 3, Feather 2, Soft Light 50% (valori di Bart). Qui righe orizzontali e verticali nere di passo 6 px e spessore 3 px, senza feather: stima su 1080x1920.",
+  "Vignetta (CC Vignette amount 170, angle 55) e Vignette on Blinds (47%, Soft Light 50%) sono rese da un solo gradiente radiale nero; le righe verticali sfumate della seconda non sono modellate a parte.",
+  "Lumetri (saturazione ridotta, S-curve, ombre e mezzitoni blu) è approssimato con una tinta blu in Multiply; non c'è desaturazione né curva.",
+  "Il contenuto ha elementi ai bordi (cornice chiara) perché vignetta, zoom e aberrazione agiscono sui margini. sfondoScena e cornice hanno zIndex -1: un elemento position:absolute viene disegnato sopra i fratelli non posizionati (il testo)."
+ ],
+ "requires": [
+  "easing-curves",
+  "chromatic-aberration"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "shift",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "scena",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "griglia",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "shift",
+    "equals": 6,
+    "when": {
+     "aberrazione": 6
+    }
+   },
+   {
+    "frame": "end",
+    "element": "scena",
+    "property": "scale",
+    "equals": 1.15,
+    "when": {
+     "zoom": 1.15
+    }
+   },
+   {
+    "frame": "end",
+    "element": "griglia",
+    "property": "opacity",
+    "equals": 0.5,
+    "when": {
+     "opacitaGriglia": 0.5
+    }
+   },
+   {
+    "frame": "end",
+    "element": "vignetta",
+    "property": "opacity",
+    "equals": 0.85,
+    "when": {
+     "vignetta": 0.85
+    }
+   },
+   {
+    "frame": "end",
+    "element": "tinta",
+    "property": "opacity",
+    "equals": 0.4,
+    "when": {
+     "intensitaTinta": 0.4
+    }
+   }
+  ]
+ }
+}

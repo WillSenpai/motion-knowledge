@@ -1,0 +1,33 @@
+{
+  "compId": "staggered-opacity-crossfade-scenes--testo-in-ritardo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998296
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.99821
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.998943
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.999959
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 0.998436
+    }
+  ],
+  "creato": "2026-11-22T15:44:34.657Z",
+  "ssimMinimo": 0.99821
+}

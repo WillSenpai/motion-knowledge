@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["overlay","jitter","rumore","animato","pellicola"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-22
 ---
 # Overlay jitter e rumore animato
 
@@ -127,6 +127,7 @@ Runtime della libreria; in HyperFrames usa il campionatore (hf-seek).
 ### VALIDATED_BY
 - [libreria.test.mjs](../tests/libreria.test.mjs)
 - [confronto a-scatti-12fps](../library/techniques/overlay-jitter-pellicola/previews/a-scatti-12fps/confronto.json)
+- [confronto default](../library/techniques/overlay-jitter-pellicola/previews/default/confronto.json)
 - [confronto discreto-20](../library/techniques/overlay-jitter-pellicola/previews/discreto-20/confronto.json)
 
 ## 17. Esempi di composizione
@@ -136,11 +137,11 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 2 casi × 5 fotogrammi per motore | SSIM minimo 0.9905 |
-| Estetica | fogli guardati | no (solo controlli automatici) |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9905 |
+| Estetica | fogli guardati | sì (Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori; SSIM sotto soglia per antialiasing e grana) |
 | Video | render | non eseguito (serve approvazione) |
 
-Anteprime: [a-scatti-12fps](../library/techniques/overlay-jitter-pellicola/previews/a-scatti-12fps/foglio.jpg) · [discreto-20](../library/techniques/overlay-jitter-pellicola/previews/discreto-20/foglio.jpg)
+Anteprime: [a-scatti-12fps](../library/techniques/overlay-jitter-pellicola/previews/a-scatti-12fps/foglio.jpg) · [default](../library/techniques/overlay-jitter-pellicola/previews/default/foglio.jpg) · [discreto-20](../library/techniques/overlay-jitter-pellicola/previews/discreto-20/foglio.jpg)
 
 ## 19. Problemi noti
 - Nessuno rilevato.
@@ -148,4 +149,4 @@ Anteprime: [a-scatti-12fps](../library/techniques/overlay-jitter-pellicola/previ
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-22 | Prima versione |

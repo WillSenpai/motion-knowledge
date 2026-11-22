@@ -1,0 +1,144 @@
+[
+ {
+  "slug": "glow-da-duplicato-sfocato",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "glow-da-duplicato-sfocato",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/glow-da-duplicato-sfocato/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "glow-da-duplicato-sfocato--box-blur-screen",
+    "ssimMinimo": 0.9986,
+    "foglio": "library/techniques/glow-da-duplicato-sfocato/previews/box-blur-screen/foglio.jpg"
+   },
+   {
+    "caso": "glow-da-duplicato-sfocato--forte",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/glow-da-duplicato-sfocato/previews/forte/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "camera-loop-ripartenza",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "camera-loop-ripartenza",
+    "ssimMinimo": 0.9976,
+    "foglio": "library/techniques/camera-loop-ripartenza/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "camera-loop-ripartenza--lento",
+    "ssimMinimo": 0.9976,
+    "foglio": "library/techniques/camera-loop-ripartenza/previews/lento/foglio.jpg"
+   },
+   {
+    "caso": "camera-loop-ripartenza--zoom-forte",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/camera-loop-ripartenza/previews/zoom-forte/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "tumble-banconota-cc-cylinder",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "tumble-banconota-cc-cylinder",
+    "ssimMinimo": 0.9995,
+    "foglio": "library/techniques/tumble-banconota-cc-cylinder/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "tumble-banconota-cc-cylinder--partenza-360",
+    "ssimMinimo": 0.9997,
+    "foglio": "library/techniques/tumble-banconota-cc-cylinder/previews/partenza-360/foglio.jpg"
+   },
+   {
+    "caso": "tumble-banconota-cc-cylinder--viola",
+    "ssimMinimo": 0.9994,
+    "foglio": "library/techniques/tumble-banconota-cc-cylinder/previews/viola/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "inner-glow-gradiente-logo",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "inner-glow-gradiente-logo",
+    "ssimMinimo": 0.9911,
+    "foglio": "library/techniques/inner-glow-gradiente-logo/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "inner-glow-gradiente-logo--glow-forte",
+    "ssimMinimo": 0.9906,
+    "foglio": "library/techniques/inner-glow-gradiente-logo/previews/glow-forte/foglio.jpg"
+   },
+   {
+    "caso": "inner-glow-gradiente-logo--verde",
+    "ssimMinimo": 0.9893,
+    "foglio": "library/techniques/inner-glow-gradiente-logo/previews/verde/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "inner-glow-gradiente-logo",
+   "inner-glow-gradiente-logo--glow-forte",
+   "inner-glow-gradiente-logo--verde"
+  ]
+ },
+ {
+  "slug": "ombra-realistica-shadow-studio",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "ombra-realistica-shadow-studio",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/ombra-realistica-shadow-studio/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "ombra-realistica-shadow-studio--morbida-lontana",
+    "ssimMinimo": 0.9987,
+    "foglio": "library/techniques/ombra-realistica-shadow-studio/previews/morbida-lontana/foglio.jpg"
+   },
+   {
+    "caso": "ombra-realistica-shadow-studio--rosso",
+    "ssimMinimo": 0.9991,
+    "foglio": "library/techniques/ombra-realistica-shadow-studio/previews/rosso/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "bevel-rilievo",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "bevel-rilievo",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/bevel-rilievo/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "bevel-rilievo--con-testo",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/bevel-rilievo/previews/con-testo/foglio.jpg"
+   },
+   {
+    "caso": "bevel-rilievo--forte",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/bevel-rilievo/previews/forte/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

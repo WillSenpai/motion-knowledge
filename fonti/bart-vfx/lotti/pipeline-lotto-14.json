@@ -1,0 +1,157 @@
+[
+ {
+  "slug": "frame-layout-morph",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "frame-layout-morph",
+    "ssimMinimo": 0.993,
+    "foglio": "library/techniques/frame-layout-morph/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "frame-layout-morph--quadrato-largo",
+    "ssimMinimo": 0.9934,
+    "foglio": "library/techniques/frame-layout-morph/previews/quadrato-largo/foglio.jpg"
+   },
+   {
+    "caso": "frame-layout-morph--veloce-chiaro",
+    "ssimMinimo": 0.9924,
+    "foglio": "library/techniques/frame-layout-morph/previews/veloce-chiaro/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "frame-layout-morph",
+   "frame-layout-morph--quadrato-largo",
+   "frame-layout-morph--veloce-chiaro"
+  ]
+ },
+ {
+  "slug": "frame-clip-track-matte",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "frame-clip-track-matte",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 0.9989,
+    "foglio": "library/techniques/frame-clip-track-matte/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "frame-clip-track-matte--dall-alto-quadrata",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/frame-clip-track-matte/previews/dall-alto-quadrata/foglio.jpg"
+   },
+   {
+    "caso": "frame-clip-track-matte--resta-visibile",
+    "ssimMinimo": 0.9989,
+    "foglio": "library/techniques/frame-clip-track-matte/previews/resta-visibile/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "frame-clip-track-matte",
+   "frame-clip-track-matte--dall-alto-quadrata"
+  ]
+ },
+ {
+  "slug": "invert-flash-transition",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "invert-flash-transition",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/invert-flash-transition/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "invert-flash-transition--blur-forte-senza-zoom",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/invert-flash-transition/previews/blur-forte-senza-zoom/foglio.jpg"
+   },
+   {
+    "caso": "invert-flash-transition--solo-wipe",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/invert-flash-transition/previews/solo-wipe/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "hold-keyframe-stepped-motion",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "hold-keyframe-stepped-motion",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/hold-keyframe-stepped-motion/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "hold-keyframe-stepped-motion--colori-diversi",
+    "ssimMinimo": 0.9994,
+    "foglio": "library/techniques/hold-keyframe-stepped-motion/previews/colori-diversi/foglio.jpg"
+   },
+   {
+    "caso": "hold-keyframe-stepped-motion--passo-corto-taglio-forte",
+    "ssimMinimo": 0.9978,
+    "foglio": "library/techniques/hold-keyframe-stepped-motion/previews/passo-corto-taglio-forte/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "spotlight-ombre-proiettate",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "spotlight-ombre-proiettate",
+    "ssimMinimo": 0.9918,
+    "foglio": "library/techniques/spotlight-ombre-proiettate/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "spotlight-ombre-proiettate--morbide-orizzontali",
+    "ssimMinimo": 0.9907,
+    "foglio": "library/techniques/spotlight-ombre-proiettate/previews/morbide-orizzontali/foglio.jpg"
+   },
+   {
+    "caso": "spotlight-ombre-proiettate--verticali-nette-scure",
+    "ssimMinimo": 0.9926,
+    "foglio": "library/techniques/spotlight-ombre-proiettate/previews/verticali-nette-scure/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "spotlight-ombre-proiettate",
+   "spotlight-ombre-proiettate--morbide-orizzontali",
+   "spotlight-ombre-proiettate--verticali-nette-scure"
+  ]
+ },
+ {
+  "slug": "organic-expanding-mask-reveal",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "organic-expanding-mask-reveal",
+    "ssimMinimo": 0.993,
+    "foglio": "library/techniques/organic-expanding-mask-reveal/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "organic-expanding-mask-reveal--bordo-molto-frastagliato",
+    "ssimMinimo": 0.9937,
+    "foglio": "library/techniques/organic-expanding-mask-reveal/previews/bordo-molto-frastagliato/foglio.jpg"
+   },
+   {
+    "caso": "organic-expanding-mask-reveal--lento-morbido",
+    "ssimMinimo": 0.9932,
+    "foglio": "library/techniques/organic-expanding-mask-reveal/previews/lento-morbido/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "organic-expanding-mask-reveal",
+   "organic-expanding-mask-reveal--bordo-molto-frastagliato",
+   "organic-expanding-mask-reveal--lento-morbido"
+  ]
+ }
+]

@@ -1,0 +1,33 @@
+{
+  "compId": "text-drop-shadow-glow--ombra-nera-forte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.999142
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.998216
+    },
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 0.997652
+    },
+    {
+      "frame": 39,
+      "secondi": 1.3,
+      "ssim": 0.997202
+    }
+  ],
+  "creato": "2026-11-22T15:40:09.138Z",
+  "ssimMinimo": 0.997202
+}

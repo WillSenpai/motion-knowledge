@@ -1,0 +1,71 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «griglia-sfondo»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "griglia-sfondo",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "Wad0DnIHg3s",
+   "titolo": "Simple Techniques I Use to Make Fire Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Wad0DnIHg3s&t=130s",
+   "minuti": [
+    "2:10",
+    "3:00"
+   ]
+  },
+  {
+   "id": "oEPz3vCSvGo",
+   "titolo": "Edit Like Iman Gadzhi in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=oEPz3vCSvGo&t=115s",
+   "minuti": [
+    "1:55",
+    "2:15"
+   ]
+  },
+  {
+   "id": "vYrYocFsONw",
+   "titolo": "Every Editor Should Know This | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=vYrYocFsONw&t=627s",
+   "minuti": [
+    "10:27",
+    "11:35"
+   ]
+  },
+  {
+   "id": "hHrHLDZt5aE",
+   "titolo": "How to Create Expensive Looking Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hHrHLDZt5aE&t=180s",
+   "minuti": [
+    "3:00",
+    "3:44"
+   ]
+  }
+ ],
+ "principio": "Un solid con effetto Grid (bordo 1-2.5) dà un riferimento di fondo, concentrato al centro da una maschera ellittica sfumata o irregolarizzato con Rough Edges; in Overlay si accende prima del cambio.",
+ "passi_ae": [
+  "Nuovo solido con effetto Grid",
+  "Dimensione della griglia con lo slider Width, border ridotto",
+  "Griglia posizionata sotto l'handle IG",
+  "Precomp con all attributes",
+  "Strumento ellisse per il cerchio, F per mask feather",
+  "M per la mask expansion",
+  "Effetto Invert sul fondo nero",
+  "Solid 'grid' con effetto Generate > Grid sotto la linea",
+  "Border cambiato a 2.5, poi a 1, poi scelto 2",
+  "Nuovo solido grid, effetto Grid colore grigio (hex), Border 2"
+ ],
+ "keywords": [
+  "griglia",
+  "sfondo",
+  "accensione"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

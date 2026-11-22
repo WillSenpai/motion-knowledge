@@ -1,0 +1,33 @@
+{
+  "compId": "flash-esposizione-keyframe--scurisce",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999311
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.999479
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999479
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.999333
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999311
+    }
+  ],
+  "creato": "2026-11-22T15:23:59.159Z",
+  "ssimMinimo": 0.999311
+}

@@ -1,0 +1,60 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «halftone-retino»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "halftone-retino",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "490urb9DaxU",
+   "titolo": "Steal that Viral 3D Editing Technique (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=490urb9DaxU&t=1034s",
+   "minuti": [
+    "17:14",
+    "17:55"
+   ]
+  },
+  {
+   "id": "ACz18GHdbjI",
+   "titolo": "Documentary Editing + 3D is Insane! | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ACz18GHdbjI&t=1212s",
+   "minuti": [
+    "20:12",
+    "21:59"
+   ]
+  },
+  {
+   "id": "feVFs8OMfmg",
+   "titolo": "How to Make Documentary Editing Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=feVFs8OMfmg&t=628s",
+   "minuti": [
+    "10:28",
+    "10:51"
+   ]
+  }
+ ],
+ "principio": "Halftone (Boris FX, RGB, HD Scale circa 3) su adjustment layer scompone l'immagine in punti stampati; con curves e tritone o ombre blu dà un look grafico e moody.",
+ "passi_ae": [
+  "Adjustment layer Lumetri Color: ombre spostate verso i blu, poi ridotte un poco",
+  "Adjustment layer halftone con BCC Halftone, color scheme su RGB (in alternativa, si può usare solo Lumetri)",
+  "Creare un livello di regolazione e applicare Halftone (plugin Boris FX, opzionale)",
+  "Impostare il colore su RGB e HD Scale a 3",
+  "Creare un livello con Curves e abbassare le ombre",
+  "Creare un livello con Tritone e miscelarlo con l'originale al 50%",
+  "Nuovo livello di regolazione 'halftone'",
+  "Effetto Halftone (Boris FX): Color Scheme su RGB",
+  "HD Scale a 3"
+ ],
+ "keywords": [
+  "retino",
+  "halftone"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

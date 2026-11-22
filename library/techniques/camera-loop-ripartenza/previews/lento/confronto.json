@@ -1,0 +1,33 @@
+{
+  "compId": "camera-loop-ripartenza--lento",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998879
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.998707
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.998614
+    },
+    {
+      "frame": 60,
+      "secondi": 2,
+      "ssim": 0.997633
+    },
+    {
+      "frame": 119,
+      "secondi": 3.9667,
+      "ssim": 0.998879
+    }
+  ],
+  "creato": "2026-11-22T16:12:03.053Z",
+  "ssimMinimo": 0.997633
+}

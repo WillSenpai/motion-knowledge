@@ -1,0 +1,316 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-087",
+ "slug": "vignette-linee-tv",
+ "name": "Vignetta con linee TV",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Vignetta e linee TV sopra la scena, come nel tutorial: un livello di regolazione Vignette scurisce i bordi e un solido con Grid (Width 6, Border 1, nero) in Soft Light aggiunge la texture a scansione di uno schermo vecchio. Le due componenti compaiono in dissolvenza insieme: il centro resta leggibile, i bordi si scuriscono e le righe attraversano tutto il quadro.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "TV",
+   "label": "Testo della scena"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 900
+  },
+  "intensita": {
+   "type": "number",
+   "default": 0.85,
+   "label": "Intensità della vignetta (0-1, Amount)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "inizio": {
+   "type": "number",
+   "default": 35,
+   "label": "Raggio dove inizia il buio (%)",
+   "min": 0,
+   "max": 95,
+   "step": 1,
+   "unit": "%"
+  },
+  "coloreVignetta": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Colore della vignetta"
+  },
+  "passo": {
+   "type": "number",
+   "default": 6,
+   "label": "Passo delle linee TV (px; Width 6)",
+   "min": 2,
+   "max": 40,
+   "step": 0.5,
+   "unit": "px"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 1,
+   "label": "Spessore della linea (px; Border 1)",
+   "min": 0.5,
+   "max": 20,
+   "step": 0.5,
+   "unit": "px"
+  },
+  "coloreLinee": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Colore delle linee"
+  },
+  "modalita": {
+   "type": "enum",
+   "default": "soft-light",
+   "label": "Metodo di fusione delle linee",
+   "options": [
+    "soft-light",
+    "overlay",
+    "multiply"
+   ]
+  },
+  "opacitaLinee": {
+   "type": "number",
+   "default": 0.6,
+   "label": "Opacità finale delle linee (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing della dissolvenza",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "expo.out"
+   ]
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 300,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "colorSfondo1": {
+   "type": "color",
+   "default": "#c9d2e3",
+   "label": "Scena: colore alto"
+  },
+  "colorSfondo2": {
+   "type": "color",
+   "default": "#6c7b99",
+   "label": "Scena: colore basso"
+  },
+  "background": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Sfondo del quadro"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "sfondoScena",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "template": "linear-gradient(180deg, {colorSfondo1} 0%, {colorSfondo2} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "vignetta",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "pointerEvents": "none",
+    "backgroundImage": {
+     "template": "radial-gradient(ellipse at 50% 50%, transparent {inizio}%, {coloreVignetta} 100%)"
+    }
+   }
+  },
+  {
+   "id": "linee",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "pointerEvents": "none",
+    "backgroundImage": {
+     "template": "repeating-linear-gradient(0deg, {coloreLinee} 0px, {coloreLinee} {spessore|px}, transparent {spessore|px}, transparent {passo|px})"
+    },
+    "mixBlendMode": {
+     "param": "modalita"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "vignetta",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "linee",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaLinee"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena pulita, senza vignetta né linee.",
+  "final": "Bordi scuriti dalla vignetta e linee orizzontali sottili su tutta la scena."
+ },
+ "constraints": [
+  "Valori dal tutorial: Width della griglia 6, Border 1, colore nero, Soft Light. Passo 6 px e spessore 1 px sono applicati direttamente su 1080x1920 (il tutorial lavora su HD): sono stime di resa.",
+  "Opacità delle linee 0,6 e intensità della vignetta 0,85 sono stimate. «valore_iniziale» 25 e «valore_finale» 15 della voce non hanno un parametro chiaro nei passi (probabilmente Amount/Highlights): non modellati.",
+  "Vignette di After Effects con Highlights alzati (Pin Highlights) non è modellata: il gradiente radiale scurisce anche le luci vicino ai bordi.",
+  "Curves per alzare i neri, esposizione, deep glow e Warp con preset TV lines (citati come varianti) non sono modellati.",
+  "sfondoScena ha zIndex -1: un elemento position:absolute viene disegnato sopra i fratelli non posizionati; vignetta e linee stanno sopra il testo di proposito (sono livelli di regolazione).",
+  "mix-blend-mode soft-light sulle linee nere scurisce poco: con la scena chiara l'effetto è visibile; per più contrasto usare overlay o multiply."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "vignetta",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "linee",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "vignetta",
+    "property": "opacity",
+    "equals": 0.85,
+    "when": {
+     "intensita": 0.85
+    }
+   },
+   {
+    "frame": "end",
+    "element": "linee",
+    "property": "opacity",
+    "equals": 0.6,
+    "when": {
+     "opacitaLinee": 0.6
+    }
+   }
+  ]
+ }
+}

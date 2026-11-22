@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["desaturazione","selettiva","isolamento"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-22
 ---
 # Desaturazione selettiva e isolamento
 
@@ -148,7 +148,7 @@ Nessuna ricetta ancora.
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
 | Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9919 |
-| Estetica | fogli guardati | no (solo controlli automatici) |
+| Estetica | fogli guardati | sì (Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori; SSIM sotto soglia per antialiasing e grana) |
 | Video | render | non eseguito (serve approvazione) |
 
 Anteprime: [default](../library/techniques/desaturazione-selettiva-isolamento/previews/default/foglio.jpg) · [foro-alto-parziale](../library/techniques/desaturazione-selettiva-isolamento/previews/foro-alto-parziale/foglio.jpg) · [foro-largo-sfumato](../library/techniques/desaturazione-selettiva-isolamento/previews/foro-largo-sfumato/foglio.jpg)
@@ -159,4 +159,4 @@ Anteprime: [default](../library/techniques/desaturazione-selettiva-isolamento/pr
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-22 | Prima versione |

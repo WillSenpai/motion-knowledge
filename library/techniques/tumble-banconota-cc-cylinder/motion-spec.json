@@ -1,0 +1,389 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-101",
+ "slug": "tumble-banconota-cc-cylinder",
+ "name": "Tumble 3D di banconota avvolta",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Una banconota ruota nello spazio sui tre assi (da 140° a -35°, -40°, -35°) mentre viaggia da sinistra a destra, con partenza veloce e coda lunga (picco di velocità a sinistra nel Graph Editor). Approssimata con una card 3D piana al posto del piano avvolto da CC Cylinder.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "100",
+   "label": "Cifra sulla banconota"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power4.out",
+   "label": "Easing",
+   "suggested": [
+    "power4.out",
+    "expo.out",
+    "power2.inOut"
+   ]
+  },
+  "rotazioneIniziale": {
+   "type": "number",
+   "default": 140,
+   "label": "Rotazione iniziale su X, Y e Z (gradi)",
+   "min": -720,
+   "max": 720,
+   "step": 1,
+   "unit": "deg"
+  },
+  "rotazioneFinaleX": {
+   "type": "number",
+   "default": -35,
+   "label": "Rotazione finale X (gradi)",
+   "min": -720,
+   "max": 720,
+   "step": 1,
+   "unit": "deg"
+  },
+  "rotazioneFinaleY": {
+   "type": "number",
+   "default": -40,
+   "label": "Rotazione finale Y (gradi)",
+   "min": -720,
+   "max": 720,
+   "step": 1,
+   "unit": "deg"
+  },
+  "rotazioneFinaleZ": {
+   "type": "number",
+   "default": -35,
+   "label": "Rotazione finale Z (gradi)",
+   "min": -720,
+   "max": 720,
+   "step": 1,
+   "unit": "deg"
+  },
+  "xIniziale": {
+   "type": "number",
+   "default": -180,
+   "label": "Posizione X iniziale (px, sinistra)",
+   "min": -400,
+   "max": 400,
+   "step": 1,
+   "unit": "px"
+  },
+  "xFinale": {
+   "type": "number",
+   "default": 180,
+   "label": "Posizione X finale (px, destra)",
+   "min": -400,
+   "max": 400,
+   "step": 1,
+   "unit": "px"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 640,
+   "label": "Larghezza banconota (px)",
+   "min": 200,
+   "max": 900,
+   "step": 1,
+   "unit": "px"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 272,
+   "label": "Altezza banconota (px)",
+   "min": 100,
+   "max": 500,
+   "step": 1,
+   "unit": "px"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1400,
+   "label": "Prospettiva (px)",
+   "min": 400,
+   "max": 4000,
+   "step": 10,
+   "unit": "px"
+  },
+  "coloreBanconota": {
+   "type": "color",
+   "default": "#8db596",
+   "label": "Colore banconota"
+  },
+  "coloreBordo": {
+   "type": "color",
+   "default": "#2f5b3d",
+   "label": "Colore del bordo"
+  },
+  "color": {
+   "type": "color",
+   "default": "#1f4a2f",
+   "label": "Colore della cifra"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "label": "Dimensione cifra (px)",
+   "min": 12,
+   "max": 400,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0d1511",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "banconota",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": "14px",
+    "background": {
+     "param": "coloreBanconota"
+    },
+    "border": {
+     "template": "8px solid {coloreBordo}"
+    },
+    "boxSizing": "border-box",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "cifra",
+   "type": "text",
+   "parent": "banconota",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "banconota",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneFinaleX"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "banconota",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneFinaleY"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "banconota",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneFinaleZ"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "banconota",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "xIniziale"
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "xFinale"
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Banconota capovolta sul lato sinistro, ruotata di 140° su X, Y e Z.",
+  "final": "Banconota a destra, inclinata di -35°/-40°/-35°, a riposo."
+ },
+ "constraints": [
+  "Non modellato: CC Cylinder (l'avvolgimento del piano in un cilindro) e le precomposizioni che evitano la lettura della camera. È una card 3D piatta con bordo e cifra: l'effetto 'avvolto' non c'è.",
+  "Valori dalla fonte: rotazione iniziale 140 anche su Z, finale X -35, Y -40, Z -35; un secondo tutorial parte da -360 (vedi test partenza-360). Il movimento da sinistra a destra è citato senza cifre: ±180 px stimati.",
+  "Il picco di velocità a sinistra è reso con power4.out (arrivo con coda lunga); durata 60 fotogrammi (2 s, la fonte cita circa 2 secondi per i keyframe di Position e Rotation).",
+  "Dimensioni, colori e cifra sono dimostrativi (stimati). Il retro della card mostra la cifra specchiata mentre ruota: voluto."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "banconota",
+    "property": "rotateX",
+    "equals": 140,
+    "when": {
+     "rotazioneIniziale": 140
+    }
+   },
+   {
+    "frame": 0,
+    "element": "banconota",
+    "property": "rotate",
+    "equals": 140,
+    "when": {
+     "rotazioneIniziale": 140
+    }
+   },
+   {
+    "frame": "end",
+    "element": "banconota",
+    "property": "rotateX",
+    "equals": -35,
+    "when": {
+     "rotazioneFinaleX": -35
+    }
+   },
+   {
+    "frame": "end",
+    "element": "banconota",
+    "property": "rotateY",
+    "equals": -40,
+    "when": {
+     "rotazioneFinaleY": -40
+    }
+   },
+   {
+    "frame": "end",
+    "element": "banconota",
+    "property": "rotate",
+    "equals": -35,
+    "when": {
+     "rotazioneFinaleZ": -35
+    }
+   },
+   {
+    "frame": "end",
+    "element": "banconota",
+    "property": "translate",
+    "equals": [
+     180,
+     0
+    ],
+    "when": {
+     "xFinale": 180
+    }
+   }
+  ]
+ }
+}

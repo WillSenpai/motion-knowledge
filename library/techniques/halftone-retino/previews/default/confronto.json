@@ -1,0 +1,33 @@
+{
+  "compId": "halftone-retino",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994768
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.994728
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.995828
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.997278
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.998272
+    }
+  ],
+  "creato": "2026-11-22T16:30:03.764Z",
+  "ssimMinimo": 0.994728
+}

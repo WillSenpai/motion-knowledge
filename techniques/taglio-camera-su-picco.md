@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["taglio","camera","sul","picco","velocità","su"]
 tags: [motion-design, after-effects-inspired, camera]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-22
 ---
 # Taglio di camera sul picco di velocità
 
@@ -133,6 +133,7 @@ Runtime della libreria.
 - Remotion, HyperFrames
 ### VALIDATED_BY
 - [libreria.test.mjs](../tests/libreria.test.mjs)
+- [confronto default](../library/techniques/taglio-camera-su-picco/previews/default/confronto.json)
 - [confronto spostamento-forte](../library/techniques/taglio-camera-su-picco/previews/spostamento-forte/confronto.json)
 - [confronto taglio-tardi](../library/techniques/taglio-camera-su-picco/previews/taglio-tardi/confronto.json)
 
@@ -143,11 +144,11 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 2 casi × 5 fotogrammi per motore | SSIM minimo 0.9935 |
-| Estetica | fogli guardati | no (solo controlli automatici) |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9935 |
+| Estetica | fogli guardati | sì (Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori; SSIM sotto soglia per antialiasing e grana) |
 | Video | render | non eseguito (serve approvazione) |
 
-Anteprime: [spostamento-forte](../library/techniques/taglio-camera-su-picco/previews/spostamento-forte/foglio.jpg) · [taglio-tardi](../library/techniques/taglio-camera-su-picco/previews/taglio-tardi/foglio.jpg)
+Anteprime: [default](../library/techniques/taglio-camera-su-picco/previews/default/foglio.jpg) · [spostamento-forte](../library/techniques/taglio-camera-su-picco/previews/spostamento-forte/foglio.jpg) · [taglio-tardi](../library/techniques/taglio-camera-su-picco/previews/taglio-tardi/foglio.jpg)
 
 ## 19. Problemi noti
 - Nessuno rilevato.
@@ -155,4 +156,4 @@ Anteprime: [spostamento-forte](../library/techniques/taglio-camera-su-picco/prev
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-22 | Prima versione |

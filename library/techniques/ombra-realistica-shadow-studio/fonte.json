@@ -1,0 +1,60 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «ombra-realistica-shadow-studio»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "ombra-realistica-shadow-studio",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "490urb9DaxU",
+   "titolo": "Steal that Viral 3D Editing Technique (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=490urb9DaxU&t=905s",
+   "minuti": [
+    "15:05",
+    "15:49"
+   ]
+  },
+  {
+   "id": "feVFs8OMfmg",
+   "titolo": "How to Make Documentary Editing Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=feVFs8OMfmg&t=695s",
+   "minuti": [
+    "11:35",
+    "11:56"
+   ]
+  },
+  {
+   "id": "nLrhFft-lS8",
+   "titolo": "Stop Making Flat Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=nLrhFft-lS8&t=594s",
+   "minuti": [
+    "9:54",
+    "10:36"
+   ]
+  }
+ ],
+ "principio": "Il plugin Shadow Studio sostituisce la drop shadow standard con un'ombra più naturale e colorabile secondo la palette. In web si ottiene con ombre multiple a diversa sfocatura e opacità.",
+ "passi_ae": [
+  "Shadow Studio 3 sul testo, colore del testo bianco",
+  "Shadow Studio copiato sul secondo foglio",
+  "Opacità dell'ombra ridotta sul foglio",
+  "Effetto Drop Shadow sul livello, regolare i valori",
+  "In alternativa il plugin Shadow Studio (a pagamento) per un'ombra piu realistica, copiato anche sul soggetto",
+  "Applicare Shadow Studio al testo, sopra al Drop Shadow.",
+  "Disattivare Drop Shadow e tenere attivo Shadow Studio.",
+  "Cambiare il colore dell'ombra (nel video: arancio, poi rosso) in base allo stile."
+ ],
+ "keywords": [
+  "ombra",
+  "realistica",
+  "shadow",
+  "studio"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

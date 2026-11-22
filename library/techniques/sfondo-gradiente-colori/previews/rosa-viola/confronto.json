@@ -1,0 +1,33 @@
+{
+  "compId": "sfondo-gradiente-colori--rosa-viola",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.995186
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.995157
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.994915
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.994182
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.995278
+    }
+  ],
+  "creato": "2026-11-22T15:25:32.584Z",
+  "ssimMinimo": 0.994182
+}

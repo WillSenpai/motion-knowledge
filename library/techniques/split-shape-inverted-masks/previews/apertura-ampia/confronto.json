@@ -1,0 +1,33 @@
+{
+  "compId": "split-shape-inverted-masks--apertura-ampia",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.996223
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.996721
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.99769
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.998054
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.998324
+    }
+  ],
+  "creato": "2026-11-22T15:20:27.808Z",
+  "ssimMinimo": 0.996223
+}

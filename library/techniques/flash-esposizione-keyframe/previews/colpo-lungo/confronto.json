@@ -1,0 +1,33 @@
+{
+  "compId": "flash-esposizione-keyframe--colpo-lungo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998014
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 1
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 1
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.9981
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.998014
+    }
+  ],
+  "creato": "2026-11-22T15:23:29.968Z",
+  "ssimMinimo": 0.998014
+}

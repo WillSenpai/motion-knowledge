@@ -1,0 +1,468 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-084",
+ "slug": "camera-segue-elemento",
+ "name": "Camera che segue un elemento o il puntatore",
+ "category": "camera",
+ "version": "1.0.0",
+ "description": "Una catena di controller (gruppi annidati, come i null parentati di After Effects) sposta e ingrandisce la scena mentre un puntatore la attraversa: il controller 1 insegue l'inizio del movimento, il controller 2 ne porta la coda con keyframe sovrapposti, il controller 3 avvicina con una scala. L'inquadratura sembra inseguire il puntatore. Versione 2D: niente camera 3D.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 72,
+   "min": 8,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "sine.inOut"
+   ],
+   "label": "Easing dei controller e del puntatore"
+  },
+  "camX1": {
+   "type": "number",
+   "default": -170,
+   "min": -1500,
+   "max": 1500,
+   "step": 1,
+   "unit": "px",
+   "label": "Controller 1: spostamento della scena in X (px; negativo = la camera va a destra)"
+  },
+  "camY1": {
+   "type": "number",
+   "default": 300,
+   "min": -1500,
+   "max": 1500,
+   "step": 1,
+   "unit": "px",
+   "label": "Controller 1: spostamento della scena in Y (px; positivo = la camera sale)"
+  },
+  "camX2": {
+   "type": "number",
+   "default": -100,
+   "min": -1500,
+   "max": 1500,
+   "step": 1,
+   "unit": "px",
+   "label": "Controller 2 (coda): spostamento aggiuntivo in X (px)"
+  },
+  "camY2": {
+   "type": "number",
+   "default": 210,
+   "min": -1500,
+   "max": 1500,
+   "step": 1,
+   "unit": "px",
+   "label": "Controller 2 (coda): spostamento aggiuntivo in Y (px)"
+  },
+  "inizioCoda": {
+   "type": "number",
+   "default": 0.4,
+   "min": 0,
+   "max": 0.9,
+   "step": 0.05,
+   "label": "Dove parte il controller 2 (0-1 della durata: lo spazio fino a 0,6 è sovrapposto al controller 1)"
+  },
+  "zoom": {
+   "type": "number",
+   "default": 1.35,
+   "min": 1,
+   "max": 3,
+   "step": 0.05,
+   "label": "Controller 3: scala finale (avvicinamento)"
+  },
+  "inizioZoom": {
+   "type": "number",
+   "default": 0.3,
+   "min": 0,
+   "max": 0.9,
+   "step": 0.05,
+   "label": "Dove parte l'avvicinamento (0-1 della durata)"
+  },
+  "puntatoreXa": {
+   "type": "number",
+   "default": -250,
+   "step": 1,
+   "unit": "px",
+   "label": "Puntatore: partenza X (px dal centro)"
+  },
+  "puntatoreYa": {
+   "type": "number",
+   "default": 450,
+   "step": 1,
+   "unit": "px",
+   "label": "Puntatore: partenza Y (px dal centro)"
+  },
+  "puntatoreXb": {
+   "type": "number",
+   "default": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Puntatore: arrivo X (px dal centro)"
+  },
+  "puntatoreYb": {
+   "type": "number",
+   "default": -400,
+   "step": 1,
+   "unit": "px",
+   "label": "Puntatore: arrivo Y (px dal centro)"
+  },
+  "colorePuntatore": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore del puntatore"
+  },
+  "coloreCard": {
+   "type": "color",
+   "default": "#2a2523",
+   "label": "Colore dei riquadri della scena"
+  },
+  "coloreBersaglio": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del riquadro bersaglio (dove arriva il puntatore)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "controller1",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "controller2",
+   "type": "group",
+   "parent": "controller1"
+  },
+  {
+   "id": "controller3",
+   "type": "group",
+   "parent": "controller2"
+  },
+  {
+   "id": "cardA",
+   "type": "shape",
+   "parent": "controller3",
+   "style": {
+    "position": "absolute",
+    "left": "90px",
+    "top": "230px",
+    "width": "420px",
+    "height": "300px",
+    "borderRadius": "36px",
+    "background": {
+     "param": "coloreCard"
+    }
+   }
+  },
+  {
+   "id": "cardB",
+   "type": "shape",
+   "parent": "controller3",
+   "style": {
+    "position": "absolute",
+    "left": "590px",
+    "top": "620px",
+    "width": "400px",
+    "height": "280px",
+    "borderRadius": "36px",
+    "background": {
+     "param": "coloreCard"
+    }
+   }
+  },
+  {
+   "id": "cardC",
+   "type": "shape",
+   "parent": "controller3",
+   "style": {
+    "position": "absolute",
+    "left": "110px",
+    "top": "1080px",
+    "width": "460px",
+    "height": "320px",
+    "borderRadius": "36px",
+    "background": {
+     "param": "coloreCard"
+    }
+   }
+  },
+  {
+   "id": "bersaglio",
+   "type": "shape",
+   "parent": "controller3",
+   "style": {
+    "position": "absolute",
+    "left": "640px",
+    "top": "1380px",
+    "width": "340px",
+    "height": "240px",
+    "borderRadius": "36px",
+    "background": {
+     "param": "coloreBersaglio"
+    }
+   }
+  },
+  {
+   "id": "puntatore",
+   "type": "shape",
+   "parent": "controller3",
+   "style": {
+    "position": "absolute",
+    "left": "518px",
+    "top": "938px",
+    "width": "44px",
+    "height": "44px",
+    "borderRadius": "50%",
+    "background": {
+     "param": "colorePuntatore"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "controller1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.6,
+     "value": [
+      {
+       "param": "camX1"
+      },
+      {
+       "param": "camY1"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "camX1"
+      },
+      {
+       "param": "camY1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "controller2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "inizioCoda"
+     },
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "camX2"
+      },
+      {
+       "param": "camY2"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "controller3",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "inizioZoom"
+     },
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "zoom"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "puntatore",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "puntatoreXa"
+      },
+      {
+       "param": "puntatoreYa"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "puntatoreXb"
+      },
+      {
+       "param": "puntatoreYb"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Inquadratura ferma sulla scena, puntatore in basso a sinistra.",
+  "final": "Scena spostata e ingrandita: il puntatore, arrivato in alto a destra, resta vicino al centro dell'inquadratura."
+ },
+ "constraints": [
+  "Versione 2D: i controller sono gruppi annidati con translate e scale. La camera 3D (35 mm, Position nello spazio) non è modellata: gli spostamenti in profondità diventano una scala.",
+  "I keyframe sovrapposti dei controller (controller 2 parte a inizioCoda mentre il controller 1 finisce a 0,6) danno la continuità del movimento; il picco centrale (mid-graph) è approssimato con power2.inOut.",
+  "Valori stimati (il tutorial non cita numeri): spostamenti, zoom 1,35, partenze dei controller, percorso del puntatore.",
+  "Per cambiare scena, sostituire o aggiungere elementi dentro «controller3»: tutto ciò che sta dentro segue la camera."
+ ],
+ "requires": [
+  "easing-curves",
+  "null-controller-globale"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "controller1",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "controller3",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "controller1",
+    "property": "translate",
+    "equals": [
+     -170,
+     300
+    ],
+    "when": {
+     "camX1": -170,
+     "camY1": 300
+    }
+   },
+   {
+    "frame": "end",
+    "element": "controller2",
+    "property": "translate",
+    "equals": [
+     -100,
+     210
+    ],
+    "when": {
+     "camX2": -100,
+     "camY2": 210
+    }
+   },
+   {
+    "frame": "end",
+    "element": "controller3",
+    "property": "scale",
+    "equals": 1.35,
+    "when": {
+     "zoom": 1.35
+    }
+   },
+   {
+    "frame": "end",
+    "element": "puntatore",
+    "property": "translate",
+    "equals": [
+     200,
+     -400
+    ],
+    "when": {
+     "puntatoreXb": 200,
+     "puntatoreYb": -400
+    }
+   }
+  ]
+ }
+}

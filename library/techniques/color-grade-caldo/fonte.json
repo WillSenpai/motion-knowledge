@@ -1,0 +1,65 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «color-grade-caldo»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "color-grade-caldo",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "GlARDZv3ZAI",
+   "titolo": "Crispy Editing Style You Need. (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=GlARDZv3ZAI&t=388s",
+   "minuti": [
+    "6:28",
+    "6:53"
+   ]
+  },
+  {
+   "id": "PbBBClzQDUE",
+   "titolo": "How to actually edit in Documentary Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PbBBClzQDUE&t=718s",
+   "minuti": [
+    "11:58",
+    "12:41"
+   ]
+  },
+  {
+   "id": "hkuX84lHDa8",
+   "titolo": "I recreated Vox Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hkuX84lHDa8&t=1337s",
+   "minuti": [
+    "22:17",
+    "23:20"
+   ]
+  }
+ ],
+ "principio": "Lumetri con temperatura calda (circa 60), saturazione ridotta e ombre virate verso blu, rosso o giallo danno un tono vintage o gloomy; la vignetta scurisce i bordi.",
+ "passi_ae": [
+  "Livello di regolazione con Lumetri Color",
+  "Temperatura piu calda",
+  "Color wheels: aggiungere un po' di blu alle ombre",
+  "Creare un adjustment layer chiamato color e applicare Lumetri Color.",
+  "In Basic Correction, impostare Temperature a 60 e Saturation a 60.",
+  "In Curves, alzare le alte luci.",
+  "In Color Wheels, spostare le ombre verso il blu per contrastare il caldo.",
+  "Livello di regolazione con CC Vignette, Amount a 235",
+  "Livello di regolazione con Lumetri Color: Basic Correction, saturazione 120, temperatura 10",
+  "Ruote colore: spostare le ombre verso rosso e giallo"
+ ],
+ "keywords": [
+  "color",
+  "grade",
+  "caldo",
+  "con",
+  "ombre",
+  "fredde"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

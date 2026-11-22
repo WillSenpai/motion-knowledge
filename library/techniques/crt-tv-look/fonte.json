@@ -1,0 +1,62 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «crt-tv-look»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "crt-tv-look",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "63GQXtRq3f4",
+   "titolo": "My Secret Editing Sauce | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=63GQXtRq3f4&t=369s",
+   "minuti": [
+    "6:09",
+    "7:12"
+   ]
+  },
+  {
+   "id": "Oc9OO2oStQQ",
+   "titolo": "This Editing Niche is Underrated | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Oc9OO2oStQQ&t=857s",
+   "minuti": [
+    "14:17",
+    "16:27"
+   ]
+  },
+  {
+   "id": "vYrYocFsONw",
+   "titolo": "Every Editor Should Know This | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=vYrYocFsONw&t=1727s",
+   "minuti": [
+    "28:47",
+    "31:14"
+   ]
+  }
+ ],
+ "principio": "Griglia sottile in Soft Light, vignetta, CC Lens convesso, aberrazione cromatica e ombre blu ricreano lo schermo bombato di una vecchia TV; uno zoom elimina i bordi neri.",
+ "passi_ae": [
+  "Adjustment layer con VR Chromatic Aberrations: aberration red 2, blue 0",
+  "CC Lens: size 165, poi convergence -80 per renderla convessa",
+  "Transform con scala aumentata per nascondere i bordi neri",
+  "Adjustment layer 'grid' con effetto Grid: Corner Point su Width Slider, width 6, border 3, colore nero, Feather width 2 e height 2, modalità Soft Light, opacità 50%",
+  "Adjustment layer 'chroma plus zoom' con VR Chromatic Aberrations: Horizontal Field of View 210, Aberration Red 1, Aberration Green -2, Aberration Blue 0, distanza impostata a 0",
+  "Transform sullo stesso layer: scala aumentata per eliminare i bordi deformati",
+  "CC Vignette: Amount 170, Angle of View 55, Pin Highlights 20",
+  "Solido nero Vignette on Blinds: Transition Completion 47%, Direction 90, Width 4, Feather 0.1, modalità Soft Light, opacità 50%",
+  "CC Lens: Size 163, Convergence -54; Transform scala 115 per coprire i bordi neri",
+  "Lumetri Color: saturazione ridotta, S-curve, ombre e mezzitoni verso il blu"
+ ],
+ "keywords": [
+  "look",
+  "crt",
+  "schermo"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

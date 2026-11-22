@@ -1,0 +1,377 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-107",
+ "slug": "color-grade-caldo",
+ "name": "Color grade caldo con ombre fredde",
+ "category": "effetto",
+ "description": "Approssimazione di un adjustment layer Lumetri: temperatura calda (tinta arancio a fusione overlay), saturazione regolata, ombre virate verso un colore a scelta (blu, rosso o giallo) con tinta «lighten» e vignetta CC Vignette che scurisce i bordi. Tono vintage o gloomy; tutto entra in dissolvenza.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "WARM",
+   "label": "Testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "linear"
+   ],
+   "label": "Easing dell'ingresso del grade"
+  },
+  "temperatura": {
+   "type": "number",
+   "default": 10,
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "label": "Temperatura (Lumetri, 0-50: ×0,02 = opacità della tinta calda)"
+  },
+  "coloreCaldo": {
+   "type": "color",
+   "default": "#ff9a3c",
+   "label": "Colore della tinta calda"
+  },
+  "saturazione": {
+   "type": "number",
+   "default": 120,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "%",
+   "label": "Saturazione (%)"
+  },
+  "coloreOmbre": {
+   "type": "color",
+   "default": "#07162e",
+   "label": "Colore delle ombre (blu, rosso scuro, giallo scuro)"
+  },
+  "forzaOmbre": {
+   "type": "number",
+   "default": 0.8,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Forza delle ombre colorate (0-1)"
+  },
+  "vignetta": {
+   "type": "number",
+   "default": 0.7,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità vignetta (0-1; CC Vignette Amount 235 stimato)"
+  },
+  "inizioVignetta": {
+   "type": "number",
+   "default": 35,
+   "min": 0,
+   "max": 95,
+   "step": 1,
+   "unit": "%",
+   "label": "Inizio vignetta (% centro-angolo)"
+  },
+  "coloreChiaro": {
+   "type": "color",
+   "default": "#d9c9a8",
+   "label": "Scena: colore chiaro"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#40342a",
+   "label": "Scena: colore scuro"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": {
+     "template": "saturate({saturazione}%)"
+    }
+   }
+  },
+  {
+   "id": "scFondo",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "scAlto",
+   "type": "text",
+   "parent": "scena",
+   "text": "TOP EDGE",
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": "90px",
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "position": "absolute",
+    "left": "0px",
+    "top": "140px",
+    "width": "100%"
+   }
+  },
+  {
+   "id": "scTesto",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "scBasso",
+   "type": "text",
+   "parent": "scena",
+   "text": "BOTTOM EDGE",
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": "90px",
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "position": "absolute",
+    "left": "0px",
+    "bottom": "140px",
+    "width": "100%"
+   }
+  },
+  {
+   "id": "tintaCalda",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreCaldo"
+    },
+    "mixBlendMode": "overlay",
+    "opacity": 0
+   }
+  },
+  {
+   "id": "ombreColorate",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreOmbre"
+    },
+    "mixBlendMode": "lighten",
+    "opacity": 0
+   }
+  },
+  {
+   "id": "vignettaBordi",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "radial-gradient(ellipse at 50% 50%, transparent {inizioVignetta}%, #000000 100%)"
+    },
+    "opacity": 0
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "tintaCalda",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "temperatura",
+      "scale": 0.02
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "ombreColorate",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "forzaOmbre"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "vignettaBordi",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "vignetta"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena con la saturazione già applicata, senza tinte né vignetta.",
+  "final": "Tinta calda, ombre colorate e vignetta ai valori scelti."
+ },
+ "constraints": [
+  "Approssimazione con strumenti web di un Lumetri: la temperatura è una tinta arancio a fusione overlay (opacità = temperatura × 0,02, mappa stimata, non gradi Kelvin); le alte luci (Curves) non sono modellate a parte; la saturazione è un filtro CSS statico sulla scena.",
+  "Le ombre virate sono una tinta «lighten» (alza i canali scuri verso il colore scelto: nelle zone scure vira, nelle chiare non agisce). Per rosso o giallo basta cambiare coloreOmbre.",
+  "Valori del tutorial: temperatura 10 e saturazione 120 (variante gloomy), CC Vignette Amount 235; la variante vintage ha temperatura 60 e saturazione 60 (la spec arriva a 50: oltre, la tinta satura). L'intensità di vignetta, i colori e la scena dimostrativa sono stimati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "tintaCalda",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "tintaCalda",
+    "property": "opacity",
+    "equals": 0.2,
+    "when": {
+     "temperatura": 10
+    }
+   },
+   {
+    "frame": "end",
+    "element": "vignettaBordi",
+    "property": "opacity",
+    "equals": 0.7,
+    "when": {
+     "vignetta": 0.7
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

@@ -1,0 +1,352 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-106",
+ "slug": "directional-blur",
+ "name": "Sfocatura direzionale per movimento",
+ "category": "effetto",
+ "description": "Un livello di regolazione con sfocatura direzionale (orizzontale o verticale) e scala 117% lampeggia per circa due fotogrammi sulla scena: crea uno shake o una transizione di sfocatura tra due scene. Filtro SVG feGaussianBlur con deviazione diversa su X e Y.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "BLUR",
+   "label": "Testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 10,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "direzione": {
+   "type": "enum",
+   "options": [
+    "orizzontale",
+    "verticale"
+   ],
+   "default": "orizzontale",
+   "label": "Direzione della sfocatura"
+  },
+  "lunghezza": {
+   "type": "number",
+   "default": 150,
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Lunghezza della sfocatura (Directional Blur: 150-160)"
+  },
+  "scalaPicco": {
+   "type": "number",
+   "default": 1.17,
+   "min": 1,
+   "max": 2,
+   "step": 0.01,
+   "label": "Scala al picco (117% = 1,17)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power3.in",
+   "suggested": [
+    "power3.in",
+    "power2.in",
+    "linear"
+   ],
+   "label": "Easing della ricaduta"
+  },
+  "coloreScena": {
+   "type": "color",
+   "default": "#2d4a8a",
+   "label": "Scena: colore"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "directional-blur"
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": "url(#fx)"
+   }
+  },
+  {
+   "id": "scFondo",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreScena} 0%, #0b0909 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "scAlto",
+   "type": "text",
+   "parent": "scena",
+   "text": "TOP EDGE",
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": "90px",
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "position": "absolute",
+    "left": "0px",
+    "top": "140px",
+    "width": "100%"
+   }
+  },
+  {
+   "id": "scTesto",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "scBasso",
+   "type": "text",
+   "parent": "scena",
+   "text": "BOTTOM EDGE",
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": "90px",
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "position": "absolute",
+    "left": "0px",
+    "bottom": "140px",
+    "width": "100%"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fx",
+   "property": "stdDeviation",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.111111,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "orizzontale": [
+        {
+         "param": "lunghezza",
+         "scale": 0.29
+        },
+        0
+       ],
+       "verticale": [
+        0,
+        {
+         "param": "lunghezza",
+         "scale": 0.29
+        }
+       ]
+      }
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 0.333333,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "orizzontale": [
+        {
+         "param": "lunghezza",
+         "scale": 0.29
+        },
+        0
+       ],
+       "verticale": [
+        0,
+        {
+         "param": "lunghezza",
+         "scale": 0.29
+        }
+       ]
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.111111,
+     "value": {
+      "param": "scalaPicco"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 0.333333,
+     "value": {
+      "param": "scalaPicco"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena nitida, scala 1.",
+  "final": "Scena nitida, scala 1: la sfocatura vive solo nei primi fotogrammi."
+ },
+ "constraints": [
+  "La sfocatura è un filtro SVG (feGaussianBlur con deviazione diversa su X e Y), identico nei due motori; in HyperFrames usa il campionatore. Il picco dura 2 fotogrammi (dal 2° al 4°) e poi ricade.",
+  "APPROSSIMAZIONE: la lunghezza del Directional Blur (150) non coincide con la deviazione gaussiana: si usa sigma ≈ 0,29 × lunghezza (media di un box blur, valore stimato), quindi circa 43 px.",
+  "Il Gaussian Blur Horizontal + Vertical del secondo layer equivale alla scelta della direzione: la spec fa un solo filtro alla volta (per i due insieme, comporre due istanze). Il keyframe di Direction a 90° non è animato: la direzione è un parametro.",
+  "Il motion blur di comp (verificare con motion blur attivo) non è modellato. La scena è una scena dimostrativa stimata."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "stdDeviation",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 1,
+    "element": "scena",
+    "property": "scale",
+    "equals": 1.17,
+    "when": {
+     "scalaPicco": 1.17
+    }
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "stdDeviation",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "scena",
+    "property": "scale",
+    "equals": 1
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

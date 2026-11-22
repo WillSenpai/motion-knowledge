@@ -1,0 +1,44 @@
+[
+ {
+  "slug": "blur-mappa-rumore",
+  "esito": "non-esprimibile",
+  "motivo": "La sfocatura deve apparire solo dove una mappa di rumore (Fractal/Turbulent Noise) è chiara. Le maschere del motore sono solo ellittiche sfumate: non c'è una maschera da texture di rumore né un Compound Blur. Il filtro 'displace' sposta i pixel ma non sfoca per zone; simularlo con più ellissi mobili sarebbe un'altra tecnica con un altro nome.",
+  "casi": [],
+  "stime": []
+ },
+ {
+  "slug": "page-turn-carta",
+  "esito": "non-esprimibile",
+  "motivo": "CC Page Turn piega l'angolo della pagina con retro visibile, raggio di piega e ombra. Il motore non ha deformazioni di pagina né mesh 3D (niente canvas, three.js o WebGL); clip-path rettangolare e rotazione non possono mostrare il retro curvo. Il wiggle della Fold Position da solo non basta a rendere l'effetto onesto.",
+  "casi": [],
+  "stime": []
+ },
+ {
+  "slug": "split-shape-inverted-masks",
+  "esito": "scritta",
+  "motivo": "Due copie complementari ritagliate con clip-path inset (sovrapposizione ~2 px al posto dell'espansione ±2 px), che ruotano e si spostano in versi opposti.",
+  "casi": ["apertura-ampia", "solo-verticale"],
+  "stime": ["spostamento 420/160 px", "rotazione 12°", "easing expo.out al posto del picco nel Graph Editor", "taglio solo orizzontale (la linea a penna diagonale non è modellata)"]
+ },
+ {
+  "slug": "camera-segue-elemento",
+  "esito": "scritta",
+  "motivo": "Catena di tre gruppi annidati (controller) con translate e scale, keyframe sovrapposti, e un puntatore che attraversa la scena. Solo 2D: la camera 3D a 35 mm non è modellata.",
+  "casi": ["zoom-forte", "solo-pan"],
+  "stime": ["spostamenti dei controller", "zoom 1,35", "partenze dei controller 0,4 e 0,3", "percorso del puntatore", "picco centrale approssimato con power2.inOut"]
+ },
+ {
+  "slug": "flash-esposizione-keyframe",
+  "esito": "scritta",
+  "motivo": "Livello di colore sopra il contenuto con opacità a salita rapida, tenuta e ritorno (Toggle Hold approssimato con salita di un fotogramma). Non è un vero Exposure/Curves.",
+  "casi": ["scurisce", "colpo-lungo"],
+  "stime": ["picco 0,85", "salita di 1 fotogramma su 12", "tenuta fino al 25% della durata", "Exposure -2 reso con colore scuro e picco alto"]
+ },
+ {
+  "slug": "sfondo-gradiente-colori",
+  "esito": "scritta",
+  "motivo": "Gradiente lineare CSS a quattro fermate su uno sfondo doppio del quadro con scorrimento lento (bgPos). Non modellati i punti liberi di Gradient Ramp, il blend 200 e l'uso con track matte su barre o stroke.",
+  "casi": ["rosa-viola", "due-colori-fermo"],
+  "stime": ["colori blu chiari di default", "angolo 160°", "fermate a 0/33/66/100%", "scorrimento 100%"]
+ }
+]

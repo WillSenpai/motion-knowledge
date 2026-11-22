@@ -1,0 +1,33 @@
+{
+  "compId": "tumble-banconota-cc-cylinder",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999787
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.9998
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.99948
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.999654
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.999689
+    }
+  ],
+  "creato": "2026-11-22T16:13:06.778Z",
+  "ssimMinimo": 0.99948
+}

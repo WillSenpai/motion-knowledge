@@ -1,0 +1,33 @@
+{
+  "compId": "bevel-rilievo--con-testo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999974
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.99983
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999833
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999833
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999831
+    }
+  ],
+  "creato": "2026-11-22T16:18:09.516Z",
+  "ssimMinimo": 0.99983
+}

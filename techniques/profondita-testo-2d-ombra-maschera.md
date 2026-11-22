@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["profondità","testo","con","ombre","maschere","profondita","ombra","maschera","2d"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-22
 ---
 # Profondità su testo 2D con ombre e maschere
 
@@ -143,7 +143,7 @@ Nessuna ricetta ancora.
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
 | Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9911 |
-| Estetica | fogli guardati | no (solo controlli automatici) |
+| Estetica | fogli guardati | sì (Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori; SSIM sotto soglia per antialiasing e grana) |
 | Video | render | non eseguito (serve approvazione) |
 
 Anteprime: [default](../library/techniques/profondita-testo-2d-ombra-maschera/previews/default/foglio.jpg) · [feather-30](../library/techniques/profondita-testo-2d-ombra-maschera/previews/feather-30/foglio.jpg) · [ombra-forte-scura](../library/techniques/profondita-testo-2d-ombra-maschera/previews/ombra-forte-scura/foglio.jpg)
@@ -154,4 +154,4 @@ Anteprime: [default](../library/techniques/profondita-testo-2d-ombra-maschera/pr
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-22 | Prima versione |

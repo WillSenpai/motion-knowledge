@@ -1,0 +1,33 @@
+{
+  "compId": "organic-expanding-mask-reveal--lento-morbido",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994146
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.993432
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.993224
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.993292
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.993354
+    }
+  ],
+  "creato": "2026-11-22T15:35:41.614Z",
+  "ssimMinimo": 0.993224
+}

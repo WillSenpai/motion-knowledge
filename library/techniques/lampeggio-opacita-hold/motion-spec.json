@@ -1,0 +1,410 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-109",
+ "slug": "lampeggio-opacita-hold",
+ "name": "Lampeggio di opacità a scatti",
+ "category": "effetto",
+ "description": "L'opacità alterna 100% e 0% ogni due fotogrammi con Toggle Hold (nessun grigio intermedio): un cursore che lampeggia e un livello chiaro in modalità Overlay che sfarfalla sfasato di un fotogramma, per una texture che pulsa netta.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "BLINK",
+   "label": "Testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 12,
+   "min": 12,
+   "max": 12,
+   "label": "Durata (fotogrammi: fissa, 6 mezzi cicli di 2 fotogrammi)"
+  },
+  "opacitaOn": {
+   "type": "number",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "%",
+   "label": "Opacità «acceso» (%)"
+  },
+  "opacitaOff": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "%",
+   "label": "Opacità «spento» (%)"
+  },
+  "coloreCursore": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore del cursore"
+  },
+  "coloreFlicker": {
+   "type": "color",
+   "default": "#f6f3ee",
+   "label": "Colore del livello chiaro (quasi bianco)"
+  },
+  "coloreScena": {
+   "type": "color",
+   "default": "#26324d",
+   "label": "Scena: colore"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "scenaFondo",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreScena"
+    },
+    "zIndex": -2
+   }
+  },
+  {
+   "id": "scenaTesto",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "cursore",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "880px",
+    "top": "830px",
+    "width": "28px",
+    "height": "260px",
+    "borderRadius": "6px",
+    "background": {
+     "param": "coloreCursore"
+    }
+   }
+  },
+  {
+   "id": "flicker",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreFlicker"
+    },
+    "mixBlendMode": "overlay",
+    "opacity": 0
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "cursore",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "opacitaOn",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.090909,
+     "value": {
+      "param": "opacitaOn",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.181818,
+     "value": {
+      "param": "opacitaOff",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.272727,
+     "value": {
+      "param": "opacitaOff",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.363636,
+     "value": {
+      "param": "opacitaOn",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.454545,
+     "value": {
+      "param": "opacitaOn",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.545455,
+     "value": {
+      "param": "opacitaOff",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.636364,
+     "value": {
+      "param": "opacitaOff",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.727273,
+     "value": {
+      "param": "opacitaOn",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.818182,
+     "value": {
+      "param": "opacitaOn",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.909091,
+     "value": {
+      "param": "opacitaOff",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaOff",
+      "scale": 0.01
+     }
+    }
+   ]
+  },
+  {
+   "element": "flicker",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "opacitaOff",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.090909,
+     "value": {
+      "param": "opacitaOn",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.181818,
+     "value": {
+      "param": "opacitaOn",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.272727,
+     "value": {
+      "param": "opacitaOff",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.363636,
+     "value": {
+      "param": "opacitaOff",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.454545,
+     "value": {
+      "param": "opacitaOn",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.545455,
+     "value": {
+      "param": "opacitaOn",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.636364,
+     "value": {
+      "param": "opacitaOff",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.727273,
+     "value": {
+      "param": "opacitaOff",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.818182,
+     "value": {
+      "param": "opacitaOn",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.909091,
+     "value": {
+      "param": "opacitaOn",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaOff",
+      "scale": 0.01
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Cursore acceso; livello chiaro spento.",
+  "final": "Cursore spento (ultimo mezzo ciclo), livello chiaro spento."
+ },
+ "constraints": [
+  "Toggle Hold: ogni cambio avviene in un solo fotogramma e tra un cambio e l'altro il valore resta fermo (coppie di keyframe adiacenti, t = fotogramma/11): mai valori intermedi tranne l'istante del salto, interpolato su un fotogramma intero.",
+  "Il loopOut('pingpong') dell'espressione è «srotolato»: la sequenza on/off è scritta fino al 12° fotogramma; non c'è un ciclo infinito. La durata è fissa a 12 fotogrammi.",
+  "Valori del tutorial: opacità 100/0, intervallo 2 fotogrammi, sfasamento 1 fotogramma tra le due tracce, modalità Overlay. Le texture Texture Labs/Paper 361 e il track matte sul WhiteBG non sono modellati: il flicker è un velo chiaro a tutto quadro. Posizione e colori sono stimati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "cursore",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "opacitaOn": 100
+    }
+   },
+   {
+    "frame": 2,
+    "element": "cursore",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "opacitaOff": 0
+    }
+   },
+   {
+    "frame": 0,
+    "element": "flicker",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "opacitaOff": 0
+    }
+   },
+   {
+    "frame": 1,
+    "element": "flicker",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "opacitaOn": 100
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

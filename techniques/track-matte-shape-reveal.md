@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["rivelazione","con","track","matte","forma","shape","reveal"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-22
 ---
 # Rivelazione con track matte a forma
 
@@ -140,7 +140,7 @@ Nessuna ricetta ancora.
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
 | Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9944 |
-| Estetica | fogli guardati | no (solo controlli automatici) |
+| Estetica | fogli guardati | sì (Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori; SSIM sotto soglia per antialiasing e grana) |
 | Video | render | non eseguito (serve approvazione) |
 
 Anteprime: [copri-sinistra](../library/techniques/track-matte-shape-reveal/previews/copri-sinistra/foglio.jpg) · [default](../library/techniques/track-matte-shape-reveal/previews/default/foglio.jpg) · [pillola](../library/techniques/track-matte-shape-reveal/previews/pillola/foglio.jpg)
@@ -151,4 +151,4 @@ Anteprime: [copri-sinistra](../library/techniques/track-matte-shape-reveal/previ
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-22 | Prima versione |

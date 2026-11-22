@@ -1,0 +1,33 @@
+{
+  "compId": "cover-object-swap-transition--banner-90",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.993429
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.993622
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.995791
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.995786
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 0.99361
+    }
+  ],
+  "creato": "2026-11-22T15:41:09.036Z",
+  "ssimMinimo": 0.993429
+}

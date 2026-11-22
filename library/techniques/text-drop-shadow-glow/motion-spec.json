@@ -1,0 +1,723 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-089",
+ "slug": "text-drop-shadow-glow",
+ "name": "Testo con ombra e alone",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Due righe di testo che si staccano dallo sfondo: Drop Shadow esterna intensa (Distance 0, Softness 150, opacità 100%; rossa sulla parola evidenziata), una copia tenue al 20% con alone (Deep Glow) e un Fast Box Blur leggero (0,8). L'ingresso anticipa l'opacità: ciascuna riga passa da trasparente e sfocata a nitida mentre l'ombra cresce; la seconda riga è sfalsata.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "testo1": {
+   "type": "string",
+   "default": "editing",
+   "label": "Prima riga"
+  },
+  "testo2": {
+   "type": "string",
+   "default": "mistakes",
+   "label": "Seconda riga (parola evidenziata)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 40,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "color": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore della prima riga"
+  },
+  "colore2": {
+   "type": "color",
+   "default": "#e5202a",
+   "label": "Colore della parola evidenziata (rosso)"
+  },
+  "coloreOmbra1": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Colore dell'ombra della prima riga"
+  },
+  "coloreOmbra2": {
+   "type": "color",
+   "default": "#e5202a",
+   "label": "Colore dell'ombra della seconda riga (rosso)"
+  },
+  "morbidezza": {
+   "type": "number",
+   "default": 150,
+   "label": "Morbidezza dell'ombra (Softness, px)",
+   "min": 5,
+   "max": 300,
+   "step": 1,
+   "unit": "px"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 0,
+   "label": "Distanza ombra prima riga (px; Distance 0)",
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px"
+  },
+  "distanza2": {
+   "type": "number",
+   "default": 14,
+   "label": "Distanza ombra seconda riga (px; «aumentata»)",
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px"
+  },
+  "opacitaOmbra": {
+   "type": "number",
+   "default": 1,
+   "label": "Opacità dell'ombra (0-1; 100%)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "opacitaCopia": {
+   "type": "number",
+   "default": 0.2,
+   "label": "Opacità della copia tenue (0-1; 20%)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "raggioGlow": {
+   "type": "number",
+   "default": 45,
+   "label": "Raggio del bagliore (px; Deep Glow)",
+   "min": 4,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "intensitaGlow": {
+   "type": "number",
+   "default": 0.8,
+   "label": "Intensità del bagliore (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "coloreGlow": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del bagliore"
+  },
+  "sfocaturaIngresso": {
+   "type": "number",
+   "default": 24,
+   "label": "Sfocatura iniziale (px; Gaussian Blur)",
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px"
+  },
+  "fastBoxBlur": {
+   "type": "number",
+   "default": 0.8,
+   "label": "Sfocatura finale leggera (px; Fast Box Blur 0.8)",
+   "min": 0,
+   "max": 8,
+   "step": 0.1,
+   "unit": "px"
+  },
+  "fineRiga1": {
+   "type": "number",
+   "default": 0.55,
+   "label": "Fine ingresso prima riga (t 0-1)",
+   "min": 0.1,
+   "max": 1,
+   "step": 0.05
+  },
+  "inizioRiga2": {
+   "type": "number",
+   "default": 0.25,
+   "label": "Inizio ingresso seconda riga (t 0-1)",
+   "min": 0,
+   "max": 0.9,
+   "step": 0.05
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing dell'ingresso",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.out"
+   ]
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#6b7a99",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "40px"
+   }
+  },
+  {
+   "id": "riga1",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "display": "grid",
+    "justifyItems": "center",
+    "alignItems": "center"
+   }
+  },
+  {
+   "id": "copia1",
+   "type": "text",
+   "parent": "riga1",
+   "text": {
+    "param": "testo1"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "gridArea": "1 / 1"
+   }
+  },
+  {
+   "id": "testo1",
+   "type": "text",
+   "parent": "riga1",
+   "text": {
+    "param": "testo1"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "gridArea": "1 / 1"
+   }
+  },
+  {
+   "id": "riga2",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "display": "grid",
+    "justifyItems": "center",
+    "alignItems": "center"
+   }
+  },
+  {
+   "id": "copia2",
+   "type": "text",
+   "parent": "riga2",
+   "text": {
+    "param": "testo2"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colore2"
+    },
+    "gridArea": "1 / 1"
+   }
+  },
+  {
+   "id": "testo2",
+   "type": "text",
+   "parent": "riga2",
+   "text": {
+    "param": "testo2"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colore2"
+    },
+    "gridArea": "1 / 1"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "testo1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "fineRiga1"
+     },
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo1",
+   "property": "blur",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "sfocaturaIngresso"
+     }
+    },
+    {
+     "t": {
+      "param": "fineRiga1"
+     },
+     "value": {
+      "param": "fastBoxBlur"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo1",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreOmbra1"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      {
+       "param": "morbidezza",
+       "scale": 0.2
+      },
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "fineRiga1"
+     },
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      },
+      {
+       "param": "morbidezza"
+      },
+      {
+       "param": "opacitaOmbra"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "fineRiga1"
+     },
+     "value": {
+      "param": "opacitaCopia"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia1",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreGlow"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "fineRiga1"
+     },
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggioGlow"
+      },
+      {
+       "param": "intensitaGlow"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "inizioRiga2"
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo2",
+   "property": "blur",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "sfocaturaIngresso"
+     }
+    },
+    {
+     "t": {
+      "param": "inizioRiga2"
+     },
+     "value": {
+      "param": "sfocaturaIngresso"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "fastBoxBlur"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo2",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreOmbra2"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      {
+       "param": "morbidezza",
+       "scale": 0.2
+      },
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "inizioRiga2"
+     },
+     "value": [
+      0,
+      0,
+      {
+       "param": "morbidezza",
+       "scale": 0.2
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "distanza2"
+      },
+      {
+       "param": "morbidezza"
+      },
+      {
+       "param": "opacitaOmbra"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "inizioRiga2"
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaCopia"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia2",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreGlow"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "inizioRiga2"
+     },
+     "value": [
+      0,
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggioGlow"
+      },
+      {
+       "param": "intensitaGlow"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Righe invisibili, sfocate, senza ombra.",
+  "final": "Due righe nitide (sfocatura 0,8) con ombra morbida attorno e alone tenue; la seconda in rosso con ombra rossa."
+ },
+ "constraints": [
+  "Valori dal tutorial: Distance 0, Softness 150, opacità ombra 100 e 20, Fast Box Blur 0,8, Deep Glow exposure 0,25 (intensità 0,8 e 0,7 sul secondo testo). Distanza dell'ombra rossa 14 px, sfocatura iniziale 24 px e raggio del bagliore 45 px sono stime.",
+  "La copia tenue è un secondo testo identico sovrapposto (griglia a una cella) con opacità 0,2 e drop-shadow chiaro: approssima Deep Glow, che è un plugin a pagamento. Il bagliore non ha Exposure: solo raggio e intensità.",
+  "Il drop-shadow CSS ha una sola ombra per elemento: l'ombra «intensa» è sul testo, il bagliore sulla copia.",
+  "Il valore 3 della cornice bianca (scala 105), il font Gabriola dell'ultima riga e l'Exposure animata non sono modellati.",
+  "Sfondo medio (#6b7a99) di proposito: un'ombra nera su fondo scuro non si vedrebbe.",
+  "Sulla seconda riga la distanza dell'ombra è «aumentata» (non quantificata nel parlato)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testo1",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "testo1",
+    "property": "blur",
+    "equals": 24,
+    "when": {
+     "sfocaturaIngresso": 24
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo1",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "testo1",
+    "property": "blur",
+    "equals": 0.8,
+    "when": {
+     "fastBoxBlur": 0.8
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo1",
+    "property": "shadow",
+    "equals": [
+     0,
+     0,
+     150,
+     1
+    ],
+    "when": {
+     "morbidezza": 150,
+     "distanza": 0,
+     "opacitaOmbra": 1
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo2",
+    "property": "shadow",
+    "equals": [
+     0,
+     14,
+     150,
+     1
+    ],
+    "when": {
+     "morbidezza": 150,
+     "distanza2": 14,
+     "opacitaOmbra": 1
+    }
+   },
+   {
+    "frame": 0,
+    "element": "testo2",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "copia2",
+    "property": "opacity",
+    "equals": 0.2,
+    "when": {
+     "opacitaCopia": 0.2
+    }
+   }
+  ]
+ }
+}

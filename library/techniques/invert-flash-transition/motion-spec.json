@@ -1,0 +1,636 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-095",
+ "slug": "invert-flash-transition",
+ "name": "Invert Flash Transition",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Transizione con un flash negativo di uno-due fotogrammi nel punto di cambio scena: il livello Invert (riquadro bianco in fusione difference) si accende sul fotogramma 7-8 insieme a un blur orizzontale e a un piccolo zoom sul secondo fotogramma; in alternativa il negativo è rivelato da un rettangolo che attraversa lo schermo. Variante di flash-invert-colori con blur, zoom e cambio di scena.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SCENA A",
+   "label": "Testo scena A"
+  },
+  "textB": {
+   "type": "string",
+   "default": "SCENA B",
+   "label": "Testo scena B"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 18,
+   "label": "Durata (fotogrammi)",
+   "min": 12,
+   "max": 600
+  },
+  "mescola": {
+   "type": "number",
+   "default": 1,
+   "label": "Blend with Original dell'Invert (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "flash": {
+   "type": "boolean",
+   "default": true,
+   "label": "Flash a tutto schermo (Invert su un adjustment layer di 2 fotogrammi)"
+  },
+  "wipe": {
+   "type": "boolean",
+   "default": false,
+   "label": "Negativo rivelato da un rettangolo che attraversa lo schermo"
+  },
+  "conBlur": {
+   "type": "boolean",
+   "default": true,
+   "label": "Blur orizzontale sul primo fotogramma"
+  },
+  "sfocaturaX": {
+   "type": "number",
+   "default": 60,
+   "label": "Sfocatura orizzontale (px)",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "conZoom": {
+   "type": "boolean",
+   "default": true,
+   "label": "Zoom sul secondo fotogramma"
+  },
+  "zoom": {
+   "type": "number",
+   "default": 1.12,
+   "label": "Scala dello zoom",
+   "min": 1,
+   "max": 2,
+   "step": 0.01
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#101826",
+   "label": "Sfondo scena A"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#d8452b",
+   "label": "Sfondo scena B"
+  },
+  "easingWipe": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "expo.inOut"
+   ]
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 130,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fxBlur",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "directional-blur"
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": "url(#fxBlur)"
+   }
+  },
+  {
+   "id": "sfondoA",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreA"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "sfondoB",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreB"
+    },
+    "zIndex": -1,
+    "opacity": 0
+   }
+  },
+  {
+   "id": "testoA",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "testoB",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "textB"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "opacity": 0
+   }
+  },
+  {
+   "id": "inversione",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": "#ffffff",
+    "mixBlendMode": "difference",
+    "opacity": 0
+   }
+  },
+  {
+   "id": "inversioneWipe",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": "#ffffff",
+    "mixBlendMode": "difference",
+    "clipPath": "inset(0% 0% 0% 100%)"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "inversione",
+   "enabledBy": "flash",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.352941,
+     "value": 0
+    },
+    {
+     "t": 0.411765,
+     "value": {
+      "param": "mescola"
+     }
+    },
+    {
+     "t": 0.470588,
+     "value": {
+      "param": "mescola"
+     }
+    },
+    {
+     "t": 0.529412,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "inversioneWipe",
+   "enabledBy": "wipe",
+   "property": "clip",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      0,
+      100
+     ]
+    },
+    {
+     "t": 0.294118,
+     "value": [
+      0,
+      0,
+      0,
+      100
+     ]
+    },
+    {
+     "t": 0.470588,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easingWipe"
+     }
+    },
+    {
+     "t": 0.647059,
+     "value": [
+      0,
+      100,
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easingWipe"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      100,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "fxBlur",
+   "enabledBy": "conBlur",
+   "property": "stdDeviation",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.352941,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.411765,
+     "value": [
+      {
+       "param": "sfocaturaX"
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.470588,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "scena",
+   "enabledBy": "conZoom",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.411765,
+     "value": 1
+    },
+    {
+     "t": 0.470588,
+     "value": {
+      "param": "zoom"
+     }
+    },
+    {
+     "t": 0.529412,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "sfondoB",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.411765,
+     "value": 0
+    },
+    {
+     "t": 0.470588,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "testoA",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.411765,
+     "value": 1
+    },
+    {
+     "t": 0.470588,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "testoB",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.411765,
+     "value": 0
+    },
+    {
+     "t": 0.470588,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena A, nessun negativo.",
+  "final": "Scena B, nessun negativo: il flash dura solo i fotogrammi 7-8 (con la scena che cambia sul fotogramma 8)."
+ },
+ "constraints": [
+  "Default da Bart: adjustment layer di UN fotogramma con Invert (Tint e Curves opzionali, non modellati), posto un fotogramma prima del cambio scena; un secondo livello di un fotogramma porta lo zoom. Qui i fotogrammi sono fissi per durata 18: flash sui fotogrammi 7 e 8, cambio di scena sul 8. Cambiando la durata i fotogrammi si spostano (t = f / (durata - 1)); durata minima 12.",
+  "L'inversione è un riquadro bianco in fusione difference: equivale a Invert. In modalità wipe il riquadro è ritagliato da un rettangolo (clip) che entra da destra, copre lo schermo ed esce a sinistra: non una maschera a forma libera. wipe e flash sono indipendenti: per solo wipe disattiva flash.",
+  "Il blur è un filtro direzionale (stdDeviation x) sulla scena; il valore di Bart (Gaussian Blur 350, Horizontal) non è convertibile in px: 60 px è stimato. Twirl (Angle alzato) e Turbulent Displace duplicato e invertito non sono modellati; resta lo zoom. Il motion blur dei livelli non è modellato.",
+  "sfondoA e sfondoB hanno zIndex -1 nella scena (B dopo A, quindi sopra quando visibile)."
+ ],
+ "requires": [
+  "easing-curves",
+  "flash-invert-colori"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "inversione",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "flash": true
+    }
+   },
+   {
+    "frame": 7,
+    "element": "inversione",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "mescola": 1,
+     "flash": true
+    }
+   },
+   {
+    "frame": 9,
+    "element": "inversione",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "flash": true
+    }
+   },
+   {
+    "frame": "end",
+    "element": "inversione",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "flash": true
+    }
+   },
+   {
+    "frame": 7,
+    "element": "fxBlur",
+    "property": "stdDeviation",
+    "equals": [
+     60,
+     0
+    ],
+    "when": {
+     "sfocaturaX": 60,
+     "conBlur": true
+    }
+   },
+   {
+    "frame": 8,
+    "element": "scena",
+    "property": "scale",
+    "equals": 1.12,
+    "when": {
+     "zoom": 1.12,
+     "conZoom": true
+    }
+   },
+   {
+    "frame": 0,
+    "element": "testoA",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 7,
+    "element": "testoA",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 8,
+    "element": "testoA",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "testoB",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 5,
+    "element": "inversioneWipe",
+    "property": "clip",
+    "equals": [
+     0,
+     0,
+     0,
+     100
+    ],
+    "when": {
+     "wipe": true
+    }
+   },
+   {
+    "frame": 8,
+    "element": "inversioneWipe",
+    "property": "clip",
+    "equals": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "when": {
+     "wipe": true
+    }
+   },
+   {
+    "frame": "end",
+    "element": "inversioneWipe",
+    "property": "clip",
+    "equals": [
+     0,
+     100,
+     0,
+     0
+    ],
+    "when": {
+     "wipe": true
+    }
+   }
+  ]
+ }
+}

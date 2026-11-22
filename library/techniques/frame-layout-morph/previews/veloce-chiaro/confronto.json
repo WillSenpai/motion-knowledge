@@ -1,0 +1,33 @@
+{
+  "compId": "frame-layout-morph--veloce-chiaro",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998791
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.99243
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.9956
+    },
+    {
+      "frame": 10,
+      "secondi": 0.3333,
+      "ssim": 0.995868
+    },
+    {
+      "frame": 19,
+      "secondi": 0.6333,
+      "ssim": 0.999052
+    }
+  ],
+  "creato": "2026-11-22T15:28:10.862Z",
+  "ssimMinimo": 0.99243
+}

@@ -1,0 +1,72 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «camera-segue-elemento»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "camera-segue-elemento",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "4BqeKvrP-N8",
+   "titolo": "Boost Your Edits with This Must-Have Effect (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=4BqeKvrP-N8&t=360s",
+   "minuti": [
+    "6:00",
+    "6:21"
+   ]
+  },
+  {
+   "id": "PInsfrmov2s",
+   "titolo": "Steal that Interactive UI Animation! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PInsfrmov2s&t=1027s",
+   "minuti": [
+    "17:07",
+    "19:51"
+   ]
+  },
+  {
+   "id": "Y_ySbQJ-kEE",
+   "titolo": "How to Edit Premium UI Animations (Starbucks Edition)  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Y_ySbQJ-kEE&t=931s",
+   "minuti": [
+    "15:31",
+    "17:42"
+   ]
+  },
+  {
+   "id": "gD-ypLsKls4",
+   "titolo": "How to actually make UI Editing Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gD-ypLsKls4&t=1632s",
+   "minuti": [
+    "27:12",
+    "28:35"
+   ]
+  }
+ ],
+ "principio": "Un controller principale con controller secondari parentati in catena sposta la scena in 2D o in 3D in sincronia con il puntatore del mouse o con un oggetto (onda, cursore), così l'inquadratura sembra inseguirlo. Le sovrapposizioni dei keyframe mantengono il movimento continuo.",
+ "passi_ae": [
+  "Muovere la camera in modo che segua l'onda verso il basso (indicato come tocco extra, non mostrato)",
+  "Creare una camera con preset 35 mm e posizionarla in basso.",
+  "Creare un null cam control e parentarvi la camera.",
+  "Attivare il 3D su tutti i livelli e creare keyframe di Position sul null.",
+  "Duplicare il null con Ctrl+D, premere U, cancellare l'ultimo keyframe, parentare il null 1 al 2 e ripetere per 2 al 3, 3 al 4 e 4 al 5.",
+  "Applicare il picco al centro (mid-graph) a ogni movimento e sincronizzarne il tempo con il puntatore.",
+  "Null all controller 1; pick whip di tutti i layer tranne lo sfondo e il puntatore",
+  "Keyframe di posizione del controller, mid graph; Ctrl+D, eliminare l'ultimo keyframe, parentare a controller 2",
+  "Controller 3 con scala per avvicinarsi alla tazza; controller 4 per la coda del movimento, senza scala",
+  "Sovrapporre i keyframe tra i controller per continuita"
+ ],
+ "keywords": [
+  "camera",
+  "che",
+  "segue",
+  "elemento",
+  "puntatore"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

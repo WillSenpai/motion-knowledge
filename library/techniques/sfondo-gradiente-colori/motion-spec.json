@@ -1,0 +1,215 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-086",
+ "slug": "sfondo-gradiente-colori",
+ "name": "Gradiente a due o più colori",
+ "category": "grafico",
+ "version": "1.0.0",
+ "description": "Sfondo con gradiente lineare a quattro colori (Gradient Ramp / Four Color Gradient di After Effects) tra toni chiari dello stesso colore: accoppiare chiari con chiari dà sfumature pulite, mescolare chiari e scuri le sporca. Il gradiente è più grande del quadro e scorre piano, così i colori respirano. Per un gradiente a due colori basta ripetere gli stessi colori.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SKY",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 90,
+   "min": 4,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "colore1": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore 1"
+  },
+  "colore2": {
+   "type": "color",
+   "default": "#dbeeff",
+   "label": "Colore 2"
+  },
+  "colore3": {
+   "type": "color",
+   "default": "#a9d4ff",
+   "label": "Colore 3"
+  },
+  "colore4": {
+   "type": "color",
+   "default": "#7fb8ff",
+   "label": "Colore 4"
+  },
+  "angolo": {
+   "type": "number",
+   "default": 160,
+   "min": 0,
+   "max": 360,
+   "step": 1,
+   "unit": "deg",
+   "label": "Angolo del gradiente (gradi)"
+  },
+  "scorrimento": {
+   "type": "number",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "label": "Quanto scorre il gradiente (0 = fermo, 100 = tutta la corsa disponibile, in % di sfondo)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "linear"
+   ],
+   "label": "Easing dello scorrimento"
+  },
+  "color": {
+   "type": "color",
+   "default": "#0b2e52",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 260,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "colore2"
+    }
+   }
+  },
+  {
+   "id": "gradiente",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1920px",
+    "zIndex": -1,
+    "backgroundSize": "200% 200%",
+    "backgroundImage": {
+     "template": "linear-gradient({angolo|deg}, {colore1} 0%, {colore2} 33%, {colore3} 66%, {colore4} 100%)"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "gradiente",
+   "property": "bgPos",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "scorrimento"
+      },
+      {
+       "param": "scorrimento"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Gradiente a quattro colori con il primo colore in alto a sinistra.",
+  "final": "Stesso gradiente scorso verso l'angolo opposto; i colori restano gli stessi."
+ },
+ "constraints": [
+  "Gradiente lineare CSS a quattro fermate fisse (0, 33, 66, 100%) su uno sfondo grande il doppio del quadro; non sono modellati Gradient Ramp con punti liberi né il valore di blend 200.",
+  "Il valore di blend 200 del tutorial (transizione più pulita) non ha un equivalente: si ottiene scegliendo toni vicini.",
+  "L'applicazione del gradiente a barre o a uno stroke con un track matte non è modellata qui: usare il gradiente come sfondo dietro una forma (vedere contenuto-track-matte-frame).",
+  "Valori stimati: blu chiari di default (il tutorial non cita i colori esatti), angolo 160°, scorrimento 100%.",
+  "Lo sfondo del gradiente ha zIndex -1 per restare dietro al testo."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "gradiente",
+    "property": "bgPos",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "gradiente",
+    "property": "bgPos",
+    "equals": [
+     100,
+     100
+    ],
+    "when": {
+     "scorrimento": 100
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "sfondo-gradiente-radiale--vignetta",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998715
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.993719
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.993571
+    },
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 0.993638
+    },
+    {
+      "frame": 39,
+      "secondi": 1.3,
+      "ssim": 0.993591
+    }
+  ],
+  "creato": "2026-11-22T16:34:03.184Z",
+  "ssimMinimo": 0.993571
+}

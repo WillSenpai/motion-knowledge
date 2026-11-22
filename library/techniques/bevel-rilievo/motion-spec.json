@@ -1,0 +1,334 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-104",
+ "slug": "bevel-rilievo",
+ "name": "Rilievo bevel, emboss e plastica",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Bevel and Emboss (intensità circa 30%), Bevel Alpha o CC Plastic danno un rilievo realistico a cerchi e barre: luce sul bordo in alto a sinistra, ombra in basso a destra. In web si imita con due ombre interne, chiara e scura, su un livello sopra l'oggetto la cui opacità sale al valore di intensità.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": " ",
+   "label": "Testo sulla barra (spazio = nessuno)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.out",
+   "label": "Easing",
+   "suggested": [
+    "power2.out",
+    "expo.out",
+    "sine.inOut"
+   ]
+  },
+  "intensita": {
+   "type": "number",
+   "default": 30,
+   "label": "Intensità del rilievo (%)",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "%"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 16,
+   "label": "Spessore del bordo in rilievo (px)",
+   "min": 1,
+   "max": 80,
+   "step": 1,
+   "unit": "px"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 14,
+   "label": "Morbidezza (px)",
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px"
+  },
+  "coloreLuce": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore della luce"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Colore dell'ombra"
+  },
+  "coloreBase": {
+   "type": "color",
+   "default": "#3d6fd1",
+   "label": "Colore degli oggetti"
+  },
+  "diametro": {
+   "type": "number",
+   "default": 420,
+   "label": "Diametro del cerchio (px)",
+   "min": 100,
+   "max": 900,
+   "step": 1,
+   "unit": "px"
+  },
+  "larghezzaBarra": {
+   "type": "number",
+   "default": 780,
+   "label": "Larghezza della barra (px)",
+   "min": 100,
+   "max": 1040,
+   "step": 1,
+   "unit": "px"
+  },
+  "altezzaBarra": {
+   "type": "number",
+   "default": 150,
+   "label": "Altezza della barra (px)",
+   "min": 40,
+   "max": 400,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 90,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 500,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#1a2236",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "gruppo",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "100px"
+   }
+  },
+  {
+   "id": "cerchio",
+   "type": "shape",
+   "parent": "gruppo",
+   "style": {
+    "width": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "height": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "borderRadius": "50%",
+    "background": {
+     "param": "coloreBase"
+    }
+   }
+  },
+  {
+   "id": "rilievoCerchio",
+   "type": "shape",
+   "parent": "cerchio",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": 1,
+    "borderRadius": "50%",
+    "boxShadow": {
+     "template": "inset {spessore|px} {spessore|px} {sfocatura|px} {coloreLuce}, inset -{spessore|px} -{spessore|px} {sfocatura|px} {coloreScuro}"
+    }
+   }
+  },
+  {
+   "id": "barra",
+   "type": "shape",
+   "parent": "gruppo",
+   "style": {
+    "width": {
+     "param": "larghezzaBarra",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaBarra",
+     "unit": "px"
+    },
+    "borderRadius": "24px",
+    "background": {
+     "param": "coloreBase"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "rilievoBarra",
+   "type": "shape",
+   "parent": "barra",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": 1,
+    "borderRadius": "24px",
+    "boxShadow": {
+     "template": "inset {spessore|px} {spessore|px} {sfocatura|px} {coloreLuce}, inset -{spessore|px} -{spessore|px} {sfocatura|px} {coloreScuro}"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "barra",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "zIndex": 2
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "rilievoCerchio",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita",
+      "scale": 0.01
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "rilievoBarra",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita",
+      "scale": 0.01
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Cerchio e barra piatti.",
+  "final": "Cerchio e barra con il bordo in rilievo (luce in alto a sinistra, ombra in basso a destra)."
+ },
+ "constraints": [
+  "Bevel and Emboss = due box-shadow inset (luce e ombra) su un livello trasparente con gli stessi angoli, opacità animata fino all'intensità (30% dalla fonte). Niente illuminazione reale: la direzione della luce è fissa, in alto a sinistra.",
+  "Non modellati: CC Plastic su un'immagine, Bevel Alpha con Edge Thickness e Deep Glow con track matte (le altre voci dei passi). Spessore 16 px, morbidezza 14 px, dimensioni e colori sono stimati; la fonte cita solo l'intensità 30%.",
+  "Il rilievo ha zIndex 1 sopra la forma di base (la sua ombra inset sta nel riquadro dell'oggetto); il testo opzionale della barra ha zIndex 2."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "rilievoCerchio",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "rilievoCerchio",
+    "property": "opacity",
+    "equals": 0.3,
+    "when": {
+     "intensita": 30
+    }
+   },
+   {
+    "frame": "end",
+    "element": "rilievoBarra",
+    "property": "opacity",
+    "equals": 0.3,
+    "when": {
+     "intensita": 30
+    }
+   }
+  ]
+ }
+}

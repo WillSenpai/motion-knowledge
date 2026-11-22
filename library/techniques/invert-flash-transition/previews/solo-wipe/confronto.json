@@ -1,0 +1,33 @@
+{
+  "compId": "invert-flash-transition--solo-wipe",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 1
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 1
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999998
+    },
+    {
+      "frame": 17,
+      "secondi": 0.5667,
+      "ssim": 0.999998
+    }
+  ],
+  "creato": "2026-11-22T15:31:09.894Z",
+  "ssimMinimo": 0.999998
+}

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["light","leak","film","burn","screen","overlay"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-22
 ---
 # Light leak / film burn in Screen
 
@@ -138,7 +138,7 @@ Nessuna ricetta ancora.
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
 | Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9899 |
-| Estetica | fogli guardati | no (solo controlli automatici) |
+| Estetica | fogli guardati | sì (Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori; SSIM sotto soglia per antialiasing e grana) |
 | Video | render | non eseguito (serve approvazione) |
 
 Anteprime: [default](../library/techniques/light-leak-screen-overlay/previews/default/foglio.jpg) · [film-burn-lungo-add](../library/techniques/light-leak-screen-overlay/previews/film-burn-lungo-add/foglio.jpg) · [flash-corto](../library/techniques/light-leak-screen-overlay/previews/flash-corto/foglio.jpg)
@@ -149,4 +149,4 @@ Anteprime: [default](../library/techniques/light-leak-screen-overlay/previews/de
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-22 | Prima versione |

@@ -1,0 +1,76 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «split-shape-inverted-masks»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "split-shape-inverted-masks",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "4BqeKvrP-N8",
+   "titolo": "Boost Your Edits with This Must-Have Effect (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=4BqeKvrP-N8&t=22s",
+   "minuti": [
+    "0:22",
+    "1:34"
+   ]
+  },
+  {
+   "id": "MfyRctzGEy4",
+   "titolo": "Create 3D Negative Hook for Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=MfyRctzGEy4&t=273s",
+   "minuti": [
+    "4:33",
+    "5:16"
+   ]
+  },
+  {
+   "id": "N4Gvpjj850o",
+   "titolo": "I wanted to share it with you for a while (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=N4Gvpjj850o&t=119s",
+   "minuti": [
+    "1:59",
+    "2:41"
+   ]
+  },
+  {
+   "id": "hrMDzK2v2bA",
+   "titolo": "This animation is not for beginners (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hrMDzK2v2bA&t=68s",
+   "minuti": [
+    "1:08",
+    "1:55"
+   ]
+  }
+ ],
+ "principio": "Una maschera e la copia invertita (espansione di pochi pixel) dividono logo, testo o notifica in due metà che ruotano e si allontanano in direzioni opposte, con curva a picco al centro.",
+ "passi_ae": [
+  "Precomp del logo",
+  "Tasto Y per spostare il punto di ancoraggio",
+  "Penna per creare un taglio attraverso il logo",
+  "Ctrl+D per duplicare il layer",
+  "Doppio clic su M, poi Inverted",
+  "Mask expansion di 2 e -2 px per correggere la linea",
+  "Selezionare entrambi i layer, tasto R, keyframe di rotazione",
+  "F9 per easy ease, poi Graph Editor con picco a sinistra",
+  "Penna per una maschera sulla parte sinistra, Ctrl+T per spostarla",
+  "Duplicare il livello, invertire la maschera e ridurre la mask expansion per chiudere la linea"
+ ],
+ "keywords": [
+  "forma",
+  "spezzata",
+  "con",
+  "maschere",
+  "invertite",
+  "split",
+  "shape",
+  "inverted",
+  "masks"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

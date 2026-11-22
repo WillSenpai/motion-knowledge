@@ -1,0 +1,152 @@
+[
+ {
+  "slug": "vignette-linee-tv",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "vignette-linee-tv",
+    "ssimMinimo": 0.9942,
+    "foglio": "library/techniques/vignette-linee-tv/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "vignette-linee-tv--linee-fitte-overlay",
+    "ssimMinimo": 0.9939,
+    "foglio": "library/techniques/vignette-linee-tv/previews/linee-fitte-overlay/foglio.jpg"
+   },
+   {
+    "caso": "vignette-linee-tv--vignetta-forte",
+    "ssimMinimo": 0.9932,
+    "foglio": "library/techniques/vignette-linee-tv/previews/vignetta-forte/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "vignette-linee-tv",
+   "vignette-linee-tv--linee-fitte-overlay",
+   "vignette-linee-tv--vignetta-forte"
+  ]
+ },
+ {
+  "slug": "griglia-sfondo",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "griglia-sfondo",
+    "ssimMinimo": 0.9982,
+    "foglio": "library/techniques/griglia-sfondo/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "griglia-sfondo--overlay-largo",
+    "ssimMinimo": 0.9982,
+    "foglio": "library/techniques/griglia-sfondo/previews/overlay-largo/foglio.jpg"
+   },
+   {
+    "caso": "griglia-sfondo--rough-edges",
+    "ssimMinimo": 0.9916,
+    "foglio": "library/techniques/griglia-sfondo/previews/rough-edges/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "griglia-sfondo--rough-edges"
+  ]
+ },
+ {
+  "slug": "text-drop-shadow-glow",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "text-drop-shadow-glow",
+    "ssimMinimo": 0.9966,
+    "foglio": "library/techniques/text-drop-shadow-glow/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "text-drop-shadow-glow--ingresso-lento",
+    "ssimMinimo": 0.9966,
+    "foglio": "library/techniques/text-drop-shadow-glow/previews/ingresso-lento/foglio.jpg"
+   },
+   {
+    "caso": "text-drop-shadow-glow--ombra-nera-forte",
+    "ssimMinimo": 0.9972,
+    "foglio": "library/techniques/text-drop-shadow-glow/previews/ombra-nera-forte/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "cover-object-swap-transition",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "cover-object-swap-transition",
+    "ssimMinimo": 0.9938,
+    "foglio": "library/techniques/cover-object-swap-transition/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "cover-object-swap-transition--banner-90",
+    "ssimMinimo": 0.9934,
+    "foglio": "library/techniques/cover-object-swap-transition/previews/banner-90/foglio.jpg"
+   },
+   {
+    "caso": "cover-object-swap-transition--veloce-lungo",
+    "ssimMinimo": 0.9938,
+    "foglio": "library/techniques/cover-object-swap-transition/previews/veloce-lungo/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "cover-object-swap-transition",
+   "cover-object-swap-transition--banner-90",
+   "cover-object-swap-transition--veloce-lungo"
+  ]
+ },
+ {
+  "slug": "anchor-point-pivot-motion",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "anchor-point-pivot-motion",
+    "ssimMinimo": 0.9995,
+    "foglio": "library/techniques/anchor-point-pivot-motion/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "anchor-point-pivot-motion--perno-bordo-alto",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/anchor-point-pivot-motion/previews/perno-bordo-alto/foglio.jpg"
+   },
+   {
+    "caso": "anchor-point-pivot-motion--perno-centro",
+    "ssimMinimo": 0.9995,
+    "foglio": "library/techniques/anchor-point-pivot-motion/previews/perno-centro/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "staggered-opacity-crossfade-scenes",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "staggered-opacity-crossfade-scenes",
+    "ssimMinimo": 0.9977,
+    "foglio": "library/techniques/staggered-opacity-crossfade-scenes/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "staggered-opacity-crossfade-scenes--stretto",
+    "ssimMinimo": 0.9914,
+    "foglio": "library/techniques/staggered-opacity-crossfade-scenes/previews/stretto/foglio.jpg"
+   },
+   {
+    "caso": "staggered-opacity-crossfade-scenes--testo-in-ritardo",
+    "ssimMinimo": 0.9982,
+    "foglio": "library/techniques/staggered-opacity-crossfade-scenes/previews/testo-in-ritardo/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "staggered-opacity-crossfade-scenes--stretto"
+  ]
+ }
+]

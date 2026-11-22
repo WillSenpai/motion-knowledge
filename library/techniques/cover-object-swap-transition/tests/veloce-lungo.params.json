@@ -1,0 +1,7 @@
+{
+ "durationInFrames": 30,
+ "easing": "expo.out",
+ "rotazione": 360,
+ "inizioCopertura": 0.3,
+ "fineCopertura": 0.7
+}

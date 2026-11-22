@@ -1,0 +1,108 @@
+[
+ {
+  "slug": "blur-mappa-rumore",
+  "stato": "non-scritta",
+  "motivo": "La sfocatura deve apparire solo dove una mappa di rumore (Fractal/Turbulent Noise) è chiara. Le maschere del motore sono solo ellittiche sfumate: non c'è una maschera da texture di rumore né un Compound Blur. Il filtro 'displace' sposta i pixel ma non sfoca per zone; simularlo con più ellissi mobili sarebbe un'altra tecnica con un altro nome."
+ },
+ {
+  "slug": "page-turn-carta",
+  "stato": "non-scritta",
+  "motivo": "CC Page Turn piega l'angolo della pagina con retro visibile, raggio di piega e ombra. Il motore non ha deformazioni di pagina né mesh 3D (niente canvas, three.js o WebGL); clip-path rettangolare e rotazione non possono mostrare il retro curvo. Il wiggle della Fold Position da solo non basta a rendere l'effetto onesto."
+ },
+ {
+  "slug": "split-shape-inverted-masks",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "split-shape-inverted-masks",
+    "ssimMinimo": 0.9961,
+    "foglio": "library/techniques/split-shape-inverted-masks/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "split-shape-inverted-masks--apertura-ampia",
+    "ssimMinimo": 0.9962,
+    "foglio": "library/techniques/split-shape-inverted-masks/previews/apertura-ampia/foglio.jpg"
+   },
+   {
+    "caso": "split-shape-inverted-masks--solo-verticale",
+    "ssimMinimo": 0.9969,
+    "foglio": "library/techniques/split-shape-inverted-masks/previews/solo-verticale/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "camera-segue-elemento",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "camera-segue-elemento",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/camera-segue-elemento/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "camera-segue-elemento--solo-pan",
+    "ssimMinimo": 0.9997,
+    "foglio": "library/techniques/camera-segue-elemento/previews/solo-pan/foglio.jpg"
+   },
+   {
+    "caso": "camera-segue-elemento--zoom-forte",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/camera-segue-elemento/previews/zoom-forte/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "flash-esposizione-keyframe",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "flash-esposizione-keyframe",
+    "ssimMinimo": 0.998,
+    "foglio": "library/techniques/flash-esposizione-keyframe/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "flash-esposizione-keyframe--colpo-lungo",
+    "ssimMinimo": 0.998,
+    "foglio": "library/techniques/flash-esposizione-keyframe/previews/colpo-lungo/foglio.jpg"
+   },
+   {
+    "caso": "flash-esposizione-keyframe--scurisce",
+    "ssimMinimo": 0.9993,
+    "foglio": "library/techniques/flash-esposizione-keyframe/previews/scurisce/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "sfondo-gradiente-colori",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "sfondo-gradiente-colori",
+    "ssimMinimo": 0.996,
+    "foglio": "library/techniques/sfondo-gradiente-colori/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "sfondo-gradiente-colori--due-colori-fermo",
+    "sospetto": "nessun cambiamento tra i fotogrammi (fermo?)",
+    "ssimMinimo": 0.9979,
+    "foglio": "library/techniques/sfondo-gradiente-colori/previews/due-colori-fermo/foglio.jpg"
+   },
+   {
+    "caso": "sfondo-gradiente-colori--rosa-viola",
+    "ssimMinimo": 0.9942,
+    "foglio": "library/techniques/sfondo-gradiente-colori/previews/rosa-viola/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "sfondo-gradiente-colori--due-colori-fermo",
+   "sfondo-gradiente-colori--rosa-viola"
+  ]
+ }
+]

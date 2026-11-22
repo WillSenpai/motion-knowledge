@@ -1,0 +1,625 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-091",
+ "slug": "anchor-point-pivot-motion",
+ "name": "Movimenti attorno al punto di ancoraggio",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Spostare l'anchor point cambia il perno di rotazione e di scala. Qui la carta centrale cresce da zero dal suo perno (di default il bordo inferiore al centro) mentre ruota da -50° a 0° con un rimbalzo approssimato; tre copertine orbitano attorno al centro comune del null di gruppo, che ruota di 90° (opacità da 0%), restando dritte per controrotazione. Il perno è un parametro.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "PIVOT",
+   "label": "Testo della carta"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "perno": {
+   "type": "enum",
+   "default": "basso-centro",
+   "label": "Punto di ancoraggio della carta",
+   "options": [
+    "basso-centro",
+    "alto-centro",
+    "sinistra-centro",
+    "destra-centro",
+    "centro"
+   ]
+  },
+  "rotazioneIniziale": {
+   "type": "number",
+   "default": -50,
+   "label": "Rotazione iniziale (gradi; -50)",
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "unit": "°"
+  },
+  "sfasamento": {
+   "type": "number",
+   "default": 0.1,
+   "label": "Ritardo della scala rispetto alla rotazione (t; ≈ 3 fotogrammi)",
+   "min": 0,
+   "max": 0.5,
+   "step": 0.01
+  },
+  "easing": {
+   "type": "easing",
+   "default": "back.out(1.5)",
+   "label": "Easing della crescita (rimbalzo approssimato)",
+   "suggested": [
+    "back.out(1.5)",
+    "back.out(1.7)",
+    "spring(0.5)",
+    "expo.out",
+    "power2.inOut"
+   ]
+  },
+  "rotazioneNull": {
+   "type": "number",
+   "default": 90,
+   "label": "Rotazione del null di gruppo (gradi; 90)",
+   "min": -360,
+   "max": 360,
+   "step": 1,
+   "unit": "°"
+  },
+  "raggioOrbita": {
+   "type": "number",
+   "default": 430,
+   "label": "Raggio dell'orbita (px)",
+   "min": 100,
+   "max": 800,
+   "step": 10,
+   "unit": "px"
+  },
+  "opacitaIniziale": {
+   "type": "number",
+   "default": 0,
+   "label": "Opacità iniziale delle copertine (0-1; 0%)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "easingOrbita": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing dell'orbita",
+   "suggested": [
+    "power2.inOut",
+    "expo.out"
+   ]
+  },
+  "coloreCarta": {
+   "type": "color",
+   "default": "#e5683d",
+   "label": "Colore della carta"
+  },
+  "coloreCopertina": {
+   "type": "color",
+   "default": "#3d8fe5",
+   "label": "Colore delle copertine"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 90,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0d1117",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "orbita",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "transformOrigin": "50% 50%",
+    "zIndex": 0
+   }
+  },
+  {
+   "id": "copertina1",
+   "type": "shape",
+   "parent": "orbita",
+   "style": {
+    "position": "absolute",
+    "left": "calc(50% - 100px)",
+    "top": "calc(50% - 140px)",
+    "width": "200px",
+    "height": "280px",
+    "borderRadius": "18px",
+    "background": {
+     "param": "coloreCopertina"
+    },
+    "boxShadow": "0 20px 40px rgba(0,0,0,0.4)"
+   }
+  },
+  {
+   "id": "copertina2",
+   "type": "shape",
+   "parent": "orbita",
+   "style": {
+    "position": "absolute",
+    "left": "calc(50% - 100px)",
+    "top": "calc(50% - 140px)",
+    "width": "200px",
+    "height": "280px",
+    "borderRadius": "18px",
+    "background": {
+     "param": "coloreCopertina"
+    },
+    "boxShadow": "0 20px 40px rgba(0,0,0,0.4)"
+   }
+  },
+  {
+   "id": "copertina3",
+   "type": "shape",
+   "parent": "orbita",
+   "style": {
+    "position": "absolute",
+    "left": "calc(50% - 100px)",
+    "top": "calc(50% - 140px)",
+    "width": "200px",
+    "height": "280px",
+    "borderRadius": "18px",
+    "background": {
+     "param": "coloreCopertina"
+    },
+    "boxShadow": "0 20px 40px rgba(0,0,0,0.4)"
+   }
+  },
+  {
+   "id": "carta",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "width": "400px",
+    "height": "520px",
+    "borderRadius": "28px",
+    "background": {
+     "param": "coloreCarta"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "transformOrigin": {
+     "param": "perno",
+     "map": {
+      "basso-centro": "50% 100%",
+      "alto-centro": "50% 0%",
+      "sinistra-centro": "0% 50%",
+      "destra-centro": "100% 50%",
+      "centro": "50% 50%"
+     }
+    },
+    "boxShadow": "0 30px 60px rgba(0,0,0,0.45)",
+    "zIndex": 5
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "carta",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "carta",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento"
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.1,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "orbita",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneNull"
+     },
+     "easing": {
+      "param": "easingOrbita"
+     }
+    }
+   ]
+  },
+  {
+   "element": "orbita",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "opacitaIniziale"
+     }
+    },
+    {
+     "t": 0.3,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "copertina1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.3,
+     "value": [
+      {
+       "param": "raggioOrbita",
+       "scale": 6.123233995736766e-17
+      },
+      {
+       "param": "raggioOrbita",
+       "scale": -1.0
+      }
+     ],
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "raggioOrbita",
+       "scale": 6.123233995736766e-17
+      },
+      {
+       "param": "raggioOrbita",
+       "scale": -1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "copertina1",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneNull",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easingOrbita"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copertina2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.3,
+     "value": [
+      {
+       "param": "raggioOrbita",
+       "scale": 0.8660254037844387
+      },
+      {
+       "param": "raggioOrbita",
+       "scale": 0.49999999999999994
+      }
+     ],
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "raggioOrbita",
+       "scale": 0.8660254037844387
+      },
+      {
+       "param": "raggioOrbita",
+       "scale": 0.49999999999999994
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "copertina2",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneNull",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easingOrbita"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copertina3",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.3,
+     "value": [
+      {
+       "param": "raggioOrbita",
+       "scale": -0.8660254037844387
+      },
+      {
+       "param": "raggioOrbita",
+       "scale": 0.49999999999999994
+      }
+     ],
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "raggioOrbita",
+       "scale": -0.8660254037844387
+      },
+      {
+       "param": "raggioOrbita",
+       "scale": 0.49999999999999994
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "copertina3",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneNull",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easingOrbita"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Carta di scala 0 ruotata di -50° (invisibile); copertine in un punto al centro, opache 0.",
+  "final": "Carta a piena scala dritta; tre copertine a 120° una dall'altra sull'orbita, ruotate di 90°."
+ },
+ "constraints": [
+  "Valori dal tutorial: rotazione iniziale -50, scala da zero, anchor in basso al centro, null di gruppo 90°, opacità da 0%, spostamento di 3 fotogrammi (0,1 in t su 36 fotogrammi: 0,1 × 35 ≈ 3,5, arrotondato a 4).",
+  "Il rimbalzo del tutorial viene da un'espressione incollata: è approssimato con back.out(1.5) (anche spring 0,4-0,6 o back.out 1,4-1,7). Approssimazione dichiarata.",
+  "Il perno è transformOrigin sull'elemento: le tracce scale e rotate agiscono attorno a quel punto, come l'anchor point di After Effects. Ricentrare gli anchor delle lettere prima di raggrupparle non ha equivalente: il text-split ruota già attorno al centro di ogni carattere.",
+  "Le copertine sono posizionate al centro del quadro e portate sull'orbita con una traccia translate in px (raggio × coseno/seno a 120°); il raggio non cambia durante la rotazione del null.",
+  "La controrotazione (-90°) tiene le copertine dritte; in After Effects è la scelta di collegare i livelli al null senza ruotarli. Senza controrotazione ruotano di 90° con il gruppo.",
+  "Il Ctrl+Alt per l'orbita proporzionale e le scorciatoie citate non sono modellati.",
+  "Easy Ease e grafico speed con keyframe a sinistra: reso con l'easing scelto."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "carta",
+    "property": "scale",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "carta",
+    "property": "rotate",
+    "equals": -50,
+    "when": {
+     "rotazioneIniziale": -50
+    }
+   },
+   {
+    "frame": "end",
+    "element": "carta",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "carta",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "orbita",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "opacitaIniziale": 0
+    }
+   },
+   {
+    "frame": 0,
+    "element": "orbita",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "orbita",
+    "property": "rotate",
+    "equals": 90,
+    "when": {
+     "rotazioneNull": 90
+    }
+   },
+   {
+    "frame": "end",
+    "element": "copertina1",
+    "property": "rotate",
+    "equals": -90,
+    "when": {
+     "rotazioneNull": 90
+    }
+   }
+  ]
+ }
+}

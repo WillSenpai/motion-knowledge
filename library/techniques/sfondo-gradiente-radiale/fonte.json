@@ -1,0 +1,63 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «sfondo-gradiente-radiale»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "sfondo-gradiente-radiale",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "LFlr05B9crM",
+   "titolo": "Steal This 3D Technique to SKYROCKET Engagement on Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=LFlr05B9crM&t=113s",
+   "minuti": [
+    "1:53",
+    "2:16"
+   ]
+  },
+  {
+   "id": "N4Gvpjj850o",
+   "titolo": "I wanted to share it with you for a while (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=N4Gvpjj850o&t=75s",
+   "minuti": [
+    "1:15",
+    "1:36"
+   ]
+  },
+  {
+   "id": "oEPz3vCSvGo",
+   "titolo": "Edit Like Iman Gadzhi in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=oEPz3vCSvGo&t=392s",
+   "minuti": [
+    "6:32",
+    "6:53"
+   ]
+  }
+ ],
+ "principio": "Gradient Ramp radiale con centro al centro del quadro: dal blu chiaro al scuro o dal bianco al nero, a bassa opacità, per dare profondità e far risaltare il soggetto; invertito funge da vignetta.",
+ "passi_ae": [
+  "New > Solid 'BG' sotto tutti i layer",
+  "Effetto Gradient Ramp; tipo Radial; trascinare il punto al centro",
+  "Scambiare i colori; il bianco diventa un blu scuro",
+  "Creare un solido nero sotto il livello, con gradiente rampa.",
+  "Impostare la rampa su Radial e spostare il punto centrale al centro.",
+  "Scambiare i colori della rampa.",
+  "Allargare il secondo punto del gradiente per estendere la zona chiara.",
+  "Aggiungere sopra una forma rettangolare nera (frame) per completare la vignettatura.",
+  "Solid 'BG' con Gradient Ramp: Radial Ramp, centro al centro del quadro",
+  "Colore di inizio bianco, colore di fine nero; 3D attivato"
+ ],
+ "keywords": [
+  "sfondo",
+  "con",
+  "gradiente",
+  "radiale"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

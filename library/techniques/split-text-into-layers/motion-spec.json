@@ -1,0 +1,269 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-116",
+ "slug": "split-text-into-layers",
+ "name": "Dividere il testo in livelli per parola o lettera",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "La frase è divisa in un elemento per parola (lo script Split Text) o per lettera (copie del livello con maschera rettangolare): ogni parte ha il proprio movimento sfalsato. Qui ogni parte sale dal basso con una piccola rotazione e dissolvenza, una dopo l'altra.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SEASON 5 OUT NOW",
+   "label": "Testo (una sola riga)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "unita": {
+   "type": "enum",
+   "options": [
+    "words",
+    "chars"
+   ],
+   "default": "words",
+   "label": "Divisione per parole o per lettere"
+  },
+  "staggerFrames": {
+   "type": "integer",
+   "default": 5,
+   "min": 0,
+   "max": 30,
+   "label": "Sfasamento tra una parte e la successiva (fotogrammi)"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 120,
+   "min": 0,
+   "max": 400,
+   "step": 5,
+   "unit": "%",
+   "label": "Distanza di partenza (% dell'altezza della parte)"
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 6,
+   "min": 0,
+   "max": 45,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione iniziale (°)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing dell'arrivo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 84,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "parti",
+   "type": "text-split",
+   "parent": "frame",
+   "split": {
+    "param": "unita"
+   },
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "parti",
+   "property": "translate",
+   "unit": "%",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "parti",
+   "property": "rotate",
+   "unit": "deg",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazione"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "parti",
+   "property": "opacity",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Parti invisibili, sotto la posizione finale e ruotate.",
+  "final": "Tutta la frase leggibile, ogni parte a riposo (translate [0, 0], rotazione 0)."
+ },
+ "constraints": [
+  "Il tutorial divide in livelli veri (script Split Text o maschere su copie del livello); qui è un solo text-split che anima ogni parola o lettera con lo stesso movimento sfalsato. Per movimenti diversi per parola servirebbero più elementi.",
+  "Nessun valore numerico nelle fonti (valori vuoti): distanza, rotazione e sfasamento sono scelte creative, non valori di Bart.",
+  "Una sola riga: il testo a capo dentro un text-split non va a capo. Con lo stagger la durata deve restare ≥ stagger × (parti−1) + 2: per la divisione per lettere ridurre lo stagger (es. 2).",
+  "Si sovrappone in parte a «character-stagger» (solo lettere, solo traslazione): qui scelta parola/lettera e rotazione."
+ ],
+ "requires": [
+  "easing-curves",
+  "character-stagger"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "parti",
+    "child": 0,
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "parti",
+    "child": 0,
+    "property": "translate",
+    "equals": [
+     0,
+     120
+    ],
+    "when": {
+     "distanza": 120
+    }
+   },
+   {
+    "frame": "end",
+    "element": "parti",
+    "child": "last",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "parti",
+    "child": "last",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "parti",
+    "child": "last",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

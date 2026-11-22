@@ -1,0 +1,75 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «text-drop-shadow-glow»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "text-drop-shadow-glow",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "-U2IxcHq16w",
+   "titolo": "3 Editing Tricks to Stand Out on Instagram in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-U2IxcHq16w&t=20s",
+   "minuti": [
+    "0:20",
+    "2:12"
+   ]
+  },
+  {
+   "id": "3dCImrHBHD0",
+   "titolo": "The Editing Style Every Editor Should Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=3dCImrHBHD0&t=1520s",
+   "minuti": [
+    "25:20",
+    "26:05"
+   ]
+  },
+  {
+   "id": "cxLqNIKZnMU",
+   "titolo": "Use that Viral Editing Trick for Instagram Reels (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cxLqNIKZnMU&t=41s",
+   "minuti": [
+    "0:41",
+    "1:49"
+   ]
+  },
+  {
+   "id": "h9iER4TgUDg",
+   "titolo": "Steal that 3D Animation to get views on Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=h9iER4TgUDg&t=942s",
+   "minuti": [
+    "15:42",
+    "16:23"
+   ]
+  }
+ ],
+ "principio": "Ombra esterna intensa (anche rossa) più una copia tenue, blur leggero e Deep Glow separano il testo dallo sfondo; l'opacità animata ne anticipa l'ingresso.",
+ "passi_ae": [
+  "Type tool: scrivere '3', poi Ctrl+D e scrivere 'editing' e 'mistakes'",
+  "Scalare con il tasto S, non avvicinarsi al bordo dello schermo",
+  "Colore della parola 'mistakes': rosso",
+  "Effetto Drop Shadow: opacita alta, Distance 0, Softness 150; copiare l'effetto su 'mistakes'",
+  "Opacita: tasto T, cronometro, tornare indietro e impostare 0; sfalsare i livelli",
+  "Exposure: cronometro, keyframe e abbassare il valore; poi Gaussian Blur con keyframe da aumentare",
+  "Drop Shadow con colore rosso, opacità 100%, distanza aumentata",
+  "Fast Box Blur con valore 0.8",
+  "Deep Glow con exposure 0.25 e raggio aumentato",
+  "Disattivare gli effetti durante l'animazione per ridurre gli scatti"
+ ],
+ "keywords": [
+  "testo",
+  "con",
+  "ombra",
+  "alone",
+  "text",
+  "drop",
+  "shadow",
+  "glow"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

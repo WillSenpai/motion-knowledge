@@ -1,0 +1,64 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «inner-glow-gradiente-logo»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "inner-glow-gradiente-logo",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "4Bv00LnTXQ4",
+   "titolo": "I made SPOTIFY AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=4Bv00LnTXQ4&t=544s",
+   "minuti": [
+    "9:04",
+    "9:46"
+   ]
+  },
+  {
+   "id": "hG32mk5VVp4",
+   "titolo": "I made After Effects AD and showed you how (Full Tutorial) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hG32mk5VVp4&t=278s",
+   "minuti": [
+    "4:38",
+    "5:18"
+   ]
+  },
+  {
+   "id": "yhouCS4nWUs",
+   "titolo": "Create this animation once and use it forever | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=yhouCS4nWUs&t=181s",
+   "minuti": [
+    "3:01",
+    "4:52"
+   ]
+  }
+ ],
+ "principio": "Gradient Ramp dal colore del brand a una tonalità più scura sullo sfondo e un Inner Glow chiaro (colore preso dal logo o dalla penna) lungo il bordo danno profondità interna; l'opacità del bagliore sale e scende col movimento.",
+ "passi_ae": [
+  "Gradient Ramp: colore iniziale preso dal colore del brand con picker, colore finale verde più scuro",
+  "Layer Styles > Inner Glow con colore verde più chiaro e size aumentato",
+  "Testo del logo con colore cambiato in un blu più chiaro, messo sotto tutti i livelli",
+  "Gradient Ramp sul livello sfondo: colore iniziale azzurro, colore finale blu piu scuro",
+  "Layer Styles > Inner Glow, dimensione aumentata, colore azzurro",
+  "Layer Styles > Inner Glow sul frame; color picker con il colore della penna",
+  "Size aumentato; opacita al 50%",
+  "Keyframe di opacita dell'inner glow allineati ai keyframe della penna, poi inner glow a 0 e mid graph",
+  "Ritocco dei tempi spostando i keyframe all'indietro"
+ ],
+ "keywords": [
+  "gradiente",
+  "sfondo",
+  "con",
+  "inner",
+  "glow",
+  "logo"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

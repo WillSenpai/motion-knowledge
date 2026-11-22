@@ -1,0 +1,33 @@
+{
+  "compId": "lampeggio-opacita-hold--tenue",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999034
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.998965
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999033
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.998965
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999033
+    }
+  ],
+  "creato": "2026-11-22T16:32:32.843Z",
+  "ssimMinimo": 0.998965
+}

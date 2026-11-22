@@ -1,0 +1,403 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-108",
+ "slug": "halftone-retino",
+ "name": "Retino halftone",
+ "category": "effetto",
+ "description": "Scompone la scena in punti stampati la cui dimensione segue la luminosità (halftone Boris FX, RGB, HD Scale circa 3) e lo miscela con l'originale, con ombre blu per il look moody. Implementato con una copia in grigio moltiplicata per un reticolo di punti radiali e poi un forte contrasto che fa da soglia.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "DOTS",
+   "label": "Testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "linear"
+   ],
+   "label": "Easing della dissolvenza del retino"
+  },
+  "passo": {
+   "type": "number",
+   "default": 18,
+   "min": 6,
+   "max": 60,
+   "step": 1,
+   "unit": "px",
+   "label": "Passo del reticolo (px; HD Scale 3 stimato)"
+  },
+  "soglia": {
+   "type": "number",
+   "default": 18,
+   "min": 4,
+   "max": 40,
+   "step": 1,
+   "label": "Contrasto di soglia (più alto = punti netti)"
+  },
+  "luminosita": {
+   "type": "number",
+   "default": 1.5,
+   "min": 0.8,
+   "max": 3,
+   "step": 0.05,
+   "label": "Luminosità della copia (dimensione dei punti)"
+  },
+  "intensita": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità del retino sopra l'originale (tritone 50%)"
+  },
+  "coloreOmbre": {
+   "type": "color",
+   "default": "#0e2a66",
+   "label": "Colore delle ombre (blu)"
+  },
+  "forzaOmbre": {
+   "type": "number",
+   "default": 0.6,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Forza delle ombre colorate"
+  },
+  "coloreChiaro": {
+   "type": "color",
+   "default": "#e8d9b8",
+   "label": "Scena: colore chiaro"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#2a2f45",
+   "label": "Scena: colore scuro"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "originale",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "orFondo",
+   "type": "shape",
+   "parent": "originale",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "orAlto",
+   "type": "text",
+   "parent": "originale",
+   "text": "TOP EDGE",
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": "90px",
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "position": "absolute",
+    "left": "0px",
+    "top": "140px",
+    "width": "100%"
+   }
+  },
+  {
+   "id": "orTesto",
+   "type": "text",
+   "parent": "originale",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "orBasso",
+   "type": "text",
+   "parent": "originale",
+   "text": "BOTTOM EDGE",
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": "90px",
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "position": "absolute",
+    "left": "0px",
+    "bottom": "140px",
+    "width": "100%"
+   }
+  },
+  {
+   "id": "ombreBlu",
+   "type": "shape",
+   "parent": "originale",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreOmbre"
+    },
+    "mixBlendMode": "lighten",
+    "opacity": {
+     "param": "forzaOmbre"
+    }
+   }
+  },
+  {
+   "id": "retino",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": {
+     "template": "contrast({soglia})"
+    },
+    "opacity": 0
+   }
+  },
+  {
+   "id": "grigio",
+   "type": "group",
+   "parent": "retino",
+   "style": {
+    "filter": {
+     "template": "grayscale(1) brightness({luminosita}) blur(3px)"
+    }
+   }
+  },
+  {
+   "id": "grFondo",
+   "type": "shape",
+   "parent": "grigio",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "grAlto",
+   "type": "text",
+   "parent": "grigio",
+   "text": "TOP EDGE",
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": "90px",
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "position": "absolute",
+    "left": "0px",
+    "top": "140px",
+    "width": "100%"
+   }
+  },
+  {
+   "id": "grTesto",
+   "type": "text",
+   "parent": "grigio",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "grBasso",
+   "type": "text",
+   "parent": "grigio",
+   "text": "BOTTOM EDGE",
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": "90px",
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "position": "absolute",
+    "left": "0px",
+    "bottom": "140px",
+    "width": "100%"
+   }
+  },
+  {
+   "id": "punti",
+   "type": "shape",
+   "parent": "retino",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": "radial-gradient(circle at 50% 50%, #ffffff 0%, #000000 70%)",
+    "backgroundSize": {
+     "template": "{passo}px {passo}px"
+    },
+    "backgroundRepeat": "repeat",
+    "mixBlendMode": "multiply"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "retino",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena originale con ombre blu, senza retino.",
+  "final": "Retino a punti miscelato con l'originale all'intensità scelta."
+ },
+ "constraints": [
+  "APPROSSIMAZIONE del BCC Halftone (plugin Boris FX a pagamento): il punto più grande dove la copia è più chiara nasce dal prodotto (multiply) tra la scena in grigio sfocata e un reticolo di gradienti radiali, poi contrast() alto fa da soglia. Il reticolo è ortogonale (nessun angolo di retino), il colore è bianco/nero, non CMYK; «Color Scheme RGB» non è modellato.",
+  "Le zone chiare ottengono punti grandi e le scure punti piccoli (retino «bianco su nero»): non una stampa a inchiostro.",
+  "Valori del tutorial: HD Scale 3 (nessuna unità in px: il passo di 18 px è stimato), tritone miscelato al 50%, ombre spostate verso il blu e poi ridotte. Curves sulle ombre e Tritone non sono modellati a parte (si veda tritone-mappa-colori). Colori e scena sono stimati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "retino",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "retino",
+    "property": "opacity",
+    "equals": 0.5,
+    "when": {
+     "intensita": 0.5
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

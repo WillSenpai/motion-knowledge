@@ -1,0 +1,33 @@
+{
+  "compId": "camera-segue-elemento--solo-pan",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99993
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999928
+    },
+    {
+      "frame": 21,
+      "secondi": 0.7,
+      "ssim": 0.999704
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.999933
+    },
+    {
+      "frame": 71,
+      "secondi": 2.3667,
+      "ssim": 0.999958
+    }
+  ],
+  "creato": "2026-11-22T15:21:58.005Z",
+  "ssimMinimo": 0.999704
+}

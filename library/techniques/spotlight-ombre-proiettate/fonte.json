@@ -1,0 +1,63 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «spotlight-ombre-proiettate»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "spotlight-ombre-proiettate",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "490urb9DaxU",
+   "titolo": "Steal that Viral 3D Editing Technique (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=490urb9DaxU&t=729s",
+   "minuti": [
+    "12:09",
+    "14:04"
+   ]
+  },
+  {
+   "id": "GlARDZv3ZAI",
+   "titolo": "Crispy Editing Style You Need. (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=GlARDZv3ZAI&t=413s",
+   "minuti": [
+    "6:53",
+    "7:43"
+   ]
+  },
+  {
+   "id": "KYsaHAj3LAo",
+   "titolo": "How To Make Trendy 3D Shadows (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=KYsaHAj3LAo&t=84s",
+   "minuti": [
+    "1:24",
+    "3:53"
+   ]
+  }
+ ],
+ "principio": "Una luce spot con cono stretto illumina la scena da una direzione; una seconda luce duplicata illumina lo sfondo. Una griglia 3D di linee (persiane) proietta ombre sul testo: con diffusione 0 le ombre sono nette, la darkness le scurisce, e il corner della griglia cambia lamelle da orizzontali a verticali.",
+ "passi_ae": [
+  "Nuova luce (spot) con preset copiato dal video, poi spostata in alto e rivolta verso la carta",
+  "Doppio clic per cambiare il cone angle e ottenere il cono stretto",
+  "Seconda luce con intensità aumentata e una terza che colpisce la banconota in transizione",
+  "Disattivare Accepts Lights (trascritto \"accepts slides\") sui due livelli banconota selezionati: il parlato non chiarisce il criterio esatto, quindi va verificato",
+  "Nuova luce (Light) con impostazioni copiate, cambiare l'intensita",
+  "Duplicare la luce e spostarla verso lo sfondo, a destra e piu in alto",
+  "Regolare l'orientamento nella seconda vista",
+  "Solido blu chiamato blinds, in 3D, rotazione Y a 90",
+  "Effetto Generate, Grid, solo linee orizzontali con corner trascinato",
+  "Nuova Spotlight con Cast Shadows attivato"
+ ],
+ "keywords": [
+  "spotlight",
+  "con",
+  "ombre",
+  "proiettate"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

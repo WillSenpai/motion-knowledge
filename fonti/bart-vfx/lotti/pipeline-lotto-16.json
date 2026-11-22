@@ -1,0 +1,161 @@
+[
+ {
+  "slug": "cerchio-espansione-impatto",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "cerchio-espansione-impatto",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/cerchio-espansione-impatto/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "cerchio-espansione-impatto--decentrato",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/cerchio-espansione-impatto/previews/decentrato/foglio.jpg"
+   },
+   {
+    "caso": "cerchio-espansione-impatto--nero",
+    "ssimMinimo": 0.9997,
+    "foglio": "library/techniques/cerchio-espansione-impatto/previews/nero/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "directional-blur",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "directional-blur",
+    "ssimMinimo": 0.9942,
+    "foglio": "library/techniques/directional-blur/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "directional-blur--intensa",
+    "ssimMinimo": 0.9946,
+    "foglio": "library/techniques/directional-blur/previews/intensa/foglio.jpg"
+   },
+   {
+    "caso": "directional-blur--verticale",
+    "ssimMinimo": 0.9946,
+    "foglio": "library/techniques/directional-blur/previews/verticale/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "directional-blur",
+   "directional-blur--intensa",
+   "directional-blur--verticale"
+  ]
+ },
+ {
+  "slug": "color-grade-caldo",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "color-grade-caldo",
+    "ssimMinimo": 0.99,
+    "foglio": "library/techniques/color-grade-caldo/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "color-grade-caldo--ombre-gialle",
+    "ssimMinimo": 0.9901,
+    "foglio": "library/techniques/color-grade-caldo/previews/ombre-gialle/foglio.jpg"
+   },
+   {
+    "caso": "color-grade-caldo--ombre-rosse",
+    "ssimMinimo": 0.99,
+    "foglio": "library/techniques/color-grade-caldo/previews/ombre-rosse/foglio.jpg"
+   },
+   {
+    "caso": "color-grade-caldo--vintage",
+    "ssimMinimo": 0.9918,
+    "foglio": "library/techniques/color-grade-caldo/previews/vintage/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "color-grade-caldo",
+   "color-grade-caldo--ombre-gialle",
+   "color-grade-caldo--ombre-rosse",
+   "color-grade-caldo--vintage"
+  ]
+ },
+ {
+  "slug": "halftone-retino",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "halftone-retino",
+    "ssimMinimo": 0.9947,
+    "foglio": "library/techniques/halftone-retino/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "halftone-retino--fine",
+    "ssimMinimo": 0.995,
+    "foglio": "library/techniques/halftone-retino/previews/fine/foglio.jpg"
+   },
+   {
+    "caso": "halftone-retino--forte",
+    "ssimMinimo": 0.9948,
+    "foglio": "library/techniques/halftone-retino/previews/forte/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "halftone-retino",
+   "halftone-retino--forte"
+  ]
+ },
+ {
+  "slug": "lampeggio-opacita-hold",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "lampeggio-opacita-hold",
+    "ssimMinimo": 0.9991,
+    "foglio": "library/techniques/lampeggio-opacita-hold/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "lampeggio-opacita-hold--rosso",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/lampeggio-opacita-hold/previews/rosso/foglio.jpg"
+   },
+   {
+    "caso": "lampeggio-opacita-hold--tenue",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/lampeggio-opacita-hold/previews/tenue/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "sfondo-gradiente-radiale",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "sfondo-gradiente-radiale",
+    "ssimMinimo": 0.9944,
+    "foglio": "library/techniques/sfondo-gradiente-radiale/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "sfondo-gradiente-radiale--blu",
+    "ssimMinimo": 0.994,
+    "foglio": "library/techniques/sfondo-gradiente-radiale/previews/blu/foglio.jpg"
+   },
+   {
+    "caso": "sfondo-gradiente-radiale--vignetta",
+    "ssimMinimo": 0.9936,
+    "foglio": "library/techniques/sfondo-gradiente-radiale/previews/vignetta/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "sfondo-gradiente-radiale",
+   "sfondo-gradiente-radiale--blu",
+   "sfondo-gradiente-radiale--vignetta"
+  ]
+ }
+]

@@ -1,0 +1,73 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «sfondo-gradiente-colori»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "sfondo-gradiente-colori",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "dHj6WflTmdE",
+   "titolo": "10 Stupidly Easy Editing Tricks You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=dHj6WflTmdE&t=516s",
+   "minuti": [
+    "8:36",
+    "9:41"
+   ]
+  },
+  {
+   "id": "ybI9bjMJgqE",
+   "titolo": "Master UI Animations in Apple Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ybI9bjMJgqE&t=69s",
+   "minuti": [
+    "1:09",
+    "1:31"
+   ]
+  },
+  {
+   "id": "_x-8yElZwkY",
+   "titolo": "Watch Me Edit with New After Effects BETA (much faster) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_x-8yElZwkY&t=443s",
+   "minuti": [
+    "7:23",
+    "9:09"
+   ]
+  },
+  {
+   "id": "WD1fG3W21Ps",
+   "titolo": "These Minimalistic Animations Take Over Instagram! | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=WD1fG3W21Ps&t=105s",
+   "minuti": [
+    "1:45",
+    "2:28"
+   ]
+  }
+ ],
+ "principio": "Gradiente lineare o a quattro colori tra toni chiari dello stesso colore per sfondi puliti, oppure applicato a barre o stroke tramite track matte; mescolare chiari e scuri dà sfumature sporche.",
+ "passi_ae": [
+  "Gradient Ramp sullo sfondo",
+  "Colore iniziale: un tono chiaro (per esempio un rosso leggero) invece del bianco",
+  "Accoppia colori chiari con il bianco, non scuri con chiari",
+  "Nuovo solid chiamato BG nella comp 4K",
+  "Applicare l'effetto color gradient al solid",
+  "Impostare il colore 3 su un blu tendente all'azzurro, il colore 2 su un blu piu intenso o piu chiaro (azzurro cielo)",
+  "Impostare il valore di blend a 200 per una transizione piu pulita",
+  "Ctrl+Y per un nuovo solid, Modes > Track Matte impostato su all bars",
+  "Effetto Gradient Ramp: colore rosa e colore blu, punti regolati",
+  "Rettangolo di copertura con matte invertita; linea con due punti con la penna (G) e stroke colorato"
+ ],
+ "keywords": [
+  "gradiente",
+  "due",
+  "più",
+  "colori",
+  "sfondo"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

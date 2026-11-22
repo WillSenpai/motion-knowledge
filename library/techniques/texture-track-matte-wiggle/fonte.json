@@ -1,0 +1,65 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «texture-track-matte-wiggle»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "texture-track-matte-wiggle",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "aa2G0AK_NEI",
+   "titolo": "Master That Editing Style in 10 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=aa2G0AK_NEI&t=205s",
+   "minuti": [
+    "3:25",
+    "4:14"
+   ]
+  },
+  {
+   "id": "nLrhFft-lS8",
+   "titolo": "Stop Making Flat Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=nLrhFft-lS8&t=304s",
+   "minuti": [
+    "5:04",
+    "5:45"
+   ]
+  },
+  {
+   "id": "x25TWuXAn1E",
+   "titolo": "5 Editing Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=x25TWuXAn1E&t=714s",
+   "minuti": [
+    "11:54",
+    "12:58"
+   ]
+  }
+ ],
+ "principio": "Una texture grunge in Overlay usa il testo o il soggetto come track matte e salta a scatti con wiggle e posterizeTime, dando un effetto sporco e vivo.",
+ "passi_ae": [
+  "Pre-componi il testo",
+  "Trascina la texture (Crunch 340) sopra il testo e impostala come track matte",
+  "Imposta la modalità del layer texture su Overlay",
+  "Espressione: posterizeTime(6) e wiggle(4,150)",
+  "Posizionare la texture sopra i livelli e scalarla leggermente.",
+  "Impostare Track Matte sul testo e ricollegarla al livello di testo (il matte disattiva il livello, va riattivato).",
+  "Usare la modalità Overlay e 100% di opacità.",
+  "Per una texture leggera (ad esempio Heartlight), abbassare l'opacità a circa 20%.",
+  "Texture grunge da Texture Labs sopra il soggetto, modalità di fusione Overlay, con Track Matte",
+  "Riattivare il layer dopo il track matte"
+ ],
+ "keywords": [
+  "texture",
+  "come",
+  "matte",
+  "con",
+  "wiggle",
+  "scatti",
+  "track"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

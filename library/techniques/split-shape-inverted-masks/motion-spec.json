@@ -1,0 +1,357 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-083",
+ "slug": "split-shape-inverted-masks",
+ "name": "Forma spezzata con maschere invertite",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Logo o testo tagliato in due metà da una linea di taglio: una copia mostra la parte alta, la copia complementare (maschera invertita) la parte bassa, con una sovrapposizione di pochi pixel che nasconde la linea a riposo. Le due metà ruotano in versi opposti e si allontanano in direzioni opposte, con curva a picco all'inizio (coda lunga). Il taglio è orizzontale: una linea diagonale non è modellata.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SPLIT",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "distanzaX": {
+   "type": "number",
+   "default": 420,
+   "min": 0,
+   "max": 1200,
+   "step": 1,
+   "unit": "px",
+   "label": "Spostamento orizzontale di ciascuna metà (px)"
+  },
+  "distanzaY": {
+   "type": "number",
+   "default": 160,
+   "min": 0,
+   "max": 1200,
+   "step": 1,
+   "unit": "px",
+   "label": "Spostamento verticale di ciascuna metà (px)"
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 12,
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione di ciascuna metà (gradi, versi opposti)"
+  },
+  "tagliaAlto": {
+   "type": "number",
+   "default": 49.9,
+   "min": 0,
+   "max": 100,
+   "step": 0.1,
+   "label": "Metà alta: margine tagliato dal basso (% dell'altezza; 50 = taglio al centro, 49,9 = sovrapposizione di circa 2 px)"
+  },
+  "tagliaBasso": {
+   "type": "number",
+   "default": 49.9,
+   "min": 0,
+   "max": 100,
+   "step": 0.1,
+   "label": "Metà bassa: margine tagliato dall'alto (% dell'altezza; 49,9 = sovrapposizione di circa 2 px)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ],
+   "label": "Easing dell'apertura"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 260,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "metaAlta",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "clipPath": {
+     "template": "inset(0% 0% {tagliaAlto}% 0%)"
+    }
+   }
+  },
+  {
+   "id": "testoAlto",
+   "type": "text",
+   "parent": "metaAlta",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "metaBassa",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "clipPath": {
+     "template": "inset({tagliaBasso}% 0% 0% 0%)"
+    }
+   }
+  },
+  {
+   "id": "testoBasso",
+   "type": "text",
+   "parent": "metaBassa",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "metaAlta",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanzaX",
+       "scale": -1
+      },
+      {
+       "param": "distanzaY",
+       "scale": -1
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "metaAlta",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazione",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "metaBassa",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanzaX"
+      },
+      {
+       "param": "distanzaY"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "metaBassa",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazione"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo intero: le due metà si sovrappongono di circa 2 px e il taglio non si vede.",
+  "final": "Metà alta spostata in alto a sinistra e ruotata in senso antiorario, metà bassa in basso a destra e ruotata in senso orario."
+ },
+ "constraints": [
+  "Taglio orizzontale con clip-path inset (rettangolare): la maschera a forma libera o diagonale di After Effects non esiste, quindi la linea di taglio non può seguire un disegno a penna.",
+  "La maschera invertita con espansione ±2 px di After Effects è resa con due ritagli complementari che si sovrappongono (tagliaAlto e tagliaBasso a 49,9% di un quadro alto 1920 px ≈ 2 px per lato).",
+  "Valori stimati (non citati nel tutorial): spostamento 420/160 px, rotazione 12°, easing expo.out al posto del picco a sinistra del Graph Editor.",
+  "Il perno di rotazione è il centro del quadro, dove si trova il testo."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "metaAlta",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "metaBassa",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "metaAlta",
+    "property": "translate",
+    "equals": [
+     -420,
+     -160
+    ],
+    "when": {
+     "distanzaX": 420,
+     "distanzaY": 160
+    }
+   },
+   {
+    "frame": "end",
+    "element": "metaBassa",
+    "property": "translate",
+    "equals": [
+     420,
+     160
+    ],
+    "when": {
+     "distanzaX": 420,
+     "distanzaY": 160
+    }
+   },
+   {
+    "frame": "end",
+    "element": "metaAlta",
+    "property": "rotate",
+    "equals": -12,
+    "when": {
+     "rotazione": 12
+    }
+   },
+   {
+    "frame": "end",
+    "element": "metaBassa",
+    "property": "rotate",
+    "equals": 12,
+    "when": {
+     "rotazione": 12
+    }
+   }
+  ]
+ }
+}

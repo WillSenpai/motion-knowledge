@@ -1,0 +1,108 @@
+[
+ {
+  "slug": "texture-track-matte-wiggle",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "texture-track-matte-wiggle",
+    "ssimMinimo": 0.9985,
+    "foglio": "library/techniques/texture-track-matte-wiggle/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "texture-track-matte-wiggle--leggera",
+    "ssimMinimo": 0.9984,
+    "foglio": "library/techniques/texture-track-matte-wiggle/previews/leggera/foglio.jpg"
+   },
+   {
+    "caso": "texture-track-matte-wiggle--scatti-veloci",
+    "ssimMinimo": 0.9985,
+    "foglio": "library/techniques/texture-track-matte-wiggle/previews/scatti-veloci/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "crt-tv-look",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "crt-tv-look",
+    "ssimMinimo": 0.9941,
+    "foglio": "library/techniques/crt-tv-look/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "crt-tv-look--forte",
+    "ssimMinimo": 0.9937,
+    "foglio": "library/techniques/crt-tv-look/previews/forte/foglio.jpg"
+   },
+   {
+    "caso": "crt-tv-look--leggero",
+    "ssimMinimo": 0.9946,
+    "foglio": "library/techniques/crt-tv-look/previews/leggero/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "crt-tv-look",
+   "crt-tv-look--forte",
+   "crt-tv-look--leggero"
+  ]
+ },
+ {
+  "slug": "mosaico-pixelazione",
+  "stato": "non-scritta",
+  "motivo": "Mosaic richiede una pixelazione a blocchi del contenuto (campionamento a griglia): gli adapter non hanno una primitiva di pixelazione, i filtri SVG disponibili sono solo directional-blur, displace, grain, chromatic. Una griglia di quadrati sovrapposta non sarebbe un mosaico."
+ },
+ {
+  "slug": "null-controller-spinta",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "null-controller-spinta",
+    "ssimMinimo": 0.9983,
+    "foglio": "library/techniques/null-controller-spinta/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "null-controller-spinta--laterale-forte",
+    "ssimMinimo": 0.9977,
+    "foglio": "library/techniques/null-controller-spinta/previews/laterale-forte/foglio.jpg"
+   },
+   {
+    "caso": "null-controller-spinta--solo-scala",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/null-controller-spinta/previews/solo-scala/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "banconota-cilindro-3d",
+  "stato": "non-scritta",
+  "motivo": "CC Cylinder piega il livello come un cilindro (curvatura della superficie): gli adapter hanno solo rotazioni rigide rotateX/Y e translateZ di un piano, nessuna deformazione. Ridurla a un flip piatto duplicherebbe card-flip-3d e non sarebbe la piega."
+ },
+ {
+  "slug": "split-text-into-layers",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "split-text-into-layers",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/split-text-into-layers/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "split-text-into-layers--lento",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/split-text-into-layers/previews/lento/foglio.jpg"
+   },
+   {
+    "caso": "split-text-into-layers--per-lettera",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/split-text-into-layers/previews/per-lettera/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

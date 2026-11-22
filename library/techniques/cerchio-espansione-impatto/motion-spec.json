@@ -1,0 +1,358 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-105",
+ "slug": "cerchio-espansione-impatto",
+ "name": "Cerchio che si espande come impatto",
+ "category": "forma",
+ "description": "Un cerchio bianco si espande da zero fino a riempire lo schermo con picco di velocità all'inizio (onda d'urto o flash dopo il click): maschera circolare in espansione più un anello che si allarga. Il lampo poi svanisce e la scena torna visibile.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "IMPACT",
+   "label": "Testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing dell'espansione (picco a sinistra)"
+  },
+  "raggioFinale": {
+   "type": "number",
+   "default": 75,
+   "min": 10,
+   "max": 150,
+   "step": 1,
+   "label": "Raggio finale del cerchio (% del riferimento: 75 copre gli angoli)"
+  },
+  "centroX": {
+   "type": "number",
+   "default": 50,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "label": "Centro X (%)"
+  },
+  "centroY": {
+   "type": "number",
+   "default": 50,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "label": "Centro Y (%)"
+  },
+  "coloreOnda": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore dell'onda (bianco o nero)"
+  },
+  "spessoreAnello": {
+   "type": "number",
+   "default": 16,
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore dell'anello (px)"
+  },
+  "scalaAnello": {
+   "type": "number",
+   "default": 5,
+   "min": 1,
+   "max": 12,
+   "step": 0.1,
+   "label": "Scala finale dell'anello"
+  },
+  "coloreScena": {
+   "type": "color",
+   "default": "#1c3b6b",
+   "label": "Scena: colore"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "scenaFondo",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreScena"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "scenaTesto",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "anello",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": {
+     "template": "{centroX}%"
+    },
+    "top": {
+     "template": "{centroY}%"
+    },
+    "width": "400px",
+    "height": "400px",
+    "marginLeft": "-200px",
+    "marginTop": "-200px",
+    "borderRadius": "200px",
+    "boxSizing": "border-box",
+    "borderStyle": "solid",
+    "borderColor": {
+     "param": "coloreOnda"
+    },
+    "borderWidth": {
+     "param": "spessoreAnello",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "onda",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "ondaFondo",
+   "type": "shape",
+   "parent": "onda",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreOnda"
+    },
+    "zIndex": -1
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "onda",
+   "property": "clipCircle",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "centroX"
+      },
+      {
+       "param": "centroY"
+      }
+     ]
+    },
+    {
+     "t": 0.6,
+     "value": [
+      {
+       "param": "raggioFinale"
+      },
+      {
+       "param": "centroX"
+      },
+      {
+       "param": "centroY"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "onda",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.6,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "power3.in"
+    }
+   ]
+  },
+  {
+   "element": "anello",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.8,
+     "value": {
+      "param": "scalaAnello"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "anello",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.5,
+     "value": 1
+    },
+    {
+     "t": 0.8,
+     "value": 0,
+     "easing": "power3.in"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena visibile; il cerchio ha raggio 0.",
+  "final": "Flash svanito: scena visibile, anello e onda trasparenti."
+ },
+ "constraints": [
+  "Il cerchio è un clip-path circle(): il raggio è in % del riferimento sqrt((w²+h²)/2) ≈ 1553 px, quindi 75 copre gli angoli dal centro. Il picco di velocità a sinistra viene dall'easing expo.out.",
+  "L'anello è un div con bordo (400 px, scala da 0): approssima il cerchio con stroke del tutorial.",
+  "Non modellato: il bordo turbolento (Turbulent Displace con Complexity/Amount/Size): il clip-path ha il bordo netto. Il track matte su «car BG» e la variante con maschera invertita che si chiude non sono modellati a parte.",
+  "Valori stimati: durata 30 fotogrammi, il flash svanisce dal 60% (il tutorial non dà durate), spessore anello 16 px, scala anello 5, colore della scena. Dal tutorial: size iniziale 0."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "onda",
+    "property": "clipCircle",
+    "equals": [
+     0,
+     50,
+     50
+    ],
+    "when": {
+     "centroX": 50,
+     "centroY": 50
+    }
+   },
+   {
+    "frame": "end",
+    "element": "onda",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "anello",
+    "property": "opacity",
+    "equals": 0
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

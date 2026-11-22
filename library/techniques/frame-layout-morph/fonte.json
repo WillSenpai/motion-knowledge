@@ -1,0 +1,72 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «frame-layout-morph»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "frame-layout-morph",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "-vOouetMTno",
+   "titolo": "How to make Viral SAAS Editing Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-vOouetMTno&t=1555s",
+   "minuti": [
+    "25:55",
+    "30:40"
+   ]
+  },
+  {
+   "id": "YyWOrPP9plg",
+   "titolo": "You need these seamless transition for UI Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=YyWOrPP9plg&t=313s",
+   "minuti": [
+    "5:13",
+    "7:24"
+   ]
+  },
+  {
+   "id": "e8PBPn6G73w",
+   "titolo": "How to actually make Apple UI Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=e8PBPn6G73w&t=266s",
+   "minuti": [
+    "4:26",
+    "5:09"
+   ]
+  },
+  {
+   "id": "yhouCS4nWUs",
+   "titolo": "Create this animation once and use it forever | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=yhouCS4nWUs&t=118s",
+   "minuti": [
+    "1:58",
+    "4:28"
+   ]
+  }
+ ],
+ "principio": "La cornice cambia forma (da verticale a orizzontale, o si allarga) con keyframe di size e posizione su cornice, cover, grafico e testi sugli stessi keyframe e curva a campana compressa; gli elementi interni vanno verso gli angoli e svaniscono a opacità 0, liberando la scena.",
+ "passi_ae": [
+  "Keyframe di size e position sulla cover e sulla cornice",
+  "Cover: keyframe a 1267 (il parlato dice solo il valore, senza etichetta chiara: size o X) e Y 610",
+  "Cornice: size 1110 e Y 357",
+  "Grafico: keyframe su mask path, scala e posizione; repeater 1 riallineato con la posizione",
+  "Testi e pulsante: keyframe di posizione; il testo riceve l'animazione di reveal",
+  "Selezionare i keyframe, F9 per Easy Ease, Graph Editor e mid graph; con constrain proportions disattivato usare il plugin flow per modificare tutti i punti",
+  "Comprimere i keyframe per un movimento piu veloce",
+  "Copiare e incollare i keyframe della cornice in un altro punto e poi comprimerli",
+  "Keyframe di Size sul frame, poi espansione",
+  "Selezionare icona e testo, keyframe di Position, spostamento in basso a destra"
+ ],
+ "keywords": [
+  "morph",
+  "cornice",
+  "layout",
+  "frame"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

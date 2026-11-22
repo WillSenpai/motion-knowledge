@@ -1,0 +1,329 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-114",
+ "slug": "null-controller-spinta",
+ "name": "Null controller con spinta e rotazione",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Tutti gli elementi sono figli di un unico controller (il null di After Effects) che dà un colpo di posizione, una rotazione di circa 2° che torna a 0 e una scala che scende a 98% e risale: elementi insieme in un unico movimento con rimbalzo morbido. Il rimbalzo da espressione è reso con spring.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "PUSH",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 24,
+   "min": 4,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "direzione": {
+   "type": "enum",
+   "options": [
+    "up",
+    "down",
+    "left",
+    "right"
+   ],
+   "default": "up",
+   "label": "Da dove arriva il colpo di posizione"
+  },
+  "colpo": {
+   "type": "number",
+   "default": 60,
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Entità del colpo di posizione (px)"
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 2,
+   "min": 0,
+   "max": 20,
+   "step": 0.5,
+   "unit": "deg",
+   "label": "Rotazione iniziale (°, torna a 0)"
+  },
+  "scala": {
+   "type": "number",
+   "default": 0.98,
+   "min": 0.5,
+   "max": 1,
+   "step": 0.01,
+   "label": "Scala della spinta (0,98 = 98%)"
+  },
+  "quotaSpinta": {
+   "type": "number",
+   "default": 0.2,
+   "min": 0.05,
+   "max": 0.6,
+   "step": 0.05,
+   "label": "Quota della durata in cui la scala scende"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "spring(0.5)",
+   "suggested": [
+    "spring(0.5)",
+    "spring(0.4)",
+    "back.out(1.5)",
+    "expo.out"
+   ],
+   "label": "Easing del ritorno (rimbalzo)"
+  },
+  "coloreCard1": {
+   "type": "color",
+   "default": "#e8b04a",
+   "label": "Colore card 1"
+  },
+  "coloreCard2": {
+   "type": "color",
+   "default": "#4a7de8",
+   "label": "Colore card 2"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 180,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "controller",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": "60px"
+   }
+  },
+  {
+   "id": "card1",
+   "type": "shape",
+   "parent": "controller",
+   "style": {
+    "width": "700px",
+    "height": "220px",
+    "borderRadius": "50px",
+    "background": {
+     "param": "coloreCard1"
+    },
+    "boxShadow": "0 16px 32px rgba(0,0,0,0.35)"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "controller",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "card2",
+   "type": "shape",
+   "parent": "controller",
+   "style": {
+    "width": "700px",
+    "height": "220px",
+    "borderRadius": "50px",
+    "background": {
+     "param": "coloreCard2"
+    },
+    "boxShadow": "0 16px 32px rgba(0,0,0,0.35)"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "controller",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "colpo",
+      "direction": "direzione"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "controller",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazione"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "controller",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "quotaSpinta"
+     },
+     "value": {
+      "param": "scala"
+     },
+     "easing": "power3.out"
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Controller spostato di «colpo» px, ruotato di «rotazione» gradi, scala 1.",
+  "final": "Controller a riposo: posizione [0, 0], rotazione 0, scala 1. In mezzo il rimbalzo della spring."
+ },
+ "constraints": [
+  "Il rimbalzo dell'espressione incollata dai commenti del video non è replicato: spring(0.5) è un'approssimazione dichiarata (stessa sensazione di ritorno con piccolo overshoot, non gli stessi valori).",
+  "Valori di Bart: rotazione 2° (in un caso keyframe -5 poi 0), scala 98%. Il colpo di posizione non ha un valore citato: 60 px è una stima.",
+  "Il controller è un group: ruota e scala attorno al centro del quadro, che coincide con l'ancora del null."
+ ],
+ "requires": [
+  "easing-curves",
+  "null-controller-globale"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "controller",
+    "property": "translate",
+    "equals": [
+     0,
+     60
+    ],
+    "when": {
+     "colpo": 60,
+     "direzione": "up"
+    }
+   },
+   {
+    "frame": 0,
+    "element": "controller",
+    "property": "rotate",
+    "equals": 2,
+    "when": {
+     "rotazione": 2
+    }
+   },
+   {
+    "frame": 0,
+    "element": "controller",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "controller",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "controller",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "controller",
+    "property": "scale",
+    "equals": 1
+   }
+  ]
+ }
+}

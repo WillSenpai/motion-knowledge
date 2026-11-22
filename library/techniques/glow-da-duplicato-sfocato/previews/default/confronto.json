@@ -1,0 +1,33 @@
+{
+  "compId": "glow-da-duplicato-sfocato",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999633
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999322
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999243
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999224
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.99921
+    }
+  ],
+  "creato": "2026-11-22T16:09:56.323Z",
+  "ssimMinimo": 0.99921
+}

@@ -1,0 +1,249 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-102",
+ "slug": "inner-glow-gradiente-logo",
+ "name": "Gradiente di sfondo con inner glow",
+ "category": "grafico",
+ "version": "1.0.0",
+ "description": "Sfondo con gradiente dal colore del brand a una tonalità più scura (Gradient Ramp) e un Inner Glow chiaro lungo il bordo (colore preso dal logo o dalla penna) che dà profondità interna. L'opacità del bagliore (50% al picco) sale e scende col movimento: parte da 0, arriva al massimo a metà e torna a 0.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LOGO",
+   "label": "Testo del logo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "expo.out"
+   ]
+  },
+  "coloreBrand": {
+   "type": "color",
+   "default": "#4aa8ff",
+   "label": "Gradiente: colore iniziale (brand)"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#0a3a8c",
+   "label": "Gradiente: colore finale (più scuro)"
+  },
+  "angolo": {
+   "type": "number",
+   "default": 160,
+   "label": "Angolo del gradiente (gradi)",
+   "min": 0,
+   "max": 360,
+   "step": 1,
+   "unit": "deg"
+  },
+  "coloreGlow": {
+   "type": "color",
+   "default": "#9fd6ff",
+   "label": "Colore dell'inner glow"
+  },
+  "size": {
+   "type": "number",
+   "default": 220,
+   "label": "Size dell'inner glow (px)",
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "spread": {
+   "type": "number",
+   "default": 20,
+   "label": "Choke / espansione (px)",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "opacita": {
+   "type": "number",
+   "default": 50,
+   "label": "Opacità massima dell'inner glow (%)",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "%"
+  },
+  "color": {
+   "type": "color",
+   "default": "#cfe9ff",
+   "label": "Colore del testo (blu più chiaro)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 260,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0a3a8c",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "sfondo",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "backgroundImage": {
+     "template": "linear-gradient({angolo|deg}, {coloreBrand} 0%, {coloreScuro} 100%)"
+    }
+   }
+  },
+  {
+   "id": "bagliore",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "boxShadow": {
+     "template": "inset 0px 0px {size|px} {spread|px} {coloreGlow}"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "bagliore",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": {
+      "param": "opacita",
+      "scale": 0.01
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Solo il gradiente, senza bagliore interno.",
+  "final": "Gradiente senza bagliore (l'opacità è tornata a 0); a metà durata il bagliore interno è al massimo."
+ },
+ "constraints": [
+  "Inner Glow = box-shadow inset su un livello trasparente sopra il gradiente e sotto il testo (come un layer style sullo sfondo). La size di After Effects e la sfocatura CSS in px non coincidono: valori stimati (size 220, choke 20).",
+  "Valore citato: opacità del bagliore 50%. I colori (azzurro, blu più scuro, bagliore chiaro) sono quelli descritti a parole nella fonte: gli esadecimali sono stimati.",
+  "Il bagliore sale e scende allineato ai keyframe della penna nel video originale (tempi ritoccati a mano): qui picco centrale con easing power2.inOut, stimato. La penna non è modellata.",
+  "Gradient Ramp lineare a due colori; sfondo e bagliore hanno zIndex -1 per restare dietro al testo."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "bagliore",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 30,
+    "element": "bagliore",
+    "property": "opacity",
+    "equals": 0.5,
+    "when": {
+     "durationInFrames": 60,
+     "opacita": 50
+    }
+   },
+   {
+    "frame": "end",
+    "element": "bagliore",
+    "property": "opacity",
+    "equals": 0
+   }
+  ]
+ }
+}

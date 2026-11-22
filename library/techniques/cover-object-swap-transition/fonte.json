@@ -1,0 +1,79 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «cover-object-swap-transition»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "cover-object-swap-transition",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "3yMu6A5u4Kc",
+   "titolo": "Master Realistic Edits in 10 Minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=3yMu6A5u4Kc&t=466s",
+   "minuti": [
+    "7:46",
+    "9:14"
+   ]
+  },
+  {
+   "id": "gCE4T6ebYy8",
+   "titolo": "I made NETFLIX AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gCE4T6ebYy8&t=722s",
+   "minuti": [
+    "12:02",
+    "13:56"
+   ]
+  },
+  {
+   "id": "hkuX84lHDa8",
+   "titolo": "I recreated Vox Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hkuX84lHDa8&t=723s",
+   "minuti": [
+    "12:03",
+    "13:52"
+   ]
+  },
+  {
+   "id": "o99OBn458K0",
+   "titolo": "BartVFX creates 3D Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=o99OBn458K0&t=240s",
+   "minuti": [
+    "4:00",
+    "4:43"
+   ]
+  }
+ ],
+ "principio": "Un oggetto grande (banconota, polaroid, banner, nuvola) vicino alla camera attraversa lo schermo ruotando e ingrandendosi fino a coprire tutto; nel momento di copertura si sostituisce testo o sfondo, e l'oggetto poi si allontana. Il cambio resta invisibile perché nascosto dall'oggetto.",
+ "passi_ae": [
+  "Ctrl+Shift+D per tagliare il livello del testo nel punto del cambio, poi nuovo testo (cifra con un valore)",
+  "Duplicare il livello banconota front come cover, con render su full invece che outside",
+  "Scala per riempire lo schermo, rotazione a 180 gradi e keyframe espansi per il movimento veloce",
+  "Trim di front e back insieme alla fine del passaggio",
+  "Tagliare le miniature e il logo alla posizione del picco netto",
+  "Duplicare il banner dopo il taglio e spostare i duplicati in alto e in basso",
+  "Keyframe di Position sui livelli selezionati con Alt+Shift+P (scorciatoia detta nel parlato)",
+  "Regolare Z per mettere davanti i banner superiori e dietro quello centrale",
+  "Importare le nuvole, attivare il 3D e ricentrare (Ctrl+Alt+Home)",
+  "Duplicare la nuvola, avvicinarla alla camera su Z e scalarla fino a coprire lo schermo"
+ ],
+ "keywords": [
+  "oggetto",
+  "che",
+  "copre",
+  "schermo",
+  "per",
+  "cambiare",
+  "scena",
+  "cover",
+  "object",
+  "swap",
+  "transition"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

@@ -1,0 +1,73 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «hold-keyframe-stepped-motion»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "hold-keyframe-stepped-motion",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "BcqgBZDSzKQ",
+   "titolo": "Use these Effects to create Banger Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BcqgBZDSzKQ&t=258s",
+   "minuti": [
+    "4:18",
+    "4:39"
+   ]
+  },
+  {
+   "id": "W_bqdpP8TEM",
+   "titolo": "Glitch Effect Made Easy (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=W_bqdpP8TEM&t=141s",
+   "minuti": [
+    "2:21",
+    "2:21"
+   ]
+  },
+  {
+   "id": "gr-znnBnhpk",
+   "titolo": "How to make iMessage Text Bubble Animation in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gr-znnBnhpk&t=743s",
+   "minuti": [
+    "12:23",
+    "13:05"
+   ]
+  },
+  {
+   "id": "ogPJfbh9W5c",
+   "titolo": "How to actually make Viral UI Animations | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ogPJfbh9W5c&t=778s",
+   "minuti": [
+    "12:58",
+    "13:22"
+   ]
+  }
+ ],
+ "principio": "Toggle Hold Keyframe fa saltare il valore senza interpolazione: tagli secchi di scala, o cursori e barre che scattano da una posizione all'altra ogni circa 3 frame come un clic su interfaccia.",
+ "passi_ae": [
+  "Creare un keyframe di scala e zoomare a circa un frame di distanza",
+  "Tasto destro sul keyframe, Toggle Hold Keyframe",
+  "Estendere il keyframe per mantenere lo stato dopo il salto",
+  "Seleziona tutti i keyframe, clic destro > Toggle Hold Keyframe",
+  "Livello 'vertical bar' con keyframe di Position posti a ogni lettera",
+  "Selezionare i keyframe e attivare Toggle Hold Keyframe per lo scatto",
+  "Creare un keyframe di Position all'inizio del livello di selezione.",
+  "Spostarsi di tre frame e salire, poi altri tre frame e salire ancora.",
+  "Selezionare i keyframe, click destro, Toggle Hold Keyframe."
+ ],
+ "keywords": [
+  "keyframe",
+  "hold",
+  "per",
+  "salti",
+  "netti",
+  "stepped",
+  "motion"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

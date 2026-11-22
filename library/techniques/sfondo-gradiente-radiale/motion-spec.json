@@ -1,0 +1,268 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-110",
+ "slug": "sfondo-gradiente-radiale",
+ "name": "Sfondo con gradiente radiale",
+ "category": "grafico",
+ "description": "Un solido «BG» con Gradient Ramp radiale, centro al centro del quadro, dal blu chiaro al blu scuro (o dal bianco al nero) a bassa opacità: dà profondità e fa risaltare il soggetto. Con i colori invertiti funge da vignetta. Entra in dissolvenza con un lieve respiro di scala.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "DEPTH",
+   "label": "Testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 40,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "expo.out"
+   ],
+   "label": "Easing dell'ingresso"
+  },
+  "coloreCentro": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore al centro (inizio rampa: bianco)"
+  },
+  "coloreBordo": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Colore ai bordi (fine rampa: nero; blu scuro in variante)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 75,
+   "min": 20,
+   "max": 150,
+   "step": 1,
+   "unit": "%",
+   "label": "Raggio della rampa (% dalla distanza centro-angolo)"
+  },
+  "centroX": {
+   "type": "number",
+   "default": 50,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "label": "Centro X (%)"
+  },
+  "centroY": {
+   "type": "number",
+   "default": 50,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "label": "Centro Y (%)"
+  },
+  "opacita": {
+   "type": "number",
+   "default": 0.35,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità del gradiente (bassa)"
+  },
+  "respiro": {
+   "type": "number",
+   "default": 1.08,
+   "min": 1,
+   "max": 1.5,
+   "step": 0.01,
+   "label": "Scala finale del gradiente (respiro)"
+  },
+  "coloreSfondo": {
+   "type": "color",
+   "default": "#1b4f9c",
+   "label": "Colore dello sfondo sotto la rampa (blu)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "bg",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreSfondo"
+    },
+    "zIndex": -2
+   }
+  },
+  {
+   "id": "rampa",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "radial-gradient(circle at {centroX}% {centroY}%, {coloreCentro} 0%, {coloreBordo} {raggio}%)"
+    },
+    "opacity": 0,
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "rampa",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacita"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "rampa",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "respiro"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Solo lo sfondo piatto, rampa trasparente.",
+  "final": "Rampa radiale visibile con la bassa opacità scelta: centro chiaro, bordi scuri."
+ },
+ "constraints": [
+  "Gradiente radiale CSS (circle at centro) sopra un solido di colore: il raggio è in % della distanza dal centro al lato più lontano (farthest-corner), non in px di After Effects: il valore 75 è stimato.",
+  "Per la vignetta (rampa invertita) basta scambiare coloreCentro e coloreBordo. La forma rettangolare nera (frame) di completamento e il 3D del solido non sono modellati.",
+  "Valori del tutorial: rampa Radial, centro al centro del quadro, bianco → nero (o blu scuro dopo lo scambio dei colori), opacità ridotta. L'opacità 0,35, il blu dello sfondo, il respiro di scala e la durata sono stimati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "rampa",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "rampa",
+    "property": "opacity",
+    "equals": 0.35,
+    "when": {
+     "opacita": 0.35
+    }
+   },
+   {
+    "frame": "end",
+    "element": "rampa",
+    "property": "scale",
+    "equals": 1.08,
+    "when": {
+     "respiro": 1.08
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

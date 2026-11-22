@@ -1,0 +1,71 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «flash-esposizione-keyframe»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "flash-esposizione-keyframe",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "BDXRuLqf1dk",
+   "titolo": "Make Animated PC Menu (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BDXRuLqf1dk&t=341s",
+   "minuti": [
+    "5:41",
+    "7:11"
+   ]
+  },
+  {
+   "id": "DWvQGvRl1lI",
+   "titolo": "Top 1% of Video Editors Use This Method | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DWvQGvRl1lI&t=358s",
+   "minuti": [
+    "5:58",
+    "6:20"
+   ]
+  },
+  {
+   "id": "aBG8Or7xBng",
+   "titolo": "How to actually edit Viral 3D Reels (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=aBG8Or7xBng&t=429s",
+   "minuti": [
+    "7:09",
+    "7:49"
+   ]
+  },
+  {
+   "id": "hHrHLDZt5aE",
+   "titolo": "How to Create Expensive Looking Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hHrHLDZt5aE&t=549s",
+   "minuti": [
+    "9:09",
+    "9:52"
+   ]
+  }
+ ],
+ "principio": "Un keyframe di Exposure (Toggle Hold per saltare senza interpolare, -2 sullo sfondo) o Curves in modalità Add accende o scurisce un elemento per un istante, come un click o un colpo luminoso.",
+ "passi_ae": [
+  "Applicare l'effetto Exposure a ogni barra",
+  "Premere U per mostrare i keyframe, poi impostare Exposure a -2 quando il puntatore è sulla barra",
+  "Copiare e incollare i keyframe dell'opacità del puntatore per allineare i tempi",
+  "Estendere o accorciare i keyframe in base alla velocità del puntatore",
+  "Keyframe di Exposure sulla miniatura, poi la schiarisce appena dopo qualche frame",
+  "Creare un keyframe di Exposure sullo sfondo e portarlo a -2",
+  "Nel Graph Editor allineare il keyframe al picco del movimento",
+  "Selezionare i keyframe e attivare Toggle Hold Keyframe, cosi' il valore non diminuisce gradualmente",
+  "Copiare l'esposizione sul personaggio e allinearla con il picco e con lo shake",
+  "Adjustment layer 'curves' di due frame, sopra il cambio"
+ ],
+ "keywords": [
+  "flash",
+  "esposizione",
+  "con",
+  "keyframe"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

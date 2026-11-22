@@ -1,0 +1,66 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «split-text-into-layers»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "split-text-into-layers",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "DWvQGvRl1lI",
+   "titolo": "Top 1% of Video Editors Use This Method | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DWvQGvRl1lI&t=224s",
+   "minuti": [
+    "3:44",
+    "4:54"
+   ]
+  },
+  {
+   "id": "UO61KfSizao",
+   "titolo": "5 Ways to Improve Your Editing Workflow | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=UO61KfSizao&t=83s",
+   "minuti": [
+    "1:23",
+    "1:23"
+   ]
+  },
+  {
+   "id": "aa2G0AK_NEI",
+   "titolo": "Master That Editing Style in 10 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=aa2G0AK_NEI&t=90s",
+   "minuti": [
+    "1:30",
+    "1:50"
+   ]
+  }
+ ],
+ "principio": "Si separa la frase in un livello per parola (script gratuito Split Text, o livelli centrati sulla stessa posizione) o per lettera (maschera rettangolare su copie del livello), così ogni parte ha il proprio movimento.",
+ "passi_ae": [
+  "Testo 'Season 5, out now' diviso in livelli separati per parola",
+  "Paragrafo centrato e parole allineate alla posizione della parola superiore",
+  "Espressione di posizione copiata dal frame e incollata con Alt+clic sul cronometro",
+  "Usa lo script gratuito Split Text (Jake in Motion)",
+  "Anima i layer parola per parola",
+  "Rectangle tool sulla prima lettera",
+  "Ctrl+D per duplicare il layer, doppio click sulla maschera e spostala a destra",
+  "Ripeti per tutte le lettere, regolando la maschera per mostrare solo la lettera"
+ ],
+ "keywords": [
+  "dividere",
+  "testo",
+  "livelli",
+  "per",
+  "parola",
+  "lettera",
+  "split",
+  "text",
+  "into",
+  "layers"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

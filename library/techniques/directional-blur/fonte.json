@@ -1,0 +1,64 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «directional-blur»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "directional-blur",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "hHrHLDZt5aE",
+   "titolo": "How to Create Expensive Looking Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hHrHLDZt5aE&t=290s",
+   "minuti": [
+    "4:50",
+    "5:32"
+   ]
+  },
+  {
+   "id": "qsFpXYhL15A",
+   "titolo": "Full 3D Animation Tutorial (Watch me edit) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=qsFpXYhL15A&t=558s",
+   "minuti": [
+    "9:18",
+    "9:40"
+   ]
+  },
+  {
+   "id": "yh-qxpzAE7s",
+   "titolo": "Steal my Viral 3D Editing Tricks (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=yh-qxpzAE7s&t=665s",
+   "minuti": [
+    "11:05",
+    "11:47"
+   ]
+  }
+ ],
+ "principio": "Adjustment layer con Gaussian Blur direzionale (orizzontale e poi verticale, anche scala 117% e direzione keyframata) crea shake o transizioni di sfocatura di due frame tra due scene.",
+ "passi_ae": [
+  "Duplicare il layer grid, rinominarlo 'blur', spostarlo di 2 frame a destra",
+  "Eliminare il noise, aggiungere Transform con scala 117",
+  "Directional Blur: blur tra 150 e 160",
+  "Keyframe di Direction a 90 gradi al primo frame, poi un secondo keyframe nel frame successivo",
+  "Nuovo adjustment layer chiamato Blur, tagliato a due frame",
+  "Aggiungere Gaussian Blur, aumentare la sfocatura e impostare su Horizontal",
+  "Adjustment layer con Gaussian Blur, valore aumentato, direzione Horizontal",
+  "Duplicare il layer, impostare Vertical e posizionarlo sopra",
+  "Aumentare i valori per un effetto piu intenso; verificare con motion blur attivo"
+ ],
+ "keywords": [
+  "sfocatura",
+  "direzionale",
+  "per",
+  "movimento",
+  "directional",
+  "blur"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

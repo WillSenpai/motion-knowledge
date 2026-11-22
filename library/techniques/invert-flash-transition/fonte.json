@@ -1,0 +1,72 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «invert-flash-transition»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "invert-flash-transition",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "579g9MPOkBs",
+   "titolo": "The Editing Style Every Editor Should Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=579g9MPOkBs&t=1629s",
+   "minuti": [
+    "27:09",
+    "28:14"
+   ]
+  },
+  {
+   "id": "GTKuV-OK8rc",
+   "titolo": "Hook Your Viewers with These Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=GTKuV-OK8rc&t=20s",
+   "minuti": [
+    "0:20",
+    "1:25"
+   ]
+  },
+  {
+   "id": "aBG8Or7xBng",
+   "titolo": "How to actually edit Viral 3D Reels (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=aBG8Or7xBng&t=656s",
+   "minuti": [
+    "10:56",
+    "11:19"
+   ]
+  },
+  {
+   "id": "hHrHLDZt5aE",
+   "titolo": "How to Create Expensive Looking Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hHrHLDZt5aE&t=112s",
+   "minuti": [
+    "1:52",
+    "2:35"
+   ]
+  }
+ ],
+ "principio": "Un adjustment layer di un solo frame con Invert (più Tint e Curves) crea un flash negativo nel punto di cambio; può essere abbinato a blur orizzontale, a un secondo frame con twirl e zoom, a Turbulent Displace duplicato e invertito, o rivelato da una maschera rettangolare che attraversa lo schermo.",
+ "passi_ae": [
+  "Adjustment layer 'Torb' tagliato a un frame, Turbulent Displace con displacement orizzontale e complessità alzata",
+  "Layer duplicato e spostato a destra; 'Torb' eliminato, il duplicato rinominato 'Invert' con Invert e Tint",
+  "Build-up accorciato con U; F9 e grafico nel Graph Editor",
+  "Motion blur attivato",
+  "Layer > New > Adjustment Layer, durata ridotta a un frame, posto un frame prima del cambio scena",
+  "Effetto Invert, Tint opzionale",
+  "Gaussian Blur con Blur Dimensions su Horizontal e Blurriness a circa 350",
+  "Livello duplicato, spostato un frame avanti, Gaussian Blur eliminato",
+  "Effetto Twirl con Angle aumentato",
+  "Transform > Scale per lo zoom"
+ ],
+ "keywords": [
+  "flash",
+  "con",
+  "invert",
+  "tint",
+  "transition"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

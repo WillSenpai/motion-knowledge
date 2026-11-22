@@ -1,0 +1,63 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «lampeggio-opacita-hold»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "lampeggio-opacita-hold",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "OCmevvDMdtg",
+   "titolo": "Grab Attention with Text Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=OCmevvDMdtg&t=144s",
+   "minuti": [
+    "2:24",
+    "2:46"
+   ]
+  },
+  {
+   "id": "Oc9OO2oStQQ",
+   "titolo": "This Editing Niche is Underrated | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Oc9OO2oStQQ&t=194s",
+   "minuti": [
+    "3:14",
+    "3:34"
+   ]
+  },
+  {
+   "id": "gr-znnBnhpk",
+   "titolo": "How to make iMessage Text Bubble Animation in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gr-znnBnhpk&t=805s",
+   "minuti": [
+    "13:25",
+    "14:05"
+   ]
+  }
+ ],
+ "principio": "L'opacità alterna 0% e 100% ogni uno o due frame con Toggle Hold, oppure in ping-pong con loopOut('pingpong'), per un cursore o una texture che lampeggia netta senza grigi.",
+ "passi_ae": [
+  "keyframe di opacita con 0% a +2 frame, poi 100% a +2 frame",
+  "copiare gli ultimi due keyframe e incollarli a +1 frame",
+  "selezionare tutti i keyframe, clic destro > Toggle Hold Keyframe",
+  "Texture Labs 'Glass 120' sul timeline come sfondo",
+  "Nuovo solid quasi bianco chiamato WhiteBG, ritagliato con il Rectangle tool sulla posizione del soggetto",
+  "Modalità del layer WhiteBG: Overlay",
+  "Opacity: keyframe con T, poi un fotogramma dopo valore 0%; copia e incolla dei due keyframe per ripetere il flicker",
+  "Paper 361 sopra il testo, posizionata a sinistra, modalità Overlay, track matte collegato al WhiteBG e poi al null 'all one'",
+  "Keyframe di Opacity del cursore, portato a 0%",
+  "Alt+click sullo stopwatch, espressione loopOut('pingpong')"
+ ],
+ "keywords": [
+  "lampeggio",
+  "opacità",
+  "scatti",
+  "opacita",
+  "hold"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

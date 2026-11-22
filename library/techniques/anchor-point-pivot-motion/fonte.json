@@ -1,0 +1,75 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «anchor-point-pivot-motion»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "anchor-point-pivot-motion",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "V3kmfAcidbg",
+   "titolo": "How to actually Morph Shapes for UI Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=V3kmfAcidbg&t=518s",
+   "minuti": [
+    "8:38",
+    "9:02"
+   ]
+  },
+  {
+   "id": "aa2G0AK_NEI",
+   "titolo": "Master That Editing Style in 10 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=aa2G0AK_NEI&t=110s",
+   "minuti": [
+    "1:50",
+    "2:12"
+   ]
+  },
+  {
+   "id": "blCH-34Y6yo",
+   "titolo": "How to Actually Create Viral Instagram Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=blCH-34Y6yo&t=1634s",
+   "minuti": [
+    "27:14",
+    "28:21"
+   ]
+  },
+  {
+   "id": "vYrYocFsONw",
+   "titolo": "Every Editor Should Know This | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=vYrYocFsONw&t=191s",
+   "minuti": [
+    "3:11",
+    "4:00"
+   ]
+  }
+ ],
+ "principio": "Spostare l'anchor point (al bordo, in basso al centro, al centro di un gruppo) fa ruotare o crescere il layer attorno a quel perno: oscillazione con rotazione negativa e bounce, crescita da zero dal bordo inferiore con rotazione da -50 a 0, orbita di copertine attorno a un centro comune con rotazione del null fino a 90 gradi. Ricentrare gli anchor delle lettere prima di raggrupparle.",
+ "passi_ae": [
+  "Tasto Y per l'anchor point, trascinalo con Ctrl per lo snap",
+  "Keyframe di Rotation, all'indietro, valore negativo",
+  "Alt+click sullo stopwatch di Rotation e incolla l'espressione di rimbalzo",
+  "Ricentra l'anchor point di ogni lettera con una scorciatoia personalizzata (il relatore la indica come Ctrl+Alt+Home, con dubbio)",
+  "Tasto A per mostrare l'anchor point e posizionarlo al centro dell'orbita",
+  "Tasto R per i keyframe di Rotation su tutti i livelli",
+  "Ctrl+Alt sulla selezione per modificare proporzionalmente i valori e creare il cerchio",
+  "Null di gruppo: rotazione di circa 90 gradi",
+  "Alt+Shift+T per i keyframe di Opacity, partendo da 0%",
+  "S e Shift+R per keyframe di scala e rotazione, spostare avanti di 3 frame"
+ ],
+ "keywords": [
+  "movimenti",
+  "attorno",
+  "punto",
+  "ancoraggio",
+  "anchor",
+  "point",
+  "pivot",
+  "motion"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

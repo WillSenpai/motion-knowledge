@@ -1,0 +1,33 @@
+{
+  "compId": "directional-blur--intensa",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994588
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.994909
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.994909
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.994939
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.994588
+    }
+  ],
+  "creato": "2026-11-22T16:27:02.754Z",
+  "ssimMinimo": 0.994588
+}

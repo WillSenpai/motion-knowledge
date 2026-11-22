@@ -1,0 +1,499 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-093",
+ "slug": "frame-layout-morph",
+ "name": "Frame Layout Morph",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "La cornice cambia forma (da verticale a orizzontale, o si allarga) con keyframe di larghezza e altezza sulla stessa curva a campana (Easy Ease compresso); cover, titolo e icona interni seguono la cornice: titolo e icona scivolano verso gli angoli e svaniscono a opacità 0, liberando la scena. In After Effects sono keyframe di Size e Position su cornice, cover, grafico e testi.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "FRAME",
+   "label": "Testo del titolo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "label": "Durata (fotogrammi)",
+   "min": 8,
+   "max": 600
+  },
+  "larghezzaIniziale": {
+   "type": "number",
+   "default": 560,
+   "label": "Larghezza iniziale cornice (px)",
+   "min": 120,
+   "max": 1080,
+   "step": 1,
+   "unit": "px"
+  },
+  "altezzaIniziale": {
+   "type": "number",
+   "default": 980,
+   "label": "Altezza iniziale cornice (px)",
+   "min": 120,
+   "max": 1920,
+   "step": 1,
+   "unit": "px"
+  },
+  "larghezzaFinale": {
+   "type": "number",
+   "default": 980,
+   "label": "Larghezza finale cornice (px)",
+   "min": 120,
+   "max": 1080,
+   "step": 1,
+   "unit": "px"
+  },
+  "altezzaFinale": {
+   "type": "number",
+   "default": 560,
+   "label": "Altezza finale cornice (px)",
+   "min": 120,
+   "max": 1920,
+   "step": 1,
+   "unit": "px"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 36,
+   "label": "Angoli arrotondati (px)",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "distanzaCorner": {
+   "type": "number",
+   "default": 420,
+   "label": "Spostamento di titolo e icona verso gli angoli (px)",
+   "min": 0,
+   "max": 1200,
+   "step": 10,
+   "unit": "px"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "sine.inOut"
+   ]
+  },
+  "coloreCornice": {
+   "type": "color",
+   "default": "#1c1a22",
+   "label": "Colore della cornice (sotto la cover)"
+  },
+  "coloreBordo": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del bordo"
+  },
+  "spessoreBordo": {
+   "type": "number",
+   "default": 6,
+   "label": "Spessore del bordo (px)",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "px"
+  },
+  "coloreIcona": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore dell'icona"
+  },
+  "immagine": {
+   "type": "string",
+   "default": "",
+   "label": "Immagine di copertina (URL o file; vuoto = gradiente)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 96,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "cornice",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "width": {
+     "param": "larghezzaIniziale",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaIniziale",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "overflow": "hidden",
+    "position": "relative",
+    "isolation": "isolate",
+    "boxSizing": "border-box",
+    "background": {
+     "param": "coloreCornice"
+    },
+    "border": {
+     "template": "{spessoreBordo|px} solid {coloreBordo}"
+    }
+   }
+  },
+  {
+   "id": "cover",
+   "type": "image",
+   "parent": "cornice",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "param": "immagine",
+     "url": true,
+     "fallback": "linear-gradient(155deg, #3d5a80 0%, #98c1d9 45%, #ee6c4d 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "titolo",
+   "type": "text",
+   "parent": "cornice",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "position": "absolute",
+    "left": "44px",
+    "bottom": "40px"
+   }
+  },
+  {
+   "id": "icona",
+   "type": "shape",
+   "parent": "cornice",
+   "style": {
+    "position": "absolute",
+    "right": "40px",
+    "top": "40px",
+    "width": "90px",
+    "height": "90px",
+    "borderRadius": "45px",
+    "background": {
+     "param": "coloreIcona"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "cornice",
+   "property": "width",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "larghezzaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "larghezzaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "cornice",
+   "property": "height",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "altezzaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "altezzaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "titolo",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.7,
+     "value": [
+      {
+       "param": "distanzaCorner",
+       "scale": -0.3
+      },
+      {
+       "param": "distanzaCorner",
+       "scale": 0.3
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanzaCorner",
+       "scale": -0.3
+      },
+      {
+       "param": "distanzaCorner",
+       "scale": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "titolo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.7,
+     "value": 0,
+     "easing": "power3.in"
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "icona",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.7,
+     "value": [
+      {
+       "param": "distanzaCorner",
+       "scale": 0.3
+      },
+      {
+       "param": "distanzaCorner",
+       "scale": -0.3
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanzaCorner",
+       "scale": 0.3
+      },
+      {
+       "param": "distanzaCorner",
+       "scale": -0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "icona",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.7,
+     "value": 0,
+     "easing": "power3.in"
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Cornice verticale con cover, titolo in basso a sinistra e icona in alto a destra.",
+  "final": "Cornice orizzontale con la sola cover: titolo e icona sono usciti verso gli angoli e hanno opacità 0."
+ },
+ "constraints": [
+  "Larghezza e altezza della cornice sono animate sulla stessa curva (Easy Ease con Graph Editor «a campana»: default power2.inOut). In After Effects il tutorial anima Size e Position; qui la cornice è centrata e la posizione non serve.",
+  "Valori di Bart (cover 1267, Y 610; cornice size 1110, Y 357; opacità finale 0) sono riferiti a una composizione orizzontale e il parlato non dice se 1267 sia size o X: non usati direttamente. Dimensioni 560x980 → 980x560, spostamento degli elementi, durata e colori sono stimati per il canvas 1080x1920.",
+  "Il grafico con mask path e il repeater riallineato non sono modellati; restano cover, titolo e icona. Il comando di Trim dei livelli non serve: gli elementi escono per opacità 0.",
+  "cover ha zIndex -1 dentro la cornice (isolation isolate): un elemento position:absolute coprirebbe titolo e icona. Titolo e icona escono dalla cornice (overflow hidden) mentre svaniscono.",
+  "Immagine: se il parametro è vuoto compare un gradiente di ripiego."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "cornice",
+    "property": "width",
+    "equals": 560,
+    "when": {
+     "larghezzaIniziale": 560
+    }
+   },
+   {
+    "frame": 0,
+    "element": "cornice",
+    "property": "height",
+    "equals": 980,
+    "when": {
+     "altezzaIniziale": 980
+    }
+   },
+   {
+    "frame": "end",
+    "element": "cornice",
+    "property": "width",
+    "equals": 980,
+    "when": {
+     "larghezzaFinale": 980
+    }
+   },
+   {
+    "frame": "end",
+    "element": "cornice",
+    "property": "height",
+    "equals": 560,
+    "when": {
+     "altezzaFinale": 560
+    }
+   },
+   {
+    "frame": 0,
+    "element": "titolo",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "titolo",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "icona",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "titolo",
+    "property": "translate",
+    "equals": [
+     -126,
+     126
+    ],
+    "when": {
+     "distanzaCorner": 420
+    }
+   }
+  ]
+ }
+}

@@ -10,3 +10,15 @@
 fine
 - lotto 11: agente esito già presente · automatico-ok 4, da guardare 2 (outline-stroke-text, glitch-displacement), non scritte 0
 fine
+
+## Esecuzione 2026-11-22T15:16 · lotti 12-14 · sonnet · 3 in parallelo
+- lotto 12: agente ok: lotto 12: 4 scritte (split-shape-inverted-masks, camera-segue-elemento, flash-esposizione-keyframe, sfondo-gradiente-colori), 2 non esprimibili (blur-mappa-rumore, page-turn-carta). `valida.mjs` e i 3 · automatico-ok 3, da guardare 1 (sfondo-gradiente-colori), non scritte 2
+- lotto 14: agente ok: lotto 14: 6 scritte, 0 non esprimibili (`spotlight-ombre-proiettate` è un'approssimazione 2D, dichiarata nei `constraints`; `valida.mjs` e i 387 test passano, verifica visiva con fotogrammi Remotion). · automatico-ok 2, da guardare 4 (frame-layout-morph, frame-clip-track-matte, spotlight-ombre-proiettate, organic-expanding-mask-reveal), non scritte 0
+- lotto 13: agente ok: Il lotto 13 resta com'è: 6 scritte, 0 non esprimibili. `valida.mjs` e i test della libreria passano (363/363). · automatico-ok 2, da guardare 4 (vignette-linee-tv, griglia-sfondo, cover-object-swap-transition, staggered-opacity-crossfade-scenes), non scritte 0
+fine
+
+## Esecuzione 2026-11-22T16:03 · lotti 15-17 · sonnet · 3 in parallelo
+- lotto 15: agente ok: Lotto 15: 6 scritte, 0 non esprimibili. `valida.mjs` e i test passano (427/427), ma non ho verificato le immagini: l'anteprima Remotion si ferma su una variante altrui (`color-grade-caldo--ombre_giall · automatico-ok 5, da guardare 1 (inner-glow-gradiente-logo), non scritte 0
+- lotto 17: agente ok: lotto 17: 4 scritte, 2 non esprimibili (`mosaico-pixelazione` e `banconota-cilindro-3d`, senza primitiva di pixelazione né piega a cilindro). Validazione e test passano (452 su 452), ma ho controllato · automatico-ok 3, da guardare 1 (crt-tv-look), non scritte 2
+- lotto 16: agente ok: lotto 16: 6 scritte, 0 non esprimibili · automatico-ok 2, da guardare 4 (directional-blur, color-grade-caldo, halftone-retino, sfondo-gradiente-radiale), non scritte 0
+fine

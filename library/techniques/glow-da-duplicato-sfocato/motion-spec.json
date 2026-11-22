@@ -1,0 +1,217 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-099",
+ "slug": "glow-da-duplicato-sfocato",
+ "name": "Glow da duplicato sfocato",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Un duplicato del soggetto, sfocato (Fast Box Blur 60 o Gaussian Blur 42 con Repeat Edge Pixels) e sovrapposto in fusione Add a bassa opacità (23%, 50% per un effetto più forte), somma un alone luminoso al soggetto nitido. L'opacità del duplicato cresce da 0.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "GLOW",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.out",
+   "label": "Easing",
+   "suggested": [
+    "power2.out",
+    "expo.out",
+    "sine.inOut"
+   ]
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 42,
+   "label": "Sfocatura del duplicato (px; Gaussian 42, Fast Box Blur 60)",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "opacita": {
+   "type": "number",
+   "default": 23,
+   "label": "Opacità del duplicato (%; 23 discreto, 50 forte)",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "%"
+  },
+  "modalita": {
+   "type": "enum",
+   "default": "add",
+   "label": "Fusione del duplicato",
+   "options": [
+    "add",
+    "screen"
+   ]
+  },
+  "color": {
+   "type": "color",
+   "default": "#4f8dff",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 230,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#07090f",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "isolation": "isolate"
+   }
+  },
+  {
+   "id": "soggetto",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "duplicato",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "filter": {
+     "template": "blur({sfocatura|px})"
+    },
+    "mixBlendMode": {
+     "param": "modalita",
+     "map": {
+      "add": "plus-lighter",
+      "screen": "screen"
+     }
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "duplicato",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacita",
+      "scale": 0.01
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Solo il testo nitido, senza alone.",
+  "final": "Testo nitido con l'alone del duplicato sfocato sommato sopra."
+ },
+ "constraints": [
+  "Il duplicato è un secondo elemento di testo con blur() statico e mix-blend-mode plus-lighter (Add) o screen; il gruppo ha isolation: isolate per fondere solo col soggetto e non con lo sfondo. Per un soggetto diverso dal testo duplicare gli stessi elementi nel gruppo.",
+  "Valori dalla fonte: Gaussian 42 e opacità 23% (50% per più forza), Fast Box Blur 60 nel primo tutorial. Blur CSS in px e blurriness di After Effects non coincidono: 1:1 stimato.",
+  "Non modellato: la variante con CC Radial Fast Blur (Amount 99, Zoom Brightest) che spande la luce a raggi dal centro di un cerchio; per i raggi usare radial-blur-animato. Repeat Edge Pixels non serve (nessun bordo di livello).",
+  "Colori, testo e dimensioni sono dimostrativi (stimati): il blu richiama la maglia citata nella fonte."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "duplicato",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "duplicato",
+    "property": "opacity",
+    "equals": 0.23,
+    "when": {
+     "opacita": 23
+    }
+   }
+  ]
+ }
+}

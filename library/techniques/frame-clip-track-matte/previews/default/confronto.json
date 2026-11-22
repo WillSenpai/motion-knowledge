@@ -1,0 +1,33 @@
+{
+  "compId": "frame-clip-track-matte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999886
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.998925
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.998922
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.998908
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-22T15:28:40.354Z",
+  "ssimMinimo": 0.998908
+}

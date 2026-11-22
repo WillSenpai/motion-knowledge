@@ -1,0 +1,276 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-100",
+ "slug": "camera-loop-ripartenza",
+ "name": "Movimento di camera in loop",
+ "category": "camera",
+ "version": "1.0.0",
+ "description": "Il movimento di camera (corsa verso il basso con zoom-out al centro) torna esattamente alla posizione e alla scala iniziali nell'ultimo fotogramma: l'ultimo cam control, duplicato e parentato ai precedenti, annulla il percorso, così la fine si ricollega all'inizio e l'animazione si ripete senza salto.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LOOP",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power3.inOut"
+   ]
+  },
+  "distanza": {
+   "type": "number",
+   "default": 420,
+   "label": "Corsa della camera verso il basso (px; il contenuto sale)",
+   "min": 0,
+   "max": 1200,
+   "step": 1,
+   "unit": "px"
+  },
+  "scalaPicco": {
+   "type": "number",
+   "default": 0.85,
+   "label": "Scala della camera al picco (1 = nessuno zoom)",
+   "min": 0.4,
+   "max": 1,
+   "step": 0.01
+  },
+  "colorAccento": {
+   "type": "color",
+   "default": "#ff5a3c",
+   "label": "Colore degli elementi"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 260,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "camera",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "camera",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "cerchio",
+   "type": "shape",
+   "parent": "camera",
+   "style": {
+    "position": "absolute",
+    "left": "760px",
+    "top": "260px",
+    "width": "170px",
+    "height": "170px",
+    "borderRadius": "50%",
+    "background": {
+     "param": "colorAccento"
+    }
+   }
+  },
+  {
+   "id": "barra",
+   "type": "shape",
+   "parent": "camera",
+   "style": {
+    "position": "absolute",
+    "left": "150px",
+    "top": "1560px",
+    "width": "780px",
+    "height": "36px",
+    "borderRadius": "18px",
+    "background": {
+     "param": "colorAccento"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "camera",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.5,
+     "value": [
+      0,
+      {
+       "param": "distanza",
+       "scale": -1
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "camera",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.5,
+     "value": {
+      "param": "scalaPicco"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Camera nella posizione iniziale.",
+  "final": "Camera di nuovo nella posizione e scala iniziali: fotogramma finale identico al primo (loop)."
+ },
+ "constraints": [
+  "La camera è un gruppo (Null di After Effects) che trasla e scala tutti i figli; andata e ritorno sono due segmenti con easing power2.inOut. La fonte descrive un grafico di velocità a picco al centro e keyframe spostati a mano: qui la velocità si azzera al picco di spostamento (stima, nessun valore citato).",
+  "Per il loop perfetto il primo e l'ultimo fotogramma coincidono: una durata D occupa 0..D-1 e il ciclo successivo riparte da 0 (un fotogramma ripetuto nel passaggio, come in After Effects con i keyframe finali uguali).",
+  "Corsa 420 px, scala al picco 0.85 e posizioni degli elementi sono dimostrativi (stimati: la fonte non cita valori). L'uscita verso il basso e lo zoom-out sono riportati nello stesso percorso.",
+  "Non modellati i parent in cascata tra cam control: è un solo gruppo con keyframe composti."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "camera",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 30,
+    "element": "camera",
+    "property": "translate",
+    "equals": [
+     0,
+     -420
+    ],
+    "when": {
+     "durationInFrames": 60,
+     "distanza": 420
+    }
+   },
+   {
+    "frame": "end",
+    "element": "camera",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "camera",
+    "property": "scale",
+    "equals": 1
+   }
+  ]
+ }
+}

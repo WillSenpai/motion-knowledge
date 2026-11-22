@@ -1,0 +1,77 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «staggered-opacity-crossfade-scenes»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "staggered-opacity-crossfade-scenes",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "ADv2S5wsB54",
+   "titolo": "My Techniques for Viral 3D Editing (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ADv2S5wsB54&t=315s",
+   "minuti": [
+    "5:15",
+    "5:58"
+   ]
+  },
+  {
+   "id": "_2nlM1UoWqo",
+   "titolo": "How to Actually Combine 3D Scenes (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_2nlM1UoWqo&t=261s",
+   "minuti": [
+    "4:21",
+    "5:11"
+   ]
+  },
+  {
+   "id": "sebd9Y_g3g4",
+   "titolo": "Master 3D Editing Under 20 Minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=sebd9Y_g3g4&t=547s",
+   "minuti": [
+    "9:07",
+    "11:44"
+   ]
+  },
+  {
+   "id": "ybI9bjMJgqE",
+   "titolo": "Master UI Animations in Apple Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ybI9bjMJgqE&t=982s",
+   "minuti": [
+    "16:22",
+    "17:29"
+   ]
+  }
+ ],
+ "principio": "Le asset della scena A passano da 100 a 0 e quelle della scena B da 0 a 100 con tempi sfalsati (prima lo sfondo, poi i personaggi, poi il testo): le scene si passano il testimone in ordine di profondità invece di sparire tutte insieme.",
+ "passi_ae": [
+  "Impostare i keyframe di opacita di tutti gli asset nello stesso momento, con valori 100 e 0",
+  "Scalare il tempo: far partire prima gli asset di sfondo della scena A",
+  "Spostare un asset della scena B (es. 'Motion Essence 9') leggermente avanti nel tempo",
+  "Il testo in primo piano esce in un momento diverso",
+  "Keyframe di Opacity sullo sfondo 1 da 100 a 0 percento",
+  "Keyframe di Opacity sul personaggio 2 da 0 a 100 percento (T per trovare il parametro)",
+  "Dissolvenza del testo secondario",
+  "D sul layer, keyframe di opacità, tornare all'inizio e impostare 0%",
+  "Tagliare e sfumare i testi sovrapposti per eliminare i tag fastidiosi",
+  "Easy Ease sui keyframe di opacità, trascinare un keyframe per sincronizzare"
+ ],
+ "keywords": [
+  "dissolvenza",
+  "incrociata",
+  "sfalsata",
+  "tra",
+  "scene",
+  "staggered",
+  "opacity",
+  "crossfade",
+  "scenes"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

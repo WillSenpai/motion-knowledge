@@ -1,0 +1,33 @@
+{
+  "compId": "color-grade-caldo--vintage",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994104
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.992164
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.991782
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.991824
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.992829
+    }
+  ],
+  "creato": "2026-11-22T16:29:33.325Z",
+  "ssimMinimo": 0.991782
+}

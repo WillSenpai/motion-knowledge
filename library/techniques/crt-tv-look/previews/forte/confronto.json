@@ -1,0 +1,33 @@
+{
+  "compId": "crt-tv-look--forte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994704
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.993992
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.993722
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.997989
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.998036
+    }
+  ],
+  "creato": "2026-11-22T16:21:07.748Z",
+  "ssimMinimo": 0.993722
+}

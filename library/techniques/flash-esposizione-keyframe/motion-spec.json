@@ -1,0 +1,218 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-085",
+ "slug": "flash-esposizione-keyframe",
+ "name": "Flash di esposizione con keyframe",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Un colpo di luce (o di buio) di pochi fotogrammi sul contenuto, come un keyframe di Exposure con Toggle Hold o un adjustment layer Curves in modalità Add: salita quasi istantanea, breve tenuta sul picco, ritorno morbido. Con un colore chiaro schiarisce, con un colore scuro scurisce (Exposure -2). Resa con un livello di colore sopra il contenuto e una traccia di opacità.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "CLICK",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 12,
+   "min": 4,
+   "max": 120,
+   "label": "Durata del flash (fotogrammi)"
+  },
+  "coloreFlash": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del flash (chiaro = schiarisce, scuro = scurisce)"
+  },
+  "picco": {
+   "type": "number",
+   "default": 0.85,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità al picco (0-1)"
+  },
+  "salita": {
+   "type": "number",
+   "default": 0.1,
+   "min": 0.01,
+   "max": 0.5,
+   "step": 0.01,
+   "label": "Quando il flash raggiunge il picco (0-1 della durata: 0,1 su 12 fotogrammi = 1 fotogramma, quasi uno scatto)"
+  },
+  "fineTenuta": {
+   "type": "number",
+   "default": 0.25,
+   "min": 0.02,
+   "max": 0.9,
+   "step": 0.01,
+   "label": "Fino a quando resta al picco (0-1; deve essere maggiore di «salita»)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power3.out",
+   "suggested": [
+    "power3.out",
+    "expo.out",
+    "power2.out"
+   ],
+   "label": "Easing del ritorno"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#2a3a5a",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "flash",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1920px",
+    "opacity": 0,
+    "background": {
+     "param": "coloreFlash"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "flash",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "salita"
+     },
+     "value": {
+      "param": "picco"
+     }
+    },
+    {
+     "t": {
+      "param": "fineTenuta"
+     },
+     "value": {
+      "param": "picco"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Contenuto normale, livello del flash trasparente.",
+  "final": "Contenuto normale: il flash è già rientrato."
+ },
+ "constraints": [
+  "Toggle Hold (il valore non diminuisce gradualmente) è reso con una salita di un solo fotogramma e una tenuta al picco; il ritorno usa l'easing scelto.",
+  "Non c'è un vero Exposure o Curves: il flash è un livello di colore sopra il contenuto (equivalente a Add con bianco, o a un Exposure -2 con il nero). L'aspetto è un'approssimazione.",
+  "Il flash copre tutto il quadro; per colpire un solo elemento (una barra, il personaggio) duplicare il livello «flash» con le dimensioni dell'elemento.",
+  "Valori stimati: picco 0,85, salita di un fotogramma, tenuta fino al 25% della durata. Exposure -2 del tutorial corrisponde a un colore scuro con picco alto."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "flash",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 1,
+    "element": "flash",
+    "property": "opacity",
+    "equals": 0.85,
+    "when": {
+     "durationInFrames": 12,
+     "salita": 0.1,
+     "picco": 0.85
+    }
+   },
+   {
+    "frame": "end",
+    "element": "flash",
+    "property": "opacity",
+    "equals": 0
+   }
+  ]
+ }
+}

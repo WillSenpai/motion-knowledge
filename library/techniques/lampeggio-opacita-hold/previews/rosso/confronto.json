@@ -1,0 +1,33 @@
+{
+  "compId": "lampeggio-opacita-hold--rosso",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999344
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.998989
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999345
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.998989
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999345
+    }
+  ],
+  "creato": "2026-11-22T16:32:03.295Z",
+  "ssimMinimo": 0.998989
+}

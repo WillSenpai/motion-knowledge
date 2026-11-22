@@ -1,0 +1,33 @@
+{
+  "compId": "texture-track-matte-wiggle--scatti-veloci",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998543
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.99854
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.998543
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.99854
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.998541
+    }
+  ],
+  "creato": "2026-11-22T16:20:07.059Z",
+  "ssimMinimo": 0.99854
+}

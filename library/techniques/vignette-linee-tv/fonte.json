@@ -1,0 +1,72 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «vignette-linee-tv»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "vignette-linee-tv",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "8w9MPl3e9lE",
+   "titolo": "How to Actually Stylize Your Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8w9MPl3e9lE&t=727s",
+   "minuti": [
+    "12:07",
+    "12:51"
+   ]
+  },
+  {
+   "id": "H5rGPLmVjhs",
+   "titolo": "Slow It Down (3D Editing) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=H5rGPLmVjhs&t=379s",
+   "minuti": [
+    "6:19",
+    "6:39"
+   ]
+  },
+  {
+   "id": "UzSu6cfVEC8",
+   "titolo": "Watch Me Edit 3D Animation From Scratch: BartVFX (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=UzSu6cfVEC8&t=754s",
+   "minuti": [
+    "12:34",
+    "13:21"
+   ]
+  },
+  {
+   "id": "ghKIjJfIGyo",
+   "titolo": "Steal My Editing Workflow (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ghKIjJfIGyo&t=586s",
+   "minuti": [
+    "9:46",
+    "10:27"
+   ]
+  }
+ ],
+ "principio": "Vignetta più linee TV o griglia nera sottile in Soft Light scuriscono i bordi e aggiungono texture a scansione da schermo vecchio.",
+ "passi_ae": [
+  "Creare un livello di regolazione Vignette, aumentare Amount ed alzare Highlights per rendere visibili le ombre",
+  "Creare un solid Grid con effetto Grid, Width Slider, Border a 1 e colore nero",
+  "Impostare Width della griglia a 6",
+  "Impostare la modalita' di fusione su Soft Light",
+  "Adjustment layer con Vignette",
+  "Linee TV aggiunte sopra la scena",
+  "Nuovo adjustment layer con effetto Vignette",
+  "Solido TV lines con preset di linee",
+  "Curve per aggiungere ombre; precomp con deep glow proposto ma non confermato",
+  "Vignette sopra la scena"
+ ],
+ "keywords": [
+  "vignetta",
+  "con",
+  "linee",
+  "vignette"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

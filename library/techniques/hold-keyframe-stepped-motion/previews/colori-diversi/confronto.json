@@ -1,0 +1,33 @@
+{
+  "compId": "hold-keyframe-stepped-motion--colori-diversi",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999368
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999373
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999373
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.99978
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999364
+    }
+  ],
+  "creato": "2026-11-22T15:32:08.238Z",
+  "ssimMinimo": 0.999364
+}

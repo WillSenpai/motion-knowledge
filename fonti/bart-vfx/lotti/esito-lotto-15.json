@@ -1,0 +1,8 @@
+[
+ {"slug":"glow-da-duplicato-sfocato","esito":"scritta","motivo":"Duplicato del testo con blur() e mix-blend-mode plus-lighter/screen, opacità animata.","casi":["forte","box-blur-screen"],"stime":["sfocatura CSS px = blurriness AE 1:1","colori e dimensioni dimostrativi","variante CC Radial Fast Blur non modellata (usare radial-blur-animato)"]},
+ {"slug":"camera-loop-ripartenza","esito":"scritta","motivo":"Gruppo-camera con translate e scale che tornano ai valori iniziali nell'ultimo fotogramma.","casi":["zoom-forte","lento"],"stime":["corsa 420 px e scala picco 0.85","velocità nulla al picco (power2.inOut) invece del picco di velocità del Graph Editor"]},
+ {"slug":"tumble-banconota-cc-cylinder","esito":"scritta","motivo":"Card 3D piana con rotateX/Y/Z e translate; CC Cylinder non modellato (dichiarato).","casi":["partenza-360","viola"],"stime":["traslazione ±180 px","dimensioni banconota","power4.out per il picco a sinistra"]},
+ {"slug":"inner-glow-gradiente-logo","esito":"scritta","motivo":"Gradiente lineare + box-shadow inset su livello con opacità che sale e scende.","casi":["verde","glow-forte"],"stime":["size 220 / choke 20","esadecimali dei colori","picco centrale"]},
+ {"slug":"ombra-realistica-shadow-studio","esito":"scritta","motivo":"Tre box-shadow su livelli separati con opacità distinte, più ombra sul testo; plugin non replicabile 1:1.","casi":["rosso","morbida-lontana"],"stime":["tutte le geometrie e opacità delle ombre","colore arancio scuro"]},
+ {"slug":"bevel-rilievo","esito":"scritta","motivo":"Due inset shadow (luce/ombra) su livello sovrapposto a cerchio e barra, intensità 30%.","casi":["forte","con-testo"],"stime":["spessore 16 px, morbidezza 14 px","CC Plastic, Bevel Alpha e Deep Glow non modellati"]}
+]

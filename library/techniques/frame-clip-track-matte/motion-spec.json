@@ -1,0 +1,452 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-094",
+ "slug": "frame-clip-track-matte",
+ "name": "Frame Clip Track Matte",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Una cornice funge da finestra di ritaglio (track matte): una foto (placeholder: l'immagine si adatta al riquadro in modalità Cover), un testo e un'icona appaiono solo al suo interno e scorrono come dietro la finestra. Alla fine l'opacità della cornice va a 0 e con lei sfuma tutto il contenuto, come un matte con opacità 0. Variante con foto «polaroid» di contenuto-track-matte-frame.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "POLAROID",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 48,
+   "label": "Durata (fotogrammi)",
+   "min": 8,
+   "max": 600
+  },
+  "direzione": {
+   "type": "enum",
+   "default": "up",
+   "label": "Da dove entra il contenuto (up = sale dal basso)",
+   "options": [
+    "up",
+    "down",
+    "left",
+    "right"
+   ]
+  },
+  "distanza": {
+   "type": "number",
+   "default": 900,
+   "label": "Distanza di partenza del contenuto (px)",
+   "min": 0,
+   "max": 2000,
+   "step": 10,
+   "unit": "px"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ]
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 760,
+   "label": "Larghezza della finestra (px)",
+   "min": 200,
+   "max": 1080,
+   "step": 1,
+   "unit": "px"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 1000,
+   "label": "Altezza della finestra (px)",
+   "min": 200,
+   "max": 1920,
+   "step": 1,
+   "unit": "px"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 28,
+   "label": "Angoli arrotondati (px)",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "opacitaFinale": {
+   "type": "number",
+   "default": 0,
+   "label": "Opacità finale della cornice (0 = contenuto sfumato)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "coloreFondo": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore della cornice (fondo della polaroid)"
+  },
+  "coloreIcona": {
+   "type": "color",
+   "default": "#e4572e",
+   "label": "Colore dell'icona"
+  },
+  "immagine": {
+   "type": "string",
+   "default": "",
+   "label": "Foto (URL o file; vuoto = gradiente)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#1c1a22",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 84,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "sagoma",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "overflow": "hidden",
+    "position": "relative",
+    "isolation": "isolate"
+   }
+  },
+  {
+   "id": "fondo",
+   "type": "shape",
+   "parent": "sagoma",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreFondo"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "foto",
+   "type": "image",
+   "parent": "sagoma",
+   "style": {
+    "position": "absolute",
+    "left": "40px",
+    "top": "40px",
+    "right": "40px",
+    "height": "66%",
+    "borderRadius": "14px",
+    "backgroundImage": {
+     "param": "immagine",
+     "url": true,
+     "fallback": "linear-gradient(160deg, #264653 0%, #2a9d8f 40%, #e9c46a 75%, #f4a261 100%)"
+    }
+   }
+  },
+  {
+   "id": "titolo",
+   "type": "text",
+   "parent": "sagoma",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "position": "absolute",
+    "left": "50px",
+    "bottom": "70px"
+   }
+  },
+  {
+   "id": "icona",
+   "type": "shape",
+   "parent": "sagoma",
+   "style": {
+    "position": "absolute",
+    "right": "50px",
+    "bottom": "74px",
+    "width": "84px",
+    "height": "84px",
+    "borderRadius": "42px",
+    "background": {
+     "param": "coloreIcona"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "foto",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanza",
+      "direction": "direzione"
+     }
+    },
+    {
+     "t": 0.55,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "titolo",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanza",
+      "direction": "direzione"
+     }
+    },
+    {
+     "t": 0.12,
+     "value": {
+      "param": "distanza",
+      "direction": "direzione"
+     }
+    },
+    {
+     "t": 0.62,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "icona",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanza",
+      "direction": "direzione"
+     }
+    },
+    {
+     "t": 0.2,
+     "value": {
+      "param": "distanza",
+      "direction": "direzione"
+     }
+    },
+    {
+     "t": 0.7,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "sagoma",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.8,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaFinale"
+     },
+     "easing": "power3.in"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Finestra vuota: foto, titolo e icona sono ancora fuori dal riquadro (tagliati dalla cornice).",
+  "final": "Con opacità finale 0 la cornice e il suo contenuto sono sfumati; con un valore maggiore restano visibili."
+ },
+ "constraints": [
+  "Il matte è la sagoma (overflow hidden, angoli arrotondati): contenuto fuori dal rettangolo non si vede. È un matte alfa rettangolare o arrotondato; una sagoma libera non è disponibile. Il matte Luma e quello invertito non sono modellati.",
+  "In After Effects la foto è un placeholder in una precomposizione «frame» con matte in modalità Cover: qui l'immagine ha background-size cover nel suo riquadro (foto 66% dell'altezza), con gradiente di ripiego senza immagine.",
+  "L'opacità finale (default 0, valore di Bart) è sull'intera sagoma: contenuto e fondo sfumano insieme, come un matte la cui opacità va a 0. Con opacitaFinale > 0 la scena resta visibile.",
+  "Motion blur sui layer e collegamento del matte (parent) al movimento del frame non modellati: qui il matte è fermo e scorre il contenuto. Dimensioni, distanza, durata e colori stimati.",
+  "fondo ha zIndex -1 dentro la sagoma: un elemento position:absolute coprirebbe foto e testo.",
+  "Direzione: come nelle altre spec, up = il contenuto sale dal basso (parte da +distanza)."
+ ],
+ "requires": [
+  "easing-curves",
+  "contenuto-track-matte-frame"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "foto",
+    "property": "translate",
+    "equals": [
+     0,
+     900
+    ],
+    "when": {
+     "direzione": "up",
+     "distanza": 900
+    }
+   },
+   {
+    "frame": "end",
+    "element": "foto",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "titolo",
+    "property": "translate",
+    "equals": [
+     0,
+     900
+    ],
+    "when": {
+     "direzione": "up",
+     "distanza": 900
+    }
+   },
+   {
+    "frame": "end",
+    "element": "icona",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "sagoma",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "sagoma",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "opacitaFinale": 0
+    }
+   }
+  ]
+ }
+}

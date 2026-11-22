@@ -1,0 +1,33 @@
+{
+  "compId": "sfondo-gradiente-colori",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.995961
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.995965
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.995958
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.995996
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.996042
+    }
+  ],
+  "creato": "2026-11-22T15:24:30.373Z",
+  "ssimMinimo": 0.995958
+}

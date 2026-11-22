@@ -1,0 +1,33 @@
+{
+  "compId": "griglia-sfondo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998161
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.998189
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.998215
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.998415
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.998436
+    }
+  ],
+  "creato": "2026-11-22T15:37:42.071Z",
+  "ssimMinimo": 0.998161
+}

@@ -1,0 +1,63 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «null-controller-spinta»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "null-controller-spinta",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "DZ8wARtYT1A",
+   "titolo": "Your animations don't feel smooth? Watch This. (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DZ8wARtYT1A&t=975s",
+   "minuti": [
+    "16:15",
+    "17:24"
+   ]
+  },
+  {
+   "id": "N4PYgoJudbk",
+   "titolo": "Make your Edits look Premium (Editing Starbucks AD)  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=N4PYgoJudbk&t=106s",
+   "minuti": [
+    "1:46",
+    "2:07"
+   ]
+  },
+  {
+   "id": "ybI9bjMJgqE",
+   "titolo": "Master UI Animations in Apple Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ybI9bjMJgqE&t=1071s",
+   "minuti": [
+    "17:51",
+    "19:14"
+   ]
+  }
+ ],
+ "principio": "Tutti i livelli sono parentati a un null con colpo di posizione, rotazione di circa 2 gradi che torna a zero e scala che scende a 98%, con espressione di rimbalzo: elementi insieme in un unico movimento.",
+ "passi_ae": [
+  "Creare un null chiamato controller e parentarvi tutti i livelli",
+  "Tasto P e Shift+R per Position e Rotation, con Alt+click sul cronometro",
+  "Incollare l'espressione dai commenti del video",
+  "Keyframe di rotazione a -5, poi ritorno a 0",
+  "Creare un null object e rinominarlo scale.",
+  "Parentare i livelli del logo al null.",
+  "Premere S sul null, attivare lo stopwatch della Scale e creare due keyframe per lo zoom.",
+  "Selezionare i keyframe e premere F9 (easy ease).",
+  "Nuovo null object chiamato bounce; parentare tutti i layer al null",
+  "Premere P, poi Shift+R e Shift+S per keyframe di posizione, rotazione e scala"
+ ],
+ "keywords": [
+  "null",
+  "controller",
+  "con",
+  "spinta",
+  "rotazione"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

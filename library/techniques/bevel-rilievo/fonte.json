@@ -1,0 +1,60 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «bevel-rilievo»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "bevel-rilievo",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "8xRhfmUNeRU",
+   "titolo": "How to make Trending UI Animations in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8xRhfmUNeRU&t=1161s",
+   "minuti": [
+    "19:21",
+    "20:04"
+   ]
+  },
+  {
+   "id": "HDgtlmVBut0",
+   "titolo": "That Search Bar needs to be in your Project Panel | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=HDgtlmVBut0&t=73s",
+   "minuti": [
+    "1:13",
+    "2:39"
+   ]
+  },
+  {
+   "id": "ebimcRpbSQg",
+   "titolo": "Minimalistic Animation: Less, but Better (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ebimcRpbSQg&t=135s",
+   "minuti": [
+    "2:15",
+    "3:45"
+   ]
+  }
+ ],
+ "principio": "Bevel and Emboss (intensità circa 30%), Bevel Alpha o CC Plastic danno un rilievo realistico a cerchi, barre e immagini; in web si imita con ombre interne chiare e scure.",
+ "passi_ae": [
+  "Applicare Deep Glow al rettangolo",
+  "Impostare la modalita' track matte del livello e attivare la visibilita' per contenere il glow nel frame",
+  "Applicare Bevel Alpha al navigatore e aumentare Edge Thickness",
+  "Layer style Bevel and Emboss sul cerchio",
+  "Ridurre l'intensità al 30%",
+  "Copia dei layer style sulla barra e aumento della size",
+  "CC Plastic applicato all'immagine",
+  "Disattivato per confronto, poi riattivato"
+ ],
+ "keywords": [
+  "rilievo",
+  "bevel",
+  "emboss",
+  "plastica"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "cover-object-swap-transition",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994088
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.994021
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.99633
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.995798
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 0.993815
+    }
+  ],
+  "creato": "2026-11-22T15:40:38.995Z",
+  "ssimMinimo": 0.993815
+}

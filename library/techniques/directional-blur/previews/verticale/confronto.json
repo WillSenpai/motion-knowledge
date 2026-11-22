@@ -1,0 +1,33 @@
+{
+  "compId": "directional-blur--verticale",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994588
+    },
+    {
+      "frame": 1,
+      "secondi": 0.0333,
+      "ssim": 0.995811
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.995811
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.995446
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.994588
+    }
+  ],
+  "creato": "2026-11-22T16:27:32.475Z",
+  "ssimMinimo": 0.994588
+}

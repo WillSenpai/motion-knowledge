@@ -1,0 +1,33 @@
+{
+  "compId": "tumble-banconota-cc-cylinder--viola",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999727
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999742
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999379
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.999577
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.999621
+    }
+  ],
+  "creato": "2026-11-22T16:14:08.580Z",
+  "ssimMinimo": 0.999379
+}
