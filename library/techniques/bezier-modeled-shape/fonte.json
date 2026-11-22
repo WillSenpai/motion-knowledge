@@ -1,0 +1,55 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «bezier-modeled-shape»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "bezier-modeled-shape",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "8xRhfmUNeRU",
+   "titolo": "How to make Trending UI Animations in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8xRhfmUNeRU&t=46s",
+   "minuti": [
+    "0:46",
+    "2:14"
+   ]
+  },
+  {
+   "id": "Pcpr6hhqB_M",
+   "titolo": "How to create Glass Effect in Apple Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Pcpr6hhqB_M&t=65s",
+   "minuti": [
+    "1:05",
+    "1:47"
+   ]
+  }
+ ],
+ "principio": "Un triangolo o rettangolo arrotondato viene convertito in Bezier e si eliminano o spostano punti e lati per ottenere sagome come la freccia navigatore o il cestino.",
+ "passi_ae": [
+  "Creare un triangolo con lo Star Tool tenendo premuto Shift e ridurre i punti a 3",
+  "Impostare la rotazione a 180 e ricentrare il punto di ancoraggio",
+  "Aprire Contents > Polystar 1 e convertire il path in Bezier path",
+  "Eliminare i due punti superiori e spostare il punto inferiore piu' in alto",
+  "Aggiungere l'effetto Round Corners con Radius a 15",
+  "Creare un rounded rectangle, ridurne dimensione e roundness.",
+  "Click destro sul livello, Convert to Bezier Path.",
+  "Eliminare punti e stringere con Ctrl+T e Ctrl+Shift per modellare la sagoma del cestino.",
+  "Duplicare il livello e rinominarlo outside bin: selezionare il punto inferiore e portarlo più in basso, poi spostare i punti laterali verso il centro con G."
+ ],
+ "keywords": [
+  "forme",
+  "modellate",
+  "con",
+  "punti",
+  "bezier",
+  "modeled",
+  "shape"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

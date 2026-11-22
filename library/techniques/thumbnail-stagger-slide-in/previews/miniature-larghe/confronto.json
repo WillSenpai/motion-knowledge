@@ -1,0 +1,33 @@
+{
+  "compId": "thumbnail-stagger-slide-in--miniature-larghe",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999966
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999821
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.999454
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.999327
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 0.999272
+    }
+  ],
+  "creato": "2026-11-22T21:07:14.122Z",
+  "ssimMinimo": 0.999272
+}

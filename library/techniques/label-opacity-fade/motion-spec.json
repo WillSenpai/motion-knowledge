@@ -1,0 +1,273 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-156",
+ "slug": "label-opacity-fade",
+ "name": "Etichetta che appare o svanisce",
+ "category": "ui",
+ "description": "Un numero o un'etichetta, figlio della bolla a cui appartiene, compare in dissolvenza da 0 a 100% al momento giusto oppure svanisce da 100% a 0%. Con modo «svanisce» l'animazione equivale ai keyframe copiati e invertiti nel tempo (time reverse) di After Effects.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "1",
+   "label": "Testo dell'etichetta"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "modo": {
+   "type": "enum",
+   "default": "appare",
+   "options": [
+    "appare",
+    "svanisce"
+   ],
+   "label": "Modo (appare 0→100%, svanisce 100→0%)"
+  },
+  "inizio": {
+   "type": "number",
+   "default": 0.2,
+   "min": 0.05,
+   "max": 0.8,
+   "step": 0.01,
+   "label": "Inizio della dissolvenza (frazione della durata)"
+  },
+  "fine": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0.1,
+   "max": 1,
+   "step": 0.01,
+   "label": "Fine della dissolvenza (frazione della durata)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.out",
+   "suggested": [
+    "power2.out",
+    "sine.inOut",
+    "power3.in"
+   ],
+   "label": "Easing della dissolvenza"
+  },
+  "diametro": {
+   "type": "number",
+   "default": 380,
+   "min": 80,
+   "max": 900,
+   "step": 1,
+   "unit": "px",
+   "label": "Diametro della bolla (px)"
+  },
+  "coloreBolla": {
+   "type": "color",
+   "default": "#4cc9f0",
+   "label": "Colore della bolla"
+  },
+  "color": {
+   "type": "color",
+   "default": "#0e1118",
+   "label": "Colore dell'etichetta"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0e1118",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "bolla",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0,
+    "margin": "auto",
+    "width": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "height": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreBolla"
+    },
+    "borderRadius": "50%",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "etichetta",
+   "type": "text",
+   "parent": "bolla",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "etichetta",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "modo",
+      "map": {
+       "appare": 0,
+       "svanisce": 1
+      }
+     }
+    },
+    {
+     "t": {
+      "param": "inizio"
+     },
+     "value": {
+      "param": "modo",
+      "map": {
+       "appare": 0,
+       "svanisce": 1
+      }
+     }
+    },
+    {
+     "t": {
+      "param": "fine"
+     },
+     "value": {
+      "param": "modo",
+      "map": {
+       "appare": 1,
+       "svanisce": 0
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "appare": 1,
+       "svanisce": 0
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Bolla visibile; etichetta invisibile (modo appare) o visibile (modo svanisce).",
+  "final": "Etichetta visibile (modo appare) o invisibile (modo svanisce)."
+ },
+ "constraints": [
+  "L'etichetta è figlia della bolla (parent): se la bolla si muove o scala, l'etichetta la segue. Qui la bolla è ferma.",
+  "Inizio, fine ed easing sono stime: il tutorial indica solo 0% → 100% «nel momento giusto».",
+  "La fine della dissolvenza deve essere maggiore dell'inizio.",
+  "Il modo «svanisce» usa le stesse curve con i valori invertiti, non una fase out con reverseEasing."
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "etichetta",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "modo": "appare"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "etichetta",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "modo": "appare"
+    }
+   },
+   {
+    "frame": 0,
+    "element": "etichetta",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "modo": "svanisce"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "etichetta",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "modo": "svanisce"
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "requires": [
+  "easing-curves"
+ ]
+}

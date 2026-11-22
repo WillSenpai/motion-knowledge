@@ -34,3 +34,9 @@ fine
 - lotto 20: agente ok: lotto 20: 5 scritte, 1 non esprimibile (shockwave-displacement: serve una displacement map ad anello, il motore ha solo il rumore). · automatico-ok 3, da guardare 2 (vetro-sfocato-backdrop, scorrimento-livelli-3d), non scritte 1
 - lotto 19: agente ok: lotto 19: 6 scritte, 0 non esprimibili (`valida.mjs` e 524/524 test passano; i fogli non sono stati verificati con le anteprime). · automatico-ok 3, da guardare 3 (feathered-grid-mask, gradient-background, match-cut-text-swap), non scritte 0
 fine
+
+## Esecuzione 2026-11-22T20:40 · lotti 22-24 · sonnet · 3 in parallelo
+- lotto 23: agente ok: lotto 23: 6 scritte, 0 non esprimibili (`valida.mjs` senza errori, 588 test passati; ho guardato a occhio solo due render Remotion, `chat-bubble-tail` e `odometer-number-roll`, gli altri quattro no). · automatico-ok 3, da guardare 3 (odometer-number-roll, magnifier-icon, play-button-pop), non scritte 0
+- lotto 22: agente ok: lotto 22: 6 scritte, 0 non esprimibili · automatico-ok 3, da guardare 3 (led-pixel-griglia, find-edges-flash, light-sweep-text-cutout), non scritte 0
+- lotto 24: agente ok: lotto 24: 6 scritte, 0 non esprimibili. · automatico-ok 6, da guardare 0, non scritte 0
+fine

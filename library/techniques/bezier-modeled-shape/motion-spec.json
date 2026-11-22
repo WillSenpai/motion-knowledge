@@ -1,0 +1,203 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-151",
+ "slug": "bezier-modeled-shape",
+ "name": "Forme modellate con punti Bezier",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Una sagoma semplice (triangolo o rettangolo) viene modellata spostando i suoi punti fino a diventare la freccia del navigatore o il cestino. In After Effects: Convert to Bezier Path, elimina e sposta punti, Round Corners. Qui il tracciato interpola i vertici dalla forma di partenza a quella modellata (stessa struttura: 4 punti).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "forma": {
+   "type": "enum",
+   "options": [
+    "freccia-navigatore",
+    "cestino"
+   ],
+   "default": "freccia-navigatore",
+   "label": "Sagoma"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "expo.inOut"
+   ],
+   "label": "Easing della modellazione"
+  },
+  "colore": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 15,
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px; Round Corners del video: 15)"
+  },
+  "dimensione": {
+   "type": "number",
+   "default": 560,
+   "min": 80,
+   "max": 1000,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "svg",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 400 400"
+   },
+   "style": {
+    "width": {
+     "param": "dimensione",
+     "unit": "px"
+    },
+    "height": {
+     "param": "dimensione",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "sagoma",
+   "type": "path",
+   "parent": "svg",
+   "attrs": {
+    "d": {
+     "param": "forma",
+     "map": {
+      "freccia-navigatore": "M 200 60 L 340 340 L 200 340 L 60 340 Z",
+      "cestino": "M 90 100 L 310 100 L 310 340 L 90 340 Z"
+     }
+    },
+    "fill": {
+     "param": "colore"
+    },
+    "stroke": {
+     "param": "colore"
+    },
+    "strokeWidth": {
+     "param": "raggio",
+     "scale": 2
+    },
+    "strokeLinejoin": "round"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "sagoma",
+   "property": "d",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "forma",
+      "map": {
+       "freccia-navigatore": "M 200 60 L 340 340 L 200 340 L 60 340 Z",
+       "cestino": "M 90 100 L 310 100 L 310 340 L 90 340 Z"
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "forma",
+      "map": {
+       "freccia-navigatore": "M 200 60 L 340 340 L 200 260 L 60 340 Z",
+       "cestino": "M 70 100 L 330 100 L 290 340 L 110 340 Z"
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Sagoma di partenza: triangolo o rettangolo.",
+  "final": "Sagoma modellata: freccia a 4 punti con tacca, oppure cestino rastremato."
+ },
+ "constraints": [
+  "Il morph richiede la stessa struttura: tutte le sagome hanno 4 punti con i soli comandi M, L, Z.",
+  "Gli angoli arrotondati sono un tratto dello stesso colore con giunzione tonda (spessore = 2 × raggio): la sagoma si ingrandisce di «raggio» px per lato, diverso da Round Corners.",
+  "Il cestino è un corpo rastremato senza coperchio né maniglia (il video ne rifinisce i punti a mano); la freccia è semplificata. Le coordinate sono stime visive."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "sagoma",
+    "property": "d",
+    "equals": "M 200 60 L 340 340 L 200 340 L 60 340 Z",
+    "when": {
+     "forma": "freccia-navigatore"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "sagoma",
+    "property": "d",
+    "equals": "M 200 60 L 340 340 L 200 260 L 60 340 Z",
+    "when": {
+     "forma": "freccia-navigatore"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "sagoma",
+    "property": "d",
+    "equals": "M 70 100 L 330 100 L 290 340 L 110 340 Z",
+    "when": {
+     "forma": "cestino"
+    }
+   }
+  ]
+ }
+}

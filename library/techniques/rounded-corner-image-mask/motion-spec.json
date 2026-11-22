@@ -1,0 +1,409 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-154",
+ "slug": "rounded-corner-image-mask",
+ "name": "Angoli arrotondati su immagini",
+ "category": "ui",
+ "description": "Screenshot e asset diventano card: gli angoli spigolosi sono eliminati da un ritaglio arrotondato (rounded rectangle usato come Track Matte) e un secondo strato con solo il bordo ricalca la forma (la copia «cover» in stroke di After Effects). Due asset entrano con una piccola scala e una dissolvenza.",
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 720,
+   "min": 200,
+   "max": 1040,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza degli asset (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 520,
+   "min": 100,
+   "max": 900,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza degli asset (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 56,
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 6,
+   "min": 0,
+   "max": 30,
+   "step": 0.5,
+   "unit": "px",
+   "label": "Spessore del bordo (px, 0 = nessuno)"
+  },
+  "coloreBordo": {
+   "type": "color",
+   "default": "rgba(255,255,255,0.85)",
+   "label": "Colore del bordo"
+  },
+  "gap": {
+   "type": "number",
+   "default": 60,
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Spazio tra gli asset (px)"
+  },
+  "immagine1": {
+   "type": "string",
+   "default": "",
+   "label": "Immagine 1 (URL o file; vuoto = gradiente)"
+  },
+  "immagine2": {
+   "type": "string",
+   "default": "",
+   "label": "Immagine 2 (URL o file; vuoto = gradiente)"
+  },
+  "scalaIniziale": {
+   "type": "number",
+   "default": 0.92,
+   "min": 0.3,
+   "max": 1,
+   "step": 0.01,
+   "label": "Scala di partenza"
+  },
+  "sfasamento": {
+   "type": "number",
+   "default": 0.15,
+   "min": 0,
+   "max": 0.4,
+   "step": 0.01,
+   "label": "Sfasamento del secondo asset (frazione della durata)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing dell'entrata"
+  },
+  "background": {
+   "type": "color",
+   "default": "#101319",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "colonna",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "display": "flex",
+    "flexDirection": "column",
+    "justifyContent": "center",
+    "alignItems": "center",
+    "gap": {
+     "param": "gap",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "asset1",
+   "type": "group",
+   "parent": "colonna",
+   "style": {
+    "position": "relative",
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "immagine1",
+   "type": "image",
+   "parent": "asset1",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "overflow": "hidden",
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "immagine1",
+     "url": true,
+     "fallback": "linear-gradient(135deg, #d97757 0%, #6c3b8f 55%, #1f6f8b 100%)"
+    }
+   }
+  },
+  {
+   "id": "bordo1",
+   "type": "shape",
+   "parent": "asset1",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "border": {
+     "template": "{spessore|px} solid {coloreBordo}"
+    },
+    "boxSizing": "border-box",
+    "zIndex": 1
+   }
+  },
+  {
+   "id": "asset2",
+   "type": "group",
+   "parent": "colonna",
+   "style": {
+    "position": "relative",
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "immagine2",
+   "type": "image",
+   "parent": "asset2",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "overflow": "hidden",
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "immagine2",
+     "url": true,
+     "fallback": "linear-gradient(135deg, #3ddc97 0%, #1f6f8b 50%, #14315c 100%)"
+    }
+   }
+  },
+  {
+   "id": "bordo2",
+   "type": "shape",
+   "parent": "asset2",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "border": {
+     "template": "{spessore|px} solid {coloreBordo}"
+    },
+    "boxSizing": "border-box",
+    "zIndex": 1
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "asset1",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "asset1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1.6
+     },
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "asset2",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "asset2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2.6
+     },
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Asset trasparenti e leggermente ridotti.",
+  "final": "Due card con angoli arrotondati e bordo sottile, una sopra l'altra."
+ },
+ "constraints": [
+  "Il matte è un borderRadius con overflow hidden sull'immagine, non un Track Matte: vale per sagome rettangolari arrotondate, non per forme libere.",
+  "Senza immagine mostra un gradiente segnaposto: passare immagine1 e immagine2 per gli screenshot reali.",
+  "Raggio, spessore del bordo, scala e sfasamento sono stime: il tutorial non dà valori.",
+  "Il bordo è un elemento separato sopra l'immagine (zIndex 1), come il duplicato «bordo» del tutorial."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "asset1",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "asset1",
+    "property": "scale",
+    "equals": 0.92,
+    "when": {
+     "scalaIniziale": 0.92
+    }
+   },
+   {
+    "frame": "end",
+    "element": "asset2",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "asset2",
+    "property": "scale",
+    "equals": 1
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

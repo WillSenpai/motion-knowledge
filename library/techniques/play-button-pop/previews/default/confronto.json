@@ -1,0 +1,33 @@
+{
+  "compId": "play-button-pop",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999665
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999601
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.999576
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-22T21:14:21.269Z",
+  "ssimMinimo": 0.999576
+}

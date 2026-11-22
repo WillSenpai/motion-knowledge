@@ -1,0 +1,143 @@
+[
+ {
+  "slug": "number-counter-expression",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "number-counter-expression",
+    "ssimMinimo": 0.9994,
+    "foglio": "library/techniques/number-counter-expression/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "number-counter-expression--centinaia",
+    "ssimMinimo": 0.9984,
+    "foglio": "library/techniques/number-counter-expression/previews/centinaia/foglio.jpg"
+   },
+   {
+    "caso": "number-counter-expression--conto-alla-rovescia",
+    "ssimMinimo": 0.9995,
+    "foglio": "library/techniques/number-counter-expression/previews/conto-alla-rovescia/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "odometer-number-roll",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "odometer-number-roll",
+    "errore": "\r | Node.js v24.22.1\r"
+   },
+   {
+    "caso": "odometer-number-roll--countdown-lungo",
+    "errore": "\r | Node.js v24.22.1\r"
+   },
+   {
+    "caso": "odometer-number-roll--due-cifre",
+    "errore": "\r | Node.js v24.22.1\r"
+   }
+  ],
+  "guardare": [
+   "odometer-number-roll",
+   "odometer-number-roll--countdown-lungo",
+   "odometer-number-roll--due-cifre"
+  ]
+ },
+ {
+  "slug": "magnifier-icon",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "magnifier-icon",
+    "errore": "\r | Node.js v24.22.1\r"
+   },
+   {
+    "caso": "magnifier-icon--dall-alto",
+    "errore": "\r | Node.js v24.22.1\r"
+   },
+   {
+    "caso": "magnifier-icon--rosso-spessa",
+    "errore": "\r | Node.js v24.22.1\r"
+   }
+  ],
+  "guardare": [
+   "magnifier-icon",
+   "magnifier-icon--dall-alto",
+   "magnifier-icon--rosso-spessa"
+  ]
+ },
+ {
+  "slug": "play-button-pop",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "play-button-pop",
+    "errore": "\r | Node.js v24.22.1\r"
+   },
+   {
+    "caso": "play-button-pop--piccolo-lento",
+    "errore": "\r | Node.js v24.22.1\r"
+   },
+   {
+    "caso": "play-button-pop--resta-visibile",
+    "ssimMinimo": 0.9991,
+    "foglio": "library/techniques/play-button-pop/previews/resta-visibile/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "play-button-pop",
+   "play-button-pop--piccolo-lento"
+  ]
+ },
+ {
+  "slug": "bezier-modeled-shape",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "bezier-modeled-shape",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/bezier-modeled-shape/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "bezier-modeled-shape--cestino",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/bezier-modeled-shape/previews/cestino/foglio.jpg"
+   },
+   {
+    "caso": "bezier-modeled-shape--freccia-lenta",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/bezier-modeled-shape/previews/freccia-lenta/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "chat-bubble-tail",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "chat-bubble-tail",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/chat-bubble-tail/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "chat-bubble-tail--angoli-netti",
+    "ssimMinimo": 0.9979,
+    "foglio": "library/techniques/chat-bubble-tail/previews/angoli-netti/foglio.jpg"
+   },
+   {
+    "caso": "chat-bubble-tail--messaggio-lungo",
+    "ssimMinimo": 0.9995,
+    "foglio": "library/techniques/chat-bubble-tail/previews/messaggio-lungo/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

@@ -1,0 +1,348 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-150",
+ "slug": "play-button-pop",
+ "name": "Pulsante play che pulsa",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Triangolo bianco di play (stella a 3 punti ruotata) che sale al suo posto, si schiaccia in scala come premuto e svanisce, con un bagliore morbido attorno (Deep Glow con esposizione ridotta).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "colore": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del triangolo"
+  },
+  "dimensione": {
+   "type": "number",
+   "default": 420,
+   "min": 80,
+   "max": 1000,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "arrotondamento": {
+   "type": "number",
+   "default": 16,
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "unit": "px",
+   "label": "Arrotondamento degli angoli (px)"
+  },
+  "salita": {
+   "type": "number",
+   "default": 120,
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Salita dal basso (px)"
+  },
+  "pressione": {
+   "type": "number",
+   "default": 0.78,
+   "min": 0.4,
+   "max": 1,
+   "step": 0.01,
+   "label": "Scala minima della pressione"
+  },
+  "opacitaFinale": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità finale (0 = svanisce)"
+  },
+  "coloreGlow": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del bagliore"
+  },
+  "raggioGlow": {
+   "type": "number",
+   "default": 40,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio del bagliore (px)"
+  },
+  "intensitaGlow": {
+   "type": "number",
+   "default": 0.55,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità del bagliore (0-1)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing dell'arrivo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "play",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 300 300"
+   },
+   "style": {
+    "width": {
+     "param": "dimensione",
+     "unit": "px"
+    },
+    "height": {
+     "param": "dimensione",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "triangolo",
+   "type": "path",
+   "parent": "play",
+   "attrs": {
+    "d": "M 100 50 L 100 250 L 250 150 Z",
+    "fill": {
+     "param": "colore"
+    },
+    "stroke": {
+     "param": "colore"
+    },
+    "strokeWidth": {
+     "param": "arrotondamento"
+    },
+    "strokeLinejoin": "round"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "play",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "salita"
+      }
+     ]
+    },
+    {
+     "t": 0.4,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "play",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.25,
+     "value": 1,
+     "easing": "power3.out"
+    },
+    {
+     "t": 0.75,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaFinale"
+     },
+     "easing": "power3.in"
+    }
+   ]
+  },
+  {
+   "element": "play",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.45,
+     "value": 1
+    },
+    {
+     "t": 0.6,
+     "value": {
+      "param": "pressione"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.8,
+     "value": 1,
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "play",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreGlow"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggioGlow",
+       "scale": 0.2
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.4,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggioGlow"
+      },
+      {
+       "param": "intensitaGlow"
+      }
+     ],
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggioGlow"
+      },
+      {
+       "param": "intensitaGlow"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Il play è invisibile, spostato in basso, senza bagliore.",
+  "final": "Il play è sparito (opacità finale) dopo la pressione."
+ },
+ "constraints": [
+  "Triangolo = Star Tool a 3 punti, rotazione -90 (punta a destra); gli angoli arrotondati sono un tratto con giunzione tonda.",
+  "Exposure -2.5 del video (livello non chiaro dal parlato) non è modellata: il bagliore è un drop-shadow con raggio e intensità stimati.",
+  "Il testo che sale insieme al play non è incluso: si compone con un'altra tecnica. Tempi, salita e scala minima sono stime."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "play",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "play",
+    "property": "translate",
+    "equals": [
+     0,
+     120
+    ],
+    "when": {
+     "salita": 120
+    }
+   },
+   {
+    "frame": "end",
+    "element": "play",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "opacitaFinale": 0
+    }
+   },
+   {
+    "frame": "end",
+    "element": "play",
+    "property": "scale",
+    "equals": 1
+   }
+  ]
+ }
+}

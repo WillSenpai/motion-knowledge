@@ -1,0 +1,51 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «text-blink»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "text-blink",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "3dCImrHBHD0",
+   "titolo": "The Editing Style Every Editor Should Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=3dCImrHBHD0&t=361s",
+   "minuti": [
+    "6:01",
+    "6:22"
+   ]
+  },
+  {
+   "id": "579g9MPOkBs",
+   "titolo": "The Editing Style Every Editor Should Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=579g9MPOkBs&t=1439s",
+   "minuti": [
+    "23:59",
+    "25:25"
+   ]
+  }
+ ],
+ "principio": "L'opacità del testo alterna visibile e nascosto (preset blink) oppure sale con una semplice dissolvenza; in una variante l'ombra ha colore e direzione che cambiano con wiggle.",
+ "passi_ae": [
+  "Aggiungere un'animazione di testo con il preset MB Blink (Motion Boost)",
+  "In alternativa: keyframe di opacità per una dissolvenza in entrata",
+  "Preset testo ME20 'Bling' sul testo (opacità con keyframe in alternativa)",
+  "Drop shadow: opacità 100%, distance 5.5",
+  "Alt+clic sullo Shadow Color: espressione 100, 180",
+  "Alt+clic sulla direzione: wiggle(10, 180)",
+  "Fast Box Blur con blur radius 1"
+ ],
+ "keywords": [
+  "testo",
+  "che",
+  "lampeggia",
+  "text",
+  "blink"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

@@ -1,0 +1,495 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-155",
+ "slug": "thumbnail-stagger-slide-in",
+ "name": "Miniature che salgono in cascata",
+ "category": "ui",
+ "description": "Tre miniature arrotondate salgono dal basso dentro un frame che le ritaglia: posizione con curva a picco (partenza veloce, arresto lungo), opacità da 0 e keyframe sfasati miniatura per miniatura (Ctrl+Alt in After Effects), così lo scorrimento respira.",
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 48,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 620,
+   "min": 100,
+   "max": 1200,
+   "step": 10,
+   "unit": "px",
+   "label": "Distanza di partenza dal basso (px)"
+  },
+  "sfasamento": {
+   "type": "number",
+   "default": 0.1,
+   "min": 0,
+   "max": 0.25,
+   "step": 0.01,
+   "label": "Sfasamento tra le miniature (frazione della durata)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing della salita"
+  },
+  "larghezzaFinestra": {
+   "type": "number",
+   "default": 980,
+   "min": 300,
+   "max": 1080,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza del frame di ritaglio (px)"
+  },
+  "altezzaFinestra": {
+   "type": "number",
+   "default": 560,
+   "min": 200,
+   "max": 1200,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza del frame di ritaglio (px)"
+  },
+  "raggioFinestra": {
+   "type": "number",
+   "default": 48,
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio del frame (px)"
+  },
+  "larghezzaMiniatura": {
+   "type": "number",
+   "default": 270,
+   "min": 80,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza miniatura (px)"
+  },
+  "altezzaMiniatura": {
+   "type": "number",
+   "default": 420,
+   "min": 80,
+   "max": 900,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza miniatura (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 36,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio delle miniature (px)"
+  },
+  "gap": {
+   "type": "number",
+   "default": 32,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Spazio tra le miniature (px)"
+  },
+  "immagine1": {
+   "type": "string",
+   "default": "",
+   "label": "Miniatura 1 (URL o file; vuoto = gradiente)"
+  },
+  "immagine2": {
+   "type": "string",
+   "default": "",
+   "label": "Miniatura 2 (URL o file; vuoto = gradiente)"
+  },
+  "immagine3": {
+   "type": "string",
+   "default": "",
+   "label": "Miniatura 3 (URL o file; vuoto = gradiente)"
+  },
+  "coloreFinestra": {
+   "type": "color",
+   "default": "rgba(255,255,255,0.07)",
+   "label": "Colore del frame"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0e1118",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "finestra",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0,
+    "margin": "auto",
+    "width": {
+     "param": "larghezzaFinestra",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaFinestra",
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreFinestra"
+    },
+    "borderRadius": {
+     "param": "raggioFinestra",
+     "unit": "px"
+    },
+    "overflow": "hidden",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "gap": {
+     "param": "gap",
+     "unit": "px"
+    },
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "miniatura1",
+   "type": "image",
+   "parent": "finestra",
+   "style": {
+    "width": {
+     "param": "larghezzaMiniatura",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaMiniatura",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "flexShrink": 0,
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "immagine1",
+     "url": true,
+     "fallback": "linear-gradient(160deg, #ff6b57 0%, #7a2e8e 100%)"
+    }
+   }
+  },
+  {
+   "id": "miniatura2",
+   "type": "image",
+   "parent": "finestra",
+   "style": {
+    "width": {
+     "param": "larghezzaMiniatura",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaMiniatura",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "flexShrink": 0,
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "immagine2",
+     "url": true,
+     "fallback": "linear-gradient(160deg, #4cc9f0 0%, #2a3d9e 100%)"
+    }
+   }
+  },
+  {
+   "id": "miniatura3",
+   "type": "image",
+   "parent": "finestra",
+   "style": {
+    "width": {
+     "param": "larghezzaMiniatura",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaMiniatura",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "flexShrink": 0,
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "immagine3",
+     "url": true,
+     "fallback": "linear-gradient(160deg, #ffc145 0%, #d9534f 100%)"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "miniatura1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "miniatura1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "miniatura2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "miniatura2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "miniatura3",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "miniatura3",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 3
+     },
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Frame vuoto: le miniature sono sotto il bordo inferiore, trasparenti e ritagliate.",
+  "final": "Tre miniature affiancate al centro del frame."
+ },
+ "constraints": [
+  "Il tutorial non dà valori: distanza, sfasamento, dimensioni, raggi e colori sono stime.",
+  "Il Track Matte sul frame è un overflow hidden del frame (rettangolo arrotondato).",
+  "Senza immagini mostra tre gradienti segnaposto.",
+  "La distanza deve superare metà dell'altezza del frame più metà della miniatura, altrimenti la miniatura è visibile alla partenza."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "miniatura1",
+    "property": "translate",
+    "equals": [
+     0,
+     620
+    ],
+    "when": {
+     "distanza": 620
+    }
+   },
+   {
+    "frame": 0,
+    "element": "miniatura3",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "miniatura3",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "miniatura1",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

@@ -1,0 +1,570 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-144",
+ "slug": "text-blink",
+ "name": "Testo che lampeggia",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "L'opacità del testo alterna visibile e nascosto a scatti (preset blink: nessun grigio intermedio) e si ferma acceso; in alternativa sale con una semplice dissolvenza. Facoltativa l'ombra proiettata a distanza ridotta che cambia direzione di continuo, come il wiggle sulla direzione dell'ombra in After Effects.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "BLINK",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "label": "Durata (fotogrammi: fissa, 5 mezzi cicli di 3 fotogrammi)",
+   "min": 36,
+   "max": 36
+  },
+  "modo": {
+   "type": "enum",
+   "default": "blink",
+   "label": "Entrata",
+   "options": [
+    "blink",
+    "dissolvenza"
+   ]
+  },
+  "ombra": {
+   "type": "boolean",
+   "default": true,
+   "label": "Ombra con direzione che cambia"
+  },
+  "distanzaOmbra": {
+   "type": "number",
+   "default": 5.5,
+   "label": "Distanza dell'ombra (px)",
+   "min": 0,
+   "max": 40,
+   "step": 0.5,
+   "unit": "px"
+  },
+  "sfumaturaOmbra": {
+   "type": "number",
+   "default": 0,
+   "label": "Sfocatura dell'ombra (px)",
+   "min": 0,
+   "max": 20,
+   "step": 0.5,
+   "unit": "px"
+  },
+  "coloreOmbra": {
+   "type": "color",
+   "default": "#e63946",
+   "label": "Colore dell'ombra"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "testo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "modo",
+      "map": {
+       "blink": 0,
+       "dissolvenza": 0
+      }
+     }
+    },
+    {
+     "t": 0.057143,
+     "value": {
+      "param": "modo",
+      "map": {
+       "blink": 0,
+       "dissolvenza": 0.133333
+      }
+     }
+    },
+    {
+     "t": 0.085714,
+     "value": {
+      "param": "modo",
+      "map": {
+       "blink": 1,
+       "dissolvenza": 0.2
+      }
+     }
+    },
+    {
+     "t": 0.142857,
+     "value": {
+      "param": "modo",
+      "map": {
+       "blink": 1,
+       "dissolvenza": 0.333333
+      }
+     }
+    },
+    {
+     "t": 0.171429,
+     "value": {
+      "param": "modo",
+      "map": {
+       "blink": 0,
+       "dissolvenza": 0.4
+      }
+     }
+    },
+    {
+     "t": 0.228571,
+     "value": {
+      "param": "modo",
+      "map": {
+       "blink": 0,
+       "dissolvenza": 0.533333
+      }
+     }
+    },
+    {
+     "t": 0.257143,
+     "value": {
+      "param": "modo",
+      "map": {
+       "blink": 1,
+       "dissolvenza": 0.6
+      }
+     }
+    },
+    {
+     "t": 0.314286,
+     "value": {
+      "param": "modo",
+      "map": {
+       "blink": 1,
+       "dissolvenza": 0.733333
+      }
+     }
+    },
+    {
+     "t": 0.342857,
+     "value": {
+      "param": "modo",
+      "map": {
+       "blink": 0,
+       "dissolvenza": 0.8
+      }
+     }
+    },
+    {
+     "t": 0.4,
+     "value": {
+      "param": "modo",
+      "map": {
+       "blink": 0,
+       "dissolvenza": 0.933333
+      }
+     }
+    },
+    {
+     "t": 0.428571,
+     "value": {
+      "param": "modo",
+      "map": {
+       "blink": 1,
+       "dissolvenza": 1
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "blink": 1,
+       "dissolvenza": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "shadow",
+   "enabledBy": "ombra",
+   "shadowColor": {
+    "param": "coloreOmbra"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "distanzaOmbra",
+       "scale": 0.939693
+      },
+      {
+       "param": "distanzaOmbra",
+       "scale": 0.34202
+      },
+      {
+       "param": "sfumaturaOmbra"
+      },
+      1
+     ]
+    },
+    {
+     "t": 0.085714,
+     "value": [
+      {
+       "param": "distanzaOmbra",
+       "scale": -0.939693
+      },
+      {
+       "param": "distanzaOmbra",
+       "scale": -0.34202
+      },
+      {
+       "param": "sfumaturaOmbra"
+      },
+      1
+     ]
+    },
+    {
+     "t": 0.171429,
+     "value": [
+      {
+       "param": "distanzaOmbra",
+       "scale": -0.34202
+      },
+      {
+       "param": "distanzaOmbra",
+       "scale": 0.939693
+      },
+      {
+       "param": "sfumaturaOmbra"
+      },
+      1
+     ]
+    },
+    {
+     "t": 0.257143,
+     "value": [
+      {
+       "param": "distanzaOmbra",
+       "scale": 0.5
+      },
+      {
+       "param": "distanzaOmbra",
+       "scale": -0.866025
+      },
+      {
+       "param": "sfumaturaOmbra"
+      },
+      1
+     ]
+    },
+    {
+     "t": 0.342857,
+     "value": [
+      {
+       "param": "distanzaOmbra",
+       "scale": 0.5
+      },
+      {
+       "param": "distanzaOmbra",
+       "scale": 0.866025
+      },
+      {
+       "param": "sfumaturaOmbra"
+      },
+      1
+     ]
+    },
+    {
+     "t": 0.428571,
+     "value": [
+      {
+       "param": "distanzaOmbra",
+       "scale": -0.34202
+      },
+      {
+       "param": "distanzaOmbra",
+       "scale": -0.939693
+      },
+      {
+       "param": "sfumaturaOmbra"
+      },
+      1
+     ]
+    },
+    {
+     "t": 0.514286,
+     "value": [
+      {
+       "param": "distanzaOmbra",
+       "scale": -0.866025
+      },
+      {
+       "param": "distanzaOmbra",
+       "scale": 0.5
+      },
+      {
+       "param": "sfumaturaOmbra"
+      },
+      1
+     ]
+    },
+    {
+     "t": 0.6,
+     "value": [
+      {
+       "param": "distanzaOmbra",
+       "scale": 0.939693
+      },
+      {
+       "param": "distanzaOmbra",
+       "scale": -0.34202
+      },
+      {
+       "param": "sfumaturaOmbra"
+      },
+      1
+     ]
+    },
+    {
+     "t": 0.685714,
+     "value": [
+      {
+       "param": "distanzaOmbra",
+       "scale": 0
+      },
+      {
+       "param": "distanzaOmbra",
+       "scale": 1
+      },
+      {
+       "param": "sfumaturaOmbra"
+      },
+      1
+     ]
+    },
+    {
+     "t": 0.771429,
+     "value": [
+      {
+       "param": "distanzaOmbra",
+       "scale": -0.642788
+      },
+      {
+       "param": "distanzaOmbra",
+       "scale": -0.766044
+      },
+      {
+       "param": "sfumaturaOmbra"
+      },
+      1
+     ]
+    },
+    {
+     "t": 0.857143,
+     "value": [
+      {
+       "param": "distanzaOmbra",
+       "scale": 0.984808
+      },
+      {
+       "param": "distanzaOmbra",
+       "scale": 0.173648
+      },
+      {
+       "param": "sfumaturaOmbra"
+      },
+      1
+     ]
+    },
+    {
+     "t": 0.942857,
+     "value": [
+      {
+       "param": "distanzaOmbra",
+       "scale": -0.984808
+      },
+      {
+       "param": "distanzaOmbra",
+       "scale": 0.173648
+      },
+      {
+       "param": "sfumaturaOmbra"
+      },
+      1
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanzaOmbra"
+      },
+      0,
+      {
+       "param": "sfumaturaOmbra"
+      },
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo nascosto (opacità 0).",
+  "final": "Testo del tutto visibile; con l'ombra attiva, ombra a destra."
+ },
+ "constraints": [
+  "Blink in HOLD: ogni cambio di stato dura un fotogramma, nessun grigio. Il ritmo (3 fotogrammi acceso e 3 spento, 5 mezzi cicli prima di restare acceso) è stimato: il preset MB Blink non è documentato nel tutorial.",
+  "La dissolvenza (alternativa) sale linearmente in 15 fotogrammi, la stessa finestra del blink. Il tutorial dice solo «una semplice dissolvenza» con keyframe di opacità.",
+  "Valori dal tutorial: Drop Shadow opacità 100%, distance 5,5; direzione con wiggle(10, 180). Qui la direzione passa per dodici angoli pseudocasuali (uno ogni 3 fotogrammi, cioè 10 al secondo) interpolati linearmente tra una chiave e l'altra: non è il vero wiggle di AE.",
+  "Il colore dell'ombra con espressione «100, 180» (wiggle) non è modellato: il colore è un parametro fisso. Fast Box Blur con raggio 1 non modellato (si usa la sfocatura dell'ombra, 0 di default).",
+  "La traccia di opacità usa una mappa sul parametro «modo»: stessi keyframe, valori diversi."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 1,
+    "element": "testo",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "modo": "blink"
+    }
+   },
+   {
+    "frame": 3,
+    "element": "testo",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "modo": "blink"
+    }
+   },
+   {
+    "frame": 6,
+    "element": "testo",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "modo": "blink"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "shadow",
+    "equals": [
+     5.168311,
+     1.88111,
+     0,
+     1
+    ],
+    "when": {
+     "ombra": true,
+     "distanzaOmbra": 5.5,
+     "sfumaturaOmbra": 0
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "shadow",
+    "equals": [
+     5.5,
+     0,
+     0,
+     1
+    ],
+    "when": {
+     "ombra": true,
+     "distanzaOmbra": 5.5,
+     "sfumaturaOmbra": 0
+    }
+   }
+  ]
+ }
+}

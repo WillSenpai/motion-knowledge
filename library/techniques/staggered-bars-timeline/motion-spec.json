@@ -1,0 +1,553 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-153",
+ "slug": "staggered-bars-timeline",
+ "name": "Barre in timeline finta",
+ "category": "grafico",
+ "description": "Quattro barre arrotondate di colori e larghezze diverse entrano da lati alterni con opacità da 0 e posizione con curva a picco: partenza rapida e arresto con coda molto lunga. Ogni barra parte con un piccolo ritardo, come le clip di una timeline finta (rounded rectangle duplicato e ricolorato in After Effects).",
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 54,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 1100,
+   "min": 100,
+   "max": 2000,
+   "step": 10,
+   "unit": "px",
+   "label": "Distanza di partenza fuori quadro (px)"
+  },
+  "sfasamento": {
+   "type": "number",
+   "default": 0.1,
+   "min": 0,
+   "max": 0.2,
+   "step": 0.01,
+   "label": "Sfasamento tra le barre (frazione della durata)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing dell'arrivo (coda lunga)"
+  },
+  "altezzaBarra": {
+   "type": "number",
+   "default": 120,
+   "min": 20,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza delle barre (px)"
+  },
+  "gap": {
+   "type": "number",
+   "default": 36,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Spazio tra le barre (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 32,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "larghezza1": {
+   "type": "number",
+   "default": 700,
+   "min": 100,
+   "max": 940,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza barra 1 (px)"
+  },
+  "larghezza2": {
+   "type": "number",
+   "default": 480,
+   "min": 100,
+   "max": 940,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza barra 2 (px)"
+  },
+  "larghezza3": {
+   "type": "number",
+   "default": 860,
+   "min": 100,
+   "max": 940,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza barra 3 (px)"
+  },
+  "larghezza4": {
+   "type": "number",
+   "default": 600,
+   "min": 100,
+   "max": 940,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza barra 4 (px)"
+  },
+  "colore1": {
+   "type": "color",
+   "default": "#ff6b57",
+   "label": "Colore barra 1"
+  },
+  "colore2": {
+   "type": "color",
+   "default": "#ffc145",
+   "label": "Colore barra 2"
+  },
+  "colore3": {
+   "type": "color",
+   "default": "#3ddc97",
+   "label": "Colore barra 3"
+  },
+  "colore4": {
+   "type": "color",
+   "default": "#4cc9f0",
+   "label": "Colore barra 4"
+  },
+  "background": {
+   "type": "color",
+   "default": "#14110f",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "timeline",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "display": "flex",
+    "flexDirection": "column",
+    "justifyContent": "center",
+    "alignItems": "flex-start",
+    "gap": {
+     "param": "gap",
+     "unit": "px"
+    },
+    "paddingLeft": "70px",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "barra1",
+   "type": "shape",
+   "parent": "timeline",
+   "style": {
+    "width": {
+     "param": "larghezza1",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaBarra",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colore1"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "barra2",
+   "type": "shape",
+   "parent": "timeline",
+   "style": {
+    "width": {
+     "param": "larghezza2",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaBarra",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colore2"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "barra3",
+   "type": "shape",
+   "parent": "timeline",
+   "style": {
+    "width": {
+     "param": "larghezza3",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaBarra",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colore3"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "barra4",
+   "type": "shape",
+   "parent": "timeline",
+   "style": {
+    "width": {
+     "param": "larghezza4",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaBarra",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colore4"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "barra1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "distanza",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "barra1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "barra2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "distanza"
+      },
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": [
+      {
+       "param": "distanza"
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "barra2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 1
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "barra3",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "distanza",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": [
+      {
+       "param": "distanza",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "barra3",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 2
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 3
+     },
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "barra4",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "distanza"
+      },
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 3
+     },
+     "value": [
+      {
+       "param": "distanza"
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "barra4",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 3
+     },
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamento",
+      "scale": 4
+     },
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Quadro vuoto: le barre sono fuori campo e trasparenti.",
+  "final": "Quattro barre impilate, allineate a sinistra, nei loro colori e larghezze."
+ },
+ "constraints": [
+  "Il tutorial non dà valori: durata, distanza, sfasamento, colori, larghezze e raggio sono stime.",
+  "Il picco a sinistra del Graph Editor è reso con expo.out (coda lunga).",
+  "Il motion blur dell'originale (switch AE) non è modellato.",
+  "Le barre pari entrano da destra, le dispari da sinistra (scelta di resa, non dichiarata nel video).",
+  "Con sfasamento alto le ultime barre hanno meno fotogrammi per arrivare: la durata resta quella dei parametri."
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "barra1",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "barra2",
+    "property": "translate",
+    "equals": [
+     1100,
+     0
+    ],
+    "when": {
+     "distanza": 1100
+    }
+   },
+   {
+    "frame": "end",
+    "element": "barra1",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "barra4",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "requires": [
+  "easing-curves"
+ ]
+}

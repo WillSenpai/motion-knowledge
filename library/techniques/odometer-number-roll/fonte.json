@@ -1,0 +1,57 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «odometer-number-roll»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "odometer-number-roll",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "d1FsMwbLVi4",
+   "titolo": "The only Editing Style you need to Learn | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=d1FsMwbLVi4&t=1006s",
+   "minuti": [
+    "16:46",
+    "18:15"
+   ]
+  },
+  {
+   "id": "e8PBPn6G73w",
+   "titolo": "How to actually make Apple UI Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=e8PBPn6G73w&t=431s",
+   "minuti": [
+    "7:11",
+    "8:34"
+   ]
+  }
+ ],
+ "principio": "Colonna di cifre decrescenti o due cifre sovrapposte scorrono in verticale con curva a campana dentro un contenitore mascherato, come un contatore che cambia.",
+ "passi_ae": [
+  "Pre-compose del rettangolo con il testo",
+  "Due cifre parentate con Parent & Link",
+  "Keyframe di Position sulla cifra in movimento, trascinata in basso",
+  "Duplicare il frame, ridurlo in Y e impostarlo come track matte con Mode",
+  "Testo con numero 20, pre-compose chiamato minutes con move all attributes",
+  "Duplicare il livello e cambiare il numero: 19, 18, 17",
+  "Duplicare il testo e impostarlo su minutes, colore grigio",
+  "Null object 01 con i livelli sotto parentati",
+  "Keyframe di Position sul null e curva a picco a sinistra"
+ ],
+ "keywords": [
+  "cifre",
+  "che",
+  "scorrono",
+  "come",
+  "contachilometri",
+  "odometer",
+  "number",
+  "roll"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

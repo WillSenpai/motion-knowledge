@@ -1,0 +1,52 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «staggered-bars-timeline»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "staggered-bars-timeline",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "wee0qqMsHgQ",
+   "titolo": "How to Create Viral Animated Timeline (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=wee0qqMsHgQ&t=21s",
+   "minuti": [
+    "0:21",
+    "1:46"
+   ]
+  },
+  {
+   "id": "4Bv00LnTXQ4",
+   "titolo": "I made SPOTIFY AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=4Bv00LnTXQ4&t=334s",
+   "minuti": [
+    "5:34",
+    "6:16"
+   ]
+  }
+ ],
+ "principio": "Barre arrotondate di colori e larghezze diverse entrano da lati diversi con opacità e posizione a picco, fermandosi con un rallentamento lungo.",
+ "passi_ae": [
+  "Rounded rectangle tool; fill solido, stroke disattivato, arrotondamento ridotto",
+  "Colore campionato dalla forma con il color picker",
+  "Duplica il layer e cambia colore; deseleziona Constraint Proportions e varia X per cambiare la larghezza",
+  "Seleziona tutti i layer, F9, Graph Editor: picco a sinistra e fine molto lenta",
+  "Attiva lo switch Motion Blur; pre-componi tutto come 'timeline'",
+  "P per position: keyframe all'inizio e poi in avanti",
+  "Alt+Shift+T per l'opacità: 0% all'inizio",
+  "Selezionare i keyframe e easy ease, con picco a sinistra nel graph editor"
+ ],
+ "keywords": [
+  "barre",
+  "timeline",
+  "finta",
+  "staggered",
+  "bars"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

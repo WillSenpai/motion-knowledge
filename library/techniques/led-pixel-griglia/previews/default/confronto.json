@@ -1,0 +1,33 @@
+{
+  "compId": "led-pixel-griglia",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998711
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.9987
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.998689
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.99921
+    }
+  ],
+  "creato": "2026-11-22T20:52:35.303Z",
+  "ssimMinimo": 0.998689
+}

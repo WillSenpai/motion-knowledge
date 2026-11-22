@@ -1,0 +1,50 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «find-edges-flash»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "find-edges-flash",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "579g9MPOkBs",
+   "titolo": "The Editing Style Every Editor Should Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=579g9MPOkBs&t=881s",
+   "minuti": [
+    "14:41",
+    "15:54"
+   ]
+  },
+  {
+   "id": "Oc9OO2oStQQ",
+   "titolo": "This Editing Niche is Underrated | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Oc9OO2oStQQ&t=499s",
+   "minuti": [
+    "8:19",
+    "8:39"
+   ]
+  }
+ ],
+ "principio": "Find Edges mescolato all'originale con Blend with Original che scatta a 100% per un fotogramma alterna immagine e contorni in un flash.",
+ "passi_ae": [
+  "Find Edges sul soggetto",
+  "Keyframe su Blend with the original; un frame dopo 100%",
+  "Copia e incolla dei due keyframe per il flash",
+  "Drop shadow: opacità 100%, distance 0, softness 150",
+  "Find Edges sul layer del soggetto",
+  "Keyframe su Blend with the original, poi un fotogramma dopo valore 100%",
+  "Copia e incolla dei due keyframe per ripetere il flash"
+ ],
+ "keywords": [
+  "flash",
+  "find",
+  "edges"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

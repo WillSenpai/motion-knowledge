@@ -1,0 +1,55 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «squash-and-stretch-scale-y»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "squash-and-stretch-scale-y",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "N4Gvpjj850o",
+   "titolo": "I wanted to share it with you for a while (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=N4Gvpjj850o&t=204s",
+   "minuti": [
+    "3:24",
+    "4:25"
+   ]
+  },
+  {
+   "id": "Zg4QAyt-izY",
+   "titolo": "Smooth Movement + Bounce = Insane Edits | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Zg4QAyt-izY&t=453s",
+   "minuti": [
+    "7:33",
+    "9:24"
+   ]
+  }
+ ],
+ "principio": "Il soggetto si deforma durante il movimento: frame compresso in altezza/larghezza in caduta con motion blur, o scala solo in Y che schiaccia l'elemento all'impatto mentre un null lo fa seguire un altro elemento.",
+ "passi_ae": [
+  "Ridurre la scala del personaggio e precomporlo, spostando tutti gli attributi nella nuova composizione.",
+  "Dentro la precomposizione, usare Ctrl+K per regolare il frame: comprimere la larghezza e allungare l'altezza.",
+  "Creare keyframe di Position (P) dall'alto verso il basso in circa 2 secondi.",
+  "Selezionare i keyframe, applicare easy ease e attivare il motion blur (il livello precomposto va riattivato dopo la precomposizione).",
+  "Null sopra il cappello, agganciato con Shift+pick whip e poi parentato senza Shift",
+  "Keyframe di posizione, mid graph; scala giu con espressione copiata e Y-only (togliere constrain proportions)",
+  "Cappello diviso con Ctrl+Shift+D al momento giusto e il layer superiore posizionato sopra il rettangolo",
+  "Null rinominato hat controller e parentato alla frame"
+ ],
+ "keywords": [
+  "schiacciamento",
+  "allungamento",
+  "con",
+  "scala",
+  "squash",
+  "and",
+  "stretch",
+  "scale"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

@@ -1,0 +1,279 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-152",
+ "slug": "chat-bubble-tail",
+ "name": "Fumetto con coda",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Fumetto di chat: rettangolo arrotondato più un triangolo per la coda, stesso colore del pulsante. Il testo sta nel corpo; il fumetto entra con scala e dissolvenza.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "Ciao!",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "colore": {
+   "type": "color",
+   "default": "#3b2bd0",
+   "label": "Colore del fumetto e della coda"
+  },
+  "colorTesto": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del testo"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 640,
+   "min": 120,
+   "max": 1000,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza del corpo (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 340,
+   "min": 80,
+   "max": 800,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza del corpo (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 70,
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "scalaIniziale": {
+   "type": "number",
+   "default": 0.6,
+   "min": 0.2,
+   "max": 1,
+   "step": 0.01,
+   "label": "Scala di partenza"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "back.out(1.5)",
+   "suggested": [
+    "back.out(1.5)",
+    "expo.out",
+    "power4.out"
+   ],
+   "label": "Easing dell'entrata"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 110,
+   "min": 12,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione del testo (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fumetto",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "corpo",
+   "type": "shape",
+   "parent": "fumetto",
+   "style": {
+    "position": "absolute",
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "background": {
+     "param": "colore"
+    }
+   }
+  },
+  {
+   "id": "coda",
+   "type": "svg",
+   "parent": "fumetto",
+   "attrs": {
+    "viewBox": "0 0 120 100"
+   },
+   "style": {
+    "position": "absolute",
+    "width": "120px",
+    "height": "100px",
+    "transform": {
+     "template": "translate(calc(-0.5 * {larghezza|px} + 110px), calc(0.5 * {altezza|px} + 40px))"
+    }
+   }
+  },
+  {
+   "id": "codaForma",
+   "type": "path",
+   "parent": "coda",
+   "attrs": {
+    "d": "M 0 0 L 120 0 L 20 100 Z",
+    "fill": {
+     "param": "colore"
+    },
+    "stroke": "none"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "fumetto",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "position": "absolute",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colorTesto"
+    },
+    "textAlign": "center"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fumetto",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fumetto",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.4,
+     "value": 1,
+     "easing": "power3.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Fumetto piccolo e invisibile.",
+  "final": "Fumetto a scala 1 con la coda in basso a sinistra e il testo al centro."
+ },
+ "constraints": [
+  "La coda è un triangolo separato (viewBox 120×100) posato sul bordo inferiore sinistro del corpo con una trasformazione statica; è dello stesso colore del corpo, così le due forme si fondono.",
+  "Il video unisce coda e corpo in un solo percorso Bezier con la penna: qui sono due elementi sovrapposti dello stesso colore (nessun contorno, quindi nessuna cucitura visibile).",
+  "Il rimbalzo del pulsante è approssimato con back.out(1.5). Scala di partenza, durata e dimensioni sono stime: il video non cita valori."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "fumetto",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "fumetto",
+    "property": "scale",
+    "equals": 0.6,
+    "when": {
+     "scalaIniziale": 0.6
+    }
+   },
+   {
+    "frame": "end",
+    "element": "fumetto",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "fumetto",
+    "property": "scale",
+    "equals": 1
+   }
+  ]
+ }
+}

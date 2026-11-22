@@ -1,0 +1,51 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «chat-bubble-tail»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "chat-bubble-tail",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "IsViVfqfEkc",
+   "titolo": "That Text Bubble Animation will Save You Hours  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=IsViVfqfEkc&t=48s",
+   "minuti": [
+    "0:48",
+    "1:13"
+   ]
+  },
+  {
+   "id": "gr-znnBnhpk",
+   "titolo": "How to make iMessage Text Bubble Animation in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gr-znnBnhpk&t=268s",
+   "minuti": [
+    "4:28",
+    "5:29"
+   ]
+  }
+ ],
+ "principio": "Un rettangolo arrotondato convertito in Bezier con un punto o un triangolo aggiunto per la coda, nello stesso colore del pulsante.",
+ "passi_ae": [
+  "Round Rectangle tool, stroke e fill attivi, colore scelto",
+  "Tasto destro sul percorso, Convert to Bezier Path",
+  "G per lo strumento Pan, crea un punto e allungalo",
+  "Rounded rectangle per il corpo del fumetto, colore dal pulsante",
+  "Penna per il triangolo della coda, stesso colore",
+  "Alt + trascinamento con lo strumento penna per arrotondare gli angoli"
+ ],
+ "keywords": [
+  "fumetto",
+  "con",
+  "coda",
+  "chat",
+  "bubble",
+  "tail"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

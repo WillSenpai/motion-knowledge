@@ -1,0 +1,199 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-157",
+ "slug": "grid-background",
+ "name": "Sfondo a griglia",
+ "category": "forma",
+ "description": "Griglia sottile (effetto Grid, Border 2) su un duplicato del solido di sfondo, a opacità 50% e con colore quasi uguale al fondo: struttura lo sfondo senza distrarre dal soggetto. Compare in dissolvenza dietro il testo.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "GRID",
+   "label": "Testo dimostrativo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "passo": {
+   "type": "number",
+   "default": 60,
+   "min": 8,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Passo della griglia (px)"
+  },
+  "border": {
+   "type": "number",
+   "default": 2,
+   "min": 0.5,
+   "max": 12,
+   "step": 0.5,
+   "unit": "px",
+   "label": "Spessore delle linee (px; Border)"
+  },
+  "opacita": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità del livello (0-1; 50% nel tutorial)"
+  },
+  "coloreGriglia": {
+   "type": "color",
+   "default": "#2e3345",
+   "label": "Colore delle linee (quasi uguale allo sfondo)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "expo.out"
+   ],
+   "label": "Easing della comparsa"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 240,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#1a1d29",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "griglia",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "backgroundImage": {
+     "template": "repeating-linear-gradient(0deg, {coloreGriglia} 0px, {coloreGriglia} {border|px}, transparent {border|px}, transparent {passo|px}), repeating-linear-gradient(90deg, {coloreGriglia} 0px, {coloreGriglia} {border|px}, transparent {border|px}, transparent {passo|px})"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "griglia",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacita"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Solo il fondo e il testo: la griglia è invisibile.",
+  "final": "Griglia sottile e discreta dietro il testo, opacità finale dai parametri."
+ },
+ "constraints": [
+  "Valori dal tutorial: Border 2, opacità 50%. Il passo (60 px), i colori e la durata della comparsa sono stimati.",
+  "L'angolo della griglia spostato a sinistra e la griglia regolabile con espressioni (link non mostrato) non sono modellati: la griglia parte dall'angolo in basso a sinistra.",
+  "Il colore delle linee è volutamente vicino allo sfondo: per vederla di più dare un colore più chiaro.",
+  "Esiste già griglia-sfondo (griglia con maschera ellittica e Rough Edges): questa è la versione piatta, a tutto quadro.",
+  "Il livello griglia ha zIndex -1: sta dietro il testo."
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "griglia",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "griglia",
+    "property": "opacity",
+    "equals": 0.5,
+    "when": {
+     "opacita": 0.5
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "requires": [
+  "easing-curves"
+ ]
+}

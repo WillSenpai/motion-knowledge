@@ -1,0 +1,449 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-158",
+ "slug": "squash-and-stretch-scale-y",
+ "name": "Schiacciamento e allungamento con scala su Y",
+ "category": "effetto",
+ "description": "Un blocco cade dall'alto: durante la caduta è allungato e stretto, all'impatto si schiaccia (basso e largo) e poi torna alla forma con una coda lunga. Il fondo del blocco resta appoggiato al suolo. Equivale al frame compresso con Ctrl+K e alla scala solo su Y dei tutorial.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "BOB",
+   "label": "Testo del blocco"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "caduta": {
+   "type": "number",
+   "default": 1100,
+   "min": 100,
+   "max": 1800,
+   "step": 10,
+   "unit": "px",
+   "label": "Altezza di caduta (px)"
+  },
+  "inizioImpatto": {
+   "type": "number",
+   "default": 0.44,
+   "min": 0.05,
+   "max": 0.9,
+   "step": 0.01,
+   "label": "Inizio dello schiacciamento (frazione della durata)"
+  },
+  "impatto": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0.1,
+   "max": 0.95,
+   "step": 0.01,
+   "label": "Momento dell'impatto (frazione della durata)"
+  },
+  "easingCaduta": {
+   "type": "easing",
+   "default": "power2.in",
+   "suggested": [
+    "power2.in",
+    "power3.in",
+    "power1.in"
+   ],
+   "label": "Easing della caduta"
+  },
+  "easingRitorno": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing del ritorno alla forma"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 300,
+   "min": 40,
+   "max": 900,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza a riposo (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 300,
+   "min": 40,
+   "max": 900,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza a riposo (px)"
+  },
+  "larghezzaCaduta": {
+   "type": "number",
+   "default": 230,
+   "min": 20,
+   "max": 900,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza in caduta (px, più stretto)"
+  },
+  "altezzaCaduta": {
+   "type": "number",
+   "default": 400,
+   "min": 20,
+   "max": 1200,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza in caduta (px, allungato)"
+  },
+  "larghezzaImpatto": {
+   "type": "number",
+   "default": 400,
+   "min": 20,
+   "max": 1200,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza all'impatto (px, più largo)"
+  },
+  "altezzaImpatto": {
+   "type": "number",
+   "default": 170,
+   "min": 20,
+   "max": 900,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza all'impatto (px, schiacciato)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 56,
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "quotaTerra": {
+   "type": "number",
+   "default": 420,
+   "min": 0,
+   "max": 1200,
+   "step": 1,
+   "unit": "px",
+   "label": "Quota del suolo dal bordo inferiore (px)"
+  },
+  "coloreBlocco": {
+   "type": "color",
+   "default": "#ff6b57",
+   "label": "Colore del blocco"
+  },
+  "coloreTerra": {
+   "type": "color",
+   "default": "rgba(255,255,255,0.35)",
+   "label": "Colore del suolo"
+  },
+  "color": {
+   "type": "color",
+   "default": "#fff6ea",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 70,
+   "min": 12,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione del testo (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0e1118",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "terra",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "width": "100%",
+    "height": "6px",
+    "bottom": {
+     "template": "calc({quotaTerra|px} - 6px)"
+    },
+    "background": {
+     "param": "coloreTerra"
+    }
+   }
+  },
+  {
+   "id": "blocco",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "right": 0,
+    "margin": "0 auto",
+    "bottom": {
+     "param": "quotaTerra",
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreBlocco"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "overflow": "hidden"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "blocco",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "whiteSpace": "nowrap"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "blocco",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "caduta",
+       "scale": -1
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "impatto"
+     },
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easingCaduta"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "blocco",
+   "property": "width",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "larghezzaCaduta"
+     }
+    },
+    {
+     "t": {
+      "param": "inizioImpatto"
+     },
+     "value": {
+      "param": "larghezzaCaduta"
+     }
+    },
+    {
+     "t": {
+      "param": "impatto"
+     },
+     "value": {
+      "param": "larghezzaImpatto"
+     },
+     "easing": "power2.in"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "larghezza"
+     },
+     "easing": {
+      "param": "easingRitorno"
+     }
+    }
+   ]
+  },
+  {
+   "element": "blocco",
+   "property": "height",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "altezzaCaduta"
+     }
+    },
+    {
+     "t": {
+      "param": "inizioImpatto"
+     },
+     "value": {
+      "param": "altezzaCaduta"
+     }
+    },
+    {
+     "t": {
+      "param": "impatto"
+     },
+     "value": {
+      "param": "altezzaImpatto"
+     },
+     "easing": "power2.in"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "altezza"
+     },
+     "easing": {
+      "param": "easingRitorno"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Blocco allungato e stretto sopra il bordo superiore (fuori quadro).",
+  "final": "Blocco a riposo, appoggiato sul suolo, con le dimensioni a riposo."
+ },
+ "constraints": [
+  "La deformazione usa width e height (la scala dell'adapter è uniforme), ancorate al fondo del blocco: il blocco si schiaccia verso il suolo.",
+  "Durata di 2 s (60 fotogrammi) dal tutorial; le proporzioni di allungamento e schiacciamento, il momento dell'impatto e le curve sono stimate.",
+  "Il motion blur in caduta non è modellato (il filtro directional-blur non è collegato a questa tecnica).",
+  "Il null «hat controller» che fa seguire il cappello e la divisione del layer con Ctrl+Shift+D non sono modellati: la tecnica deforma un solo elemento.",
+  "Il testo non si deforma: resta alla sua dimensione dentro il blocco, che lo ritaglia con overflow hidden.",
+  "Il valore all'impatto è il massimo schiacciamento: da lì il blocco ritorna alla forma a riposo (non rimbalza)."
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "blocco",
+    "property": "translate",
+    "equals": [
+     0,
+     -1100
+    ],
+    "when": {
+     "caduta": 1100
+    }
+   },
+   {
+    "frame": 0,
+    "element": "blocco",
+    "property": "height",
+    "equals": 400,
+    "when": {
+     "altezzaCaduta": 400
+    }
+   },
+   {
+    "frame": 0,
+    "element": "blocco",
+    "property": "width",
+    "equals": 230,
+    "when": {
+     "larghezzaCaduta": 230
+    }
+   },
+   {
+    "frame": "end",
+    "element": "blocco",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "blocco",
+    "property": "height",
+    "equals": 300,
+    "when": {
+     "altezza": 300
+    }
+   },
+   {
+    "frame": "end",
+    "element": "blocco",
+    "property": "width",
+    "equals": 300,
+    "when": {
+     "larghezza": 300
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "requires": [
+  "easing-curves"
+ ]
+}

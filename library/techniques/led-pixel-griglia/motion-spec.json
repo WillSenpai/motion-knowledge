@@ -1,0 +1,444 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-141",
+ "slug": "led-pixel-griglia",
+ "name": "Schermo LED a pixel",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Una griglia di punti sovrapposta all'immagine simula uno schermo LED: tre reticoli di punti rossi, verdi e blu, sfasati tra loro (il verde in orizzontale, il blu in verticale), fanno emergere lo split RGB. Il vano nero tra i punti scurisce l'immagine come la matrice di un pannello. Dopo la griglia, un leggero contrasto (Unsharp Mask). Nel tutorial è un adjustment layer con Grid (larghezza 5,4, bordo 3,9, griglia invertita, Overlay) duplicato in tre colori.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LED",
+   "label": "Testo della scena"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing dello sfasamento RGB",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power3.out"
+   ]
+  },
+  "passo": {
+   "type": "number",
+   "default": 12,
+   "label": "Passo della griglia (px)",
+   "min": 4,
+   "max": 60,
+   "step": 1,
+   "unit": "px"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 3.2,
+   "label": "Raggio dei punti (px)",
+   "min": 0.5,
+   "max": 20,
+   "step": 0.1,
+   "unit": "px"
+  },
+  "sfasamento": {
+   "type": "number",
+   "default": 3,
+   "label": "Sfasamento RGB (px; 0 = griglie sovrapposte)",
+   "min": 0,
+   "max": 12,
+   "step": 0.5,
+   "unit": "px"
+  },
+  "modo": {
+   "type": "enum",
+   "default": "overlay",
+   "label": "Modalità di fusione delle griglie",
+   "options": [
+    "overlay",
+    "screen",
+    "soft-light",
+    "hard-light"
+   ]
+  },
+  "buio": {
+   "type": "number",
+   "default": 0.8,
+   "label": "Opacità del vano nero tra i punti",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "contrasto": {
+   "type": "number",
+   "default": 1.15,
+   "label": "Contrasto della scena (Unsharp Mask)",
+   "min": 0.8,
+   "max": 2,
+   "step": 0.05
+  },
+  "coloreRosso": {
+   "type": "color",
+   "default": "#ff0000",
+   "label": "Colore griglia 1"
+  },
+  "coloreVerde": {
+   "type": "color",
+   "default": "#00ff00",
+   "label": "Colore griglia 2"
+  },
+  "coloreBlu": {
+   "type": "color",
+   "default": "#0000ff",
+   "label": "Colore griglia 3"
+  },
+  "coloreChiaro": {
+   "type": "color",
+   "default": "#f2c9a0",
+   "label": "Scena: colore chiaro"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#1d2a55",
+   "label": "Scena: colore scuro"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 260,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": {
+     "template": "contrast({contrasto})"
+    }
+   }
+  },
+  {
+   "id": "scenaFondo",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "scenaAlto",
+   "type": "text",
+   "parent": "scena",
+   "text": "TOP EDGE",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "120px",
+    "width": "100%",
+    "textAlign": "center",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": "90px",
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "scenaTesto",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "scenaBasso",
+   "type": "text",
+   "parent": "scena",
+   "text": "BOTTOM EDGE",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "bottom": "120px",
+    "width": "100%",
+    "textAlign": "center",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": "90px",
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "vano",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "-40px",
+    "top": "-40px",
+    "width": "1160px",
+    "height": "2000px",
+    "opacity": {
+     "param": "buio"
+    },
+    "mixBlendMode": "multiply",
+    "backgroundImage": {
+     "template": "radial-gradient(circle at 50% 50%, transparent 0px, transparent calc({raggio|px} * 1.6), #000 calc({raggio|px} * 2.6))"
+    },
+    "backgroundSize": {
+     "template": "{passo|px} {passo|px}"
+    }
+   }
+  },
+  {
+   "id": "grigliaRossa",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "-40px",
+    "top": "-40px",
+    "width": "1160px",
+    "height": "2000px",
+    "backgroundImage": {
+     "template": "radial-gradient(circle at 50% 50%, {coloreRosso} 0px, {coloreRosso} {raggio|px}, transparent calc({raggio|px} + 1.5px))"
+    },
+    "backgroundSize": {
+     "template": "{passo|px} {passo|px}"
+    },
+    "mixBlendMode": {
+     "param": "modo"
+    }
+   }
+  },
+  {
+   "id": "grigliaVerde",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "-40px",
+    "top": "-40px",
+    "width": "1160px",
+    "height": "2000px",
+    "backgroundImage": {
+     "template": "radial-gradient(circle at 50% 50%, {coloreVerde} 0px, {coloreVerde} {raggio|px}, transparent calc({raggio|px} + 1.5px))"
+    },
+    "backgroundSize": {
+     "template": "{passo|px} {passo|px}"
+    },
+    "mixBlendMode": {
+     "param": "modo"
+    }
+   }
+  },
+  {
+   "id": "grigliaBlu",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "-40px",
+    "top": "-40px",
+    "width": "1160px",
+    "height": "2000px",
+    "backgroundImage": {
+     "template": "radial-gradient(circle at 50% 50%, {coloreBlu} 0px, {coloreBlu} {raggio|px}, transparent calc({raggio|px} + 1.5px))"
+    },
+    "backgroundSize": {
+     "template": "{passo|px} {passo|px}"
+    },
+    "mixBlendMode": {
+     "param": "modo"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "grigliaVerde",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "sfasamento"
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "grigliaBlu",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "sfasamento"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Le tre griglie coincidono: i punti sono bianchi, senza split RGB.",
+  "final": "Griglia verde spostata in orizzontale e blu in verticale dallo sfasamento: ogni punto si scompone in rosso, verde e blu."
+ },
+ "constraints": [
+  "Valori dal tutorial: Grid larghezza 5,4, bordo 3,9, anchor X della griglia verde 961 e anchor Y della blu 539 (1 px di sfasamento su un campo da 960x540). Il passo di 12 px, il raggio dei punti di 3,2 px e lo sfasamento di 3 px sono stimati per un quadro 1080x1920, dove la griglia di After Effects sarebbe quasi invisibile.",
+  "Il reticolo è un radial-gradient ripetuto con background-size, non una vera Grid: il bordo 3,9 e la griglia invertita sono resi come punti pieni con alone di 1,5 px.",
+  "Le tre griglie sono sovrapposte con mix-blend-mode (Overlay come nel tutorial; screen o soft-light danno punti più accesi). Non c'è un gruppo contenitore: un gruppo isolerebbe il blend dalla scena.",
+  "Il vano nero (multiply) approssima l'effetto «griglia invertita» che scurisce lo spazio tra i pixel.",
+  "Unsharp Mask (amount 25, radius 50) approssimato da un contrasto CSS sulla scena. Curves con blu nelle alte luci non modellato.",
+  "Il preset salvato «LED» e il livello di regolazione non esistono: la spec va messa sopra il contenuto in una ricetta."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "grigliaVerde",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "grigliaBlu",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "grigliaVerde",
+    "property": "translate",
+    "equals": [
+     3,
+     0
+    ],
+    "when": {
+     "sfasamento": 3
+    }
+   },
+   {
+    "frame": "end",
+    "element": "grigliaBlu",
+    "property": "translate",
+    "equals": [
+     0,
+     3
+    ],
+    "when": {
+     "sfasamento": 3
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-142",
+ "slug": "find-edges-flash",
+ "name": "Flash Find Edges",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Find Edges mescolato all'originale: il valore «Blend with Original» scatta a 100% per un fotogramma (un fotogramma dopo, torna a 0) e l'immagine alterna per un istante la versione a soli contorni. Qui i contorni sono una copia del contenuto disegnata solo con linee, sovrapposta e con opacità a scatti; i due keyframe sono copiati per ripetere il flash. Un'ombra morbida a distanza 0 dà alone ai contorni.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "EDGES",
+   "label": "Testo del soggetto"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 24,
+   "label": "Durata (fotogrammi: fissa, 2 flash di 1 fotogramma)",
+   "min": 24,
+   "max": 24
+  },
+  "blend": {
+   "type": "number",
+   "default": 100,
+   "label": "Blend with Original al picco (%)",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "%"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 3,
+   "label": "Spessore dei contorni (px)",
+   "min": 1,
+   "max": 12,
+   "step": 0.5,
+   "unit": "px"
+  },
+  "coloreContorno": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore dei contorni"
+  },
+  "coloreFondoContorni": {
+   "type": "color",
+   "default": "#0a0a12",
+   "label": "Sfondo della versione a contorni"
+  },
+  "ombraMorbidezza": {
+   "type": "number",
+   "default": 40,
+   "label": "Morbidezza dell'ombra dei contorni (px)",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "coloreOmbra": {
+   "type": "color",
+   "default": "#00000099",
+   "label": "Colore dell'ombra"
+  },
+  "coloreChiaro": {
+   "type": "color",
+   "default": "#e9b07a",
+   "label": "Soggetto: colore chiaro"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#243b6b",
+   "label": "Soggetto: colore scuro"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "scenaFondo",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(160deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "scenaCerchio",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "240px",
+    "top": "420px",
+    "width": "600px",
+    "height": "600px",
+    "borderRadius": "300px",
+    "background": {
+     "param": "coloreScuro"
+    },
+    "opacity": 0.55
+   }
+  },
+  {
+   "id": "scenaTesto",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "contorni",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "opacity": 0
+   }
+  },
+  {
+   "id": "contorniFondo",
+   "type": "shape",
+   "parent": "contorni",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "param": "coloreFondoContorni"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "contorniCerchio",
+   "type": "shape",
+   "parent": "contorni",
+   "style": {
+    "position": "absolute",
+    "left": "240px",
+    "top": "420px",
+    "width": "600px",
+    "height": "600px",
+    "borderRadius": "300px",
+    "border": {
+     "template": "{spessore|px} solid {coloreContorno}"
+    },
+    "boxSizing": "border-box",
+    "filter": {
+     "template": "drop-shadow(0px 0px {ombraMorbidezza|px} {coloreOmbra})"
+    }
+   }
+  },
+  {
+   "id": "contorniTesto",
+   "type": "text",
+   "parent": "contorni",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": "transparent",
+    "WebkitTextStroke": {
+     "template": "{spessore|px} {coloreContorno}"
+    },
+    "textAlign": "center",
+    "filter": {
+     "template": "drop-shadow(0px 0px {ombraMorbidezza|px} {coloreOmbra})"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "contorni",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.26087,
+     "value": 0
+    },
+    {
+     "t": 0.304348,
+     "value": {
+      "param": "blend",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.347826,
+     "value": 0
+    },
+    {
+     "t": 0.521739,
+     "value": 0
+    },
+    {
+     "t": 0.565217,
+     "value": {
+      "param": "blend",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.608696,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Immagine originale, nessun contorno.",
+  "final": "Immagine originale: i flash sono finiti (due scatti di un fotogramma ai fotogrammi 7 e 13)."
+ },
+ "constraints": [
+  "Find Edges non esiste come filtro nei due motori (primitive disponibili: directional-blur, displace, grain, chromatic). I contorni sono ricostruiti disegnando a mano le linee degli elementi (testo con -webkit-text-stroke, cerchio con bordo): per un altro soggetto va duplicato il contenuto in versione a linee dentro il gruppo «contorni».",
+  "Valori dal tutorial: Blend with Original 100% per un fotogramma, sfasamento di 1 fotogramma, Drop Shadow opacità 100%, distance 0, softness 150. La morbidezza di 150 è stimata a 40 px su un quadro 1080x1920; il colore dell'ombra nero a 60% è stimato.",
+  "La posizione dei due flash (fotogrammi 7 e 13) non è nel tutorial ed è stimata.",
+  "La durata è fissa a 24 fotogrammi perché ogni flash deve occupare esattamente un fotogramma.",
+  "Salita e discesa durano un fotogramma ciascuna (0 → picco → 0), come i due keyframe a un fotogramma di distanza del tutorial."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "contorni",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 6,
+    "element": "contorni",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 7,
+    "element": "contorni",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "blend": 100
+    }
+   },
+   {
+    "frame": 8,
+    "element": "contorni",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 13,
+    "element": "contorni",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "blend": 100
+    }
+   },
+   {
+    "frame": "end",
+    "element": "contorni",
+    "property": "opacity",
+    "equals": 0
+   }
+  ]
+ }
+}

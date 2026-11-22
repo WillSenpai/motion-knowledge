@@ -1,0 +1,56 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «line-draw-text-reveal»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "line-draw-text-reveal",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "ZnvVvjPYshs",
+   "titolo": "Draw Attention with that Text Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ZnvVvjPYshs&t=59s",
+   "minuti": [
+    "0:59",
+    "1:47"
+   ]
+  },
+  {
+   "id": "hkuX84lHDa8",
+   "titolo": "I recreated Vox Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hkuX84lHDa8&t=331s",
+   "minuti": [
+    "5:31",
+    "6:38"
+   ]
+  }
+ ],
+ "principio": "Una linea con Trim Paths (End da 0 a 100, curva a campana) si disegna e una sua copia, usata come track matte, rivela il testo mentre avanza.",
+ "passi_ae": [
+  "Add > Trim Paths sulla linea; keyframe di End spostato in avanti e impostato a 0%; seleziona entrambi e applica Easy Ease",
+  "Graph Editor: curva 'mid' (picco al centro)",
+  "Duplica il layer 'line' (F4), in Modes imposta il track matte del testo su 'line 2'",
+  "Scrivere il testo, ricentrare e precomporre",
+  "Con lo strumento penna creare una linea a due punti (Shift per la retta) e aumentare lo spessore del tratto",
+  "Aggiungere Trim Paths alla forma e impostare un keyframe su End, spostarlo in avanti e portare End a 0% all'inizio",
+  "Nei Modes del testo impostare il Track Matte sul livello di linea 'emphasis'"
+ ],
+ "keywords": [
+  "testo",
+  "rivelato",
+  "dalla",
+  "linea",
+  "che",
+  "disegna",
+  "line",
+  "draw",
+  "text",
+  "reveal"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

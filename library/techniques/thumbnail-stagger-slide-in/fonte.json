@@ -1,0 +1,55 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «thumbnail-stagger-slide-in»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "thumbnail-stagger-slide-in",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "OGGCp4Q6S6Q",
+   "titolo": "I made a FAKE APPLE AD for Severance and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=OGGCp4Q6S6Q&t=394s",
+   "minuti": [
+    "6:34",
+    "8:06"
+   ]
+  },
+  {
+   "id": "_x-8yElZwkY",
+   "titolo": "Watch Me Edit with New After Effects BETA (much faster) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_x-8yElZwkY&t=698s",
+   "minuti": [
+    "11:38",
+    "12:40"
+   ]
+  }
+ ],
+ "principio": "Più miniature arrotondate salgono dal basso con opacità da 0 e keyframe sfasati (Ctrl+Alt) con curva a picco a sinistra, mascherate dal frame.",
+ "passi_ae": [
+  "Posizionare le miniature precomposte (thumbnail) e ridurne la scala con S.",
+  "Selezionare tutte le miniature, premere P e creare un keyframe di posizione con il movimento dal basso.",
+  "Selezionare i keyframe, F9, e creare un picco a sinistra nel Graph Editor.",
+  "Sfalsare i keyframe per dare respiro allo scorrimento.",
+  "Impostare il Track Matte delle miniature sul frame e riattivare la visibilità.",
+  "Keyframe di posizione su tutte le miniature (Alt+Shift+P), spostate in basso",
+  "F9 e Graph Editor con picco a sinistra, poi comprimere",
+  "Keyframe di opacita sulle miniature",
+  "Selezionare la prima e la terza, Ctrl+Alt per sfasare"
+ ],
+ "keywords": [
+  "miniature",
+  "che",
+  "salgono",
+  "cascata",
+  "thumbnail",
+  "stagger",
+  "slide"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

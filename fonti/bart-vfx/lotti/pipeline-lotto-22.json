@@ -1,0 +1,160 @@
+[
+ {
+  "slug": "led-pixel-griglia",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "led-pixel-griglia",
+    "ssimMinimo": 0.9987,
+    "foglio": "library/techniques/led-pixel-griglia/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "led-pixel-griglia--fitto",
+    "ssimMinimo": 0.9987,
+    "foglio": "library/techniques/led-pixel-griglia/previews/fitto/foglio.jpg"
+   },
+   {
+    "caso": "led-pixel-griglia--schermo-grande",
+    "ssimMinimo": 0.9986,
+    "foglio": "library/techniques/led-pixel-griglia/previews/schermo-grande/foglio.jpg"
+   },
+   {
+    "caso": "led-pixel-griglia--senza-split",
+    "sospetto": "nessun cambiamento tra i fotogrammi (fermo?)",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/led-pixel-griglia/previews/senza-split/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "led-pixel-griglia--senza-split"
+  ]
+ },
+ {
+  "slug": "find-edges-flash",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "find-edges-flash",
+    "ssimMinimo": 0.9933,
+    "foglio": "library/techniques/find-edges-flash/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "find-edges-flash--spesso",
+    "ssimMinimo": 0.9933,
+    "foglio": "library/techniques/find-edges-flash/previews/spesso/foglio.jpg"
+   },
+   {
+    "caso": "find-edges-flash--tenue",
+    "ssimMinimo": 0.9944,
+    "foglio": "library/techniques/find-edges-flash/previews/tenue/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "find-edges-flash",
+   "find-edges-flash--spesso",
+   "find-edges-flash--tenue"
+  ]
+ },
+ {
+  "slug": "lancio-esplosione-elementi",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "lancio-esplosione-elementi",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/lancio-esplosione-elementi/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "lancio-esplosione-elementi--lancio",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/lancio-esplosione-elementi/previews/lancio/foglio.jpg"
+   },
+   {
+    "caso": "lancio-esplosione-elementi--secca",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/lancio-esplosione-elementi/previews/secca/foglio.jpg"
+   },
+   {
+    "caso": "lancio-esplosione-elementi--vicino",
+    "ssimMinimo": 0.9997,
+    "foglio": "library/techniques/lancio-esplosione-elementi/previews/vicino/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "text-blink",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "text-blink",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/text-blink/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "text-blink--dissolvenza",
+    "ssimMinimo": 0.998,
+    "foglio": "library/techniques/text-blink/previews/dissolvenza/foglio.jpg"
+   },
+   {
+    "caso": "text-blink--ombra-ampia",
+    "ssimMinimo": 0.9987,
+    "foglio": "library/techniques/text-blink/previews/ombra-ampia/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "light-sweep-text-cutout",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "light-sweep-text-cutout",
+    "ssimMinimo": 0.9949,
+    "foglio": "library/techniques/light-sweep-text-cutout/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "light-sweep-text-cutout--caldo",
+    "ssimMinimo": 0.9949,
+    "foglio": "library/techniques/light-sweep-text-cutout/previews/caldo/foglio.jpg"
+   },
+   {
+    "caso": "light-sweep-text-cutout--stretto",
+    "ssimMinimo": 0.995,
+    "foglio": "library/techniques/light-sweep-text-cutout/previews/stretto/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "light-sweep-text-cutout",
+   "light-sweep-text-cutout--caldo"
+  ]
+ },
+ {
+  "slug": "line-draw-text-reveal",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "line-draw-text-reveal",
+    "ssimMinimo": 0.9987,
+    "foglio": "library/techniques/line-draw-text-reveal/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "line-draw-text-reveal--campana-secca",
+    "ssimMinimo": 0.9987,
+    "foglio": "library/techniques/line-draw-text-reveal/previews/campana-secca/foglio.jpg"
+   },
+   {
+    "caso": "line-draw-text-reveal--esce",
+    "ssimMinimo": 0.9987,
+    "foglio": "library/techniques/line-draw-text-reveal/previews/esce/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

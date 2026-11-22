@@ -36,7 +36,8 @@ for (const v of lotto) {
   fs.rmSync(path.join(dir, 'previews'), {recursive: true, force: true});
   const esiti = [];
   for (const c of casi) {
-    const r = run(node, [q(path.join(VAULT, 'scripts/anteprime.mjs')), c]);
+    let r = run(node, [q(path.join(VAULT, 'scripts/anteprime.mjs')), c]);
+    if (r.status !== 0) r = run(node, [q(path.join(VAULT, 'scripts/anteprime.mjs')), c]); // errori transitori sul primo caso: un secondo tentativo
     const nome = c.includes('--') ? c.split('--')[1] : 'default';
     const cf = path.join(dir, 'previews', nome, 'confronto.json');
     if (r.status !== 0 || !fs.existsSync(cf)) { esiti.push({caso: c, errore: (r.stderr || r.stdout || '').split('\n').filter(Boolean).slice(-2).join(' | ').slice(0, 300)}); continue; }

@@ -1,0 +1,55 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «number-counter-expression»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "number-counter-expression",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "8GgQYioIewc",
+   "titolo": "How I Edited 3D Smooth Animation in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8GgQYioIewc&t=23s",
+   "minuti": [
+    "0:23",
+    "1:05"
+   ]
+  },
+  {
+   "id": "e8PBPn6G73w",
+   "titolo": "How to actually make Apple UI Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=e8PBPn6G73w&t=1085s",
+   "minuti": [
+    "18:05",
+    "19:31"
+   ]
+  }
+ ],
+ "principio": "Uno Slider Control pilota l'espressione sul Source Text: i keyframe dello slider (curva a picco) fanno scorrere il numero (da 1 a 50 o da 23 in giù) senza ricostruire il testo.",
+ "passi_ae": [
+  "Creare un testo di 50, centrarlo e ingrandirlo",
+  "Aggiungere l'effetto Slider Control",
+  "Alt+clic sullo stopwatch del Source Text e incollare l'espressione dai commenti del video",
+  "Impostare il valore dello slider a 50 con keyframe, selezionare i keyframe ed usare F9 e il Graph Editor per un picco a sinistra",
+  "Sostituire l'ultimo numero con 49 e rimuovere lo Slider Control per la versione finale",
+  "Testo con 23, colore bianco",
+  "Effect > Slider Control, rinominato minutes",
+  "Alt+click sul cronometro di Source Text e incollare la terza espressione dai commenti",
+  "Valore finale 23.01"
+ ],
+ "keywords": [
+  "contatore",
+  "numerico",
+  "con",
+  "espressione",
+  "number",
+  "counter",
+  "expression"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

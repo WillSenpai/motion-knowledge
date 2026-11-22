@@ -1,0 +1,33 @@
+{
+  "compId": "rounded-corner-image-mask",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999141
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.998215
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.997416
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.998196
+    }
+  ],
+  "creato": "2026-11-22T21:04:40.590Z",
+  "ssimMinimo": 0.997416
+}

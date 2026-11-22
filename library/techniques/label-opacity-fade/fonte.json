@@ -1,0 +1,51 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «label-opacity-fade»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "label-opacity-fade",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "IsViVfqfEkc",
+   "titolo": "That Text Bubble Animation will Save You Hours  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=IsViVfqfEkc&t=254s",
+   "minuti": [
+    "4:14",
+    "4:57"
+   ]
+  },
+  {
+   "id": "gD-ypLsKls4",
+   "titolo": "How to actually make UI Editing Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gD-ypLsKls4&t=490s",
+   "minuti": [
+    "8:10",
+    "11:40"
+   ]
+  }
+ ],
+ "principio": "Etichette o numeri compaiono in dissolvenza da 0 a 100% nel momento giusto o svaniscono da 100% a 0%, parentati all'elemento a cui appartengono.",
+ "passi_ae": [
+  "Testo «1» centrato, parentato alla bolla con pick whip",
+  "Keyframe di Opacity, avanzare, 0%",
+  "Alt+Shift+T per il keyframe di Opacity, portare a 0%",
+  "Copiare i keyframe e incollarli al centro, poi time reverse per la discesa",
+  "Parent del testo al livello dell'oggetto"
+ ],
+ "keywords": [
+  "etichetta",
+  "che",
+  "appare",
+  "svanisce",
+  "label",
+  "opacity",
+  "fade"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

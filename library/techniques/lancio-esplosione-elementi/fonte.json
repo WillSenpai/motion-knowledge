@@ -1,0 +1,50 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «lancio-esplosione-elementi»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "lancio-esplosione-elementi",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "pLSaS2GTUtA",
+   "titolo": "Master Clean Asset Reveal (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=pLSaS2GTUtA&t=65s",
+   "minuti": [
+    "1:05",
+    "1:51"
+   ]
+  },
+  {
+   "id": "qwCMFqPTF88",
+   "titolo": "When You Make Apple Style Dynamic (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=qwCMFqPTF88&t=222s",
+   "minuti": [
+    "3:42",
+    "5:32"
+   ]
+  }
+ ],
+ "principio": "Elementi duplicati salgono o partono dal centro in direzioni diverse con posizione e rotazione keyframate a ventaglio e picco a sinistra nel grafico: lancio rapido che poi decelera.",
+ "passi_ae": [
+  "Selezionare i layer, premere P, Shift+clic su R e creare i keyframe",
+  "Spostare avanti i keyframe e trascinare il layer verso il basso al centro",
+  "Ruotare ogni asset separatamente verso l'esterno (tasto W per ruotare), portare i keyframe all'inizio",
+  "Selezionare tutto, Easy Ease, grafico Speed con picco a sinistra",
+  "Duplicare la cartella (Ctrl+D), U per i keyframe, scalare e spostare",
+  "Posizione e rotazione in keyframe, F9 e grafico con picco a sinistra",
+  "Trascinare il punto giallo più a sinistra per un'esplosione più secca"
+ ],
+ "keywords": [
+  "elementi",
+  "lanciati",
+  "esplosione",
+  "lancio"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

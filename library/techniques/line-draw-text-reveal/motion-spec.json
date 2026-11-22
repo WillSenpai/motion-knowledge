@@ -1,0 +1,327 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-146",
+ "slug": "line-draw-text-reveal",
+ "name": "Testo rivelato dalla linea che si disegna",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Una linea orizzontale si disegna con Trim Paths (End da 0 a 100%, curva di velocità a campana con picco al centro) e, mentre avanza, scopre il testo da sinistra: in After Effects una copia della linea è il track matte del testo. Qui il matte è una finestra rettangolare che si apre alla stessa velocità della linea. A fine disegno la linea resta o esce.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "REVEAL",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "quotaDisegno": {
+   "type": "number",
+   "default": 0.6,
+   "label": "Quota della durata in cui la linea si disegna (0-1)",
+   "min": 0.3,
+   "max": 1,
+   "step": 0.05
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing del disegno (curva a campana)",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "sine.inOut"
+   ]
+  },
+  "lineaFinale": {
+   "type": "enum",
+   "default": "resta",
+   "label": "Linea a fine disegno",
+   "options": [
+    "resta",
+    "esce"
+   ]
+  },
+  "lineaY": {
+   "type": "number",
+   "default": 150,
+   "label": "Posizione della linea sotto il centro (px)",
+   "min": -400,
+   "max": 400,
+   "step": 5,
+   "unit": "px"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 10,
+   "label": "Spessore della linea (px)",
+   "min": 1,
+   "max": 60,
+   "step": 1,
+   "unit": "px"
+  },
+  "coloreLinea": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore della linea"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "linea",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 1080 60"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "width": "1080px",
+    "height": "60px",
+    "top": {
+     "template": "calc(50% + {lineaY|px} - 30px)"
+    }
+   }
+  },
+  {
+   "id": "tratto",
+   "type": "path",
+   "parent": "linea",
+   "attrs": {
+    "d": "M170 30 L910 30",
+    "stroke": {
+     "param": "coloreLinea"
+    },
+    "strokeWidth": {
+     "param": "spessore"
+    },
+    "strokeLinecap": "round",
+    "fill": "none"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "tratto",
+   "property": "trim",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "quotaDisegno"
+     },
+     "value": [
+      0,
+      1
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "lineaFinale",
+      "map": {
+       "resta": [
+        0,
+        1
+       ],
+       "esce": [
+        1,
+        1
+       ]
+      }
+     },
+     "easing": "power3.in"
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "clip",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      100,
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "quotaDisegno"
+     },
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Niente linea e niente testo.",
+  "final": "Testo del tutto visibile; la linea resta disegnata (o è uscita, con lineaFinale = esce)."
+ },
+ "constraints": [
+  "La finestra del matte è rettangolare quanto il testo: in After Effects è lo spessore della linea a decidere quale fascia del testo si vede. Qui il testo si scopre a tutta altezza, da sinistra a destra, con la stessa curva della linea.",
+  "La linea è un tracciato fisso di 740 px (da x = 170 a x = 910 su 1080) e il testo deve avere una larghezza simile, altrimenti la linea e il bordo di rivelazione non coincidono: con testo o font diversi va regolato il tracciato.",
+  "Trim Paths End da 0 a 100 con curva a campana è reso con power2.inOut; il valore iniziale 0% è quello del tutorial. La posizione della linea sotto il testo, lo spessore (10 px) e il colore sono stimati.",
+  "Il testo è precomposto in After Effects: qui basta un elemento testo con clip (inset).",
+  "La quota di durata del disegno (60%) e l'uscita opzionale della linea sono stimate."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "tratto",
+    "property": "trim",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "clip",
+    "equals": [
+     0,
+     100,
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "clip",
+    "equals": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "tratto",
+    "property": "trim",
+    "equals": [
+     0,
+     1
+    ],
+    "when": {
+     "lineaFinale": "resta"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "tratto",
+    "property": "trim",
+    "equals": [
+     1,
+     1
+    ],
+    "when": {
+     "lineaFinale": "esce"
+    }
+   }
+  ]
+ }
+}

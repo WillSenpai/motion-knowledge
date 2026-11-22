@@ -1,0 +1,33 @@
+{
+  "compId": "light-sweep-text-cutout--stretto",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994951
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.994951
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.994951
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.994961
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.994951
+    }
+  ],
+  "creato": "2026-11-22T21:01:06.073Z",
+  "ssimMinimo": 0.994951
+}

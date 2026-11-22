@@ -1,0 +1,1557 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-143",
+ "slug": "lancio-esplosione-elementi",
+ "name": "Elementi lanciati ed esplosione",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Dodici elementi (sei carte e sei chip più lontani) partono dal centro in direzioni diverse con posizione e rotazione animate a ventaglio. Il picco di velocità è all'inizio (curva Speed con picco a sinistra): lancio rapido che poi decelera, con coda lunga. Due modalità: «esplosione» (a raggiera su 360°) e «lancio» (a ventaglio verso l'alto). Ogni elemento ruota verso l'esterno mentre si allontana.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "modo": {
+   "type": "enum",
+   "default": "esplosione",
+   "label": "Direzione",
+   "options": [
+    "esplosione",
+    "lancio"
+   ]
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power4.out",
+   "label": "Easing (picco di velocità a sinistra)",
+   "suggested": [
+    "power4.out",
+    "expo.out",
+    "power3.out"
+   ]
+  },
+  "distanza": {
+   "type": "number",
+   "default": 340,
+   "label": "Distanza delle carte dal centro (px; i chip arrivano a 1,5 volte)",
+   "min": 100,
+   "max": 480,
+   "step": 5,
+   "unit": "px"
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 40,
+   "label": "Rotazione verso l'esterno (gradi)",
+   "min": 0,
+   "max": 180,
+   "step": 1,
+   "unit": "deg"
+  },
+  "scalaIniziale": {
+   "type": "number",
+   "default": 0.4,
+   "label": "Scala alla partenza",
+   "min": 0.05,
+   "max": 1,
+   "step": 0.05
+  },
+  "colore1": {
+   "type": "color",
+   "default": "#ff7a45",
+   "label": "Colore carte 1"
+  },
+  "colore2": {
+   "type": "color",
+   "default": "#ffd166",
+   "label": "Colore carte 2"
+  },
+  "colore3": {
+   "type": "color",
+   "default": "#4ecdc4",
+   "label": "Colore carte 3"
+  },
+  "coloreChip": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore dei chip"
+  },
+  "coloreCentro": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del nucleo (si restringe nell'esplosione)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "carta1",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "marginLeft": "-100px",
+    "marginTop": "-100px",
+    "width": "200px",
+    "height": "200px",
+    "borderRadius": "32px",
+    "background": {
+     "param": "colore1"
+    }
+   }
+  },
+  {
+   "id": "carta2",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "marginLeft": "-100px",
+    "marginTop": "-100px",
+    "width": "200px",
+    "height": "200px",
+    "borderRadius": "32px",
+    "background": {
+     "param": "colore2"
+    }
+   }
+  },
+  {
+   "id": "carta3",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "marginLeft": "-100px",
+    "marginTop": "-100px",
+    "width": "200px",
+    "height": "200px",
+    "borderRadius": "32px",
+    "background": {
+     "param": "colore3"
+    }
+   }
+  },
+  {
+   "id": "carta4",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "marginLeft": "-100px",
+    "marginTop": "-100px",
+    "width": "200px",
+    "height": "200px",
+    "borderRadius": "32px",
+    "background": {
+     "param": "colore1"
+    }
+   }
+  },
+  {
+   "id": "carta5",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "marginLeft": "-100px",
+    "marginTop": "-100px",
+    "width": "200px",
+    "height": "200px",
+    "borderRadius": "32px",
+    "background": {
+     "param": "colore2"
+    }
+   }
+  },
+  {
+   "id": "carta6",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "marginLeft": "-100px",
+    "marginTop": "-100px",
+    "width": "200px",
+    "height": "200px",
+    "borderRadius": "32px",
+    "background": {
+     "param": "colore3"
+    }
+   }
+  },
+  {
+   "id": "chip1",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "marginLeft": "-42px",
+    "marginTop": "-42px",
+    "width": "84px",
+    "height": "84px",
+    "borderRadius": "13px",
+    "background": {
+     "param": "coloreChip"
+    }
+   }
+  },
+  {
+   "id": "chip2",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "marginLeft": "-42px",
+    "marginTop": "-42px",
+    "width": "84px",
+    "height": "84px",
+    "borderRadius": "13px",
+    "background": {
+     "param": "coloreChip"
+    }
+   }
+  },
+  {
+   "id": "chip3",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "marginLeft": "-42px",
+    "marginTop": "-42px",
+    "width": "84px",
+    "height": "84px",
+    "borderRadius": "13px",
+    "background": {
+     "param": "coloreChip"
+    }
+   }
+  },
+  {
+   "id": "chip4",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "marginLeft": "-42px",
+    "marginTop": "-42px",
+    "width": "84px",
+    "height": "84px",
+    "borderRadius": "13px",
+    "background": {
+     "param": "coloreChip"
+    }
+   }
+  },
+  {
+   "id": "chip5",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "marginLeft": "-42px",
+    "marginTop": "-42px",
+    "width": "84px",
+    "height": "84px",
+    "borderRadius": "13px",
+    "background": {
+     "param": "coloreChip"
+    }
+   }
+  },
+  {
+   "id": "chip6",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "50%",
+    "marginLeft": "-42px",
+    "marginTop": "-42px",
+    "width": "84px",
+    "height": "84px",
+    "borderRadius": "13px",
+    "background": {
+     "param": "coloreChip"
+    }
+   }
+  },
+  {
+   "id": "centro",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "width": "120px",
+    "height": "120px",
+    "borderRadius": "60px",
+    "background": {
+     "param": "coloreCentro"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "carta1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": [
+        {
+         "param": "distanza",
+         "scale": 0.5
+        },
+        {
+         "param": "distanza",
+         "scale": -0.866025
+        }
+       ],
+       "lancio": [
+        {
+         "param": "distanza",
+         "scale": -0.965926
+        },
+        {
+         "param": "distanza",
+         "scale": -0.258819
+        }
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta1",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": {
+        "param": "rotazione",
+        "scale": 0.15
+       },
+       "lancio": {
+        "param": "rotazione",
+        "scale": -1.315926
+       }
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta1",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": [
+        {
+         "param": "distanza",
+         "scale": 1
+        },
+        {
+         "param": "distanza",
+         "scale": 0
+        }
+       ],
+       "lancio": [
+        {
+         "param": "distanza",
+         "scale": -0.707107
+        },
+        {
+         "param": "distanza",
+         "scale": -0.707107
+        }
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta2",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": {
+        "param": "rotazione",
+        "scale": 1.35
+       },
+       "lancio": {
+        "param": "rotazione",
+        "scale": -0.357107
+       }
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta2",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta3",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": [
+        {
+         "param": "distanza",
+         "scale": 0.5
+        },
+        {
+         "param": "distanza",
+         "scale": 0.866025
+        }
+       ],
+       "lancio": [
+        {
+         "param": "distanza",
+         "scale": -0.258819
+        },
+        {
+         "param": "distanza",
+         "scale": -0.965926
+        }
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta3",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": {
+        "param": "rotazione",
+        "scale": 0.15
+       },
+       "lancio": {
+        "param": "rotazione",
+        "scale": -0.608819
+       }
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta3",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta4",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": [
+        {
+         "param": "distanza",
+         "scale": -0.5
+        },
+        {
+         "param": "distanza",
+         "scale": 0.866025
+        }
+       ],
+       "lancio": [
+        {
+         "param": "distanza",
+         "scale": 0.258819
+        },
+        {
+         "param": "distanza",
+         "scale": -0.965926
+        }
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta4",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": {
+        "param": "rotazione",
+        "scale": -0.15
+       },
+       "lancio": {
+        "param": "rotazione",
+        "scale": 0.608819
+       }
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta4",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta5",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": [
+        {
+         "param": "distanza",
+         "scale": -1
+        },
+        {
+         "param": "distanza",
+         "scale": 0
+        }
+       ],
+       "lancio": [
+        {
+         "param": "distanza",
+         "scale": 0.707107
+        },
+        {
+         "param": "distanza",
+         "scale": -0.707107
+        }
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta5",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": {
+        "param": "rotazione",
+        "scale": -1.35
+       },
+       "lancio": {
+        "param": "rotazione",
+        "scale": 0.357107
+       }
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta5",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta6",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": [
+        {
+         "param": "distanza",
+         "scale": -0.5
+        },
+        {
+         "param": "distanza",
+         "scale": -0.866025
+        }
+       ],
+       "lancio": [
+        {
+         "param": "distanza",
+         "scale": 0.965926
+        },
+        {
+         "param": "distanza",
+         "scale": -0.258819
+        }
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta6",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": {
+        "param": "rotazione",
+        "scale": -0.15
+       },
+       "lancio": {
+        "param": "rotazione",
+        "scale": 1.315926
+       }
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta6",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": [
+        {
+         "param": "distanza",
+         "scale": 0
+        },
+        {
+         "param": "distanza",
+         "scale": -1.5
+        }
+       ],
+       "lancio": [
+        {
+         "param": "distanza",
+         "scale": -1.299038
+        },
+        {
+         "param": "distanza",
+         "scale": -0.75
+        }
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip1",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": {
+        "param": "rotazione",
+        "scale": -0.35
+       },
+       "lancio": {
+        "param": "rotazione",
+        "scale": -1.73564
+       }
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip1",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": [
+        {
+         "param": "distanza",
+         "scale": 1.299038
+        },
+        {
+         "param": "distanza",
+         "scale": -0.75
+        }
+       ],
+       "lancio": [
+        {
+         "param": "distanza",
+         "scale": -0.881678
+        },
+        {
+         "param": "distanza",
+         "scale": -1.213526
+        }
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip2",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": {
+        "param": "rotazione",
+        "scale": 1.73564
+       },
+       "lancio": {
+        "param": "rotazione",
+        "scale": -0.590456
+       }
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip2",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip3",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": [
+        {
+         "param": "distanza",
+         "scale": 1.299038
+        },
+        {
+         "param": "distanza",
+         "scale": 0.75
+        }
+       ],
+       "lancio": [
+        {
+         "param": "distanza",
+         "scale": -0.311868
+        },
+        {
+         "param": "distanza",
+         "scale": -1.467222
+        }
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip3",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": {
+        "param": "rotazione",
+        "scale": 1.03564
+       },
+       "lancio": {
+        "param": "rotazione",
+        "scale": -0.682659
+       }
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip3",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip4",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": [
+        {
+         "param": "distanza",
+         "scale": 0
+        },
+        {
+         "param": "distanza",
+         "scale": 1.5
+        }
+       ],
+       "lancio": [
+        {
+         "param": "distanza",
+         "scale": 0.311868
+        },
+        {
+         "param": "distanza",
+         "scale": -1.467222
+        }
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip4",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": {
+        "param": "rotazione",
+        "scale": 0.35
+       },
+       "lancio": {
+        "param": "rotazione",
+        "scale": 0.682659
+       }
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip4",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip5",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": [
+        {
+         "param": "distanza",
+         "scale": -1.299038
+        },
+        {
+         "param": "distanza",
+         "scale": 0.75
+        }
+       ],
+       "lancio": [
+        {
+         "param": "distanza",
+         "scale": 0.881678
+        },
+        {
+         "param": "distanza",
+         "scale": -1.213526
+        }
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip5",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": {
+        "param": "rotazione",
+        "scale": -1.73564
+       },
+       "lancio": {
+        "param": "rotazione",
+        "scale": 0.590456
+       }
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip5",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip6",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": [
+        {
+         "param": "distanza",
+         "scale": -1.299038
+        },
+        {
+         "param": "distanza",
+         "scale": -0.75
+        }
+       ],
+       "lancio": [
+        {
+         "param": "distanza",
+         "scale": 1.299038
+        },
+        {
+         "param": "distanza",
+         "scale": -0.75
+        }
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip6",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "modo",
+      "map": {
+       "esplosione": {
+        "param": "rotazione",
+        "scale": -1.03564
+       },
+       "lancio": {
+        "param": "rotazione",
+        "scale": 1.73564
+       }
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chip6",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "centro",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 0.0001,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Tutti gli elementi sovrapposti al centro, piccoli e senza rotazione.",
+  "final": "Elementi sparsi a raggiera (o a ventaglio) alla distanza scelta, a scala piena e ruotati verso l'esterno."
+ },
+ "constraints": [
+  "Gli angoli sono fissi (a passi di 60° per 6 carte e 6 chip; nel lancio ±75° per le carte), pre-calcolati: la distanza è un parametro, il numero di elementi no.",
+  "Nel tutorial si selezionano i layer esistenti e si trascinano a mano: valori di posizione e rotazione non dichiarati. Distanza 340 px, rotazione 40°, scala iniziale 0,4 e i 1,5 volte dei chip sono stimati.",
+  "Il picco a sinistra del grafico Speed e il punto giallo trascinato per un'esplosione più secca sono resi con power4.out (o expo.out per più secca). Non si usano rimbalzi.",
+  "Il secondo anello (duplicato della cartella, scalato) è modellato dai chip a 1,5 volte la distanza.",
+  "La rotazione è proporzionale al seno dell'angolo con un termine alternato ±0,35, così elementi vicini ruotano in senso opposto.",
+  "Il nucleo centrale è decorativo e non è nel tutorial."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "carta1",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "chip3",
+    "property": "scale",
+    "equals": 0.4,
+    "when": {
+     "scalaIniziale": 0.4
+    }
+   },
+   {
+    "frame": "end",
+    "element": "carta1",
+    "property": "translate",
+    "equals": [
+     170,
+     -294.4485
+    ],
+    "when": {
+     "modo": "esplosione",
+     "distanza": 340
+    }
+   },
+   {
+    "frame": "end",
+    "element": "carta1",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "carta1",
+    "property": "rotate",
+    "equals": 6,
+    "when": {
+     "modo": "esplosione",
+     "rotazione": 40
+    }
+   },
+   {
+    "frame": "end",
+    "element": "carta4",
+    "property": "translate",
+    "equals": [
+     87.99846,
+     -328.41484
+    ],
+    "when": {
+     "modo": "lancio",
+     "distanza": 340
+    }
+   }
+  ]
+ }
+}

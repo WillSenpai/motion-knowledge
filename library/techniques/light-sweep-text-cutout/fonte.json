@@ -1,0 +1,58 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «light-sweep-text-cutout»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "light-sweep-text-cutout",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "8w9MPl3e9lE",
+   "titolo": "How to Actually Stylize Your Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8w9MPl3e9lE&t=427s",
+   "minuti": [
+    "7:07",
+    "8:53"
+   ]
+  },
+  {
+   "id": "HDgtlmVBut0",
+   "titolo": "That Search Bar needs to be in your Project Panel | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=HDgtlmVBut0&t=313s",
+   "minuti": [
+    "5:13",
+    "5:33"
+   ]
+  }
+ ],
+ "principio": "CC Light Sweep con Light Reception su Cut Out lascia trasparente il testo: il riflesso attraversa solo i margini delle lettere.",
+ "passi_ae": [
+  "Digitare i valori 31.1 / PTS, 4.3 / REB, 6.6 / AST con lo Type Tool, con il font Articulate o simile",
+  "Abbassare la dimensione del PTS e impostare lo stile a Regular",
+  "Applicare CC Light Sweep al testo SGA, Light Reception su Cutout, forma Smooth, aumentare Width e Intensity",
+  "Impostare Edge Thickness a 0",
+  "Mettere il testo sotto il Glow e in modalita' Overlay sopra il soggetto",
+  "CC Light Sweep sul layer di testo",
+  "Light Reception su Cut Out",
+  "Edge Thickness a 0",
+  "Sweep intensity aumentata",
+  "Shape su Smooth e larghezza aumentata"
+ ],
+ "keywords": [
+  "light",
+  "sweep",
+  "sul",
+  "testo",
+  "cut",
+  "out",
+  "text",
+  "cutout"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

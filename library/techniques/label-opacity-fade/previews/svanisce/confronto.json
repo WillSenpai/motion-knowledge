@@ -1,0 +1,33 @@
+{
+  "compId": "label-opacity-fade--svanisce",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99973
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.99973
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999858
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999955
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.999955
+    }
+  ],
+  "creato": "2026-11-22T21:08:49.846Z",
+  "ssimMinimo": 0.99973
+}

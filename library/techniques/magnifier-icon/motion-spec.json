@@ -1,0 +1,305 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-149",
+ "slug": "magnifier-icon",
+ "name": "Lente d'ingrandimento",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Icona della lente: cerchio a solo contorno bianco più un manico con cap rotondo. Entra con posizione e rotazione (arrivo con coda lunga) e riceve un breve schiacciamento di scala a fine corsa.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "colore": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del tratto"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 4,
+   "min": 1,
+   "max": 24,
+   "step": 0.5,
+   "unit": "px",
+   "label": "Spessore del tratto (px; il video passa da 4 a 3)"
+  },
+  "dimensione": {
+   "type": "number",
+   "default": 420,
+   "min": 80,
+   "max": 1000,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione dell'icona (px)"
+  },
+  "direction": {
+   "type": "enum",
+   "options": [
+    "left",
+    "right",
+    "up",
+    "down"
+   ],
+   "default": "right",
+   "label": "Da dove arriva"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 320,
+   "min": 0,
+   "max": 1200,
+   "step": 1,
+   "unit": "px",
+   "label": "Distanza di partenza (px)"
+  },
+  "rotazione": {
+   "type": "number",
+   "default": -30,
+   "min": -360,
+   "max": 360,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione iniziale (°)"
+  },
+  "schiacciamento": {
+   "type": "number",
+   "default": 0.88,
+   "min": 0.5,
+   "max": 1,
+   "step": 0.01,
+   "label": "Scala minima dello schiacciamento"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing dell'arrivo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "icona",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 360 360"
+   },
+   "style": {
+    "width": {
+     "param": "dimensione",
+     "unit": "px"
+    },
+    "height": {
+     "param": "dimensione",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "cerchio",
+   "type": "path",
+   "parent": "icona",
+   "attrs": {
+    "d": "M 40 150 A 110 110 0 1 1 260 150 A 110 110 0 1 1 40 150 Z",
+    "fill": "none",
+    "stroke": {
+     "param": "colore"
+    },
+    "strokeWidth": {
+     "param": "spessore"
+    }
+   }
+  },
+  {
+   "id": "manico",
+   "type": "path",
+   "parent": "icona",
+   "attrs": {
+    "d": "M 250 250 L 330 330",
+    "fill": "none",
+    "stroke": {
+     "param": "colore"
+    },
+    "strokeWidth": {
+     "param": "spessore"
+    },
+    "strokeLinecap": "round"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "icona",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanza",
+      "direction": "direction"
+     }
+    },
+    {
+     "t": 0.65,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "icona",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazione"
+     }
+    },
+    {
+     "t": 0.65,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "icona",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.65,
+     "value": 1
+    },
+    {
+     "t": 0.8,
+     "value": {
+      "param": "schiacciamento"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": "back.out(1.5)"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "La lente è fuori posizione e ruotata.",
+  "final": "La lente è al centro, dritta, scala 1."
+ },
+ "constraints": [
+  "Default dai valori del video: tratto bianco da 4 px (il video scende a 3: impostare «spessore» a 3), cap rotondo sul manico.",
+  "Il video incolla un'espressione di rimbalzo su posizione e rotazione; qui l'arrivo è expo.out e il ritorno della scala usa back.out(1.5): approssimazione dichiarata. Distanza, rotazione iniziale, scala minima e durata sono stime.",
+  "Cerchio e manico sono due path separati: l'uscita non è modellata."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "icona",
+    "property": "translate",
+    "equals": [
+     -320,
+     0
+    ],
+    "when": {
+     "direction": "right",
+     "distanza": 320
+    }
+   },
+   {
+    "frame": 0,
+    "element": "icona",
+    "property": "rotate",
+    "equals": -30,
+    "when": {
+     "rotazione": -30
+    }
+   },
+   {
+    "frame": "end",
+    "element": "icona",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "icona",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "icona",
+    "property": "scale",
+    "equals": 1
+   }
+  ]
+ }
+}

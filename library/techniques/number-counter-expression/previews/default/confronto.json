@@ -1,0 +1,33 @@
+{
+  "compId": "number-counter-expression",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999976
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999585
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.99992
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.999715
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.999395
+    }
+  ],
+  "creato": "2026-11-22T20:46:19.300Z",
+  "ssimMinimo": 0.999395
+}

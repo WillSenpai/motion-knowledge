@@ -1,0 +1,225 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-148",
+ "slug": "odometer-number-roll",
+ "name": "Cifre che scorrono come contachilometri",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Una colonna di numeri decrescenti scorre in verticale dentro una finestra ritagliata (maschera) alta una riga, con curva a campana: il numero visibile cambia come un contachilometri. Accanto, un'etichetta grigia fissa (es. «minutes»).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "colonna": {
+   "type": "string",
+   "default": "20\n19\n18\n17",
+   "label": "Colonna di numeri (a capo con \\n, dall'alto al basso)"
+  },
+  "scorrimento": {
+   "type": "number",
+   "default": -75,
+   "min": -100,
+   "max": 0,
+   "step": 0.5,
+   "unit": "%",
+   "label": "Scorrimento finale (% della colonna: -(righe-1)/righe × 100)"
+  },
+  "etichetta": {
+   "type": "string",
+   "default": "MIN",
+   "label": "Etichetta fissa"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "expo.inOut"
+   ],
+   "label": "Easing (curva a campana)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore delle cifre"
+  },
+  "coloreEtichetta": {
+   "type": "color",
+   "default": "#8a8a8a",
+   "label": "Colore dell'etichetta"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "min": 40,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "finestra",
+   "type": "mask",
+   "parent": "frame",
+   "style": {
+    "height": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "lineHeight": 1,
+    "overflow": "hidden",
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "colonna",
+   "type": "text",
+   "parent": "finestra",
+   "text": {
+    "param": "colonna"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "lineHeight": 1
+   }
+  },
+  {
+   "id": "etichetta",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "etichetta"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreEtichetta"
+    },
+    "lineHeight": 1,
+    "marginLeft": "0.3em"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "colonna",
+   "property": "translate",
+   "unit": "%",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "scorrimento"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Si vede la prima riga della colonna.",
+  "final": "Si vede l'ultima riga della colonna."
+ },
+ "constraints": [
+  "Default: colonna 20, 19, 18, 17 (valore iniziale 20 dal video), 4 righe, scorrimento -75% (= 3 righe su 4). Se cambi il numero di righe aggiorna lo scorrimento a -(righe-1)/righe × 100.",
+  "La finestra è alta quanto il corpo (interlinea 1): una sola riga visibile, il resto è tagliato dalla maschera.",
+  "La variante del video con due cifre sovrapposte, parentate e con track matte (0 → 1) si ottiene con la colonna \"0\\n1\" e scorrimento -50.",
+  "Durata (30 fotogrammi), dimensione ed etichetta sono stime (corpo 200 px per stare nei 1080 px con l'etichetta)."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "colonna",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "colonna",
+    "property": "translate",
+    "equals": [
+     0,
+     -75
+    ],
+    "when": {
+     "scorrimento": -75
+    }
+   }
+  ]
+ }
+}

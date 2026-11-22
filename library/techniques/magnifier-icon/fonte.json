@@ -1,0 +1,53 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «magnifier-icon»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "magnifier-icon",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "HDgtlmVBut0",
+   "titolo": "That Search Bar needs to be in your Project Panel | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=HDgtlmVBut0&t=94s",
+   "minuti": [
+    "1:34",
+    "2:18"
+   ]
+  },
+  {
+   "id": "YXOSnWXWo_I",
+   "titolo": "How to actually make Trending UI Animations in After Effects! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=YXOSnWXWo_I&t=308s",
+   "minuti": [
+    "5:08",
+    "6:52"
+   ]
+  }
+ ],
+ "principio": "Un cerchio a solo contorno bianco (3-4 px) più un manico con cap rotondo forma la lente; può muoversi con posizione e rotazione e ricevere un breve schiacciamento di scala.",
+ "passi_ae": [
+  "Shape con Shift, fill disattivato, stroke attivato",
+  "Stroke width a 4 px, poi valore più basso (3)",
+  "Colore bianco",
+  "Pen tool per aggiungere il manico e unire i layer",
+  "Line cap impostato su round",
+  "Strumento ellisse senza fill, poi strumento penna per la linea del manico",
+  "Round cap sul layer shape dalla proprieta di forma",
+  "Keyframe di posizione e rotazione, allineati alla espansione della barra; incollare l'espressione in entrambe le proprieta",
+  "Keyframe di scala con S: scalare in giu, poi tornare, copiare il primo keyframe e incollarlo, poi espandere i keyframe e applicare l'espressione"
+ ],
+ "keywords": [
+  "lente",
+  "ingrandimento",
+  "magnifier",
+  "icon"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}

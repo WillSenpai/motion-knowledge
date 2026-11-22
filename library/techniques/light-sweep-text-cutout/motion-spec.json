@@ -1,0 +1,318 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-145",
+ "slug": "light-sweep-text-cutout",
+ "name": "Light sweep sul testo in cut out",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Testo trasparente (cut out: si vede il soggetto attraverso le lettere) con un sottile bordo; un riflesso morbido lo attraversa e illumina solo i margini delle lettere, non il riempimento. CC Light Sweep con Light Reception su Cut Out, forma Smooth, larghezza e intensità aumentate. Un bagliore leggero stacca le cifre dallo sfondo.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "31.1 PTS\n4.3 REB\n6.6 AST",
+   "label": "Testo (a capo con \\n)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing del passaggio",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power3.inOut",
+    "linear"
+   ]
+  },
+  "spessore": {
+   "type": "number",
+   "default": 3,
+   "label": "Spessore del bordo luminoso (px)",
+   "min": 0.5,
+   "max": 12,
+   "step": 0.5,
+   "unit": "px"
+  },
+  "coloreBordo": {
+   "type": "color",
+   "default": "#ffffff55",
+   "label": "Colore del bordo a riposo"
+  },
+  "luce": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore della luce"
+  },
+  "bagliore": {
+   "type": "number",
+   "default": 10,
+   "label": "Raggio del bagliore (px)",
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "unit": "px"
+  },
+  "coloreBagliore": {
+   "type": "color",
+   "default": "#ffffff66",
+   "label": "Colore del bagliore"
+  },
+  "bandaInizio": {
+   "type": "number",
+   "default": 38,
+   "label": "Inizio della banda (% del gradiente)",
+   "min": 0,
+   "max": 49,
+   "step": 1,
+   "unit": "%"
+  },
+  "bandaFine": {
+   "type": "number",
+   "default": 62,
+   "label": "Fine della banda (%)",
+   "min": 51,
+   "max": 100,
+   "step": 1,
+   "unit": "%"
+  },
+  "coloreChiaro": {
+   "type": "color",
+   "default": "#d98a4f",
+   "label": "Soggetto: colore chiaro"
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#1a2548",
+   "label": "Soggetto: colore scuro"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 105,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "soggetto",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "backgroundImage": {
+     "template": "linear-gradient(170deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "luce",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "textAlign": "center",
+    "lineHeight": 1.25,
+    "color": "transparent",
+    "WebkitTextStroke": {
+     "template": "calc({spessore|px} * 2) transparent"
+    },
+    "WebkitBackgroundClip": "text",
+    "backgroundClip": "text",
+    "backgroundSize": "300% 100%",
+    "backgroundRepeat": "no-repeat",
+    "backgroundImage": {
+     "template": "linear-gradient(90deg, transparent 0%, transparent {bandaInizio}%, {luce} 50%, transparent {bandaFine}%, transparent 100%)"
+    }
+   }
+  },
+  {
+   "id": "interno",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "textAlign": "center",
+    "lineHeight": 1.25,
+    "color": "transparent",
+    "WebkitBackgroundClip": "text",
+    "backgroundClip": "text",
+    "backgroundImage": {
+     "template": "linear-gradient(170deg, {coloreChiaro} 0%, {coloreScuro} 100%)"
+    }
+   }
+  },
+  {
+   "id": "bordo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "textAlign": "center",
+    "lineHeight": 1.25,
+    "color": "transparent",
+    "WebkitTextStroke": {
+     "template": "{spessore|px} {coloreBordo}"
+    },
+    "filter": {
+     "template": "drop-shadow(0px 0px {bagliore|px} {coloreBagliore})"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "luce",
+   "property": "bgPos",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      100,
+      50
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      50
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo trasparente con solo il bordo tenue: banda di luce fuori dal testo, a destra.",
+  "final": "Banda uscita a sinistra; il bordo torna tenue."
+ },
+ "constraints": [
+  "Valori dal tutorial: Light Reception = Cut Out, Edge Thickness 0, forma Smooth, larghezza e intensità aumentate (senza numeri), dimensione dei numeri 105. Spessore del bordo (3 px), bagliore (10 px), colori e banda del gradiente sono stimati.",
+  "Il gradiente è largo il 300% del testo: con background-position da 100% a 0% la banda lo attraversa tutta.",
+  "Il testo è trasparente (si vede il soggetto). La luce è un testo con gradiente ritagliato sul glifo (background-clip: text) e stroke doppio dello spessore; sopra, una copia «interno» ridisegna il soggetto dentro le lettere, così resta acceso solo il margine esterno (metà dello stroke). Il bordo tenue con bagliore sta in cima.",
+  "Il livello «interno» ripete il gradiente del soggetto: se il soggetto è un'altra immagine va cambiato anche lì, con lo stesso riquadro a tutto quadro (testo e soggetto devono avere la stessa geometria).",
+  "Il testo di esempio (tre statistiche, font Articulate) usa Arial Black: un altro font va caricato in entrambi i motori.",
+  "Per il passaggio ripetuto si usano due segmenti in una ricetta."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "luce",
+    "property": "bgPos",
+    "equals": [
+     100,
+     50
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "luce",
+    "property": "bgPos",
+    "equals": [
+     0,
+     50
+    ]
+   }
+  ]
+ }
+}

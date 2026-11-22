@@ -1,0 +1,33 @@
+{
+  "compId": "led-pixel-griglia--schermo-grande",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998609
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.998634
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.998741
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.998778
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.998749
+    }
+  ],
+  "creato": "2026-11-22T20:53:52.846Z",
+  "ssimMinimo": 0.998609
+}

@@ -1,0 +1,52 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «rounded-corner-image-mask»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "rounded-corner-image-mask",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "OpCXGcGm9Ww",
+   "titolo": "Turn Anything Into Eye-Catching Asset (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=OpCXGcGm9Ww&t=21s",
+   "minuti": [
+    "0:21",
+    "1:11"
+   ]
+  },
+  {
+   "id": "pLSaS2GTUtA",
+   "titolo": "Master Clean Asset Reveal (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=pLSaS2GTUtA&t=20s",
+   "minuti": [
+    "0:20",
+    "0:41"
+   ]
+  }
+ ],
+ "principio": "Una forma o maschera arrotondata ritaglia screenshot e asset precomposti eliminando gli angoli spigolosi, per leggerli come card.",
+ "passi_ae": [
+  "tenere premuto il Rectangle Tool e scegliere Rounded Rectangle",
+  "impostare Fill senza Stroke e adattare alla forma dello screenshot",
+  "Modes: Track Matte dello screenshot = shape layer 1",
+  "duplicare lo shape layer, rinominare il primo 'cover' (fill) e il duplicato come bordo (stroke)",
+  "Pre-compose di ogni asset, spostare tutti gli attributi nel nuovo comp, rinominare 1 e 2",
+  "Scalare il comp, selezionare il layer e usare lo strumento Rounded Rectangle"
+ ],
+ "keywords": [
+  "angoli",
+  "arrotondati",
+  "immagini",
+  "rounded",
+  "corner",
+  "image",
+  "mask"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

@@ -1,0 +1,170 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-147",
+ "slug": "number-counter-expression",
+ "name": "Contatore numerico con espressione",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Un numero scorre da un valore a un altro senza ricostruire il testo: in After Effects uno Slider Control pilota l'espressione sul Source Text, con keyframe a picco a sinistra (partenza veloce, arrivo morbido). Qui il valore è una traccia `counter` che aggiorna il testo a ogni fotogramma.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "da": {
+   "type": "number",
+   "default": 1,
+   "min": -9999,
+   "max": 9999,
+   "step": 1,
+   "label": "Valore iniziale"
+  },
+  "a": {
+   "type": "number",
+   "default": 50,
+   "min": -9999,
+   "max": 9999,
+   "step": 1,
+   "label": "Valore finale"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power4.out",
+   "suggested": [
+    "power4.out",
+    "expo.out",
+    "power2.inOut"
+   ],
+   "label": "Easing dello scorrimento (picco a sinistra)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del numero"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 420,
+   "min": 40,
+   "max": 800,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "numero",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "da"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "numero",
+   "property": "counter",
+   "decimals": 0,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "da"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "a"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Il numero mostra il valore iniziale.",
+  "final": "Il numero mostra il valore finale."
+ },
+ "constraints": [
+  "Default dai valori del video: da 1 a 50 (e conto alla rovescia da 23). Durata e curva sono stimate: il video usa un picco a sinistra nel Graph Editor (F9), qui power4.out.",
+  "Il numero è arrotondato a intero (decimals 0). La variante a 23.01 con decimali del video non è parametrizzata: i decimali sono fissi nella traccia.",
+  "Lo Slider Control e l'espressione non esistono nel motore: la traccia `counter` interpola direttamente il valore mostrato."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "numero",
+    "property": "counter",
+    "equals": 1,
+    "when": {
+     "da": 1,
+     "a": 50
+    }
+   },
+   {
+    "frame": "end",
+    "element": "numero",
+    "property": "counter",
+    "equals": 50,
+    "when": {
+     "da": 1,
+     "a": 50
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «grid-background»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "grid-background",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "GlARDZv3ZAI",
+   "titolo": "Crispy Editing Style You Need. (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=GlARDZv3ZAI&t=22s",
+   "minuti": [
+    "0:22",
+    "0:44"
+   ]
+  },
+  {
+   "id": "Sw9Mm78dKlo",
+   "titolo": "5 Design Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Sw9Mm78dKlo&t=160s",
+   "minuti": [
+    "2:40",
+    "2:40"
+   ]
+  }
+ ],
+ "principio": "Una griglia sottile (Effetto Grid, Border 2) semitrasparente o di colore quasi uguale allo sfondo struttura il fondo senza distrarre.",
+ "passi_ae": [
+  "Duplicare il solid di sfondo e aggiungere Effetti > Generate > Grid",
+  "Angolo della griglia spostato a sinistra, Border a 2",
+  "Opacita del livello a 50%",
+  "creare alcune linee sottili",
+  "colore quasi uguale allo sfondo",
+  "griglia regolabile con espressioni (link nella descrizione del video, non mostrata)"
+ ],
+ "keywords": [
+  "sfondo",
+  "griglia",
+  "grid",
+  "background"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

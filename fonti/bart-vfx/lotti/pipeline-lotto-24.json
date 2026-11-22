@@ -1,0 +1,140 @@
+[
+ {
+  "slug": "staggered-bars-timeline",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "staggered-bars-timeline",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/staggered-bars-timeline/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "staggered-bars-timeline--barre-larghe-lente",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/staggered-bars-timeline/previews/barre-larghe-lente/foglio.jpg"
+   },
+   {
+    "caso": "staggered-bars-timeline--barre-sottili-rapide",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/staggered-bars-timeline/previews/barre-sottili-rapide/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "rounded-corner-image-mask",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "rounded-corner-image-mask",
+    "ssimMinimo": 0.9974,
+    "foglio": "library/techniques/rounded-corner-image-mask/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "rounded-corner-image-mask--angoli-piccoli-bordo-forte",
+    "ssimMinimo": 0.9965,
+    "foglio": "library/techniques/rounded-corner-image-mask/previews/angoli-piccoli-bordo-forte/foglio.jpg"
+   },
+   {
+    "caso": "rounded-corner-image-mask--card-tonde",
+    "ssimMinimo": 0.9978,
+    "foglio": "library/techniques/rounded-corner-image-mask/previews/card-tonde/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "thumbnail-stagger-slide-in",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "thumbnail-stagger-slide-in",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/thumbnail-stagger-slide-in/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "thumbnail-stagger-slide-in--cascata-lenta",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/thumbnail-stagger-slide-in/previews/cascata-lenta/foglio.jpg"
+   },
+   {
+    "caso": "thumbnail-stagger-slide-in--miniature-larghe",
+    "ssimMinimo": 0.9993,
+    "foglio": "library/techniques/thumbnail-stagger-slide-in/previews/miniature-larghe/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "label-opacity-fade",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "label-opacity-fade",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/label-opacity-fade/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "label-opacity-fade--numero-lento",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/label-opacity-fade/previews/numero-lento/foglio.jpg"
+   },
+   {
+    "caso": "label-opacity-fade--svanisce",
+    "ssimMinimo": 0.9997,
+    "foglio": "library/techniques/label-opacity-fade/previews/svanisce/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "grid-background",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "grid-background",
+    "ssimMinimo": 0.9977,
+    "foglio": "library/techniques/grid-background/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "grid-background--griglia-evidente",
+    "ssimMinimo": 0.9976,
+    "foglio": "library/techniques/grid-background/previews/griglia-evidente/foglio.jpg"
+   },
+   {
+    "caso": "grid-background--griglia-fitta-chiara",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/grid-background/previews/griglia-fitta-chiara/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "squash-and-stretch-scale-y",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "squash-and-stretch-scale-y",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/squash-and-stretch-scale-y/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "squash-and-stretch-scale-y--caduta-lenta-pesante",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/squash-and-stretch-scale-y/previews/caduta-lenta-pesante/foglio.jpg"
+   },
+   {
+    "caso": "squash-and-stretch-scale-y--palla",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/squash-and-stretch-scale-y/previews/palla/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

@@ -1,0 +1,33 @@
+{
+  "compId": "magnifier-icon",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99995
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.99994
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999942
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999942
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.999954
+    }
+  ],
+  "creato": "2026-11-22T21:13:50.491Z",
+  "ssimMinimo": 0.99994
+}

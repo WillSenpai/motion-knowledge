@@ -1,0 +1,33 @@
+{
+  "compId": "staggered-bars-timeline",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 8,
+      "secondi": 0.2667,
+      "ssim": 0.999895
+    },
+    {
+      "frame": 16,
+      "secondi": 0.5333,
+      "ssim": 0.999968
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.999852
+    },
+    {
+      "frame": 53,
+      "secondi": 1.7667,
+      "ssim": 0.999937
+    }
+  ],
+  "creato": "2026-11-22T21:03:09.123Z",
+  "ssimMinimo": 0.999852
+}

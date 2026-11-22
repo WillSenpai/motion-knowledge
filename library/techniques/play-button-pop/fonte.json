@@ -1,0 +1,54 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «play-button-pop»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "play-button-pop",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "PbBBClzQDUE",
+   "titolo": "How to actually edit in Documentary Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PbBBClzQDUE&t=288s",
+   "minuti": [
+    "4:48",
+    "5:34"
+   ]
+  },
+  {
+   "id": "gCE4T6ebYy8",
+   "titolo": "I made NETFLIX AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gCE4T6ebYy8&t=408s",
+   "minuti": [
+    "6:48",
+    "7:52"
+   ]
+  }
+ ],
+ "principio": "Un triangolo bianco di play (stella a 3 punti) compare con movimento verticale, si schiaccia in scala e svanisce, oppure riceve un deep glow con esposizione ridotta.",
+ "passi_ae": [
+  "Creare un triangolo con lo strumento stella (poligono, rotazione 90) oppure usare un pulsante Motion Essence.",
+  "Creare un keyframe di Scale e ridurlo nel momento in cui i livelli compaiono.",
+  "Copiare il primo keyframe e incollarlo più avanti per l'effetto di pressione.",
+  "Aggiungere keyframe di Opacity per la dissolvenza.",
+  "Strumento Star con punti a 3, colore bianco, rotazione -90",
+  "Keyframe di Position per triangolo e testo: il testo sale e il play lo sostituisce",
+  "Effetto Deep Glow (o Glow) sul pulsante play",
+  "Exposure a -2.5 su un livello vicino (il parlato non specifica quale, la verifica visiva serve)"
+ ],
+ "keywords": [
+  "pulsante",
+  "play",
+  "che",
+  "pulsa",
+  "button",
+  "pop"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (22/11): effetto visibile e coerente nei due motori"
+}
