@@ -1,0 +1,408 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-119",
+ "slug": "click-response-expansion",
+ "name": "Risposta del layout al click",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Dopo un click il pannello si allarga e la mappa interna sale con un rimbalzo, partendo un fotogramma dopo la pressione, così l'evento sembra fisico: il pannello scende a 95% al click e torna a 100%, poi larghezza e altezza crescono con spring e la mappa rimbalza verso l'alto. Approssima le espressioni di rimbalzo su Size e Position di After Effects.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "click": {
+   "type": "number",
+   "default": 0.14,
+   "min": 0,
+   "max": 0.6,
+   "step": 0.01,
+   "label": "Istante del click (frazione della durata)"
+  },
+  "partenza": {
+   "type": "number",
+   "default": 0.17,
+   "min": 0,
+   "max": 0.7,
+   "step": 0.01,
+   "label": "Inizio dell'espansione (frazione; click + 1 fotogramma = 0,17 a 36)"
+  },
+  "scalaPressione": {
+   "type": "number",
+   "default": 0.95,
+   "min": 0.5,
+   "max": 1,
+   "step": 0.01,
+   "label": "Scala alla pressione (Bart: 95%)"
+  },
+  "larghezzaIniziale": {
+   "type": "number",
+   "default": 520,
+   "min": 100,
+   "max": 1000,
+   "step": 10,
+   "unit": "px",
+   "label": "Larghezza iniziale (px)"
+  },
+  "altezzaIniziale": {
+   "type": "number",
+   "default": 300,
+   "min": 100,
+   "max": 1000,
+   "step": 10,
+   "unit": "px",
+   "label": "Altezza iniziale (px)"
+  },
+  "larghezzaFinale": {
+   "type": "number",
+   "default": 900,
+   "min": 100,
+   "max": 1080,
+   "step": 10,
+   "unit": "px",
+   "label": "Larghezza finale (px)"
+  },
+  "altezzaFinale": {
+   "type": "number",
+   "default": 780,
+   "min": 100,
+   "max": 1800,
+   "step": 10,
+   "unit": "px",
+   "label": "Altezza finale (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 48,
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "distanzaMappa": {
+   "type": "number",
+   "default": 240,
+   "min": 0,
+   "max": 800,
+   "step": 10,
+   "unit": "px",
+   "label": "Salita della mappa (px)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "spring(0.5)",
+   "suggested": [
+    "spring(0.5)",
+    "spring(0.4)",
+    "spring(0.6)",
+    "back.out(1.5)"
+   ],
+   "label": "Rimbalzo (approssima l'espressione)"
+  },
+  "coloreFrame": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del pannello"
+  },
+  "testo": {
+   "type": "string",
+   "default": "MAPPA",
+   "label": "Testo sulla mappa"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 110,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "pannello",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "overflow": "hidden",
+    "width": {
+     "param": "larghezzaIniziale",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaIniziale",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreFrame"
+    },
+    "display": "flex",
+    "alignItems": "flex-end",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "mappa",
+   "type": "shape",
+   "parent": "pannello",
+   "style": {
+    "width": "100%",
+    "height": "78%",
+    "background": "linear-gradient(160deg, #2f7d6d 0%, #1f4f8b 55%, #6c3b8f 100%)",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "etichetta",
+   "type": "text",
+   "parent": "mappa",
+   "text": {
+    "param": "testo"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": "#ffffff"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "pannello",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "click"
+     },
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "partenza"
+     },
+     "value": {
+      "param": "scalaPressione"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "pannello",
+   "property": "width",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "larghezzaIniziale"
+     }
+    },
+    {
+     "t": {
+      "param": "partenza"
+     },
+     "value": {
+      "param": "larghezzaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "larghezzaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "pannello",
+   "property": "height",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "altezzaIniziale"
+     }
+    },
+    {
+     "t": {
+      "param": "partenza"
+     },
+     "value": {
+      "param": "altezzaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "altezzaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "mappa",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanzaMappa"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "partenza"
+     },
+     "value": [
+      0,
+      {
+       "param": "distanzaMappa"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Pannello piccolo a 100%, mappa spostata in basso (fuori dal riquadro).",
+  "final": "Pannello largo e alto, mappa in posizione, scala 100%."
+ },
+ "constraints": [
+  "Pressione a 95% dal video; il ritorno a 100% usa lo stesso easing a rimbalzo, quindi la scala oscilla un poco dopo il rilascio.",
+  "Sfasamento di 1 fotogramma tra click e movimento (dal video): `partenza` = `click` + 1/(durata - 1). Se si cambia la durata, riadeguare i due valori.",
+  "L'espressione di rimbalzo (nei commenti del video) è approssimata con spring(0.4-0.6) o back.out(1.4-1.7): approssimazione dichiarata.",
+  "Dimensioni, colori e testo sono dimostrativi (stimati). Il cursore del click non è incluso: abbinare pointer-cursor-move."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "pannello",
+    "property": "width",
+    "equals": 520,
+    "when": {
+     "larghezzaIniziale": 520
+    }
+   },
+   {
+    "frame": 0,
+    "element": "pannello",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "pannello",
+    "property": "width",
+    "equals": 900,
+    "when": {
+     "larghezzaFinale": 900
+    }
+   },
+   {
+    "frame": "end",
+    "element": "pannello",
+    "property": "height",
+    "equals": 780,
+    "when": {
+     "altezzaFinale": 780
+    }
+   },
+   {
+    "frame": "end",
+    "element": "mappa",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "pannello",
+    "property": "scale",
+    "equals": 1
+   }
+  ]
+ }
+}

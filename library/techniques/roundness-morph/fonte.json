@@ -1,0 +1,61 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «roundness-morph»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "roundness-morph",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "cpQzSKuEAkM",
+   "titolo": "Learn Apple Style Motion Graphics in 20 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cpQzSKuEAkM&t=333s",
+   "minuti": [
+    "5:33",
+    "6:40"
+   ]
+  },
+  {
+   "id": "gqNfYCC_J7k",
+   "titolo": "ChatGPT told me what to EDIT in only 15 minutes (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gqNfYCC_J7k&t=339s",
+   "minuti": [
+    "5:39",
+    "6:00"
+   ]
+  },
+  {
+   "id": "hG32mk5VVp4",
+   "titolo": "I made After Effects AD and showed you how (Full Tutorial) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hG32mk5VVp4&t=128s",
+   "minuti": [
+    "2:08",
+    "3:12"
+   ]
+  }
+ ],
+ "principio": "Roundness passa dal massimo (cerchio) a valori bassi e Size si allarga: cerchio, pillola o angoli netti con keyframe sfasati.",
+ "passi_ae": [
+  "Tasto P per i keyframe di Position sul cerchio",
+  "Keyframe di Size, poi deselezionare Constraint Proportions per allargare solo in orizzontale",
+  "Copiare l'espressione di Size e incollarla su Position con Alt+click sul cronometro",
+  "Spostare un keyframe di un frame in avanti per un effetto di spinta",
+  "Keyframe di Roundness sul riquadro",
+  "Portare la roundness al massimo per ottenere il cerchio",
+  "Applicare il mid graph",
+  "Keyframe di Size e Roundness sul 'Logo Background', Constrain Proportions disattivato",
+  "Roundness alta all'inizio per ottenere un cerchio, poi ridotta",
+  "F9 e graph con picco al centro, keyframe spostati all'indietro"
+ ],
+ "keywords": [
+  "morph",
+  "con",
+  "roundness"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

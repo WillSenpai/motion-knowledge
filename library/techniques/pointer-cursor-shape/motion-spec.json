@@ -1,0 +1,225 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-118",
+ "slug": "pointer-cursor-shape",
+ "name": "Forma del cursore a freccia",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Puntatore a freccia: un triangolo con tre punti e angoli arrotondati, riempimento bianco, contorno scuro sottile e ombra morbida (poca distanza, molta sfumatura), scala di circa 75%. Il puntatore compare con un piccolo pop. In After Effects: Star tool, Convert to Bezier Path, Round Corners 5, Drop Shadow.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 24,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "scala": {
+   "type": "number",
+   "default": 0.75,
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "label": "Scala finale (Bart: circa 75%)"
+  },
+  "coloreCursore": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del riempimento"
+  },
+  "coloreBordo": {
+   "type": "color",
+   "default": "#1a1a1a",
+   "label": "Colore del contorno (quasi nero)"
+  },
+  "spessoreBordo": {
+   "type": "number",
+   "default": 2.5,
+   "min": 0,
+   "max": 8,
+   "step": 0.5,
+   "label": "Spessore del contorno (unità del disegno)"
+  },
+  "ombraDistanza": {
+   "type": "number",
+   "default": 5,
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "px",
+   "label": "Distanza dell'ombra (px)"
+  },
+  "ombraSfocatura": {
+   "type": "number",
+   "default": 12,
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "unit": "px",
+   "label": "Morbidezza dell'ombra (px)"
+  },
+  "dimensione": {
+   "type": "number",
+   "default": 480,
+   "min": 100,
+   "max": 1000,
+   "step": 10,
+   "unit": "px",
+   "label": "Dimensione del disegno prima della scala (px)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "back.out(1.4)",
+   "suggested": [
+    "back.out(1.4)",
+    "expo.out",
+    "power4.out"
+   ],
+   "label": "Easing del pop"
+  },
+  "background": {
+   "type": "color",
+   "default": "#3b4a6b",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "puntatore",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 40 44"
+   },
+   "style": {
+    "width": {
+     "param": "dimensione",
+     "unit": "px"
+    },
+    "height": {
+     "param": "dimensione",
+     "scale": 1.1,
+     "unit": "px"
+    },
+    "filter": {
+     "template": "drop-shadow(0px {ombraDistanza|px} {ombraSfocatura|px} rgba(0,0,0,0.45))"
+    }
+   }
+  },
+  {
+   "id": "sagoma",
+   "type": "path",
+   "parent": "puntatore",
+   "attrs": {
+    "d": "M 6 3 L 7 37 L 27 27 Z",
+    "fill": {
+     "param": "coloreCursore"
+    },
+    "stroke": {
+     "param": "coloreBordo"
+    },
+    "strokeWidth": {
+     "param": "spessoreBordo"
+    },
+    "strokeLinejoin": "round"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "puntatore",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scala"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "puntatore",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.2,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Puntatore invisibile (scala 0).",
+  "final": "Puntatore bianco con contorno scuro e ombra morbida, scala `scala`."
+ },
+ "constraints": [
+  "Triangolo a tre punti, già ruotato come il puntatore finale (il Rotation 180 del Star tool è incorporato nel disegno).",
+  "Round Corners 5 di After Effects è reso con strokeLinejoin round sul contorno: gli angoli del riempimento restano appuntiti sotto lo spessore del contorno. Approssimazione dichiarata.",
+  "Scala 75% dal video; spessore del contorno, distanza e morbidezza dell'ombra, colori e dimensione sono stimati.",
+  "Per il movimento del cursore usare pointer-cursor-move."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "puntatore",
+    "property": "scale",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "puntatore",
+    "property": "scale",
+    "equals": 0.75,
+    "when": {
+     "scala": 0.75
+    }
+   },
+   {
+    "frame": "end",
+    "element": "puntatore",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

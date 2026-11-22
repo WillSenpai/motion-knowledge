@@ -1,0 +1,258 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-117",
+ "slug": "text-bounce-expression",
+ "name": "Testo con rimbalzo da espressione",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Le parole entrano con un movimento di posizione rigido e rimbalzano dopo l'arrivo; ogni parola è sfasata di 1-2 fotogrammi dalla precedente, così il rimbalzo si propaga lungo la frase. Una breve sfocatura iniziale simula il motion blur dei primi fotogrammi. Approssima l'espressione di rimbalzo applicata a Position in After Effects.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "smooth bounce",
+   "label": "Testo (le parole rimbalzano una dopo l'altra)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 32,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "direzione": {
+   "type": "enum",
+   "options": [
+    "up",
+    "down",
+    "left",
+    "right"
+   ],
+   "default": "up",
+   "label": "Direzione di partenza"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 260,
+   "min": 0,
+   "max": 1200,
+   "step": 10,
+   "unit": "px",
+   "label": "Distanza di partenza (px)"
+  },
+  "staggerFrames": {
+   "type": "integer",
+   "default": 2,
+   "min": 0,
+   "max": 8,
+   "label": "Sfasamento tra le parole (fotogrammi)"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 14,
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "unit": "px",
+   "label": "Sfocatura iniziale (px, motion blur)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "spring(0.5)",
+   "suggested": [
+    "spring(0.5)",
+    "spring(0.4)",
+    "spring(0.6)",
+    "back.out(1.5)",
+    "back.out(1.7)"
+   ],
+   "label": "Rimbalzo (approssima l'espressione)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 110,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "titolo",
+   "type": "text-split",
+   "parent": "frame",
+   "split": "words",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "titolo",
+   "property": "translate",
+   "unit": "px",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanza",
+      "direction": "direzione"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "titolo",
+   "property": "opacity",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.12,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "titolo",
+   "property": "blur",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "sfocatura"
+     }
+    },
+    {
+     "t": 0.25,
+     "value": 0,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Parole fuori posto di `distanza` verso `direzione`, invisibili e sfocate.",
+  "final": "Parole in posizione, nitide, dopo l'oscillazione smorzata."
+ },
+ "constraints": [
+  "L'espressione di rimbalzo (nei commenti del video, non nel parlato) non è nota: la resa usa spring(0.4-0.6) o back.out(1.4-1.7). Approssimazione dichiarata, non l'oscillazione esatta.",
+  "Valori di Bart: keyframe a 3-4 fotogrammi di distanza, sfasamento di 2 fotogrammi tra i livelli, movimento di 4 fotogrammi. Distanza, sfocatura, font e testo sono stimati.",
+  "Il keyframe con easing e il «ripristino del rimbalzo» nel graph editor sono assorbiti dall'easing finale: non c'è un picco separato.",
+  "Lo sfasamento è per parola (split words); per lo sfasamento per lettera usare bounce-posizione."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "titolo",
+    "property": "translate",
+    "equals": [
+     0,
+     260
+    ],
+    "when": {
+     "direzione": "up",
+     "distanza": 260
+    }
+   },
+   {
+    "frame": "end",
+    "element": "titolo",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "titolo",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

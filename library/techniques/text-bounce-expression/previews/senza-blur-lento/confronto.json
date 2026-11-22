@@ -1,0 +1,33 @@
+{
+  "compId": "text-bounce-expression--senza-blur-lento",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 1
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 39,
+      "secondi": 1.3,
+      "ssim": 0.999999
+    }
+  ],
+  "creato": "2026-11-22T16:42:07.435Z",
+  "ssimMinimo": 0.999999
+}

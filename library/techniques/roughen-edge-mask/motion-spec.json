@@ -1,0 +1,391 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-121",
+ "slug": "roughen-edge-mask",
+ "name": "Bordo strappato con Roughen Edges",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Due fogli di carta con bordo a punte, sfilacciato da un filtro di displacement (Roughen Edges: Border e Complexity), come carta strappata. Il secondo foglio è ruotato di 180° e ha un profilo diverso; i due fogli, inizialmente sovrapposti sul titolo, si allontanano con curva a picco e lo rivelano.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "STRAPPO",
+   "label": "Testo rivelato"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 1100,
+   "min": 200,
+   "max": 2000,
+   "step": 10,
+   "unit": "px",
+   "label": "Spostamento dei fogli (px)"
+  },
+  "attesa": {
+   "type": "number",
+   "default": 0.15,
+   "min": 0,
+   "max": 0.6,
+   "step": 0.01,
+   "label": "Attesa prima dell'apertura (frazione)"
+  },
+  "intensita": {
+   "type": "number",
+   "default": 24,
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px",
+   "label": "Border: ampiezza dello sfilacciamento (px; Bart 45-70 in After Effects)"
+  },
+  "complessita": {
+   "type": "number",
+   "default": 10,
+   "min": 1,
+   "max": 30,
+   "step": 0.5,
+   "label": "Complexity (Bart: 10)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power3.inOut",
+   "suggested": [
+    "power3.inOut",
+    "power4.out",
+    "expo.inOut"
+   ],
+   "label": "Easing (picco al centro)"
+  },
+  "coloreCarta": {
+   "type": "color",
+   "default": "#b9ae96",
+   "label": "Colore della carta (già scurita: Exposure -4,5)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#101014",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "displace"
+   }
+  },
+  {
+   "id": "titolo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "carta1",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 1080 1000"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1000px",
+    "filter": "url(#fx)"
+   }
+  },
+  {
+   "id": "sagoma1",
+   "type": "path",
+   "parent": "carta1",
+   "attrs": {
+    "d": "M 0 0 L 1080 0 L 1080 900 L 1020 962 L 960 912 L 905 978 L 840 908 L 770 972 L 715 914 L 650 984 L 585 910 L 520 968 L 455 906 L 390 976 L 330 916 L 262 970 L 200 908 L 140 974 L 78 912 L 30 966 L 0 920 Z",
+    "fill": {
+     "param": "coloreCarta"
+    },
+    "stroke": "none"
+   }
+  },
+  {
+   "id": "carta2",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 1080 1000"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "920px",
+    "width": "1080px",
+    "height": "1000px",
+    "filter": "url(#fx)"
+   }
+  },
+  {
+   "id": "sagoma2",
+   "type": "path",
+   "parent": "carta2",
+   "attrs": {
+    "d": "M 0 0 L 1080 0 L 1080 925 L 1030 970 L 975 905 L 915 968 L 850 914 L 790 980 L 725 908 L 660 972 L 600 912 L 535 982 L 470 910 L 410 970 L 345 904 L 285 976 L 215 912 L 160 968 L 95 906 L 40 972 L 0 930 Z",
+    "fill": {
+     "param": "coloreCarta"
+    },
+    "stroke": "none"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fx",
+   "property": "displaceScale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "intensita"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "complessita",
+      "scale": 0.004
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "complessita",
+      "scale": 0.004
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta2",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 180
+    },
+    {
+     "t": 1,
+     "value": 180
+    }
+   ]
+  },
+  {
+   "element": "carta1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "attesa"
+     },
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "distanza",
+       "scale": -1
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "carta2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "attesa"
+     },
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "distanza"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "I due fogli coprono il quadro e nascondono il titolo.",
+  "final": "I fogli sono usciti sopra e sotto; il titolo è visibile."
+ },
+ "constraints": [
+  "La maschera a punte disegnata con la penna non è una vera maschera: è un tracciato SVG poligonale (punte fisse nei dati) riempito di colore. Il Mask Path animato non è modellato: il reveal sposta i fogli interi.",
+  "Roughen Edges (Border 45-70, Complexity 10) è reso con il filtro di displacement di rough-edges-mano: Border → ampiezza in px (stima 24), Complexity → frequenza del rumore (complessità × 0,004). Non è l'algoritmo esatto di After Effects.",
+  "Exposure -4,5 non è modellato come effetto: la carta è già scurita nel colore di default.",
+  "Il collegamento della posizione dei due fogli con pick whip è reso con due spostamenti speculari. Colori, profili e testo sono stimati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "carta1",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "carta1",
+    "property": "translate",
+    "equals": [
+     0,
+     -1100
+    ],
+    "when": {
+     "distanza": 1100
+    }
+   },
+   {
+    "frame": "end",
+    "element": "carta2",
+    "property": "translate",
+    "equals": [
+     0,
+     1100
+    ],
+    "when": {
+     "distanza": 1100
+    }
+   },
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "baseFrequency",
+    "equals": 0.04,
+    "when": {
+     "complessita": 10
+    }
+   },
+   {
+    "frame": 0,
+    "element": "carta2",
+    "property": "rotate",
+    "equals": 180
+   }
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «mask-path-animation»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "mask-path-animation",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "DZ8wARtYT1A",
+   "titolo": "Your animations don't feel smooth? Watch This. (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DZ8wARtYT1A&t=127s",
+   "minuti": [
+    "2:07",
+    "3:10"
+   ]
+  },
+  {
+   "id": "PbBBClzQDUE",
+   "titolo": "How to actually edit in Documentary Style | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PbBBClzQDUE&t=112s",
+   "minuti": [
+    "1:52",
+    "3:19"
+   ]
+  },
+  {
+   "id": "x25TWuXAn1E",
+   "titolo": "5 Editing Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=x25TWuXAn1E&t=801s",
+   "minuti": [
+    "13:21",
+    "14:39"
+   ]
+  }
+ ],
+ "principio": "Il Mask Path viene keyframato spostando i punti, in modo fluido o a scatti con hold keyframe, per far cambiare proporzioni o rivelare più elementi in tempi diversi.",
+ "passi_ae": [
+  "Mask: tasto M per il keyframe di Mask Path",
+  "Selezionare i punti e usare Ctrl+T per deformare",
+  "Trascinare i punti in basso o in alto per cambiare le proporzioni",
+  "Applicare il grafico a campana (mid graph) a tutti i keyframe",
+  "Scalare il poster a circa 33%.",
+  "Con lo strumento rettangolo, creare una maschera per ogni personaggio, duplicando il livello con Ctrl+D e spostando la maschera.",
+  "Ricentrare il punto di ancoraggio dei livelli selezionati.",
+  "Creare keyframe di Mask Path per ciascun livello e accorciare le maschere in tempi diversi.",
+  "Selezionare tutti i layer e premere M, collegare Mask Path al livello superiore",
+  "Spostare i punti della maschera e attivare Toggle Hold Keyframe per i salti netti"
+ ],
+ "keywords": [
+  "maschera",
+  "animata",
+  "sul",
+  "path",
+  "mask",
+  "animation"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

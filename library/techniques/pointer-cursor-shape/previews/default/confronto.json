@@ -1,0 +1,33 @@
+{
+  "compId": "pointer-cursor-shape",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999977
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999941
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999921
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.99995
+    }
+  ],
+  "creato": "2026-11-22T16:42:37.024Z",
+  "ssimMinimo": 0.999921
+}

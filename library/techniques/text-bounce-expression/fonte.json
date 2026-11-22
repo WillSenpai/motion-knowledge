@@ -1,0 +1,65 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «text-bounce-expression»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "text-bounce-expression",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "201iywIy74c",
+   "titolo": "5 Editing Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=201iywIy74c&t=20s",
+   "minuti": [
+    "0:20",
+    "2:19"
+   ]
+  },
+  {
+   "id": "YXOSnWXWo_I",
+   "titolo": "How to actually make Trending UI Animations in After Effects! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=YXOSnWXWo_I&t=1097s",
+   "minuti": [
+    "18:17",
+    "20:29"
+   ]
+  },
+  {
+   "id": "oveMo0zgiqI",
+   "titolo": "5 Text Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=oveMo0zgiqI&t=323s",
+   "minuti": [
+    "5:23",
+    "7:19"
+   ]
+  }
+ ],
+ "principio": "Un'espressione di rimbalzo sulla posizione fa rimbalzare la parola dopo l'ingresso; un keyframe con easing o lo sfasamento di 1-2 frame tra le parole propaga il rimbalzo.",
+ "passi_ae": [
+  "Type tool per la parola \"smooth\", poi centrare il livello",
+  "Incollare l'espressione di rimbalzo dai commenti del video (il testo non è nel parlato): P per position, Alt+clic sullo stopwatch, incolla",
+  "Primo keyframe dopo tre o quattro frame e posizione Y spostata verso l'alto",
+  "Selezionare i due keyframe, F9 per easy ease, poi nel graph editor trascinare l'handle del secondo keyframe a sinistra e poi in alto per ripristinare il rimbalzo",
+  "Accorciare il movimento di un frame per avere il motion blur già dall'inizio",
+  "Strumento Type: testo in colore della barra, compresso per non sovrapporsi alla barra",
+  "Collegare il testo al controller con pick whip nel punto in cui il movimento si ferma",
+  "Keyframe di posizione con l'espressione di rimbalzo",
+  "Duplicare il testo, spostare i keyframe in basso e sfasare di circa due frame",
+  "Scrivere la parola, premere P e applicare l'espressione di rimbalzo dai commenti (Alt+clic sullo stopwatch)."
+ ],
+ "keywords": [
+  "testo",
+  "con",
+  "rimbalzo",
+  "espressione",
+  "text",
+  "bounce",
+  "expression"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

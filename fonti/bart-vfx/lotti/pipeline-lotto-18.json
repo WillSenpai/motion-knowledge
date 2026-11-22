@@ -1,0 +1,144 @@
+[
+ {
+  "slug": "text-bounce-expression",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "text-bounce-expression",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/text-bounce-expression/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "text-bounce-expression--dal-basso-back",
+    "ssimMinimo": 0.9986,
+    "foglio": "library/techniques/text-bounce-expression/previews/dal-basso-back/foglio.jpg"
+   },
+   {
+    "caso": "text-bounce-expression--senza-blur-lento",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/text-bounce-expression/previews/senza-blur-lento/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "pointer-cursor-shape",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "pointer-cursor-shape",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/pointer-cursor-shape/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "pointer-cursor-shape--grande-piatto",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/pointer-cursor-shape/previews/grande-piatto/foglio.jpg"
+   },
+   {
+    "caso": "pointer-cursor-shape--ombra-profonda",
+    "ssimMinimo": 0.9997,
+    "foglio": "library/techniques/pointer-cursor-shape/previews/ombra-profonda/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "click-response-expansion",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "click-response-expansion",
+    "ssimMinimo": 0.9893,
+    "foglio": "library/techniques/click-response-expansion/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "click-response-expansion--back-largo",
+    "ssimMinimo": 0.9912,
+    "foglio": "library/techniques/click-response-expansion/previews/back-largo/foglio.jpg"
+   },
+   {
+    "caso": "click-response-expansion--rimbalzo-forte",
+    "ssimMinimo": 0.9932,
+    "foglio": "library/techniques/click-response-expansion/previews/rimbalzo-forte/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "click-response-expansion",
+   "click-response-expansion--back-largo",
+   "click-response-expansion--rimbalzo-forte"
+  ]
+ },
+ {
+  "slug": "mask-path-animation",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "mask-path-animation",
+    "ssimMinimo": 0.9975,
+    "foglio": "library/techniques/mask-path-animation/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "mask-path-animation--alti",
+    "ssimMinimo": 0.9967,
+    "foglio": "library/techniques/mask-path-animation/previews/alti/foglio.jpg"
+   },
+   {
+    "caso": "mask-path-animation--sfasati-stretti",
+    "ssimMinimo": 0.9975,
+    "foglio": "library/techniques/mask-path-animation/previews/sfasati-stretti/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "roughen-edge-mask",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "roughen-edge-mask",
+    "ssimMinimo": 0.9977,
+    "foglio": "library/techniques/roughen-edge-mask/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "roughen-edge-mask--bordo-forte",
+    "ssimMinimo": 0.9969,
+    "foglio": "library/techniques/roughen-edge-mask/previews/bordo-forte/foglio.jpg"
+   },
+   {
+    "caso": "roughen-edge-mask--carta-chiara",
+    "ssimMinimo": 0.9978,
+    "foglio": "library/techniques/roughen-edge-mask/previews/carta-chiara/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "roundness-morph",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "roundness-morph",
+    "ssimMinimo": 0.9988,
+    "foglio": "library/techniques/roundness-morph/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "roundness-morph--angoli-netti",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/roundness-morph/previews/angoli-netti/foglio.jpg"
+   },
+   {
+    "caso": "roundness-morph--pillola",
+    "ssimMinimo": 0.9988,
+    "foglio": "library/techniques/roundness-morph/previews/pillola/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

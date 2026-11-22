@@ -1,0 +1,33 @@
+{
+  "compId": "roughen-edge-mask--carta-chiara",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999238
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999237
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.997794
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.998139
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.998139
+    }
+  ],
+  "creato": "2026-11-22T16:48:04.309Z",
+  "ssimMinimo": 0.997794
+}

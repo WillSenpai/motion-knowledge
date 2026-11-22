@@ -1,0 +1,33 @@
+{
+  "compId": "text-bounce-expression--dal-basso-back",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.998614
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 16,
+      "secondi": 0.5333,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 31,
+      "secondi": 1.0333,
+      "ssim": 0.999999
+    }
+  ],
+  "creato": "2026-11-22T16:41:37.970Z",
+  "ssimMinimo": 0.998614
+}

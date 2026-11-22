@@ -1,0 +1,65 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «pointer-cursor-shape»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "pointer-cursor-shape",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "EGbdyIUKCgk",
+   "titolo": "Banger Animation Step by Step | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=EGbdyIUKCgk&t=248s",
+   "minuti": [
+    "4:08",
+    "5:13"
+   ]
+  },
+  {
+   "id": "PInsfrmov2s",
+   "titolo": "Steal that Interactive UI Animation! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PInsfrmov2s&t=289s",
+   "minuti": [
+    "4:49",
+    "5:52"
+   ]
+  },
+  {
+   "id": "dxObKpp2_3o",
+   "titolo": "Your Edits need that Trending UI style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=dxObKpp2_3o&t=214s",
+   "minuti": [
+    "3:34",
+    "4:37"
+   ]
+  }
+ ],
+ "principio": "Un triangolo da Star tool (rotazione 180) viene convertito in Bezier, ridotto di punti e arrotondato: puntatore bianco con contorno scuro sottile e ombra morbida, scala circa 75%.",
+ "passi_ae": [
+  "Star tool per un triangolo, Rotation 180",
+  "Right click sul Polystar Path > Convert to Bezier Path",
+  "Eliminare punti con il tool G e trasformare con Ctrl+T",
+  "Add > Round Corners = 40",
+  "Drop Shadow con distance ridotta e softness aumentata",
+  "Creare una stella (poligono) tenendo Shift e rinominare il livello pointer.",
+  "Impostare la rotazione a 180.",
+  "Click destro sul percorso, Convert to Bezier Path, eliminare due punti e alzare il terzo.",
+  "Aggiungere Round Corners nei contenuti con raggio circa 5.",
+  "Attivare il fill bianco e impostare lo stroke quasi nero con larghezza ridotta."
+ ],
+ "keywords": [
+  "forma",
+  "del",
+  "cursore",
+  "freccia",
+  "pointer",
+  "cursor",
+  "shape"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

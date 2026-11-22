@@ -1,0 +1,33 @@
+{
+  "compId": "mask-path-animation",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.999981
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999404
+    },
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 0.99827
+    },
+    {
+      "frame": 39,
+      "secondi": 1.3,
+      "ssim": 0.997512
+    }
+  ],
+  "creato": "2026-11-22T16:45:36.212Z",
+  "ssimMinimo": 0.997512
+}

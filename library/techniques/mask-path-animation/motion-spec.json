@@ -1,0 +1,471 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-120",
+ "slug": "mask-path-animation",
+ "name": "Maschera animata sul path",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Tre poster rettangolari affiancati vengono rivelati da una maschera rettangolare i cui bordi si spostano, ciascuna in tempi diversi: l'altezza visibile cresce dal basso verso l'alto con curva a picco al centro (mid graph), così i poster compaiono uno dopo l'altro. Equivale a keyframare il Mask Path di un rettangolo spostandone i punti.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 40,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "inizioA": {
+   "type": "number",
+   "default": 0.05,
+   "min": 0,
+   "max": 0.9,
+   "step": 0.01,
+   "label": "Inizio della maschera A (frazione)"
+  },
+  "fineA": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0.05,
+   "max": 1,
+   "step": 0.01,
+   "label": "Fine della maschera A (frazione)"
+  },
+  "inizioB": {
+   "type": "number",
+   "default": 0.2,
+   "min": 0,
+   "max": 0.9,
+   "step": 0.01,
+   "label": "Inizio della maschera B (frazione)"
+  },
+  "fineB": {
+   "type": "number",
+   "default": 0.65,
+   "min": 0.05,
+   "max": 1,
+   "step": 0.01,
+   "label": "Fine della maschera B (frazione)"
+  },
+  "inizioC": {
+   "type": "number",
+   "default": 0.35,
+   "min": 0,
+   "max": 0.9,
+   "step": 0.01,
+   "label": "Inizio della maschera C (frazione)"
+  },
+  "fineC": {
+   "type": "number",
+   "default": 0.8,
+   "min": 0.05,
+   "max": 1,
+   "step": 0.01,
+   "label": "Fine della maschera C (frazione)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "expo.out"
+   ],
+   "label": "Easing (picco al centro, come il mid graph)"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 300,
+   "min": 100,
+   "max": 340,
+   "step": 10,
+   "unit": "px",
+   "label": "Larghezza di ogni poster (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 700,
+   "min": 200,
+   "max": 1400,
+   "step": 10,
+   "unit": "px",
+   "label": "Altezza di ogni poster (px)"
+  },
+  "spazio": {
+   "type": "number",
+   "default": 30,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "px",
+   "label": "Spazio tra i poster (px)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "riga",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "row",
+    "gap": {
+     "param": "spazio",
+     "unit": "px"
+    },
+    "alignItems": "center"
+   }
+  },
+  {
+   "id": "posterA",
+   "type": "shape",
+   "parent": "riga",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "background": "linear-gradient(180deg, #d97757 0%, #14141c 100%)",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "letteraA",
+   "type": "text",
+   "parent": "posterA",
+   "text": "A",
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": "#f4efe6"
+   }
+  },
+  {
+   "id": "posterB",
+   "type": "shape",
+   "parent": "riga",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "background": "linear-gradient(180deg, #1f6f8b 0%, #14141c 100%)",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "letteraB",
+   "type": "text",
+   "parent": "posterB",
+   "text": "B",
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": "#f4efe6"
+   }
+  },
+  {
+   "id": "posterC",
+   "type": "shape",
+   "parent": "riga",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "background": "linear-gradient(180deg, #6c3b8f 0%, #14141c 100%)",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "letteraC",
+   "type": "text",
+   "parent": "posterC",
+   "text": "C",
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": "#f4efe6"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "posterA",
+   "property": "clip",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "inizioA"
+     },
+     "value": [
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "fineA"
+     },
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "posterB",
+   "property": "clip",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "inizioB"
+     },
+     "value": [
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "fineB"
+     },
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "posterC",
+   "property": "clip",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "inizioC"
+     },
+     "value": [
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "fineC"
+     },
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Maschere chiuse: nessun poster visibile.",
+  "final": "Maschere aperte: i tre poster sono interi."
+ },
+ "constraints": [
+  "Le maschere sono rettangolari (clip inset: alto, destra, basso, sinistra in %): è un Mask Path con quattro punti che si muovono insieme. Una maschera a forma libera, o con punti che si spostano indipendentemente, non è esprimibile.",
+  "Toggle Hold Keyframe (salti netti) e Time Reverse Keyframes (nascondere il soggetto) non sono modellati: per nascondere, scambiare i valori dei keyframe.",
+  "Scala del poster al 33% dal video (qui i poster sono già in dimensione di composizione); tempi sfasati delle tre maschere, colori e lettere sono stimati."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "posterA",
+    "property": "clip",
+    "equals": [
+     100,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "posterC",
+    "property": "clip",
+    "equals": [
+     100,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "posterA",
+    "property": "clip",
+    "equals": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "posterC",
+    "property": "clip",
+    "equals": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ }
+}

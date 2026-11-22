@@ -1,0 +1,65 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «roughen-edge-mask»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "roughen-edge-mask",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "490urb9DaxU",
+   "titolo": "Steal that Viral 3D Editing Technique (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=490urb9DaxU&t=41s",
+   "minuti": [
+    "0:41",
+    "1:24"
+   ]
+  },
+  {
+   "id": "ACz18GHdbjI",
+   "titolo": "Documentary Editing + 3D is Insane! | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ACz18GHdbjI&t=490s",
+   "minuti": [
+    "8:10",
+    "9:13"
+   ]
+  },
+  {
+   "id": "BcqgBZDSzKQ",
+   "titolo": "Use these Effects to create Banger Animations (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BcqgBZDSzKQ&t=127s",
+   "minuti": [
+    "2:07",
+    "2:49"
+   ]
+  }
+ ],
+ "principio": "Una maschera a punte disegnata con la penna riceve Roughen Edges (Border 45-70, Complexity 10) per bordi sfilacciati, come carta strappata; il path può animarsi.",
+ "passi_ae": [
+  "Solid bianco rinominato paper 1, maschera disegnata con pen tool con punte casuali",
+  "Rough Edges: border 60, poi scala aumentata per correggere gli errori e complexity 10",
+  "Duplicare in paper 2 con rotazione 180 gradi; modificare la maschera per renderlo diverso dall'altro lato",
+  "Collegare la posizione dei due fogli con pick whip",
+  "Precomporre il livello editor e creare con la penna una maschera non circolare",
+  "Applicare Roughen Edges, impostare Border a 70 e aumentare Complexity",
+  "Creare un keyframe del mask path con M e spostarlo nel punto del reveal",
+  "Allargare la maschera con Ctrl+Shift per il reveal e applicare F9 con curva a picco a sinistra nel Graph Editor",
+  "Scalare il livello di sfondo alle dimensioni della composizione e disegnare con la penna una maschera a punte, aggiungendo punti invece di estenderli",
+  "Applicare Roughened Edges con Border a 45 e Complexity a 10"
+ ],
+ "keywords": [
+  "bordo",
+  "strappato",
+  "con",
+  "roughen",
+  "edges",
+  "edge",
+  "mask"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}
