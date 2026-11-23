@@ -1,0 +1,478 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-191",
+ "slug": "checkout-card-light-sweep",
+ "name": "Checkout Card Light Sweep",
+ "category": "ui",
+ "description": "Card bianca arrotondata con barra verde e testi: appare in fade-in, i testi sono rivelati da una maschera rettangolare e un riflesso di luce scorre sul bordo della barra (CC Light Sweep con Edge Thickness 1).",
+ "parameters": {
+  "titolo": {
+   "type": "string",
+   "default": "ORDER RECEIVED",
+   "label": "Titolo"
+  },
+  "etichetta": {
+   "type": "string",
+   "default": "TOTAL PAYMENT",
+   "label": "Etichetta del totale"
+  },
+  "importo": {
+   "type": "string",
+   "default": "$10",
+   "label": "Importo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing del riflesso",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power3.inOut"
+   ]
+  },
+  "easingFade": {
+   "type": "easing",
+   "default": "power2.out",
+   "label": "Easing della dissolvenza della card"
+  },
+  "easingTesti": {
+   "type": "easing",
+   "default": "power3.out",
+   "label": "Easing della rivelazione dei testi"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 800,
+   "label": "Larghezza della card (px)",
+   "min": 300,
+   "max": 1080,
+   "step": 1,
+   "unit": "px"
+  },
+  "raggioCard": {
+   "type": "number",
+   "default": 40,
+   "label": "Raggio degli angoli della card (px)",
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px"
+  },
+  "raggioBarra": {
+   "type": "number",
+   "default": 60,
+   "label": "Raggio degli angoli della barra (px)",
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px"
+  },
+  "altezzaBarra": {
+   "type": "number",
+   "default": 140,
+   "label": "Altezza della barra (px)",
+   "min": 40,
+   "max": 400,
+   "step": 1,
+   "unit": "px"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 3,
+   "label": "Spessore del bordo luminoso (px)",
+   "min": 1,
+   "max": 20,
+   "step": 1,
+   "unit": "px"
+  },
+  "coloreCard": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore della card"
+  },
+  "coloreTesto": {
+   "type": "color",
+   "default": "#1b1b1b",
+   "label": "Colore dei testi"
+  },
+  "coloreBarra": {
+   "type": "color",
+   "default": "#22c55e",
+   "label": "Colore della barra"
+  },
+  "coloreBordo": {
+   "type": "color",
+   "default": "#15803d",
+   "label": "Colore del bordo a riposo"
+  },
+  "luce": {
+   "type": "color",
+   "default": "#eafff0",
+   "label": "Colore del riflesso"
+  },
+  "coloreImporto": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore dell'importo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 44,
+   "label": "Dimensione dei testi (px)",
+   "min": 12,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "fontSizeImporto": {
+   "type": "number",
+   "default": 80,
+   "label": "Dimensione dell'importo (px)",
+   "min": 12,
+   "max": 300,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#2a2420",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scheda",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "boxSizing": "border-box",
+    "padding": "56px",
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": "36px",
+    "background": {
+     "param": "coloreCard"
+    },
+    "borderRadius": {
+     "param": "raggioCard",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "titolo",
+   "type": "text",
+   "parent": "scheda",
+   "text": {
+    "param": "titolo"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreTesto"
+    }
+   }
+  },
+  {
+   "id": "etichetta",
+   "type": "text",
+   "parent": "scheda",
+   "text": {
+    "param": "etichetta"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreTesto"
+    }
+   }
+  },
+  {
+   "id": "barra",
+   "type": "shape",
+   "parent": "scheda",
+   "style": {
+    "height": {
+     "param": "altezzaBarra",
+     "unit": "px"
+    },
+    "boxSizing": "border-box",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "border": {
+     "template": "{spessore|px} solid transparent"
+    },
+    "borderRadius": {
+     "param": "raggioBarra",
+     "unit": "px"
+    },
+    "backgroundImage": {
+     "template": "linear-gradient({coloreBarra}, {coloreBarra}), linear-gradient(90deg, {coloreBordo} 0%, {coloreBordo} 36%, {luce} 50%, {coloreBordo} 64%, {coloreBordo} 100%)"
+    },
+    "backgroundOrigin": "border-box, border-box",
+    "backgroundClip": "padding-box, border-box",
+    "backgroundSize": "100% 100%, 300% 100%",
+    "backgroundRepeat": "no-repeat"
+   }
+  },
+  {
+   "id": "importoTesto",
+   "type": "text",
+   "parent": "barra",
+   "text": {
+    "param": "importo"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSizeImporto",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreImporto"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "scheda",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.35,
+     "value": 1,
+     "easing": {
+      "param": "easingFade"
+     }
+    }
+   ]
+  },
+  {
+   "element": "titolo",
+   "property": "clip",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      100,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.2,
+     "value": [
+      0,
+      100,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.6,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easingTesti"
+     }
+    }
+   ]
+  },
+  {
+   "element": "etichetta",
+   "property": "clip",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      100,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.3,
+     "value": [
+      0,
+      100,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.7,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easingTesti"
+     }
+    }
+   ]
+  },
+  {
+   "element": "barra",
+   "property": "bgPos",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      100,
+      50
+     ]
+    },
+    {
+     "t": 0.4,
+     "value": [
+      100,
+      50
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      50
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Card invisibile, testi nascosti, riflesso fuori dalla barra.",
+  "final": "Card con testi visibili; il riflesso ha attraversato il bordo della barra e ne è uscito."
+ },
+ "constraints": [
+  "Il riflesso sta solo sul bordo (background-clip come in light-sweep-bordo): CC Light Sweep con shape Smooth, width alta ed Edge Thickness 1. Edge Thickness 1 di After Effects non ha unità in pixel: lo spessore di 3 px è stimato.",
+  "Il track matte che rivela i testi è reso con un clip rettangolare da sinistra a destra: la direzione e i tempi sono stimati, il tutorial non li dichiara. L'opacità della barra a zero con Alt+Shift+T non è modellata.",
+  "Dimensioni, colori, font diverso per i testi e tempi sono stimati. Il testo dell'importo ha lo stesso font dei testi (nel tutorial è diverso)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scheda",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "scheda",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "titolo",
+    "property": "clip",
+    "equals": [
+     0,
+     100,
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "titolo",
+    "property": "clip",
+    "equals": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "barra",
+    "property": "bgPos",
+    "equals": [
+     100,
+     50
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "barra",
+    "property": "bgPos",
+    "equals": [
+     0,
+     50
+    ]
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

@@ -1,0 +1,643 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-187",
+ "slug": "circular-thumbnail-orbit",
+ "name": "Miniature disposte in cerchio",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Cinque miniature con angoli arrotondati sono disposte su un cerchio e il cerchio ruota; ogni miniatura ruota in senso opposto della stessa quantità e resta sempre dritta (rotazioni opposte di After Effects). Un valore negativo di `giro` inverte il senso, come Time-Reverse Keyframes.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 48,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "expo.out"
+   ],
+   "label": "Easing della rotazione"
+  },
+  "giro": {
+   "type": "number",
+   "default": 72,
+   "min": -720,
+   "max": 720,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione del cerchio (gradi; negativo = antiorario, come Time-Reverse)"
+  },
+  "diametroOrbita": {
+   "type": "number",
+   "default": 720,
+   "min": 200,
+   "max": 1000,
+   "step": 1,
+   "unit": "px",
+   "label": "Diametro del cerchio su cui stanno le miniature (px)"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 240,
+   "min": 60,
+   "max": 500,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza miniatura (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 240,
+   "min": 60,
+   "max": 500,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza miniatura (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 44,
+   "min": 0,
+   "max": 250,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "immagine1": {
+   "type": "string",
+   "default": "",
+   "label": "Miniatura 1 (URL o file; vuoto = gradiente)"
+  },
+  "immagine2": {
+   "type": "string",
+   "default": "",
+   "label": "Miniatura 2 (URL o file; vuoto = gradiente)"
+  },
+  "immagine3": {
+   "type": "string",
+   "default": "",
+   "label": "Miniatura 3 (URL o file; vuoto = gradiente)"
+  },
+  "immagine4": {
+   "type": "string",
+   "default": "",
+   "label": "Miniatura 4 (URL o file; vuoto = gradiente)"
+  },
+  "immagine5": {
+   "type": "string",
+   "default": "",
+   "label": "Miniatura 5 (URL o file; vuoto = gradiente)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0e1118",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "orbita",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0,
+    "margin": "auto",
+    "width": {
+     "param": "diametroOrbita",
+     "unit": "px"
+    },
+    "height": {
+     "param": "diametroOrbita",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "braccio1",
+   "type": "shape",
+   "parent": "orbita",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 0,
+    "width": "100%",
+    "height": "100%",
+    "transform": "rotate(0deg)"
+   }
+  },
+  {
+   "id": "dritto1",
+   "type": "shape",
+   "parent": "braccio1",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": 0,
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "marginLeft": {
+     "param": "larghezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "marginTop": {
+     "param": "altezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "transform": "rotate(0deg)"
+   }
+  },
+  {
+   "id": "miniatura1",
+   "type": "image",
+   "parent": "dritto1",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "backgroundImage": {
+     "param": "immagine1",
+     "fallback": "linear-gradient(135deg, #ff9a5a,#c2410c)",
+     "url": true
+    }
+   }
+  },
+  {
+   "id": "braccio2",
+   "type": "shape",
+   "parent": "orbita",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 0,
+    "width": "100%",
+    "height": "100%",
+    "transform": "rotate(72deg)"
+   }
+  },
+  {
+   "id": "dritto2",
+   "type": "shape",
+   "parent": "braccio2",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": 0,
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "marginLeft": {
+     "param": "larghezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "marginTop": {
+     "param": "altezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "transform": "rotate(-72deg)"
+   }
+  },
+  {
+   "id": "miniatura2",
+   "type": "image",
+   "parent": "dritto2",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "backgroundImage": {
+     "param": "immagine2",
+     "fallback": "linear-gradient(135deg, #7ad7ff,#1d4ed8)",
+     "url": true
+    }
+   }
+  },
+  {
+   "id": "braccio3",
+   "type": "shape",
+   "parent": "orbita",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 0,
+    "width": "100%",
+    "height": "100%",
+    "transform": "rotate(144deg)"
+   }
+  },
+  {
+   "id": "dritto3",
+   "type": "shape",
+   "parent": "braccio3",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": 0,
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "marginLeft": {
+     "param": "larghezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "marginTop": {
+     "param": "altezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "transform": "rotate(-144deg)"
+   }
+  },
+  {
+   "id": "miniatura3",
+   "type": "image",
+   "parent": "dritto3",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "backgroundImage": {
+     "param": "immagine3",
+     "fallback": "linear-gradient(135deg, #b78cff,#6d28d9)",
+     "url": true
+    }
+   }
+  },
+  {
+   "id": "braccio4",
+   "type": "shape",
+   "parent": "orbita",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 0,
+    "width": "100%",
+    "height": "100%",
+    "transform": "rotate(216deg)"
+   }
+  },
+  {
+   "id": "dritto4",
+   "type": "shape",
+   "parent": "braccio4",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": 0,
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "marginLeft": {
+     "param": "larghezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "marginTop": {
+     "param": "altezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "transform": "rotate(-216deg)"
+   }
+  },
+  {
+   "id": "miniatura4",
+   "type": "image",
+   "parent": "dritto4",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "backgroundImage": {
+     "param": "immagine4",
+     "fallback": "linear-gradient(135deg, #7ee2a8,#047857)",
+     "url": true
+    }
+   }
+  },
+  {
+   "id": "braccio5",
+   "type": "shape",
+   "parent": "orbita",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 0,
+    "width": "100%",
+    "height": "100%",
+    "transform": "rotate(288deg)"
+   }
+  },
+  {
+   "id": "dritto5",
+   "type": "shape",
+   "parent": "braccio5",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": 0,
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "marginLeft": {
+     "param": "larghezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "marginTop": {
+     "param": "altezza",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "transform": "rotate(-288deg)"
+   }
+  },
+  {
+   "id": "miniatura5",
+   "type": "image",
+   "parent": "dritto5",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "backgroundImage": {
+     "param": "immagine5",
+     "fallback": "linear-gradient(135deg, #ffd86b,#b45309)",
+     "url": true
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "orbita",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "giro"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "miniatura1",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "giro",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "miniatura2",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "giro",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "miniatura3",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "giro",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "miniatura4",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "giro",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "miniatura5",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "giro",
+      "scale": -1
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Cinque miniature a 72° una dall'altra sul cerchio, tutte dritte (la prima in alto).",
+  "final": "Cerchio ruotato di `giro` gradi; le miniature hanno cambiato posizione ma sono ancora dritte."
+ },
+ "constraints": [
+  "Struttura: orbita (ruota di giro) > braccio (angolo fisso di 72° × indice) > contenitore con la rotazione fissa opposta > miniatura (ruota di -giro). Somma delle rotazioni = 0: la miniatura resta dritta.",
+  "Cinque miniature fisse, una immagine per parametro (immagine1…immagine5); senza immagine si vede un gradiente diagonale, che mostra l'orientamento.",
+  "La disposizione in profondità del lotto (una miniatura portata in basso e la successiva dietro di essa, tramite posizione 3D/Alt+Shift+P) non è modellata: tutte le miniature stanno sullo stesso piano e si sovrappongono nell'ordine dell'elenco.",
+  "Valori non citati nel lotto, quindi stimati: 5 miniature, rotazione di un posto (72°), durata 48 fotogrammi, dimensioni."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "orbita",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "miniatura1",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "orbita",
+    "property": "rotate",
+    "equals": 72,
+    "when": {
+     "giro": 72
+    }
+   },
+   {
+    "frame": "end",
+    "element": "miniatura3",
+    "property": "rotate",
+    "equals": -72,
+    "when": {
+     "giro": 72
+    }
+   }
+  ]
+ }
+}

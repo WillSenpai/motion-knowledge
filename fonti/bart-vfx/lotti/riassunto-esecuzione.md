@@ -53,3 +53,10 @@ fine
 - lotto 25: agente ok: lotto 25: 6 scritte, 0 non esprimibili (le 4 nuove, 161-164, verificate con anteprime; 159 e 160 c'erano già in libreria e non le ho riscritte); `valida.mjs` e i test passano (702/0). · automatico-ok 4, da guardare 2 (venetian-blinds-wipe, acqua-tramonto-riflesso), non scritte 0
 - lotto 28: agente ok: lotto 28: 6 scritte, 0 non esprimibili. Validazione e test passano (702/702), e le anteprime dei due motori coincidono. · automatico-ok 3, da guardare 3 (apertura-cc-jaws, wave-warp-sfondo, text-slide-mid-stop), non scritte 0
 fine
+
+## Esecuzione 2026-11-23T07:35 · lotti 29-32 · sonnet · 3 in parallelo
+- lotto 31: agente ok: lotto 31: 5 scritte, 1 non esprimibile (page-turn-reveal). `valida.mjs` e i 720 test passano, ma non ho guardato le anteprime. · automatico-ok 3, da guardare 2 (glow-circle-flash, blink-one-frame-trim), non scritte 1
+- lotto 30: agente ok: lotto 30: 5 scritte, 1 non esprimibile (stylized-map-masks: maschera a forma libera). `valida.mjs` e `libreria.test.mjs` passano e ho controllato tre anteprime. Le spec per rotated-3d-text-fade e stro · automatico-ok 4, da guardare 1 (rotated-3d-text-fade), non scritte 1
+- lotto 32: agente ok: lotto 32: 1 scritta, 0 non esprimibili (le mie prove passano; nella suite resta un fallimento su `l2.color` in una spec di altri, non toccata). · automatico-ok 1, da guardare 0, non scritte 0
+- lotto 29: agente ok: lotto 29: 6 scritte, 0 non esprimibili (valida.mjs pulito, 768/768 test passati, anteprime Remotion e HyperFrames confrontate con SSIM ≥ 0,9985; esito in `esito-lotto-29.json`). · automatico-ok 6, da guardare 0, non scritte 0
+fine

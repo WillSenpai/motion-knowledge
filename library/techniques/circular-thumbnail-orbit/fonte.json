@@ -1,0 +1,42 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «circular-thumbnail-orbit»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "circular-thumbnail-orbit",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "LgWP29N54e0",
+   "titolo": "Create Epic Smooth Animations That Grab Attention (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=LgWP29N54e0&t=27s",
+   "minuti": [
+    "0:27",
+    "1:32"
+   ]
+  }
+ ],
+ "principio": "Miniature con maschera arrotondata sono ruotate e disposte su un cerchio, con rotazioni opposte che le tengono dritte.",
+ "passi_ae": [
+  "pre-comporre ogni miniatura e tenerla al centro",
+  "Round Rectangle Tool per creare la maschera; copiarla e incollarla su tutti i layer",
+  "selezionare tutti i layer, premere A e trascinare Y per alzare le miniature",
+  "selezionare tutto, R e keyframe per la rotazione; disporre le miniature in cerchio",
+  "Keyframe Assistant > Time-Reverse Keyframes per invertire il senso del movimento",
+  "Alt+Shift+P per il keyframe di posizione; trascinare la prima miniatura in basso e la successiva dietro di essa"
+ ],
+ "keywords": [
+  "miniature",
+  "disposte",
+  "cerchio",
+  "circular",
+  "thumbnail",
+  "orbit"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

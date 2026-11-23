@@ -1,0 +1,25 @@
+[
+ {
+  "slug": "zoom-out-hook-accent",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "zoom-out-hook-accent",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/zoom-out-hook-accent/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "zoom-out-hook-accent--forte",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/zoom-out-hook-accent/previews/forte/foglio.jpg"
+   },
+   {
+    "caso": "zoom-out-hook-accent--lieve",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/zoom-out-hook-accent/previews/lieve/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

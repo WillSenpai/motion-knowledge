@@ -1,0 +1,9 @@
+{
+ "giro": 360,
+ "diametroOrbita": 640,
+ "larghezza": 200,
+ "altezza": 280,
+ "raggio": 100,
+ "durationInFrames": 72,
+ "easing": "power3.inOut"
+}

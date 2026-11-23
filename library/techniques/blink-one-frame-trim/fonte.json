@@ -1,0 +1,41 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «blink-one-frame-trim»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "blink-one-frame-trim",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "Jjp3zvT_sso",
+   "titolo": "How to create 3D Dark Scenes in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Jjp3zvT_sso&t=294s",
+   "minuti": [
+    "4:54",
+    "5:36"
+   ]
+  }
+ ],
+ "principio": "Elementi duplicati e tagliati a 1 frame si accendono e spengono a ripetizione dando un effetto lampeggiante.",
+ "passi_ae": [
+  "Copia delle tre luci e incolla",
+  "Trim a 1 frame",
+  "Spostare le luci con un frame di spazio tra una e l'altra",
+  "Stessa operazione per la scena e lo sfondo bianco"
+ ],
+ "keywords": [
+  "lampeggio",
+  "con",
+  "trim",
+  "frame",
+  "blink",
+  "one"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): motori coerenti"
+}

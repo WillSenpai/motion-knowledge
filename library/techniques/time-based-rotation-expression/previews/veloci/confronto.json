@@ -1,0 +1,33 @@
+{
+  "compId": "time-based-rotation-expression--veloci",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999998
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999795
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.999811
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.999886
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.999892
+    }
+  ],
+  "creato": "2026-11-23T07:44:42.566Z",
+  "ssimMinimo": 0.999795
+}

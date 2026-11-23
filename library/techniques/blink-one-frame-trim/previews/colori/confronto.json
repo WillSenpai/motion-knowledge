@@ -1,0 +1,33 @@
+{
+  "compId": "blink-one-frame-trim--colori",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 1
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999975
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 1
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-23T07:43:36.570Z",
+  "ssimMinimo": 0.999975
+}

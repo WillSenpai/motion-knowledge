@@ -1,0 +1,41 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «stroke-flash-duplicate»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "stroke-flash-duplicate",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "ogPJfbh9W5c",
+   "titolo": "How to actually make Viral UI Animations | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ogPJfbh9W5c&t=1595s",
+   "minuti": [
+    "26:35",
+    "27:18"
+   ]
+  }
+ ],
+ "principio": "Un duplicato del frame senza fill e con stroke giallo compare solo durante l'espansione, lampeggiando per un istante.",
+ "passi_ae": [
+  "Duplicare il frame, rinominarlo stroke e portarlo in cima.",
+  "Disattivare il fill e attivare lo stroke giallo con larghezza 3.",
+  "Creare un keyframe di Opacity a 0% e copiare il primo keyframe alla fine.",
+  "Applicare easy ease e smussare nel Graph Editor."
+ ],
+ "keywords": [
+  "contorno",
+  "giallo",
+  "che",
+  "lampeggia",
+  "stroke",
+  "flash",
+  "duplicate"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

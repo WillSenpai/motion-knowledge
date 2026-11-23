@@ -1,0 +1,33 @@
+{
+  "compId": "stroke-deep-glow-masked--bagliore-forte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999998
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999995
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.99996
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.999543
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.998989
+    }
+  ],
+  "creato": "2026-11-23T07:49:48.017Z",
+  "ssimMinimo": 0.998989
+}

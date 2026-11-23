@@ -1,0 +1,40 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «checkout-card-light-sweep»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "checkout-card-light-sweep",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "Y_ySbQJ-kEE",
+   "titolo": "How to Edit Premium UI Animations (Starbucks Edition)  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Y_ySbQJ-kEE&t=1170s",
+   "minuti": [
+    "19:30",
+    "21:35"
+   ]
+  }
+ ],
+ "principio": "Una card bianca arrotondata con barra verde e testi appare in fade-in; un riflesso di luce scorre sul bordo della barra e i testi sono rivelati da un track matte.",
+ "passi_ae": [
+  "Rounded rectangle bianco; roundness ridotta, constrain proportions disattivato per aumentare Y",
+  "Rettangolo verde con roundness piu alta; testo order received, total payment, $10 con font diverso",
+  "CC Light Sweep sul rettangolo: centro sulla barra, shape Smooth, width aumentata, edge thickness a 1",
+  "Track matte dei testi sulla forma; opacita della barra con Alt+Shift+T da zero"
+ ],
+ "keywords": [
+  "card",
+  "checkout",
+  "con",
+  "riflesso",
+  "light",
+  "sweep"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

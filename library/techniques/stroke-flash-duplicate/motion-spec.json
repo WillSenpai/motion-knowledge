@@ -1,0 +1,328 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-196",
+ "slug": "stroke-flash-duplicate",
+ "name": "Contorno giallo che lampeggia",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Un duplicato del frame senza fill e con stroke giallo (larghezza 3) compare solo durante l'espansione: l'opacità sale da 0 e torna a 0, un lampeggio breve sul bordo del riquadro che si allarga.",
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 8,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power4.out"
+   ],
+   "label": "Easing dell'espansione"
+  },
+  "larghezzaIniziale": {
+   "type": "number",
+   "default": 300,
+   "label": "Larghezza iniziale (px)",
+   "min": 50,
+   "max": 1000,
+   "step": 5,
+   "unit": "px"
+  },
+  "altezzaIniziale": {
+   "type": "number",
+   "default": 300,
+   "label": "Altezza iniziale (px)",
+   "min": 50,
+   "max": 1800,
+   "step": 5,
+   "unit": "px"
+  },
+  "larghezzaFinale": {
+   "type": "number",
+   "default": 840,
+   "label": "Larghezza finale (px)",
+   "min": 50,
+   "max": 1040,
+   "step": 5,
+   "unit": "px"
+  },
+  "altezzaFinale": {
+   "type": "number",
+   "default": 560,
+   "label": "Altezza finale (px)",
+   "min": 50,
+   "max": 1800,
+   "step": 5,
+   "unit": "px"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 48,
+   "label": "Angoli arrotondati (px)",
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "px"
+  },
+  "strokeLarghezza": {
+   "type": "number",
+   "default": 3,
+   "label": "Larghezza del contorno (px)",
+   "min": 1,
+   "max": 30,
+   "step": 1,
+   "unit": "px"
+  },
+  "coloreStroke": {
+   "type": "color",
+   "default": "#ffd23f",
+   "label": "Colore del contorno"
+  },
+  "coloreFrame": {
+   "type": "color",
+   "default": "#26324d",
+   "label": "Colore del frame"
+  },
+  "picco": {
+   "type": "number",
+   "default": 1,
+   "label": "Opacità massima del contorno",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "riquadro",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "inset": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "larghezzaIniziale",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaIniziale",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreFrame"
+    }
+   }
+  },
+  {
+   "id": "stroke",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "inset": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "larghezzaIniziale",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaIniziale",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "boxSizing": "border-box",
+    "borderStyle": "solid",
+    "borderColor": {
+     "param": "coloreStroke"
+    },
+    "borderWidth": {
+     "param": "strokeLarghezza",
+     "unit": "px"
+    },
+    "opacity": 0
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "riquadro",
+   "property": "width",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "larghezzaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "larghezzaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "riquadro",
+   "property": "height",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "altezzaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "altezzaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "stroke",
+   "property": "width",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "larghezzaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "larghezzaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "stroke",
+   "property": "height",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "altezzaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "altezzaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "stroke",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.35,
+     "value": {
+      "param": "picco"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "power3.in"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Riquadro piccolo, contorno giallo invisibile.",
+  "final": "Riquadro espanso, contorno di nuovo invisibile: il giallo compare solo durante l'espansione."
+ },
+ "constraints": [
+  "Larghezza del contorno 3 da Bart; dimensioni del riquadro, raggio, colore del frame e momento del picco (t 0,35) stimati.",
+  "Il duplicato «stroke» ha le stesse tracce di larghezza e altezza del riquadro, così il bordo lo segue.",
+  "Easy ease + smussatura nel Graph Editor sono resi con power2.out (salita) e power3.in (uscita)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "stroke",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "stroke",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "riquadro",
+    "property": "width",
+    "equals": 840,
+    "when": {
+     "larghezzaFinale": 840
+    }
+   }
+  ]
+ },
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

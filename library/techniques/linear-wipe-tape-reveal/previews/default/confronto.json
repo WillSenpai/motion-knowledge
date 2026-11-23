@@ -1,0 +1,33 @@
+{
+  "compId": "linear-wipe-tape-reveal",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999898
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999898
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999896
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999845
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999875
+    }
+  ],
+  "creato": "2026-11-23T07:59:54.457Z",
+  "ssimMinimo": 0.999845
+}

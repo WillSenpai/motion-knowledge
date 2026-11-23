@@ -1,0 +1,206 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-194",
+ "slug": "rotated-3d-text-fade",
+ "name": "Rotated 3D Text Fade",
+ "category": "testo",
+ "description": "Testo ruotato di lato nello spazio 3D che compare e svanisce con opacità e Easy Ease: visibile solo in alcuni istanti.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "DEPTH",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "rotazioneY": {
+   "type": "number",
+   "default": -60,
+   "label": "Rotazione Y (°)",
+   "min": -89,
+   "max": 89,
+   "step": 1,
+   "unit": "deg"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1400,
+   "label": "Prospettiva (px)",
+   "min": 200,
+   "max": 6000,
+   "step": 50,
+   "unit": "px"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing dell'opacità (Easy Ease)",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power3.inOut"
+   ]
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 160,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 500,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "testo",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneY"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneY"
+     },
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.3,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.7,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo ruotato, invisibile.",
+  "final": "Testo di nuovo invisibile dopo la tenuta."
+ },
+ "constraints": [
+  "Rotazione, tenuta (30 % in, 30 % out), durata e dimensione sono stimati: il tutorial dice solo «ruotato in 3D», opacità con Easy Ease (F9), font medium e dimensione ridotta.",
+  "La camera è la prospettiva CSS del frame (come in card-flip-3d). Il testo duplicato per la seconda finestra non è modellato."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "rotateY",
+    "equals": -60,
+    "when": {
+     "rotazioneY": -60
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

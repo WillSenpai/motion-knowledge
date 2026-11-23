@@ -1,0 +1,40 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «timer-ring-stroke»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "timer-ring-stroke",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "e8PBPn6G73w",
+   "titolo": "How to actually make Apple UI Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=e8PBPn6G73w&t=1003s",
+   "minuti": [
+    "16:43",
+    "18:05"
+   ]
+  }
+ ],
+ "principio": "Un cerchio a contorno (stroke 12, roundness alta) appare sul pulsante e si restringe in orizzontale mentre si sposta, aprendo il conto alla rovescia.",
+ "passi_ae": [
+  "Round Rectangle con roundness alta per ottenere un cerchio",
+  "Fill disattivato, Stroke = 12",
+  "Trim del livello a 23",
+  "Keyframe di Position e Size, con Constraint Proportions disattivato",
+  "Alt+click sui cronometri e incollare l'espressione"
+ ],
+ "keywords": [
+  "anello",
+  "timer",
+  "contorno",
+  "ring",
+  "stroke"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

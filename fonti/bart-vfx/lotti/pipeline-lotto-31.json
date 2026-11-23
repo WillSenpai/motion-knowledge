@@ -1,0 +1,119 @@
+[
+ {
+  "slug": "timer-ring-stroke",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "timer-ring-stroke",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/timer-ring-stroke/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "timer-ring-stroke--ampio",
+    "ssimMinimo": 0.9997,
+    "foglio": "library/techniques/timer-ring-stroke/previews/ampio/foglio.jpg"
+   },
+   {
+    "caso": "timer-ring-stroke--giallo",
+    "ssimMinimo": 0.9983,
+    "foglio": "library/techniques/timer-ring-stroke/previews/giallo/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "stroke-flash-duplicate",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "stroke-flash-duplicate",
+    "ssimMinimo": 0.9974,
+    "foglio": "library/techniques/stroke-flash-duplicate/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "stroke-flash-duplicate--lungo",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/stroke-flash-duplicate/previews/lungo/foglio.jpg"
+   },
+   {
+    "caso": "stroke-flash-duplicate--rosso",
+    "ssimMinimo": 0.9978,
+    "foglio": "library/techniques/stroke-flash-duplicate/previews/rosso/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "page-turn-reveal",
+  "stato": "non-scritta",
+  "motivo": "CC Page Turn piega il livello in 3D con cilindro di fold e retro semitrasparente: gli adapter non hanno deformazioni di piega né mesh; maschere solo ellittiche, quindi il giro di pagina non si può rendere onestamente."
+ },
+ {
+  "slug": "glow-circle-flash",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "glow-circle-flash",
+    "ssimMinimo": 0.9942,
+    "foglio": "library/techniques/glow-circle-flash/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "glow-circle-flash--ambra",
+    "ssimMinimo": 0.9952,
+    "foglio": "library/techniques/glow-circle-flash/previews/ambra/foglio.jpg"
+   },
+   {
+    "caso": "glow-circle-flash--lungo",
+    "ssimMinimo": 0.9971,
+    "foglio": "library/techniques/glow-circle-flash/previews/lungo/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "glow-circle-flash"
+  ]
+ },
+ {
+  "slug": "blink-one-frame-trim",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "blink-one-frame-trim",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/blink-one-frame-trim/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "blink-one-frame-trim--colori",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/blink-one-frame-trim/previews/colori/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "blink-one-frame-trim",
+   "blink-one-frame-trim--colori"
+  ]
+ },
+ {
+  "slug": "time-based-rotation-expression",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "time-based-rotation-expression",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/time-based-rotation-expression/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "time-based-rotation-expression--veloci",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/time-based-rotation-expression/previews/veloci/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

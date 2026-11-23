@@ -1,0 +1,365 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-198",
+ "slug": "glow-circle-flash",
+ "name": "Cerchio con glow che esplode",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Un cerchio con Optical Glow si espande in scala dietro il logo e si dissolve (Amount del glow fino a 0); un adjustment layer di un solo fotogramma con Invert aggiunge un flash bianco-nero all'impatto e il logo riceve un piccolo colpo di scala (115).",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LOGO",
+   "label": "Testo del logo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 24,
+   "min": 12,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.out"
+   ],
+   "label": "Easing dell'espansione"
+  },
+  "diametro": {
+   "type": "number",
+   "default": 380,
+   "label": "Diametro del cerchio (px)",
+   "min": 50,
+   "max": 1000,
+   "step": 5,
+   "unit": "px"
+  },
+  "scalaFinale": {
+   "type": "number",
+   "default": 2.6,
+   "label": "Scala finale del cerchio",
+   "min": 1,
+   "max": 6,
+   "step": 0.1
+  },
+  "raggio": {
+   "type": "number",
+   "default": 120,
+   "label": "Raggio del glow (px)",
+   "min": 4,
+   "max": 400,
+   "step": 2,
+   "unit": "px"
+  },
+  "intensita": {
+   "type": "number",
+   "default": 0.9,
+   "label": "Intensità del glow (Amount, 0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "scalaColpo": {
+   "type": "number",
+   "default": 115,
+   "label": "Scala del logo al colpo (%)",
+   "min": 100,
+   "max": 150,
+   "step": 1,
+   "unit": "%"
+  },
+  "mescola": {
+   "type": "number",
+   "default": 1,
+   "label": "Flash Invert (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "coloreCerchio": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del cerchio"
+  },
+  "coloreGlow": {
+   "type": "color",
+   "default": "#7ad1ff",
+   "label": "Colore del glow"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del logo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "cerchio",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "inset": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "height": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "borderRadius": "50%",
+    "background": {
+     "param": "coloreCerchio"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "logo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "inversione",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "inset": "0px",
+    "margin": "auto",
+    "width": "100%",
+    "height": "100%",
+    "background": "#ffffff",
+    "mixBlendMode": "difference",
+    "opacity": 0
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "cerchio",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.2
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "cerchio",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.3,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "power3.in"
+    }
+   ]
+  },
+  {
+   "element": "cerchio",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreGlow"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggio"
+      },
+      {
+       "param": "intensita"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggio"
+      },
+      0
+     ],
+     "easing": "power3.in"
+    }
+   ]
+  },
+  {
+   "element": "logo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaColpo",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 0.5,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "inversione",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "mescola"
+     }
+    },
+    {
+     "t": 0.0435,
+     "value": 0,
+     "easing": "power3.in"
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Flash invertito sul fotogramma 0; cerchio piccolo con glow pieno, logo ingrandito al 115%.",
+  "final": "Cerchio grande, dissolto, glow a 0; logo a scala 1."
+ },
+ "constraints": [
+  "Valore da Bart: scala dello shake 115 (qui il colpo di scala del logo). Il resto (diametro, scala finale, raggio e intensità del glow, colori) è stimato.",
+  "Optical Glow con Alpha Channel su Extend è un drop-shadow a offset 0 sul cerchio; il decrescere di Amount fino a 0 è la traccia shadow.",
+  "Il flash Invert di un solo fotogramma è un riquadro bianco in fusione difference con opacità piena al fotogramma 0 (t di un fotogramma = 1/(durata-1), calibrato su 24 fotogrammi: 0,0435).",
+  "Lo shake del logo non è modellato, solo il colpo di scala."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "cerchio",
+    "property": "scale",
+    "equals": 0.2
+   },
+   {
+    "frame": "end",
+    "element": "cerchio",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "inversione",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "mescola": 1
+    }
+   },
+   {
+    "frame": "end",
+    "element": "inversione",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "logo",
+    "property": "scale",
+    "equals": 1
+   }
+  ]
+ },
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

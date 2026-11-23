@@ -1,0 +1,33 @@
+{
+  "compId": "circular-thumbnail-orbit--antiorario-lungo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999294
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999248
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999197
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.999219
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.999293
+    }
+  ],
+  "creato": "2026-11-23T08:02:02.787Z",
+  "ssimMinimo": 0.999197
+}

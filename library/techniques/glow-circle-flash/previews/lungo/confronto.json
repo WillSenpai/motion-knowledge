@@ -1,0 +1,33 @@
+{
+  "compId": "glow-circle-flash--lungo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.997074
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.99706
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.998133
+    },
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 0.998651
+    },
+    {
+      "frame": 39,
+      "secondi": 1.3,
+      "ssim": 0.998786
+    }
+  ],
+  "creato": "2026-11-23T07:42:31.054Z",
+  "ssimMinimo": 0.99706
+}

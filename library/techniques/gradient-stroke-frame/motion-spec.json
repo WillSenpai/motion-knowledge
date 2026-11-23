@@ -1,0 +1,376 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-188",
+ "slug": "gradient-stroke-frame",
+ "name": "Bordo con gradiente",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Rettangolo arrotondato il cui contorno (stroke di 3 px) usa un gradiente lineare dal bianco (sinistra) al grigio (destra). Spostare i punti del gradiente cambia il passaggio: punti lontani = linea morbida, punti vicini = netta. Il bordo è un gradiente ritagliato da una maschera CSS (mask-composite) e il corpo ha un'entrata breve (opacità e scala) aggiunta per mostrare la forma.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "FRAME",
+   "label": "Testo al centro"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 24,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing dell'entrata"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 820,
+   "min": 100,
+   "max": 1080,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 1000,
+   "min": 100,
+   "max": 1900,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 56,
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 3,
+   "min": 1,
+   "max": 40,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore del bordo (px)"
+  },
+  "coloreInizio": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore a sinistra (bianco)"
+  },
+  "coloreFine": {
+   "type": "color",
+   "default": "#7d8590",
+   "label": "Colore a destra (grigio)"
+  },
+  "puntoInizio": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "%",
+   "label": "Posizione del punto iniziale del gradiente (%)"
+  },
+  "puntoFine": {
+   "type": "number",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "%",
+   "label": "Posizione del punto finale (%): lontano = morbido, vicino = netto"
+  },
+  "riempimento": {
+   "type": "color",
+   "default": "rgba(255,255,255,0.05)",
+   "label": "Colore dell'interno"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 120,
+   "min": 12,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione del testo (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fondo",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0,
+    "margin": "auto",
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "background": {
+     "param": "riempimento"
+    }
+   }
+  },
+  {
+   "id": "scheda",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0,
+    "margin": "auto",
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "boxSizing": "border-box",
+    "padding": {
+     "param": "spessore",
+     "unit": "px"
+    },
+    "backgroundImage": {
+     "template": "linear-gradient(90deg, {coloreInizio} {puntoInizio}%, {coloreFine} {puntoFine}%)"
+    },
+    "WebkitMask": "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+    "WebkitMaskComposite": "xor",
+    "maskComposite": "exclude"
+   }
+  },
+  {
+   "id": "titolo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fondo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fondo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.94
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scheda",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scheda",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.94
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "titolo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "titolo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.94
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Bordo, riempimento e testo invisibili, scala 0,94.",
+  "final": "Rettangolo arrotondato con bordo in gradiente bianco→grigio e testo al centro."
+ },
+ "constraints": [
+  "Lo stroke in gradiente è reso con mask-composite (xor): il gradiente riempie il riquadro e la maschera lascia solo la fascia del bordo di `spessore` px. Va verificato nei due motori con le anteprime.",
+  "I punti del gradiente sono `puntoInizio` e `puntoFine` (% della larghezza): non sono i punti trascinabili sul canvas di After Effects ma l'equivalente lineare orizzontale.",
+  "Valori del lotto: spessore 3, bianco a sinistra e grigio a destra. Stime: grigio #7d8590, dimensioni 820×1000, raggio 56, durata 24 fotogrammi. L'entrata e il testo sono aggiunte per rendere l'effetto visibile.",
+  "Con spessore 3 px il bordo è sottile a 1080×1920: nelle varianti di prova è portato a 10 px."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scheda",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "scheda",
+    "property": "scale",
+    "equals": 0.94
+   },
+   {
+    "frame": "end",
+    "element": "scheda",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "scheda",
+    "property": "scale",
+    "equals": 1
+   }
+  ]
+ }
+}

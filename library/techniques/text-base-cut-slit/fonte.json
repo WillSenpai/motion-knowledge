@@ -1,0 +1,41 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «text-base-cut-slit»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "text-base-cut-slit",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "DTKFn7jA6_4",
+   "titolo": "Your Edits Look Cheap? Let's fix it (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DTKFn7jA6_4&t=43s",
+   "minuti": [
+    "0:43",
+    "1:04"
+   ]
+  }
+ ],
+ "principio": "Un rettangolo sottrae la parte bassa delle lettere del testo principale, creando una fessura orizzontale che separa le due righe.",
+ "passi_ae": [
+  "Rectangle tool sulla parte bassa del testo principale per tagliare le lettere",
+  "Valore 60 detto dopo il taglio ('went overboard, set it to 60'): parametro non chiaro dal parlato"
+ ],
+ "keywords": [
+  "fessura",
+  "che",
+  "taglia",
+  "base",
+  "del",
+  "testo",
+  "text",
+  "cut",
+  "slit"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

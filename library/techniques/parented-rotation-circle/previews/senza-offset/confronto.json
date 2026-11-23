@@ -1,0 +1,33 @@
+{
+  "compId": "parented-rotation-circle--senza-offset",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999808
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999878
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999886
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.999842
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.999836
+    }
+  ],
+  "creato": "2026-11-23T07:46:29.829Z",
+  "ssimMinimo": 0.999808
+}

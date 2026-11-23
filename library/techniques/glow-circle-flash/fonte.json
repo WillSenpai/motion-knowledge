@@ -1,0 +1,43 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «glow-circle-flash»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "glow-circle-flash",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "8GgQYioIewc",
+   "titolo": "How I Edited 3D Smooth Animation in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=8GgQYioIewc&t=794s",
+   "minuti": [
+    "13:14",
+    "14:17"
+   ]
+  }
+ ],
+ "principio": "Un cerchio con Optical Glow (Alpha Channel su Extend) si espande in scala dietro i loghi e si dissolve; un adjustment layer di un frame con Invert aggiunge un flash bianco-nero per dare forza all'impatto.",
+ "passi_ae": [
+  "Creare un cerchio con lo Ellipse Tool, con riempimento attivo e tratto disattivato",
+  "Applicare Optical Glow, impostare Alpha Channel su Extend e regolare Amount e Size",
+  "Portare la scala dello shake a 115",
+  "Creare un livello di regolazione di un frame con effetto Invert",
+  "Keyframe di Amount sull'Optical Glow e decrescerlo fino a 0 per la dissolvenza"
+ ],
+ "keywords": [
+  "cerchio",
+  "con",
+  "glow",
+  "che",
+  "esplode",
+  "circle",
+  "flash"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): motori coerenti"
+}

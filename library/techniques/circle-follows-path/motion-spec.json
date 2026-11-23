@@ -1,0 +1,284 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-185",
+ "slug": "circle-follows-path",
+ "name": "Cerchio lungo un tracciato",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Il tracciato si disegna (Trim Paths) e un cerchio ne percorre la punta: la posizione del cerchio è legata al path, con la stessa curva a picco a sinistra («Intro Graph»). Il tracciato è un arco di 270° e il cerchio, ancorato a un braccio che ruota di 270°, resta esattamente sulla punta del tratto perché trim e rotazione usano lo stesso easing.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 40,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ],
+   "label": "Easing (curva a picco a sinistra)"
+  },
+  "size": {
+   "type": "number",
+   "default": 760,
+   "min": 200,
+   "max": 1000,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione del quadro del tracciato (px)"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 8,
+   "min": 1,
+   "max": 30,
+   "step": 1,
+   "label": "Spessore della linea (unità del quadro, viewBox 400)"
+  },
+  "diametro": {
+   "type": "number",
+   "default": 56,
+   "min": 10,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Diametro del cerchio (px)"
+  },
+  "coloreLinea": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore della linea"
+  },
+  "colorePunto": {
+   "type": "color",
+   "default": "#ffd23f",
+   "label": "Colore del cerchio"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "guida",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 400 400"
+   },
+   "style": {
+    "width": {
+     "param": "size",
+     "unit": "px"
+    },
+    "height": {
+     "param": "size",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "tratto",
+   "type": "path",
+   "parent": "guida",
+   "attrs": {
+    "d": "M 200 60 A 140 140 0 1 1 60 200",
+    "fill": "none",
+    "stroke": {
+     "param": "coloreLinea"
+    },
+    "strokeWidth": {
+     "param": "spessore"
+    },
+    "strokeLinecap": "round"
+   }
+  },
+  {
+   "id": "orbita",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0,
+    "margin": "auto",
+    "width": {
+     "param": "size",
+     "unit": "px"
+    },
+    "height": {
+     "param": "size",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "punto",
+   "type": "shape",
+   "parent": "orbita",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "15%",
+    "width": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "height": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "marginLeft": {
+     "param": "diametro",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "marginTop": {
+     "param": "diametro",
+     "unit": "px",
+     "scale": -0.5
+    },
+    "borderRadius": "50%",
+    "background": {
+     "param": "colorePunto"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "tratto",
+   "property": "trim",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      1
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "tratto",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.06,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "orbita",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 270,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Cerchio in cima all'arco, tracciato non ancora disegnato.",
+  "final": "Arco di 270° completo, cerchio alla sua estremità (a sinistra)."
+ },
+ "constraints": [
+  "Il motore non ha il «posizione su un path» di After Effects (copia del path sulla posizione). Il cerchio segue un arco circolare: il braccio ruota di 270° con lo stesso easing del trim, quindi punta e cerchio coincidono. Un tracciato libero richiederebbe waypoint precalcolati con la curva incorporata, perdendo l'easing parametrico.",
+  "L'arco è fisso (raggio 140 su viewBox 400, partenza in alto, senso orario); la dimensione si cambia con `size`.",
+  "Valori del lotto assenti: durata, colori e dimensioni sono stime.",
+  "Con linecap rotondo un tratto di lunghezza 0 sarebbe un punto: l'opacità della linea parte da 0 e sale in 2 fotogrammi (come in trim-path-draw)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "tratto",
+    "property": "trim",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "orbita",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "tratto",
+    "property": "trim",
+    "equals": [
+     0,
+     1
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "orbita",
+    "property": "rotate",
+    "equals": 270
+   }
+  ]
+ }
+}

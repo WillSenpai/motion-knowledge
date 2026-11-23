@@ -1,0 +1,33 @@
+{
+  "compId": "timer-ring-stroke--ampio",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999905
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999779
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999726
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.999742
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.999798
+    }
+  ],
+  "creato": "2026-11-23T07:38:28.439Z",
+  "ssimMinimo": 0.999726
+}

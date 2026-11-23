@@ -1,0 +1,40 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «gradient-stroke-frame»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "gradient-stroke-frame",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "OpCXGcGm9Ww",
+   "titolo": "Turn Anything Into Eye-Catching Asset (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=OpCXGcGm9Ww&t=71s",
+   "minuti": [
+    "1:11",
+    "1:55"
+   ]
+  }
+ ],
+ "principio": "Lo stroke usa un gradiente lineare bianco-grigio; spostare i punti rende il passaggio più morbido o più netto.",
+ "passi_ae": [
+  "Window > Properties, Stroke impostato su Linear Gradient",
+  "bianco a sinistra, grigio a destra",
+  "Stroke width 3",
+  "trascinare il punto del gradiente lontano per ammorbidire la linea; vicino per renderla netta"
+ ],
+ "keywords": [
+  "bordo",
+  "con",
+  "gradiente",
+  "gradient",
+  "stroke",
+  "frame"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

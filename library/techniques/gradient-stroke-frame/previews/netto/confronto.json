@@ -1,0 +1,33 @@
+{
+  "compId": "gradient-stroke-frame--netto",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999203
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999317
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999722
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.99972
+    }
+  ],
+  "creato": "2026-11-23T08:04:10.017Z",
+  "ssimMinimo": 0.999203
+}

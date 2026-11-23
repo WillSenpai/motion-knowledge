@@ -1,0 +1,302 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-186",
+ "slug": "linear-wipe-tape-reveal",
+ "name": "Nastro rivelato con Linear Wipe",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Un nastro arancione (tratto di forma con riempimento pieno) si rivela da un lato con Linear Wipe: Transition Completion da 100% a 0% e bordo di rivelazione sfumato con Feather. Resa con un gradiente da 300% di larghezza il cui offset scorre: la fascia sfumata attraversa il nastro, quindi il bordo è morbido a differenza di un clip rettangolare.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "expo.out"
+   ],
+   "label": "Easing del Transition Completion"
+  },
+  "direzione": {
+   "type": "enum",
+   "options": [
+    "sinistra",
+    "destra"
+   ],
+   "default": "sinistra",
+   "label": "Lato da cui entra il nastro"
+  },
+  "bordo": {
+   "type": "enum",
+   "options": [
+    "netto",
+    "medio",
+    "ampio"
+   ],
+   "default": "medio",
+   "label": "Feather del bordo di rivelazione"
+  },
+  "coloreNastro": {
+   "type": "color",
+   "default": "#ff7a00",
+   "label": "Colore del nastro (arancione)"
+  },
+  "larghezzaNastro": {
+   "type": "number",
+   "default": 440,
+   "min": 100,
+   "max": 1000,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza del nastro (px)"
+  },
+  "altezzaNastro": {
+   "type": "number",
+   "default": 72,
+   "min": 10,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza del nastro (px)"
+  },
+  "raggioNastro": {
+   "type": "number",
+   "default": 36,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio del nastro (px)"
+  },
+  "coloreSoggetto": {
+   "type": "color",
+   "default": "#c98f6b",
+   "label": "Colore del soggetto sotto il nastro"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "soggetto",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "width": {
+     "param": "larghezzaNastro",
+     "scale": 1.7,
+     "unit": "px"
+    },
+    "height": {
+     "param": "larghezzaNastro",
+     "scale": 2.2,
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "larghezzaNastro",
+     "scale": 0.85,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreSoggetto"
+    }
+   }
+  },
+  {
+   "id": "nastro",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "right": 0,
+    "top": "60%",
+    "margin": "0 auto",
+    "width": {
+     "param": "larghezzaNastro",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaNastro",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggioNastro",
+     "unit": "px"
+    },
+    "backgroundRepeat": "no-repeat",
+    "backgroundSize": "300% 100%",
+    "backgroundImage": {
+     "param": "direzione",
+     "map": {
+      "sinistra": {
+       "param": "bordo",
+       "map": {
+        "netto": {
+         "template": "linear-gradient(90deg, {coloreNastro} 0%, {coloreNastro} 49%, transparent 51%, transparent 100%)"
+        },
+        "medio": {
+         "template": "linear-gradient(90deg, {coloreNastro} 0%, {coloreNastro} 40%, transparent 60%, transparent 100%)"
+        },
+        "ampio": {
+         "template": "linear-gradient(90deg, {coloreNastro} 0%, {coloreNastro} 34%, transparent 66%, transparent 100%)"
+        }
+       }
+      },
+      "destra": {
+       "param": "bordo",
+       "map": {
+        "netto": {
+         "template": "linear-gradient(270deg, {coloreNastro} 0%, {coloreNastro} 49%, transparent 51%, transparent 100%)"
+        },
+        "medio": {
+         "template": "linear-gradient(270deg, {coloreNastro} 0%, {coloreNastro} 40%, transparent 60%, transparent 100%)"
+        },
+        "ampio": {
+         "template": "linear-gradient(270deg, {coloreNastro} 0%, {coloreNastro} 34%, transparent 66%, transparent 100%)"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "nastro",
+   "property": "bgPos",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "sinistra": [
+        100,
+        50
+       ],
+       "destra": [
+        0,
+        50
+       ]
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "sinistra": [
+        0,
+        50
+       ],
+       "destra": [
+        100,
+        50
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Nastro completamente nascosto (Transition Completion 100%).",
+  "final": "Nastro arancione intero, bordo del wipe fuori dal riquadro (Completion 0%)."
+ },
+ "constraints": [
+  "Il bordo sfumato è un gradiente lineare (3 livelli: netto, medio, ampio) la cui posizione scorre con bgPos; clip e clipCircle non hanno feather e le maschere sono ellittiche.",
+  "Linear Wipe a -90° del lotto: il lato di partenza non è verificabile dal solo testo, quindi `direzione` ha due scelte e il default (sinistra) è una stima.",
+  "Il nastro è un rettangolo arrotondato centrato sul soggetto dimostrativo (ovale colore pelle), non una forma tracciata con la penna sulla bocca: forma libera non disponibile.",
+  "Valori stimati: durata 30 fotogrammi, feather «medio», dimensioni del nastro."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "nastro",
+    "property": "bgPos",
+    "equals": [
+     100,
+     50
+    ],
+    "when": {
+     "direzione": "sinistra"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "nastro",
+    "property": "bgPos",
+    "equals": [
+     0,
+     50
+    ],
+    "when": {
+     "direzione": "sinistra"
+    }
+   },
+   {
+    "frame": 0,
+    "element": "nastro",
+    "property": "bgPos",
+    "equals": [
+     0,
+     50
+    ],
+    "when": {
+     "direzione": "destra"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "nastro",
+    "property": "bgPos",
+    "equals": [
+     100,
+     50
+    ],
+    "when": {
+     "direzione": "destra"
+    }
+   }
+  ]
+ }
+}

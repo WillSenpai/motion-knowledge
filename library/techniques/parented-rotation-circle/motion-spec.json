@@ -1,0 +1,250 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-190",
+ "slug": "parented-rotation-circle",
+ "name": "Parented Rotation Circle",
+ "category": "ui",
+ "description": "Un cerchio colorato sotto il logo è collegato alla rotazione del logo con parent: i due ruotano insieme (stesso gruppo) e il cerchio sfuma in entrata. Il Mid graph di After Effects è reso con easing power2.inOut.",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "A",
+   "label": "Logo (carattere o sigla)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 180,
+   "label": "Rotazione totale (°)",
+   "min": -720,
+   "max": 720,
+   "step": 5,
+   "unit": "deg"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing della rotazione",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "expo.inOut"
+   ]
+  },
+  "easingFade": {
+   "type": "easing",
+   "default": "power2.out",
+   "label": "Easing della dissolvenza del cerchio"
+  },
+  "diametro": {
+   "type": "number",
+   "default": 520,
+   "label": "Diametro del cerchio (px)",
+   "min": 100,
+   "max": 1000,
+   "step": 1,
+   "unit": "px"
+  },
+  "coloreCerchio": {
+   "type": "color",
+   "default": "#ff5a36",
+   "label": "Colore del cerchio (preso dal logo)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del logo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 300,
+   "label": "Dimensione del logo (px)",
+   "min": 40,
+   "max": 800,
+   "step": 1,
+   "unit": "px"
+  },
+  "offsetX": {
+   "type": "number",
+   "default": 60,
+   "label": "Spostamento del cerchio rispetto al logo (px)",
+   "min": -400,
+   "max": 400,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "gruppo",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "cerchio",
+   "type": "shape",
+   "parent": "gruppo",
+   "style": {
+    "position": "absolute",
+    "top": "50%",
+    "left": "50%",
+    "width": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "height": {
+     "param": "diametro",
+     "unit": "px"
+    },
+    "marginTop": {
+     "template": "calc({diametro|px} / -2)"
+    },
+    "marginLeft": {
+     "template": "calc({diametro|px} / -2 + {offsetX|px})"
+    },
+    "borderRadius": "50%",
+    "background": {
+     "param": "coloreCerchio"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "logo",
+   "type": "text",
+   "parent": "gruppo",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "gruppo",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazione"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "cerchio",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.4,
+     "value": 1,
+     "easing": {
+      "param": "easingFade"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Logo fermo, cerchio invisibile.",
+  "final": "Logo e cerchio ruotati insieme della rotazione scelta, cerchio pieno."
+ },
+ "constraints": [
+  "Il parent di After Effects è reso con un gruppo: la rotazione sta sul gruppo e il cerchio la eredita. Il cerchio è spostato di lato (offsetX) per rendere visibile che ruota attorno al centro del logo e non su se stesso.",
+  "Il tutorial non dà valori: rotazione totale, diametro, colori, offset e durata sono stimati. Il Mid graph è approssimato con power2.inOut."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "gruppo",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "gruppo",
+    "property": "rotate",
+    "equals": 180,
+    "when": {
+     "rotazione": 180
+    }
+   },
+   {
+    "frame": 0,
+    "element": "cerchio",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "cerchio",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

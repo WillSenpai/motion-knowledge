@@ -1,0 +1,40 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «parented-rotation-circle»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "parented-rotation-circle",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "HCYJBOWvTRw",
+   "titolo": "Make Minimalistic UI Animations to gain attention (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=HCYJBOWvTRw&t=699s",
+   "minuti": [
+    "11:39",
+    "12:47"
+   ]
+  }
+ ],
+ "principio": "La rotazione di un cerchio colorato è collegata a quella del logo con parent, così i due girano insieme e il cerchio sfuma.",
+ "passi_ae": [
+  "Ellisse sotto il logo con colore dal logo, opacita a 0 e fade in",
+  "Keyframe di Rotation sul logo, collegare Rotation del livello figlio a quella del logo con R",
+  "Mid graph sulla rotazione"
+ ],
+ "keywords": [
+  "rotazione",
+  "collegata",
+  "con",
+  "parent",
+  "parented",
+  "rotation",
+  "circle"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

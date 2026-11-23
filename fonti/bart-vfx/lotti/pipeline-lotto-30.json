@@ -1,0 +1,129 @@
+[
+ {
+  "slug": "stylized-map-masks",
+  "stato": "non-scritta",
+  "motivo": "Serve una maschera a forma libera (punti aggiunti con G, duplicata e specchiata): le maschere del motore sono solo ellittiche sfumate."
+ },
+ {
+  "slug": "parented-rotation-circle",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "parented-rotation-circle",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/parented-rotation-circle/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "parented-rotation-circle--rotazione-lunga",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/parented-rotation-circle/previews/rotazione-lunga/foglio.jpg"
+   },
+   {
+    "caso": "parented-rotation-circle--senza-offset",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/parented-rotation-circle/previews/senza-offset/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "checkout-card-light-sweep",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "checkout-card-light-sweep",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/checkout-card-light-sweep/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "checkout-card-light-sweep--card-larga-rapida",
+    "ssimMinimo": 0.9997,
+    "foglio": "library/techniques/checkout-card-light-sweep/previews/card-larga-rapida/foglio.jpg"
+   },
+   {
+    "caso": "checkout-card-light-sweep--tema-blu",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/checkout-card-light-sweep/previews/tema-blu/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "stroke-deep-glow-masked",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "stroke-deep-glow-masked",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/stroke-deep-glow-masked/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "stroke-deep-glow-masked--angolo-opposto",
+    "ssimMinimo": 0.9984,
+    "foglio": "library/techniques/stroke-deep-glow-masked/previews/angolo-opposto/foglio.jpg"
+   },
+   {
+    "caso": "stroke-deep-glow-masked--bagliore-forte",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/stroke-deep-glow-masked/previews/bagliore-forte/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "text-base-cut-slit",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "text-base-cut-slit",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/text-base-cut-slit/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "text-base-cut-slit--taglio-lento",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/text-base-cut-slit/previews/taglio-lento/foglio.jpg"
+   },
+   {
+    "caso": "text-base-cut-slit--taglio-profondo",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/text-base-cut-slit/previews/taglio-profondo/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "rotated-3d-text-fade",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "rotated-3d-text-fade",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/rotated-3d-text-fade/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "rotated-3d-text-fade--inclinato-destra",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/rotated-3d-text-fade/previews/inclinato-destra/foglio.jpg"
+   },
+   {
+    "caso": "rotated-3d-text-fade--prospettiva-forte",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/rotated-3d-text-fade/previews/prospettiva-forte/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "rotated-3d-text-fade",
+   "rotated-3d-text-fade--inclinato-destra",
+   "rotated-3d-text-fade--prospettiva-forte"
+  ]
+ }
+]

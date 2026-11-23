@@ -1,0 +1,41 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «rotated-3d-text-fade»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "rotated-3d-text-fade",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "_X2sGlpk7a4",
+   "titolo": "Creating From Scratch by BartVFX (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_X2sGlpk7a4&t=168s",
+   "minuti": [
+    "2:48",
+    "3:52"
+   ]
+  }
+ ],
+ "principio": "Il testo in 3D, ruotato di lato, compare e svanisce con opacità e easing morbido, visibile solo in alcuni istanti.",
+ "passi_ae": [
+  "Duplicare il testo e attivarne la visualizzazione nella seconda finestra",
+  "Testo ruotato in 3D per essere di fronte alla camera",
+  "Keyframe di opacita con F9 (Easy Ease); font medium e dimensione ridotta"
+ ],
+ "keywords": [
+  "testo",
+  "ruotato",
+  "con",
+  "dissolvenza",
+  "rotated",
+  "text",
+  "fade"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): motori coerenti"
+}

@@ -1,0 +1,43 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «time-based-rotation-expression»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "time-based-rotation-expression",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "490urb9DaxU",
+   "titolo": "Steal that Viral 3D Editing Technique (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=490urb9DaxU&t=445s",
+   "minuti": [
+    "7:25",
+    "8:48"
+   ]
+  }
+ ],
+ "principio": "Espressione time * N sulla rotazione (N circa 20 per rotazione lenta e sottile) fa ruotare un livello senza keyframe; il moltiplicatore ne regola l'intensità.",
+ "passi_ae": [
+  "Solo sul livello banconota, R e Alt+clic sullo stopwatch della rotazione",
+  "Espressione time * 20 per una rotazione sottile",
+  "Pre-comp del livello, rinominato $100, con espressione time * 40 per una rotazione più rapida"
+ ],
+ "keywords": [
+  "rotazione",
+  "continua",
+  "con",
+  "espressione",
+  "sul",
+  "tempo",
+  "time",
+  "based",
+  "rotation",
+  "expression"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

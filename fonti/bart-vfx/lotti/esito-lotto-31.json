@@ -1,0 +1,8 @@
+[
+ {"slug": "timer-ring-stroke", "esito": "scritta", "motivo": "", "casi": ["ampio", "giallo"], "stime": ["diametro 520", "larghezza finale 360", "spostamento -300 px", "colori e pulsante"]},
+ {"slug": "stroke-flash-duplicate", "esito": "scritta", "motivo": "", "casi": ["lungo", "rosso"], "stime": ["dimensioni del riquadro", "raggio", "picco a t 0,35"]},
+ {"slug": "page-turn-reveal", "esito": "non-esprimibile", "motivo": "CC Page Turn piega il livello in 3D con cilindro di fold e retro semitrasparente: gli adapter non hanno deformazioni di piega né mesh; maschere solo ellittiche, quindi il giro di pagina non si può rendere onestamente.", "casi": [], "stime": []},
+ {"slug": "glow-circle-flash", "esito": "scritta", "motivo": "", "casi": ["lungo", "ambra"], "stime": ["diametro, scala finale, raggio e intensità del glow", "colori", "shake del logo non modellato (solo colpo di scala 115)"]},
+ {"slug": "blink-one-frame-trim", "esito": "scritta", "motivo": "", "casi": ["colori"], "stime": ["tre luci, posizioni e colori", "durata fissa 12 fotogrammi"]},
+ {"slug": "time-based-rotation-expression", "esito": "scritta", "motivo": "", "casi": ["veloci"], "stime": ["dimensioni e colori", "durata fissa 90 fotogrammi (3 s)"]}
+]

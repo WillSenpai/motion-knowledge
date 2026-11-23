@@ -1,0 +1,40 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «stroke-deep-glow-masked»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "stroke-deep-glow-masked",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "UzSu6cfVEC8",
+   "titolo": "Watch Me Edit 3D Animation From Scratch: BartVFX (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=UzSu6cfVEC8&t=390s",
+   "minuti": [
+    "6:30",
+    "7:11"
+   ]
+  }
+ ],
+ "principio": "Un contorno rettangolare con maschera sfumata e Deep Glow illumina solo una parte del riquadro con bordi morbidi.",
+ "passi_ae": [
+  "Duplicare il livello, strumento rettangolo per la maschera, Mask Feather sfumata",
+  "Fill sostituito con Stroke",
+  "Deep Glow sul livello, Radius 1500 e intensità circa 0.5"
+ ],
+ "keywords": [
+  "contorno",
+  "con",
+  "deep",
+  "glow",
+  "mascherato",
+  "stroke",
+  "masked"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

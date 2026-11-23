@@ -1,0 +1,33 @@
+{
+  "compId": "checkout-card-light-sweep--card-larga-rapida",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.999931
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999667
+    },
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 0.999933
+    },
+    {
+      "frame": 39,
+      "secondi": 1.3,
+      "ssim": 0.999933
+    }
+  ],
+  "creato": "2026-11-23T07:47:37.917Z",
+  "ssimMinimo": 0.999667
+}

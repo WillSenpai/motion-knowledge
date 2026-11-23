@@ -1,0 +1,766 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-184",
+ "slug": "per-letter-color-cycle",
+ "name": "Colore diverso per lettera",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Ogni lettera di una parola minuscola riceve un colore diverso della palette in sequenza (rosso, giallo, blu, verde, rosso) per un effetto ritmico. Le lettere entrano a cascata; con `ciclo` la palette scorre di una lettera alla volta e si richiude sui colori di partenza.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "lettera1": {
+   "type": "string",
+   "default": "r",
+   "label": "Lettera 1"
+  },
+  "lettera2": {
+   "type": "string",
+   "default": "i",
+   "label": "Lettera 2"
+  },
+  "lettera3": {
+   "type": "string",
+   "default": "t",
+   "label": "Lettera 3"
+  },
+  "lettera4": {
+   "type": "string",
+   "default": "m",
+   "label": "Lettera 4"
+  },
+  "lettera5": {
+   "type": "string",
+   "default": "o",
+   "label": "Lettera 5"
+  },
+  "colore1": {
+   "type": "color",
+   "default": "#e63946",
+   "label": "Colore lettera 1 (rosso)"
+  },
+  "colore2": {
+   "type": "color",
+   "default": "#ffd23f",
+   "label": "Colore lettera 2 (giallo)"
+  },
+  "colore3": {
+   "type": "color",
+   "default": "#2f6fed",
+   "label": "Colore lettera 3 (blu)"
+  },
+  "colore4": {
+   "type": "color",
+   "default": "#2ec27e",
+   "label": "Colore lettera 4 (verde)"
+  },
+  "colore5": {
+   "type": "color",
+   "default": "#e63946",
+   "label": "Colore lettera 5 (rosso)"
+  },
+  "ciclo": {
+   "type": "boolean",
+   "default": false,
+   "label": "Fai scorrere la palette sulle lettere (si richiude sul punto di partenza)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power3.out",
+   "suggested": [
+    "power3.out",
+    "expo.out",
+    "power4.out"
+   ],
+   "label": "Easing dell'entrata"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 240,
+   "min": 12,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "riga",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "parent": "riga",
+   "text": {
+    "param": "lettera1"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colore1"
+    }
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "parent": "riga",
+   "text": {
+    "param": "lettera2"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colore2"
+    }
+   }
+  },
+  {
+   "id": "l3",
+   "type": "text",
+   "parent": "riga",
+   "text": {
+    "param": "lettera3"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colore3"
+    }
+   }
+  },
+  {
+   "id": "l4",
+   "type": "text",
+   "parent": "riga",
+   "text": {
+    "param": "lettera4"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colore4"
+    }
+   }
+  },
+  {
+   "id": "l5",
+   "type": "text",
+   "parent": "riga",
+   "text": {
+    "param": "lettera5"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "colore5"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "l1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.6,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l1",
+   "property": "translate",
+   "unit": "%",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      40
+     ]
+    },
+    {
+     "t": 0.6,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l1",
+   "property": "color",
+   "enabledBy": "ciclo",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "colore1"
+     }
+    },
+    {
+     "t": 0.2,
+     "value": {
+      "param": "colore2"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.4,
+     "value": {
+      "param": "colore3"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.6,
+     "value": {
+      "param": "colore4"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.8,
+     "value": {
+      "param": "colore5"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "colore1"
+     },
+     "easing": "power2.inOut"
+    }
+   ]
+  },
+  {
+   "element": "l2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.1,
+     "value": 0
+    },
+    {
+     "t": 0.7,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l2",
+   "property": "translate",
+   "unit": "%",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      40
+     ]
+    },
+    {
+     "t": 0.1,
+     "value": [
+      0,
+      40
+     ]
+    },
+    {
+     "t": 0.7,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l2",
+   "property": "color",
+   "enabledBy": "ciclo",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "colore2"
+     }
+    },
+    {
+     "t": 0.2,
+     "value": {
+      "param": "colore3"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.4,
+     "value": {
+      "param": "colore4"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.6,
+     "value": {
+      "param": "colore5"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.8,
+     "value": {
+      "param": "colore1"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "colore2"
+     },
+     "easing": "power2.inOut"
+    }
+   ]
+  },
+  {
+   "element": "l3",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.2,
+     "value": 0
+    },
+    {
+     "t": 0.8,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l3",
+   "property": "translate",
+   "unit": "%",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      40
+     ]
+    },
+    {
+     "t": 0.2,
+     "value": [
+      0,
+      40
+     ]
+    },
+    {
+     "t": 0.8,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l3",
+   "property": "color",
+   "enabledBy": "ciclo",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "colore3"
+     }
+    },
+    {
+     "t": 0.2,
+     "value": {
+      "param": "colore4"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.4,
+     "value": {
+      "param": "colore5"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.6,
+     "value": {
+      "param": "colore1"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.8,
+     "value": {
+      "param": "colore2"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "colore3"
+     },
+     "easing": "power2.inOut"
+    }
+   ]
+  },
+  {
+   "element": "l4",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.3,
+     "value": 0
+    },
+    {
+     "t": 0.9,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l4",
+   "property": "translate",
+   "unit": "%",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      40
+     ]
+    },
+    {
+     "t": 0.3,
+     "value": [
+      0,
+      40
+     ]
+    },
+    {
+     "t": 0.9,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l4",
+   "property": "color",
+   "enabledBy": "ciclo",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "colore4"
+     }
+    },
+    {
+     "t": 0.2,
+     "value": {
+      "param": "colore5"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.4,
+     "value": {
+      "param": "colore1"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.6,
+     "value": {
+      "param": "colore2"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.8,
+     "value": {
+      "param": "colore3"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "colore4"
+     },
+     "easing": "power2.inOut"
+    }
+   ]
+  },
+  {
+   "element": "l5",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.4,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l5",
+   "property": "translate",
+   "unit": "%",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      40
+     ]
+    },
+    {
+     "t": 0.4,
+     "value": [
+      0,
+      40
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l5",
+   "property": "color",
+   "enabledBy": "ciclo",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "colore5"
+     }
+    },
+    {
+     "t": 0.2,
+     "value": {
+      "param": "colore1"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.4,
+     "value": {
+      "param": "colore2"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.6,
+     "value": {
+      "param": "colore3"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 0.8,
+     "value": {
+      "param": "colore4"
+     },
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "colore5"
+     },
+     "easing": "power2.inOut"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Lettere invisibili, leggermente abbassate.",
+  "final": "Parola intera, ogni lettera del suo colore (con `ciclo` i colori sono tornati a quelli di partenza)."
+ },
+ "constraints": [
+  "Una lettera e un colore per parametro (5 lettere, colore1…colore5): il motore non assegna colori per indice di carattere.",
+  "La sequenza dei colori è nel lotto (rosso, giallo, blu, verde, rosso); le tonalità esatte, la parola («ritmo»), la cascata di entrata e il ciclo della palette sono stime o aggiunte.",
+  "Il ciclo (`ciclo` = true) è un'aggiunta: a ogni segmento di 6 la lettera prende il colore della vicina; la palette fa un giro completo e finisce sul colore di partenza."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "l1",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "l5",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "l5",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "l2",
+    "property": "color",
+    "equals": "rgba(255, 210, 63, 1)",
+    "when": {
+     "ciclo": true,
+     "colore2": "#ffd23f"
+    }
+   }
+  ]
+ }
+}

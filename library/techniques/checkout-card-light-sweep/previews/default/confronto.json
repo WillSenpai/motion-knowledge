@@ -1,0 +1,33 @@
+{
+  "compId": "checkout-card-light-sweep",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999933
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999648
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.999933
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.999933
+    }
+  ],
+  "creato": "2026-11-23T07:47:04.124Z",
+  "ssimMinimo": 0.999648
+}

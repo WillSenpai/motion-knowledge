@@ -1,0 +1,54 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-201",
+ "slug": "zoom-out-hook-accent",
+ "name": "Zoom out sul testo come accento di apertura",
+ "category": "hook",
+ "version": "1.0.0",
+ "description": "Il gruppo di testi parte ingrandito e si riduce fino alla scala di riposo (zoom out) mentre le parole entrano una dopo l'altra: rinforza l'apertura del video. La scala di partenza è un parametro, da ridurre se il testo risulta troppo grande.",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "text": {"type": "string", "default": "WAIT FOR IT", "label": "Testo (una sola riga)"},
+  "durationInFrames": {"type": "integer", "default": 30, "min": 6, "max": 600, "label": "Durata (fotogrammi)"},
+  "scalaIniziale": {"type": "number", "default": 1.6, "min": 1, "max": 4, "step": 0.05, "label": "Scala di partenza (ridurre se troppo grande)"},
+  "staggerFrames": {"type": "integer", "default": 3, "min": 0, "max": 20, "label": "Sfasamento tra le parole (fotogrammi)"},
+  "easing": {"type": "easing", "default": "expo.out", "suggested": ["expo.out", "power4.out", "power2.inOut"], "label": "Easing dello zoom"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 110, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+  "color": {"type": "color", "default": "#f4efe6", "label": "Colore del testo"},
+  "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "gruppo", "type": "group", "parent": "frame"},
+  {"id": "parole", "type": "text-split", "parent": "gruppo", "split": "words", "text": {"param": "text"},
+   "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}}
+ ],
+ "tracks": [
+  {"element": "gruppo", "property": "scale", "keyframes": [
+   {"t": 0, "value": {"param": "scalaIniziale"}},
+   {"t": 1, "value": 1, "easing": {"param": "easing"}}
+  ]},
+  {"element": "parole", "property": "opacity", "stagger": {"param": "staggerFrames"}, "keyframes": [
+   {"t": 0, "value": 0},
+   {"t": 0.5, "value": 1, "easing": "power2.out"}
+  ]}
+ ],
+ "states": {
+  "initial": "Gruppo ingrandito, parole invisibili.",
+  "final": "Gruppo a scala 1, tutto il testo leggibile."
+ },
+ "constraints": [
+  "Il tutorial non dà valori numerici (valori vuoti): scala di partenza 1,6, durata e sfasamento sono stime creative, non valori di Bart.",
+  "Una sola riga: il testo a capo dentro un text-split non va a capo."
+ ],
+ "requires": ["easing-curves"],
+ "validation": {"checks": [
+  {"frame": 0, "element": "gruppo", "property": "scale", "equals": 1.6, "when": {"scalaIniziale": 1.6}},
+  {"frame": "end", "element": "gruppo", "property": "scale", "equals": 1},
+  {"frame": 0, "element": "parole", "child": 0, "property": "opacity", "equals": 0},
+  {"frame": "end", "element": "parole", "child": "last", "property": "opacity", "equals": 1}
+ ]}
+}

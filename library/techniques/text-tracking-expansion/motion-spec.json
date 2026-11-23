@@ -1,0 +1,567 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-183",
+ "slug": "text-tracking-expansion",
+ "name": "Espansione del tracking",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Il tracking di una parola centrata si apre in entrambe le direzioni: le lettere si allontanano dal centro con curva a picco (partenza veloce, arresto lungo), come il Tracking Amount di After Effects keyframato su un paragrafo allineato al centro. Una lettera per parametro; ogni lettera trasla di (posizione - centro) × espansione px, quindi gli spazi crescono tutti della stessa quantità e il blocco resta centrato.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "lettera1": {
+   "type": "string",
+   "default": "T",
+   "label": "Lettera 1"
+  },
+  "lettera2": {
+   "type": "string",
+   "default": "R",
+   "label": "Lettera 2"
+  },
+  "lettera3": {
+   "type": "string",
+   "default": "A",
+   "label": "Lettera 3"
+  },
+  "lettera4": {
+   "type": "string",
+   "default": "C",
+   "label": "Lettera 4"
+  },
+  "lettera5": {
+   "type": "string",
+   "default": "K",
+   "label": "Lettera 5"
+  },
+  "lettera6": {
+   "type": "string",
+   "default": "I",
+   "label": "Lettera 6"
+  },
+  "lettera7": {
+   "type": "string",
+   "default": "N",
+   "label": "Lettera 7"
+  },
+  "lettera8": {
+   "type": "string",
+   "default": "G",
+   "label": "Lettera 8"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing a picco (partenza veloce, arresto lungo)"
+  },
+  "espansione": {
+   "type": "number",
+   "default": 30,
+   "min": 0,
+   "max": 150,
+   "step": 1,
+   "unit": "px",
+   "label": "Spazio aggiunto tra due lettere vicine (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 110,
+   "min": 12,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "riga",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "parent": "riga",
+   "text": {
+    "param": "lettera1"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "parent": "riga",
+   "text": {
+    "param": "lettera2"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "l3",
+   "type": "text",
+   "parent": "riga",
+   "text": {
+    "param": "lettera3"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "l4",
+   "type": "text",
+   "parent": "riga",
+   "text": {
+    "param": "lettera4"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "l5",
+   "type": "text",
+   "parent": "riga",
+   "text": {
+    "param": "lettera5"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "l6",
+   "type": "text",
+   "parent": "riga",
+   "text": {
+    "param": "lettera6"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "l7",
+   "type": "text",
+   "parent": "riga",
+   "text": {
+    "param": "lettera7"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "l8",
+   "type": "text",
+   "parent": "riga",
+   "text": {
+    "param": "lettera8"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "l1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "espansione",
+       "scale": -3.5
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "espansione",
+       "scale": -2.5
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l3",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "espansione",
+       "scale": -1.5
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l4",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "espansione",
+       "scale": -0.5
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l5",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "espansione",
+       "scale": 0.5
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l6",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "espansione",
+       "scale": 1.5
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l7",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "espansione",
+       "scale": 2.5
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "l8",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "espansione",
+       "scale": 3.5
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Parola con spaziatura naturale, centrata.",
+  "final": "Ogni coppia di lettere vicine è distanziata di `espansione` px in più; il blocco resta centrato."
+ },
+ "constraints": [
+  "Il motore non anima letterSpacing: l'espansione è una traslazione per lettera (px) con moltiplicatore simmetrico (posizione - 3,5) × espansione. Il risultato equivale al tracking di un paragrafo centrato.",
+  "Parola fissa di 8 lettere (un parametro per lettera: lettera1…lettera8). Una lettera vuota lascia il suo spazio.",
+  "Valori non citati nel lotto, quindi stimati: durata 36 fotogrammi, espansione 30 px, easing expo.out (resa del «picco a sinistra» di Easy Ease), corpo 110 px.",
+  "L'estensione finale è circa larghezza del testo + 7 × espansione: con font grandi tenerla entro 1080 px."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "l1",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "l1",
+    "property": "translate",
+    "equals": [
+     -105,
+     0
+    ],
+    "when": {
+     "espansione": 30
+    }
+   },
+   {
+    "frame": "end",
+    "element": "l8",
+    "property": "translate",
+    "equals": [
+     105,
+     0
+    ],
+    "when": {
+     "espansione": 30
+    }
+   },
+   {
+    "frame": "end",
+    "element": "l4",
+    "property": "translate",
+    "equals": [
+     -15,
+     0
+    ],
+    "when": {
+     "espansione": 30
+    }
+   }
+  ]
+ }
+}

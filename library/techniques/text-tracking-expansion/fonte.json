@@ -1,0 +1,38 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «text-tracking-expansion»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "text-tracking-expansion",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "PIVW7eS1kZ8",
+   "titolo": "I Will Recreate the First Reel That Pops Up on my Instagram Feed (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PIVW7eS1kZ8&t=537s",
+   "minuti": [
+    "8:57",
+    "9:37"
+   ]
+  }
+ ],
+ "principio": "Il Tracking Amount viene keyframato con easing a picco su testo centrato, così le lettere si allontanano verso destra e sinistra.",
+ "passi_ae": [
+  "Paragrafo allineato al centro, così il tracking si espande in entrambe le direzioni",
+  "Keyframe su Tracking Amount, spostare avanti e aumentare",
+  "Easy Ease, grafico con picco sharp a sinistra"
+ ],
+ "keywords": [
+  "espansione",
+  "del",
+  "tracking",
+  "text",
+  "expansion"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

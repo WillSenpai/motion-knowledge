@@ -1,0 +1,1 @@
+[{"slug":"zoom-out-hook-accent","esito":"scritta","motivo":"Zoom out = scala del gruppo da scalaIniziale a 1, con parole in ingresso sfalsate.","casi":["forte","lieve"],"stime":["scalaIniziale 1,6","durata 30 fotogrammi","stagger 3","fontSize 110 (la fonte non dà valori)"]}]

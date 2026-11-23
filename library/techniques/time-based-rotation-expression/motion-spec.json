@@ -1,0 +1,241 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-200",
+ "slug": "time-based-rotation-expression",
+ "name": "Rotazione continua con espressione sul tempo",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Espressione time * N sulla rotazione (N circa 20 per rotazione lenta e sottile): il livello ruota di N gradi al secondo senza keyframe; il moltiplicatore regola l'intensità. Qui due banconote: una a N=20 e la pila pre-comp ($100) a N=40, più rapida. La rotazione è la retta gradi = N × secondi.",
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 90,
+   "min": 90,
+   "max": 90,
+   "label": "Durata (fotogrammi: fissa, 3 s)"
+  },
+  "moltiplicatore": {
+   "type": "number",
+   "default": 20,
+   "label": "Banconota: time*N (gradi al secondo)",
+   "min": -200,
+   "max": 200,
+   "step": 1
+  },
+  "moltiplicatorePila": {
+   "type": "number",
+   "default": 40,
+   "label": "Pila ($100): time*N (gradi al secondo)",
+   "min": -200,
+   "max": 200,
+   "step": 1
+  },
+  "text": {
+   "type": "string",
+   "default": "$100",
+   "label": "Testo sulla pila"
+  },
+  "coloreBanconota": {
+   "type": "color",
+   "default": "#4f9d69",
+   "label": "Colore della banconota"
+  },
+  "colorePila": {
+   "type": "color",
+   "default": "#2f6f4c",
+   "label": "Colore della pila"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 110,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "banconota",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "right": "0px",
+    "top": "420px",
+    "margin": "0 auto",
+    "width": "700px",
+    "height": "330px",
+    "borderRadius": "18px",
+    "background": {
+     "param": "coloreBanconota"
+    }
+   }
+  },
+  {
+   "id": "pila",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "right": "0px",
+    "top": "1150px",
+    "margin": "0 auto",
+    "width": "700px",
+    "height": "330px"
+   }
+  },
+  {
+   "id": "pilaFondo",
+   "type": "shape",
+   "parent": "pila",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "borderRadius": "18px",
+    "background": {
+     "param": "colorePila"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "pilaTesto",
+   "type": "text",
+   "parent": "pila",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "banconota",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "moltiplicatore",
+      "scale": 3
+     },
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "element": "pila",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "moltiplicatorePila",
+      "scale": 3
+     },
+     "easing": "linear"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Banconota e pila dritte (rotazione 0).",
+  "final": "Banconota ruotata di N×3 gradi (60 con N=20); pila di N×3 gradi (120 con N=40)."
+ },
+ "constraints": [
+  "Valori da Bart: moltiplicatore 20 per la banconota (rotazione lenta e sottile), 40 per la pila rinominata $100 (più rapida).",
+  "La durata è fissa a 90 fotogrammi (3 s): la rotazione finale è N × 3 gradi (al fotogramma 89, N × 2,967 se si leggono i secondi esatti). Per un'altra durata, adattare il fattore.",
+  "Tracce lineari: l'espressione time*N è una retta, non ha easing. Dimensioni, colori e posizioni sono stimati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "banconota",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "banconota",
+    "property": "rotate",
+    "equals": 60,
+    "when": {
+     "moltiplicatore": 20
+    }
+   },
+   {
+    "frame": "end",
+    "element": "pila",
+    "property": "rotate",
+    "equals": 120,
+    "when": {
+     "moltiplicatorePila": 40
+    }
+   }
+  ]
+ },
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

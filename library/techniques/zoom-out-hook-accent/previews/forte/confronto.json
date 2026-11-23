@@ -1,0 +1,33 @@
+{
+  "compId": "zoom-out-hook-accent--forte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999997
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999996
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.999999
+    }
+  ],
+  "creato": "2026-11-23T07:54:02.137Z",
+  "ssimMinimo": 0.999996
+}

@@ -1,0 +1,42 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «linear-wipe-tape-reveal»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "linear-wipe-tape-reveal",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "Od7ERuG9mX4",
+   "titolo": "BartVFX 3D Viral Reel Recreated (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Od7ERuG9mX4&t=60s",
+   "minuti": [
+    "1:00",
+    "2:10"
+   ]
+  }
+ ],
+ "principio": "Un tratto arancione si rivela da un lato con Linear Wipe (completamento da 100% a 0%) e bordo sfumato con Feather.",
+ "passi_ae": [
+  "Strumento penna sulla bocca del soggetto; nessuna selezione attiva per creare una nuova forma",
+  "Stroke none; Fill solid arancione",
+  "Effetto Linear Wipe; Degrees -90",
+  "Transition Completion: keyframe a 100% all'inizio, poi a 0%; spostare e allungare",
+  "Feather aumentato per sfumare il bordo"
+ ],
+ "keywords": [
+  "nastro",
+  "rivelato",
+  "con",
+  "linear",
+  "wipe",
+  "tape",
+  "reveal"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

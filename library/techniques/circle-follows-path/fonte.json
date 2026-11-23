@@ -1,0 +1,38 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «circle-follows-path»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "circle-follows-path",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "mMkDoQKY8VE",
+   "titolo": "How to Edit that Cinematic Chart  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=mMkDoQKY8VE&t=204s",
+   "minuti": [
+    "3:24",
+    "3:48"
+   ]
+  }
+ ],
+ "principio": "Il path della linea viene copiato sulla posizione del cerchio: il punto percorre la linea mentre questa si disegna, con curva a picco a sinistra.",
+ "passi_ae": [
+  "Copiare il path della forma (Ctrl+C), attivare il cerchio, premere P e incollare sulla posizione (Ctrl+V)",
+  "Allineare il keyframe, poi applicare Intro Graph (picco a sinistra)"
+ ],
+ "keywords": [
+  "cerchio",
+  "lungo",
+  "tracciato",
+  "circle",
+  "follows",
+  "path"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

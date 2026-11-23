@@ -1,0 +1,41 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «zoom-out-hook-accent»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "zoom-out-hook-accent",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "tHhk8QhImQA",
+   "titolo": "3 Editing Tricks to Hook Viewers (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=tHhk8QhImQA&t=372s",
+   "minuti": [
+    "6:12",
+    "6:33"
+   ]
+  }
+ ],
+ "principio": "Uno zoom out sul gruppo di testi rinforza l'apertura del video; ridurre la scala se risulta troppo grande.",
+ "passi_ae": [
+  "Aggiungere l'effetto zoom out al gruppo di testi",
+  "Scala ridotta perché risultava troppo grande"
+ ],
+ "keywords": [
+  "zoom",
+  "out",
+  "sul",
+  "testo",
+  "come",
+  "accento",
+  "apertura",
+  "hook",
+  "accent"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

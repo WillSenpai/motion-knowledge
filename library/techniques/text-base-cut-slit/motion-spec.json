@@ -1,0 +1,235 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-193",
+ "slug": "text-base-cut-slit",
+ "name": "Text Base Cut Slit",
+ "category": "testo",
+ "description": "Una fessura orizzontale taglia la base delle lettere del testo principale e lo separa dalla seconda riga: un rettangolo sottratto alla parte bassa (clip inset animato dal basso).",
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SLIT",
+   "label": "Testo principale"
+  },
+  "secondaLinea": {
+   "type": "string",
+   "default": "SECOND LINE",
+   "label": "Seconda riga"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "taglio": {
+   "type": "number",
+   "default": 20,
+   "label": "Parte bassa tagliata (% dell'altezza del testo)",
+   "min": 0,
+   "max": 60,
+   "step": 1
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing del taglio",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power4.out"
+   ]
+  },
+  "fessura": {
+   "type": "number",
+   "default": 10,
+   "label": "Distanza tra le righe (px)",
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 300,
+   "label": "Dimensione del testo principale (px)",
+   "min": 40,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "fontSizeSecondaria": {
+   "type": "number",
+   "default": 70,
+   "label": "Dimensione della seconda riga (px)",
+   "min": 12,
+   "max": 300,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "colonna",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "flexDirection": "column",
+    "gap": {
+     "param": "fessura",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "principale",
+   "type": "text",
+   "parent": "colonna",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "lineHeight": 1
+   }
+  },
+  {
+   "id": "seconda",
+   "type": "text",
+   "parent": "colonna",
+   "text": {
+    "param": "secondaLinea"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSizeSecondaria",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "lineHeight": 1
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "principale",
+   "property": "clip",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "taglio"
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo principale intero.",
+  "final": "Base delle lettere tagliata: una fessura separa le due righe."
+ },
+ "constraints": [
+  "Il valore del tutorial («60», detto dopo «went overboard») non è chiaro dal parlato: il default 20 % è stimato e non coincide. Font, dimensioni e seconda riga sono stimati.",
+  "Il taglio è un inset rettangolare dal basso sul box del testo (line-height 1), non una sottrazione sulla forma delle lettere.",
+  "L'animazione del taglio è un'aggiunta: nel tutorial il taglio è statico."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "principale",
+    "property": "clip",
+    "equals": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "principale",
+    "property": "clip",
+    "equals": [
+     0,
+     0,
+     20,
+     0
+    ],
+    "when": {
+     "taglio": 20
+    }
+   }
+  ]
+ },
+ "version": "1.0.0",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ }
+}

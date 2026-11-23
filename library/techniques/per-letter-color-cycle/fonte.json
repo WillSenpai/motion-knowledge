@@ -1,0 +1,39 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «per-letter-color-cycle»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "per-letter-color-cycle",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "ERzbAhSttC4",
+   "titolo": "This animation opens Iman Gadzhi�s most popular video (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ERzbAhSttC4&t=300s",
+   "minuti": [
+    "5:00",
+    "5:22"
+   ]
+  }
+ ],
+ "principio": "Ogni lettera di una parola riceve un colore diverso della palette, in sequenza, per un effetto ritmico.",
+ "passi_ae": [
+  "Scrivi il testo in minuscolo",
+  "Colora le lettere in sequenza"
+ ],
+ "keywords": [
+  "colore",
+  "diverso",
+  "per",
+  "lettera",
+  "letter",
+  "color",
+  "cycle"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}
