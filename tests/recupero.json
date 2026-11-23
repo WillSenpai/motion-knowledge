@@ -93,5 +93,17 @@
   {
     "domanda": "maschera a forma libera disegnata con la penna che rivela un livello",
     "atteso": "freeform-mask-reveal"
+  },
+  {
+    "domanda": "quanti fotogrammi di anticipazione prima di un movimento",
+    "atteso": "anticipazione-prima-del-movimento"
+  },
+  {
+    "domanda": "quanta influenza dare all'easing dei keyframe",
+    "atteso": "influenza-easing-valori-di-riferimento"
+  },
+  {
+    "domanda": "come rendere fluida la camera senza che si fermi di colpo",
+    "atteso": "movimento-camera-fluido-senza-arresto"
   }
 ]

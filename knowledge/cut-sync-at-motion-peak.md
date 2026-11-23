@@ -33,3 +33,10 @@ Far cadere il taglio o il cambio nel punto di movimento più rapido (picco della
 ## Collegamenti
 - [[bart-vfx]]
 - [[easing-curves]]
+
+
+## Teoria e fonti (23/11/2026)
+- Il match cut è un taglio nel punto di massima velocità di un movimento condiviso tra due inquadrature (Figma Blog).
+- Vane Motion lo applica sulla camera: si taglia dove la curva di velocità ha il picco e, se il keyframe non coincide con il punto più veloce, lo sposta di un frame (OV5U-0SGrcE, 46:22–46:43; WPyYEuz_iOs, 54:51).
+- Il picco si legge nello speed graph ([[graph-editor-value-graph-o-speed-graph]]) e coincide con lo smear/stretch massimo ([[smear-stretch-alla-velocita-massima]]).
+- Fonti: Figma Blog https://www.figma.com/blog/principles-in-motion/ ; [5 Animations You Need to Learn (Vane Motion)](https://www.youtube.com/watch?v=OV5U-0SGrcE&t=2782s) (46:22).

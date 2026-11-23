@@ -53,3 +53,11 @@ Valori citati: durata_movimento_secondi = 2 · spostamento_keyframe_frame = 1 ·
 ## Collegamenti
 - [[bart-vfx]]
 - [[easing-curves]]
+
+
+## Teoria e fonti (23/11/2026)
+- Easy Ease è solo il punto di partenza: il vero controllo è nel graph editor, dove si aumenta l'influenza delle maniglie con Shift per mantenerle orizzontali (Jake Bartlett, 4:47–5:33 e 9:18). Con gli stessi keyframe nello stesso tempo cambia solo lo spacing ([[timing-e-spacing-distanza-tra-frame]]).
+- Speed graph: coerente su ogni proprietà, abbinato al motion path; value graph per rimbalzi e overshoot. Dettagli in [[graph-editor-value-graph-o-speed-graph]].
+- Valori di influenza usati da un autore (75%, 90%, 100%, 45%) in [[influenza-easing-valori-di-riferimento]].
+- Un picco di velocità spostato verso sinistra e il picco come punto di taglio sono confermati da Vane Motion (OV5U-0SGrcE, 46:22; WPyYEuz_iOs, 54:51).
+- Fonti: [The LAST graph editor tutorial (Jake Bartlett)](https://www.youtube.com/watch?v=7pOCtlrrE3Y&t=287s) (4:47); [Beautiful easing curves (Jake Bartlett)](https://www.youtube.com/watch?v=6zrEKEuJGKs&t=126s) (2:06–2:57).

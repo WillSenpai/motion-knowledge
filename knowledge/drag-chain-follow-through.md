@@ -37,3 +37,10 @@ Valori citati: ritardo_secondi = 0.1
 ## Collegamenti
 - [[bart-vfx]]
 - [[easing-curves]]
+
+
+## Teoria e fonti (23/11/2026)
+- Follow-through (Figma Blog): l'energia di un movimento principale continua in un movimento secondario dopo che il principale si arresta; settle e overshoot sono i casi più comuni ([[overshoot-e-assestamento]]).
+- Come strato di rinforzo senza distrazione: [[animazione-secondaria-a-strati]].
+- Un movimento che anticipa l'altro e lo «trascina» è una forma di sfasamento: vedi [[sequenza-e-gerarchia-nel-tempo]].
+- Fonti: Figma Blog https://www.figma.com/blog/principles-in-motion/ ; Morningstar https://design.morningstar.com/foundations/motion

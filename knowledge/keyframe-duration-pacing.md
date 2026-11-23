@@ -37,3 +37,11 @@ Valori citati: durata_comp_secondi = 10
 ## Collegamenti
 - [[bart-vfx]]
 - [[easing-curves]]
+
+
+## Teoria e fonti (23/11/2026)
+- Hold: una pausa dà al pubblico il tempo di capire (Figma Blog); ma Morningstar avverte contro le pause lunghe, quindi la pausa va dosata sul contenuto.
+- Il timing è una gerarchia nel tempo: bloccare per primi i momenti chiave (Tuts+, sintesi), poi rifinire gli intermedi ([[sequenza-e-gerarchia-nel-tempo]]).
+- Durata e spacing sono cose diverse: allungare i keyframe rallenta, il carattere dipende dallo spacing ([[timing-e-spacing-distanza-tra-frame]]).
+- Valori citati dalle fonti: nella demo di Escape Studios il movimento principale passa da 10 a circa 7 frame per renderlo più rapido (39:52–40:33); Jake Bartlett abbassa una transizione UI da 0,5 s a 0,4 s ([[transizioni-di-stato-ui-idle-hover]]).
+- Fonti: Figma Blog https://www.figma.com/blog/principles-in-motion/ ; Morningstar https://design.morningstar.com/foundations/motion ; [Making the most of the 12 basic principles (Escape Studios)](https://www.youtube.com/watch?v=zfaZtLyyxAI&t=2392s) (39:52).

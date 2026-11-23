@@ -36,3 +36,13 @@ Non usare la stessa curva per tutto: lo stesso `power2.out` a 0,5 s su ogni elem
 ## Usata da
 - [[masked-text-reveal]]
 - [[character-stagger]]
+
+
+## Teoria e fonti (23/11/2026)
+Cosa aggiungono le nuove fonti (tutte di teoria, nessun valore da copiare come norma):
+- Ease in/out dà peso e timing (Figma); la curva ripida è veloce, la piatta lenta (Tuts+); easing morbido, mai lineare né esagerato (Morningstar, che per i toni tattici suggerisce ease più brevi e ripide).
+- Entrate e uscite: per elementi che compaiono, poco ease in partenza e ease forte in arrivo (Jake Bartlett, 20:18); movimento che parte molto veloce e rallenta gradualmente per lo zoom di introduzione (Vane Motion, 8:53).
+- Partire e arrivare con velocità zero salvo quando l'oggetto non deve fermarsi (Jake Bartlett, strumenti di velocità, 3:02).
+- Quanta influenza: valori usati da un autore nella nota [[influenza-easing-valori-di-riferimento]].
+- Principi collegati: [[slow-in-slow-out-peso-e-accelerazione]], [[timing-e-spacing-distanza-tra-frame]], [[tipi-di-keyframe-lineare-ease-hold]], [[graph-editor-value-graph-o-speed-graph]], [[overshoot-e-assestamento]], [[coerenza-easing-tra-elementi-sincronizzati]].
+- Fonti: [The LAST graph editor tutorial (Jake Bartlett)](https://www.youtube.com/watch?v=7pOCtlrrE3Y&t=1220s) (20:20); [Making the most of the 12 basic principles (Escape Studios)](https://www.youtube.com/watch?v=zfaZtLyyxAI&t=1864s) (31:04); Figma Blog https://www.figma.com/blog/principles-in-motion/ ; Morningstar https://design.morningstar.com/foundations/motion

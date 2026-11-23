@@ -53,3 +53,9 @@ Valori citati: sfalsamento_frame_primo = 1 · sfalsamento_frame_secondo = 2 · s
 ## Collegamenti
 - [[bart-vfx]]
 - [[easing-curves]]
+
+
+## Teoria e fonti (23/11/2026)
+- Anche l'intervallo tra gli elementi può avere la sua curva di easing: con un'estensione di distribuzione (Plug and Play, citata da Jake Bartlett) lo sfasamento tra 10 livelli è spalmato su 20 frame tra il primo e l'ultimo con una curva a S; con una linea retta gli sfasamenti sono uguali (video sugli strumenti, 11:15–12:39). Vale anche per lo sfasamento tra keyframe senza spostare i livelli.
+- Sequencing come ordine di partenza (Figma Help) e timing come gerarchia nel tempo (Tuts+): vedi [[sequenza-e-gerarchia-nel-tempo]].
+- Fonte: [Top Easing Tools for After Effects in 2023 (Jake Bartlett)](https://www.youtube.com/watch?v=IIBqi3K32c4&t=675s) (11:15–12:39).

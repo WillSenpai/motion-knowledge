@@ -13,7 +13,7 @@ import {spawn, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
 const VAULT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const [canale, cartella] = process.argv.slice(2).filter((a) => !a.startsWith('--') && !/^\d+$/.test(a));
+const [canale, cartella] = process.argv.slice(2).filter((a, i, v) => !a.startsWith('--') && !/^\d+$/.test(a) && !(v[i - 1] === '--solo'));
 if (!canale || !cartella) { console.error('uso: indicizza-canale.mjs <url-canale> <cartella-fonte> [--paralleli N] [--ocr]'); process.exit(2); }
 const iP = process.argv.indexOf('--paralleli');
 const PARALLELI = iP > 0 ? Number(process.argv[iP + 1]) : 3;
@@ -45,7 +45,9 @@ const stato = fs.existsSync(F_STATO) ? JSON.parse(fs.readFileSync(F_STATO, 'utf8
 const salva = () => { fs.writeFileSync(F_STATO + '.tmp', JSON.stringify(stato, null, 2)); fs.renameSync(F_STATO + '.tmp', F_STATO); };
 
 // 2. coda: dal più breve al più lungo, così i primi risultati arrivano presto
-const coda = voci.filter((v) => !(stato[v.id]?.esito === 'ok' && stato[v.id]?.eyes_id)) // senza eyes_id: riprova.sort((a, b) => (a.durata || 0) - (b.durata || 0));
+const iSolo = process.argv.indexOf('--solo'); // --solo id1,id2: indicizza solo questi video del canale
+const SOLO = iSolo > 0 ? new Set(process.argv[iSolo + 1].split(',')) : null;
+const coda = voci.filter((v) => !SOLO || SOLO.has(v.id)).filter((v) => !(stato[v.id]?.esito === 'ok' && stato[v.id]?.eyes_id)) // senza eyes_id: riprova.sort((a, b) => (a.durata || 0) - (b.durata || 0));
 log(`da indicizzare: ${coda.length}/${voci.length}, ${PARALLELI} in parallelo, OCR ${OCR ? 'sì' : 'no'}`);
 
 function indicizza(v) {

@@ -1,0 +1,2428 @@
+{
+  "canale": "https://www.youtube.com/@JakeInMotion/videos",
+  "letto": "2026-11-23T12:49:27.968Z",
+  "voci": [
+    {
+      "n": 1,
+      "id": "2M_ake-zgWs",
+      "durata": 1114,
+      "titolo": "You Can Now Design in After Effects",
+      "url": "https://www.youtube.com/watch?v=2M_ake-zgWs"
+    },
+    {
+      "n": 2,
+      "id": "p7Igl9dwOWE",
+      "durata": 371,
+      "titolo": "600+ FREE Presets for After Effects!",
+      "url": "https://www.youtube.com/watch?v=p7Igl9dwOWE"
+    },
+    {
+      "n": 3,
+      "id": "QLZNiwaKqWg",
+      "durata": 962,
+      "titolo": "Higgsfield AI Motion Designer: I Tested the Claims",
+      "url": "https://www.youtube.com/watch?v=QLZNiwaKqWg"
+    },
+    {
+      "n": 4,
+      "id": "Tjm3NxPYPqk",
+      "durata": 719,
+      "titolo": "Animating Variable Fonts in After Effects",
+      "url": "https://www.youtube.com/watch?v=Tjm3NxPYPqk"
+    },
+    {
+      "n": 5,
+      "id": "gg8K7JhEVUI",
+      "durata": 839,
+      "titolo": "Code Runner 2 - Free After Effects Plugin",
+      "url": "https://www.youtube.com/watch?v=gg8K7JhEVUI"
+    },
+    {
+      "n": 6,
+      "id": "TQkMPfM3fOo",
+      "durata": 751,
+      "titolo": "Motion State 1.1.0 Update",
+      "url": "https://www.youtube.com/watch?v=TQkMPfM3fOo"
+    },
+    {
+      "n": 7,
+      "id": "OHN354DMzz0",
+      "durata": 947,
+      "titolo": "You Can Now Animate in Premiere",
+      "url": "https://www.youtube.com/watch?v=OHN354DMzz0"
+    },
+    {
+      "n": 8,
+      "id": "DK04C1mro-U",
+      "durata": 548,
+      "titolo": "New features you'll actually use in After Effects 26.3",
+      "url": "https://www.youtube.com/watch?v=DK04C1mro-U"
+    },
+    {
+      "n": 9,
+      "id": "gDdZEJ-n9Ak",
+      "durata": 508,
+      "titolo": "My Simple Vibe Coding Setup for Motion Designers",
+      "url": "https://www.youtube.com/watch?v=gDdZEJ-n9Ak"
+    },
+    {
+      "n": 10,
+      "id": "gcYSgcQQzFo",
+      "durata": 762,
+      "titolo": "Motion Designers Need to Learn Vibe Coding",
+      "url": "https://www.youtube.com/watch?v=gcYSgcQQzFo"
+    },
+    {
+      "n": 11,
+      "id": "iVWj87MTmk8",
+      "durata": 1697,
+      "titolo": "Edit Videos in After Effects with Railcut",
+      "url": "https://www.youtube.com/watch?v=iVWj87MTmk8"
+    },
+    {
+      "n": 12,
+      "id": "0Br9_fKoK1s",
+      "durata": 672,
+      "titolo": "Animation Principles Work Everywhere (Even Your Website)",
+      "url": "https://www.youtube.com/watch?v=0Br9_fKoK1s"
+    },
+    {
+      "n": 13,
+      "id": "uDYIXqcxbEg",
+      "durata": 300,
+      "titolo": "You Can Now Edit in After Effects",
+      "url": "https://www.youtube.com/watch?v=uDYIXqcxbEg"
+    },
+    {
+      "n": 14,
+      "id": "VxZLapGvMOk",
+      "durata": 868,
+      "titolo": "The Future of After Effects: March 2026 Beta Features",
+      "url": "https://www.youtube.com/watch?v=VxZLapGvMOk"
+    },
+    {
+      "n": 15,
+      "id": "Kw3jM8DtWBo",
+      "durata": 1368,
+      "titolo": "Will This AI Kill Motion Design? (Higgsfield Test)",
+      "url": "https://www.youtube.com/watch?v=Kw3jM8DtWBo"
+    },
+    {
+      "n": 16,
+      "id": "1IHZ6LpSHik",
+      "durata": 3795,
+      "titolo": "TRON Ares' Secret Workflow: Figma to After Effects with Jayse Hansen & Darby Faccinto",
+      "url": "https://www.youtube.com/watch?v=1IHZ6LpSHik"
+    },
+    {
+      "n": 17,
+      "id": "D8_v4BfDkss",
+      "durata": 616,
+      "titolo": "Better Drop Shadows in After Effects | Free Script",
+      "url": "https://www.youtube.com/watch?v=D8_v4BfDkss"
+    },
+    {
+      "n": 18,
+      "id": "6wQjuplvypI",
+      "durata": 1714,
+      "titolo": "After Effects 26 Changes EVERYTHING",
+      "url": "https://www.youtube.com/watch?v=6wQjuplvypI"
+    },
+    {
+      "n": 19,
+      "id": "EqRw5_T4uYA",
+      "durata": 993,
+      "titolo": "Character + Paragraph - The Panels of After Effects",
+      "url": "https://www.youtube.com/watch?v=EqRw5_T4uYA"
+    },
+    {
+      "n": 20,
+      "id": "fjudesI7rLE",
+      "durata": 323,
+      "titolo": "Properties - The Panels of After Effects",
+      "url": "https://www.youtube.com/watch?v=fjudesI7rLE"
+    },
+    {
+      "n": 21,
+      "id": "yzYz242kAzU",
+      "durata": 1202,
+      "titolo": "This After Effects Expressions Technique Changes Everything",
+      "url": "https://www.youtube.com/watch?v=yzYz242kAzU"
+    },
+    {
+      "n": 22,
+      "id": "9JM_jfqf2m4",
+      "durata": 634,
+      "titolo": "Preview - The Panels of After Effects",
+      "url": "https://www.youtube.com/watch?v=9JM_jfqf2m4"
+    },
+    {
+      "n": 23,
+      "id": "2Wi5FE-A7Ek",
+      "durata": 359,
+      "titolo": "Info + Progress - The Panels of After Effects",
+      "url": "https://www.youtube.com/watch?v=2Wi5FE-A7Ek"
+    },
+    {
+      "n": 24,
+      "id": "HxtlHuVRTfo",
+      "durata": 394,
+      "titolo": "Motion Sketch - The Panels of After Effects",
+      "url": "https://www.youtube.com/watch?v=HxtlHuVRTfo"
+    },
+    {
+      "n": 25,
+      "id": "scwNZJlNOGQ",
+      "durata": 398,
+      "titolo": "Tools - The Panels of After Effects",
+      "url": "https://www.youtube.com/watch?v=scwNZJlNOGQ"
+    },
+    {
+      "n": 26,
+      "id": "UK2QXpO1s6E",
+      "durata": 243,
+      "titolo": "Audio - The Panels of After Effects",
+      "url": "https://www.youtube.com/watch?v=UK2QXpO1s6E"
+    },
+    {
+      "n": 27,
+      "id": "Up1XhchmB7E",
+      "durata": 550,
+      "titolo": "Align - The Panels of After Effects",
+      "url": "https://www.youtube.com/watch?v=Up1XhchmB7E"
+    },
+    {
+      "n": 28,
+      "id": "n0xZWQaj-Vo",
+      "durata": 599,
+      "titolo": "Wiggler - The Panels of After Effects",
+      "url": "https://www.youtube.com/watch?v=n0xZWQaj-Vo"
+    },
+    {
+      "n": 29,
+      "id": "HvTpih1Km0c",
+      "durata": 261,
+      "titolo": "Separate ANY Dimension | Free After Effects Script",
+      "url": "https://www.youtube.com/watch?v=HvTpih1Km0c"
+    },
+    {
+      "n": 30,
+      "id": "sgNhVw9Plj8",
+      "durata": 241,
+      "titolo": "Lock ANY Property INSTANTLY | Free After Effects Script",
+      "url": "https://www.youtube.com/watch?v=sgNhVw9Plj8"
+    },
+    {
+      "n": 31,
+      "id": "x0ltyHRiKUg",
+      "durata": 657,
+      "titolo": "Free After Effects Script | Instant Follow Rig",
+      "url": "https://www.youtube.com/watch?v=x0ltyHRiKUg"
+    },
+    {
+      "n": 32,
+      "id": "-tc2P8jaZB8",
+      "durata": 390,
+      "titolo": "INSTANT Custom�Controls | Free After Effects Script",
+      "url": "https://www.youtube.com/watch?v=-tc2P8jaZB8"
+    },
+    {
+      "n": 33,
+      "id": "UZEMw0BAo48",
+      "durata": 183,
+      "titolo": "Consolidate Your Solids Folder INSTANTLY | Free After Effects Script",
+      "url": "https://www.youtube.com/watch?v=UZEMw0BAo48"
+    },
+    {
+      "n": 34,
+      "id": "L49ROezOl3I",
+      "durata": 310,
+      "titolo": "INSTANT Wiggle Rig | Free After Effects Script",
+      "url": "https://www.youtube.com/watch?v=L49ROezOl3I"
+    },
+    {
+      "n": 35,
+      "id": "cctLpO0uqKk",
+      "durata": 561,
+      "titolo": "One-Click Parent Chain�| Free After Effects Script",
+      "url": "https://www.youtube.com/watch?v=cctLpO0uqKk"
+    },
+    {
+      "n": 36,
+      "id": "hTxbwPqdFPk",
+      "durata": 439,
+      "titolo": "Figma-Style Auto Layout in After Effects | Free After Effects Script",
+      "url": "https://www.youtube.com/watch?v=hTxbwPqdFPk"
+    },
+    {
+      "n": 37,
+      "id": "yzGjVzOuMKg",
+      "durata": 166,
+      "titolo": "INSTANTLY Break Text Apart | Free After Effects Script",
+      "url": "https://www.youtube.com/watch?v=yzGjVzOuMKg"
+    },
+    {
+      "n": 38,
+      "id": "4_yknLwcTZw",
+      "durata": 294,
+      "titolo": "INSTANT Radial Rig | Free After Effects Script",
+      "url": "https://www.youtube.com/watch?v=4_yknLwcTZw"
+    },
+    {
+      "n": 39,
+      "id": "ZIP5z-f5Hmo",
+      "durata": 213,
+      "titolo": "Clean Up Illustrator Shape Layers INSTANTLY | Free After Effects Script",
+      "url": "https://www.youtube.com/watch?v=ZIP5z-f5Hmo"
+    },
+    {
+      "n": 40,
+      "id": "BduRxrsd1cs",
+      "durata": 284,
+      "titolo": "Batch Rename Layers INSTANTLY | Free After Effects Script",
+      "url": "https://www.youtube.com/watch?v=BduRxrsd1cs"
+    },
+    {
+      "n": 41,
+      "id": "GyDoeRWpudw",
+      "durata": 335,
+      "titolo": "The BEST Black Friday & Cyber Week deals for Motion Designers in 2025",
+      "url": "https://www.youtube.com/watch?v=GyDoeRWpudw"
+    },
+    {
+      "n": 42,
+      "id": "MawgwAWka4w",
+      "durata": 365,
+      "titolo": "Claude AI changed how I work in After Effects FOREVER",
+      "url": "https://www.youtube.com/watch?v=MawgwAWka4w"
+    },
+    {
+      "n": 43,
+      "id": "kz5O8HDjzkc",
+      "durata": 130,
+      "titolo": "Animation Principles For Motion Designers - Available Now!",
+      "url": "https://www.youtube.com/watch?v=kz5O8HDjzkc"
+    },
+    {
+      "n": 44,
+      "id": "22nbb9GHLbY",
+      "durata": 473,
+      "titolo": "BIGGEST After Effects Update EVER!",
+      "url": "https://www.youtube.com/watch?v=22nbb9GHLbY"
+    },
+    {
+      "n": 45,
+      "id": "Jj7vEAN7h34",
+      "durata": 4036,
+      "titolo": "Faster Than After Effects? Moho Character Animation @YondStudio",
+      "url": "https://www.youtube.com/watch?v=Jj7vEAN7h34"
+    },
+    {
+      "n": 46,
+      "id": "vs7R37BFq8g",
+      "durata": 1340,
+      "titolo": "Crumbling Particle Effect Tutorial! 100% After Effects!",
+      "url": "https://www.youtube.com/watch?v=vs7R37BFq8g"
+    },
+    {
+      "n": 47,
+      "id": "oe5-DCKDqPY",
+      "durata": 691,
+      "titolo": "25 things you didn't know After Effects could do",
+      "url": "https://www.youtube.com/watch?v=oe5-DCKDqPY"
+    },
+    {
+      "n": 48,
+      "id": "Uyx5N2a-Xgo",
+      "durata": 736,
+      "titolo": "The Future of After Effects: June 2025 Beta Features",
+      "url": "https://www.youtube.com/watch?v=Uyx5N2a-Xgo"
+    },
+    {
+      "n": 49,
+      "id": "N3zGbAwL10U",
+      "durata": 1548,
+      "titolo": "Rive Tutorial for Beginners - Interactive Animation in 25 Minutes!",
+      "url": "https://www.youtube.com/watch?v=N3zGbAwL10U"
+    },
+    {
+      "n": 50,
+      "id": "iOZkdYZPVU0",
+      "durata": 1281,
+      "titolo": "Professional 3D Renders in After Effects (No plugins!)",
+      "url": "https://www.youtube.com/watch?v=iOZkdYZPVU0"
+    },
+    {
+      "n": 51,
+      "id": "gISo_CpRld0",
+      "durata": 117,
+      "titolo": "Rive for Motion Designers",
+      "url": "https://www.youtube.com/watch?v=gISo_CpRld0"
+    },
+    {
+      "n": 52,
+      "id": "1cRsEA_GB5A",
+      "durata": 843,
+      "titolo": "The ultimate FREE seamless transition Mogrt every editor needs.",
+      "url": "https://www.youtube.com/watch?v=1cRsEA_GB5A"
+    },
+    {
+      "n": 53,
+      "id": "XrF4x90vHWU",
+      "durata": 575,
+      "titolo": "After Effects Kaleidoscope Rig Battle",
+      "url": "https://www.youtube.com/watch?v=XrF4x90vHWU"
+    },
+    {
+      "n": 54,
+      "id": "HGXP8JHWaSU",
+      "durata": 1803,
+      "titolo": "BEST seamless transition rig in After Effects (Free Preset)",
+      "url": "https://www.youtube.com/watch?v=HGXP8JHWaSU"
+    },
+    {
+      "n": 55,
+      "id": "Bw-ucrydyuw",
+      "durata": 3110,
+      "titolo": "Animating a Figma Mockup in After Effects",
+      "url": "https://www.youtube.com/watch?v=Bw-ucrydyuw"
+    },
+    {
+      "n": 56,
+      "id": "lBXPgprZAZM",
+      "durata": 772,
+      "titolo": "ChatGPT is my FAVORITE After Effects Plugin",
+      "url": "https://www.youtube.com/watch?v=lBXPgprZAZM"
+    },
+    {
+      "n": 57,
+      "id": "nllHFz-Ve0k",
+      "durata": 518,
+      "titolo": "The Future of After Effects: January 2025 Beta Features",
+      "url": "https://www.youtube.com/watch?v=nllHFz-Ve0k"
+    },
+    {
+      "n": 58,
+      "id": "b0mFBoZIyfI",
+      "durata": 3377,
+      "titolo": "After Effects Beginners Tutorial 2025: Animate like a PRO for FREE!",
+      "url": "https://www.youtube.com/watch?v=b0mFBoZIyfI"
+    },
+    {
+      "n": 59,
+      "id": "FweP3v33UtM",
+      "durata": 503,
+      "titolo": "My TOP After�Effects�updates for 2025",
+      "url": "https://www.youtube.com/watch?v=FweP3v33UtM"
+    },
+    {
+      "n": 60,
+      "id": "uH9dK3Xistc",
+      "durata": 671,
+      "titolo": "Top After Effects Presets You Should Be Using in 2025",
+      "url": "https://www.youtube.com/watch?v=uH9dK3Xistc"
+    },
+    {
+      "n": 61,
+      "id": "tFPYT1WvY8M",
+      "durata": 1907,
+      "titolo": "Advanced Grunge Texture /// After Effects Tutorial",
+      "url": "https://www.youtube.com/watch?v=tFPYT1WvY8M"
+    },
+    {
+      "n": 62,
+      "id": "lfCE8ghhDCk",
+      "durata": 2691,
+      "titolo": "Advanced CC Ball Action Techniques /// After Effects Tutorial",
+      "url": "https://www.youtube.com/watch?v=lfCE8ghhDCk"
+    },
+    {
+      "n": 63,
+      "id": "QDjPXRWOLbI",
+      "durata": 749,
+      "titolo": "Auto Layout Explained in 10 Minutes /// Figma Tutorial",
+      "url": "https://www.youtube.com/watch?v=QDjPXRWOLbI"
+    },
+    {
+      "n": 64,
+      "id": "I6QlicggqtY",
+      "durata": 921,
+      "titolo": "Figma to After Effects | Instant Transfer with Overlord",
+      "url": "https://www.youtube.com/watch?v=I6QlicggqtY"
+    },
+    {
+      "n": 65,
+      "id": "2ivlXc9yrWI",
+      "durata": 4250,
+      "titolo": "Running a Motion Design Studio with Yond",
+      "url": "https://www.youtube.com/watch?v=2ivlXc9yrWI"
+    },
+    {
+      "n": 66,
+      "id": "v0a4JOVqmCE",
+      "durata": 387,
+      "titolo": "100+ FREE After�Effects�Presets",
+      "url": "https://www.youtube.com/watch?v=v0a4JOVqmCE"
+    },
+    {
+      "n": 67,
+      "id": "gWrPX2M1_PU",
+      "durata": 1788,
+      "titolo": "100+ Best Keyboard Shortcuts for After Effects | Ae Genius",
+      "url": "https://www.youtube.com/watch?v=gWrPX2M1_PU"
+    },
+    {
+      "n": 68,
+      "id": "9nBpI8wdBYI",
+      "durata": 1376,
+      "titolo": "Type Jazz /// Text�Animation�made EASY in�After Effects",
+      "url": "https://www.youtube.com/watch?v=9nBpI8wdBYI"
+    },
+    {
+      "n": 69,
+      "id": "53Lm2kZ10-0",
+      "durata": 1544,
+      "titolo": "What's New in Overlord 2",
+      "url": "https://www.youtube.com/watch?v=53Lm2kZ10-0"
+    },
+    {
+      "n": 70,
+      "id": "rPjZTHTme20",
+      "durata": 414,
+      "titolo": "My FAVORITE Tools and Tech for Motion Designers",
+      "url": "https://www.youtube.com/watch?v=rPjZTHTme20"
+    },
+    {
+      "n": 71,
+      "id": "-XzXh4E6N5o",
+      "durata": 836,
+      "titolo": "Essential Properties Explained | Ae Genius",
+      "url": "https://www.youtube.com/watch?v=-XzXh4E6N5o"
+    },
+    {
+      "n": 72,
+      "id": "NclmWZa4c_8",
+      "durata": 797,
+      "titolo": "Text Animators are an After Effects superpower | Ae Genius",
+      "url": "https://www.youtube.com/watch?v=NclmWZa4c_8"
+    },
+    {
+      "n": 73,
+      "id": "6I4Zmw1qWRc",
+      "durata": 1164,
+      "titolo": "What is Cel Animation? Reece Parker Interview",
+      "url": "https://www.youtube.com/watch?v=6I4Zmw1qWRc"
+    },
+    {
+      "n": 74,
+      "id": "wqpUAOQsRhw",
+      "durata": 804,
+      "titolo": "How To Build Custom Animation Presets in After Effects | Ae Genius",
+      "url": "https://www.youtube.com/watch?v=wqpUAOQsRhw"
+    },
+    {
+      "n": 75,
+      "id": "6zrEKEuJGKs",
+      "durata": 588,
+      "titolo": "Beautiful easing�curves in After Effects | Ae Genius",
+      "url": "https://www.youtube.com/watch?v=6zrEKEuJGKs"
+    },
+    {
+      "n": 76,
+      "id": "LvGDdNdzNGA",
+      "durata": 2438,
+      "titolo": "Make Your Animations INTERACTIVE with Rive",
+      "url": "https://www.youtube.com/watch?v=LvGDdNdzNGA"
+    },
+    {
+      "n": 77,
+      "id": "EsL_2VZxb78",
+      "durata": 2532,
+      "titolo": "Rig ANYTHING with Rubberpin // Rubberhose Tutorial",
+      "url": "https://www.youtube.com/watch?v=EsL_2VZxb78"
+    },
+    {
+      "n": 78,
+      "id": "FQD2GkYAJ9I",
+      "durata": 1232,
+      "titolo": "Animating in ways After Effects CAN'T with Rive",
+      "url": "https://www.youtube.com/watch?v=FQD2GkYAJ9I"
+    },
+    {
+      "n": 79,
+      "id": "_P8LRBj7MY4",
+      "durata": 1354,
+      "titolo": "RubberRig makes rigging characters in After Effects EASY! \\\\ Rubberhose 3 Tutorial",
+      "url": "https://www.youtube.com/watch?v=_P8LRBj7MY4"
+    },
+    {
+      "n": 80,
+      "id": "cdvLtrSwOPo",
+      "durata": 1399,
+      "titolo": "Animating in Rive for After Effects Users",
+      "url": "https://www.youtube.com/watch?v=cdvLtrSwOPo"
+    },
+    {
+      "n": 81,
+      "id": "uS7TdwJ33_U",
+      "durata": 32,
+      "titolo": "NEW channel, SAME Jake!",
+      "url": "https://www.youtube.com/watch?v=uS7TdwJ33_U"
+    },
+    {
+      "n": 82,
+      "id": "k8A9M4yHW40",
+      "durata": 4051,
+      "titolo": "@SouthernShotty made a 13 MINUTE film in Blender!",
+      "url": "https://www.youtube.com/watch?v=k8A9M4yHW40"
+    },
+    {
+      "n": 83,
+      "id": "BHVcwonDzCc",
+      "durata": 3723,
+      "titolo": "Tool Talk Ep. 2 \\\\ Mograph Mindset",
+      "url": "https://www.youtube.com/watch?v=BHVcwonDzCc"
+    },
+    {
+      "n": 84,
+      "id": "Pbxxtt6cNwA",
+      "durata": 307,
+      "titolo": "This After Effects update is EXCITING!",
+      "url": "https://www.youtube.com/watch?v=Pbxxtt6cNwA"
+    },
+    {
+      "n": 85,
+      "id": "l6LMCncA6Lo",
+      "durata": 897,
+      "titolo": "Natural Shadows /// After Effects Tutorial + FREE presets!",
+      "url": "https://www.youtube.com/watch?v=l6LMCncA6Lo"
+    },
+    {
+      "n": 86,
+      "id": "4ksLPKyql90",
+      "durata": 659,
+      "titolo": "Rotobrush Is even faster now?! After Effects Beta Update",
+      "url": "https://www.youtube.com/watch?v=4ksLPKyql90"
+    },
+    {
+      "n": 87,
+      "id": "7qsCulUWl3o",
+      "durata": 1275,
+      "titolo": "TRUE 3D in After Effects + Button Rig Download!",
+      "url": "https://www.youtube.com/watch?v=7qsCulUWl3o"
+    },
+    {
+      "n": 88,
+      "id": "2DRbWsZxXjw",
+      "durata": 157,
+      "titolo": "It's time for you to finally learn�After�Effects.",
+      "url": "https://www.youtube.com/watch?v=2DRbWsZxXjw"
+    },
+    {
+      "n": 89,
+      "id": "hIsAmpgygQY",
+      "durata": 1207,
+      "titolo": "Work FASTER with these FREE tools! | Battle Axe Updates",
+      "url": "https://www.youtube.com/watch?v=hIsAmpgygQY"
+    },
+    {
+      "n": 90,
+      "id": "o-U5klS6Gik",
+      "durata": 619,
+      "titolo": "ChatGPT can make add-ons for Blender",
+      "url": "https://www.youtube.com/watch?v=o-U5klS6Gik"
+    },
+    {
+      "n": 91,
+      "id": "WkiZNpsxVDw",
+      "durata": 1497,
+      "titolo": "After Effects Rigging: Best Tools for Character Animation",
+      "url": "https://www.youtube.com/watch?v=WkiZNpsxVDw"
+    },
+    {
+      "n": 92,
+      "id": "Zetbh4p9Z8A",
+      "durata": 1254,
+      "titolo": "MAJOR updates for 3D in After Effects!",
+      "url": "https://www.youtube.com/watch?v=Zetbh4p9Z8A"
+    },
+    {
+      "n": 93,
+      "id": "Dmi_DVFNkb4",
+      "durata": 1814,
+      "titolo": "Tool Talk Ep. 1 \\\\ Battle Axe",
+      "url": "https://www.youtube.com/watch?v=Dmi_DVFNkb4"
+    },
+    {
+      "n": 94,
+      "id": "nFNNwRV0p4w",
+      "durata": 522,
+      "titolo": "EASILY add Squash and Stretch to your animations with this After Effects preset!",
+      "url": "https://www.youtube.com/watch?v=nFNNwRV0p4w"
+    },
+    {
+      "n": 95,
+      "id": "RwZvUzXzQTI",
+      "durata": 2037,
+      "titolo": "Rig once, use EVERYWHERE | Rubberhose 3 Rig to EGP Workflow",
+      "url": "https://www.youtube.com/watch?v=RwZvUzXzQTI"
+    },
+    {
+      "n": 96,
+      "id": "SfVOWksKBCg",
+      "durata": 5610,
+      "titolo": "Behind The Scenes of the Rubberhose 3 Release Video",
+      "url": "https://www.youtube.com/watch?v=SfVOWksKBCg"
+    },
+    {
+      "n": 97,
+      "id": "IIBqi3K32c4",
+      "durata": 1466,
+      "titolo": "Top Easing Tools for After Effects in 2023",
+      "url": "https://www.youtube.com/watch?v=IIBqi3K32c4"
+    },
+    {
+      "n": 98,
+      "id": "nqpJPfAkYA4",
+      "durata": 2910,
+      "titolo": "What's New in Rubberhose 3",
+      "url": "https://www.youtube.com/watch?v=nqpJPfAkYA4"
+    },
+    {
+      "n": 99,
+      "id": "pW5QEMtNKMc",
+      "durata": 907,
+      "titolo": "Home Office Tour 2023",
+      "url": "https://www.youtube.com/watch?v=pW5QEMtNKMc"
+    },
+    {
+      "n": 100,
+      "id": "LpCxhE3Qgq0",
+      "durata": 1126,
+      "titolo": "ChatGPT changed how I work in After Effects FOREVER",
+      "url": "https://www.youtube.com/watch?v=LpCxhE3Qgq0"
+    },
+    {
+      "n": 101,
+      "id": "y5kGht3azTQ",
+      "durata": 1601,
+      "titolo": "Make ANYTHING tiny! // After Effects Tilt-Shift Tutorial",
+      "url": "https://www.youtube.com/watch?v=y5kGht3azTQ"
+    },
+    {
+      "n": 102,
+      "id": "solkbK8dSBM",
+      "durata": 1374,
+      "titolo": "Recreating the Cobra Kai Logo Pt. 3 \\\\ AE Tutorial",
+      "url": "https://www.youtube.com/watch?v=solkbK8dSBM"
+    },
+    {
+      "n": 103,
+      "id": "Qh_l3vmRxUw",
+      "durata": 1223,
+      "titolo": "Recreating the Cobra Kai Logo Pt. 2 \\\\ AE Tutorial",
+      "url": "https://www.youtube.com/watch?v=Qh_l3vmRxUw"
+    },
+    {
+      "n": 104,
+      "id": "PQl9u-y1urg",
+      "durata": 1745,
+      "titolo": "Recreating the Cobra Kai Logo Pt. 1 \\\\ AE Tutorial",
+      "url": "https://www.youtube.com/watch?v=PQl9u-y1urg"
+    },
+    {
+      "n": 105,
+      "id": "Y0RRBVnn2MA",
+      "durata": 3416,
+      "titolo": "DUIK Angela Jumpstart \\\\ Complete Beginner's Guide",
+      "url": "https://www.youtube.com/watch?v=Y0RRBVnn2MA"
+    },
+    {
+      "n": 106,
+      "id": "RuVTrOSsD-o",
+      "durata": 1199,
+      "titolo": "Chunky Grain + 3 FREE Presets! \\\\ After Effects Tutorial",
+      "url": "https://www.youtube.com/watch?v=RuVTrOSsD-o"
+    },
+    {
+      "n": 107,
+      "id": "L1D_R83Slh4",
+      "durata": 1218,
+      "titolo": "STOP using solids \\\\ Free After Effects Script",
+      "url": "https://www.youtube.com/watch?v=L1D_R83Slh4"
+    },
+    {
+      "n": 108,
+      "id": "g9NdQcD9lmU",
+      "durata": 2725,
+      "titolo": "Twist ANYTHING in After Effects AND C4D Lite!",
+      "url": "https://www.youtube.com/watch?v=g9NdQcD9lmU"
+    },
+    {
+      "n": 109,
+      "id": "U8px_w7ZfQM",
+      "durata": 2411,
+      "titolo": "stretch text like a BOSS \\\\ After Effects Tutorial",
+      "url": "https://www.youtube.com/watch?v=U8px_w7ZfQM"
+    },
+    {
+      "n": 110,
+      "id": "2tRBa289T1Q",
+      "durata": 422,
+      "titolo": "Not Just For Compression \\\\ Awesome Anubis Features",
+      "url": "https://www.youtube.com/watch?v=2tRBa289T1Q"
+    },
+    {
+      "n": 111,
+      "id": "YzUa-Kr2ntY",
+      "durata": 813,
+      "titolo": "How to 3D track ANYTHING into your videos! \\\\ After Effects Tutorial",
+      "url": "https://www.youtube.com/watch?v=YzUa-Kr2ntY"
+    },
+    {
+      "n": 112,
+      "id": "PerFI3xPXtI",
+      "durata": 985,
+      "titolo": "Unlock the power of Keyframes in After Effects \\\\ AE Tutorial",
+      "url": "https://www.youtube.com/watch?v=PerFI3xPXtI"
+    },
+    {
+      "n": 113,
+      "id": "7LSkPQ2rFzg",
+      "durata": 289,
+      "titolo": "Great Features and Affordability \\\\ XPPen Artist 16 (2nd Gen) Pen Display Review",
+      "url": "https://www.youtube.com/watch?v=7LSkPQ2rFzg"
+    },
+    {
+      "n": 114,
+      "id": "xUmMHgZ9YfI",
+      "durata": 594,
+      "titolo": "You NEED to understand spatial interpolation \\\\ After Effects Tutorial",
+      "url": "https://www.youtube.com/watch?v=xUmMHgZ9YfI"
+    },
+    {
+      "n": 115,
+      "id": "WBpFb5naA4s",
+      "durata": 121,
+      "titolo": "We did it.",
+      "url": "https://www.youtube.com/watch?v=WBpFb5naA4s"
+    },
+    {
+      "n": 116,
+      "id": "sqeL1CtSkFE",
+      "durata": 739,
+      "titolo": "Using AI to enhance your videos \\\\ AVCLabs Video Enhancer AI Tutorial",
+      "url": "https://www.youtube.com/watch?v=sqeL1CtSkFE"
+    },
+    {
+      "n": 117,
+      "id": "Ns41v75th_I",
+      "durata": 687,
+      "titolo": "Understand Continuous Rasterization in After Effects \\\\ AE Tutorial",
+      "url": "https://www.youtube.com/watch?v=Ns41v75th_I"
+    },
+    {
+      "n": 118,
+      "id": "7pOCtlrrE3Y",
+      "durata": 1510,
+      "titolo": "The LAST graph editor tutorial you'll ever need. \\\\ After Effects Tutorial",
+      "url": "https://www.youtube.com/watch?v=7pOCtlrrE3Y"
+    },
+    {
+      "n": 119,
+      "id": "C2XLvu47JZU",
+      "durata": 954,
+      "titolo": "Rigging Characters with RubberRig from RubberHose 2",
+      "url": "https://www.youtube.com/watch?v=C2XLvu47JZU"
+    },
+    {
+      "n": 120,
+      "id": "VIWKOeJXP5M",
+      "durata": 587,
+      "titolo": "Adobe FINALLY did it! \\\\ New After Effects Presets!",
+      "url": "https://www.youtube.com/watch?v=VIWKOeJXP5M"
+    },
+    {
+      "n": 121,
+      "id": "TnO5Mi7SNoQ",
+      "durata": 532,
+      "titolo": "Parblo Coast 16 Pro \\\\ Drawing Tablet Review",
+      "url": "https://www.youtube.com/watch?v=TnO5Mi7SNoQ"
+    },
+    {
+      "n": 122,
+      "id": "5QtQfhRTHA8",
+      "durata": 1355,
+      "titolo": "ADVANCED limb styles with Rubberhose! \\\\ After Effects Tutorial",
+      "url": "https://www.youtube.com/watch?v=5QtQfhRTHA8"
+    },
+    {
+      "n": 123,
+      "id": "y5QbLPQgmdY",
+      "durata": 394,
+      "titolo": "Texture Looper \\\\ The EASIEST way to animate textures in After Effects",
+      "url": "https://www.youtube.com/watch?v=y5QbLPQgmdY"
+    },
+    {
+      "n": 124,
+      "id": "OOsozGfYRJA",
+      "durata": 611,
+      "titolo": "You NEED Property Links in After Effects",
+      "url": "https://www.youtube.com/watch?v=OOsozGfYRJA"
+    },
+    {
+      "n": 125,
+      "id": "0FZPR5lJh2U",
+      "durata": 1065,
+      "titolo": "THREE techniques in ONE tutorial! \\\\ Work Smarter in After Effects",
+      "url": "https://www.youtube.com/watch?v=0FZPR5lJh2U"
+    },
+    {
+      "n": 126,
+      "id": "EYKCa8Q6ZVU",
+      "durata": 770,
+      "titolo": "AUTOMATIC Smears in After Effects?! FREE AE Tool",
+      "url": "https://www.youtube.com/watch?v=EYKCa8Q6ZVU"
+    },
+    {
+      "n": 127,
+      "id": "UjGRJwfsaKc",
+      "durata": 47,
+      "titolo": "Welcome",
+      "url": "https://www.youtube.com/watch?v=UjGRJwfsaKc"
+    },
+    {
+      "n": 128,
+      "id": "B6X_3wcx7A8",
+      "durata": 1158,
+      "titolo": "EASY Halftones in After Effects with ZERO Third-Party Plugins!",
+      "url": "https://www.youtube.com/watch?v=B6X_3wcx7A8"
+    },
+    {
+      "n": 129,
+      "id": "tImHvGBhxJI",
+      "durata": 389,
+      "titolo": "My Top 5 Freelancing Tips",
+      "url": "https://www.youtube.com/watch?v=tImHvGBhxJI"
+    },
+    {
+      "n": 130,
+      "id": "OPzXwJENZUg",
+      "durata": 914,
+      "titolo": "CRAZY After Effects Technique \\\\ The Power Pin Sandwich",
+      "url": "https://www.youtube.com/watch?v=OPzXwJENZUg"
+    },
+    {
+      "n": 131,
+      "id": "PvES-lKZZ80",
+      "durata": 554,
+      "titolo": "Compressing videos has NEVER been easier.",
+      "url": "https://www.youtube.com/watch?v=PvES-lKZZ80"
+    },
+    {
+      "n": 132,
+      "id": "aSWWq-PNMMs",
+      "durata": 618,
+      "titolo": "THIS is why your vectors are BLURRY in After Effects",
+      "url": "https://www.youtube.com/watch?v=aSWWq-PNMMs"
+    },
+    {
+      "n": 133,
+      "id": "7ddprga3vI0",
+      "durata": 182,
+      "titolo": "COMPLETELY remove SQUIRRELS from your videos | After Effects Tutorial",
+      "url": "https://www.youtube.com/watch?v=7ddprga3vI0"
+    },
+    {
+      "n": 134,
+      "id": "B-Rhynh4jCg",
+      "durata": 648,
+      "titolo": "Does this $72 tablet REPLACE my Wacom? // Parblo Intangbo M Review",
+      "url": "https://www.youtube.com/watch?v=B-Rhynh4jCg"
+    },
+    {
+      "n": 135,
+      "id": "cx95Vbo6m5Y",
+      "durata": 530,
+      "titolo": "The Transform Sandwich // After Effects HACK",
+      "url": "https://www.youtube.com/watch?v=cx95Vbo6m5Y"
+    },
+    {
+      "n": 136,
+      "id": "1X9xvcu5Ekk",
+      "durata": 1232,
+      "titolo": "I'm done.",
+      "url": "https://www.youtube.com/watch?v=1X9xvcu5Ekk"
+    },
+    {
+      "n": 137,
+      "id": "PciM7SLWu40",
+      "durata": 222,
+      "titolo": "Exposure | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=PciM7SLWu40"
+    },
+    {
+      "n": 138,
+      "id": "EHlmVsp-JPs",
+      "durata": 1128,
+      "titolo": "Liquify + Face Distortions | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=EHlmVsp-JPs"
+    },
+    {
+      "n": 139,
+      "id": "qzzEy76cCXo",
+      "durata": 4600,
+      "titolo": "Particle Playground | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=qzzEy76cCXo"
+    },
+    {
+      "n": 140,
+      "id": "wmV2p5DprI8",
+      "durata": 757,
+      "titolo": "Mocha AE + Mocha Shape | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=wmV2p5DprI8"
+    },
+    {
+      "n": 141,
+      "id": "F61QjHfebIg",
+      "durata": 1262,
+      "titolo": "SUPERCHARGE your After Effects workflow! // Battle Axe Tools Overview",
+      "url": "https://www.youtube.com/watch?v=F61QjHfebIg"
+    },
+    {
+      "n": 142,
+      "id": "UJI7cbilZYA",
+      "durata": 2267,
+      "titolo": "Shatter | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=UJI7cbilZYA"
+    },
+    {
+      "n": 143,
+      "id": "_7NVnad9Bhc",
+      "durata": 483,
+      "titolo": "CC Time Blend + CC Time Blend FX | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=_7NVnad9Bhc"
+    },
+    {
+      "n": 144,
+      "id": "hLLcg1xE7Mo",
+      "durata": 264,
+      "titolo": "3D Glasses | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=hLLcg1xE7Mo"
+    },
+    {
+      "n": 145,
+      "id": "qFVQrxWvOjw",
+      "durata": 909,
+      "titolo": "Cineware | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=qFVQrxWvOjw"
+    },
+    {
+      "n": 146,
+      "id": "JGkoDPa1XEw",
+      "durata": 481,
+      "titolo": "Compound Blur | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=JGkoDPa1XEw"
+    },
+    {
+      "n": 147,
+      "id": "yaT3YwIK-BI",
+      "durata": 1105,
+      "titolo": "3D Camera Tracker | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=yaT3YwIK-BI"
+    },
+    {
+      "n": 148,
+      "id": "28L2XalNr5A",
+      "durata": 1591,
+      "titolo": "Warp Stabilizer + Camera-Shake Deblur + Rolling Shutter Repair | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=28L2XalNr5A"
+    },
+    {
+      "n": 149,
+      "id": "0m5b7Qs6Ido",
+      "durata": 614,
+      "titolo": "Refine Hard Matte + Refine Soft Matte | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=0m5b7Qs6Ido"
+    },
+    {
+      "n": 150,
+      "id": "Q1BBpMxmbXU",
+      "durata": 132,
+      "titolo": "Dust & Scratches | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=Q1BBpMxmbXU"
+    },
+    {
+      "n": 151,
+      "id": "FmSTOXu2V6I",
+      "durata": 1083,
+      "titolo": "Add Grain + Match Grain + Remove Grain | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=FmSTOXu2V6I"
+    },
+    {
+      "n": 152,
+      "id": "JsyuG98HZMo",
+      "durata": 809,
+      "titolo": "Timewarp | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=JsyuG98HZMo"
+    },
+    {
+      "n": 153,
+      "id": "AzKAVI6KT18",
+      "durata": 296,
+      "titolo": "Time Difference | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=AzKAVI6KT18"
+    },
+    {
+      "n": 154,
+      "id": "IQxvw91sOB4",
+      "durata": 324,
+      "titolo": "CC Wide Time | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=IQxvw91sOB4"
+    },
+    {
+      "n": 155,
+      "id": "sQFUGX_Of84",
+      "durata": 517,
+      "titolo": "Obsolete Effects | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=sQFUGX_Of84"
+    },
+    {
+      "n": 156,
+      "id": "rGmc9rrf5pc",
+      "durata": 359,
+      "titolo": "Matte Choker | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=rGmc9rrf5pc"
+    },
+    {
+      "n": 157,
+      "id": "tK_Z1dYgtxs",
+      "durata": 1826,
+      "titolo": "Keylight + Key Cleaner + Advanced Spill Suppressor | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=tK_Z1dYgtxs"
+    },
+    {
+      "n": 158,
+      "id": "z1Ji43Sg5bk",
+      "durata": 520,
+      "titolo": "Inner/Outer Key | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=z1Ji43Sg5bk"
+    },
+    {
+      "n": 159,
+      "id": "kO-HrJ1su-0",
+      "durata": 431,
+      "titolo": "Color Difference Key | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=kO-HrJ1su-0"
+    },
+    {
+      "n": 160,
+      "id": "ciX-roxC4oQ",
+      "durata": 346,
+      "titolo": "Difference Matte | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=ciX-roxC4oQ"
+    },
+    {
+      "n": 161,
+      "id": "8RjOe6cO-cY",
+      "durata": 547,
+      "titolo": "Linear Color Key | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=8RjOe6cO-cY"
+    },
+    {
+      "n": 162,
+      "id": "W6vIw8_bZHM",
+      "durata": 380,
+      "titolo": "Color Range | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=W6vIw8_bZHM"
+    },
+    {
+      "n": 163,
+      "id": "H1cXvYYM_0U",
+      "durata": 512,
+      "titolo": "CC Kernel | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=H1cXvYYM_0U"
+    },
+    {
+      "n": 164,
+      "id": "iuNNcEmuJI8",
+      "durata": 356,
+      "titolo": "Video Limiter | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=iuNNcEmuJI8"
+    },
+    {
+      "n": 165,
+      "id": "D8FOw8fUbSg",
+      "durata": 322,
+      "titolo": "Shadow/Highlight | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=D8FOw8fUbSg"
+    },
+    {
+      "n": 166,
+      "id": "R__aeOjw2Ms",
+      "durata": 214,
+      "titolo": "Selective Color | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=R__aeOjw2Ms"
+    },
+    {
+      "n": 167,
+      "id": "y4fuhIPxmJg",
+      "durata": 1748,
+      "titolo": "Lumetri Color | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=y4fuhIPxmJg"
+    },
+    {
+      "n": 168,
+      "id": "POK5dgZh6zQ",
+      "durata": 155,
+      "titolo": "PS Arbitrary Map | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=POK5dgZh6zQ"
+    },
+    {
+      "n": 169,
+      "id": "5Wb6EnS420Q",
+      "durata": 202,
+      "titolo": "I got a job. BIG channel announcement.",
+      "url": "https://www.youtube.com/watch?v=5Wb6EnS420Q"
+    },
+    {
+      "n": 170,
+      "id": "LwdOCzlVHe4",
+      "durata": 150,
+      "titolo": "Photo Filter | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=LwdOCzlVHe4"
+    },
+    {
+      "n": 171,
+      "id": "yJyHkxTTlc4",
+      "durata": 215,
+      "titolo": "Gamma Pedestal Gain | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=yJyHkxTTlc4"
+    },
+    {
+      "n": 172,
+      "id": "_S4N3PEvaws",
+      "durata": 154,
+      "titolo": "Equalize | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=_S4N3PEvaws"
+    },
+    {
+      "n": 173,
+      "id": "8-16s24iBy8",
+      "durata": 431,
+      "titolo": "Color Stabilizer | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=8-16s24iBy8"
+    },
+    {
+      "n": 174,
+      "id": "VvH1JOdd_Cw",
+      "durata": 390,
+      "titolo": "HDR Compander | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=VvH1JOdd_Cw"
+    },
+    {
+      "n": 175,
+      "id": "xJ8JFqNW07Q",
+      "durata": 329,
+      "titolo": "Color Profile Converter | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=xJ8JFqNW07Q"
+    },
+    {
+      "n": 176,
+      "id": "npeUQbpaZbA",
+      "durata": 163,
+      "titolo": "HDR Highlight Compression | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=npeUQbpaZbA"
+    },
+    {
+      "n": 177,
+      "id": "2Akn5zdDMgM",
+      "durata": 189,
+      "titolo": "CC Overbrights | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=2Akn5zdDMgM"
+    },
+    {
+      "n": 178,
+      "id": "S1GUo46T2H8",
+      "durata": 113,
+      "titolo": "Apply Color LUT | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=S1GUo46T2H8"
+    },
+    {
+      "n": 179,
+      "id": "EPxpRkz5Q1Y",
+      "durata": 105,
+      "titolo": "Cineon Converter | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=EPxpRkz5Q1Y"
+    },
+    {
+      "n": 180,
+      "id": "NZAcHdOaUH4",
+      "durata": 548,
+      "titolo": "Stroke + Write-On | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=NZAcHdOaUH4"
+    },
+    {
+      "n": 181,
+      "id": "Jw6P4lnFT6I",
+      "durata": 1345,
+      "titolo": "CC Hair & Animated Fur | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=Jw6P4lnFT6I"
+    },
+    {
+      "n": 182,
+      "id": "YJ8jXYU9lYs",
+      "durata": 1619,
+      "titolo": "Advanced Lightning & Plasma Ball | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=YJ8jXYU9lYs"
+    },
+    {
+      "n": 183,
+      "id": "FQ0oTGpHbBs",
+      "durata": 1053,
+      "titolo": "Vegas & Animated Text Reveal | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=FQ0oTGpHbBs"
+    },
+    {
+      "n": 184,
+      "id": "rNJ5SRrWqyo",
+      "durata": 248,
+      "titolo": "CC Light Burst 2.5 | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=rNJ5SRrWqyo"
+    },
+    {
+      "n": 185,
+      "id": "vjXP8Hyj4XE",
+      "durata": 1038,
+      "titolo": "Time Displacement & Slitscan Effect | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=vjXP8Hyj4XE"
+    },
+    {
+      "n": 186,
+      "id": "IKah5aJHwmg",
+      "durata": 229,
+      "titolo": "Set Channels | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=IKah5aJHwmg"
+    },
+    {
+      "n": 187,
+      "id": "8u8uJkSl9Uw",
+      "durata": 163,
+      "titolo": "Remove Color Matting | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=8u8uJkSl9Uw"
+    },
+    {
+      "n": 188,
+      "id": "bNsQ0RCT2l4",
+      "durata": 582,
+      "titolo": "Paint Bucket + Eyedropper Fill | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=bNsQ0RCT2l4"
+    },
+    {
+      "n": 189,
+      "id": "2l4ao-cXlxM",
+      "durata": 785,
+      "titolo": "Scribble & Animated Scribbled Textures | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=2l4ao-cXlxM"
+    },
+    {
+      "n": 190,
+      "id": "EPw0nMrhP8E",
+      "durata": 1034,
+      "titolo": "Camera Lens Blur | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=EPw0nMrhP8E"
+    },
+    {
+      "n": 191,
+      "id": "20keMi3bDqc",
+      "durata": 2215,
+      "titolo": "Wave World + Caustics | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=20keMi3bDqc"
+    },
+    {
+      "n": 192,
+      "id": "cXv70dpIQJw",
+      "durata": 1228,
+      "titolo": "VR Effects | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=cXv70dpIQJw"
+    },
+    {
+      "n": 193,
+      "id": "u9KJs9q-6es",
+      "durata": 235,
+      "titolo": "Texturize | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=u9KJs9q-6es"
+    },
+    {
+      "n": 194,
+      "id": "wf8XFPvUptc",
+      "durata": 1058,
+      "titolo": "Radio Waves | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=wf8XFPvUptc"
+    },
+    {
+      "n": 195,
+      "id": "74iePAKBQrg",
+      "durata": 1523,
+      "titolo": "Foam | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=74iePAKBQrg"
+    },
+    {
+      "n": 196,
+      "id": "Vq6FpcCtSd0",
+      "durata": 336,
+      "titolo": "Color Link | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=Vq6FpcCtSd0"
+    },
+    {
+      "n": 197,
+      "id": "pkPBKtVumaQ",
+      "durata": 246,
+      "titolo": "Channel Mixer + Color Balance + Color Balance (HLS) | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=pkPBKtVumaQ"
+    },
+    {
+      "n": 198,
+      "id": "tWF41oySk3U",
+      "durata": 503,
+      "titolo": "CC Vector Blur | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=tWF41oySk3U"
+    },
+    {
+      "n": 199,
+      "id": "7T_0c_RiHJI",
+      "durata": 853,
+      "titolo": "I should've done this YEARS ago // Building my ultimate computer with Puget Systems",
+      "url": "https://www.youtube.com/watch?v=7T_0c_RiHJI"
+    },
+    {
+      "n": 200,
+      "id": "TwiP0uHa4WI",
+      "durata": 353,
+      "titolo": "CC Kaleida | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=TwiP0uHa4WI"
+    },
+    {
+      "n": 201,
+      "id": "RjClIwbbV04",
+      "durata": 879,
+      "titolo": "CC Glue Gun | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=RjClIwbbV04"
+    },
+    {
+      "n": 202,
+      "id": "QS9QFYnvRi4",
+      "durata": 485,
+      "titolo": "Cartoon | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=QS9QFYnvRi4"
+    },
+    {
+      "n": 203,
+      "id": "tjg_1PjJGQ4",
+      "durata": 2069,
+      "titolo": "What can we learn from an After Effects template?",
+      "url": "https://www.youtube.com/watch?v=tjg_1PjJGQ4"
+    },
+    {
+      "n": 204,
+      "id": "fn2Yx3YjlS0",
+      "durata": 126,
+      "titolo": "CC Threads | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=fn2Yx3YjlS0"
+    },
+    {
+      "n": 205,
+      "id": "ALAoNGXvLC4",
+      "durata": 310,
+      "titolo": "CC Simple Wire Removal | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=ALAoNGXvLC4"
+    },
+    {
+      "n": 206,
+      "id": "DbMCkyMg0sw",
+      "durata": 411,
+      "titolo": "Roughen Edges | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=DbMCkyMg0sw"
+    },
+    {
+      "n": 207,
+      "id": "7DW84Vt5gvQ",
+      "durata": 332,
+      "titolo": "EXtractoR + IDentifier | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=7DW84Vt5gvQ"
+    },
+    {
+      "n": 208,
+      "id": "_cOG53NWJj4",
+      "durata": 161,
+      "titolo": "Cryptomatte | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=_cOG53NWJj4"
+    },
+    {
+      "n": 209,
+      "id": "qAKdcIeku3Q",
+      "durata": 558,
+      "titolo": "3D Channel Effects | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=qAKdcIeku3Q"
+    },
+    {
+      "n": 210,
+      "id": "N1to_8jgnjQ",
+      "durata": 395,
+      "titolo": "Strobe Light | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=N1to_8jgnjQ"
+    },
+    {
+      "n": 211,
+      "id": "DZAakVlJoGU",
+      "durata": 381,
+      "titolo": "Pixel Motion Blur | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=DZAakVlJoGU"
+    },
+    {
+      "n": 212,
+      "id": "oq0FC5UuE7M",
+      "durata": 231,
+      "titolo": "Bilateral Blur + Smart Blur | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=oq0FC5UuE7M"
+    },
+    {
+      "n": 213,
+      "id": "ANG3iMQVHVo",
+      "durata": 355,
+      "titolo": "CC Force Motion Blur | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=ANG3iMQVHVo"
+    },
+    {
+      "n": 214,
+      "id": "Wtsws9nN4jM",
+      "durata": 338,
+      "titolo": "CC Pixel Polly | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=Wtsws9nN4jM"
+    },
+    {
+      "n": 215,
+      "id": "lUyIpM4aRwU",
+      "durata": 213,
+      "titolo": "CC Light Rays | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=lUyIpM4aRwU"
+    },
+    {
+      "n": 216,
+      "id": "fV_6S9hF3as",
+      "durata": 476,
+      "titolo": "Arithmetic + Compound Arithmetic + Blend + Calculations + Channel Combiner |Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=fV_6S9hF3as"
+    },
+    {
+      "n": 217,
+      "id": "oqwCF_U3fBo",
+      "durata": 205,
+      "titolo": "CC HexTile | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=oqwCF_U3fBo"
+    },
+    {
+      "n": 218,
+      "id": "8hk95dMWk4k",
+      "durata": 313,
+      "titolo": "CC Mr. Smoothie | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=8hk95dMWk4k"
+    },
+    {
+      "n": 219,
+      "id": "7Fp9207Ds5I",
+      "durata": 4436,
+      "titolo": "CC Particle Systems II + CC Particle World | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=7Fp9207Ds5I"
+    },
+    {
+      "n": 220,
+      "id": "LfbBtfbRFo8",
+      "durata": 415,
+      "titolo": "Change Color + Change To Color + Leave Color | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=LfbBtfbRFo8"
+    },
+    {
+      "n": 221,
+      "id": "uAc5sToN5DM",
+      "durata": 121,
+      "titolo": "CC Tiler | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=uAc5sToN5DM"
+    },
+    {
+      "n": 222,
+      "id": "gSq19gpWwSU",
+      "durata": 1149,
+      "titolo": "You NEED to understand spaces in After Effects // After Effects Tutorial",
+      "url": "https://www.youtube.com/watch?v=gSq19gpWwSU"
+    },
+    {
+      "n": 223,
+      "id": "t40ZTEBr_M0",
+      "durata": 554,
+      "titolo": "Glow | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=t40ZTEBr_M0"
+    },
+    {
+      "n": 224,
+      "id": "SN6yteIc88k",
+      "durata": 191,
+      "titolo": "CC Griddler | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=SN6yteIc88k"
+    },
+    {
+      "n": 225,
+      "id": "1-vGTVngKRw",
+      "durata": 179,
+      "titolo": "CC Color Offset | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=1-vGTVngKRw"
+    },
+    {
+      "n": 226,
+      "id": "earDDwlY5IE",
+      "durata": 322,
+      "titolo": "CC Color Neutralizer | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=earDDwlY5IE"
+    },
+    {
+      "n": 227,
+      "id": "Rl2CpXgDgok",
+      "durata": 229,
+      "titolo": "Fractal | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=Rl2CpXgDgok"
+    },
+    {
+      "n": 228,
+      "id": "MUAStb2uULc",
+      "durata": 83,
+      "titolo": "Spherize | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=MUAStb2uULc"
+    },
+    {
+      "n": 229,
+      "id": "w6PkkWRpZpQ",
+      "durata": 341,
+      "titolo": "Smear + CC Smear | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=w6PkkWRpZpQ"
+    },
+    {
+      "n": 230,
+      "id": "G9qbU1ifWWc",
+      "durata": 235,
+      "titolo": "CC Star Burst | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=G9qbU1ifWWc"
+    },
+    {
+      "n": 231,
+      "id": "QwzDqLmIKSI",
+      "durata": 1281,
+      "titolo": "CC Mr. Mercury | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=QwzDqLmIKSI"
+    },
+    {
+      "n": 232,
+      "id": "8prrshDN0eo",
+      "durata": 139,
+      "titolo": "CC Flo Motion | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=8prrshDN0eo"
+    },
+    {
+      "n": 233,
+      "id": "1MCQ2JvExyE",
+      "durata": 915,
+      "titolo": "Audio Waveform + Audio Spectrum | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=1MCQ2JvExyE"
+    },
+    {
+      "n": 234,
+      "id": "pE58Xz1wXxI",
+      "durata": 173,
+      "titolo": "Broadcast Colors | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=pE58Xz1wXxI"
+    },
+    {
+      "n": 235,
+      "id": "NW4VGAt5x4g",
+      "durata": 475,
+      "titolo": "Auto Color + Auto Contrast + Auto Levels | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=NW4VGAt5x4g"
+    },
+    {
+      "n": 236,
+      "id": "Bx-T-8Vjm2k",
+      "durata": 299,
+      "titolo": "Radial Shadow | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=Bx-T-8Vjm2k"
+    },
+    {
+      "n": 237,
+      "id": "x-m_B8qThhI",
+      "durata": 373,
+      "titolo": "Median | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=x-m_B8qThhI"
+    },
+    {
+      "n": 238,
+      "id": "bgiA3_-9abw",
+      "durata": 181,
+      "titolo": "Lens Flare | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=bgiA3_-9abw"
+    },
+    {
+      "n": 239,
+      "id": "WFwbm0kOzRQ",
+      "durata": 263,
+      "titolo": "CC Environment | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=WFwbm0kOzRQ"
+    },
+    {
+      "n": 240,
+      "id": "-pqGYehO-4s",
+      "durata": 884,
+      "titolo": "Shift Channels & RGB Split | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=-pqGYehO-4s"
+    },
+    {
+      "n": 241,
+      "id": "fmN2-L0NG6o",
+      "durata": 95,
+      "titolo": "Black & White | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=fmN2-L0NG6o"
+    },
+    {
+      "n": 242,
+      "id": "Y205itPnJCc",
+      "durata": 756,
+      "titolo": "CC Sphere + CC Cylinder | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=Y205itPnJCc"
+    },
+    {
+      "n": 243,
+      "id": "gEWfYGCejsU",
+      "durata": 336,
+      "titolo": "Find Edges & Neon Overlays | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=gEWfYGCejsU"
+    },
+    {
+      "n": 244,
+      "id": "B-6XRRtxdSE",
+      "durata": 472,
+      "titolo": "CC Bubbles | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=B-6XRRtxdSE"
+    },
+    {
+      "n": 245,
+      "id": "2sQ0R6zQeYY",
+      "durata": 300,
+      "titolo": "Brush Strokes | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=2sQ0R6zQeYY"
+    },
+    {
+      "n": 246,
+      "id": "luVfpqT_rYg",
+      "durata": 333,
+      "titolo": "Mosaic | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=luVfpqT_rYg"
+    },
+    {
+      "n": 247,
+      "id": "2_nRHBNmCuQ",
+      "durata": 153,
+      "titolo": "Mesh Warp | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=2_nRHBNmCuQ"
+    },
+    {
+      "n": 248,
+      "id": "Rp6iKBfOfgg",
+      "durata": 555,
+      "titolo": "Reshape | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=Rp6iKBfOfgg"
+    },
+    {
+      "n": 249,
+      "id": "Qg9eeziEpJo",
+      "durata": 309,
+      "titolo": "Warp | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=Qg9eeziEpJo"
+    },
+    {
+      "n": 250,
+      "id": "4N2xvjYoLTM",
+      "durata": 1160,
+      "titolo": "Displacement Map & Glitch Transition | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=4N2xvjYoLTM"
+    },
+    {
+      "n": 251,
+      "id": "X-SpnyETdEA",
+      "durata": 240,
+      "titolo": "Emboss + Color Emboss | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=X-SpnyETdEA"
+    },
+    {
+      "n": 252,
+      "id": "F0FRc-oORS0",
+      "durata": 159,
+      "titolo": "CC Twister | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=F0FRc-oORS0"
+    },
+    {
+      "n": 253,
+      "id": "acYRLZGEYmc",
+      "durata": 283,
+      "titolo": "Gradient Wipe | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=acYRLZGEYmc"
+    },
+    {
+      "n": 254,
+      "id": "XC-Pd_wNbbM",
+      "durata": 1454,
+      "titolo": "Card Wipe + Card Dance & Holograms | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=XC-Pd_wNbbM"
+    },
+    {
+      "n": 255,
+      "id": "0n0pZp_BA2w",
+      "durata": 232,
+      "titolo": "CC Light Sweep | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=0n0pZp_BA2w"
+    },
+    {
+      "n": 256,
+      "id": "6O2I2oLgw4E",
+      "durata": 102,
+      "titolo": "Block Dissolve | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=6O2I2oLgw4E"
+    },
+    {
+      "n": 257,
+      "id": "zbrO6GrxtQg",
+      "durata": 1756,
+      "titolo": "Designing Characters for Rigging in After Effects",
+      "url": "https://www.youtube.com/watch?v=zbrO6GrxtQg"
+    },
+    {
+      "n": 258,
+      "id": "k5b_kRqgky8",
+      "durata": 799,
+      "titolo": "Ripple + CC Ripple Pulse | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=k5b_kRqgky8"
+    },
+    {
+      "n": 259,
+      "id": "c_dn9kPHmhA",
+      "durata": 449,
+      "titolo": "Magnify | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=c_dn9kPHmhA"
+    },
+    {
+      "n": 260,
+      "id": "oGw-o6eMbgI",
+      "durata": 96,
+      "titolo": "Scatter | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=oGw-o6eMbgI"
+    },
+    {
+      "n": 261,
+      "id": "njLTViB1dTk",
+      "durata": 308,
+      "titolo": "Detail-Preserving Upscale | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=njLTViB1dTk"
+    },
+    {
+      "n": 262,
+      "id": "xhIJdj_dA7U",
+      "durata": 203,
+      "titolo": "Checkerboard | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=xhIJdj_dA7U"
+    },
+    {
+      "n": 263,
+      "id": "vagmclmkMU4",
+      "durata": 298,
+      "titolo": "CC Spotlight | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=vagmclmkMU4"
+    },
+    {
+      "n": 264,
+      "id": "sZjtBJX_Its",
+      "durata": 233,
+      "titolo": "CC Split + CC Split 2 | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=sZjtBJX_Its"
+    },
+    {
+      "n": 265,
+      "id": "wxOL7Cjm-is",
+      "durata": 210,
+      "titolo": "CC Slant | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=wxOL7Cjm-is"
+    },
+    {
+      "n": 266,
+      "id": "c2TT33Vn0OU",
+      "durata": 747,
+      "titolo": "CC Rainfall + CC Snowfall | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=c2TT33Vn0OU"
+    },
+    {
+      "n": 267,
+      "id": "HNu77TCadtE",
+      "durata": 205,
+      "titolo": "CC Burn Film | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=HNu77TCadtE"
+    },
+    {
+      "n": 268,
+      "id": "AbY7V6bJITA",
+      "durata": 268,
+      "titolo": "Wave Warp | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=AbY7V6bJITA"
+    },
+    {
+      "n": 269,
+      "id": "u0Eru4q2qek",
+      "durata": 201,
+      "titolo": "CC Scale Wipe + CC Radial ScaleWipe | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=u0Eru4q2qek"
+    },
+    {
+      "n": 270,
+      "id": "YEiAz-BddNs",
+      "durata": 161,
+      "titolo": "CC Light Wipe | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=YEiAz-BddNs"
+    },
+    {
+      "n": 271,
+      "id": "BC30h50BHqo",
+      "durata": 174,
+      "titolo": "CC Grid Wipe + CC Line-Sweep + CC Jaws | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=BC30h50BHqo"
+    },
+    {
+      "n": 272,
+      "id": "QcLSKGk7G4s",
+      "durata": 471,
+      "titolo": "CC Glass Wipe + CC Image Wipe + CC WarpoMatic | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=QcLSKGk7G4s"
+    },
+    {
+      "n": 273,
+      "id": "lNYgKQPU2Pk",
+      "durata": 304,
+      "titolo": "Audio | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=lNYgKQPU2Pk"
+    },
+    {
+      "n": 274,
+      "id": "MfyN1bBe8rE",
+      "durata": 127,
+      "titolo": "4-Color Gradient | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=MfyN1bBe8rE"
+    },
+    {
+      "n": 275,
+      "id": "vNWMxYpv6js",
+      "durata": 151,
+      "titolo": "Posterize | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=vNWMxYpv6js"
+    },
+    {
+      "n": 276,
+      "id": "EMHcq7YOhfQ",
+      "durata": 501,
+      "titolo": "Numbers + Timecode | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=EMHcq7YOhfQ"
+    },
+    {
+      "n": 277,
+      "id": "L46aRRGkb58",
+      "durata": 642,
+      "titolo": "CC Bend It + CC Bender | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=L46aRRGkb58"
+    },
+    {
+      "n": 278,
+      "id": "ESaxBxvt6Us",
+      "durata": 335,
+      "titolo": "Beam | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=ESaxBxvt6Us"
+    },
+    {
+      "n": 279,
+      "id": "HhY6NqWRU_M",
+      "durata": 332,
+      "titolo": "Optics Compensation + CC Lens | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=HhY6NqWRU_M"
+    },
+    {
+      "n": 280,
+      "id": "1Bcq4j69RBg",
+      "durata": 154,
+      "titolo": "Venetian Blinds | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=1Bcq4j69RBg"
+    },
+    {
+      "n": 281,
+      "id": "Iu1E9M1EDHY",
+      "durata": 209,
+      "titolo": "Posterize Time | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=Iu1E9M1EDHY"
+    },
+    {
+      "n": 282,
+      "id": "03JF-PxF1gE",
+      "durata": 192,
+      "titolo": "Bulge | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=03JF-PxF1gE"
+    },
+    {
+      "n": 283,
+      "id": "7znw7vPlM2E",
+      "durata": 1697,
+      "titolo": "How I animated my logo // After Effects Workflow Tutorial",
+      "url": "https://www.youtube.com/watch?v=7znw7vPlM2E"
+    },
+    {
+      "n": 284,
+      "id": "9XMohV-HL-0",
+      "durata": 120,
+      "titolo": "Mirror | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=9XMohV-HL-0"
+    },
+    {
+      "n": 285,
+      "id": "YQRdM_hus4k",
+      "durata": 318,
+      "titolo": "CC Block Load | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=YQRdM_hus4k"
+    },
+    {
+      "n": 286,
+      "id": "2XrcDJI8dhc",
+      "durata": 174,
+      "titolo": "CC Scatterize | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=2XrcDJI8dhc"
+    },
+    {
+      "n": 287,
+      "id": "nzapxMlX74A",
+      "durata": 163,
+      "titolo": "Drop Shadow | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=nzapxMlX74A"
+    },
+    {
+      "n": 288,
+      "id": "v7pqZ9gtn8I",
+      "durata": 205,
+      "titolo": "Extract | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=v7pqZ9gtn8I"
+    },
+    {
+      "n": 289,
+      "id": "5Ug1sVc7uYE",
+      "durata": 207,
+      "titolo": "Grid | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=5Ug1sVc7uYE"
+    },
+    {
+      "n": 290,
+      "id": "yb-wbWtJnng",
+      "durata": 407,
+      "titolo": "Circle + Ellipse | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=yb-wbWtJnng"
+    },
+    {
+      "n": 291,
+      "id": "WPo-dkPiynI",
+      "durata": 935,
+      "titolo": "CC Glass + CC Plastic + CC Blobbylize | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=WPo-dkPiynI"
+    },
+    {
+      "n": 292,
+      "id": "9do6TuDBYEQ",
+      "durata": 246,
+      "titolo": "Polar Coordinates | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=9do6TuDBYEQ"
+    },
+    {
+      "n": 293,
+      "id": "eBtk3tN_91o",
+      "durata": 113,
+      "titolo": "CC Vignette | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=eBtk3tN_91o"
+    },
+    {
+      "n": 294,
+      "id": "N2qxF8V57FE",
+      "durata": 574,
+      "titolo": "Echo & Onion Skinning + Auto Smears | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=N2qxF8V57FE"
+    },
+    {
+      "n": 295,
+      "id": "o4w2RAnsElk",
+      "durata": 562,
+      "titolo": "Using the TourBox Neo in Adobe After Effects // Tech Review",
+      "url": "https://www.youtube.com/watch?v=o4w2RAnsElk"
+    },
+    {
+      "n": 296,
+      "id": "2HwYIQWSQb8",
+      "durata": 48,
+      "titolo": "Sharpen | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=2HwYIQWSQb8"
+    },
+    {
+      "n": 297,
+      "id": "s4bAXwpcj-0",
+      "durata": 73,
+      "titolo": "Brightness & Contrast | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=s4bAXwpcj-0"
+    },
+    {
+      "n": 298,
+      "id": "Jb9YMWrVHLk",
+      "durata": 103,
+      "titolo": "Twirl | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=Jb9YMWrVHLk"
+    },
+    {
+      "n": 299,
+      "id": "pWSNY7XvN-A",
+      "durata": 229,
+      "titolo": "Noise + Noise HLS + Noise HLS Auto | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=pWSNY7XvN-A"
+    },
+    {
+      "n": 300,
+      "id": "Dalmctq8UQo",
+      "durata": 2851,
+      "titolo": "Recreating the A24 Logo // After Effects Tutorial",
+      "url": "https://www.youtube.com/watch?v=Dalmctq8UQo"
+    },
+    {
+      "n": 301,
+      "id": "zW3Oj2X9oEY",
+      "durata": 239,
+      "titolo": "Expression Controls | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=zW3Oj2X9oEY"
+    },
+    {
+      "n": 302,
+      "id": "85XJHcAydVU",
+      "durata": 1005,
+      "titolo": "Colorama | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=85XJHcAydVU"
+    },
+    {
+      "n": 303,
+      "id": "7BUnCtU9ARY",
+      "durata": 65,
+      "titolo": "Directional Blur | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=7BUnCtU9ARY"
+    },
+    {
+      "n": 304,
+      "id": "ZZiabVb-OEg",
+      "durata": 73,
+      "titolo": "Solid Composite | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=ZZiabVb-OEg"
+    },
+    {
+      "n": 305,
+      "id": "1hhA-21q8Xw",
+      "durata": 73,
+      "titolo": "Invert | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=1hhA-21q8Xw"
+    },
+    {
+      "n": 306,
+      "id": "x4jHZoUk2uc",
+      "durata": 148,
+      "titolo": "Channel Blur | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=x4jHZoUk2uc"
+    },
+    {
+      "n": 307,
+      "id": "-JzYpi6Uyb4",
+      "durata": 136,
+      "titolo": "Grow Bounds | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=-JzYpi6Uyb4"
+    },
+    {
+      "n": 308,
+      "id": "o9O-SK4j5yc",
+      "durata": 129,
+      "titolo": "Vibrance | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=o9O-SK4j5yc"
+    },
+    {
+      "n": 309,
+      "id": "jZj0hioZYoM",
+      "durata": 290,
+      "titolo": "Noise Alpha | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=jZj0hioZYoM"
+    },
+    {
+      "n": 310,
+      "id": "MyEZcFBwloY",
+      "durata": 141,
+      "titolo": "Fast Box Blur + Gaussian Blur | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=MyEZcFBwloY"
+    },
+    {
+      "n": 311,
+      "id": "zorqDUC-aVc",
+      "durata": 2713,
+      "titolo": "How I Animated the Effects of After Effects Title",
+      "url": "https://www.youtube.com/watch?v=zorqDUC-aVc"
+    },
+    {
+      "n": 312,
+      "id": "JhdhSF2ibgQ",
+      "durata": 117,
+      "titolo": "Gradient Ramp | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=JhdhSF2ibgQ"
+    },
+    {
+      "n": 313,
+      "id": "HiKTFo-PYAg",
+      "durata": 308,
+      "titolo": "Turbulent Displace | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=HiKTFo-PYAg"
+    },
+    {
+      "n": 314,
+      "id": "8lCEc-H3JJU",
+      "durata": 203,
+      "titolo": "Simple Choker | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=8lCEc-H3JJU"
+    },
+    {
+      "n": 315,
+      "id": "J77LkU-aiIM",
+      "durata": 154,
+      "titolo": "Bezier Warp | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=J77LkU-aiIM"
+    },
+    {
+      "n": 316,
+      "id": "y6R1_9E0tPo",
+      "durata": 187,
+      "titolo": "Cell Pattern | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=y6R1_9E0tPo"
+    },
+    {
+      "n": 317,
+      "id": "8EqSWjWqidc",
+      "durata": 347,
+      "titolo": "Talking With Jake // About Some Stuff",
+      "url": "https://www.youtube.com/watch?v=8EqSWjWqidc"
+    },
+    {
+      "n": 318,
+      "id": "NeUrbL0oadc",
+      "durata": 750,
+      "titolo": "Corner Pin + CC Power Pin | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=NeUrbL0oadc"
+    },
+    {
+      "n": 319,
+      "id": "zfmuXUgATpo",
+      "durata": 561,
+      "titolo": "Set Matte | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=zfmuXUgATpo"
+    },
+    {
+      "n": 320,
+      "id": "Y217431eGeM",
+      "durata": 102,
+      "titolo": "Bevel Alpha + Bevel Edges | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=Y217431eGeM"
+    },
+    {
+      "n": 321,
+      "id": "OGEENhaGDL8",
+      "durata": 244,
+      "titolo": "Threshold + CC Threshold + CC Threshold RGB | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=OGEENhaGDL8"
+    },
+    {
+      "n": 322,
+      "id": "76LQhG-nl_0",
+      "durata": 297,
+      "titolo": "Hue/Saturation | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=76LQhG-nl_0"
+    },
+    {
+      "n": 323,
+      "id": "fybg41bOoLE",
+      "durata": 245,
+      "titolo": "CC Page Turn | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=fybg41bOoLE"
+    },
+    {
+      "n": 324,
+      "id": "UOEFos3tyHs",
+      "durata": 128,
+      "titolo": "CC Cross Blur | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=UOEFos3tyHs"
+    },
+    {
+      "n": 325,
+      "id": "QhKqU1ZHUJ4",
+      "durata": 152,
+      "titolo": "Unsharp Mask | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=QhKqU1ZHUJ4"
+    },
+    {
+      "n": 326,
+      "id": "UptUlJdoS0M",
+      "durata": 305,
+      "titolo": "Motion Tile + CC Repetile | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=UptUlJdoS0M"
+    },
+    {
+      "n": 327,
+      "id": "JChsjyYSA2A",
+      "durata": 393,
+      "titolo": "Transform | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=JChsjyYSA2A"
+    },
+    {
+      "n": 328,
+      "id": "kdttSozSLG4",
+      "durata": 340,
+      "titolo": "Fractal Noise + Turbulent Noise | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=kdttSozSLG4"
+    },
+    {
+      "n": 329,
+      "id": "uV83WKGQw8Q",
+      "durata": 276,
+      "titolo": "CC Ball Action | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=uV83WKGQw8Q"
+    },
+    {
+      "n": 330,
+      "id": "nP47ynBc3B8",
+      "durata": 677,
+      "titolo": "Levels + Levels (Individual Controls) + Curves | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=nP47ynBc3B8"
+    },
+    {
+      "n": 331,
+      "id": "4hpvPSexGOg",
+      "durata": 384,
+      "titolo": "Radial Blur + CC Radial Blur + CC Radial Fast Blur | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=4hpvPSexGOg"
+    },
+    {
+      "n": 332,
+      "id": "trNkh341o6s",
+      "durata": 591,
+      "titolo": "CC Composite & Faux 3D Extrusion | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=trNkh341o6s"
+    },
+    {
+      "n": 333,
+      "id": "VoyS7UsjZTY",
+      "durata": 176,
+      "titolo": "Linear Wipe + Radial Wipe + Iris Wipe | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=VoyS7UsjZTY"
+    },
+    {
+      "n": 334,
+      "id": "jJ5MJoL2X_I",
+      "durata": 322,
+      "titolo": "CC Drizzle | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=jJ5MJoL2X_I"
+    },
+    {
+      "n": 335,
+      "id": "ibfYiy--9Hs",
+      "durata": 577,
+      "titolo": "Minimax & Long Shadows | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=ibfYiy--9Hs"
+    },
+    {
+      "n": 336,
+      "id": "3DYJQO70B7M",
+      "durata": 213,
+      "titolo": "Offset & Animated Textures | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=3DYJQO70B7M"
+    },
+    {
+      "n": 337,
+      "id": "euIDwp4bsi0",
+      "durata": 301,
+      "titolo": "Fill + Tint + Tritone + CC Toner | Effects of After Effects",
+      "url": "https://www.youtube.com/watch?v=euIDwp4bsi0"
+    },
+    {
+      "n": 338,
+      "id": "bbd5T6xbRVs",
+      "durata": 4353,
+      "titolo": "Simple Head Rig with Duik Bassel | After Effects Character Rigging",
+      "url": "https://www.youtube.com/watch?v=bbd5T6xbRVs"
+    },
+    {
+      "n": 339,
+      "id": "i63vPXJ00r0",
+      "durata": 2148,
+      "titolo": "Duik Bassel Jumpstart | After Effects Character Rigging",
+      "url": "https://www.youtube.com/watch?v=i63vPXJ00r0"
+    },
+    {
+      "n": 340,
+      "id": "0nd1Zs-NINI",
+      "durata": 1852,
+      "titolo": "EASY 2D Smoke & Hair In After Effects",
+      "url": "https://www.youtube.com/watch?v=0nd1Zs-NINI"
+    },
+    {
+      "n": 341,
+      "id": "2h9ZfUHVG6Q",
+      "durata": 1082,
+      "titolo": "linear(); | After Effects Expressions",
+      "url": "https://www.youtube.com/watch?v=2h9ZfUHVG6Q"
+    },
+    {
+      "n": 342,
+      "id": "k4QqLpxbEKI",
+      "durata": 1494,
+      "titolo": "if/else Conditional Statements | After Effects Expressions",
+      "url": "https://www.youtube.com/watch?v=k4QqLpxbEKI"
+    },
+    {
+      "n": 343,
+      "id": "Y6w7qk_zC7Q",
+      "durata": 1046,
+      "titolo": "Understanding Mattes In After Effects",
+      "url": "https://www.youtube.com/watch?v=Y6w7qk_zC7Q"
+    },
+    {
+      "n": 344,
+      "id": "i_RnkwFu0Hc",
+      "durata": 1181,
+      "titolo": "wiggle(); and random(); | After Effects Expressions",
+      "url": "https://www.youtube.com/watch?v=i_RnkwFu0Hc"
+    },
+    {
+      "n": 345,
+      "id": "8ei_cj6A2Gg",
+      "durata": 897,
+      "titolo": "You NEED to be using Null Objects in After Effects",
+      "url": "https://www.youtube.com/watch?v=8ei_cj6A2Gg"
+    },
+    {
+      "n": 346,
+      "id": "CVliDoNgoCg",
+      "durata": 2073,
+      "titolo": "sourceRectAtTime(); | After Effects Expressions",
+      "url": "https://www.youtube.com/watch?v=CVliDoNgoCg"
+    }
+  ]
+}

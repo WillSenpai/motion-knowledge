@@ -33,3 +33,8 @@ Togliere elementi invece di aggiungerli, tenere il testo vicino al volto (appena
 ## Collegamenti
 - [[bart-vfx]]
 - [[easing-curves]]
+
+
+## Teoria e fonti (23/11/2026)
+Tuts+ («The principles of motion design», Jess Riley) elenca i principi di design alla base del movimento: gerarchia (ordine di lettura via scala, colore, allineamento), equilibrio e tensione, contrasto, spazio negativo, ripetizione e ritmo. Sono definizioni generali, senza valori numerici. Per portarli nel tempo vedi [[sequenza-e-gerarchia-nel-tempo]]; per i margini di sicurezza e i valori esatti vedi [[organizzazione-progetto-cartelle-e-riferimenti]]. Nei tutorial di Vane Motion un tracciamento va posato su un punto di buon contrasto (3VtcngXNaCQ, 13:23) e il testo piccolo deve restare leggibile dopo ogni elaborazione (NUQyUctGQIQ, 32:17).
+- Fonte: https://design.tutsplus.com/the-principles-of-motion-design--ytc-79c

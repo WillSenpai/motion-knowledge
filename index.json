@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-23T11:50:14.867Z",
+  "generato": "2026-11-23T13:49:42.867Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -13632,6 +13632,200 @@
       "file": {}
     },
     {
+      "id": "knowledge-animazione-secondaria-a-strati",
+      "slug": "animazione-secondaria-a-strati",
+      "name": "Animazione secondaria a strati",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "animazione secondaria",
+        "secondary animation",
+        "layered animation",
+        "a strati",
+        "rinforzare senza distrarre",
+        "azione di supporto",
+        "dettaglio"
+      ],
+      "tags": [],
+      "note": "knowledge/animazione-secondaria-a-strati.md",
+      "updated": "2026-11-23",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-anticipazione-prima-del-movimento",
+      "slug": "anticipazione-prima-del-movimento",
+      "name": "Anticipazione prima del movimento",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "anticipazione",
+        "anticipation",
+        "movimento opposto",
+        "preparazione",
+        "wind-up",
+        "richiamo dell'attenzione",
+        "step back",
+        "prima dell'azione"
+      ],
+      "tags": [],
+      "note": "knowledge/anticipazione-prima-del-movimento.md",
+      "updated": "2026-11-23",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-audio-densita-sfx-silenzio",
+      "slug": "audio-densita-sfx-silenzio",
+      "name": "Densità degli effetti sonori: quando non mettere un suono",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "audio",
+        "sfx",
+        "effetti sonori",
+        "densità",
+        "silenzio",
+        "whoosh",
+        "ripetizione",
+        "voce",
+        "sound design",
+        "evento visivo",
+        "kinetic typography",
+        "quando evitare"
+      ],
+      "tags": [],
+      "note": "knowledge/audio-densita-sfx-silenzio.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "RELATED_TO": [
+          "audio-sync-transiente-frame",
+          "audio-ducking-voce-prima"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-audio-ducking-voce-prima",
+      "slug": "audio-ducking-voce-prima",
+      "name": "Ducking voce-prima: abbassare la musica sotto il parlato",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "audio",
+        "ducking",
+        "musica",
+        "voce",
+        "narrazione",
+        "sidechain",
+        "inviluppo",
+        "attack",
+        "release",
+        "hold",
+        "mix",
+        "missaggio",
+        "intelligibilità"
+      ],
+      "tags": [],
+      "note": "knowledge/audio-ducking-voce-prima.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "RELATED_TO": [
+          "audio-loudness-master-misura",
+          "audio-densita-sfx-silenzio"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-audio-loudness-master-misura",
+      "slug": "audio-loudness-master-misura",
+      "name": "Loudness del master: normalizzare e misurare il file esportato",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "audio",
+        "loudness",
+        "LUFS",
+        "true peak",
+        "dBTP",
+        "master",
+        "normalizzazione",
+        "limiter",
+        "ebur128",
+        "loudnorm",
+        "youtube",
+        "shorts",
+        "clipping"
+      ],
+      "tags": [],
+      "note": "knowledge/audio-loudness-master-misura.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "RELATED_TO": [
+          "audio-ducking-voce-prima"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-audio-sync-transiente-frame",
+      "slug": "audio-sync-transiente-frame",
+      "name": "Sincronizzare il transiente di un effetto sonoro al frame visivo",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "audio",
+        "sfx",
+        "effetto sonoro",
+        "sincronizzazione",
+        "sync",
+        "transiente",
+        "frame",
+        "offset",
+        "campioni",
+        "fps",
+        "29.97",
+        "sound design",
+        "whoosh",
+        "impact"
+      ],
+      "tags": [],
+      "note": "knowledge/audio-sync-transiente-frame.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "RELATED_TO": [
+          "cut-sync-at-motion-peak",
+          "audio-densita-sfx-silenzio"
+        ]
+      },
+      "file": {}
+    },
+    {
       "id": "knowledge-clean-composition-layout",
       "slug": "clean-composition-layout",
       "name": "Composizione pulita e leggibile",
@@ -13652,6 +13846,32 @@
       "tags": [],
       "note": "knowledge/clean-composition-layout.md",
       "updated": "2026-11-20",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-coerenza-easing-tra-elementi-sincronizzati",
+      "slug": "coerenza-easing-tra-elementi-sincronizzati",
+      "name": "Coerenza dell'easing tra elementi che si muovono insieme",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "coerenza",
+        "consistenza",
+        "stesso easing",
+        "elementi sincronizzati",
+        "copiare easing",
+        "ease copy",
+        "proprietà collegate",
+        "rifinire molti keyframe"
+      ],
+      "tags": [],
+      "note": "knowledge/coerenza-easing-tra-elementi-sincronizzati.md",
+      "updated": "2026-11-23",
       "relazioni": {},
       "file": {}
     },
@@ -13789,6 +14009,33 @@
       "file": {}
     },
     {
+      "id": "knowledge-esagerazione-in-base-al-tipo-di-lavoro",
+      "slug": "esagerazione-in-base-al-tipo-di-lavoro",
+      "name": "Esagerazione dosata sul tipo di lavoro",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "esagerazione",
+        "exaggeration",
+        "moderazione",
+        "moderation",
+        "realismo",
+        "caricatura",
+        "tono",
+        "cliente",
+        "dose degli effetti"
+      ],
+      "tags": [],
+      "note": "knowledge/esagerazione-in-base-al-tipo-di-lavoro.md",
+      "updated": "2026-11-23",
+      "relazioni": {},
+      "file": {}
+    },
+    {
       "id": "knowledge-focale-e-prospettiva",
       "slug": "focale-e-prospettiva",
       "name": "Focale della camera e prospettiva",
@@ -13830,6 +14077,63 @@
       "tags": [],
       "note": "knowledge/font-pairing-hierarchy.md",
       "updated": "2026-11-20",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-graph-editor-value-graph-o-speed-graph",
+      "slug": "graph-editor-value-graph-o-speed-graph",
+      "name": "Graph Editor: value graph o speed graph",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "graph editor",
+        "value graph",
+        "speed graph",
+        "grafico del valore",
+        "grafico della velocità",
+        "separate dimensions",
+        "rove across time",
+        "motion path",
+        "ease a più livelli"
+      ],
+      "tags": [],
+      "note": "knowledge/graph-editor-value-graph-o-speed-graph.md",
+      "updated": "2026-11-23",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-influenza-easing-valori-di-riferimento",
+      "slug": "influenza-easing-valori-di-riferimento",
+      "name": "Influenza dell'easing: valori di riferimento",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "influenza",
+        "influence",
+        "percentuale",
+        "keyframe velocity",
+        "maniglie",
+        "handle",
+        "75%",
+        "90%",
+        "100%",
+        "velocità zero",
+        "easy ease",
+        "curva ripida"
+      ],
+      "tags": [],
+      "note": "knowledge/influenza-easing-valori-di-riferimento.md",
+      "updated": "2026-11-23",
       "relazioni": {},
       "file": {}
     },
@@ -13910,6 +14214,32 @@
       "file": {}
     },
     {
+      "id": "knowledge-loop-continuo-stato-finale-uguale-iniziale",
+      "slug": "loop-continuo-stato-finale-uguale-iniziale",
+      "name": "Loop continuo: stato finale uguale all'iniziale",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "loop",
+        "loop perfetto",
+        "ripartenza",
+        "stato finale",
+        "stato iniziale",
+        "copiare il primo keyframe",
+        "camera in loop",
+        "ciclo"
+      ],
+      "tags": [],
+      "note": "knowledge/loop-continuo-stato-finale-uguale-iniziale.md",
+      "updated": "2026-11-23",
+      "relazioni": {},
+      "file": {}
+    },
+    {
       "id": "knowledge-lottie-deterministic-seek",
       "slug": "lottie-deterministic-seek",
       "name": "Lottie locale: seek deterministico e controllo dei frame",
@@ -13973,6 +14303,33 @@
       "tags": [],
       "note": "knowledge/masking.md",
       "updated": "2026-11-19",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-materialita-e-peso-del-movimento",
+      "slug": "materialita-e-peso-del-movimento",
+      "name": "Materialità: il movimento racconta il materiale",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "materialità",
+        "materiale",
+        "peso",
+        "gomma",
+        "solido",
+        "rigido",
+        "elasticità",
+        "carattere dell'oggetto",
+        "credibilità del movimento"
+      ],
+      "tags": [],
+      "note": "knowledge/materialita-e-peso-del-movimento.md",
+      "updated": "2026-11-23",
       "relazioni": {},
       "file": {}
     },
@@ -14075,6 +14432,33 @@
       "file": {}
     },
     {
+      "id": "knowledge-movimento-camera-fluido-senza-arresto",
+      "slug": "movimento-camera-fluido-senza-arresto",
+      "name": "Movimento di camera fluido, senza arresto netto",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "camera fluida",
+        "smooth camera",
+        "tre keyframe",
+        "three keyframe",
+        "rotazione",
+        "zero line",
+        "rimbalzo non voluto",
+        "parenting null",
+        "movimenti sovrapposti"
+      ],
+      "tags": [],
+      "note": "knowledge/movimento-camera-fluido-senza-arresto.md",
+      "updated": "2026-11-23",
+      "relazioni": {},
+      "file": {}
+    },
+    {
       "id": "knowledge-null-camera-rig",
       "slug": "null-camera-rig",
       "name": "Rig camera 3D con null controller",
@@ -14172,6 +14556,34 @@
       "file": {}
     },
     {
+      "id": "knowledge-organizzazione-progetto-cartelle-e-riferimenti",
+      "slug": "organizzazione-progetto-cartelle-e-riferimenti",
+      "name": "Organizzazione del progetto, riferimenti e valori esatti",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "organizzazione progetto",
+        "cartelle",
+        "assets",
+        "references",
+        "riferimenti",
+        "naming",
+        "valori esatti",
+        "workflow",
+        "studiare i riferimenti",
+        "template"
+      ],
+      "tags": [],
+      "note": "knowledge/organizzazione-progetto-cartelle-e-riferimenti.md",
+      "updated": "2026-11-23",
+      "relazioni": {},
+      "file": {}
+    },
+    {
       "id": "knowledge-overlapping-null-chain",
       "slug": "overlapping-null-chain",
       "name": "Catena di null con keyframe sovrapposti",
@@ -14193,6 +14605,61 @@
       "tags": [],
       "note": "knowledge/overlapping-null-chain.md",
       "updated": "2026-11-20",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-overshoot-e-assestamento",
+      "slug": "overshoot-e-assestamento",
+      "name": "Overshoot, rimbalzo e assestamento",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "overshoot",
+        "settle",
+        "assestamento",
+        "rimbalzo",
+        "bounce",
+        "spring",
+        "molla",
+        "elastico",
+        "smorzamento",
+        "damping",
+        "superare la posizione finale"
+      ],
+      "tags": [],
+      "note": "knowledge/overshoot-e-assestamento.md",
+      "updated": "2026-11-23",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-parallasse-profondita-z-dei-livelli",
+      "slug": "parallasse-profondita-z-dei-livelli",
+      "name": "Parallasse: livelli a profondità diverse",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "parallasse",
+        "parallax",
+        "profondità",
+        "asse Z",
+        "distanza dalla camera",
+        "livelli 3D",
+        "primo piano",
+        "sfondo"
+      ],
+      "tags": [],
+      "note": "knowledge/parallasse-profondita-z-dei-livelli.md",
+      "updated": "2026-11-23",
       "relazioni": {},
       "file": {}
     },
@@ -14416,6 +14883,33 @@
       "file": {}
     },
     {
+      "id": "knowledge-sequenza-e-gerarchia-nel-tempo",
+      "slug": "sequenza-e-gerarchia-nel-tempo",
+      "name": "Sequenza e gerarchia nel tempo",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "sequencing",
+        "sequenza",
+        "gerarchia nel tempo",
+        "ordine di entrata",
+        "momenti chiave",
+        "blocking",
+        "attenzione",
+        "ordine di lettura",
+        "ritmo"
+      ],
+      "tags": [],
+      "note": "knowledge/sequenza-e-gerarchia-nel-tempo.md",
+      "updated": "2026-11-23",
+      "relazioni": {},
+      "file": {}
+    },
+    {
       "id": "knowledge-shake-richer-scene",
       "slug": "shake-richer-scene",
       "name": "Lo shake funziona meglio su scene ricche",
@@ -14436,6 +14930,87 @@
       "tags": [],
       "note": "knowledge/shake-richer-scene.md",
       "updated": "2026-11-20",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-slow-in-slow-out-peso-e-accelerazione",
+      "slug": "slow-in-slow-out-peso-e-accelerazione",
+      "name": "Slow in e slow out: accelerazione e peso",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "slow in slow out",
+        "ease in",
+        "ease out",
+        "accelerazione",
+        "decelerazione",
+        "inerzia",
+        "peso",
+        "curva ripida",
+        "curva piatta",
+        "frenata"
+      ],
+      "tags": [],
+      "note": "knowledge/slow-in-slow-out-peso-e-accelerazione.md",
+      "updated": "2026-11-23",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-smear-stretch-alla-velocita-massima",
+      "slug": "smear-stretch-alla-velocita-massima",
+      "name": "Smear: allungare l'oggetto alla velocità massima",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "smear",
+        "scia deformata",
+        "stretch in velocità",
+        "motion blur vettoriale",
+        "movimento veloce",
+        "deformazione",
+        "velocità massima",
+        "frame intermedio"
+      ],
+      "tags": [],
+      "note": "knowledge/smear-stretch-alla-velocita-massima.md",
+      "updated": "2026-11-23",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-squash-and-stretch-principio",
+      "slug": "squash-and-stretch-principio",
+      "name": "Squash and stretch: peso e volume",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "squash and stretch",
+        "schiacciamento",
+        "allungamento",
+        "volume costante",
+        "peso",
+        "elasticità",
+        "deformazione",
+        "impatto",
+        "anchor point"
+      ],
+      "tags": [],
+      "note": "knowledge/squash-and-stretch-principio.md",
+      "updated": "2026-11-23",
       "relazioni": {},
       "file": {}
     },
@@ -14485,6 +15060,33 @@
       "tags": [],
       "note": "knowledge/stroke-line-primitives.md",
       "updated": "2026-11-20",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-struttura-narrativa-breve-hook-curiosita-finale",
+      "slug": "struttura-narrativa-breve-hook-curiosita-finale",
+      "name": "Struttura narrativa breve: hook, curiosità, finale",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "script",
+        "sceneggiatura",
+        "hook",
+        "curiosità",
+        "finale epico",
+        "storia breve",
+        "narrazione",
+        "documentario animato",
+        "struttura in tre parti"
+      ],
+      "tags": [],
+      "note": "knowledge/struttura-narrativa-breve-hook-curiosita-finale.md",
+      "updated": "2026-11-23",
       "relazioni": {},
       "file": {}
     },
@@ -14618,6 +15220,87 @@
       "tags": [],
       "note": "knowledge/time-reverse-keyframes.md",
       "updated": "2026-11-20",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-timing-e-spacing-distanza-tra-frame",
+      "slug": "timing-e-spacing-distanza-tra-frame",
+      "name": "Timing e spacing: la distanza tra i frame",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "timing",
+        "spacing",
+        "distanza tra i frame",
+        "onion skin",
+        "tracciato dei frame",
+        "stessi keyframe stesso tempo",
+        "feeling del movimento"
+      ],
+      "tags": [],
+      "note": "knowledge/timing-e-spacing-distanza-tra-frame.md",
+      "updated": "2026-11-23",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-tipi-di-keyframe-lineare-ease-hold",
+      "slug": "tipi-di-keyframe-lineare-ease-hold",
+      "name": "Tipi di keyframe: lineare, ease e hold",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "keyframe lineare",
+        "linear",
+        "hold keyframe",
+        "keyframe a scatto",
+        "easy ease",
+        "interpolazione",
+        "quando usare movimento lineare",
+        "pop-in"
+      ],
+      "tags": [],
+      "note": "knowledge/tipi-di-keyframe-lineare-ease-hold.md",
+      "updated": "2026-11-23",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-transizioni-di-stato-ui-idle-hover",
+      "slug": "transizioni-di-stato-ui-idle-hover",
+      "name": "Transizioni di stato nelle interfacce (idle, hover)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "stati",
+        "state",
+        "idle",
+        "hover",
+        "interazione",
+        "transizione",
+        "componente",
+        "toggle",
+        "UI motion",
+        "web",
+        "snappy",
+        "reattività"
+      ],
+      "tags": [],
+      "note": "knowledge/transizioni-di-stato-ui-idle-hover.md",
+      "updated": "2026-11-23",
       "relazioni": {},
       "file": {}
     },
@@ -22449,6 +23132,41 @@
       "da": "zoom-scala-controller",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/zoom-scala-controller/previews/zoom-out/confronto.json"
+    },
+    {
+      "da": "audio-densita-sfx-silenzio",
+      "tipo": "RELATED_TO",
+      "a": "audio-sync-transiente-frame"
+    },
+    {
+      "da": "audio-densita-sfx-silenzio",
+      "tipo": "RELATED_TO",
+      "a": "audio-ducking-voce-prima"
+    },
+    {
+      "da": "audio-ducking-voce-prima",
+      "tipo": "RELATED_TO",
+      "a": "audio-loudness-master-misura"
+    },
+    {
+      "da": "audio-ducking-voce-prima",
+      "tipo": "RELATED_TO",
+      "a": "audio-densita-sfx-silenzio"
+    },
+    {
+      "da": "audio-loudness-master-misura",
+      "tipo": "RELATED_TO",
+      "a": "audio-ducking-voce-prima"
+    },
+    {
+      "da": "audio-sync-transiente-frame",
+      "tipo": "RELATED_TO",
+      "a": "cut-sync-at-motion-peak"
+    },
+    {
+      "da": "audio-sync-transiente-frame",
+      "tipo": "RELATED_TO",
+      "a": "audio-densita-sfx-silenzio"
     },
     {
       "da": "lottie-deterministic-seek",
