@@ -105,5 +105,57 @@
   {
     "domanda": "come rendere fluida la camera senza che si fermi di colpo",
     "atteso": "movimento-camera-fluido-senza-arresto"
+  },
+  {
+    "domanda": "quanti LUFS per YouTube podcast e TV, target di loudness per piattaforma",
+    "atteso": "audio-loudness-target-piattaforme"
+  },
+  {
+    "domanda": "in che ordine applicare gain effetti traccia e master nella catena audio",
+    "atteso": "audio-catena-ordine-elaborazione"
+  },
+  {
+    "domanda": "come livellare voci e clip con volumi diversi prima della compressione",
+    "atteso": "audio-livellare-dialogo-per-clip"
+  },
+  {
+    "domanda": "quanto ridurre il rumore di fondo della voce senza artefatti",
+    "atteso": "audio-denoise-conservativo"
+  },
+  {
+    "domanda": "come equalizzare la voce: passa-alto, frequenze fastidiose e aria",
+    "atteso": "audio-eq-voce-correttivo"
+  },
+  {
+    "domanda": "come comprimere la voce: ratio attacco rilascio makeup ed expander",
+    "atteso": "audio-compressione-expander-voce"
+  },
+  {
+    "domanda": "come togliere le esse aspre della voce con il de-esser",
+    "atteso": "audio-de-esser-sibilanti"
+  },
+  {
+    "domanda": "come impostare il limiter sul master per true peak e loudness",
+    "atteso": "audio-limiter-true-peak-master"
+  },
+  {
+    "domanda": "a che livello mettere la musica sotto la voce e come farle spazio con l'EQ",
+    "atteso": "audio-musica-sotto-voce-eq-ducking"
+  },
+  {
+    "domanda": "come accorciare o allungare un brano tagliando sulle battute",
+    "atteso": "audio-montaggio-musica-battute"
+  },
+  {
+    "domanda": "come sincronizzare audio separato e correggere la deriva nel tempo",
+    "atteso": "audio-sincronia-deriva-latenza"
+  },
+  {
+    "domanda": "come togliere click di bocca, respiri e riverbero dalla voce",
+    "atteso": "audio-click-respiri-riverbero"
+  },
+  {
+    "domanda": "come ascoltare e confrontare un mix audio in modo affidabile",
+    "atteso": "audio-monitoraggio-ascolto-ab"
   }
 ]

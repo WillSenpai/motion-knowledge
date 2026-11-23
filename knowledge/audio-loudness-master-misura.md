@@ -24,3 +24,5 @@ Prova del 23/11/2026: -16,1 LUFS (ebur128) / -16,16 (pyloudnorm), true peak -2,0
 ## Collegamenti
 ### RELATED_TO
 - [[audio-ducking-voce-prima]]
+- [[audio-loudness-target-piattaforme]]
+- [[audio-limiter-true-peak-master]]

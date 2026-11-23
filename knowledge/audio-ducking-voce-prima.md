@@ -29,3 +29,4 @@ La riduzione si misura sullo **stem musica** confrontato con la sua copia senza 
 ### RELATED_TO
 - [[audio-loudness-master-misura]]
 - [[audio-densita-sfx-silenzio]]
+- [[audio-musica-sotto-voce-eq-ducking]]
