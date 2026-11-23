@@ -1,0 +1,594 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-166",
+ "slug": "espressioni-loop-tempo",
+ "name": "Espressioni loopOut e time",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Tre forme ruotano di continuo con time*N (ogni forma ha il suo moltiplicatore, il segno meno inverte la direzione) mentre il movimento di posizione si ripete con loopOut(): bastano due keyframe e l'espressione, senza keyframe aggiuntivi. Qui il loop è espanso in tratte identiche e la rotazione lineare è la retta gradi = N × secondi.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 90,
+   "min": 8,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "sine.inOut",
+   "suggested": [
+    "sine.inOut",
+    "power2.inOut",
+    "expo.out"
+   ],
+   "label": "Easing"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "velocita1": {
+   "type": "number",
+   "default": 25,
+   "min": -200,
+   "max": 200,
+   "step": 1,
+   "label": "Quadrato: moltiplicatore time*N (gradi al secondo)"
+  },
+  "velocita2": {
+   "type": "number",
+   "default": -50,
+   "min": -200,
+   "max": 200,
+   "step": 1,
+   "label": "Barra: time*N (segno meno = direzione inversa)"
+  },
+  "velocita3": {
+   "type": "number",
+   "default": 55,
+   "min": -200,
+   "max": 200,
+   "step": 1,
+   "label": "Croce: time*N"
+  },
+  "ampiezza": {
+   "type": "number",
+   "default": 180,
+   "min": 0,
+   "max": 450,
+   "step": 5,
+   "unit": "px",
+   "label": "Ampiezza del movimento in loop (px)"
+  },
+  "colore1": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore quadrato"
+  },
+  "colore2": {
+   "type": "color",
+   "default": "#4ecdc4",
+   "label": "Colore barra"
+  },
+  "colore3": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore croce"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "quadrato",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "right": "0px",
+    "top": "430px",
+    "margin": "0 auto",
+    "width": "220px",
+    "height": "220px",
+    "background": {
+     "param": "colore1"
+    },
+    "borderRadius": "20px"
+   }
+  },
+  {
+   "id": "barra",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "right": "0px",
+    "top": "930px",
+    "margin": "0 auto",
+    "width": "380px",
+    "height": "90px",
+    "background": {
+     "param": "colore2"
+    },
+    "borderRadius": "20px"
+   }
+  },
+  {
+   "id": "croce",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "right": "0px",
+    "top": "1250px",
+    "margin": "0 auto",
+    "width": "300px",
+    "height": "300px"
+   }
+  },
+  {
+   "id": "croceH",
+   "type": "shape",
+   "parent": "croce",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "105px",
+    "width": "300px",
+    "height": "90px",
+    "borderRadius": "16px",
+    "background": {
+     "param": "colore3"
+    }
+   }
+  },
+  {
+   "id": "croceV",
+   "type": "shape",
+   "parent": "croce",
+   "style": {
+    "position": "absolute",
+    "left": "105px",
+    "top": "0px",
+    "width": "90px",
+    "height": "300px",
+    "borderRadius": "16px",
+    "background": {
+     "param": "colore3"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "quadrato",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0.0,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.16666666666666666,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": 1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.3333333333333333,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": -1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.5,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": 1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.6666666666666666,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": -1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.8333333333333334,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": 1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1.0,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": -1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "barra",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0.0,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.16666666666666666,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": 1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.3333333333333333,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": -1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.5,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": 1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.6666666666666666,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": -1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.8333333333333334,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": 1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1.0,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": -1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "croce",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0.0,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.16666666666666666,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": 1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.3333333333333333,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": -1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.5,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": 1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.6666666666666666,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": -1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.8333333333333334,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": 1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1.0,
+     "value": [
+      {
+       "param": "ampiezza",
+       "scale": -1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "quadrato",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "velocita1",
+      "scale": 3
+     },
+     "easing": "linear"
+    }
+   ],
+   "unit": "deg"
+  },
+  {
+   "element": "barra",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "velocita2",
+      "scale": 3
+     },
+     "easing": "linear"
+    }
+   ],
+   "unit": "deg"
+  },
+  {
+   "element": "croce",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "velocita3",
+      "scale": 3
+     },
+     "easing": "linear"
+    }
+   ],
+   "unit": "deg"
+  }
+ ],
+ "states": {
+  "initial": "Forme a sinistra, non ruotate.",
+  "final": "Forme tornate a sinistra dopo 3 cicli di posizione, ruotate di N × 3 gradi."
+ },
+ "constraints": [
+  "Le espressioni non esistono nel motore: loopOut(cycle) è espanso in 3 cicli fissi A→B→A (la durata di default è 90 fotogrammi = 3 s, un ciclo ogni 30 fotogrammi); time*N è una rotazione lineare di N × 3 gradi sull'intera durata, quindi cambiando durationInFrames la velocità reale cambia (N × durata/30 gradi in totale).",
+  "Moltiplicatori dal digest: 25 (time*25) e gli esempi 50, 10, 45, 22, 55 (croce). Qui: 25, -50, 55. Il movimento in loop (ampiezza 180 px, sine.inOut) è stimato.",
+  "Le forme (quadrato, barra, croce) sono dimostrative: nel tutorial sono le forme di una grafica."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "quadrato",
+    "property": "translate",
+    "equals": [
+     -180,
+     0
+    ],
+    "when": {
+     "ampiezza": 180
+    }
+   },
+   {
+    "frame": "end",
+    "element": "quadrato",
+    "property": "translate",
+    "equals": [
+     -180,
+     0
+    ],
+    "when": {
+     "ampiezza": 180
+    }
+   },
+   {
+    "frame": 0,
+    "element": "barra",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "quadrato",
+    "property": "rotate",
+    "equals": 75,
+    "when": {
+     "velocita1": 25,
+     "durationInFrames": 90
+    }
+   },
+   {
+    "frame": "end",
+    "element": "barra",
+    "property": "rotate",
+    "equals": -150,
+    "when": {
+     "velocita2": -50,
+     "durationInFrames": 90
+    }
+   }
+  ]
+ }
+}

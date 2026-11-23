@@ -1,0 +1,33 @@
+{
+  "compId": "pin-testo-3d-preset",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999877
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999769
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.999828
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.999935
+    }
+  ],
+  "creato": "2026-11-22T21:31:37.625Z",
+  "ssimMinimo": 0.999769
+}

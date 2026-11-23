@@ -1,0 +1,39 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «espressioni-loop-tempo»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "espressioni-loop-tempo",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "KIwWPYDEMsc",
+   "titolo": "I made PlayStation AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=KIwWPYDEMsc&t=133s",
+   "minuti": [
+    "2:13",
+    "2:46"
+   ]
+  }
+ ],
+ "principio": "loopOut() ripete all'infinito il movimento di posizione di un keyframe; time*N sulla rotazione con moltiplicatori diversi (25, 50) fa ruotare ogni forma a velocità e direzione diverse.",
+ "passi_ae": [
+  "Alt+clic sullo stopwatch della posizione, scrivere loopOut()",
+  "Applicare allo stesso modo agli altri livelli, così non servono keyframe aggiuntivi",
+  "Alt+clic sullo stopwatch della rotazione, incollare time*25",
+  "Cambiare il moltiplicatore per ogni forma (esempi detti: 50, 10, 45, 22; per la croce 55), aggiungere il segno meno per invertire la direzione"
+ ],
+ "keywords": [
+  "espressioni",
+  "loopout",
+  "time",
+  "loop",
+  "tempo"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

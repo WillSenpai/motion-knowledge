@@ -1,0 +1,44 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «oggetti-agganciati-keyframe-copiati»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "oggetti-agganciati-keyframe-copiati",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "jik00NtT4zc",
+   "titolo": "Use that 3D Camera Movement to Draw Attention (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=jik00NtT4zc&t=386s",
+   "minuti": [
+    "6:26",
+    "7:24"
+   ]
+  }
+ ],
+ "principio": "I keyframe di posizione e rotazione del cam control si copiano sul null del puntatore e sul logo, così gli oggetti restano agganciati alla scena mentre la camera si muove.",
+ "passi_ae": [
+  "Pointer control (null) sopra il cursore; pointer parentato, 3D attivo",
+  "Cam control: P e keyframe di posizione all'indietro, poi rotazione",
+  "Keyframe copiati sul primo, leggera rotazione, easy ease, grafico",
+  "Pointer control: P e Shift+R per posizione e rotazione",
+  "Copiare i keyframe del cam control e incollarli sul pointer",
+  "Easy ease e grafico per uniformare i movimenti",
+  "Logo: 3D, scala ridotta, scivolamento da sinistra, keyframe copiati e sfalsati di un frame"
+ ],
+ "keywords": [
+  "oggetti",
+  "agganciati",
+  "alla",
+  "camera",
+  "copiando",
+  "keyframe",
+  "copiati"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

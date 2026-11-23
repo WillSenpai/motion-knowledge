@@ -1,0 +1,33 @@
+{
+  "compId": "sfondo-duplicato-cresce-sfocato",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99996
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999661
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999464
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999189
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999943
+    }
+  ],
+  "creato": "2026-11-22T21:20:51.844Z",
+  "ssimMinimo": 0.999189
+}

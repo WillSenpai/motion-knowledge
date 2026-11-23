@@ -1,0 +1,368 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-176",
+ "slug": "bordo-hover-gradiente-glow",
+ "name": "Bordo che si accende al passaggio del puntatore",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Hover su una cornice UI: un duplicato dello stroke, largo 3 px, con gradiente lineare (chiaro a sinistra, arancio al centro, colore di partenza a destra) e un glow (Deep Glow) compare sopra il bordo a riposo e lo accende lungo i lati. Il duplicato entra in dissolvenza mentre il glow cresce da 0.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 24,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "fase": {
+   "type": "enum",
+   "options": [
+    "in",
+    "out"
+   ],
+   "default": "in",
+   "label": "Fase: il puntatore entra (in) o esce (out)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ],
+   "label": "Easing dell'accensione"
+  },
+  "easingUscita": {
+   "type": "easing",
+   "default": "power3.in",
+   "suggested": [
+    "power3.in",
+    "power4.in",
+    "expo.in"
+   ],
+   "label": "Easing dello spegnimento (fase out)"
+  },
+  "angolo": {
+   "type": "number",
+   "default": 90,
+   "min": 0,
+   "max": 360,
+   "step": 5,
+   "unit": "deg",
+   "label": "Direzione del gradiente (°; 90 = da sinistra a destra)"
+  },
+  "spessoreHover": {
+   "type": "number",
+   "default": 3,
+   "min": 1,
+   "max": 20,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore dello stroke del duplicato (px)"
+  },
+  "spessoreRiposo": {
+   "type": "number",
+   "default": 2,
+   "min": 1,
+   "max": 20,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore dello stroke a riposo (px)"
+  },
+  "raggioGlow": {
+   "type": "number",
+   "default": 28,
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio del glow (px)"
+  },
+  "intensitaGlow": {
+   "type": "number",
+   "default": 0.8,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità del glow (0-1)"
+  },
+  "coloreGlow": {
+   "type": "color",
+   "default": "#ff8a2b",
+   "label": "Colore del glow"
+  },
+  "coloreChiaro": {
+   "type": "color",
+   "default": "#fff1de",
+   "label": "Gradiente: lato chiaro"
+  },
+  "coloreArancio": {
+   "type": "color",
+   "default": "#ff8a2b",
+   "label": "Gradiente: centro"
+  },
+  "coloreBordo": {
+   "type": "color",
+   "default": "#6b5646",
+   "label": "Colore dello stroke a riposo (e lato destro del gradiente)"
+  },
+  "riempimento": {
+   "type": "color",
+   "default": "#1c1511",
+   "label": "Colore dell'interno della cornice"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 820,
+   "min": 40,
+   "max": 1080,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza della cornice (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 420,
+   "min": 40,
+   "max": 1920,
+   "step": 1,
+   "unit": "px",
+   "label": "Altezza della cornice (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 40,
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "cornice",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "boxSizing": "border-box",
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "background": {
+     "param": "riempimento"
+    },
+    "border": {
+     "template": "{spessoreRiposo|px} solid {coloreBordo}"
+    }
+   }
+  },
+  {
+   "id": "bordoLuce",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "boxSizing": "border-box",
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "border": {
+     "template": "{spessoreHover|px} solid transparent"
+    },
+    "backgroundImage": {
+     "template": "linear-gradient({riempimento}, {riempimento}), linear-gradient({angolo}deg, {coloreChiaro} 0%, {coloreArancio} 50%, {coloreBordo} 100%)"
+    },
+    "backgroundOrigin": "border-box, border-box",
+    "backgroundClip": "padding-box, border-box",
+    "backgroundRepeat": "no-repeat"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "bordoLuce",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "bordoLuce",
+   "property": "shadow",
+   "shadowColor": {
+    "param": "coloreGlow"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggioGlow",
+       "scale": 0.2
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      {
+       "param": "raggioGlow"
+      },
+      {
+       "param": "intensitaGlow"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "playback": {
+  "reverseWhen": {
+   "param": "fase",
+   "equals": "out"
+  },
+  "reverseEasing": {
+   "param": "easingUscita"
+  }
+ },
+ "states": {
+  "initial": "Fase in: solo lo stroke a riposo, il duplicato luminoso è invisibile e senza glow.",
+  "final": "Fase in: stroke con gradiente chiaro-arancio acceso sopra il bordo, con glow del raggio e intensità scelti."
+ },
+ "constraints": [
+  "Il gradiente sta solo sul bordo: sotto c'è un riempimento in padding-box dello stesso colore dell'interno (background-clip padding-box + border-box), come in light-sweep-bordo. Il duplicato copre la cornice a riposo.",
+  "Il glow è un drop-shadow con offset 0 (approssimazione di Deep Glow, plugin a pagamento; l'alternativa nel video è il Glow standard).",
+  "Il glow segue il rettangolo intero (anche gli angoli arrotondati): non è limitato ai soli lati come nel video.",
+  "L'accensione «lungo i lati» al passaggio del cursore non è sincronizzata con la posizione del puntatore: si accende tutto insieme. Per vedere l'hover usare in/out con pointer-cursor-move.",
+  "Valori di Bart: stroke width 3, gradiente chiaro a sinistra, arancio al centro, colore iniziale a destra. Raggio e intensità del glow, colori, dimensioni della cornice e spessore a riposo (2 px) sono stimati.",
+  "La visibilità spenta a riposo (per risparmiare risorse) coincide con opacità 0 allo stato iniziale."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "bordoLuce",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "fase": "in"
+    }
+   },
+   {
+    "frame": 0,
+    "element": "bordoLuce",
+    "property": "shadow",
+    "equals": [
+     0,
+     0,
+     5.6,
+     0
+    ],
+    "when": {
+     "fase": "in",
+     "raggioGlow": 28
+    }
+   },
+   {
+    "frame": "end",
+    "element": "bordoLuce",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "fase": "in"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "bordoLuce",
+    "property": "shadow",
+    "equals": [
+     0,
+     0,
+     28,
+     0.8
+    ],
+    "when": {
+     "fase": "in",
+     "raggioGlow": 28,
+     "intensitaGlow": 0.8
+    }
+   },
+   {
+    "frame": "end",
+    "element": "bordoLuce",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "fase": "out"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «venetian-blinds-wipe»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "venetian-blinds-wipe",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "MfyRctzGEy4",
+   "titolo": "Create 3D Negative Hook for Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=MfyRctzGEy4&t=232s",
+   "minuti": [
+    "3:52",
+    "4:12"
+   ]
+  },
+  {
+   "id": "hHrHLDZt5aE",
+   "titolo": "How to Create Expensive Looking Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hHrHLDZt5aE&t=443s",
+   "minuti": [
+    "7:23",
+    "8:26"
+   ]
+  }
+ ],
+ "principio": "Strisce orizzontali che si aprono (Venetian Blinds: direzione 90, larghezza circa 90, feather 17) animando il completamento; come track matte mostrano la notifica solo dentro il frame, oppure su un adjustment layer di 2 frame fanno da cambio scena.",
+ "passi_ae": [
+  "Creare un solid nero con effetto Venetian Blinds (trascritto come 'Van Etienne Blind'), aumentare transition completion",
+  "Modes: track matte sulla notifica, direzione 90 gradi, aumentare la larghezza delle strisce",
+  "Adjustment layer 'blinds' trim a 2 frame (detto 'Van Etienne blinds', effetto Venetian Blinds)",
+  "Direction 90 gradi, Width 90, Feather 17",
+  "Transition Completion impostato a 18 al primo keyframe, poi 65% un frame dopo",
+  "Tasto T per l'opacita, 25%"
+ ],
+ "keywords": [
+  "tendina",
+  "veneziana",
+  "venetian",
+  "blinds",
+  "wipe"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

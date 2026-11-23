@@ -1,0 +1,33 @@
+{
+  "compId": "venetian-blinds-wipe--strisce-larghe",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994581
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.993201
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.99543
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.996408
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.996595
+    }
+  ],
+  "creato": "2026-11-22T21:34:13.859Z",
+  "ssimMinimo": 0.993201
+}

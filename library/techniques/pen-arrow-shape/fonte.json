@@ -1,0 +1,41 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «pen-arrow-shape»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "pen-arrow-shape",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "levu6s1YWS4",
+   "titolo": "How to edit a Banger Hook for Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=levu6s1YWS4&t=147s",
+   "minuti": [
+    "2:27",
+    "3:09"
+   ]
+  }
+ ],
+ "principio": "Tracciato aperto con Pen tool, line cap e join rotondi per la punta; il Taper al 100% assottiglia il tratto verso l'inizio come disegnato a mano.",
+ "passi_ae": [
+  "Pen tool: punti sulla linea, Alt per spostare i punti di controllo",
+  "Line Cap e Line Join impostati su Round",
+  "Accorciamento della freccia dopo il disegno",
+  "Contents > Shape 1 > Stroke 1 > Taper al 100 percento"
+ ],
+ "keywords": [
+  "freccia",
+  "penna",
+  "con",
+  "taper",
+  "pen",
+  "arrow",
+  "shape"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

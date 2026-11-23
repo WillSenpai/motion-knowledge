@@ -1,0 +1,297 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-175",
+ "slug": "sfondo-duplicato-cresce-sfocato",
+ "name": "Duplicato di sfondo che cresce e svanisce",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Un duplicato dell'oggetto (il cuore «heart BG») sta dietro l'originale, sfocato e al 40% di opacità: scala molto più in fretta e più in grande dell'originale e svanisce a 0%, lasciando una scia morbida attorno al cuore che pulsa.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ],
+   "label": "Easing della crescita"
+  },
+  "scalaOriginaleIniziale": {
+   "type": "number",
+   "default": 0.7,
+   "min": 0.1,
+   "max": 1.5,
+   "step": 0.05,
+   "label": "Scala di partenza dell'originale"
+  },
+  "scalaSfondo": {
+   "type": "number",
+   "default": 2.4,
+   "min": 1,
+   "max": 6,
+   "step": 0.1,
+   "label": "Scala finale del duplicato di sfondo"
+  },
+  "opacitaSfondo": {
+   "type": "number",
+   "default": 0.4,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità iniziale del duplicato (0,4 = 40%)"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 30,
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "unit": "px",
+   "label": "Sfocatura del duplicato (px, Gaussian Blur)"
+  },
+  "dimensione": {
+   "type": "number",
+   "default": 360,
+   "min": 40,
+   "max": 1000,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione del cuore (px)"
+  },
+  "colore": {
+   "type": "color",
+   "default": "#ff4d6d",
+   "label": "Colore del cuore"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "cuoreSfondo",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 100 100"
+   },
+   "style": {
+    "position": "absolute",
+    "width": {
+     "param": "dimensione",
+     "unit": "px"
+    },
+    "height": {
+     "param": "dimensione",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "tracciatoSfondo",
+   "type": "path",
+   "parent": "cuoreSfondo",
+   "attrs": {
+    "d": "M50 88 C20 65 8 45 8 30 C8 16 19 8 30 8 C40 8 47 13 50 20 C53 13 60 8 70 8 C81 8 92 16 92 30 C92 45 80 65 50 88 Z",
+    "fill": {
+     "param": "colore"
+    }
+   }
+  },
+  {
+   "id": "cuore",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 100 100"
+   },
+   "style": {
+    "position": "absolute",
+    "width": {
+     "param": "dimensione",
+     "unit": "px"
+    },
+    "height": {
+     "param": "dimensione",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "tracciato",
+   "type": "path",
+   "parent": "cuore",
+   "attrs": {
+    "d": "M50 88 C20 65 8 45 8 30 C8 16 19 8 30 8 C40 8 47 13 50 20 C53 13 60 8 70 8 C81 8 92 16 92 30 C92 45 80 65 50 88 Z",
+    "fill": {
+     "param": "colore"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "cuore",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaOriginaleIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "cuoreSfondo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaOriginaleIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaSfondo"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "cuoreSfondo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "opacitaSfondo"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "power2.inOut"
+    }
+   ]
+  },
+  {
+   "element": "cuoreSfondo",
+   "property": "blur",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "sfocatura",
+      "scale": 0.3
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "sfocatura"
+     },
+     "easing": "power2.inOut"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Cuore piccolo con dietro un duplicato sfocato al 40% della stessa dimensione.",
+  "final": "Cuore a dimensione piena; il duplicato è cresciuto, sfocato e svanito a 0%."
+ },
+ "constraints": [
+  "Il picco ripido a sinistra della curva di scala (keyframe di Bart) è reso con `expo.out`: parte molto veloce e rallenta. È un'approssimazione della curva a mano.",
+  "La sfocatura cresce da 30% a 100% del valore con la crescita (nel video Gaussian Blur «aumentato», valore non citato): sfocatura 30 px e scala finale 2,4 sono stime.",
+  "Il taglio del livello al momento della crescita equivale a opacità 0 a fine durata. Il cuore è un path di 100x100 stimato, non quello di Bart.",
+  "Il colore del cuore è stimato."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "cuoreSfondo",
+    "property": "opacity",
+    "equals": 0.4,
+    "when": {
+     "opacitaSfondo": 0.4
+    }
+   },
+   {
+    "frame": 0,
+    "element": "cuore",
+    "property": "scale",
+    "equals": 0.7,
+    "when": {
+     "scalaOriginaleIniziale": 0.7
+    }
+   },
+   {
+    "frame": "end",
+    "element": "cuoreSfondo",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "cuoreSfondo",
+    "property": "scale",
+    "equals": 2.4,
+    "when": {
+     "scalaSfondo": 2.4
+    }
+   },
+   {
+    "frame": "end",
+    "element": "cuore",
+    "property": "scale",
+    "equals": 1
+   }
+  ]
+ }
+}

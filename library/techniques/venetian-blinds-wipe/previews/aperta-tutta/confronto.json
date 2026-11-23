@@ -1,0 +1,33 @@
+{
+  "compId": "venetian-blinds-wipe--aperta-tutta",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.996417
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.995056
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.993382
+    },
+    {
+      "frame": 17,
+      "secondi": 0.5667,
+      "ssim": 0.999952
+    }
+  ],
+  "creato": "2026-11-22T21:33:42.852Z",
+  "ssimMinimo": 0.993382
+}

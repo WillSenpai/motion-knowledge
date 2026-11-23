@@ -1,0 +1,413 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-168",
+ "slug": "pen-arrow-shape",
+ "name": "Freccia a penna con taper",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Freccia ad arco disegnata come tracciato aperto con Pen tool: line cap e join rotondi per la punta e Taper al 100% che assottiglia il tratto verso l'inizio, come disegnata a mano. Il disegno avviene a scatti sequenziali con Trim Paths.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 8,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power3.inOut"
+   ],
+   "label": "Easing"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 36,
+   "min": 6,
+   "max": 80,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore massimo del tratto (px)"
+  },
+  "colore": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore della freccia"
+  },
+  "dimensione": {
+   "type": "number",
+   "default": 760,
+   "min": 200,
+   "max": 1000,
+   "step": 10,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "svg",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 600 600"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "right": "0px",
+    "bottom": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "dimensione",
+     "unit": "px"
+    },
+    "height": {
+     "param": "dimensione",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "tratto1",
+   "type": "path",
+   "parent": "svg",
+   "attrs": {
+    "d": "M 70.00 500.00 Q 75.00 402.50 103.12 330.62",
+    "fill": "none",
+    "stroke": {
+     "param": "colore"
+    },
+    "strokeWidth": {
+     "param": "spessore",
+     "scale": 0.25
+    },
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round"
+   }
+  },
+  {
+   "id": "tratto2",
+   "type": "path",
+   "parent": "svg",
+   "attrs": {
+    "d": "M 103.12 330.62 Q 131.25 258.75 182.50 212.50",
+    "fill": "none",
+    "stroke": {
+     "param": "colore"
+    },
+    "strokeWidth": {
+     "param": "spessore",
+     "scale": 0.5
+    },
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round"
+   }
+  },
+  {
+   "id": "tratto3",
+   "type": "path",
+   "parent": "svg",
+   "attrs": {
+    "d": "M 182.50 212.50 Q 233.75 166.25 308.12 145.62",
+    "fill": "none",
+    "stroke": {
+     "param": "colore"
+    },
+    "strokeWidth": {
+     "param": "spessore",
+     "scale": 0.75
+    },
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round"
+   }
+  },
+  {
+   "id": "tratto4",
+   "type": "path",
+   "parent": "svg",
+   "attrs": {
+    "d": "M 308.12 145.62 Q 382.50 125.00 480.00 130.00",
+    "fill": "none",
+    "stroke": {
+     "param": "colore"
+    },
+    "strokeWidth": {
+     "param": "spessore",
+     "scale": 1.0
+    },
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round"
+   }
+  },
+  {
+   "id": "punta",
+   "type": "path",
+   "parent": "svg",
+   "attrs": {
+    "d": "M 373.43 55.55 L 480.00 130.00 L 366.37 193.15",
+    "fill": "none",
+    "stroke": {
+     "param": "colore"
+    },
+    "strokeWidth": {
+     "param": "spessore"
+    },
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "tratto1",
+   "property": "trim",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.16,
+     "value": [
+      0,
+      1
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "element": "tratto2",
+   "property": "trim",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.16,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.32,
+     "value": [
+      0,
+      1
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "element": "tratto3",
+   "property": "trim",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.32,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.48,
+     "value": [
+      0,
+      1
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "element": "tratto4",
+   "property": "trim",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.48,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.64,
+     "value": [
+      0,
+      1
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "element": "punta",
+   "property": "trim",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.64,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.8,
+     "value": [
+      0,
+      1
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Nessun tratto visibile.",
+  "final": "Freccia completa: coda sottile che si ingrossa verso la punta, estremità rotonde."
+ },
+ "constraints": [
+  "Il Taper non esiste nel motore: è approssimato dividendo la curva in 4 tratti con spessori 25%, 50%, 75%, 100% dello spessore massimo; con i cap rotondi il raccordo è morbido ma a gradini (non è un vero taper continuo). Il taper è sempre al 100% (dato dal digest).",
+  "La curva (quadratica) e la lunghezza della punta (130 px su 600) sono stimate; l'accorciamento dopo il disegno non è modellato.",
+  "Il disegno animato (Trim Paths) è aggiunto per mostrare la forma: nel tutorial la freccia è statica."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "tratto1",
+    "property": "trim",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "tratto1",
+    "property": "trim",
+    "equals": [
+     0,
+     1
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "punta",
+    "property": "trim",
+    "equals": [
+     0,
+     1
+    ]
+   }
+  ]
+ }
+}

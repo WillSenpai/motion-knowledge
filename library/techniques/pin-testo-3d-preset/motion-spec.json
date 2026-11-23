@@ -1,0 +1,534 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-170",
+ "slug": "pin-testo-3d-preset",
+ "name": "Pin e testo 3D con preset di animazione",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Pin e testo vengono portati in 3D con la stessa trasformazione copiata (arrivo dall'alto con profondità e inclinazione che si raddrizza). Sul testo, un preset di ingresso (stile «Smooth Up» di Motion Boost) fa salire le lettere una dopo l'altra con dissolvenza e un velo di sfocatura.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 8,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ],
+   "label": "Easing"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "text": {
+   "type": "string",
+   "default": "New York",
+   "label": "Testo"
+  },
+  "staggerFrames": {
+   "type": "integer",
+   "default": 2,
+   "min": 0,
+   "max": 12,
+   "label": "Sfasamento tra lettere (fotogrammi)"
+  },
+  "distanzaTesto": {
+   "type": "number",
+   "default": 110,
+   "min": 0,
+   "max": 300,
+   "step": 5,
+   "unit": "%",
+   "label": "Salita delle lettere (% dell'altezza)"
+  },
+  "profondita": {
+   "type": "number",
+   "default": 500,
+   "min": 0,
+   "max": 1500,
+   "step": 10,
+   "unit": "px",
+   "label": "Profondità di partenza Z (px)"
+  },
+  "angoloX": {
+   "type": "number",
+   "default": 35,
+   "min": -80,
+   "max": 80,
+   "step": 1,
+   "unit": "deg",
+   "label": "Inclinazione X di partenza (gradi)"
+  },
+  "caduta": {
+   "type": "number",
+   "default": 420,
+   "min": 0,
+   "max": 1200,
+   "step": 10,
+   "unit": "px",
+   "label": "Spostamento Y di partenza (px)"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1400,
+   "min": 400,
+   "max": 4000,
+   "step": 50,
+   "unit": "px",
+   "label": "Prospettiva (px)"
+  },
+  "sfasamentoTesto": {
+   "type": "number",
+   "default": 0.12,
+   "min": 0,
+   "max": 0.5,
+   "step": 0.01,
+   "label": "Ritardo del testo rispetto al pin (frazione)"
+  },
+  "colorePin": {
+   "type": "color",
+   "default": "#ff5a4d",
+   "label": "Colore del pin"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 150,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "pin",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 100 140"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "right": "0px",
+    "top": "520px",
+    "margin": "0 auto",
+    "width": "280px",
+    "height": "392px"
+   }
+  },
+  {
+   "id": "pinCorpo",
+   "type": "path",
+   "parent": "pin",
+   "attrs": {
+    "d": "M 50 136 C 50 136 8 88 8 50 A 42 42 0 1 1 92 50 C 92 88 50 136 50 136 Z",
+    "fill": {
+     "param": "colorePin"
+    }
+   }
+  },
+  {
+   "id": "pinForo",
+   "type": "path",
+   "parent": "pin",
+   "attrs": {
+    "d": "M 50 30 A 20 20 0 1 0 50.01 30 Z",
+    "fill": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "gruppoTesto",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "right": "0px",
+    "top": "1020px",
+    "height": "240px"
+   }
+  },
+  {
+   "id": "chars",
+   "type": "text-split",
+   "parent": "gruppoTesto",
+   "split": "chars",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "pin",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "caduta",
+       "scale": -1
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "pin",
+   "property": "translateZ",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "pin",
+   "property": "rotateX",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "angoloX"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "deg"
+  },
+  {
+   "element": "gruppoTesto",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "caduta",
+       "scale": -1
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamentoTesto"
+     },
+     "value": [
+      0,
+      {
+       "param": "caduta",
+       "scale": -1
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "gruppoTesto",
+   "property": "translateZ",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita",
+      "scale": -1
+     }
+    },
+    {
+     "t": {
+      "param": "sfasamentoTesto"
+     },
+     "value": {
+      "param": "profondita",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "gruppoTesto",
+   "property": "rotateX",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "angoloX"
+     }
+    },
+    {
+     "t": {
+      "param": "sfasamentoTesto"
+     },
+     "value": {
+      "param": "angoloX"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "deg"
+  },
+  {
+   "element": "pin",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.25,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "chars",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanzaTesto"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "%",
+   "stagger": {
+    "param": "staggerFrames"
+   }
+  },
+  {
+   "element": "chars",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.6,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ],
+   "stagger": {
+    "param": "staggerFrames"
+   }
+  },
+  {
+   "element": "chars",
+   "property": "blur",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 14
+    },
+    {
+     "t": 0.8,
+     "value": 0,
+     "easing": "power2.out"
+    }
+   ],
+   "unit": "px",
+   "stagger": {
+    "param": "staggerFrames"
+   }
+  }
+ ],
+ "states": {
+  "initial": "Pin lontano, inclinato e trasparente; lettere invisibili e sfocate.",
+  "final": "Pin e testo nella posizione finale, dritti; tutte le lettere visibili e nitide."
+ },
+ "constraints": [
+  "Il preset MB Smooth Up (Motion Boost) è proprietario e non è descritto nel digest: è approssimato con salita + opacità + sfocatura per lettera (stagger 2 fotogrammi), non è una copia fedele.",
+  "Il Ctrl+C / Ctrl+V della trasformazione è reso copiando gli stessi keyframe su pin e gruppo del testo (testo ritardato del 12% della durata). La prospettiva è quella del frame.",
+  "Valori stimati: profondità 500 px, inclinazione 35°, caduta 420 px, salita delle lettere 110%. Il pin di Motion Essence non è riprodotto: è un tracciato SVG semplice."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "pin",
+    "property": "translateZ",
+    "equals": -500,
+    "when": {
+     "profondita": 500
+    }
+   },
+   {
+    "frame": 0,
+    "element": "pin",
+    "property": "rotateX",
+    "equals": 35,
+    "when": {
+     "angoloX": 35
+    }
+   },
+   {
+    "frame": "end",
+    "element": "pin",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "gruppoTesto",
+    "property": "rotateX",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "chars",
+    "child": 0,
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "chars",
+    "child": "last",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

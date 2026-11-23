@@ -1,0 +1,52 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «curved-motion-path»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "curved-motion-path",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "cpQzSKuEAkM",
+   "titolo": "Learn Apple Style Motion Graphics in 20 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cpQzSKuEAkM&t=570s",
+   "minuti": [
+    "9:30",
+    "9:52"
+   ]
+  },
+  {
+   "id": "oEPz3vCSvGo",
+   "titolo": "Edit Like Iman Gadzhi in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=oEPz3vCSvGo&t=45s",
+   "minuti": [
+    "0:45",
+    "1:29"
+   ]
+  }
+ ],
+ "principio": "La posizione segue un arco piegando la curva tra i keyframe (strumento Penna sul punto di posizione), oppure il percorso copiato da una forma viene incollato sulla Position così un punto segue la linea, con keyframe allineati alla velocità del tratto.",
+ "passi_ae": [
+  "Selezionare la proprietà Position con keyframe",
+  "Tool Penna sul punto di posizione per modificare la curva",
+  "Non esagerare nella correzione",
+  "Shape > Path copiata con Ctrl+C e incollata nella Position del punto all'inizio della timeline",
+  "Allineamento dell'ultimo keyframe con Alt; stesso grafico medio",
+  "Alternativa senza plugin: Easy Ease dal Keyframe Assistant e grafici tirati"
+ ],
+ "keywords": [
+  "traiettoria",
+  "curva",
+  "percorso",
+  "seguito",
+  "curved",
+  "motion",
+  "path"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

@@ -1,0 +1,38 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «pin-testo-3d-preset»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "pin-testo-3d-preset",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "2uqByzETpYU",
+   "titolo": "I Edited 3D GPS Map and showed you how | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=2uqByzETpYU&t=491s",
+   "minuti": [
+    "8:11",
+    "9:42"
+   ]
+  }
+ ],
+ "principio": "Pin e testo «New York» vengono portati in 3D con la stessa trasformazione; un preset di animazione di testo (Motion Boost) ne dà l'ingresso con profondità.",
+ "passi_ae": [
+  "Pin da Motion Essence: attivare 3D, centrare e muovere su Y con keyframe, poi su X",
+  "Testo \"New York\": attivare 3D, copiare la trasformazione del pin con Ctrl+C e Ctrl+V, ricentrare l'anchor point",
+  "Preset di testo da Motion Boost (MB Smooth Up) sul testo"
+ ],
+ "keywords": [
+  "pin",
+  "testo",
+  "con",
+  "preset",
+  "animazione"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

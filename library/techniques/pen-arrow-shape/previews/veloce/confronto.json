@@ -1,0 +1,33 @@
+{
+  "compId": "pen-arrow-shape--veloce",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999934
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999923
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999921
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999899
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999914
+    }
+  ],
+  "creato": "2026-11-22T21:29:33.950Z",
+  "ssimMinimo": 0.999899
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "pen-tip-draws-frame",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999981
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999514
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.997608
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.999984
+    }
+  ],
+  "creato": "2026-11-22T21:30:05.001Z",
+  "ssimMinimo": 0.997608
+}

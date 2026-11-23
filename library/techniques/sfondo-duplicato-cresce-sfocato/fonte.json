@@ -1,0 +1,41 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «sfondo-duplicato-cresce-sfocato»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "sfondo-duplicato-cresce-sfocato",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "2qYGJ_xTGiQ",
+   "titolo": "Master Viral Apple Motion Graphics in 20 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=2qYGJ_xTGiQ&t=938s",
+   "minuti": [
+    "15:38",
+    "16:45"
+   ]
+  }
+ ],
+ "principio": "Un duplicato dell'oggetto sullo sfondo, sfocato e al 40% di opacità, scala più in fretta dell'originale e svanisce lasciando una scia.",
+ "passi_ae": [
+  "Duplicato del cuore rinominato 'heart BG', scala aumentata con keyframe e picco a sinistra ripido",
+  "Opacity a 40%",
+  "Gaussian Blur aumentato",
+  "Keyframe di opacity a 0% in corrispondenza della crescita",
+  "Layer tagliato al momento della crescita"
+ ],
+ "keywords": [
+  "duplicato",
+  "sfondo",
+  "che",
+  "cresce",
+  "svanisce",
+  "sfocato"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

@@ -1,0 +1,48 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «pen-tip-draws-frame»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "pen-tip-draws-frame",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "jczP2euorYc",
+   "titolo": "Creating UI Animation that feels 3D (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=jczP2euorYc&t=137s",
+   "minuti": [
+    "2:17",
+    "4:03"
+   ]
+  }
+ ],
+ "principio": "Una penna guidata da un null (posizione e rotazione) attraversa lo schermo mentre il rettangolo si allarga in X, con mid-graph.",
+ "passi_ae": [
+  "Rectangle tool per il rettangolo, stroke attivato, colore più scuro, rinominato 'frame'",
+  "Layer della penna parentato a un null (pen controller tool), anchor point sulla punta della penna",
+  "Keyframe di position e rotation sul null, con Alt+Shift+P e tasto Y per il riferimento",
+  "Rotazione spostata verso l'angolo in basso a sinistra; F9 e mid-graph",
+  "Keyframe della rotazione anticipati per un movimento più naturale",
+  "Keyframe di size sul frame con Constraint Proportions disattivato",
+  "Keyframe di position del frame allineati a quelli della penna",
+  "Size X ridotto, Y a 0 quando il layer è sopra la penna",
+  "Mid-graph sui keyframe e spostamento di un frame"
+ ],
+ "keywords": [
+  "penna",
+  "che",
+  "disegna",
+  "una",
+  "cornice",
+  "pen",
+  "tip",
+  "draws",
+  "frame"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

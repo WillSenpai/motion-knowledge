@@ -40,3 +40,9 @@ fine
 - lotto 22: agente ok: lotto 22: 6 scritte, 0 non esprimibili · automatico-ok 3, da guardare 3 (led-pixel-griglia, find-edges-flash, light-sweep-text-cutout), non scritte 0
 - lotto 24: agente ok: lotto 24: 6 scritte, 0 non esprimibili. · automatico-ok 6, da guardare 0, non scritte 0
 fine
+
+## Esecuzione 2026-11-22T21:14 · lotti 25-27 · sonnet · 3 in parallelo
+- lotto 27: agente ok: lotto 27: 4 scritte, 2 non esprimibili (twirl-vortice, threshold-add-highlight). `valida.mjs` e il test della libreria passano (630/630), ma non ho controllato i fogli con le anteprime. · automatico-ok 4, da guardare 0, non scritte 2
+- lotto 26: agente codice 1: You've hit your 5-hour limit · resets 2:10am (Europe/Rome) · automatico-ok 5, da guardare 1 (miniatura-sincronizzata-frame), non scritte 0
+- lotto 25: agente codice 1: You've hit your 5-hour limit · resets 2:10am (Europe/Rome) · automatico-ok 1, da guardare 1 (venetian-blinds-wipe), non scritte 4
+fine

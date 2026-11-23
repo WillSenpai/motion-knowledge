@@ -1,0 +1,33 @@
+{
+  "compId": "miniatura-sincronizzata-frame",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999697
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.968671
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.988475
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.990909
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.998817
+    }
+  ],
+  "creato": "2026-11-22T21:27:00.484Z",
+  "ssimMinimo": 0.968671
+}

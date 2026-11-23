@@ -1,0 +1,40 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «forme-contorno-tre-tonalita»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "forme-contorno-tre-tonalita",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "LFlr05B9crM",
+   "titolo": "Steal This 3D Technique to SKYROCKET Engagement on Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=LFlr05B9crM&t=67s",
+   "minuti": [
+    "1:07",
+    "3:34"
+   ]
+  }
+ ],
+ "principio": "Due forme solo Stroke a profondità diverse prendono tre tonalità dello stesso blu (scura sul fondo, media nel mezzo, chiara sul testo): il colore comunica la profondità.",
+ "passi_ae": [
+  "Strumento rettangolo: forma con solo Stroke (Fill spento), ricentrare, layer 3D, sotto il testo 'Shift'",
+  "Custom View 2 per la distanza; scala della forma aumentata e spostata",
+  "Stroke colore blu: copiare il codice hex e incollarlo sulla seconda forma",
+  "Testo: Fill di una tonalita piu chiara del blu",
+  "Custom View 1 per verificare la disposizione"
+ ],
+ "keywords": [
+  "forme",
+  "contorno",
+  "tre",
+  "tonalità",
+  "tonalita"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

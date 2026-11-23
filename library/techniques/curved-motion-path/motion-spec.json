@@ -1,0 +1,295 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-160",
+ "slug": "curved-motion-path",
+ "name": "Traiettoria curva e percorso seguito",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Un punto segue un arco invece di una retta, come quando si piega la curva di Position con la Penna o si incolla sulla Position il percorso copiato da una forma. Resa con due movimenti sovrapposti: l'orizzontale è lineare, il verticale ha un easing diverso, e insieme descrivono esattamente una Bezier quadratica; la linea (Trim Paths) mostra il percorso mentre il punto lo percorre.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 42,
+   "min": 6,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "curva": {
+   "type": "enum",
+   "default": "scende",
+   "options": [
+    "scende",
+    "sale",
+    "diritta"
+   ],
+   "label": "Forma dell'arco (scende: parte in orizzontale; sale: parte in verticale; diritta: nessuna curvatura)"
+  },
+  "coloreTraccia": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore del percorso e del bersaglio"
+  },
+  "spessoreTraccia": {
+   "type": "number",
+   "default": 6,
+   "min": 1,
+   "max": 40,
+   "label": "Spessore del percorso (px)",
+   "step": 1,
+   "unit": "px"
+  },
+  "colorePunto": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del punto"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "traccia",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 1080 1920"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1920px"
+   }
+  },
+  {
+   "id": "percorso",
+   "type": "path",
+   "parent": "traccia",
+   "attrs": {
+    "d": {
+     "param": "curva",
+     "map": {
+      "scende": "M140 560 Q540 560 940 1360",
+      "sale": "M140 560 Q540 1360 940 1360",
+      "diritta": "M140 560 Q540 960 940 1360"
+     }
+    },
+    "stroke": {
+     "param": "coloreTraccia"
+    },
+    "strokeWidth": {
+     "param": "spessoreTraccia"
+    },
+    "fill": "none",
+    "strokeLinecap": "round"
+   }
+  },
+  {
+   "id": "arrivo",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "892px",
+    "top": "1312px",
+    "width": "96px",
+    "height": "96px",
+    "borderRadius": "50%",
+    "border": {
+     "template": "6px solid {coloreTraccia}"
+    },
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "puntoX",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "inset": "auto",
+    "left": "108px",
+    "top": "528px",
+    "width": "64px",
+    "height": "64px"
+   }
+  },
+  {
+   "id": "punto",
+   "type": "shape",
+   "parent": "puntoX",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "64px",
+    "height": "64px",
+    "borderRadius": "50%",
+    "background": {
+     "param": "colorePunto"
+    },
+    "boxShadow": {
+     "template": "0px 0px 30px {colorePunto}"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "puntoX",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      800,
+      0
+     ],
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "element": "punto",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      800
+     ],
+     "easing": {
+      "param": "curva",
+      "map": {
+       "scende": "power2.in",
+       "sale": "power2.out",
+       "diritta": "linear"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "element": "percorso",
+   "property": "trim",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      1
+     ],
+     "easing": "linear"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Punto all'inizio dell'arco, nessun tratto del percorso disegnato.",
+  "final": "Punto sul bersaglio, percorso disegnato per intero."
+ },
+ "constraints": [
+  "Il tutorial non dà valori numerici (non esagerare la correzione della curva): la geometria (arco di 800 × 800 px da (140, 560) a (940, 1360)) e la durata sono stime.",
+  "Il percorso è una Bezier quadratica con x lineare e y con power2.in (scende) o power2.out (sale): è esattamente la traiettoria del punto. Il punto procede a velocità orizzontale costante: l'allineamento dei keyframe alla velocità del tratto e l'Easy Ease del Keyframe Assistant non sono modellati.",
+  "La geometria è fissa perché il tracciato SVG non accetta calcoli sui parametri: cambiare l'arco significa cambiare il tracciato nella spec.",
+  "Non c'è il plugin del percorso incollato: stesso risultato visivo con keyframe di Position piegati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "puntoX",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "puntoX",
+    "property": "translate",
+    "equals": [
+     800,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "punto",
+    "property": "translate",
+    "equals": [
+     0,
+     800
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "percorso",
+    "property": "trim",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "percorso",
+    "property": "trim",
+    "equals": [
+     0,
+     1
+    ]
+   }
+  ]
+ }
+}

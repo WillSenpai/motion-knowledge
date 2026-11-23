@@ -1,0 +1,1508 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-159",
+ "slug": "venetian-blinds-wipe",
+ "name": "Tendina a veneziana",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Strisce orizzontali che si aprono come una veneziana: l'effetto Venetian Blinds di After Effects (direzione 90°, larghezza 90, feather 17) con il completamento animato da 18% a 65%. Usata come track matte mostra la notifica solo dentro le strisce, oppure su un adjustment layer di 2 fotogrammi fa da cambio scena. Qui le strisce sono 32 rettangoli di altezza animata (passo = larghezza) con un leggero blur sul gruppo per il feather.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "NOTIFICA",
+   "label": "Testo (compare quando le strisce si aprono)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 12,
+   "min": 2,
+   "max": 300,
+   "label": "Durata (fotogrammi)"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 90,
+   "min": 60,
+   "max": 240,
+   "label": "Passo delle strisce (px, larghezza Venetian Blinds)",
+   "step": 1,
+   "unit": "px"
+  },
+  "aperturaIniziale": {
+   "type": "number",
+   "default": 16.2,
+   "min": 0,
+   "max": 240,
+   "label": "Apertura iniziale di ogni striscia (px; 16,2 = 18% di 90)",
+   "step": 0.1,
+   "unit": "px"
+  },
+  "aperturaFinale": {
+   "type": "number",
+   "default": 58.5,
+   "min": 0,
+   "max": 240,
+   "label": "Apertura finale di ogni striscia (px; 58,5 = 65% di 90; uguale al passo = tutto aperto)",
+   "step": 0.1,
+   "unit": "px"
+  },
+  "sfumatura": {
+   "type": "number",
+   "default": 6,
+   "min": 0,
+   "max": 40,
+   "label": "Feather (blur in px; stima per feather 17)",
+   "step": 1,
+   "unit": "px"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ],
+   "label": "Easing dell'apertura"
+  },
+  "coloreStrisce": {
+   "type": "color",
+   "default": "#ff6b57",
+   "label": "Colore delle strisce"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 150,
+   "min": 12,
+   "max": 600,
+   "label": "Dimensione (px)",
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo (scena che le strisce coprono)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "strisce",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": {
+     "template": "blur({sfumatura|px})"
+    }
+   }
+  },
+  {
+   "id": "striscia01",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 0,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia02",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 1,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia03",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 2,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia04",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 3,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia05",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 4,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia06",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 5,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia07",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 6,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia08",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 7,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia09",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 8,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia10",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 9,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia11",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 10,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia12",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 11,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia13",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 12,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia14",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 13,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia15",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 14,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia16",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 15,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia17",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 16,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia18",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 17,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia19",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 18,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia20",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 19,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia21",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 20,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia22",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 21,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia23",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 22,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia24",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 23,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia25",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 24,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia26",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 25,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia27",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 26,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia28",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 27,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia29",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 28,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia30",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 29,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia31",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 30,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "striscia32",
+   "type": "shape",
+   "parent": "strisce",
+   "style": {
+    "position": "absolute",
+    "left": "-60px",
+    "width": "1200px",
+    "top": {
+     "param": "larghezza",
+     "scale": 31,
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreStrisce"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "striscia01",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia02",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia03",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia04",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia05",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia06",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia07",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia08",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia09",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia10",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia11",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia12",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia13",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia14",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia15",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia16",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia17",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia18",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia19",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia20",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia21",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia22",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia23",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia24",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia25",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia26",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia27",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia28",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia29",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia30",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia31",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "striscia32",
+   "property": "height",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "aperturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "aperturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.4,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Strisce aperte di aperturaIniziale (circa il 18% del passo), testo invisibile.",
+  "final": "Strisce aperte di aperturaFinale (65% del passo), testo visibile sopra."
+ },
+ "constraints": [
+  "Valori di Bart: direzione 90°, larghezza 90, feather 17, completamento da 18% a 65% in un fotogramma, opacità del livello 25% (non è chiaro su quale livello: non modellata).",
+  "Nel tutorial il completamento salta da 18 a 65 in un fotogramma (adjustment layer di 2 fotogrammi): qui la durata è un parametro (default 12) e l'apertura segue un easing a coda lunga; con durationInFrames 2 si ottiene lo scatto originale.",
+  "Il completamento è espresso in px di apertura per striscia (le spec non moltiplicano due parametri): 16,2 e 58,5 sono il 18% e il 65% del passo di 90 px. Cambiando il passo, cambiare anche l'apertura.",
+  "Solo strisce orizzontali (direzione 90°). Le strisce sono 32 con top = indice × passo: con passo 60 coprono tutto il quadro; con passo maggiore le ultime escono dal quadro.",
+  "Il feather è un blur() sul gruppo delle strisce (17 di After Effects → 6 px, stima): sfuma i bordi alti e bassi delle strisce.",
+  "Il track matte sul contenuto non è replicato: le strisce sono colorate e il testo sta sopra. Per mascherare un contenuto con le strisce servirebbe una maschera a forma libera, che non esiste."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "striscia01",
+    "property": "height",
+    "equals": 16.2,
+    "when": {
+     "aperturaIniziale": 16.2
+    }
+   },
+   {
+    "frame": "end",
+    "element": "striscia01",
+    "property": "height",
+    "equals": 58.5,
+    "when": {
+     "aperturaFinale": 58.5
+    }
+   },
+   {
+    "frame": "end",
+    "element": "striscia22",
+    "property": "height",
+    "equals": 58.5,
+    "when": {
+     "aperturaFinale": 58.5
+    }
+   },
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

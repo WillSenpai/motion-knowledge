@@ -1,0 +1,480 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-169",
+ "slug": "pen-tip-draws-frame",
+ "name": "Penna che disegna una cornice",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Una penna, guidata da un null con posizione e rotazione, attraversa lo schermo mentre il rettangolo si allarga in X e in Y sotto la sua punta: il bordo sinistro resta fermo e la punta segue l'angolo in basso a destra. Mid-graph: arrivo con coda lunga e uscita veloce.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 8,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "expo.out"
+   ],
+   "label": "Easing"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 760,
+   "min": 200,
+   "max": 1000,
+   "step": 10,
+   "unit": "px",
+   "label": "Larghezza della cornice (px)"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 420,
+   "min": 100,
+   "max": 1200,
+   "step": 10,
+   "unit": "px",
+   "label": "Altezza della cornice (px)"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 10,
+   "min": 2,
+   "max": 40,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore del bordo (px)"
+  },
+  "coloreCornice": {
+   "type": "color",
+   "default": "#4ecdc4",
+   "label": "Colore della cornice"
+  },
+  "colorePenna": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore della penna"
+  },
+  "inclinazione": {
+   "type": "number",
+   "default": 14,
+   "min": -60,
+   "max": 60,
+   "step": 1,
+   "unit": "deg",
+   "label": "Oscillazione della penna (gradi)"
+  },
+  "uscitaPenna": {
+   "type": "number",
+   "default": 640,
+   "min": 0,
+   "max": 1400,
+   "step": 10,
+   "unit": "px",
+   "label": "Distanza di uscita della penna (px)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "cornice",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "right": "0px",
+    "bottom": "0px",
+    "margin": "auto",
+    "width": "0px",
+    "height": "0px",
+    "borderRadius": "36px",
+    "borderStyle": "solid",
+    "borderWidth": {
+     "param": "spessore",
+     "unit": "px"
+    },
+    "borderColor": {
+     "param": "coloreCornice"
+    },
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "penna",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 220 220"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "right": "0px",
+    "bottom": "0px",
+    "margin": "auto",
+    "width": "220px",
+    "height": "220px"
+   }
+  },
+  {
+   "id": "corpo",
+   "type": "path",
+   "parent": "penna",
+   "attrs": {
+    "d": "M 110 110 L 192 28",
+    "fill": "none",
+    "stroke": {
+     "param": "colorePenna"
+    },
+    "strokeWidth": 28,
+    "strokeLinecap": "round"
+   }
+  },
+  {
+   "id": "punta",
+   "type": "path",
+   "parent": "penna",
+   "attrs": {
+    "d": "M 110 110 L 126 94",
+    "fill": "none",
+    "stroke": {
+     "param": "coloreCornice"
+    },
+    "strokeWidth": 28,
+    "strokeLinecap": "round"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "cornice",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.08,
+     "value": 0
+    },
+    {
+     "t": 0.1,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "cornice",
+   "property": "width",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.08,
+     "value": 0
+    },
+    {
+     "t": 0.72,
+     "value": {
+      "param": "larghezza"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "larghezza"
+     }
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "cornice",
+   "property": "height",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.08,
+     "value": 0
+    },
+    {
+     "t": 0.72,
+     "value": {
+      "param": "altezza"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "altezza"
+     }
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "cornice",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "larghezza",
+       "scale": -0.5
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.08,
+     "value": [
+      {
+       "param": "larghezza",
+       "scale": -0.5
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.72,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "penna",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "larghezza",
+       "scale": -0.5
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.08,
+     "value": [
+      {
+       "param": "larghezza",
+       "scale": -0.5
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.72,
+     "value": [
+      {
+       "param": "larghezza",
+       "scale": 0.5
+      },
+      {
+       "param": "altezza",
+       "scale": 0.5
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "uscitaPenna"
+      },
+      {
+       "param": "altezza",
+       "scale": 0.5
+      }
+     ],
+     "easing": "power3.in"
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "penna",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.08,
+     "value": 0
+    },
+    {
+     "t": 0.4,
+     "value": {
+      "param": "inclinazione",
+      "scale": -1
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 0.72,
+     "value": 0,
+     "easing": "power2.inOut"
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione"
+     },
+     "easing": "power3.in"
+    }
+   ],
+   "unit": "deg"
+  },
+  {
+   "element": "penna",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.08,
+     "value": 0
+    },
+    {
+     "t": 0.12,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 0.9,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "power3.in"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Cornice di dimensione 0 (invisibile), penna ferma sul lato sinistro.",
+  "final": "Cornice completa; la penna è uscita a destra ed è invisibile."
+ },
+ "constraints": [
+  "Il null parent è sostituito dagli stessi keyframe sulla penna; il perno di rotazione è la punta (al centro dell'SVG della penna).",
+  "Dato dal digest: Constrain Proportions disattivato (larghezza e altezza animate separatamente), altezza iniziale 0. Valori stimati: cornice 760x420, oscillazione 14°, tempi 8% / 72% della durata, uscita della penna di 640 px.",
+  "Il bordo sinistro è tenuto fermo compensando la traslazione (la cornice cresce dal centro); il mid-graph è reso con la curva dell'easing."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "cornice",
+    "property": "width",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "cornice",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "cornice",
+    "property": "width",
+    "equals": 760,
+    "when": {
+     "larghezza": 760
+    }
+   },
+   {
+    "frame": "end",
+    "element": "cornice",
+    "property": "height",
+    "equals": 420,
+    "when": {
+     "altezza": 420
+    }
+   },
+   {
+    "frame": "end",
+    "element": "penna",
+    "property": "opacity",
+    "equals": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «bordo-hover-gradiente-glow»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "bordo-hover-gradiente-glow",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "-vOouetMTno",
+   "titolo": "How to make Viral SAAS Editing Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-vOouetMTno&t=231s",
+   "minuti": [
+    "3:51",
+    "4:56"
+   ]
+  }
+ ],
+ "principio": "Un duplicato dello stroke con larghezza 3 e gradiente lineare (chiaro a sinistra, arancio al centro) con glow si accende lungo i lati della cornice quando il cursore passa.",
+ "passi_ae": [
+  "Duplicare lo stroke e impostare stroke width 3",
+  "Gradiente lineare sullo stroke: sinistra chiara, centro arancio, destra come il colore iniziale",
+  "Trascinare i punti del gradiente per cambiare la direzione",
+  "Aggiungere glow, con il plugin Deep Glow (alternativa: Glow standard)",
+  "Disattivare la visibilità del livello quando non serve, per risparmiare risorse"
+ ],
+ "keywords": [
+  "bordo",
+  "che",
+  "accende",
+  "passaggio",
+  "del",
+  "puntatore",
+  "hover",
+  "gradiente",
+  "glow"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

@@ -1,0 +1,295 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-171",
+ "slug": "forma-duplicata-flip-3d",
+ "name": "Forme duplicate con flip 3D",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Due forme sono duplicate: la copia, in 3D, viene avvicinata alla camera e specchiata orizzontalmente o verticalmente (Transform > Flip) per variare la composizione. Qui il flip è una rotazione di 180° attorno all'asse Y (orizzontale) o X (verticale) del gruppo copia, che parte dalla stessa posizione dell'originale.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "flip": {
+   "type": "enum",
+   "options": [
+    "orizzontale",
+    "verticale"
+   ],
+   "default": "verticale",
+   "label": "Direzione dello specchio (Bart sceglie la verticale)"
+  },
+  "avvicinamento": {
+   "type": "number",
+   "default": 220,
+   "min": 0,
+   "max": 900,
+   "step": 10,
+   "unit": "px",
+   "label": "Avvicinamento alla camera in Z (px)"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1400,
+   "min": 200,
+   "max": 6000,
+   "step": 50,
+   "unit": "px",
+   "label": "Prospettiva (px)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power4.out"
+   ],
+   "label": "Easing del flip"
+  },
+  "coloreOriginale": {
+   "type": "color",
+   "default": "#3b3430",
+   "label": "Colore delle forme originali"
+  },
+  "coloreCopia": {
+   "type": "color",
+   "default": "#ff9a52",
+   "label": "Colore delle forme copiate"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "originali",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "cerchioOriginale",
+   "type": "shape",
+   "parent": "originali",
+   "style": {
+    "position": "absolute",
+    "left": "120px",
+    "top": "420px",
+    "width": "340px",
+    "height": "340px",
+    "borderRadius": "170px",
+    "background": {
+     "param": "coloreOriginale"
+    }
+   }
+  },
+  {
+   "id": "pillolaOriginale",
+   "type": "shape",
+   "parent": "originali",
+   "style": {
+    "position": "absolute",
+    "left": "300px",
+    "top": "860px",
+    "width": "680px",
+    "height": "200px",
+    "borderRadius": "100px",
+    "background": {
+     "param": "coloreOriginale"
+    }
+   }
+  },
+  {
+   "id": "copia",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "cerchioCopia",
+   "type": "shape",
+   "parent": "copia",
+   "style": {
+    "position": "absolute",
+    "left": "120px",
+    "top": "420px",
+    "width": "340px",
+    "height": "340px",
+    "borderRadius": "170px",
+    "background": {
+     "param": "coloreCopia"
+    }
+   }
+  },
+  {
+   "id": "pillolaCopia",
+   "type": "shape",
+   "parent": "copia",
+   "style": {
+    "position": "absolute",
+    "left": "300px",
+    "top": "860px",
+    "width": "680px",
+    "height": "200px",
+    "borderRadius": "100px",
+    "background": {
+     "param": "coloreCopia"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "copia",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "flip",
+      "map": {
+       "orizzontale": 180,
+       "verticale": 0
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "flip",
+      "map": {
+       "orizzontale": 0,
+       "verticale": 180
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "copia",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "avvicinamento"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "La copia sta esattamente sopra le forme originali, a Z = 0 e non specchiata.",
+  "final": "La copia è avvicinata alla camera e specchiata (verticale o orizzontale) rispetto al centro del quadro."
+ },
+ "constraints": [
+  "In After Effects il flip è istantaneo (Transform > Flip Horizontal/Vertical); qui è animato con una rotazione di 180° per renderlo leggibile. Per un flip secco: durata breve o easing `power4.out`.",
+  "Il motion blur delle forme precomposte non è modellato.",
+  "Le due forme (cerchio e pillola) e i colori sono stimati: nel video sono forme già presenti nella composizione.",
+  "La copia sta sopra le originali: la copia avvicinata parte dall'ordine «sopra Shift» della timeline."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "copia",
+    "property": "rotateX",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "copia",
+    "property": "translateZ",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "copia",
+    "property": "rotateX",
+    "equals": 180,
+    "when": {
+     "flip": "verticale"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "copia",
+    "property": "rotateY",
+    "equals": 180,
+    "when": {
+     "flip": "orizzontale"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "copia",
+    "property": "translateZ",
+    "equals": 220,
+    "when": {
+     "avvicinamento": 220
+    }
+   }
+  ]
+ }
+}

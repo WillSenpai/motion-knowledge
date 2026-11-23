@@ -1,0 +1,33 @@
+{
+  "compId": "curved-motion-path",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999925
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.999924
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999903
+    },
+    {
+      "frame": 21,
+      "secondi": 0.7,
+      "ssim": 0.99982
+    },
+    {
+      "frame": 41,
+      "secondi": 1.3667,
+      "ssim": 0.999823
+    }
+  ],
+  "creato": "2026-11-22T21:34:44.835Z",
+  "ssimMinimo": 0.99982
+}

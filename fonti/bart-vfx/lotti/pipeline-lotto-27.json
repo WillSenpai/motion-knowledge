@@ -1,0 +1,104 @@
+[
+ {
+  "slug": "forma-duplicata-flip-3d",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "forma-duplicata-flip-3d",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/forma-duplicata-flip-3d/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "forma-duplicata-flip-3d--orizzontale",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/forma-duplicata-flip-3d/previews/orizzontale/foglio.jpg"
+   },
+   {
+    "caso": "forma-duplicata-flip-3d--verticale-vicina",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/forma-duplicata-flip-3d/previews/verticale-vicina/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "forme-contorno-tre-tonalita",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "forme-contorno-tre-tonalita",
+    "ssimMinimo": 0.9979,
+    "foglio": "library/techniques/forme-contorno-tre-tonalita/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "forme-contorno-tre-tonalita--sottile",
+    "ssimMinimo": 0.998,
+    "foglio": "library/techniques/forme-contorno-tre-tonalita/previews/sottile/foglio.jpg"
+   },
+   {
+    "caso": "forme-contorno-tre-tonalita--verde",
+    "ssimMinimo": 0.9964,
+    "foglio": "library/techniques/forme-contorno-tre-tonalita/previews/verde/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "twirl-vortice",
+  "stato": "non-scritta",
+  "motivo": "Il Twirl è una distorsione radiale che ruota i pixel in funzione della distanza dal centro: gli adapter hanno solo rotate rigido, displace con rumore e blur, nessuna mappa di spostamento a vortice."
+ },
+ {
+  "slug": "threshold-add-highlight",
+  "stato": "non-scritta",
+  "motivo": "CC Threshold lavora sulla luminanza dell'immagine del soggetto e Add rimuove i neri: servono un filtro a soglia e una modalità di fusione che i motori non offrono in modo identico (nessun filtro threshold tra le primitive)."
+ },
+ {
+  "slug": "sfondo-duplicato-cresce-sfocato",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "sfondo-duplicato-cresce-sfocato",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/sfondo-duplicato-cresce-sfocato/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "sfondo-duplicato-cresce-sfocato--blu-netto",
+    "ssimMinimo": 0.9996,
+    "foglio": "library/techniques/sfondo-duplicato-cresce-sfocato/previews/blu-netto/foglio.jpg"
+   },
+   {
+    "caso": "sfondo-duplicato-cresce-sfocato--scia-lunga",
+    "ssimMinimo": 0.9983,
+    "foglio": "library/techniques/sfondo-duplicato-cresce-sfocato/previews/scia-lunga/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "bordo-hover-gradiente-glow",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "bordo-hover-gradiente-glow",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/bordo-hover-gradiente-glow/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "bordo-hover-gradiente-glow--blu-diagonale",
+    "ssimMinimo": 0.9983,
+    "foglio": "library/techniques/bordo-hover-gradiente-glow/previews/blu-diagonale/foglio.jpg"
+   },
+   {
+    "caso": "bordo-hover-gradiente-glow--uscita",
+    "ssimMinimo": 0.999,
+    "foglio": "library/techniques/bordo-hover-gradiente-glow/previews/uscita/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

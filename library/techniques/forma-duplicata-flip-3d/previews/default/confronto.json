@@ -1,0 +1,33 @@
+{
+  "compId": "forma-duplicata-flip-3d",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999822
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999599
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999876
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999763
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.999852
+    }
+  ],
+  "creato": "2026-11-22T21:17:43.111Z",
+  "ssimMinimo": 0.999599
+}

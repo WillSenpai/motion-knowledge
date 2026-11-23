@@ -1,0 +1,33 @@
+{
+  "compId": "bordo-hover-gradiente-glow--blu-diagonale",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999985
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999387
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.998673
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.998365
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.998253
+    }
+  ],
+  "creato": "2026-11-22T21:22:54.930Z",
+  "ssimMinimo": 0.998253
+}

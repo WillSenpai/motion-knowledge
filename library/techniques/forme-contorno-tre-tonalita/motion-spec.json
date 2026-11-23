@@ -1,0 +1,322 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-172",
+ "slug": "forme-contorno-tre-tonalita",
+ "name": "Forme a contorno in tre tonalità",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Due forme con solo contorno (Stroke, Fill spento) a profondità diverse prendono tre tonalità dello stesso blu: la più scura sul fondo, la media nel mezzo, la più chiara sul testo. Il colore comunica la profondità. Le forme entrano avvicinandosi (scala che scende a 1) e il testo si accende per ultimo.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SHIFT",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ],
+   "label": "Easing dell'arrivo"
+  },
+  "coloreFondo": {
+   "type": "color",
+   "default": "#1e3f91",
+   "label": "Tonalità scura (forma sul fondo)"
+  },
+  "coloreMezzo": {
+   "type": "color",
+   "default": "#3b7cf0",
+   "label": "Tonalità media (forma nel mezzo)"
+  },
+  "coloreTesto": {
+   "type": "color",
+   "default": "#bcd6ff",
+   "label": "Tonalità chiara (testo)"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 8,
+   "min": 1,
+   "max": 40,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore del contorno (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 56,
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "scalaIniziale": {
+   "type": "number",
+   "default": 1.25,
+   "min": 1,
+   "max": 3,
+   "step": 0.05,
+   "label": "Scala di partenza delle forme (le più lontane partono più grandi)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#070a14",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "formaFondo",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "width": "960px",
+    "height": "1500px",
+    "boxSizing": "border-box",
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "border": {
+     "template": "{spessore|px} solid {coloreFondo}"
+    }
+   }
+  },
+  {
+   "id": "formaMezzo",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "width": "720px",
+    "height": "1100px",
+    "boxSizing": "border-box",
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "border": {
+     "template": "{spessore|px} solid {coloreMezzo}"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreTesto"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "formaFondo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale",
+      "scale": 1.2
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "formaFondo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.3,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "formaMezzo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "formaMezzo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.3,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.85
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.4,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Nulla di visibile: forme e testo a opacità 0.",
+  "final": "Due contorni blu (scuro dietro, medio davanti) e testo blu chiaro al centro: tre tonalità, tre profondità."
+ },
+ "constraints": [
+  "Nel video le forme stanno a profondità Z diverse in una scena 3D con Custom View; qui la profondità è resa con scala (la più lontana è più grande) e con la tonalità, che è l'idea della voce.",
+  "Le tre tonalità e le dimensioni delle forme sono stimate: Bart copia un solo codice hex e lo applica alla seconda forma, poi schiarisce il testo.",
+  "Il fill è spento: sono solo contorni (border), l'interno mostra lo sfondo."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "formaFondo",
+    "property": "scale",
+    "equals": 1.5,
+    "when": {
+     "scalaIniziale": 1.25
+    }
+   },
+   {
+    "frame": "end",
+    "element": "formaFondo",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "formaMezzo",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

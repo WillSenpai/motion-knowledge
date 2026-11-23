@@ -1,0 +1,144 @@
+[
+ {
+  "slug": "oggetti-agganciati-keyframe-copiati",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "oggetti-agganciati-keyframe-copiati",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/oggetti-agganciati-keyframe-copiati/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "oggetti-agganciati-keyframe-copiati--camera-lenta",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/oggetti-agganciati-keyframe-copiati/previews/camera-lenta/foglio.jpg"
+   },
+   {
+    "caso": "oggetti-agganciati-keyframe-copiati--logo-lontano",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/oggetti-agganciati-keyframe-copiati/previews/logo-lontano/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "espressioni-loop-tempo",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "espressioni-loop-tempo",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/espressioni-loop-tempo/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "espressioni-loop-tempo--ampio",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/espressioni-loop-tempo/previews/ampio/foglio.jpg"
+   },
+   {
+    "caso": "espressioni-loop-tempo--veloci",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/espressioni-loop-tempo/previews/veloci/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "miniatura-sincronizzata-frame",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "miniatura-sincronizzata-frame",
+    "ssimMinimo": 0.9687,
+    "foglio": "library/techniques/miniatura-sincronizzata-frame/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "miniatura-sincronizzata-frame--frame-alto",
+    "ssimMinimo": 0.9852,
+    "foglio": "library/techniques/miniatura-sincronizzata-frame/previews/frame-alto/foglio.jpg"
+   },
+   {
+    "caso": "miniatura-sincronizzata-frame--lento",
+    "ssimMinimo": 0.9057,
+    "foglio": "library/techniques/miniatura-sincronizzata-frame/previews/lento/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "miniatura-sincronizzata-frame",
+   "miniatura-sincronizzata-frame--frame-alto",
+   "miniatura-sincronizzata-frame--lento"
+  ]
+ },
+ {
+  "slug": "pen-arrow-shape",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "pen-arrow-shape",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/pen-arrow-shape/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "pen-arrow-shape--sottile",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/pen-arrow-shape/previews/sottile/foglio.jpg"
+   },
+   {
+    "caso": "pen-arrow-shape--veloce",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/pen-arrow-shape/previews/veloce/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "pen-tip-draws-frame",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "pen-tip-draws-frame",
+    "ssimMinimo": 0.9976,
+    "foglio": "library/techniques/pen-tip-draws-frame/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "pen-tip-draws-frame--larga",
+    "ssimMinimo": 0.996,
+    "foglio": "library/techniques/pen-tip-draws-frame/previews/larga/foglio.jpg"
+   },
+   {
+    "caso": "pen-tip-draws-frame--lenta",
+    "ssimMinimo": 0.9967,
+    "foglio": "library/techniques/pen-tip-draws-frame/previews/lenta/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "pin-testo-3d-preset",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "pin-testo-3d-preset",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/pin-testo-3d-preset/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "pin-testo-3d-preset--profondo",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/pin-testo-3d-preset/previews/profondo/foglio.jpg"
+   },
+   {
+    "caso": "pin-testo-3d-preset--testo-lungo",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/pin-testo-3d-preset/previews/testo-lungo/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

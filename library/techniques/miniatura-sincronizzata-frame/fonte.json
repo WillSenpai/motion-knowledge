@@ -1,0 +1,38 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «miniatura-sincronizzata-frame»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "miniatura-sincronizzata-frame",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "DWvQGvRl1lI",
+   "titolo": "Top 1% of Video Editors Use This Method | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=DWvQGvRl1lI&t=137s",
+   "minuti": [
+    "2:17",
+    "3:01"
+   ]
+  }
+ ],
+ "principio": "La miniatura cambia scala in Y insieme al frame che si schiaccia e compare con opacità da 0, con motion blur per un passaggio morbido.",
+ "passi_ae": [
+  "Tasto S sulla miniatura, keyframe di Scale allineato con quello del frame",
+  "Deseleziona Constrain Proportions e regola Y sulla posizione del frame",
+  "Trim della miniatura all'ultimo keyframe; Shift+T per l'Opacity",
+  "Keyframe di Opacity a 0 percento all'inizio",
+  "Motion blur sulla composizione, con i valori copiati dalle impostazioni avanzate del comp (non dati nel digest)"
+ ],
+ "keywords": [
+  "miniatura",
+  "sincronizzata",
+  "frame"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

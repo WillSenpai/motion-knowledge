@@ -1,0 +1,33 @@
+{
+  "compId": "espressioni-loop-tempo--veloci",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999984
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999773
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.999851
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.999825
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.999984
+    }
+  ],
+  "creato": "2026-11-22T21:26:29.678Z",
+  "ssimMinimo": 0.999773
+}

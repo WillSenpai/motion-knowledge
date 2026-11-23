@@ -1,0 +1,510 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-165",
+ "slug": "oggetti-agganciati-keyframe-copiati",
+ "name": "Oggetti agganciati alla camera copiando i keyframe",
+ "category": "flusso-di-lavoro",
+ "version": "1.0.0",
+ "description": "I keyframe di posizione e rotazione del cam control (camera che arretra e si inclina) vengono copiati sul puntatore e sul logo: tutti e tre i livelli si muovono con la stessa curva e restano agganciati alla scena. Il logo parte un fotogramma dopo (keyframe sfalsati) e scivola da sinistra. Equivale a incollare gli stessi keyframe di Position e Rotation su più livelli.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 8,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "power4.out"
+   ],
+   "label": "Easing"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "text": {
+   "type": "string",
+   "default": "LOGO",
+   "label": "Testo del logo"
+  },
+  "scalaFinale": {
+   "type": "number",
+   "default": 0.82,
+   "min": 0.3,
+   "max": 1.5,
+   "step": 0.01,
+   "label": "Scala finale (camera che arretra)"
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 6,
+   "min": -45,
+   "max": 45,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione finale (gradi)"
+  },
+  "spostamentoX": {
+   "type": "number",
+   "default": 90,
+   "min": -400,
+   "max": 400,
+   "step": 5,
+   "unit": "px",
+   "label": "Spostamento orizzontale (px)"
+  },
+  "sfasamentoLogo": {
+   "type": "number",
+   "default": 0.017,
+   "min": 0,
+   "max": 0.3,
+   "step": 0.001,
+   "label": "Ritardo del logo (frazione della durata; 0,017 = 1 fotogramma a 60)"
+  },
+  "ingressoLogo": {
+   "type": "number",
+   "default": 420,
+   "min": 0,
+   "max": 1200,
+   "step": 10,
+   "unit": "px",
+   "label": "Scivolamento del logo da sinistra (px)"
+  },
+  "coloreScheda": {
+   "type": "color",
+   "default": "#26364a",
+   "label": "Colore della scena"
+  },
+  "colorePuntatore": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore del puntatore"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 150,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scheda",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "160px",
+    "top": "700px",
+    "width": "760px",
+    "height": "520px",
+    "borderRadius": "48px",
+    "background": {
+     "param": "coloreScheda"
+    },
+    "border": "4px solid rgba(255,255,255,0.25)",
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "puntatore",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "640px",
+    "top": "1000px",
+    "width": "76px",
+    "height": "76px",
+    "borderRadius": "50%",
+    "background": {
+     "param": "colorePuntatore"
+    },
+    "boxShadow": "0 0 0 14px rgba(255,178,122,0.3)"
+   }
+  },
+  {
+   "id": "logo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "right": "0px",
+    "top": "380px",
+    "textAlign": "center",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "scheda",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "spostamentoX"
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "scheda",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazione"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "deg"
+  },
+  {
+   "element": "scheda",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "puntatore",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "spostamentoX"
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "puntatore",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazione"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "deg"
+  },
+  {
+   "element": "puntatore",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "logo",
+   "property": "translate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "ingressoLogo",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": {
+      "param": "sfasamentoLogo"
+     },
+     "value": [
+      {
+       "param": "ingressoLogo",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "spostamentoX"
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "px"
+  },
+  {
+   "element": "logo",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamentoLogo"
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazione"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ],
+   "unit": "deg"
+  },
+  {
+   "element": "logo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "sfasamentoLogo"
+     },
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "logo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "sfasamentoLogo"
+     },
+     "value": 0
+    },
+    {
+     "t": 0.3,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena, puntatore e logo fermi; il logo è fuori a sinistra e invisibile.",
+  "final": "Scena e puntatore ridotti e ruotati; il logo allineato alla stessa trasformazione."
+ },
+ "constraints": [
+  "Il 3D di After Effects non è modellato: l'arretramento della camera è una scala e l'inclinazione una rotazione 2D. Il null parent è sostituito dalla copia degli stessi keyframe sui tre livelli, come nel tutorial.",
+  "Valori stimati (non dati nel digest): scala finale 0,82, rotazione 6°, spostamento 90 px, scivolamento del logo 420 px. Dato dal digest: sfasamento del logo di 1 fotogramma (0,017 della durata a 60 fotogrammi: cambiando la durata va riscalato).",
+  "Il puntatore non è un cursore di sistema: è un cerchio con alone."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scheda",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "scheda",
+    "property": "scale",
+    "equals": 0.82,
+    "when": {
+     "scalaFinale": 0.82
+    }
+   },
+   {
+    "frame": "end",
+    "element": "puntatore",
+    "property": "rotate",
+    "equals": 6,
+    "when": {
+     "rotazione": 6
+    }
+   },
+   {
+    "frame": 0,
+    "element": "logo",
+    "property": "translate",
+    "equals": [
+     -420,
+     0
+    ],
+    "when": {
+     "ingressoLogo": 420
+    }
+   },
+   {
+    "frame": "end",
+    "element": "logo",
+    "property": "translate",
+    "equals": [
+     90,
+     0
+    ],
+    "when": {
+     "spostamentoX": 90
+    }
+   },
+   {
+    "frame": 0,
+    "element": "logo",
+    "property": "opacity",
+    "equals": 0
+   }
+  ]
+ }
+}
