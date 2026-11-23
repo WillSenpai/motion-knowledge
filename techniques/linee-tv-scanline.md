@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["linee","scanline","tv"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Linee TV e scanline
 
@@ -145,4 +145,4 @@ Anteprime: [default](../library/techniques/linee-tv-scanline/previews/default/fo
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

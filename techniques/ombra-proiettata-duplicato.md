@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["ombra","terra","duplicato","proiettata"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Ombra a terra da duplicato
 
@@ -151,4 +151,4 @@ Anteprime: [default](../library/techniques/ombra-proiettata-duplicato/previews/d
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

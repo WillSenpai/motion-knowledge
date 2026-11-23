@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["cerchio","forma","forme","interpolazione","morph","path","quadrato","shape","tra","tracciato","trasformazione","triangolo","vertici"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Shape Path Morph
 
@@ -131,4 +131,4 @@ Anteprime: [default](../library/techniques/shape-path-morph/previews/default/fog
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

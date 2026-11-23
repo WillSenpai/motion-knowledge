@@ -22,7 +22,7 @@ replaced_by: []
 keywords: ["maschera","che","espande","con","bordo","organico","organic","expanding","mask","reveal"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Organic Expanding Mask Reveal
 
@@ -157,4 +157,4 @@ Anteprime: [bordo-molto-frastagliato](../library/techniques/organic-expanding-ma
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

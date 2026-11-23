@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["camera","che","segue","elemento","puntatore"]
 tags: [motion-design, after-effects-inspired, camera]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Camera che segue un elemento o il puntatore
 
@@ -153,4 +153,4 @@ Anteprime: [default](../library/techniques/camera-segue-elemento/previews/defaul
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

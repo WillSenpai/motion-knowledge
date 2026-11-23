@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["keyframe","hold","per","salti","netti","stepped","motion"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Hold Keyframe Stepped Motion
 
@@ -142,4 +142,4 @@ Anteprime: [colori-diversi](../library/techniques/hold-keyframe-stepped-motion/p
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

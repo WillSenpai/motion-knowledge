@@ -31,9 +31,10 @@
     "domanda": "linea che si disegna sotto una parola",
     "atteso": [
       "trim-path-draw",
-      "parola-sottolineata"
+      "parola-sottolineata",
+      "line-draw-text-reveal"
     ],
-    "nota": "entrambe corrette: la ricetta è una linea disegnata sotto una parola"
+    "nota": "corrette: la ricetta è una linea disegnata sotto una parola; line-draw-text-reveal (Bart_VFX, 23/11) è affine: la linea disegnata rivela il testo. trim-path-draw e la ricetta restano nei primi tre risultati"
   },
   {
     "domanda": "forma che compare con effetto molla",

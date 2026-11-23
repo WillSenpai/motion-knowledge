@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["contenitori","rettangolo","arrotondato","rounded","rect","container"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Contenitore in rettangolo arrotondato
 
@@ -149,4 +149,4 @@ Anteprime: [default](../library/techniques/rounded-rect-container/previews/defau
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

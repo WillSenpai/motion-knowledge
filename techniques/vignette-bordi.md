@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["vignetta","sui","bordi","vignette"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Vignetta sui bordi
 
@@ -141,4 +141,4 @@ Anteprime: [blu-notte](../library/techniques/vignette-bordi/previews/blu-notte/f
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

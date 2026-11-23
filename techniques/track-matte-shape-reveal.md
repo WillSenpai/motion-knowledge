@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["rivelazione","con","track","matte","forma","shape","reveal"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Rivelazione con track matte a forma
 
@@ -151,4 +151,4 @@ Anteprime: [copri-sinistra](../library/techniques/track-matte-shape-reveal/previ
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["lettere","tremolio","oscillazione","saltellanti","wiggle","wiggly selector","text animator","jumpy","letters","wiggly"]
 tags: [motion-design, after-effects-inspired, kinetic-typography]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Wiggly Letters
 
@@ -133,4 +133,4 @@ Anteprime: [default](../library/techniques/wiggly-letters/previews/default/fogli
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

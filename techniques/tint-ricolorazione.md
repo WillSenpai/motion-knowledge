@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["tint","hue","shift","per","ricolorare","ricolorazione"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Tint Ricolorazione
 
@@ -146,4 +146,4 @@ Anteprime: [default](../library/techniques/tint-ricolorazione/previews/default/f
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

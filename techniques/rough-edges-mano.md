@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["contorni","ruvidi","disegnati","mano","rough","edges"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Contorni ruvidi disegnati a mano
 
@@ -145,4 +145,4 @@ Anteprime: [bordo-forte](../library/techniques/rough-edges-mano/previews/bordo-f
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

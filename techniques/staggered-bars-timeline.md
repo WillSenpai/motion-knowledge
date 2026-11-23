@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["barre","timeline","finta","staggered","bars"]
 tags: [motion-design, after-effects-inspired, grafico]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Barre in timeline finta
 
@@ -148,4 +148,4 @@ Anteprime: [barre-larghe-lente](../library/techniques/staggered-bars-timeline/pr
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

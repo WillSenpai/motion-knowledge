@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["cambio","colore","scatto","fill","stroke","keyframe"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Cambio colore a scatto di fill
 
@@ -135,4 +135,4 @@ Anteprime: [default](../library/techniques/cambio-colore-fill-keyframe/previews/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["allineamento","copiando","posizione","scala","profondita","match"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Allineamento 3D copiando posizione e scala
 
@@ -148,4 +148,4 @@ Anteprime: [default](../library/techniques/allineamento-profondita-match/preview
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["griglia","ritagliata","ellisse","sfumata","feathered","grid","mask"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Feathered Grid Mask
 
@@ -141,4 +141,4 @@ Anteprime: [default](../library/techniques/feathered-grid-mask/previews/default/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

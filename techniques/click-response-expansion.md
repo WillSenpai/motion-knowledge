@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["risposta","del","layout","click","response","expansion"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Risposta del layout al click
 
@@ -144,4 +144,4 @@ Anteprime: [back-largo](../library/techniques/click-response-expansion/previews/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

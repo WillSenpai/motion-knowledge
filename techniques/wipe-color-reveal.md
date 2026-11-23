@@ -22,7 +22,7 @@ replaced_by: []
 keywords: ["tendina","wipe","reveal","rivelazione","colore","maschera","pannello","transizione","clip","color"]
 tags: [motion-design, after-effects-inspired, transition]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Wipe Color Reveal
 
@@ -128,4 +128,4 @@ Anteprime: [dal-basso](../library/techniques/wipe-color-reveal/previews/dal-bass
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

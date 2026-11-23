@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["testo","con","rimbalzo","espressione","text","bounce","expression"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Testo con rimbalzo da espressione
 
@@ -136,4 +136,4 @@ Anteprime: [dal-basso-back](../library/techniques/text-bounce-expression/preview
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

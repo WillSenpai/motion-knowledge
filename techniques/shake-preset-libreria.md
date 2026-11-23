@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["shake","preset","plugin","libreria"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Shake da preset o plugin
 
@@ -152,4 +152,4 @@ Anteprime: [camera-poi](../library/techniques/shake-preset-libreria/previews/cam
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

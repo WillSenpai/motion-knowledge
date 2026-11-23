@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["cursore","che","sposta","ruota","pointer","cursor","move"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Pointer Cursor Move
 
@@ -153,4 +153,4 @@ Anteprime: [default](../library/techniques/pointer-cursor-move/previews/default/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

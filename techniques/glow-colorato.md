@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["alone","colorato","dietro","logo","glow"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Alone colorato dietro il logo
 
@@ -134,4 +134,4 @@ Anteprime: [alone-ristretto](../library/techniques/glow-colorato/previews/alone-
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

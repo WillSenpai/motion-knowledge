@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["distorsione","calore","heat","wave"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Distorsione da calore (heat wave)
 
@@ -139,4 +139,4 @@ Anteprime: [default](../library/techniques/distorsione-calore/previews/default/f
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

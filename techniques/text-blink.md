@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["testo","che","lampeggia","text","blink"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Testo che lampeggia
 
@@ -132,4 +132,4 @@ Anteprime: [default](../library/techniques/text-blink/previews/default/foglio.jp
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

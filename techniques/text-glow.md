@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["alone","aureola","bagliore","forme","glow","logo","luce","luminoso","neon","splendore","testo","text"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Text Glow
 
@@ -133,4 +133,4 @@ Anteprime: [blu](../library/techniques/text-glow/previews/blu/foglio.jpg) · [de
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

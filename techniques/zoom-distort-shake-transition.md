@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["zoom","distorsione","shake","transizione","distort","transition"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Zoom, distorsione e shake di transizione
 
@@ -149,4 +149,4 @@ Anteprime: [default](../library/techniques/zoom-distort-shake-transition/preview
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["oggetti","agganciati","alla","camera","copiando","keyframe","copiati"]
 tags: [motion-design, after-effects-inspired, flusso-di-lavoro]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Oggetti agganciati alla camera copiando i keyframe
 
@@ -142,4 +142,4 @@ Anteprime: [camera-lenta](../library/techniques/oggetti-agganciati-keyframe-copi
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

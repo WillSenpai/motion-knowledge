@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["texture","come","matte","con","wiggle","scatti","track"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Texture come matte con wiggle a scatti
 
@@ -140,4 +140,4 @@ Anteprime: [default](../library/techniques/texture-track-matte-wiggle/previews/d
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

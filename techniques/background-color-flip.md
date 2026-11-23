@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["cambio","istantaneo","del","colore","sfondo","background","color","flip"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Cambio istantaneo del colore di sfondo
 
@@ -136,4 +136,4 @@ Anteprime: [blu](../library/techniques/background-color-flip/previews/blu/foglio
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

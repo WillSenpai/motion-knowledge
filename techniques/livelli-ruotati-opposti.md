@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["livelli","ruotati","direzioni","opposte","opposti"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Livelli ruotati in direzioni opposte
 
@@ -155,4 +155,4 @@ Anteprime: [default](../library/techniques/livelli-ruotati-opposti/previews/defa
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

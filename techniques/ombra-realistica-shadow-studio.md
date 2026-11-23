@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["ombra","realistica","shadow","studio"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Ombra realistica (Shadow Studio)
 
@@ -142,4 +142,4 @@ Anteprime: [default](../library/techniques/ombra-realistica-shadow-studio/previe
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

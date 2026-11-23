@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["forma","spezzata","con","maschere","invertite","split","shape","inverted","masks"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Forma spezzata con maschere invertite
 
@@ -144,4 +144,4 @@ Anteprime: [apertura-ampia](../library/techniques/split-shape-inverted-masks/pre
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

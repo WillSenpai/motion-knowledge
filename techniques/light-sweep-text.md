@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["attraversa","banda","brillantezza","lettere","light","logo","luce","luminosa","passaggio","riflesso","scintillio","sweep","testo","text"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Light Sweep Text
 
@@ -132,4 +132,4 @@ Anteprime: [default](../library/techniques/light-sweep-text/previews/default/fog
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

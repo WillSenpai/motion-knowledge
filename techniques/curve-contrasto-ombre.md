@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["curve","contrasto","ombre","abbassate"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Curve: contrasto e ombre abbassate
 
@@ -152,4 +152,4 @@ Anteprime: [default](../library/techniques/curve-contrasto-ombre/previews/defaul
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

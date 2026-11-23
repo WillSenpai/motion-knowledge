@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["forme","modellate","con","punti","bezier","modeled","shape"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Forme modellate con punti Bezier
 
@@ -128,4 +128,4 @@ Anteprime: [cestino](../library/techniques/bezier-modeled-shape/previews/cestino
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

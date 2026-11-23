@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["oggetto","che","copre","schermo","per","cambiare","scena","cover","object","swap","transition"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Oggetto che copre lo schermo per cambiare scena
 
@@ -157,4 +157,4 @@ Anteprime: [banner-90](../library/techniques/cover-object-swap-transition/previe
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

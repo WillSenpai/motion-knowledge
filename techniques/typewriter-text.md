@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["testo","macchina","scrivere","typewriter","text"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Testo a macchina da scrivere
 
@@ -135,4 +135,4 @@ Anteprime: [dal-50-percento](../library/techniques/typewriter-text/previews/dal-
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["gradiente","sfondo","con","inner","glow","logo"]
 tags: [motion-design, after-effects-inspired, grafico]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Gradiente di sfondo con inner glow
 
@@ -138,4 +138,4 @@ Anteprime: [default](../library/techniques/inner-glow-gradiente-logo/previews/de
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["duplicato","sfondo","che","cresce","svanisce","sfocato"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Duplicato di sfondo che cresce e svanisce
 
@@ -131,4 +131,4 @@ Anteprime: [blu-netto](../library/techniques/sfondo-duplicato-cresce-sfocato/pre
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

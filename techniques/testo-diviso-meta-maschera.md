@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["testo","diviso","metà","con","maschera","sfumata","meta"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Testo diviso a metà con maschera sfumata
 
@@ -150,4 +150,4 @@ Anteprime: [default](../library/techniques/testo-diviso-meta-maschera/previews/d
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

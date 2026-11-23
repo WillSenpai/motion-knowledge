@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["zoom","con","scala","adjustment","layer","null","controller"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Zoom Scala Controller
 
@@ -144,4 +144,4 @@ Anteprime: [default](../library/techniques/zoom-scala-controller/previews/defaul
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["rotazione","livello","con","ease","z","3d"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Rotazione Z di un livello 3D con ease
 
@@ -148,4 +148,4 @@ Anteprime: [antiorario-90](../library/techniques/rotazione-z-livello-3d/previews
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

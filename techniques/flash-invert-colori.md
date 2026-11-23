@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["flash","inversione","colori","invert"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Flash di inversione colori
 
@@ -141,4 +141,4 @@ Anteprime: [cerchio](../library/techniques/flash-invert-colori/previews/cerchio/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

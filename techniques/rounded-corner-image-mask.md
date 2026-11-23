@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["angoli","arrotondati","immagini","rounded","corner","image","mask"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Angoli arrotondati su immagini
 
@@ -142,4 +142,4 @@ Anteprime: [angoli-piccoli-bordo-forte](../library/techniques/rounded-corner-ima
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

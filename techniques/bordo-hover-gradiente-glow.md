@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["bordo","che","accende","passaggio","del","puntatore","hover","gradiente","glow"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Bordo che si accende al passaggio del puntatore
 
@@ -139,4 +139,4 @@ Anteprime: [blu-diagonale](../library/techniques/bordo-hover-gradiente-glow/prev
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

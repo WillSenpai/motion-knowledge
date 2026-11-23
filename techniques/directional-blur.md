@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["sfocatura","direzionale","per","movimento","directional","blur"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Sfocatura direzionale per movimento
 
@@ -139,4 +139,4 @@ Anteprime: [default](../library/techniques/directional-blur/previews/default/fog
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

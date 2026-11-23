@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["rimbalzo","posizione","rotazione","bounce"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Rimbalzo su posizione e rotazione
 
@@ -150,4 +150,4 @@ Anteprime: [default](../library/techniques/bounce-posizione-rotazione/previews/d
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

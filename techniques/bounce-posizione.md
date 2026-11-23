@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["rimbalzo","elastico","sulla","posizione","bounce"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Rimbalzo elastico sulla posizione
 
@@ -150,4 +150,4 @@ Anteprime: [da-sinistra-morbido](../library/techniques/bounce-posizione/previews
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["tumble","banconota","avvolta","cylinder","cc"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Tumble 3D di banconota avvolta
 
@@ -145,4 +145,4 @@ Anteprime: [default](../library/techniques/tumble-banconota-cc-cylinder/previews
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

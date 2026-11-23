@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["piano","sfondo","sfocato","attenuato","atmosfera","3d"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Piano di sfondo 3D sfocato o attenuato
 
@@ -156,4 +156,4 @@ Anteprime: [atmosfera-forte](../library/techniques/piano-sfondo-3d-atmosfera/pre
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

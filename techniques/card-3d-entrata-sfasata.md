@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["card","con","keyframe","posizione","sfasati","entrata","sfasata","3d"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Card 3D con keyframe di posizione sfasati
 
@@ -173,4 +173,4 @@ Anteprime: [ampio](../library/techniques/card-3d-entrata-sfasata/previews/ampio/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

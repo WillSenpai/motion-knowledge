@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["dividere","testo","livelli","per","parola","lettera","split","text","into","layers"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Dividere il testo in livelli per parola o lettera
 
@@ -136,4 +136,4 @@ Anteprime: [default](../library/techniques/split-text-into-layers/previews/defau
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

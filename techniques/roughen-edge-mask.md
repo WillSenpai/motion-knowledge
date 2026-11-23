@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["bordo","strappato","con","roughen","edges","edge","mask"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Bordo strappato con Roughen Edges
 
@@ -144,4 +144,4 @@ Anteprime: [bordo-forte](../library/techniques/roughen-edge-mask/previews/bordo-
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

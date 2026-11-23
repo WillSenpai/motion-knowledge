@@ -1,5 +1,5 @@
 ---
-id: motion-125
+id: motion-173
 slug: testo-scorrimento-sfocatura
 name: Scorrimento con sfocatura direzionale
 category: kinetic-typography

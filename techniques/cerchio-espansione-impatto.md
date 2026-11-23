@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["cerchio","che","espande","come","impatto","espansione"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Cerchio che si espande come impatto
 
@@ -147,4 +147,4 @@ Anteprime: [decentrato](../library/techniques/cerchio-espansione-impatto/preview
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

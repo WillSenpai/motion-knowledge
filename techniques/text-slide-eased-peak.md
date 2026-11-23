@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["testo","che","entra","con","keyframe","curva","picco","text","slide","eased","peak"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 # Testo che entra con curva a picco
 
@@ -144,4 +144,4 @@ Anteprime: [da-sinistra](../library/techniques/text-slide-eased-peak/previews/da
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-21 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

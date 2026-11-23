@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["vetro","smerigliato","glass","blur","sfocato","backdrop"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Vetro smerigliato (glass blur)
 
@@ -163,4 +163,4 @@ Anteprime: [default](../library/techniques/vetro-sfocato-backdrop/previews/defau
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |
