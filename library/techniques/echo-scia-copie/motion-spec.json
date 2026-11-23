@@ -1,0 +1,280 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-205",
+ "slug": "echo-scia-copie",
+ "name": "Echo: scia di copie",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "L'effetto Echo di After Effects: copie del testo sfasate nel tempo (ritardo negativo, fino a 17 echi, operatore Maximum) inseguono il testo che entra dal basso con una curva a picco. Ogni copia parte qualche fotogramma dopo la precedente e ha un'opacità via via minore: la scia si attenua e sostituisce il motion blur. Le copie si fondono con mix-blend-mode lighten (= operatore Maximum).",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "ECHO",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 72,
+   "min": 20,
+   "max": 600,
+   "label": "Durata totale (fotogrammi; la copia principale si muove per durata − ritardo × (echi − 1))"
+  },
+  "echi": {
+   "type": "integer",
+   "default": 17,
+   "min": 1,
+   "max": 30,
+   "label": "Numero di echi (copie)"
+  },
+  "ritardo": {
+   "type": "integer",
+   "default": 1,
+   "min": 1,
+   "max": 6,
+   "label": "Ritardo tra un'eco e la successiva (fotogrammi interi; Echo Time negativo)"
+  },
+  "distanza": {
+   "type": "number",
+   "default": 520,
+   "min": 0,
+   "max": 1400,
+   "step": 10,
+   "unit": "px",
+   "label": "Distanza di partenza (px)"
+  },
+  "direzione": {
+   "type": "enum",
+   "default": "up",
+   "options": [
+    "up",
+    "down",
+    "left",
+    "right"
+   ],
+   "label": "Da dove arriva il testo (up = sale dal basso)"
+  },
+  "passoOpacita": {
+   "type": "number",
+   "default": -0.05,
+   "min": -0.3,
+   "max": 0,
+   "step": 0.01,
+   "label": "Opacità persa a ogni eco (intensità iniziale più bassa = scia più sottile)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ],
+   "label": "Easing dell'arrivo (picco a sinistra)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo e delle copie"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "echo",
+   "type": "repeater",
+   "parent": "frame",
+   "count": {
+    "param": "echi"
+   },
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "whiteSpace": "pre",
+    "lineHeight": 1.1,
+    "mixBlendMode": "lighten",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "echo",
+   "property": "translate",
+   "unit": "px",
+   "stagger": {
+    "param": "ritardo"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanza",
+      "direction": "direzione"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "echo",
+   "property": "opacity",
+   "stagger": {
+    "param": "ritardo"
+   },
+   "step": {
+    "param": "passoOpacita"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.2,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo invisibile (opacità 0), spostato di `distanza` px dal lato scelto.",
+  "final": "Tutte le copie sovrapposte al centro: si vede il testo pieno (la copia 0, opacità 1); le altre, più deboli, sono nascoste sotto."
+ },
+ "constraints": [
+  "Echo Time del tutorial: −0,00633 s (0,19 fotogrammi a 30 fps) con 10 echi; sul testo 15-17 echi (il tempo non è citato). Il motore lavora a fotogrammi interi: il ritardo minimo è 1 fotogramma per eco (più marcato dell'originale), parametro `ritardo`.",
+  "Con `stagger` ogni copia ha una finestra di durata − ritardo × (echi − 1) fotogrammi: tutte si muovono alla stessa velocità, la copia i parte `ritardo × i` fotogrammi dopo la 0. La copia 0 (davanti, opacità 1) arriva per prima.",
+  "Echo operator Maximum = mix-blend-mode lighten: dove si sovrappongono vince il pixel più chiaro (l'ultima copia sta sopra nel documento, ma non copre la copia 0).",
+  "L'opacità delle copie scende di `passoOpacita` a ogni eco (stima: nell'originale è la «intensità iniziale» dell'effetto, abbassata per una scia più sottile). Il valore minimo è 0.",
+  "Non modellati: Deep Glow finale, motion blur, Echo sulle linee/forme con il preset ritardato (con le forme si usa la stessa traccia di translate sul repeater), keyframe di timing allungati."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "echo",
+    "property": "opacity",
+    "child": 0,
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "echo",
+    "property": "translate",
+    "child": 0,
+    "equals": [
+     0,
+     520
+    ],
+    "when": {
+     "distanza": 520,
+     "direzione": "up"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "echo",
+    "property": "translate",
+    "child": 0,
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "echo",
+    "property": "translate",
+    "child": "last",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "echo",
+    "property": "opacity",
+    "child": 0,
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "echo",
+    "property": "opacity",
+    "child": "last",
+    "equals": 0.2,
+    "when": {
+     "echi": 17,
+     "passoOpacita": -0.05
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+[
+ {
+  "slug": "tunnel-3d",
+  "esito": "scritta",
+  "motivo": "Due repeater (pareti sinistra e destra) con rotateY ±90°, translateZ a passo costante e prospettiva sul quadro; il gruppo «tunnel» (il null) ruota da 0 a 120°. SSIM Remotion/HyperFrames 0,997-0,998.",
+  "casi": ["pochi-pannelli", "camera-80mm"],
+  "stime": ["prospettiva 1050 px per 35 mm (sensore 36 mm)", "distanza pareti 380 px, altezza pannello 1400 px, passo Z 460 px, 8 pannelli, dissolvenza -0,07 per pannello", "camera ferma: sono i pannelli a venire incontro", "non modellati: pavimento/soffitto, griglia con bordo 1, maschera ellittica, CC Light Sweep, keyframe time-reverse"]
+ },
+ {
+  "slug": "echo-scia-copie",
+  "esito": "scritta",
+  "motivo": "Repeater di copie del testo con stagger (ritardo intero in fotogrammi) e opacità a passo negativo; operatore Maximum = mix-blend-mode lighten. SSIM 0,997-0,998.",
+  "casi": ["dieci-echi", "scia-lunga-da-destra"],
+  "stime": ["Echo Time -0,00633 s (0,19 fotogrammi) non rappresentabile: ritardo minimo 1 fotogramma", "opacità persa per eco -0,05 (intensità iniziale non citata)", "distanza di partenza 520 px", "non modellati: Deep Glow, motion blur"]
+ },
+ {
+  "slug": "bar-chart-repeater",
+  "esito": "scritta",
+  "motivo": "Repeater di 35 barre arrotondate a passo X 30 px che salgono da dietro un pavimento con stagger; altezze diverse = rampa (step Y) + wiggle deterministico per copia a 0,05 Hz. SSIM 0,9999.",
+  "casi": ["venti-barre-verdi", "rampa-decrescente"],
+  "stime": ["X della prima barra -510 px (centrata; nel tutorial 470 in una comp di larghezza non dichiarata)", "altezze: rampa -10 px e variazione ±300 px (nel tutorial keyframe manuali)", "larghezza barra 22 px, colore blu, linea di base a y 1500", "Repeater a stroke 7 non modellato"]
+ },
+ {
+  "slug": "linee-sfondo-repeater",
+  "esito": "scritta",
+  "motivo": "Repeater di 17 linee verticali a passo 60 px, opacità da 0 con passo +1/16, tracciamento dall'alto con clip e stagger, gruppo al 50%. SSIM 0,9998.",
+  "casi": ["nove-linee-larghe", "fitte-28"],
+  "stime": ["orientamento verticale e passo 60 px", "spessore 4 px, ritardo 2 fotogrammi", "tracciamento con clip al posto di Trim Paths"]
+ },
+ {
+  "slug": "repeater-road-lines",
+  "esito": "scritta",
+  "motivo": "Strada verticale + repeater di 12 linee orizzontali a passo Y 160 px, opacità da 0, scorrimento del gruppo di un passo; fase out con playback.reverseWhen (Time-Reverse Keyframes). SSIM 1.",
+  "casi": ["uscita", "strade-rade-gialle"],
+  "stime": ["spessori 44 e 40 px (citati 40-45, comp non dichiarata)", "passo 160 px, scorrimento di un passo", "colori", "track matte su «car BG» non modellato"]
+ },
+ {
+  "slug": "tape-strip-motion-tile",
+  "esito": "scritta",
+  "motivo": "Striscia ritagliata (mask) con tre repeater adiacenti (due file di segmenti tondi sfalsati, una di testo) che scorrono con translate px: Motion Tile di durata fissa. SSIM 0,99996.",
+  "casi": ["orizzontale-sinistra", "nastro-alto-verde"],
+  "stime": ["nastro 1500 × 150 px (10000 × 150 nel tutorial)", "inclinazione -12°, colore rosso, segmenti 90 × 14 px a passo 120", "scorrimento 360 px (limite dichiarato: Motion Tile infinito)", "Extract con white point non modellato"]
+ },
+ {
+  "slug": "scrolling-text-banner",
+  "esito": "scritta",
+  "motivo": "Banner con contorno bianco, riempimento al 10% (elemento con zIndex -1) e repeater di testo maiuscolo adiacente che scorre di 120 px. SSIM 0,99999.",
+  "casi": ["sinistra-giallo", "alto-pillola"],
+  "stime": ["Arial Black al posto di Montserrat (font web non incluso)", "960 × 140 px, raggio 24 px, sfondo blu", "scorrimento 120 px (movimento sottile, di durata fissa)", "riempimento shape 2 al 100% non modellato"]
+ }
+]

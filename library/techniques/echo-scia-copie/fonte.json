@@ -1,0 +1,62 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «echo-scia-copie»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "echo-scia-copie",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "201iywIy74c",
+   "titolo": "5 Editing Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=201iywIy74c&t=584s",
+   "minuti": [
+    "9:44",
+    "10:24"
+   ]
+  },
+  {
+   "id": "WsZ2mgLG1t8",
+   "titolo": "Use This Animation to Gain Attention on Instagram in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=WsZ2mgLG1t8&t=45s",
+   "minuti": [
+    "0:45",
+    "1:29"
+   ]
+  },
+  {
+   "id": "tHhk8QhImQA",
+   "titolo": "3 Editing Tricks to Hook Viewers (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=tHhk8QhImQA&t=20s",
+   "minuti": [
+    "0:20",
+    "1:33"
+   ]
+  }
+ ],
+ "principio": "L'effetto Echo ripete copie sfasate nel tempo (ritardo negativo, 1-10 copie, operatore massimo) dietro linee o testo che si muove: scia che si attenua e sostituisce il motion blur.",
+ "passi_ae": [
+  "Selezionare le forme, colore impostato dalla palette",
+  "Applicare Echo, numero di echi a 1 come base e poi a 10",
+  "Echo operator su Maximum",
+  "Intensità iniziale abbassata per un effetto più sottile",
+  "Deep Glow come ultimo passaggio, con i keyframe di timing allungati per avere più tempo di visualizzazione",
+  "Applica l'effetto Echo al testo",
+  "Echo Time su valore negativo, così le copie sono ritardate",
+  "Numero di echi: 15, poi 17",
+  "Opzionale: keyframe di opacità per una dissolvenza in entrata",
+  "Type tool, testo master, ricentrato"
+ ],
+ "keywords": [
+  "echo",
+  "scia",
+  "copie"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

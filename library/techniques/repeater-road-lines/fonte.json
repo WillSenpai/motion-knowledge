@@ -1,0 +1,43 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «repeater-road-lines»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "repeater-road-lines",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "2uqByzETpYU",
+   "titolo": "I Edited 3D GPS Map and showed you how | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=2uqByzETpYU&t=139s",
+   "minuti": [
+    "2:19",
+    "4:49"
+   ]
+  }
+ ],
+ "principio": "Le linee orizzontali della strada si replicano con Repeater e scorrono, con opacità da 0%, dando l'idea di guida.",
+ "passi_ae": [
+  "Pen tool con stroke attivo per la strada verticale, track matte su car BG, spessore 40-45",
+  "Linee orizzontali con pen tool che vanno oltre il rettangolo",
+  "Repeater con copie a 12, position X a 0, position Y aumentata per distanziare le linee",
+  "Keyframe di position all'inizio e alla fine, per il movimento della strada",
+  "Alt+Shift+T per i keyframe di opacità, poi valore 0% all'inizio",
+  "Al termine (circa 9:42), le strade scompaiono con keyframe di opacità invertiti nel tempo (Time Reverse Keyframes)"
+ ],
+ "keywords": [
+  "linee",
+  "strada",
+  "con",
+  "repeater",
+  "road",
+  "lines"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

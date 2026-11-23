@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-23T08:45:54.631Z",
+  "generato": "2026-11-23T09:17:50.413Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -371,6 +371,67 @@
           "library/techniques/banner-testo-scorrevole/previews/default/foglio.jpg",
           "library/techniques/banner-testo-scorrevole/previews/sinistra/foglio.jpg",
           "library/techniques/banner-testo-scorrevole/previews/stretto-veloce/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-206",
+      "slug": "bar-chart-repeater",
+      "name": "Grafico a barre (Repeater)",
+      "type": "technique",
+      "category": "grafico",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "grafico",
+        "barre",
+        "bar",
+        "chart",
+        "repeater"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "grafico"
+      ],
+      "note": "techniques/bar-chart-repeater.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/bar-chart-repeater/previews/default/confronto.json",
+          "library/techniques/bar-chart-repeater/previews/rampa-decrescente/confronto.json",
+          "library/techniques/bar-chart-repeater/previews/venti-barre-verdi/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/bar-chart-repeater/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "bar-chart-repeater",
+            "bar-chart-repeater--rampa-decrescente",
+            "bar-chart-repeater--venti-barre-verdi"
+          ]
+        },
+        "hyperframes": "library/techniques/bar-chart-repeater/hyperframes",
+        "test": [
+          "library/techniques/bar-chart-repeater/tests/rampa-decrescente.params.json",
+          "library/techniques/bar-chart-repeater/tests/venti-barre-verdi.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/bar-chart-repeater/previews/default/foglio.jpg",
+          "library/techniques/bar-chart-repeater/previews/rampa-decrescente/foglio.jpg",
+          "library/techniques/bar-chart-repeater/previews/venti-barre-verdi/foglio.jpg"
         ]
       }
     },
@@ -2762,6 +2823,65 @@
       }
     },
     {
+      "id": "motion-205",
+      "slug": "echo-scia-copie",
+      "name": "Echo: scia di copie",
+      "type": "technique",
+      "category": "effetto",
+      "status_remotion": "prototyped",
+      "status_hyperframes": "prototyped",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "echo",
+        "scia",
+        "copie"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "effetto"
+      ],
+      "note": "techniques/echo-scia-copie.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/echo-scia-copie/previews/default/confronto.json",
+          "library/techniques/echo-scia-copie/previews/dieci-echi/confronto.json",
+          "library/techniques/echo-scia-copie/previews/scia-lunga-da-destra/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/echo-scia-copie/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "echo-scia-copie",
+            "echo-scia-copie--dieci-echi",
+            "echo-scia-copie--scia-lunga-da-destra"
+          ]
+        },
+        "hyperframes": "library/techniques/echo-scia-copie/hyperframes",
+        "test": [
+          "library/techniques/echo-scia-copie/tests/dieci-echi.params.json",
+          "library/techniques/echo-scia-copie/tests/scia-lunga-da-destra.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/echo-scia-copie/previews/default/foglio.jpg",
+          "library/techniques/echo-scia-copie/previews/dieci-echi/foglio.jpg",
+          "library/techniques/echo-scia-copie/previews/scia-lunga-da-destra/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-019",
       "slug": "edge-blur-mask",
       "name": "Edge Blur Mask",
@@ -4374,6 +4494,72 @@
       }
     },
     {
+      "id": "motion-203",
+      "slug": "hypnotic-repeater-ellipses",
+      "name": "Ellissi concentriche ipnotiche (Repeater)",
+      "type": "technique",
+      "category": "forma",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "repeater",
+        "ripetitore",
+        "ellissi",
+        "cerchi concentrici",
+        "spirale",
+        "ipnotico",
+        "copie",
+        "anelli",
+        "hypnotic",
+        "ellipses"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "forma"
+      ],
+      "note": "techniques/hypnotic-repeater-ellipses.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "RELATED_TO": [
+          "freeform-mask-reveal"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/hypnotic-repeater-ellipses/previews/cerchi-opposti/confronto.json",
+          "library/techniques/hypnotic-repeater-ellipses/previews/default/confronto.json",
+          "library/techniques/hypnotic-repeater-ellipses/previews/molte-copie/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/hypnotic-repeater-ellipses/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "hypnotic-repeater-ellipses",
+            "hypnotic-repeater-ellipses--cerchi-opposti",
+            "hypnotic-repeater-ellipses--molte-copie"
+          ]
+        },
+        "hyperframes": "library/techniques/hypnotic-repeater-ellipses/hyperframes",
+        "test": [
+          "library/techniques/hypnotic-repeater-ellipses/tests/cerchi-opposti.params.json",
+          "library/techniques/hypnotic-repeater-ellipses/tests/molte-copie.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/hypnotic-repeater-ellipses/previews/cerchi-opposti/foglio.jpg",
+          "library/techniques/hypnotic-repeater-ellipses/previews/default/foglio.jpg",
+          "library/techniques/hypnotic-repeater-ellipses/previews/molte-copie/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-033",
       "slug": "icons-from-shapes",
       "name": "Icons From Shapes",
@@ -5377,6 +5563,66 @@
           "library/techniques/linear-wipe-tape-reveal/previews/da-destra/foglio.jpg",
           "library/techniques/linear-wipe-tape-reveal/previews/default/foglio.jpg",
           "library/techniques/linear-wipe-tape-reveal/previews/netto/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-207",
+      "slug": "linee-sfondo-repeater",
+      "name": "Linee di sfondo con Repeater",
+      "type": "technique",
+      "category": "grafico",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "linee",
+        "sfondo",
+        "con",
+        "repeater"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "grafico"
+      ],
+      "note": "techniques/linee-sfondo-repeater.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/linee-sfondo-repeater/previews/default/confronto.json",
+          "library/techniques/linee-sfondo-repeater/previews/fitte-28/confronto.json",
+          "library/techniques/linee-sfondo-repeater/previews/nove-linee-larghe/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/linee-sfondo-repeater/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "linee-sfondo-repeater",
+            "linee-sfondo-repeater--fitte-28",
+            "linee-sfondo-repeater--nove-linee-larghe"
+          ]
+        },
+        "hyperframes": "library/techniques/linee-sfondo-repeater/hyperframes",
+        "test": [
+          "library/techniques/linee-sfondo-repeater/tests/fitte-28.params.json",
+          "library/techniques/linee-sfondo-repeater/tests/nove-linee-larghe.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/linee-sfondo-repeater/previews/default/foglio.jpg",
+          "library/techniques/linee-sfondo-repeater/previews/fitte-28/foglio.jpg",
+          "library/techniques/linee-sfondo-repeater/previews/nove-linee-larghe/foglio.jpg"
         ]
       }
     },
@@ -7585,6 +7831,68 @@
       }
     },
     {
+      "id": "motion-208",
+      "slug": "repeater-road-lines",
+      "name": "Linee strada con Repeater",
+      "type": "technique",
+      "category": "effetto",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "linee",
+        "strada",
+        "con",
+        "repeater",
+        "road",
+        "lines"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "effetto"
+      ],
+      "note": "techniques/repeater-road-lines.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/repeater-road-lines/previews/default/confronto.json",
+          "library/techniques/repeater-road-lines/previews/strade-rade-gialle/confronto.json",
+          "library/techniques/repeater-road-lines/previews/uscita/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/repeater-road-lines/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "repeater-road-lines",
+            "repeater-road-lines--strade-rade-gialle",
+            "repeater-road-lines--uscita"
+          ]
+        },
+        "hyperframes": "library/techniques/repeater-road-lines/hyperframes",
+        "test": [
+          "library/techniques/repeater-road-lines/tests/strade-rade-gialle.params.json",
+          "library/techniques/repeater-road-lines/tests/uscita.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/repeater-road-lines/previews/default/foglio.jpg",
+          "library/techniques/repeater-road-lines/previews/strade-rade-gialle/foglio.jpg",
+          "library/techniques/repeater-road-lines/previews/uscita/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-123",
       "slug": "ring-pulse-loop",
       "name": "Ring Pulse Loop",
@@ -8337,6 +8645,67 @@
           "library/techniques/scorrimento-livelli-3d/previews/blu-scuro/foglio.jpg",
           "library/techniques/scorrimento-livelli-3d/previews/da-destra/foglio.jpg",
           "library/techniques/scorrimento-livelli-3d/previews/default/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-210",
+      "slug": "scrolling-text-banner",
+      "name": "Banner di testo scorrevole",
+      "type": "technique",
+      "category": "ui",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "banner",
+        "testo",
+        "scorrevole",
+        "scrolling",
+        "text"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "ui"
+      ],
+      "note": "techniques/scrolling-text-banner.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/scrolling-text-banner/previews/alto-pillola/confronto.json",
+          "library/techniques/scrolling-text-banner/previews/default/confronto.json",
+          "library/techniques/scrolling-text-banner/previews/sinistra-giallo/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/scrolling-text-banner/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "scrolling-text-banner",
+            "scrolling-text-banner--alto-pillola",
+            "scrolling-text-banner--sinistra-giallo"
+          ]
+        },
+        "hyperframes": "library/techniques/scrolling-text-banner/hyperframes",
+        "test": [
+          "library/techniques/scrolling-text-banner/tests/alto-pillola.params.json",
+          "library/techniques/scrolling-text-banner/tests/sinistra-giallo.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/scrolling-text-banner/previews/alto-pillola/foglio.jpg",
+          "library/techniques/scrolling-text-banner/previews/default/foglio.jpg",
+          "library/techniques/scrolling-text-banner/previews/sinistra-giallo/foglio.jpg"
         ]
       }
     },
@@ -9924,6 +10293,69 @@
       }
     },
     {
+      "id": "motion-209",
+      "slug": "tape-strip-motion-tile",
+      "name": "Nastro adesivo con Motion Tile",
+      "type": "technique",
+      "category": "effetto",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "nastro",
+        "adesivo",
+        "con",
+        "motion",
+        "tile",
+        "tape",
+        "strip"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "effetto"
+      ],
+      "note": "techniques/tape-strip-motion-tile.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/tape-strip-motion-tile/previews/default/confronto.json",
+          "library/techniques/tape-strip-motion-tile/previews/nastro-alto-verde/confronto.json",
+          "library/techniques/tape-strip-motion-tile/previews/orizzontale-sinistra/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/tape-strip-motion-tile/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "tape-strip-motion-tile",
+            "tape-strip-motion-tile--nastro-alto-verde",
+            "tape-strip-motion-tile--orizzontale-sinistra"
+          ]
+        },
+        "hyperframes": "library/techniques/tape-strip-motion-tile/hyperframes",
+        "test": [
+          "library/techniques/tape-strip-motion-tile/tests/nastro-alto-verde.params.json",
+          "library/techniques/tape-strip-motion-tile/tests/orizzontale-sinistra.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/tape-strip-motion-tile/previews/default/foglio.jpg",
+          "library/techniques/tape-strip-motion-tile/previews/nastro-alto-verde/foglio.jpg",
+          "library/techniques/tape-strip-motion-tile/previews/orizzontale-sinistra/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-115",
       "slug": "testo-burst-pop",
       "name": "Burst pop su una parola",
@@ -11350,6 +11782,65 @@
           "library/techniques/tumble-banconota-cc-cylinder/previews/default/foglio.jpg",
           "library/techniques/tumble-banconota-cc-cylinder/previews/partenza-360/foglio.jpg",
           "library/techniques/tumble-banconota-cc-cylinder/previews/viola/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-204",
+      "slug": "tunnel-3d",
+      "name": "Tunnel 3D di pannelli",
+      "type": "technique",
+      "category": "3d",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "tunnel",
+        "pannelli",
+        "3d"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "3d"
+      ],
+      "note": "techniques/tunnel-3d.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/tunnel-3d/previews/camera-80mm/confronto.json",
+          "library/techniques/tunnel-3d/previews/default/confronto.json",
+          "library/techniques/tunnel-3d/previews/pochi-pannelli/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/tunnel-3d/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "tunnel-3d",
+            "tunnel-3d--camera-80mm",
+            "tunnel-3d--pochi-pannelli"
+          ]
+        },
+        "hyperframes": "library/techniques/tunnel-3d/hyperframes",
+        "test": [
+          "library/techniques/tunnel-3d/tests/camera-80mm.params.json",
+          "library/techniques/tunnel-3d/tests/pochi-pannelli.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/tunnel-3d/previews/camera-80mm/foglio.jpg",
+          "library/techniques/tunnel-3d/previews/default/foglio.jpg",
+          "library/techniques/tunnel-3d/previews/pochi-pannelli/foglio.jpg"
         ]
       }
     },
@@ -13668,6 +14159,41 @@
       "a": "library/techniques/banner-testo-scorrevole/previews/stretto-veloce/confronto.json"
     },
     {
+      "da": "bar-chart-repeater",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "bar-chart-repeater",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "bar-chart-repeater",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "bar-chart-repeater",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "bar-chart-repeater",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/bar-chart-repeater/previews/default/confronto.json"
+    },
+    {
+      "da": "bar-chart-repeater",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/bar-chart-repeater/previews/rampa-decrescente/confronto.json"
+    },
+    {
+      "da": "bar-chart-repeater",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/bar-chart-repeater/previews/venti-barre-verdi/confronto.json"
+    },
+    {
       "da": "bevel-rilievo",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -15043,6 +15569,41 @@
       "a": "library/techniques/drop-shadow-morbida/previews/personaggio/confronto.json"
     },
     {
+      "da": "echo-scia-copie",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "echo-scia-copie",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "echo-scia-copie",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "echo-scia-copie",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "echo-scia-copie",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/echo-scia-copie/previews/default/confronto.json"
+    },
+    {
+      "da": "echo-scia-copie",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/echo-scia-copie/previews/dieci-echi/confronto.json"
+    },
+    {
+      "da": "echo-scia-copie",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/echo-scia-copie/previews/scia-lunga-da-destra/confronto.json"
+    },
+    {
       "da": "edge-blur-mask",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -15998,6 +16559,41 @@
       "a": "library/techniques/hold-keyframe-stepped-motion/previews/passo-corto-taglio-forte/confronto.json"
     },
     {
+      "da": "hypnotic-repeater-ellipses",
+      "tipo": "RELATED_TO",
+      "a": "freeform-mask-reveal"
+    },
+    {
+      "da": "hypnotic-repeater-ellipses",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "hypnotic-repeater-ellipses",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "hypnotic-repeater-ellipses",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "hypnotic-repeater-ellipses",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/hypnotic-repeater-ellipses/previews/cerchi-opposti/confronto.json"
+    },
+    {
+      "da": "hypnotic-repeater-ellipses",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/hypnotic-repeater-ellipses/previews/default/confronto.json"
+    },
+    {
+      "da": "hypnotic-repeater-ellipses",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/hypnotic-repeater-ellipses/previews/molte-copie/confronto.json"
+    },
+    {
       "da": "icons-from-shapes",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -16566,6 +17162,41 @@
       "da": "linear-wipe-tape-reveal",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/linear-wipe-tape-reveal/previews/netto/confronto.json"
+    },
+    {
+      "da": "linee-sfondo-repeater",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "linee-sfondo-repeater",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "linee-sfondo-repeater",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "linee-sfondo-repeater",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "linee-sfondo-repeater",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/linee-sfondo-repeater/previews/default/confronto.json"
+    },
+    {
+      "da": "linee-sfondo-repeater",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/linee-sfondo-repeater/previews/fitte-28/confronto.json"
+    },
+    {
+      "da": "linee-sfondo-repeater",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/linee-sfondo-repeater/previews/nove-linee-larghe/confronto.json"
     },
     {
       "da": "linee-tv-scanline",
@@ -17853,6 +18484,41 @@
       "a": "library/techniques/radial-blur-animato/previews/zoom-forte/confronto.json"
     },
     {
+      "da": "repeater-road-lines",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "repeater-road-lines",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "repeater-road-lines",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "repeater-road-lines",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "repeater-road-lines",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/repeater-road-lines/previews/default/confronto.json"
+    },
+    {
+      "da": "repeater-road-lines",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/repeater-road-lines/previews/strade-rade-gialle/confronto.json"
+    },
+    {
+      "da": "repeater-road-lines",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/repeater-road-lines/previews/uscita/confronto.json"
+    },
+    {
       "da": "ring-pulse-loop",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -18271,6 +18937,41 @@
       "da": "scorrimento-livelli-3d",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/scorrimento-livelli-3d/previews/default/confronto.json"
+    },
+    {
+      "da": "scrolling-text-banner",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "scrolling-text-banner",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "scrolling-text-banner",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "scrolling-text-banner",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "scrolling-text-banner",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/scrolling-text-banner/previews/alto-pillola/confronto.json"
+    },
+    {
+      "da": "scrolling-text-banner",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/scrolling-text-banner/previews/default/confronto.json"
+    },
+    {
+      "da": "scrolling-text-banner",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/scrolling-text-banner/previews/sinistra-giallo/confronto.json"
     },
     {
       "da": "separazione-z-con-scala",
@@ -19158,6 +19859,41 @@
       "a": "library/techniques/taglio-camera-su-picco/previews/taglio-tardi/confronto.json"
     },
     {
+      "da": "tape-strip-motion-tile",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "tape-strip-motion-tile",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "tape-strip-motion-tile",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "tape-strip-motion-tile",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "tape-strip-motion-tile",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/tape-strip-motion-tile/previews/default/confronto.json"
+    },
+    {
+      "da": "tape-strip-motion-tile",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/tape-strip-motion-tile/previews/nastro-alto-verde/confronto.json"
+    },
+    {
+      "da": "tape-strip-motion-tile",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/tape-strip-motion-tile/previews/orizzontale-sinistra/confronto.json"
+    },
+    {
       "da": "testo-burst-pop",
       "tipo": "IMPLEMENTED_IN",
       "a": "hyperframes"
@@ -19901,6 +20637,41 @@
       "da": "tumble-banconota-cc-cylinder",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/tumble-banconota-cc-cylinder/previews/viola/confronto.json"
+    },
+    {
+      "da": "tunnel-3d",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "tunnel-3d",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "tunnel-3d",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "tunnel-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "tunnel-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/tunnel-3d/previews/camera-80mm/confronto.json"
+    },
+    {
+      "da": "tunnel-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/tunnel-3d/previews/default/confronto.json"
+    },
+    {
+      "da": "tunnel-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/tunnel-3d/previews/pochi-pannelli/confronto.json"
     },
     {
       "da": "turbulent-forme-liquide",

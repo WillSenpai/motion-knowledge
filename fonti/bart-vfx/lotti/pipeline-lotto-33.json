@@ -1,0 +1,168 @@
+[
+ {
+  "slug": "tunnel-3d",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "tunnel-3d",
+    "ssimMinimo": 0.9972,
+    "foglio": "library/techniques/tunnel-3d/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "tunnel-3d--camera-80mm",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/tunnel-3d/previews/camera-80mm/foglio.jpg"
+   },
+   {
+    "caso": "tunnel-3d--pochi-pannelli",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/tunnel-3d/previews/pochi-pannelli/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "echo-scia-copie",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "echo-scia-copie",
+    "ssimMinimo": 0.9958,
+    "foglio": "library/techniques/echo-scia-copie/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "echo-scia-copie--dieci-echi",
+    "ssimMinimo": 0.9947,
+    "foglio": "library/techniques/echo-scia-copie/previews/dieci-echi/foglio.jpg"
+   },
+   {
+    "caso": "echo-scia-copie--scia-lunga-da-destra",
+    "ssimMinimo": 0.9974,
+    "foglio": "library/techniques/echo-scia-copie/previews/scia-lunga-da-destra/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "echo-scia-copie--dieci-echi"
+  ]
+ },
+ {
+  "slug": "bar-chart-repeater",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "bar-chart-repeater",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/bar-chart-repeater/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "bar-chart-repeater--rampa-decrescente",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/bar-chart-repeater/previews/rampa-decrescente/foglio.jpg"
+   },
+   {
+    "caso": "bar-chart-repeater--venti-barre-verdi",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/bar-chart-repeater/previews/venti-barre-verdi/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "linee-sfondo-repeater",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "linee-sfondo-repeater",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/linee-sfondo-repeater/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "linee-sfondo-repeater--fitte-28",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/linee-sfondo-repeater/previews/fitte-28/foglio.jpg"
+   },
+   {
+    "caso": "linee-sfondo-repeater--nove-linee-larghe",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/linee-sfondo-repeater/previews/nove-linee-larghe/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "repeater-road-lines",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "repeater-road-lines",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/repeater-road-lines/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "repeater-road-lines--strade-rade-gialle",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/repeater-road-lines/previews/strade-rade-gialle/foglio.jpg"
+   },
+   {
+    "caso": "repeater-road-lines--uscita",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/repeater-road-lines/previews/uscita/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "repeater-road-lines--uscita"
+  ]
+ },
+ {
+  "slug": "tape-strip-motion-tile",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "tape-strip-motion-tile",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/tape-strip-motion-tile/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "tape-strip-motion-tile--nastro-alto-verde",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/tape-strip-motion-tile/previews/nastro-alto-verde/foglio.jpg"
+   },
+   {
+    "caso": "tape-strip-motion-tile--orizzontale-sinistra",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/tape-strip-motion-tile/previews/orizzontale-sinistra/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "scrolling-text-banner",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "scrolling-text-banner",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/scrolling-text-banner/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "scrolling-text-banner--alto-pillola",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/scrolling-text-banner/previews/alto-pillola/foglio.jpg"
+   },
+   {
+    "caso": "scrolling-text-banner--sinistra-giallo",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/scrolling-text-banner/previews/sinistra-giallo/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

@@ -1,0 +1,38 @@
+{
+  "compId": "bar-chart-repeater--rampa-decrescente",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999994
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.99995
+    },
+    {
+      "frame": 60,
+      "secondi": 2,
+      "ssim": 0.999922
+    },
+    {
+      "frame": 85,
+      "secondi": 2.8333,
+      "ssim": 0.999882
+    },
+    {
+      "frame": 119,
+      "secondi": 3.9667,
+      "ssim": 0.999919
+    }
+  ],
+  "creato": "2026-11-23T09:09:49.117Z",
+  "ssimMinimo": 0.999882
+}

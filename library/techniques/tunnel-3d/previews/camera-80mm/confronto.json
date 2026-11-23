@@ -1,0 +1,33 @@
+{
+  "compId": "tunnel-3d--camera-80mm",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999121
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999063
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.99908
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.998684
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.998125
+    }
+  ],
+  "creato": "2026-11-23T09:05:54.478Z",
+  "ssimMinimo": 0.998125
+}

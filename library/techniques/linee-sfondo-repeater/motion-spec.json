@@ -1,0 +1,299 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-207",
+ "slug": "linee-sfondo-repeater",
+ "name": "Linee di sfondo con Repeater",
+ "category": "grafico",
+ "version": "1.0.0",
+ "description": "Una linea verticale sottile è ripetuta con il Repeater (17 copie a passo costante in X); l'opacità parte da 0 sulla prima copia e cresce a ogni copia, e le linee si tracciano dall'alto una dopo l'altra (trim path con stagger). Il gruppo è al 50% di opacità: il ritmo di striature riempie lo sfondo gradualmente.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 20,
+   "max": 600,
+   "label": "Durata (fotogrammi; ogni linea si traccia per durata − ritardo × (copie − 1))"
+  },
+  "copie": {
+   "type": "integer",
+   "default": 17,
+   "min": 2,
+   "max": 60,
+   "label": "Numero di linee (Repeater Copies)"
+  },
+  "passoX": {
+   "type": "number",
+   "default": 60,
+   "min": 8,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Distanza tra le linee (px; Repeater position X)"
+  },
+  "xIniziale": {
+   "type": "number",
+   "default": -480,
+   "min": -540,
+   "max": 540,
+   "step": 5,
+   "unit": "px",
+   "label": "X della prima linea dal centro (px; −(copie − 1) × passoX / 2 per centrare)"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 4,
+   "min": 1,
+   "max": 40,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore della linea (px; 3 o 4 nel tutorial)"
+  },
+  "passoOpacita": {
+   "type": "number",
+   "default": 0.0625,
+   "min": 0,
+   "max": 0.3,
+   "step": 0.005,
+   "label": "Opacità guadagnata per copia (la prima copia parte da 0; 1/16 = ultima copia a 1)"
+  },
+  "opacitaLivello": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità del livello (50%)"
+  },
+  "ritardo": {
+   "type": "integer",
+   "default": 2,
+   "min": 1,
+   "max": 6,
+   "label": "Ritardo tra una linea e la successiva (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ],
+   "label": "Easing del tracciamento"
+  },
+  "colore": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore delle linee"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0f1a",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "livello",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "opacity": {
+     "param": "opacitaLivello"
+    }
+   }
+  },
+  {
+   "id": "linee",
+   "type": "repeater",
+   "parent": "livello",
+   "count": {
+    "param": "copie"
+   },
+   "style": {
+    "width": {
+     "param": "spessore",
+     "unit": "px"
+    },
+    "height": "1920px",
+    "backgroundColor": {
+     "param": "colore"
+    },
+    "borderRadius": "2px"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "linee",
+   "property": "translate",
+   "unit": "px",
+   "step": [
+    {
+     "param": "passoX"
+    },
+    0
+   ],
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "xIniziale"
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "xIniziale"
+      },
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "linee",
+   "property": "opacity",
+   "step": {
+    "param": "passoOpacita"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "linee",
+   "property": "clip",
+   "stagger": {
+    "param": "ritardo"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Sfondo vuoto: tutte le linee sono ritagliate (non tracciate).",
+  "final": "17 linee verticali a passo 60 px, tracciate dall'alto; l'opacità cresce dalla prima (0) all'ultima (1), tutto al 50%."
+ },
+ "constraints": [
+  "Il tracciamento usa un ritaglio dall'alto (clip inset) su una linea piena al posto di Trim Paths: stesso effetto visivo di un tratto che si disegna dall'alto verso il basso.",
+  "Il Repeater del tutorial porta l'opacità iniziale a 0 (la fine resta a 100): qui `passoOpacita` aggiunge 1/16 a ogni copia e la prima copia (opacità 0) non si vede mai. Il livello è al 50% e di colore a scelta, come nel tutorial.",
+  "Linee verticali (le due punte con Shift del tutorial, orientamento non dichiarato), spessore 4 px, passo 60 px e ritardo di tracciamento di 2 fotogrammi sono stimati. Con ritardo 2 e 17 copie ogni linea si traccia in durata − 32 fotogrammi.",
+  "`xIniziale` non si ricalcola da solo se si cambiano `copie` o `passoX` (−(copie − 1) × passoX / 2 per centrare)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "linee",
+    "property": "clip",
+    "child": 0,
+    "equals": [
+     100,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "linee",
+    "property": "clip",
+    "child": "last",
+    "equals": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "frame": 0,
+    "element": "linee",
+    "property": "opacity",
+    "child": 0,
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "linee",
+    "property": "opacity",
+    "child": "last",
+    "equals": 1,
+    "when": {
+     "copie": 17,
+     "passoOpacita": 0.0625
+    }
+   },
+   {
+    "frame": 0,
+    "element": "linee",
+    "property": "translate",
+    "child": "last",
+    "equals": [
+     480,
+     0
+    ],
+    "when": {
+     "copie": 17,
+     "passoX": 60,
+     "xIniziale": -480
+    }
+   }
+  ]
+ }
+}

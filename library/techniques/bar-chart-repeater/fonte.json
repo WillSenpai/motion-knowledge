@@ -1,0 +1,53 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «bar-chart-repeater»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "bar-chart-repeater",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "-vOouetMTno",
+   "titolo": "How to make Viral SAAS Editing Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-vOouetMTno&t=363s",
+   "minuti": [
+    "6:03",
+    "6:47"
+   ]
+  },
+  {
+   "id": "_x-8yElZwkY",
+   "titolo": "Watch Me Edit with New After Effects BETA (much faster) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_x-8yElZwkY&t=234s",
+   "minuti": [
+    "3:54",
+    "7:23"
+   ]
+  }
+ ],
+ "principio": "Una barra si duplica con Repeater (35 copie) o per copia di rettangoli arrotondati a distanza uniforme, poi ogni barra cresce una alla volta con altezza diversa.",
+ "passi_ae": [
+  "Pen tool con fill disattivato e stroke attivo, poi stroke width 7",
+  "Aggiungere un Repeater e impostare le copie a 35",
+  "Transform repeater 1: position X a circa 15, per stringere le copie",
+  "Spostare la sorgente in basso",
+  "Rounded rectangle blu, nessuno stroke; prima barra a X 470, poi duplicare e spostare di +30 con P",
+  "Selezionare tutte le barre e incollare con Ctrl+V per raddoppiare; allineare con i tasti freccia",
+  "Keyframe di posizione per tutte le barre, sposta verso l'alto a tratti; centrare con il proporzionale",
+  "F9 e Graph Editor con curva a picco a sinistra; comprimere i keyframe per un movimento piu veloce"
+ ],
+ "keywords": [
+  "grafico",
+  "barre",
+  "bar",
+  "chart",
+  "repeater"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

@@ -1,0 +1,42 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «scrolling-text-banner»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "scrolling-text-banner",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "yh-qxpzAE7s",
+   "titolo": "Steal my Viral 3D Editing Tricks (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=yh-qxpzAE7s&t=57s",
+   "minuti": [
+    "0:57",
+    "2:11"
+   ]
+  }
+ ],
+ "principio": "Il testo ripetuto con Motion Tile scorre in orizzontale dentro un rettangolo con fill al 10%.",
+ "passi_ae": [
+  "Rettangolo con stroke solid bianco e fill attivo; ridurre lo spessore dello stroke",
+  "Fill del rettangolo a 10% di opacita",
+  "Testo Montserrat in nero con caps attivi; pre-comporre come text",
+  "Ctrl+K sulla comp del testo per ridurre larghezza e altezza",
+  "Effetto Motion Tile sul layer, aumentare Output Width",
+  "Keyframe di posizione: partenza a sinistra, poi spostamento verso destra per un movimento sottile"
+ ],
+ "keywords": [
+  "banner",
+  "testo",
+  "scorrevole",
+  "scrolling",
+  "text"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

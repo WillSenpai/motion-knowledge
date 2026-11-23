@@ -1,0 +1,38 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «linee-sfondo-repeater»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "linee-sfondo-repeater",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "mMkDoQKY8VE",
+   "titolo": "How to Edit that Cinematic Chart  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=mMkDoQKY8VE&t=313s",
+   "minuti": [
+    "5:13",
+    "6:02"
+   ]
+  }
+ ],
+ "principio": "Linee ripetute con Repeater (circa 17 copie, spostate in X, opacità da zero) riempiono lo sfondo gradualmente con ritmo di striature.",
+ "passi_ae": [
+  "Penna per due punti tenendo Shift, stroke attivo e fill spento, spessore 3 o 4",
+  "Add Repeater con 17 copie circa, Transform Repeater con posizione X regolata, opacità iniziale a 0",
+  "Portare l'opacità del livello a 50% e cambiare colore"
+ ],
+ "keywords": [
+  "linee",
+  "sfondo",
+  "con",
+  "repeater"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio guardato (23/11): motori coerenti, righe sottili e poco visibili a scala ridotta"
+}

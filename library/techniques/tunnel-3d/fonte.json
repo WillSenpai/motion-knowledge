@@ -1,0 +1,70 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «tunnel-3d»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "tunnel-3d",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "7AlUAz5cuBE",
+   "titolo": "How to create 3D Timeline Effect (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=7AlUAz5cuBE&t=21s",
+   "minuti": [
+    "0:21",
+    "2:10"
+   ]
+  },
+  {
+   "id": "YXOSnWXWo_I",
+   "titolo": "How to actually make Trending UI Animations in After Effects! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=YXOSnWXWo_I&t=1904s",
+   "minuti": [
+    "31:44",
+    "34:52"
+   ]
+  },
+  {
+   "id": "o99OBn458K0",
+   "titolo": "BartVFX creates 3D Animation (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=o99OBn458K0&t=60s",
+   "minuti": [
+    "1:00",
+    "1:46"
+   ]
+  },
+  {
+   "id": "tT2KzNIVyhk",
+   "titolo": "I Accidentally Created a SICK 3D Edit (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=tT2KzNIVyhk&t=109s",
+   "minuti": [
+    "1:49",
+    "2:34"
+   ]
+  }
+ ],
+ "principio": "Copie di strisce, banner, polaroid o griglia sono disposte a distanze uguali su Z, con rotazione ±90° sui lati a formare le pareti; la camera (80-135 mm) le attraversa e una rotazione del null da zero accentua il tunnel, con keyframe estremi se serve.",
+ "passi_ae": [
+  "Nuova camera con preset 35 mm",
+  "Null object parentato alla camera, colore ciano",
+  "Attivare 3D su tutti i layer",
+  "Rotazione X a -90",
+  "Posizione Z per allineare la striscia con la linea inferiore, poi con la superiore",
+  "Ctrl+D e rotazione Y a 90 per i lati",
+  "Precomp «timelines» con Continuously Rasterize",
+  "Shift+clic su R e keyframe della rotazione a zero",
+  "Primo valore del keyframe portato a 1 per ottenere 360 gradi",
+  "F9, poi Graph Editor con picco al centro"
+ ],
+ "keywords": [
+  "tunnel",
+  "pannelli"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

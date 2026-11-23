@@ -1,0 +1,556 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-204",
+ "slug": "tunnel-3d",
+ "name": "Tunnel 3D di pannelli",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Copie di pannelli (strisce, banner, polaroid) sono disposte a distanze uguali su Z e ruotate di ±90° sui due lati a formare le pareti di un tunnel; la camera le attraversa (i pannelli scorrono verso lo spettatore) mentre l'intero tunnel ruota da zero. Camera 35 mm = prospettiva CSS sul quadro; il null ruotato è il gruppo «tunnel».",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "TUNNEL",
+   "label": "Testo di ogni pannello"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1050,
+   "min": 300,
+   "max": 6000,
+   "step": 50,
+   "unit": "px",
+   "label": "Prospettiva (px; focale 35 mm su 36 mm di sensore: 35 × 1080 / 36 = 1050; 80 mm = 2400, 135 mm = 4050)"
+  },
+  "copie": {
+   "type": "integer",
+   "default": 8,
+   "min": 2,
+   "max": 24,
+   "label": "Pannelli per parete"
+  },
+  "passoZ": {
+   "type": "number",
+   "default": 460,
+   "min": 100,
+   "max": 1000,
+   "step": 10,
+   "unit": "px",
+   "label": "Distanza tra i pannelli su Z (px; larghezza del pannello + spazio)"
+  },
+  "avanzamento": {
+   "type": "number",
+   "default": 460,
+   "min": 0,
+   "max": 1000,
+   "step": 10,
+   "unit": "px",
+   "label": "Avanzamento della camera (px; = passoZ per un ciclo identico a se stesso)"
+  },
+  "larghezzaPannello": {
+   "type": "number",
+   "default": 420,
+   "min": 100,
+   "max": 1000,
+   "step": 10,
+   "unit": "px",
+   "label": "Lunghezza del pannello lungo il tunnel (px)"
+  },
+  "altezzaPannello": {
+   "type": "number",
+   "default": 1400,
+   "min": 200,
+   "max": 3000,
+   "step": 10,
+   "unit": "px",
+   "label": "Altezza del pannello (px)"
+  },
+  "distanzaMuri": {
+   "type": "number",
+   "default": 380,
+   "min": 100,
+   "max": 900,
+   "step": 10,
+   "unit": "px",
+   "label": "Distanza di ogni parete dall'asse (px)"
+  },
+  "angoloMuri": {
+   "type": "number",
+   "default": 90,
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione Y delle pareti (°, +90 sinistra, −90 destra)"
+  },
+  "rotazioneFinale": {
+   "type": "number",
+   "default": 120,
+   "min": -720,
+   "max": 720,
+   "step": 5,
+   "unit": "deg",
+   "label": "Rotazione finale del tunnel (° da zero)"
+  },
+  "passoOpacita": {
+   "type": "number",
+   "default": -0.07,
+   "min": -0.3,
+   "max": 0,
+   "step": 0.01,
+   "label": "Dissolvenza per pannello (verso il fondo)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "sine.inOut"
+   ],
+   "label": "Easing della camera e della rotazione"
+  },
+  "coloreSinistra": {
+   "type": "color",
+   "default": "#ff8a3d",
+   "label": "Colore pareti sinistra"
+  },
+  "coloreDestra": {
+   "type": "color",
+   "default": "#4b6bff",
+   "label": "Colore pareti destra"
+  },
+  "coloreFondo": {
+   "type": "color",
+   "default": "#1a1230",
+   "label": "Colore di fondo dei pannelli (sfumatura)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 64,
+   "min": 12,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "tunnel",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "muroSx",
+   "type": "repeater",
+   "parent": "tunnel",
+   "count": {
+    "param": "copie"
+   },
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "width": {
+     "param": "larghezzaPannello",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaPannello",
+     "unit": "px"
+    },
+    "backgroundImage": {
+     "template": "linear-gradient(160deg, {coloreSinistra} 0%, {coloreFondo} 100%)"
+    },
+    "border": "4px solid rgba(255,255,255,0.3)",
+    "boxSizing": "border-box",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "whiteSpace": "pre",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "muroDx",
+   "type": "repeater",
+   "parent": "tunnel",
+   "count": {
+    "param": "copie"
+   },
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "width": {
+     "param": "larghezzaPannello",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaPannello",
+     "unit": "px"
+    },
+    "backgroundImage": {
+     "template": "linear-gradient(200deg, {coloreDestra} 0%, {coloreFondo} 100%)"
+    },
+    "border": "4px solid rgba(255,255,255,0.3)",
+    "boxSizing": "border-box",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "whiteSpace": "pre",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "tunnel",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "muroSx",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "distanzaMuri",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanzaMuri",
+       "scale": -1
+      },
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "muroSx",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "angoloMuri"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angoloMuri"
+     }
+    }
+   ]
+  },
+  {
+   "element": "muroSx",
+   "property": "translateZ",
+   "unit": "px",
+   "step": {
+    "param": "passoZ",
+    "scale": -1
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "avanzamento"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "muroSx",
+   "property": "opacity",
+   "step": {
+    "param": "passoOpacita"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "muroDx",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "distanzaMuri"
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "distanzaMuri"
+      },
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "muroDx",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "angoloMuri",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angoloMuri",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "muroDx",
+   "property": "translateZ",
+   "unit": "px",
+   "step": {
+    "param": "passoZ",
+    "scale": -1
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "avanzamento"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "muroDx",
+   "property": "opacity",
+   "step": {
+    "param": "passoOpacita"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Tunnel diritto (rotazione 0): due file di pannelli sulle pareti, la prima copia a Z = 0 e le altre sempre più lontane e più scure.",
+  "final": "La camera è avanzata di `avanzamento` px (ogni pannello è venuto incontro allo spettatore) e il tunnel è ruotato di `rotazioneFinale` gradi."
+ },
+ "constraints": [
+  "Camera 35 mm = prospettiva CSS di 1050 px sul quadro (35 × 1080 / 36 con sensore di 36 mm, ipotesi). Il preset 80 mm del tutorial corrisponde a 2400 px e lo zoom a 135 mm a 4050 px: si cambiano dal parametro `prospettiva`.",
+  "La camera non si muove: sono i pannelli a venirle incontro su Z (stesso risultato visivo di una camera che avanza). Con `avanzamento` = `passoZ` la scena finale è identica alla iniziale (ciclo continuo).",
+  "Pareti sinistra e destra: rotazione Y ±90° (valori del tutorial); il tutorial parte da rotazione X −90 per le strisce e ruota i duplicati di Y 90: qui i pannelli sono già verticali. Il tunnel non ha pavimento né soffitto (griglia con bordo 1 px, maschera ellittica e CC Light Sweep non modellati).",
+  "La rotazione del null da 0 a 120° (valore finale citato) ruota il gruppo «tunnel» su Z. I keyframe estremi/time-reverse del tutorial si ottengono con `rotazioneFinale` negativo.",
+  "Distanza dalle pareti (380 px), altezza del pannello (1400 px), passo su Z (460 px), numero di pannelli (8) e dissolvenza verso il fondo sono stimati. Il contenuto (testo, gradiente) è dimostrativo: nel tutorial i pannelli sono strisce, banner, polaroid o una griglia."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "tunnel",
+    "property": "rotate",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "tunnel",
+    "property": "rotate",
+    "equals": 120,
+    "when": {
+     "rotazioneFinale": 120
+    }
+   },
+   {
+    "frame": 0,
+    "element": "muroSx",
+    "property": "rotateY",
+    "equals": 90,
+    "when": {
+     "angoloMuri": 90
+    }
+   },
+   {
+    "frame": 0,
+    "element": "muroDx",
+    "property": "rotateY",
+    "equals": -90,
+    "when": {
+     "angoloMuri": 90
+    }
+   },
+   {
+    "frame": 0,
+    "element": "muroSx",
+    "property": "translateZ",
+    "child": 0,
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "muroSx",
+    "property": "translateZ",
+    "child": "last",
+    "equals": -3220,
+    "when": {
+     "copie": 8,
+     "passoZ": 460
+    }
+   },
+   {
+    "frame": "end",
+    "element": "muroDx",
+    "property": "translateZ",
+    "child": 0,
+    "equals": 460,
+    "when": {
+     "avanzamento": 460
+    }
+   },
+   {
+    "frame": "end",
+    "element": "muroDx",
+    "property": "translateZ",
+    "child": "last",
+    "equals": -2760,
+    "when": {
+     "copie": 8,
+     "passoZ": 460,
+     "avanzamento": 460
+    }
+   }
+  ]
+ }
+}

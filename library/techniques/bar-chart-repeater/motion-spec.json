@@ -1,0 +1,334 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-206",
+ "slug": "bar-chart-repeater",
+ "name": "Grafico a barre (Repeater)",
+ "category": "grafico",
+ "version": "1.0.0",
+ "description": "Una barra arrotondata è duplicata con il Repeater (35 copie a passo costante in X); poi ogni barra sale da dietro la linea di base una alla volta (stagger) fino a un'altezza diversa dalle altre. Le altezze variano con un rumore deterministico per copia (wiggle a bassissima frequenza) sommato a una rampa lineare.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 120,
+   "min": 20,
+   "max": 600,
+   "label": "Durata (fotogrammi; ogni barra si muove per durata − ritardo × (copie − 1))"
+  },
+  "copie": {
+   "type": "integer",
+   "default": 35,
+   "min": 2,
+   "max": 60,
+   "label": "Numero di barre (Repeater Copies)"
+  },
+  "passoX": {
+   "type": "number",
+   "default": 30,
+   "min": 6,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Distanza tra le barre (px; Repeater position X)"
+  },
+  "xIniziale": {
+   "type": "number",
+   "default": -510,
+   "min": -540,
+   "max": 540,
+   "step": 5,
+   "unit": "px",
+   "label": "X della prima barra dal centro (px; −(copie − 1) × passoX / 2 per centrare)"
+  },
+  "larghezzaBarra": {
+   "type": "number",
+   "default": 22,
+   "min": 2,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Larghezza della barra (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 11,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "altezzaBarra": {
+   "type": "number",
+   "default": 1300,
+   "min": 200,
+   "max": 1800,
+   "step": 10,
+   "unit": "px",
+   "label": "Altezza totale della barra (px; la parte sotto la linea di base è coperta)"
+  },
+  "yFinale": {
+   "type": "number",
+   "default": 600,
+   "min": -300,
+   "max": 1190,
+   "step": 10,
+   "unit": "px",
+   "label": "Discesa della barra 0 a fine animazione (px: più alto = barra più bassa; altezza visibile = 1190 − yFinale con linea a 1500)"
+  },
+  "passoY": {
+   "type": "number",
+   "default": -10,
+   "min": -40,
+   "max": 40,
+   "step": 1,
+   "unit": "px",
+   "label": "Rampa: variazione di discesa per barra (negativo = barre sempre più alte)"
+  },
+  "variazione": {
+   "type": "number",
+   "default": 300,
+   "min": 0,
+   "max": 500,
+   "step": 10,
+   "unit": "px",
+   "label": "Variazione casuale dell'altezza (± px, deterministica)"
+  },
+  "ritardo": {
+   "type": "integer",
+   "default": 2,
+   "min": 1,
+   "max": 6,
+   "label": "Ritardo tra una barra e la successiva (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power4.out",
+   "suggested": [
+    "power4.out",
+    "expo.out",
+    "power3.out"
+   ],
+   "label": "Easing della crescita"
+  },
+  "colore": {
+   "type": "color",
+   "default": "#3b82f6",
+   "label": "Colore delle barre"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0f1a",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "barre",
+   "type": "repeater",
+   "parent": "frame",
+   "count": {
+    "param": "copie"
+   },
+   "style": {
+    "width": {
+     "param": "larghezzaBarra",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaBarra",
+     "unit": "px"
+    },
+    "backgroundColor": {
+     "param": "colore"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "pavimento",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "right": "0px",
+    "bottom": "0px",
+    "height": "420px",
+    "backgroundColor": {
+     "param": "background"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "barre",
+   "property": "translate",
+   "unit": "px",
+   "stagger": {
+    "param": "ritardo"
+   },
+   "step": [
+    {
+     "param": "passoX"
+    },
+    {
+     "param": "passoY"
+    }
+   ],
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "xIniziale"
+      },
+      2100
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "xIniziale"
+      },
+      {
+       "param": "yFinale"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "barre",
+   "property": "wiggle",
+   "seed": 3,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "variazione"
+      },
+      0.05,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "variazione"
+      },
+      0.05,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Nessuna barra visibile: sono tutte sotto la linea di base, coperte dal pavimento.",
+  "final": "35 barre a passo 30 px, ciascuna con un'altezza diversa: rampa crescente (−10 px per barra) più una variazione deterministica di ±300 px."
+ },
+ "constraints": [
+  "Barre alte 1300 px che salgono da dietro un pavimento nel colore dello sfondo (a y = 1500): l'altezza visibile è 1190 − (yFinale + passoY × i + rumore). Il pavimento sostituisce il «sposta la sorgente in basso» del tutorial.",
+  "Altezze diverse = rampa lineare (`passoY`, equivalente al passo di posizione del Repeater) + wiggle deterministico (seme per copia) a 0,05 Hz: in 120 fotogrammi il rumore cambia di poco, quindi le altezze sono praticamente fisse. Nel tutorial le altezze sono keyframe manuali per barra.",
+  "Il seme del rumore è fisso (3, `seed` della traccia wiggle): per altre altezze si cambia il seme nella spec; il rumore dipende anche dall'indice della barra.",
+  "Il valore iniziale di translate parte da 2100 px (+ rampa): se `passoY` e `variazione` sono molto grandi la barra può affiorare prima dell'inizio.",
+  "`xIniziale` non si ricalcola da solo se si cambiano `copie` o `passoX`: in AE la prima barra sta a X 470 (stima di default qui: −510, centrata su 1080 px). Stroke 7 del Repeater a linee non modellato (qui barre arrotondate piene)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "barre",
+    "property": "translate",
+    "child": 0,
+    "equals": [
+     -510,
+     2100
+    ],
+    "when": {
+     "xIniziale": -510
+    }
+   },
+   {
+    "frame": 0,
+    "element": "barre",
+    "property": "translate",
+    "child": 3,
+    "equals": [
+     -420,
+     2070
+    ],
+    "when": {
+     "xIniziale": -510,
+     "passoX": 30,
+     "passoY": -10
+    }
+   },
+   {
+    "frame": "end",
+    "element": "barre",
+    "property": "translate",
+    "child": 0,
+    "equals": [
+     -510,
+     600
+    ],
+    "when": {
+     "xIniziale": -510,
+     "yFinale": 600
+    }
+   },
+   {
+    "frame": "end",
+    "element": "barre",
+    "property": "translate",
+    "child": "last",
+    "equals": [
+     510,
+     260
+    ],
+    "when": {
+     "copie": 35,
+     "xIniziale": -510,
+     "passoX": 30,
+     "yFinale": 600,
+     "passoY": -10
+    }
+   }
+  ]
+ }
+}

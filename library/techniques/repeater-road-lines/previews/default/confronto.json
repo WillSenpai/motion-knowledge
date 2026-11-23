@@ -1,0 +1,38 @@
+{
+  "compId": "repeater-road-lines",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999891
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999964
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.999994
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 1
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-23T09:12:59.480Z",
+  "ssimMinimo": 0.999891
+}

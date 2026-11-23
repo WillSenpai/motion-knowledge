@@ -1,0 +1,38 @@
+{
+  "compId": "linee-sfondo-repeater--nove-linee-larghe",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999973
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.99994
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.999929
+    },
+    {
+      "frame": 43,
+      "secondi": 1.4333,
+      "ssim": 0.999927
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.999927
+    }
+  ],
+  "creato": "2026-11-23T09:12:21.375Z",
+  "ssimMinimo": 0.999927
+}

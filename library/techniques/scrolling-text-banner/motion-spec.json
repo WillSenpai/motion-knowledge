@@ -1,0 +1,401 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-210",
+ "slug": "scrolling-text-banner",
+ "name": "Banner di testo scorrevole",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Un rettangolo con contorno bianco e riempimento al 10% contiene un testo in maiuscolo nero ripetuto come Motion Tile (copie adiacenti); il testo scorre in orizzontale di un breve tratto, da sinistra verso destra, con un movimento sottile.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SCROLLING TEXT •",
+   "label": "Testo ripetuto (maiuscolo)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 90,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "larghezzaBanner": {
+   "type": "number",
+   "default": 960,
+   "min": 200,
+   "max": 1080,
+   "step": 10,
+   "unit": "px",
+   "label": "Larghezza del banner (px)"
+  },
+  "altezzaBanner": {
+   "type": "number",
+   "default": 140,
+   "min": 40,
+   "max": 600,
+   "step": 5,
+   "unit": "px",
+   "label": "Altezza del banner (px)"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 24,
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Raggio degli angoli (px)"
+  },
+  "spessoreContorno": {
+   "type": "number",
+   "default": 3,
+   "min": 0,
+   "max": 20,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore del contorno (px)"
+  },
+  "opacitaRiempimento": {
+   "type": "number",
+   "default": 0.1,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità del riempimento (10% nel tutorial)"
+  },
+  "larghezzaCopia": {
+   "type": "number",
+   "default": 640,
+   "min": 100,
+   "max": 1400,
+   "step": 10,
+   "unit": "px",
+   "label": "Larghezza di ogni copia del testo (px; Motion Tile: tile width)"
+  },
+  "copie": {
+   "type": "integer",
+   "default": 4,
+   "min": 2,
+   "max": 20,
+   "label": "Copie del testo (devono coprire banner + scorrimento)"
+  },
+  "xIniziale": {
+   "type": "number",
+   "default": -960,
+   "min": -4000,
+   "max": 4000,
+   "step": 10,
+   "unit": "px",
+   "label": "X della prima copia dal centro (px; −(copie − 1) × larghezzaCopia / 2 per centrare)"
+  },
+  "scorrimento": {
+   "type": "number",
+   "default": 120,
+   "min": -460,
+   "max": 460,
+   "step": 5,
+   "unit": "px",
+   "label": "Scorrimento (px verso destra; negativo = verso sinistra; movimento sottile)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power3.out"
+   ],
+   "label": "Easing dello scorrimento"
+  },
+  "coloreContorno": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del contorno e del riempimento"
+  },
+  "color": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font (Montserrat nel tutorial: è un font web, non incluso)"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 64,
+   "min": 12,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#6b7bff",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "banner",
+   "type": "mask",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "top": "0px",
+    "bottom": "0px",
+    "left": "0px",
+    "right": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "larghezzaBanner",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaBanner",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggio",
+     "unit": "px"
+    },
+    "borderStyle": "solid",
+    "borderWidth": {
+     "param": "spessoreContorno",
+     "unit": "px"
+    },
+    "borderColor": {
+     "param": "coloreContorno"
+    },
+    "boxSizing": "border-box"
+   }
+  },
+  {
+   "id": "riempimento",
+   "type": "shape",
+   "parent": "banner",
+   "style": {
+    "position": "absolute",
+    "top": "0px",
+    "bottom": "0px",
+    "left": "0px",
+    "right": "0px",
+    "zIndex": -1,
+    "backgroundColor": {
+     "param": "coloreContorno"
+    }
+   }
+  },
+  {
+   "id": "scorrimento",
+   "type": "group",
+   "parent": "banner"
+  },
+  {
+   "id": "testi",
+   "type": "repeater",
+   "parent": "scorrimento",
+   "count": {
+    "param": "copie"
+   },
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "width": {
+     "param": "larghezzaCopia",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "whiteSpace": "pre",
+    "lineHeight": 1.1,
+    "textTransform": "uppercase",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "riempimento",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "opacitaRiempimento"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaRiempimento"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testi",
+   "property": "translate",
+   "unit": "px",
+   "step": [
+    {
+     "param": "larghezzaCopia"
+    },
+    0
+   ],
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "xIniziale"
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "xIniziale"
+      },
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "scorrimento",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "scorrimento"
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Banner con contorno bianco, riempimento al 10% e testo nero ripetuto, nella posizione di partenza.",
+  "final": "Il testo è scorso di `scorrimento` px verso destra, ritagliato dal banner."
+ },
+ "constraints": [
+  "Motion Tile = repeater con copie adiacenti (passo = larghezzaCopia) e traccia translate in px. L'originale scorre all'infinito: qui il tratto è di durata fissa e le copie coprono banner + scorrimento (limite dichiarato).",
+  "Il riempimento al 10% è un elemento dietro al testo (zIndex −1) con opacità propria; il contorno è il bordo del banner. Il «riempimento shape 2 al 100%» del tutorial non è modellato.",
+  "Il tutorial usa Montserrat in nero con maiuscole attive: qui Arial Black (font di sistema) con `textTransform: uppercase`. Montserrat andrebbe caricato in entrambi i motori. Dimensioni (960 × 140), raggio (24 px), testo e sfondo (blu) sono stimati.",
+  "`xIniziale` non si ricalcola da solo se si cambiano `copie` o `larghezzaCopia` (−(copie − 1) × larghezzaCopia / 2 per centrare). La copia deve essere più larga del testo (circa 600 px per «SCROLLING TEXT •» a 64 px), altrimenti i testi si sovrappongono. Scorrimenti più ampi di (copie × larghezzaCopia − larghezzaBanner) / 2 lasciano vuoti i bordi."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scorrimento",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "scorrimento",
+    "property": "translate",
+    "equals": [
+     120,
+     0
+    ],
+    "when": {
+     "scorrimento": 120
+    }
+   },
+   {
+    "frame": 0,
+    "element": "testi",
+    "property": "translate",
+    "child": 0,
+    "equals": [
+     -960,
+     0
+    ],
+    "when": {
+     "xIniziale": -960
+    }
+   },
+   {
+    "frame": 0,
+    "element": "testi",
+    "property": "translate",
+    "child": "last",
+    "equals": [
+     960,
+     0
+    ],
+    "when": {
+     "copie": 4,
+     "larghezzaCopia": 640,
+     "xIniziale": -960
+    }
+   },
+   {
+    "frame": 0,
+    "element": "riempimento",
+    "property": "opacity",
+    "equals": 0.1,
+    "when": {
+     "opacitaRiempimento": 0.1
+    }
+   }
+  ]
+ }
+}

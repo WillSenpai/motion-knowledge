@@ -1,0 +1,45 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «tape-strip-motion-tile»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "tape-strip-motion-tile",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "wPUDhGWc8-w",
+   "titolo": "Full 3D Viral Editing by BartVFX (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=wPUDhGWc8-w&t=30s",
+   "minuti": [
+    "0:30",
+    "2:34"
+   ]
+  }
+ ],
+ "principio": "Una linea bianca con estremità tonde, ripetuta con Motion Tile in una comp lunga e stretta (10000x150), diventa un nastro adesivo.",
+ "passi_ae": [
+  "Pen tool: linea bianca corta, Stroke, Line Cap Round",
+  "Nuova comp 10000x150, pre-comp 'tape'",
+  "Ctrl+K sulla comp per ridurre la larghezza",
+  "Motion Tile sul layer: Output Width aumentato per riempire la pre-comp",
+  "Duplicare e sfalsare la linea",
+  "Testo 'shift' ridotto e colorato, pre-comp 'text' con Ctrl+K e Motion Tile",
+  "Extract con white point abbassato per eliminare il bianco"
+ ],
+ "keywords": [
+  "nastro",
+  "adesivo",
+  "con",
+  "motion",
+  "tile",
+  "tape",
+  "strip"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

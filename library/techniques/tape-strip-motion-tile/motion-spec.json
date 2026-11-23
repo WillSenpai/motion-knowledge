@@ -1,0 +1,535 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-209",
+ "slug": "tape-strip-motion-tile",
+ "name": "Nastro adesivo con Motion Tile",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Una linea bianca con estremità tonde, ripetuta in orizzontale come Motion Tile in una striscia lunga e stretta (10000 × 150 nel tutorial, qui 1500 × 150 ritagliata), diventa un nastro adesivo. Due file di segmenti sfalsati di mezzo passo e una fila di testo («SHIFT») scorrono insieme di un tratto.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SHIFT",
+   "label": "Testo del nastro"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 90,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "larghezzaNastro": {
+   "type": "number",
+   "default": 1500,
+   "min": 300,
+   "max": 3000,
+   "step": 10,
+   "unit": "px",
+   "label": "Larghezza del nastro (px; 10000 nel tutorial)"
+  },
+  "altezzaNastro": {
+   "type": "number",
+   "default": 150,
+   "min": 40,
+   "max": 600,
+   "step": 5,
+   "unit": "px",
+   "label": "Altezza del nastro (px; 150 nel tutorial)"
+  },
+  "angolo": {
+   "type": "number",
+   "default": -12,
+   "min": -90,
+   "max": 90,
+   "step": 1,
+   "unit": "deg",
+   "label": "Inclinazione del nastro (°)"
+  },
+  "passoSegmenti": {
+   "type": "number",
+   "default": 120,
+   "min": 40,
+   "max": 600,
+   "step": 5,
+   "unit": "px",
+   "label": "Passo dei segmenti (Motion Tile: tile width in px)"
+  },
+  "copieSegmenti": {
+   "type": "integer",
+   "default": 22,
+   "min": 4,
+   "max": 60,
+   "label": "Segmenti per fila (devono coprire larghezza + scorrimento)"
+  },
+  "xSegmenti": {
+   "type": "number",
+   "default": -1260,
+   "min": -3000,
+   "max": 3000,
+   "step": 5,
+   "unit": "px",
+   "label": "X del primo segmento della fila alta (px; −(copie − 1) × passo / 2)"
+  },
+  "xSegmenti2": {
+   "type": "number",
+   "default": -1200,
+   "min": -3000,
+   "max": 3000,
+   "step": 5,
+   "unit": "px",
+   "label": "X del primo segmento della fila bassa (px; sfalsato di mezzo passo)"
+  },
+  "lunghezzaSegmento": {
+   "type": "number",
+   "default": 90,
+   "min": 10,
+   "max": 400,
+   "step": 5,
+   "unit": "px",
+   "label": "Lunghezza del segmento bianco (px)"
+  },
+  "spessoreSegmento": {
+   "type": "number",
+   "default": 14,
+   "min": 2,
+   "max": 60,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore del segmento (px; estremità tonde)"
+  },
+  "passoTesto": {
+   "type": "number",
+   "default": 300,
+   "min": 100,
+   "max": 1000,
+   "step": 10,
+   "unit": "px",
+   "label": "Passo del testo (px)"
+  },
+  "copieTesto": {
+   "type": "integer",
+   "default": 9,
+   "min": 2,
+   "max": 30,
+   "label": "Copie del testo"
+  },
+  "xTesto": {
+   "type": "number",
+   "default": -1200,
+   "min": -3000,
+   "max": 3000,
+   "step": 5,
+   "unit": "px",
+   "label": "X della prima copia del testo (px; −(copie − 1) × passo / 2)"
+  },
+  "scorrimento": {
+   "type": "number",
+   "default": 360,
+   "min": -3000,
+   "max": 3000,
+   "step": 10,
+   "unit": "px",
+   "label": "Scorrimento (px verso destra; negativo = verso sinistra)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "sine.inOut"
+   ],
+   "label": "Easing dello scorrimento"
+  },
+  "coloreNastro": {
+   "type": "color",
+   "default": "#e63946",
+   "label": "Colore del nastro"
+  },
+  "coloreSegmento": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore dei segmenti"
+  },
+  "color": {
+   "type": "color",
+   "default": "#111111",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 64,
+   "min": 12,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "nastro",
+   "type": "mask",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "top": "0px",
+    "bottom": "0px",
+    "left": "0px",
+    "right": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "larghezzaNastro",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezzaNastro",
+     "unit": "px"
+    },
+    "backgroundColor": {
+     "param": "coloreNastro"
+    }
+   }
+  },
+  {
+   "id": "scorrimento",
+   "type": "group",
+   "parent": "nastro"
+  },
+  {
+   "id": "filaAlta",
+   "type": "repeater",
+   "parent": "scorrimento",
+   "count": {
+    "param": "copieSegmenti"
+   },
+   "style": {
+    "width": {
+     "param": "lunghezzaSegmento",
+     "unit": "px"
+    },
+    "height": {
+     "param": "spessoreSegmento",
+     "unit": "px"
+    },
+    "borderRadius": "999px",
+    "backgroundColor": {
+     "param": "coloreSegmento"
+    }
+   }
+  },
+  {
+   "id": "filaBassa",
+   "type": "repeater",
+   "parent": "scorrimento",
+   "count": {
+    "param": "copieSegmenti"
+   },
+   "style": {
+    "width": {
+     "param": "lunghezzaSegmento",
+     "unit": "px"
+    },
+    "height": {
+     "param": "spessoreSegmento",
+     "unit": "px"
+    },
+    "borderRadius": "999px",
+    "backgroundColor": {
+     "param": "coloreSegmento"
+    }
+   }
+  },
+  {
+   "id": "scritte",
+   "type": "repeater",
+   "parent": "scorrimento",
+   "count": {
+    "param": "copieTesto"
+   },
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "width": {
+     "param": "passoTesto",
+     "unit": "px"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "whiteSpace": "pre",
+    "lineHeight": 1.1,
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "nastro",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "angolo"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "angolo"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scorrimento",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "scorrimento"
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "filaAlta",
+   "property": "translate",
+   "unit": "px",
+   "step": [
+    {
+     "param": "passoSegmenti"
+    },
+    0
+   ],
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "xSegmenti"
+      },
+      -52
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "xSegmenti"
+      },
+      -52
+     ]
+    }
+   ]
+  },
+  {
+   "element": "filaBassa",
+   "property": "translate",
+   "unit": "px",
+   "step": [
+    {
+     "param": "passoSegmenti"
+    },
+    0
+   ],
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "xSegmenti2"
+      },
+      52
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "xSegmenti2"
+      },
+      52
+     ]
+    }
+   ]
+  },
+  {
+   "element": "scritte",
+   "property": "translate",
+   "unit": "px",
+   "step": [
+    {
+     "param": "passoTesto"
+    },
+    0
+   ],
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "xTesto"
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "xTesto"
+      },
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Nastro inclinato con tre file di motivi (due di segmenti bianchi sfalsati, una di testo), gruppo non ancora scorso.",
+  "final": "Le tre file sono scorse di `scorrimento` px verso destra dentro il nastro, ritagliate dai suoi bordi."
+ },
+ "constraints": [
+  "Motion Tile = repeater con copie adiacenti (passo = larghezza della copia) e scorrimento con una traccia translate in px. Il Motion Tile di AE è infinito: qui il tratto è di durata fissa e le copie coprono larghezza + scorrimento (limite dichiarato: scorrimenti > 360 px richiedono più copie e xSegmenti/xTesto più a sinistra).",
+  "Il nastro è lungo 1500 px (non 10000 del tutorial, per non generare migliaia di copie) e viene ritagliato dal suo riquadro; l'inclinazione (−12°) è stimata (nel tutorial la comp di 10000 × 150 viene poi usata come livello 3D).",
+  "Il bianco dei segmenti sta su un fondo colorato (rosso, stima); l'Extract con white point abbassato che toglie il bianco dal testo non è modellato. Le due file di segmenti sfalsate (duplicato «sfalsato» del tutorial) e il testo «shift» ridotto e colorato sono stimati nella posizione e nelle dimensioni.",
+  "xSegmenti, xSegmenti2 e xTesto non si ricalcolano da soli se si cambiano `copie` o `passo` (−(copie − 1) × passo / 2; la fila bassa è sfalsata di mezzo passo)."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scorrimento",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "scorrimento",
+    "property": "translate",
+    "equals": [
+     360,
+     0
+    ],
+    "when": {
+     "scorrimento": 360
+    }
+   },
+   {
+    "frame": 0,
+    "element": "filaAlta",
+    "property": "translate",
+    "child": 0,
+    "equals": [
+     -1260,
+     -52
+    ],
+    "when": {
+     "xSegmenti": -1260
+    }
+   },
+   {
+    "frame": 0,
+    "element": "filaAlta",
+    "property": "translate",
+    "child": "last",
+    "equals": [
+     1260,
+     -52
+    ],
+    "when": {
+     "copieSegmenti": 22,
+     "passoSegmenti": 120,
+     "xSegmenti": -1260
+    }
+   },
+   {
+    "frame": 0,
+    "element": "filaBassa",
+    "property": "translate",
+    "child": 1,
+    "equals": [
+     -1080,
+     52
+    ],
+    "when": {
+     "passoSegmenti": 120,
+     "xSegmenti2": -1200
+    }
+   },
+   {
+    "frame": 0,
+    "element": "nastro",
+    "property": "rotate",
+    "equals": -12,
+    "when": {
+     "angolo": -12
+    }
+   }
+  ]
+ }
+}

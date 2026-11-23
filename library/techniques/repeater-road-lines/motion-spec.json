@@ -1,0 +1,388 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-208",
+ "slug": "repeater-road-lines",
+ "name": "Linee strada con Repeater",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Una strada verticale e 12 linee orizzontali (strade trasversali) replicate con il Repeater a passo costante in Y; le linee compaiono dall'opacità 0 e scorrono di un passo dando l'idea di guida. In uscita (fase out) i keyframe sono invertiti nel tempo: strade e linee scompaiono.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 4,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "phase": {
+   "type": "enum",
+   "default": "in",
+   "options": [
+    "in",
+    "out"
+   ],
+   "label": "Fase (out = keyframe invertiti nel tempo: le strade scompaiono)"
+  },
+  "copie": {
+   "type": "integer",
+   "default": 12,
+   "min": 2,
+   "max": 40,
+   "label": "Numero di linee (Repeater Copies)"
+  },
+  "passoY": {
+   "type": "number",
+   "default": 160,
+   "min": 20,
+   "max": 600,
+   "step": 5,
+   "unit": "px",
+   "label": "Distanza tra le linee (px; Repeater position Y)"
+  },
+  "yIniziale": {
+   "type": "number",
+   "default": -880,
+   "min": -960,
+   "max": 960,
+   "step": 5,
+   "unit": "px",
+   "label": "Y della prima linea dal centro (px; −(copie − 1) × passoY / 2 per centrare)"
+  },
+  "scorrimento": {
+   "type": "number",
+   "default": 160,
+   "min": 0,
+   "max": 1200,
+   "step": 5,
+   "unit": "px",
+   "label": "Scorrimento verticale della strada (px; = passoY per un ciclo identico a se stesso)"
+  },
+  "spessoreStrada": {
+   "type": "number",
+   "default": 44,
+   "min": 4,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore della strada verticale (px; 40-45 nel tutorial)"
+  },
+  "spessoreLinee": {
+   "type": "number",
+   "default": 40,
+   "min": 4,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore delle linee orizzontali (px; 40-45 nel tutorial)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "sine.inOut"
+   ],
+   "label": "Easing dello scorrimento"
+  },
+  "exitEasing": {
+   "type": "easing",
+   "default": "power3.in",
+   "suggested": [
+    "power3.in",
+    "power2.in",
+    "expo.in"
+   ],
+   "label": "Easing d'uscita"
+  },
+  "coloreStrada": {
+   "type": "color",
+   "default": "#5b6b8c",
+   "label": "Colore delle strade"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0f1a",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "strada",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "top": "0px",
+    "bottom": "0px",
+    "left": "0px",
+    "right": "0px",
+    "margin": "auto",
+    "width": {
+     "param": "spessoreStrada",
+     "unit": "px"
+    },
+    "height": "1920px",
+    "backgroundColor": {
+     "param": "coloreStrada"
+    }
+   }
+  },
+  {
+   "id": "scorrimento",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "linee",
+   "type": "repeater",
+   "parent": "scorrimento",
+   "count": {
+    "param": "copie"
+   },
+   "style": {
+    "width": "1300px",
+    "height": {
+     "param": "spessoreLinee",
+     "unit": "px"
+    },
+    "backgroundColor": {
+     "param": "coloreStrada"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "strada",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.4,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "linee",
+   "property": "translate",
+   "unit": "px",
+   "step": [
+    0,
+    {
+     "param": "passoY"
+    }
+   ],
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "yIniziale"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "yIniziale"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "linee",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.4,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "scorrimento",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "scorrimento"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "playback": {
+  "reverseWhen": {
+   "param": "phase",
+   "equals": "out"
+  },
+  "reverseEasing": {
+   "param": "exitEasing"
+  }
+ },
+ "states": {
+  "initial": "Fase in: sfondo vuoto, strada e linee a opacità 0. Fase out: strade e linee in posizione, scorse di `scorrimento` px.",
+  "final": "Fase in: strada verticale e 12 linee orizzontali a passo 160 px, scorse di un passo. Fase out: sfondo vuoto."
+ },
+ "constraints": [
+  "Strada verticale e linee orizzontali (oltre il rettangolo: 1300 px su 1080) con lo stesso colore; il track matte su «car BG» del tutorial non è modellato.",
+  "Spessori 44 e 40 px (valori citati 40-45 nel tutorial, composizione non dichiarata), passo 160 px, scorrimento di un passo (stima: ciclo identico a se stesso) e colori sono stimati. Con `copie` × `passoY` > 1920 le linee eccedono il quadro; `yIniziale` va ricalcolato a mano per ricentrarle.",
+  "L'opacità dal 0% all'inizio vale sia per la strada sia per le linee. Il movimento di «position keyframe all'inizio e alla fine» è lo scorrimento del gruppo, uguale per tutte le copie (Repeater position Y = 160 px, X = 0).",
+  "Fase out = tempo invertito (Time-Reverse Keyframes, circa 9:42 nel tutorial) con `exitEasing`."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "linee",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "phase": "in"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "linee",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "phase": "in"
+    }
+   },
+   {
+    "frame": 0,
+    "element": "scorrimento",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ],
+    "when": {
+     "phase": "in"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "scorrimento",
+    "property": "translate",
+    "equals": [
+     0,
+     160
+    ],
+    "when": {
+     "scorrimento": 160,
+     "phase": "in"
+    }
+   },
+   {
+    "frame": 0,
+    "element": "linee",
+    "property": "translate",
+    "child": 0,
+    "equals": [
+     0,
+     -880
+    ],
+    "when": {
+     "yIniziale": -880,
+     "phase": "in"
+    }
+   },
+   {
+    "frame": 0,
+    "element": "linee",
+    "property": "translate",
+    "child": "last",
+    "equals": [
+     0,
+     880
+    ],
+    "when": {
+     "copie": 12,
+     "passoY": 160,
+     "yIniziale": -880,
+     "phase": "in"
+    }
+   },
+   {
+    "frame": 0,
+    "element": "linee",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "phase": "out"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "linee",
+    "property": "opacity",
+    "equals": 0,
+    "when": {
+     "phase": "out"
+    }
+   }
+  ]
+ }
+}

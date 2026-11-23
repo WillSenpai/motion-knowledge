@@ -60,3 +60,7 @@ fine
 - lotto 32: agente ok: lotto 32: 1 scritta, 0 non esprimibili (le mie prove passano; nella suite resta un fallimento su `l2.color` in una spec di altri, non toccata). · automatico-ok 1, da guardare 0, non scritte 0
 - lotto 29: agente ok: lotto 29: 6 scritte, 0 non esprimibili (valida.mjs pulito, 768/768 test passati, anteprime Remotion e HyperFrames confrontate con SSIM ≥ 0,9985; esito in `esito-lotto-29.json`). · automatico-ok 6, da guardare 0, non scritte 0
 fine
+
+## Esecuzione 2026-11-23T08:51 · lotti 33-33 · sonnet · 1 in parallelo
+- lotto 33: agente ok: lotto 33: 7 scritte, 0 non esprimibili · automatico-ok 5, da guardare 2 (echo-scia-copie, repeater-road-lines), non scritte 0
+fine

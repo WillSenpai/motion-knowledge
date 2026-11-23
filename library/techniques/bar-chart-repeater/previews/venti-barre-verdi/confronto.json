@@ -1,0 +1,38 @@
+{
+  "compId": "bar-chart-repeater--venti-barre-verdi",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999981
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.99998
+    },
+    {
+      "frame": 60,
+      "secondi": 2,
+      "ssim": 0.999933
+    },
+    {
+      "frame": 81,
+      "secondi": 2.7,
+      "ssim": 0.999957
+    },
+    {
+      "frame": 119,
+      "secondi": 3.9667,
+      "ssim": 0.999959
+    }
+  ],
+  "creato": "2026-11-23T09:10:27.001Z",
+  "ssimMinimo": 0.999933
+}

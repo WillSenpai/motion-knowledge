@@ -1,0 +1,43 @@
+{
+  "compId": "echo-scia-copie--scia-lunga-da-destra",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 10,
+      "secondi": 0.3333,
+      "ssim": 0.999165
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999205
+    },
+    {
+      "frame": 21,
+      "secondi": 0.7,
+      "ssim": 0.999222
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.998255
+    },
+    {
+      "frame": 48,
+      "secondi": 1.6,
+      "ssim": 0.998006
+    },
+    {
+      "frame": 71,
+      "secondi": 2.3667,
+      "ssim": 0.997414
+    }
+  ],
+  "creato": "2026-11-23T09:08:32.763Z",
+  "ssimMinimo": 0.997414
+}
