@@ -86,5 +86,6 @@
   "monocromatico"
  ],
  "related": [],
- "difficolta": "intermediate"
+ "difficolta": "intermediate",
+ "guardato": "Fogli e ritagli a piena risoluzione guardati (23/11): grana visibile e identica nei due motori dopo la correzione del seme (floor su frame frazionari); il dithering del gradiente lascia SSIM 0,990-0,993"
 }

@@ -5,7 +5,7 @@
  "slug": "organic-expanding-mask-reveal",
  "name": "Organic Expanding Mask Reveal",
  "category": "transizione",
- "version": "1.0.0",
+ "version": "1.0.1",
  "description": "Una maschera ellittica invertita (Expansion che parte negativa, feather 200 → 250) o una forma si espande dal centro; Turbulent Displace a complessità alta rende il bordo frastagliato e organico. L'espansione è veloce all'inizio e lenta alla fine (Easy Ease con picco a sinistra) e rivela la scena B, titolo compreso, sopra la scena A.",
  "canvas": {
   "width": 1080,
@@ -135,6 +135,14 @@
    "type": "color",
    "default": "#0b0909",
    "label": "Sfondo"
+  },
+  "displaceFinale": {
+   "type": "number",
+   "default": 0,
+   "label": "Deformazione finale del bordo e del testo (0 = testo pulito a fine animazione)",
+   "min": 0,
+   "max": 200,
+   "step": 1
   }
  },
  "elements": [
@@ -324,8 +332,9 @@
     {
      "t": 1,
      "value": {
-      "param": "displaceAmount"
-     }
+      "param": "displaceFinale"
+     },
+     "easing": "power2.inOut"
     }
    ]
   },
@@ -378,7 +387,8 @@
   "Feather 200 → 250 di Bart (px) tradotti in 50% → 62% del raggio, stimati; la sfumatura è in % del raggio (non in px) quindi cresce con la maschera. Il raggio finale (220%) deve superare la diagonale per coprire gli angoli (serve raggio ≥ 71% / (100% - sfumatura): con sfumatura 62 → ≥ 186%); con una sfumatura maggiore alzarlo.",
   "«zona» è più grande del quadro (150 px per lato) perché il displace non peschi pixel esterni e non lasci un bordo vuoto agli estremi.",
   "Easing: Easy Ease con picco a sinistra = arrivo con coda lunga (power3.out; il bordo attraversa il quadro nei primi ~10 fotogrammi su 60, poi la maschera finisce di coprire lentamente gli angoli).",
-  "La variante «forma nera come track matte di testo» non è modellata separatamente: basta scegliere colori di B scuri e testo B chiaro."
+  "La variante «forma nera come track matte di testo» non è modellata separatamente: basta scegliere colori di B scuri e testo B chiaro.",
+  "A fine animazione la deformazione torna a 0 (displaceFinale): il filtro agisce su tutta la zona, testo compreso, e il testo finale deve essere leggibile e pulito. Con displaceFinale > 0 il bordo organico e il testo restano deformati (come nella v1.0.0)."
  ],
  "requires": [
   "easing-curves",
@@ -440,9 +450,18 @@
     "frame": "end",
     "element": "fx",
     "property": "displaceScale",
+    "equals": 0,
+    "when": {
+     "displaceFinale": 0
+    }
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "displaceScale",
     "equals": 60,
     "when": {
-     "displaceAmount": 60
+     "displaceFinale": 60
     }
    }
   ]

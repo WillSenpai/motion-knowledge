@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-23T08:28:34.131Z",
+  "generato": "2026-11-23T08:45:54.631Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -5902,7 +5902,7 @@
       "status_remotion": "prototyped",
       "status_hyperframes": "prototyped",
       "reference_only": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "keywords": [
         "match",
         "cut",
@@ -6583,7 +6583,7 @@
       "status_remotion": "prototyped",
       "status_hyperframes": "prototyped",
       "reference_only": false,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "keywords": [
         "maschera",
         "che",
@@ -6617,6 +6617,7 @@
           "tests/libreria.test.mjs",
           "library/techniques/organic-expanding-mask-reveal/previews/bordo-molto-frastagliato/confronto.json",
           "library/techniques/organic-expanding-mask-reveal/previews/default/confronto.json",
+          "library/techniques/organic-expanding-mask-reveal/previews/deformato-finale/confronto.json",
           "library/techniques/organic-expanding-mask-reveal/previews/lento-morbido/confronto.json"
         ]
       },
@@ -6627,17 +6628,20 @@
           "composizioni": [
             "organic-expanding-mask-reveal",
             "organic-expanding-mask-reveal--bordo-molto-frastagliato",
+            "organic-expanding-mask-reveal--deformato-finale",
             "organic-expanding-mask-reveal--lento-morbido"
           ]
         },
         "hyperframes": "library/techniques/organic-expanding-mask-reveal/hyperframes",
         "test": [
           "library/techniques/organic-expanding-mask-reveal/tests/bordo-molto-frastagliato.params.json",
+          "library/techniques/organic-expanding-mask-reveal/tests/deformato-finale.params.json",
           "library/techniques/organic-expanding-mask-reveal/tests/lento-morbido.params.json"
         ],
         "anteprime": [
           "library/techniques/organic-expanding-mask-reveal/previews/bordo-molto-frastagliato/foglio.jpg",
           "library/techniques/organic-expanding-mask-reveal/previews/default/foglio.jpg",
+          "library/techniques/organic-expanding-mask-reveal/previews/deformato-finale/foglio.jpg",
           "library/techniques/organic-expanding-mask-reveal/previews/lento-morbido/foglio.jpg"
         ]
       }
@@ -17307,6 +17311,11 @@
       "da": "organic-expanding-mask-reveal",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/organic-expanding-mask-reveal/previews/default/confronto.json"
+    },
+    {
+      "da": "organic-expanding-mask-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/organic-expanding-mask-reveal/previews/deformato-finale/confronto.json"
     },
     {
       "da": "organic-expanding-mask-reveal",

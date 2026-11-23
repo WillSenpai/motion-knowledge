@@ -65,8 +65,7 @@
  ],
  "related": [],
  "difficolta": "intermediate",
- "problemi": [
-  "Al fotogramma finale il testo resta con i bordi deformati dal filtro (leggibile ma non pulito): la deformazione dovrebbe sparire a rivelazione finita. Da correggere (ampiezza del displacement a 0 in uscita)."
- ],
- "guardato": "Foglio guardato (22/11): motori coerenti, ma il bordo organico resta a fine animazione"
+ "problemi": [],
+ "guardato": "Fogli guardati dopo la correzione v1.0.1 (23/11): i due motori coincidono anche sul fotogramma del taglio / testo finale pulito",
+ "cronologia": "1.0.1: la deformazione torna a 0 a fine animazione (displaceFinale); prima il testo restava con i bordi deformati"
 }

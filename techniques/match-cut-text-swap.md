@@ -4,7 +4,7 @@ slug: match-cut-text-swap
 name: Match cut e cambio testo nascosto dal movimento
 category: transizione
 difficulty: intermediate
-version: 1.0.0
+version: 1.0.1
 source_type: tutorial-reconstruction
 source_reference: "bart-vfx: 3 video (voce di catalogo «match-cut-text-swap»)"
 source_license: tecnica ricostruita da tutorial; nessun materiale dei video incluso
@@ -74,8 +74,8 @@ Default: 46 fotogrammi a 30 fps (0-45).
 ## 9. Keyframe e trasformazioni
 - `gruppoA.translate`: t=`0` → [`0`, `0`]; t=`1` → `direzione` (per opzione) (`easing`)
 - `gruppoB.translate`: t=`0` → `direzione` (per opzione); t=`1` → [`0`, `0`] (`easing`)
-- `gruppoA.opacity`: t=`0` → `1`; t=`0.5` → `1`; t=`0.52` → `0` (`linear`); t=`1` → `0`
-- `gruppoB.opacity`: t=`0` → `0`; t=`0.5` → `0`; t=`0.52` → `1` (`linear`); t=`1` → `1`
+- `gruppoA.opacity`: t=`0` → `1`; t=`0.488889` → `1`; t=`0.511111` → `0` (`linear`); t=`1` → `0`
+- `gruppoB.opacity`: t=`0` → `0`; t=`0.488889` → `0`; t=`0.511111` → `1` (`linear`); t=`1` → `1`
 
 ## 10. Curve di easing
 - `easing`: expo.out (alternative: power4.out, power3.inOut) Vedi [[easing-curves]].
@@ -102,6 +102,7 @@ Runtime della libreria.
 - Valore dichiarato: taglio a circa 23 fotogrammi (t=0,5 su 46 fotogrammi = fotogramma 23). Il taglio è fisso a metà durata.
 - Il match su un oggetto reale (numero della maglia, scala e rotazione Z in 3D) non è modellato: qui è un movimento 2D condiviso dalle due parole.
 - Distanza e easing stimati; Graph Editor «curva a sinistra» ≈ expo.out.
+- Il taglio dura un fotogramma: i keyframe sono sui fotogrammi 22 e 23 (a 46 fotogrammi). Con due keyframe sullo stesso fotogramma (0,5 e 0,52 arrotondati a 23) Remotion e HyperFrames mostravano valori diversi sul fotogramma del taglio (SSIM 0,95). Con durate diverse da 46 il taglio si sposta in proporzione.
 
 ## 14. Implementazione Remotion
 [MotionSpecComposition.tsx](../runtimes/remotion/MotionSpecComposition.tsx), composizioni `match-cut-text-swap`, `match-cut-text-swap--destra-corto`, `match-cut-text-swap--parole-diverse`.
@@ -128,15 +129,15 @@ Nessuna ricetta ancora.
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
 | Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9495 |
-| Estetica | fogli guardati | sì (Foglio guardato (22/11): divergenza al fotogramma 4 tra i motori) |
+| Estetica | fogli guardati | sì (Fogli guardati dopo la correzione v1.0.1 (23/11): i due motori coincidono anche sul fotogramma del taglio / testo finale pulito) |
 | Video | render | non eseguito (serve approvazione) |
 
 Anteprime: [default](../library/techniques/match-cut-text-swap/previews/default/foglio.jpg) · [destra-corto](../library/techniques/match-cut-text-swap/previews/destra-corto/foglio.jpg) · [parole-diverse](../library/techniques/match-cut-text-swap/previews/parole-diverse/foglio.jpg)
 
 ## 19. Problemi noti
-- Al quarto fotogramma campionato i due motori divergono: Remotion mostra il testo ancora spezzato ("A"), HyperFrames già la parola intera arancione. Il passaggio del cambio testo non è sincronizzato: da correggere.
+- Nessuno rilevato.
 
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.1 | 2026-11-23 | 1.0.1: taglio su due fotogrammi distinti (22-23): i due motori ora coincidono sul fotogramma del taglio |

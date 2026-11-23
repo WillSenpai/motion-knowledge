@@ -64,8 +64,7 @@
  ],
  "related": [],
  "difficolta": "intermediate",
- "problemi": [
-  "Al quarto fotogramma campionato i due motori divergono: Remotion mostra il testo ancora spezzato (\"A\"), HyperFrames già la parola intera arancione. Il passaggio del cambio testo non è sincronizzato: da correggere."
- ],
- "guardato": "Foglio guardato (22/11): divergenza al fotogramma 4 tra i motori"
+ "problemi": [],
+ "guardato": "Fogli guardati dopo la correzione v1.0.1 (23/11): i due motori coincidono anche sul fotogramma del taglio / testo finale pulito",
+ "cronologia": "1.0.1: taglio su due fotogrammi distinti (22-23): i due motori ora coincidono sul fotogramma del taglio"
 }

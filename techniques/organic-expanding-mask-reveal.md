@@ -4,7 +4,7 @@ slug: organic-expanding-mask-reveal
 name: Organic Expanding Mask Reveal
 category: transizione
 difficulty: intermediate
-version: 1.0.0
+version: 1.0.1
 source_type: tutorial-reconstruction
 source_reference: "bart-vfx: 3 video (voce di catalogo «organic-expanding-mask-reveal»)"
 source_license: tecnica ricostruita da tutorial; nessun materiale dei video incluso
@@ -79,7 +79,7 @@ Default: 60 fotogrammi a 30 fps (0-59).
 ## 9. Keyframe e trasformazioni
 - `macchia.mask`: t=`0` → [`50`, `50`, `1`, `1`, `sfumaturaIniziale`]; t=`1` → [`50`, `50`, `raggioFinale`, `raggioFinale`, `sfumaturaFinale`] (`easing`)
 - `macchia.opacity`: t=`0` → `0`; t=`0.04` → `1` (`power2.out`); t=`1` → `1`
-- `fx.displaceScale`: t=`0` → `0`; t=`0.3` → `displaceAmount` (`power2.out`); t=`1` → `displaceAmount`
+- `fx.displaceScale`: t=`0` → `0`; t=`0.3` → `displaceAmount` (`power2.out`); t=`1` → `displaceFinale` (`power2.inOut`)
 - `fx.baseFrequency`: t=`0` → `frequenza`; t=`1` → `frequenza` (`power1.inOut`)
 - `fx.seed`: t=`0` → `seme`; t=`1` → `seme`
 
@@ -110,6 +110,7 @@ Runtime della libreria.
 | `fontFamily` | string | "Arial Black" | Font |
 | `fontSize` | number | 170 | Dimensione (px) |
 | `background` | color | "#0b0909" | Sfondo |
+| `displaceFinale` | number | 0 | Deformazione finale del bordo e del testo (0 = testo pulito a fine animazione) |
 
 ## 13. Limitazioni tecniche
 - La maschera è ellittica sfumata (radial-gradient) sulla scena B, non una forma libera; il bordo frastagliato viene da un filtro displace (feTurbulence + feDisplacementMap) applicato al contenitore «zona», che deforma la maschera già disegnata. Come in turbulent-forme-liquide, complessità fissa a 2 ottave, seed costante e lenta variazione di frequenza al posto di Evolution time*200; Twist Smoother non modellato.
@@ -118,9 +119,10 @@ Runtime della libreria.
 - «zona» è più grande del quadro (150 px per lato) perché il displace non peschi pixel esterni e non lasci un bordo vuoto agli estremi.
 - Easing: Easy Ease con picco a sinistra = arrivo con coda lunga (power3.out; il bordo attraversa il quadro nei primi ~10 fotogrammi su 60, poi la maschera finisce di coprire lentamente gli angoli).
 - La variante «forma nera come track matte di testo» non è modellata separatamente: basta scegliere colori di B scuri e testo B chiaro.
+- A fine animazione la deformazione torna a 0 (displaceFinale): il filtro agisce su tutta la zona, testo compreso, e il testo finale deve essere leggibile e pulito. Con displaceFinale > 0 il bordo organico e il testo restano deformati (come nella v1.0.0).
 
 ## 14. Implementazione Remotion
-[MotionSpecComposition.tsx](../runtimes/remotion/MotionSpecComposition.tsx), composizioni `organic-expanding-mask-reveal`, `organic-expanding-mask-reveal--bordo-molto-frastagliato`, `organic-expanding-mask-reveal--lento-morbido`.
+[MotionSpecComposition.tsx](../runtimes/remotion/MotionSpecComposition.tsx), composizioni `organic-expanding-mask-reveal`, `organic-expanding-mask-reveal--bordo-molto-frastagliato`, `organic-expanding-mask-reveal--deformato-finale`, `organic-expanding-mask-reveal--lento-morbido`.
 
 ## 15. Implementazione HyperFrames
 [gsap-adapter.mjs](../runtimes/hyperframes/gsap-adapter.mjs), progetto in `library/techniques/organic-expanding-mask-reveal/hyperframes/`. Specifica: [motion-spec.json](../library/techniques/organic-expanding-mask-reveal/motion-spec.json).
@@ -136,6 +138,7 @@ Runtime della libreria.
 - [libreria.test.mjs](../tests/libreria.test.mjs)
 - [confronto bordo-molto-frastagliato](../library/techniques/organic-expanding-mask-reveal/previews/bordo-molto-frastagliato/confronto.json)
 - [confronto default](../library/techniques/organic-expanding-mask-reveal/previews/default/confronto.json)
+- [confronto deformato-finale](../library/techniques/organic-expanding-mask-reveal/previews/deformato-finale/confronto.json)
 - [confronto lento-morbido](../library/techniques/organic-expanding-mask-reveal/previews/lento-morbido/confronto.json)
 
 ## 17. Esempi di composizione
@@ -144,17 +147,17 @@ Nessuna ricetta ancora.
 ## 18. Test e validazione
 | Livello | Controllo | Esito |
 |---|---|---|
-| Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9930 |
-| Estetica | fogli guardati | sì (Foglio guardato (22/11): motori coerenti, ma il bordo organico resta a fine animazione) |
+| Specifica | schema, semantica, checks dichiarati, 3 casi di prova | vedi `aggiorna.mjs` |
+| Fotogrammi | 4 casi × 5 fotogrammi per motore | SSIM minimo 0.9929 |
+| Estetica | fogli guardati | sì (Fogli guardati dopo la correzione v1.0.1 (23/11): i due motori coincidono anche sul fotogramma del taglio / testo finale pulito) |
 | Video | render | non eseguito (serve approvazione) |
 
-Anteprime: [bordo-molto-frastagliato](../library/techniques/organic-expanding-mask-reveal/previews/bordo-molto-frastagliato/foglio.jpg) · [default](../library/techniques/organic-expanding-mask-reveal/previews/default/foglio.jpg) · [lento-morbido](../library/techniques/organic-expanding-mask-reveal/previews/lento-morbido/foglio.jpg)
+Anteprime: [bordo-molto-frastagliato](../library/techniques/organic-expanding-mask-reveal/previews/bordo-molto-frastagliato/foglio.jpg) · [default](../library/techniques/organic-expanding-mask-reveal/previews/default/foglio.jpg) · [deformato-finale](../library/techniques/organic-expanding-mask-reveal/previews/deformato-finale/foglio.jpg) · [lento-morbido](../library/techniques/organic-expanding-mask-reveal/previews/lento-morbido/foglio.jpg)
 
 ## 19. Problemi noti
-- Al fotogramma finale il testo resta con i bordi deformati dal filtro (leggibile ma non pulito): la deformazione dovrebbe sparire a rivelazione finita. Da correggere (ampiezza del displacement a 0 in uscita).
+- Nessuno rilevato.
 
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.1 | 2026-11-23 | 1.0.1: la deformazione torna a 0 a fine animazione (displaceFinale); prima il testo restava con i bordi deformati |

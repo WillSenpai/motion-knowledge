@@ -5,7 +5,7 @@
  "slug": "match-cut-text-swap",
  "name": "Match cut e cambio testo nascosto dal movimento",
  "category": "transizione",
- "version": "1.0.0",
+ "version": "1.0.1",
  "description": "Due parole sono allineate nella stessa posizione e si muovono nella stessa direzione: il taglio avviene a circa 23 fotogrammi, sul picco del movimento, così il cambio sembra un unico gesto. La parola uscente viene spostata lateralmente come ponte.",
  "parameters": {
   "testoA": {
@@ -230,11 +230,11 @@
      "value": 1
     },
     {
-     "t": 0.5,
+     "t": 0.488889,
      "value": 1
     },
     {
-     "t": 0.52,
+     "t": 0.511111,
      "value": 0,
      "easing": "linear"
     },
@@ -253,11 +253,11 @@
      "value": 0
     },
     {
-     "t": 0.5,
+     "t": 0.488889,
      "value": 0
     },
     {
-     "t": 0.52,
+     "t": 0.511111,
      "value": 1,
      "easing": "linear"
     },
@@ -275,7 +275,8 @@
  "constraints": [
   "Valore dichiarato: taglio a circa 23 fotogrammi (t=0,5 su 46 fotogrammi = fotogramma 23). Il taglio è fisso a metà durata.",
   "Il match su un oggetto reale (numero della maglia, scala e rotazione Z in 3D) non è modellato: qui è un movimento 2D condiviso dalle due parole.",
-  "Distanza e easing stimati; Graph Editor «curva a sinistra» ≈ expo.out."
+  "Distanza e easing stimati; Graph Editor «curva a sinistra» ≈ expo.out.",
+  "Il taglio dura un fotogramma: i keyframe sono sui fotogrammi 22 e 23 (a 46 fotogrammi). Con due keyframe sullo stesso fotogramma (0,5 e 0,52 arrotondati a 23) Remotion e HyperFrames mostravano valori diversi sul fotogramma del taglio (SSIM 0,95). Con durate diverse da 46 il taglio si sposta in proporzione."
  ],
  "requires": [
   "easing-curves"

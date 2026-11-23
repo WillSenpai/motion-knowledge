@@ -19,6 +19,7 @@ const iF = process.argv.indexOf('--frames');
 
 const {specs, ricette} = caricaTutto();
 let fps, durata, dirHf, dirOut;
+let R = null; // spec risolta (nulla per le ricette: i fotogrammi restano quelli a frazioni fisse)
 if (id.startsWith('recipe--')) {
   const r = [...ricette.values()].find((x) => x.ricetta.slug === id.slice(8))?.ricetta;
   if (!r) throw new Error(`ricetta ${id} inesistente`);
@@ -30,13 +31,22 @@ if (id.startsWith('recipe--')) {
   const {spec, file} = specs.get(slug) || {};
   if (!spec) throw new Error(`tecnica ${slug} inesistente`);
   const params = variante ? JSON.parse(fs.readFileSync(path.join(path.dirname(file), 'tests', `${variante}.params.json`), 'utf8')) : {};
-  const R = risolviSpec(spec, params);
+  R = risolviSpec(spec, params);
   fps = R.fps; durata = R.durata - 1; // indice dell'ultimo fotogramma
   dirHf = variante ? path.join(VAULT, 'build/hyperframes', id) : path.join(path.dirname(file), 'hyperframes');
   dirOut = path.join(path.dirname(file), 'previews', variante || 'default');
 }
-const frames = iF > 0 ? process.argv[iF + 1].split(',').map(Number)
-  : [...new Set([0, Math.round(durata * 0.15), Math.round(durata * 0.3), Math.round(durata * 0.5), durata])];
+const frames = iF > 0 ? process.argv[iF + 1].split(',').map(Number) : fotogrammiDefault();
+// Cinque fotogrammi a frazioni fisse, più (fino a 3) i fotogrammi interni dei keyframe delle tracce: un effetto di un solo
+// fotogramma (flash, taglio) cade sul keyframe e altrimenti non comparirebbe in nessuna anteprima (flash-invert-colori).
+function fotogrammiDefault() {
+  const base = [0, Math.round(durata * 0.15), Math.round(durata * 0.3), Math.round(durata * 0.5), durata];
+  const interni = [...new Set((R?.tracce || []).flatMap((t) => t.keyframes.map((k) => k.frame)))].filter((x) => x > 0 && x < durata).sort((a, b) => a - b);
+  const lontani = interni.filter((x) => !base.includes(x));
+  // i più lontani dai fotogrammi già scelti, mantenendo l'ordine temporale
+  const scelti = lontani.map((x) => ({x, d: Math.min(...base.map((b) => Math.abs(b - x)))})).sort((a, b) => b.d - a.d).slice(0, 3).map((o) => o.x);
+  return [...new Set([...base, ...scelti])].sort((a, b) => a - b);
+}
 fs.mkdirSync(dirOut, {recursive: true});
 const pad = (f) => String(f).padStart(3, '0');
 const sh = (cmd, args) => execFileSync(cmd, args, {cwd: WS, stdio: ['ignore', 'pipe', 'pipe'], shell: process.platform === 'win32', maxBuffer: 1 << 26}).toString();

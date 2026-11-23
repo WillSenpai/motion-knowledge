@@ -134,7 +134,7 @@ Nessuna ricetta ancora.
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
 | Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9935 |
-| Estetica | fogli guardati | no (solo controlli automatici) |
+| Estetica | fogli guardati | sì (Ritaglio a piena risoluzione guardato (23/11): righe visibili e identiche nei due motori; invisibili solo a scala ridotta) |
 | Video | render | non eseguito (serve approvazione) |
 
 Anteprime: [default](../library/techniques/linee-tv-scanline/previews/default/foglio.jpg) · [griglia-soft-light](../library/techniques/linee-tv-scanline/previews/griglia-soft-light/foglio.jpg) · [righe-fitte](../library/techniques/linee-tv-scanline/previews/righe-fitte/foglio.jpg)

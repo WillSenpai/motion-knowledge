@@ -167,7 +167,8 @@ export function campiona(traccia, f, i = 0) {
   const x = f - i * traccia.stagger;
   if (x <= k[0].frame) return k[0].valore;
   for (let j = 1; j < k.length; j++) {
-    if (x <= k[j].frame) {
+    // keyframe sullo stesso fotogramma (scatto): vince l'ultimo, come il tween di durata zero di GSAP in HyperFrames
+    if (x <= k[j].frame && !(x === k[j].frame && j + 1 < k.length && k[j + 1].frame === k[j].frame)) {
       const span = k[j].frame - k[j - 1].frame;
       const u = span <= 0 ? 1 : (x - k[j - 1].frame) / span;
       return lerp(k[j - 1].valore, k[j].valore, k[j].easing(u));
@@ -277,7 +278,7 @@ export function ombraInCss([x, y, r, a], colore = '#000000') {
  * Un altro elemento lo usa con style.filter = "url(#<id del filtro>)".
  */
 export function primitiveFiltro(tipo, v = {}) {
-  const sd = v.stdDeviation ?? [0, 0], bf = v.baseFrequency ?? 0.02, seme = Math.floor(v.seed ?? 1), sc = v.displaceScale ?? 0;
+  const sd = v.stdDeviation ?? [0, 0], bf = v.baseFrequency ?? 0.02, seme = Math.floor((v.seed ?? 1) + 1e-4), sc = v.displaceScale ?? 0;
   switch (tipo) {
     case 'directional-blur': return [['feGaussianBlur', {in: 'SourceGraphic', stdDeviation: `${sd[0]} ${sd[1]}`, edgeMode: 'none'}]];
     case 'displace': return [['feTurbulence', {type: 'fractalNoise', baseFrequency: bf, numOctaves: 2, seed: seme, result: 'rumore'}],
