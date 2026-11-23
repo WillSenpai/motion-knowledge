@@ -2,7 +2,7 @@
 // su una timeline in pausa (seek deterministico, come richiede HyperFrames).
 // Gli easing sono funzioni del motore condiviso: GSAP accetta `ease: (t) => ...`, quindi la curva è identica a Remotion.
 // Nei progetti generati questo file sta in lib/ accanto a motionspec.mjs ed easing.mjs (import riscritti dal builder).
-import {risolviSpec, stileBase, trimInCss, statoElemento, statoInCss, clipInCss, ombraInCss, maskInCss, primitiveFiltro, statoFiltro, testoCampionato} from '../shared/motionspec.mjs';
+import {risolviSpec, conPasso, stileBase, trimInCss, statoElemento, statoInCss, clipInCss, ombraInCss, maskInCss, primitiveFiltro, statoFiltro, testoCampionato} from '../shared/motionspec.mjs';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -39,7 +39,15 @@ export function costruisciDom(R, contenitore) {
         for (const [k, v] of Object.entries(e.attributi || {})) el.setAttribute(k === 'viewBox' ? k : kebab(k), String(v));
         if (e.type === 'path') el.setAttribute('pathLength', '1');
       }
-      if (e.type === 'text-split') {
+      if (e.type === 'repeater') {
+        nodi[e.id] = e.figli.map(() => {
+          const c = document.createElement('div');
+          applicaStile(c, {position: 'absolute', inset: 0, margin: 'auto', ...e.stileFiglio});
+          if (e.testo !== undefined) c.textContent = e.testo; // ogni copia può portare un testo (banner che si ripete)
+          el.appendChild(c);
+          return c;
+        });
+      } else if (e.type === 'text-split') {
         el.style.display = 'inline-flex';
         nodi[e.id] = e.figli.map((c) => {
           const s = document.createElement('span');
@@ -101,11 +109,11 @@ export function aggiungiTween(tl, R, nodi, inizio = 0, {statoInizialeA = inizio}
     bersagli.forEach((el, i) => {
       const k = tr.keyframes;
       const ritardo = i * tr.stagger;
-      tl.set(el, propsGsap(tr.proprieta, tr.unita, k[0].valore, tr), statoInizialeA);
+      tl.set(el, propsGsap(tr.proprieta, tr.unita, conPasso(k[0].valore, tr.passo, i), tr), statoInizialeA);
       for (let j = 1; j < k.length; j++) {
         const da = k[j - 1].frame + ritardo;
         const dur = (k[j].frame - k[j - 1].frame) / fps;
-        tl.to(el, {...propsGsap(tr.proprieta, tr.unita, k[j].valore, tr), duration: dur, ease: k[j].easing, immediateRender: false}, inizio + da / fps);
+        tl.to(el, {...propsGsap(tr.proprieta, tr.unita, conPasso(k[j].valore, tr.passo, i), tr), duration: dur, ease: k[j].easing, immediateRender: false}, inizio + da / fps);
       }
     });
   }

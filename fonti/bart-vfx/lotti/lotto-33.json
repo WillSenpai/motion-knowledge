@@ -1,0 +1,427 @@
+[
+ {
+  "id": "motion-204",
+  "slug": "tunnel-3d",
+  "nome": "Tunnel 3D di pannelli",
+  "categoria": "3d",
+  "frequenza": 4,
+  "sintesi": "Copie di strisce, banner, polaroid o griglia sono disposte a distanze uguali su Z, con rotazione ±90° sui lati a formare le pareti; la camera (80-135 mm) le attraversa e una rotazione del null da zero accentua il tunnel, con keyframe estremi se serve.",
+  "capacita": [
+   "3d",
+   "camera",
+   "null-parent",
+   "translate",
+   "rotate",
+   "repeater"
+  ],
+  "passi_ae": [
+   "Nuova camera con preset 35 mm",
+   "Null object parentato alla camera, colore ciano",
+   "Attivare 3D su tutti i layer",
+   "Rotazione X a -90",
+   "Posizione Z per allineare la striscia con la linea inferiore, poi con la superiore",
+   "Ctrl+D e rotazione Y a 90 per i lati",
+   "Precomp «timelines» con Continuously Rasterize",
+   "Shift+clic su R e keyframe della rotazione a zero",
+   "Primo valore del keyframe portato a 1 per ottenere 360 gradi",
+   "F9, poi Graph Editor con picco al centro",
+   "Keyframe assistant, Time-Reverse Keyframes per andare dal fronte al retro",
+   "Allungare i keyframe per rallentare il movimento",
+   "Effetto Generate > Grid con bordo a 1; pre-comporre come grid",
+   "Ruotare di 90 gradi e scalare per riempire il frame; keyframe di posizione per dare l'effetto di avanzamento",
+   "Pre-comporre di nuovo; strumento ellisse per la maschera, feather aumentata, espansione con keyframe",
+   "Opacita ridotta con T; CC Light Sweep con direzione -90 gradi, width aumentata, intensita aumentata, keyframe di center",
+   "Comp 1920x1080; New > Camera 35mm; null 'Cam Control 1' parentato alla camera",
+   "Attivare il 3D su tutti i layer, aprire la seconda vista",
+   "Spostare il logo su Z, poi duplicare le polaroid e cambiarne l'orientamento per il tunnel",
+   "Ridurre la distanza tra le polaroid lungo Z, senza cambiare la scala",
+   "Camera con preset 80mm, poi zoom 135mm",
+   "Null cam control parentato alla camera, 3D attivo",
+   "Duplica il banner, distribuisci le copie uniformemente lungo Z",
+   "Pre-componi e rasterizza il gruppo di banner",
+   "Attiva il 3D, rotazione 90 gradi su un duplicato, rotazione -90 sull'altro"
+  ],
+  "valori": {
+   "camera_mm": 35,
+   "rotazione_x": -90,
+   "rotazione_y": 90,
+   "rotazione_primo_valore": 1,
+   "rotazione_valore_finale_gradi": 120,
+   "rotazione_gradi": 90,
+   "direzione_sweep_gradi": -90,
+   "bordo_griglia": 1,
+   "lunghezza_focale_mm": 35,
+   "preset_camera_mm": 80,
+   "zoom_camera_mm": 135,
+   "rotazione_1": 90,
+   "rotazione_2": -90
+  },
+  "fonti": [
+   {
+    "id": "T0183",
+    "video": "7AlUAz5cuBE",
+    "titolo": "How to create 3D Timeline Effect",
+    "minuti": [
+     "0:21",
+     "2:10"
+    ],
+    "url": "https://www.youtube.com/watch?v=7AlUAz5cuBE&t=21s",
+    "verifica": true
+   },
+   {
+    "id": "T0184",
+    "video": "7AlUAz5cuBE",
+    "titolo": "How to create 3D Timeline Effect",
+    "minuti": [
+     "2:55",
+     "4:22"
+    ],
+    "url": "https://www.youtube.com/watch?v=7AlUAz5cuBE&t=175s",
+    "verifica": true
+   },
+   {
+    "id": "T0828",
+    "video": "YXOSnWXWo_I",
+    "titolo": "How to actually make Trending UI Animations in After Effects!",
+    "minuti": [
+     "31:44",
+     "34:52"
+    ],
+    "url": "https://www.youtube.com/watch?v=YXOSnWXWo_I&t=1904s",
+    "verifica": true
+   },
+   {
+    "id": "T1290",
+    "video": "o99OBn458K0",
+    "titolo": "BartVFX creates 3D Animation",
+    "minuti": [
+     "1:00",
+     "1:46"
+    ],
+    "url": "https://www.youtube.com/watch?v=o99OBn458K0&t=60s",
+    "verifica": true
+   },
+   {
+    "id": "T1442",
+    "video": "tT2KzNIVyhk",
+    "titolo": "I Accidentally Created a SICK 3D Edit",
+    "minuti": [
+     "1:49",
+     "2:34"
+    ],
+    "url": "https://www.youtube.com/watch?v=tT2KzNIVyhk&t=109s",
+    "verifica": true
+   },
+   {
+    "id": "T1443",
+    "video": "tT2KzNIVyhk",
+    "titolo": "I Accidentally Created a SICK 3D Edit",
+    "minuti": [
+     "2:34",
+     "2:56"
+    ],
+    "url": "https://www.youtube.com/watch?v=tT2KzNIVyhk&t=154s",
+    "verifica": true
+   },
+   {
+    "id": "T1445",
+    "video": "tT2KzNIVyhk",
+    "titolo": "I Accidentally Created a SICK 3D Edit",
+    "minuti": [
+     "3:38",
+     "4:04"
+    ],
+    "url": "https://www.youtube.com/watch?v=tT2KzNIVyhk&t=218s",
+    "verifica": true
+   },
+   {
+    "id": "T1446",
+    "video": "tT2KzNIVyhk",
+    "titolo": "I Accidentally Created a SICK 3D Edit",
+    "minuti": [
+     "5:30",
+     "5:51"
+    ],
+    "url": "https://www.youtube.com/watch?v=tT2KzNIVyhk&t=330s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-205",
+  "slug": "echo-scia-copie",
+  "nome": "Echo: scia di copie",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "L'effetto Echo ripete copie sfasate nel tempo (ritardo negativo, 1-10 copie, operatore massimo) dietro linee o testo che si muove: scia che si attenua e sostituisce il motion blur.",
+  "capacita": [
+   "repeater",
+   "opacity",
+   "translate"
+  ],
+  "passi_ae": [
+   "Selezionare le forme, colore impostato dalla palette",
+   "Applicare Echo, numero di echi a 1 come base e poi a 10",
+   "Echo operator su Maximum",
+   "Intensità iniziale abbassata per un effetto più sottile",
+   "Deep Glow come ultimo passaggio, con i keyframe di timing allungati per avere più tempo di visualizzazione",
+   "Applica l'effetto Echo al testo",
+   "Echo Time su valore negativo, così le copie sono ritardate",
+   "Numero di echi: 15, poi 17",
+   "Opzionale: keyframe di opacità per una dissolvenza in entrata",
+   "Type tool, testo master, ricentrato",
+   "P e keyframe di posizione intorno a 1 secondo, poi testo trascinato in basso",
+   "F9, Graph Editor con picco a sinistra e secondo punto spostato a sinistra",
+   "Shift+clic su T e keyframe di opacità, poi 0% all'inizio",
+   "Motion blur attivato",
+   "Effetto Echo: echo time -0.00633, numero di echo a 10"
+  ],
+  "valori": {
+   "numero_echi": 17,
+   "operatore_echo": "maximum",
+   "echo_time": -0.00633,
+   "echo_numero": 10
+  },
+  "fonti": [
+   {
+    "id": "T0035",
+    "video": "201iywIy74c",
+    "titolo": "5 Editing Ideas You Should Try | After Effects",
+    "minuti": [
+     "9:44",
+     "10:24"
+    ],
+    "url": "https://www.youtube.com/watch?v=201iywIy74c&t=584s",
+    "verifica": true
+   },
+   {
+    "id": "T0811",
+    "video": "WsZ2mgLG1t8",
+    "titolo": "Use This Animation to Gain Attention on Instagram in 2025",
+    "minuti": [
+     "0:45",
+     "1:29"
+    ],
+    "url": "https://www.youtube.com/watch?v=WsZ2mgLG1t8&t=45s",
+    "verifica": true
+   },
+   {
+    "id": "T1435",
+    "video": "tHhk8QhImQA",
+    "titolo": "3 Editing Tricks to Hook Viewers",
+    "minuti": [
+     "0:20",
+     "1:33"
+    ],
+    "url": "https://www.youtube.com/watch?v=tHhk8QhImQA&t=20s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-206",
+  "slug": "bar-chart-repeater",
+  "nome": "Grafico a barre",
+  "categoria": "grafico",
+  "frequenza": 2,
+  "sintesi": "Una barra si duplica con Repeater (35 copie) o per copia di rettangoli arrotondati a distanza uniforme, poi ogni barra cresce una alla volta con altezza diversa.",
+  "capacita": [
+   "chart",
+   "repeater",
+   "rounded-rect",
+   "scale"
+  ],
+  "passi_ae": [
+   "Pen tool con fill disattivato e stroke attivo, poi stroke width 7",
+   "Aggiungere un Repeater e impostare le copie a 35",
+   "Transform repeater 1: position X a circa 15, per stringere le copie",
+   "Spostare la sorgente in basso",
+   "Rounded rectangle blu, nessuno stroke; prima barra a X 470, poi duplicare e spostare di +30 con P",
+   "Selezionare tutte le barre e incollare con Ctrl+V per raddoppiare; allineare con i tasti freccia",
+   "Keyframe di posizione per tutte le barre, sposta verso l'alto a tratti; centrare con il proporzionale",
+   "F9 e Graph Editor con curva a picco a sinistra; comprimere i keyframe per un movimento piu veloce"
+  ],
+  "valori": {
+   "copie_repeater": 35,
+   "position_x_repeater": 15,
+   "stroke_width": 7,
+   "x_prima_barra": 470,
+   "passo_x": 30
+  },
+  "fonti": [
+   {
+    "id": "T0017",
+    "video": "-vOouetMTno",
+    "titolo": "How to make Viral SAAS Editing Style",
+    "minuti": [
+     "6:03",
+     "6:47"
+    ],
+    "url": "https://www.youtube.com/watch?v=-vOouetMTno&t=363s",
+    "verifica": true
+   },
+   {
+    "id": "T0919",
+    "video": "_x-8yElZwkY",
+    "titolo": "Watch Me Edit with New After Effects BETA (much faster)",
+    "minuti": [
+     "3:54",
+     "7:23"
+    ],
+    "url": "https://www.youtube.com/watch?v=_x-8yElZwkY&t=234s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-207",
+  "slug": "linee-sfondo-repeater",
+  "nome": "Linee di sfondo con Repeater",
+  "categoria": "grafico",
+  "frequenza": 1,
+  "sintesi": "Linee ripetute con Repeater (circa 17 copie, spostate in X, opacità da zero) riempiono lo sfondo gradualmente con ritmo di striature.",
+  "capacita": [
+   "repeater",
+   "opacity",
+   "trim-path"
+  ],
+  "passi_ae": [
+   "Penna per due punti tenendo Shift, stroke attivo e fill spento, spessore 3 o 4",
+   "Add Repeater con 17 copie circa, Transform Repeater con posizione X regolata, opacità iniziale a 0",
+   "Portare l'opacità del livello a 50% e cambiare colore"
+  ],
+  "valori": {
+   "repeater_copie": 17,
+   "opacita_iniziale_percent": 0
+  },
+  "fonti": [
+   {
+    "id": "T1272",
+    "video": "mMkDoQKY8VE",
+    "titolo": "How to Edit that Cinematic Chart  | After Effects Tutorial",
+    "minuti": [
+     "5:13",
+     "6:02"
+    ],
+    "url": "https://www.youtube.com/watch?v=mMkDoQKY8VE&t=313s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-208",
+  "slug": "repeater-road-lines",
+  "nome": "Linee strada con Repeater",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "Le linee orizzontali della strada si replicano con Repeater e scorrono, con opacità da 0%, dando l'idea di guida.",
+  "capacita": [
+   "repeater",
+   "translate",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Pen tool con stroke attivo per la strada verticale, track matte su car BG, spessore 40-45",
+   "Linee orizzontali con pen tool che vanno oltre il rettangolo",
+   "Repeater con copie a 12, position X a 0, position Y aumentata per distanziare le linee",
+   "Keyframe di position all'inizio e alla fine, per il movimento della strada",
+   "Alt+Shift+T per i keyframe di opacità, poi valore 0% all'inizio",
+   "Al termine (circa 9:42), le strade scompaiono con keyframe di opacità invertiti nel tempo (Time Reverse Keyframes)"
+  ],
+  "valori": {
+   "copie_repeater": 12,
+   "position_x_repeater": 0,
+   "spessore_strada": "40-45",
+   "opacita_iniziale": 0
+  },
+  "fonti": [
+   {
+    "id": "T0051",
+    "video": "2uqByzETpYU",
+    "titolo": "I Edited 3D GPS Map and showed you how | After Effects Tutorial",
+    "minuti": [
+     "2:19",
+     "4:49"
+    ],
+    "url": "https://www.youtube.com/watch?v=2uqByzETpYU&t=139s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-209",
+  "slug": "tape-strip-motion-tile",
+  "nome": "Nastro adesivo con Motion Tile",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "Una linea bianca con estremità tonde, ripetuta con Motion Tile in una comp lunga e stretta (10000x150), diventa un nastro adesivo.",
+  "capacita": [
+   "repeater",
+   "clip"
+  ],
+  "passi_ae": [
+   "Pen tool: linea bianca corta, Stroke, Line Cap Round",
+   "Nuova comp 10000x150, pre-comp 'tape'",
+   "Ctrl+K sulla comp per ridurre la larghezza",
+   "Motion Tile sul layer: Output Width aumentato per riempire la pre-comp",
+   "Duplicare e sfalsare la linea",
+   "Testo 'shift' ridotto e colorato, pre-comp 'text' con Ctrl+K e Motion Tile",
+   "Extract con white point abbassato per eliminare il bianco"
+  ],
+  "valori": {
+   "larghezza_comp_px": 10000,
+   "altezza_comp_px": 150
+  },
+  "fonti": [
+   {
+    "id": "T1490",
+    "video": "wPUDhGWc8-w",
+    "titolo": "Full 3D Viral Editing by BartVFX",
+    "minuti": [
+     "0:30",
+     "2:34"
+    ],
+    "url": "https://www.youtube.com/watch?v=wPUDhGWc8-w&t=30s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-210",
+  "slug": "scrolling-text-banner",
+  "nome": "Banner di testo scorrevole",
+  "categoria": "ui",
+  "frequenza": 1,
+  "sintesi": "Il testo ripetuto con Motion Tile scorre in orizzontale dentro un rettangolo con fill al 10%.",
+  "capacita": [
+   "repeater",
+   "translate",
+   "rounded-rect"
+  ],
+  "passi_ae": [
+   "Rettangolo con stroke solid bianco e fill attivo; ridurre lo spessore dello stroke",
+   "Fill del rettangolo a 10% di opacita",
+   "Testo Montserrat in nero con caps attivi; pre-comporre come text",
+   "Ctrl+K sulla comp del testo per ridurre larghezza e altezza",
+   "Effetto Motion Tile sul layer, aumentare Output Width",
+   "Keyframe di posizione: partenza a sinistra, poi spostamento verso destra per un movimento sottile"
+  ],
+  "valori": {
+   "opacita_riempimento": 10,
+   "opacita_riempimento_shape2": 100
+  },
+  "fonti": [
+   {
+    "id": "T1529",
+    "video": "yh-qxpzAE7s",
+    "titolo": "Steal my Viral 3D Editing Tricks",
+    "minuti": [
+     "0:57",
+     "2:11"
+    ],
+    "url": "https://www.youtube.com/watch?v=yh-qxpzAE7s&t=57s",
+    "verifica": true
+   }
+  ]
+ }
+]

@@ -72,6 +72,11 @@ export function risolviSpec(spec, override = {}) {
     const figli = e.type === 'text-split' ? (risolviValore(e.split, P) === 'words' ? testo.match(/\S+\s*/g) || [] : [...testo]) : null;
     // attributi SVG (d, viewBox, stroke, strokeWidth, fill, strokeLinecap…): valori o riferimenti a parametri
     const attributi = Object.fromEntries(Object.entries(e.attrs || {}).map(([k, v]) => [k, risolviValore(v, P)]));
+    if (e.type === 'repeater') {
+      // ripetitore: N copie di un riquadro; `style` descrive la copia (non il contenitore), le tracce agiscono su ogni copia
+      const n = Math.max(1, Math.round(Number(risolviValore(e.count ?? 1, P))));
+      return {...e, stile: {}, stileFiglio: stile, testo, figli: Array(n).fill(''), attributi, ordine: i};
+    }
     return {...e, stile, testo, figli, attributi, ordine: i};
   });
 
@@ -106,6 +111,7 @@ export function risolviSpec(spec, override = {}) {
     }
     const keyframes = kf.map((k, i) => ({frame: Math.round(k.t * (durataFiglio - 1)), valore: k.valore, easing: fn[i], nomeEasing: k.nomeEasing}));
     tracce.push({elemento: tr.element, proprieta: tr.property, unita: tr.unit || '', stagger, figli: n, keyframes, seme: tr.seed ?? 1, formato: {decimals: tr.decimals, prefix: tr.prefix, suffix: tr.suffix}, coloreOmbra: tr.shadowColor ? risolviValore(tr.shadowColor, P) : null,
+      passo: tr.step !== undefined ? risolviValore(tr.step, P) : null, // incremento per copia (ripetitore): valore_i = valore + passo × i
       // maskPath: sfumatura (px), inversione e spazio delle coordinate del tracciato (default: tutta la composizione)
       maskOpts: tr.property === 'maskPath' ? {feather: Number(risolviValore(tr.maskFeather ?? 0, P)) || 0, invert: !!risolviValore(tr.maskInvert ?? false, P), viewBox: tr.maskViewBox || [spec.canvas.width, spec.canvas.height]} : null});
   }
@@ -161,8 +167,16 @@ export function richiedeCampionatore(spec, posterize = spec.posterizeFps ? 1 : 0
   return Object.values(perEl).some((n) => n > 1);
 }
 
-/** Valore di una traccia al fotogramma `f` (per il figlio `i` se la traccia ha stagger). */
-export function campiona(traccia, f, i = 0) {
+/** Aggiunge `passo × i` al valore (numero o vettore); colori e stringhe restano invariati. Con i = 0 il valore non cambia. */
+export function conPasso(v, passo, i) {
+  if (passo === null || passo === undefined || !i) return v;
+  if (Array.isArray(v)) return v.map((x, j) => (typeof x === 'number' ? x + (Array.isArray(passo) ? passo[j] ?? 0 : passo) * i : x));
+  return typeof v === 'number' && typeof passo === 'number' ? v + passo * i : v;
+}
+
+/** Valore di una traccia al fotogramma `f` (per il figlio `i` se la traccia ha stagger o passo). */
+export const campiona = (traccia, f, i = 0) => conPasso(campionaBase(traccia, f, i), traccia.passo, i);
+function campionaBase(traccia, f, i = 0) {
   const k = traccia.keyframes;
   const x = f - i * traccia.stagger;
   if (x <= k[0].frame) return k[0].valore;
@@ -319,6 +333,7 @@ export function stileBase(el) {
     text: {display: 'inline-block', whiteSpace: 'pre', lineHeight: 1.1},
     'text-split': {display: 'inline-block', whiteSpace: 'pre', lineHeight: 1.1},
     shape: {display: 'block', flexShrink: 0},
+    repeater: {position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', transformStyle: 'preserve-3d'},
     // gruppo = Null di After Effects: contenitore a tutto quadro, i figli ereditano trasformazioni e prospettiva 3D
     group: {position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', transformStyle: 'preserve-3d'},
     grain: {position: 'absolute', inset: 0, pointerEvents: 'none'},

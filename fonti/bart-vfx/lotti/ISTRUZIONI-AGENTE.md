@@ -37,3 +37,9 @@ Dopo aver scritto: `node motion-knowledge/scripts/valida.mjs` e `node --test mot
 ## Esito
 Scrivi `motion-knowledge/fonti/bart-vfx/lotti/esito-lotto-NN.json`: `[{"slug", "esito": "scritta"|"non-esprimibile", "motivo", "casi": [...], "stime": [...]}]`.
 Rispondi con UNA riga: «lotto NN: N scritte, M non esprimibili».
+
+## Ripetitore (Repeater / Motion Tile), 23/11
+- Elemento `{"type": "repeater", "count": {"param": "copie"}, "style": {...}, "text": ...}`: crea N copie; `style` descrive la **copia** (larghezza, altezza, colore, raggio, bordo), non il contenitore; ogni copia è centrata (inset 0, margin auto) e le tracce agiscono su tutte. L'ultima copia sta sopra. Un repeater non può avere elementi figli; `text` opzionale = testo di ogni copia.
+- Traccia con `"step": numero|vettore|{param}`: la copia i riceve `valore + step × i` (es. posizione `[0, 0]` con step `[40, 0]` = copie a passo 40 px; scala, rotazione, opacità, altezza). Con `stagger` ogni copia parte con un ritardo. Esempio completo: `hypnotic-repeater-ellipses`.
+- `checks` con `"child": 0` o `"child": "last"` controllano la prima e l'ultima copia.
+- Motion Tile = repeater con copie adiacenti (passo = larghezza della copia) che scorrono con una traccia `translate` su `unit: px`. Un'animazione che scorre all'infinito: usa un tratto di durata fissa e dichiara il limite.

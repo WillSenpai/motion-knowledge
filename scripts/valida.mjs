@@ -60,6 +60,10 @@ export function validaSpec(spec, {slugNoti = null} = {}) {
   const ids = new Set(spec.elements.map((e) => e.id));
   if (ids.size !== spec.elements.length) err.push('elements: id duplicati');
   for (const e of spec.elements) if (e.parent && !ids.has(e.parent)) err.push(`elemento ${e.id}: parent "${e.parent}" inesistente`);
+  for (const e of spec.elements) if (e.type === 'repeater') {
+    if (e.count === undefined) err.push(`repeater ${e.id}: manca count`);
+    if (spec.elements.some((x) => x.parent === e.id)) err.push(`repeater ${e.id}: non può avere elementi figli (la copia è descritta da style)`);
+  }
   for (const e of spec.elements) if (e.type === 'filter' && !['directional-blur', 'displace', 'grain', 'chromatic'].includes(e.attrs?.tipo)) err.push(`filtro ${e.id}: attrs.tipo deve essere directional-blur, displace, grain o chromatic`);
   for (const [i, tr] of spec.tracks.entries()) {
     if (!ids.has(tr.element)) err.push(`tracks[${i}]: elemento "${tr.element}" inesistente`);
@@ -76,6 +80,7 @@ export function validaSpec(spec, {slugNoti = null} = {}) {
       if (vals.some((v) => typeof v !== 'string' || !/^\s*[Mm]/.test(v))) err.push(`tracks[${i}]: maskPath vuole tracciati SVG (stringhe che iniziano con M)`);
       else { const forma = (v) => v.replace(/-?\d*\.?\d+(?:e-?\d+)?/gi, '#').replace(/\s+/g, ''); if (new Set(vals.map(forma)).size > 1) err.push(`tracks[${i}]: i tracciati di maskPath devono avere la stessa struttura per interpolare`); }
     }
+    if (tr.step !== undefined && !['repeater', 'text-split'].includes(tipoEl)) err.push(`tracks[${i}]: step si applica solo a un repeater o a un text-split`);
     if (tr.property === 'wiggle') for (const k of tr.keyframes) if (Array.isArray(k.value) && ![3, 4].includes(k.value.length)) err.push(`tracks[${i}]: wiggle vuole [ampX px, ampY px, Hz] o [ampX, ampY, Hz, rotazione °]`);
     if (tr.property === 'shadow' && !tr.shadowColor) err.push(`tracks[${i}]: shadow richiede shadowColor`);
     if (tipoEl === 'path' && !['trim', 'opacity', 'd'].includes(tr.property)) err.push(`tracks[${i}]: su un path sono ammessi solo trim e opacity (sposta il movimento sull'elemento svg)`);

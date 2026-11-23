@@ -1,0 +1,28 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: voce di catalogo «hypnotic-repeater-ellipses» (1 video); Repeater con 10 copie",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale del video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "hypnotic-repeater-ellipses",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "principio": "Il Repeater replica una forma in N copie; ogni copia riceve la trasformazione (scala, rotazione, opacità) incrementata di un passo. Animare la prima copia fa muovere tutte con uno sfasamento fisso, a spirale.",
+ "keywords": [
+  "repeater",
+  "ripetitore",
+  "ellissi",
+  "cerchi concentrici",
+  "spirale",
+  "ipnotico",
+  "copie",
+  "anelli"
+ ],
+ "related": [
+  "freeform-mask-reveal"
+ ],
+ "difficolta": "intermediate",
+ "guardato": "Fogli dei tre casi guardati (23/11): spirale di anelli identica nei due motori (SSIM ≥ 0,9995)"
+}

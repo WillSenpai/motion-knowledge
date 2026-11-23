@@ -1,0 +1,274 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-203",
+ "slug": "hypnotic-repeater-ellipses",
+ "name": "Ellissi concentriche ipnotiche (Repeater)",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Un'ellisse è replicata con il Repeater di After Effects in N copie concentriche: ogni copia ha scala, rotazione e opacità incrementate di un passo rispetto alla precedente. La scala si apre e la rotazione scorre con curve lente, così gli anelli si dispongono a spirale. Ora esprimibile con l'elemento `repeater` (count) e le tracce con `step`.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "copie": {
+   "type": "integer",
+   "default": 10,
+   "label": "Numero di copie (Repeater Copies)",
+   "min": 1,
+   "max": 60
+  },
+  "passoScala": {
+   "type": "number",
+   "default": 0.09,
+   "label": "Incremento di scala per copia",
+   "min": 0,
+   "max": 0.5,
+   "step": 0.01
+  },
+  "passoRotazione": {
+   "type": "number",
+   "default": 12,
+   "label": "Incremento di rotazione per copia (gradi)",
+   "min": -90,
+   "max": 90,
+   "step": 1,
+   "unit": "deg"
+  },
+  "rotazioneTotale": {
+   "type": "number",
+   "default": 120,
+   "label": "Rotazione della prima copia a fine animazione (gradi)",
+   "min": -720,
+   "max": 720,
+   "step": 5,
+   "unit": "deg"
+  },
+  "passoOpacita": {
+   "type": "number",
+   "default": -0.07,
+   "label": "Incremento di opacità per copia",
+   "min": -0.3,
+   "max": 0.3,
+   "step": 0.01
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 720,
+   "label": "Larghezza dell'ellisse (px)",
+   "min": 50,
+   "max": 1600,
+   "step": 10,
+   "unit": "px"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 420,
+   "label": "Altezza dell'ellisse (px)",
+   "min": 50,
+   "max": 1600,
+   "step": 10,
+   "unit": "px"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 6,
+   "label": "Spessore del contorno (px)",
+   "min": 1,
+   "max": 40,
+   "step": 1,
+   "unit": "px"
+  },
+  "coloreAnello": {
+   "type": "color",
+   "default": "#ffb86b",
+   "label": "Colore degli anelli"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing (curve lente)",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "expo.out",
+    "sine.inOut"
+   ]
+  },
+  "background": {
+   "type": "color",
+   "default": "#0d0b1a",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "anelli",
+   "type": "repeater",
+   "parent": "frame",
+   "count": {
+    "param": "copie"
+   },
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": "50%",
+    "borderStyle": "solid",
+    "borderWidth": {
+     "param": "spessore",
+     "unit": "px"
+    },
+    "borderColor": {
+     "param": "coloreAnello"
+    },
+    "boxSizing": "border-box"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "anelli",
+   "property": "scale",
+   "step": {
+    "param": "passoScala"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.1
+    },
+    {
+     "t": 1,
+     "value": 0.35,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "anelli",
+   "property": "rotate",
+   "step": {
+    "param": "passoRotazione"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneTotale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "anelli",
+   "property": "opacity",
+   "step": {
+    "param": "passoOpacita"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.3,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Le copie sono tutte invisibili (opacità 0 della prima, scale 0,1).",
+  "final": "Anelli concentrici a spirale: la copia i ha scala 0,35 + 0,09 i, rotazione 120° + 12° i, opacità 1 − 0,07 i."
+ },
+ "constraints": [
+  "Repeater: le copie condividono lo stesso stile; scala, rotazione e opacità della copia i sono quelli della traccia più `step × i` (il Repeater di After Effects applica la trasformazione in modo cumulativo: qui è lineare, equivalente per scala e rotazione piccole).",
+  "Il contorno ha un colore pieno: nel video è un gradiente lineare (stima, non modellato).",
+  "L'opacità minima non scende sotto 0 con molte copie e passo negativo: il browser la limita a 0 (copie finali invisibili).",
+  "Le copie stanno nell'ordine del documento: l'ultima copia sta sopra."
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "anelli",
+    "property": "scale",
+    "child": 0,
+    "equals": 0.1
+   },
+   {
+    "frame": "end",
+    "element": "anelli",
+    "property": "scale",
+    "child": 0,
+    "equals": 0.35,
+    "when": {
+     "passoScala": 0.09
+    }
+   },
+   {
+    "frame": "end",
+    "element": "anelli",
+    "property": "scale",
+    "child": "last",
+    "equals": 1.16,
+    "when": {
+     "copie": 10,
+     "passoScala": 0.09
+    }
+   },
+   {
+    "frame": "end",
+    "element": "anelli",
+    "property": "rotate",
+    "child": 0,
+    "equals": 120,
+    "when": {
+     "rotazioneTotale": 120
+    }
+   }
+  ]
+ }
+}

@@ -36,6 +36,16 @@ export const AlberoSpec: React.FC<{R: Risolta; f: number}> = ({R, f}) => {
       const stP = statoElemento(R, el.id, f) as Record<string, any>;
       return <path key={el.id} pathLength={1} {...el.attributi} {...(stP.d ? {d: stP.d.valore} : {})} style={{...stile, ...statoInCss(stP)} as React.CSSProperties} />;
     }
+    if (el.type === 'repeater') {
+      // N copie sovrapposte (ordine del documento: l'ultima copia sta sopra); ogni copia riceve lo stato della traccia con il suo indice
+      return (
+        <div key={el.id} style={stile}>
+          {el.figli.map((_: string, i: number) => (
+            <div key={i} style={{position: 'absolute', inset: 0, margin: 'auto', ...el.stileFiglio, ...statoInCss(statoElemento(R, el.id, f, i))} as React.CSSProperties}>{el.testo}</div>
+          ))}
+        </div>
+      );
+    }
     if (el.type === 'text-split') {
       return (
         <div key={el.id} style={{...stile, display: 'inline-flex'}}>
