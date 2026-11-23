@@ -1,0 +1,155 @@
+[
+ {
+  "slug": "apertura-cc-jaws",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "apertura-cc-jaws",
+    "ssimMinimo": 0.62,
+    "foglio": "library/techniques/apertura-cc-jaws/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "apertura-cc-jaws--lenta",
+    "ssimMinimo": 0.8674,
+    "foglio": "library/techniques/apertura-cc-jaws/previews/lenta/foglio.jpg"
+   },
+   {
+    "caso": "apertura-cc-jaws--verticale",
+    "ssimMinimo": 0.6222,
+    "foglio": "library/techniques/apertura-cc-jaws/previews/verticale/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "apertura-cc-jaws",
+   "apertura-cc-jaws--lenta",
+   "apertura-cc-jaws--verticale"
+  ]
+ },
+ {
+  "slug": "wave-warp-sfondo",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "wave-warp-sfondo",
+    "ssimMinimo": 0.9918,
+    "foglio": "library/techniques/wave-warp-sfondo/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "wave-warp-sfondo--onde-larghe",
+    "ssimMinimo": 0.9908,
+    "foglio": "library/techniques/wave-warp-sfondo/previews/onde-larghe/foglio.jpg"
+   },
+   {
+    "caso": "wave-warp-sfondo--verde-brillante",
+    "ssimMinimo": 0.9915,
+    "foglio": "library/techniques/wave-warp-sfondo/previews/verde-brillante/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "wave-warp-sfondo",
+   "wave-warp-sfondo--onde-larghe",
+   "wave-warp-sfondo--verde-brillante"
+  ]
+ },
+ {
+  "slug": "solido-bianco-3d-testo",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "solido-bianco-3d-testo",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/solido-bianco-3d-testo/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "solido-bianco-3d-testo--solid-vicino",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/solido-bianco-3d-testo/previews/solid-vicino/foglio.jpg"
+   },
+   {
+    "caso": "solido-bianco-3d-testo--testo-grande",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/solido-bianco-3d-testo/previews/testo-grande/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "banner-testo-scorrevole",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "banner-testo-scorrevole",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/banner-testo-scorrevole/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "banner-testo-scorrevole--sinistra",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/banner-testo-scorrevole/previews/sinistra/foglio.jpg"
+   },
+   {
+    "caso": "banner-testo-scorrevole--stretto-veloce",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/banner-testo-scorrevole/previews/stretto-veloce/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "typewriter-blinking-cursor",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "typewriter-blinking-cursor",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/typewriter-blinking-cursor/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "typewriter-blinking-cursor--cursore-largo",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/typewriter-blinking-cursor/previews/cursore-largo/foglio.jpg"
+   },
+   {
+    "caso": "typewriter-blinking-cursor--lenta",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/typewriter-blinking-cursor/previews/lenta/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "text-slide-mid-stop",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "text-slide-mid-stop",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 0.9971,
+    "foglio": "library/techniques/text-slide-mid-stop/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "text-slide-mid-stop--sosta-lunga",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 0.9966,
+    "foglio": "library/techniques/text-slide-mid-stop/previews/sosta-lunga/foglio.jpg"
+   },
+   {
+    "caso": "text-slide-mid-stop--veloce",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 0.9967,
+    "foglio": "library/techniques/text-slide-mid-stop/previews/veloce/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "text-slide-mid-stop",
+   "text-slide-mid-stop--sosta-lunga",
+   "text-slide-mid-stop--veloce"
+  ]
+ }
+]

@@ -1,0 +1,39 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «banner-testo-scorrevole»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "banner-testo-scorrevole",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "tT2KzNIVyhk",
+   "titolo": "I Accidentally Created a SICK 3D Edit (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=tT2KzNIVyhk&t=29s",
+   "minuti": [
+    "0:29",
+    "1:24"
+   ]
+  }
+ ],
+ "principio": "Un banner largo e basso viene ripetuto con Motion Tile e spostato in orizzontale: il testo scorre senza fine.",
+ "passi_ae": [
+  "Comp 1080x1920 e banner pre-composto con forma larga e bassa",
+  "Testo pre-composto e ritagliato con Ctrl+K sul testo visibile",
+  "Motion Tile sul banner con Output Width adeguato",
+  "Keyframe di Position: dal lato sinistro verso destra"
+ ],
+ "keywords": [
+  "banner",
+  "testo",
+  "scorrevole",
+  "motion",
+  "tile"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

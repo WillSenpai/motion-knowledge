@@ -1,0 +1,37 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «apertura-cc-jaws»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "apertura-cc-jaws",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "UzSu6cfVEC8",
+   "titolo": "Watch Me Edit 3D Animation From Scratch: BartVFX (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=UzSu6cfVEC8&t=60s",
+   "minuti": [
+    "1:00",
+    "1:22"
+   ]
+  }
+ ],
+ "principio": "CC Jaws con altezza che cresce da 0% e direzione 90 apre la scena dai lati come un sipario.",
+ "passi_ae": [
+  "Applicare CC Jaws allo sfondo",
+  "Height a 0% (piatto), direction a 90",
+  "Keyframe di apertura da 0%, spostare avanti e aprire lentamente"
+ ],
+ "keywords": [
+  "apertura",
+  "sipario",
+  "jaws"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

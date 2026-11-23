@@ -1,0 +1,408 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-161",
+ "slug": "acqua-tramonto-riflesso",
+ "name": "Acqua al tramonto con riflesso",
+ "category": "grafico",
+ "version": "1.0.0",
+ "description": "Specchio d'acqua al tramonto: gradiente da arancione scuro a nero deformato da una mappa di rumore che evolve nel tempo (Turbulent Displace con Evolution), riflesso del sole stirato in larghezza (Fractal Noise Dynamic Twist) sfocato e con opacità che sale da 30% a 50%, acqua leggermente sfocata e un tritone che sposta le ombre sul blu.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 90,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 900
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing dell'opacità del riflesso",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "expo.out"
+   ]
+  },
+  "coloreAcquaAlto": {
+   "type": "color",
+   "default": "#9a3b0c",
+   "label": "Acqua: arancione scuro (in alto)"
+  },
+  "coloreAcquaBasso": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Acqua: nero (in basso)"
+  },
+  "coloreSole": {
+   "type": "color",
+   "default": "#ffb04a",
+   "label": "Sole e riflesso"
+  },
+  "coloreCielo": {
+   "type": "color",
+   "default": "#ff7a2e",
+   "label": "Cielo all'orizzonte"
+  },
+  "coloreCieloAlto": {
+   "type": "color",
+   "default": "#2a0f1e",
+   "label": "Cielo in alto"
+  },
+  "coloreTritono": {
+   "type": "color",
+   "default": "#1a3cff",
+   "label": "Tritone: colore delle ombre"
+  },
+  "intensitaTritono": {
+   "type": "number",
+   "default": 0.35,
+   "label": "Tritone: intensità delle ombre blu (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "distorsione": {
+   "type": "number",
+   "default": 30,
+   "label": "Turbulent Displace: ampiezza (px)",
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "unit": "px"
+  },
+  "frequenza": {
+   "type": "number",
+   "default": 0.012,
+   "label": "Turbulent Displace: frequenza iniziale (basso = onde ampie)",
+   "min": 0.002,
+   "max": 0.06,
+   "step": 0.001
+  },
+  "frequenzaFinale": {
+   "type": "number",
+   "default": 0.02,
+   "label": "Frequenza a fine durata (evoluzione animata)",
+   "min": 0.002,
+   "max": 0.06,
+   "step": 0.001
+  },
+  "sfocaturaAcqua": {
+   "type": "number",
+   "default": 8,
+   "label": "Gaussian Blur sull'acqua (px, 5-10)",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "px"
+  },
+  "sfocaturaRiflesso": {
+   "type": "number",
+   "default": 40,
+   "label": "Gaussian Blur sul riflesso (px)",
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "unit": "px"
+  },
+  "opacitaRiflessoIniziale": {
+   "type": "number",
+   "default": 0.3,
+   "label": "Opacità del riflesso a inizio (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "opacitaRiflessoFinale": {
+   "type": "number",
+   "default": 0.5,
+   "label": "Opacità del riflesso a fine (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "larghezzaRiflesso": {
+   "type": "number",
+   "default": 600,
+   "label": "Larghezza del riflesso (px)",
+   "min": 100,
+   "max": 1080,
+   "step": 10,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "cielo",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1000px",
+    "background": {
+     "template": "linear-gradient(180deg, {coloreCieloAlto} 0%, {coloreCielo} 100%)"
+    },
+    "zIndex": -3
+   }
+  },
+  {
+   "id": "sole",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "390px",
+    "top": "760px",
+    "width": "300px",
+    "height": "300px",
+    "borderRadius": "150px",
+    "background": {
+     "param": "coloreSole"
+    },
+    "boxShadow": {
+     "template": "0px 0px 120px 40px {coloreSole}"
+    },
+    "zIndex": -2
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "displace"
+   }
+  },
+  {
+   "id": "specchio",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "960px",
+    "width": "1080px",
+    "height": "960px",
+    "overflow": "hidden",
+    "zIndex": 1
+   }
+  },
+  {
+   "id": "onda",
+   "type": "shape",
+   "parent": "specchio",
+   "style": {
+    "position": "absolute",
+    "left": "-100px",
+    "top": "-100px",
+    "width": "1280px",
+    "height": "1160px",
+    "filter": {
+     "template": "url(#fx) blur({sfocaturaAcqua|px})"
+    }
+   }
+  },
+  {
+   "id": "acqua",
+   "type": "shape",
+   "parent": "onda",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1280px",
+    "height": "1160px",
+    "background": {
+     "template": "linear-gradient(180deg, {coloreAcquaAlto} 0%, {coloreAcquaBasso} 100%)"
+    },
+    "zIndex": -2
+   }
+  },
+  {
+   "id": "riflesso",
+   "type": "shape",
+   "parent": "onda",
+   "style": {
+    "position": "absolute",
+    "left": "50%",
+    "top": "80px",
+    "width": {
+     "param": "larghezzaRiflesso",
+     "unit": "px"
+    },
+    "height": "780px",
+    "marginLeft": {
+     "param": "larghezzaRiflesso",
+     "scale": -0.5,
+     "unit": "px"
+    },
+    "background": {
+     "template": "radial-gradient(ellipse 50% 50% at 50% 0%, {coloreSole} 0%, rgba(255,176,74,0.8) 40%, rgba(255,176,74,0) 100%)"
+    },
+    "filter": {
+     "template": "blur({sfocaturaRiflesso|px})"
+    },
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "tritono",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "960px",
+    "width": "1080px",
+    "height": "960px",
+    "background": {
+     "template": "linear-gradient(180deg, rgba(0,0,0,0) 0%, {coloreTritono} 100%)"
+    },
+    "opacity": {
+     "param": "intensitaTritono"
+    },
+    "zIndex": 5
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fx",
+   "property": "displaceScale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distorsione"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "distorsione"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "frequenza"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "frequenzaFinale"
+     },
+     "easing": "power1.inOut"
+    }
+   ]
+  },
+  {
+   "element": "riflesso",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "opacitaRiflessoIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaRiflessoFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Onde ampie, riflesso al 30% di opacità.",
+  "final": "Onde più fitte, riflesso al 50%."
+ },
+ "constraints": [
+  "APPROSSIMAZIONE: il riflesso non è Fractal Noise Dynamic Twist stirato ma un gradiente radiale ellittico sfocato; le onde sono feTurbulence + feDisplacementMap applicati a tutto lo specchio (acqua e riflesso insieme, come il Turbulent Displace copiato dal tutorial).",
+  "L'espressione time*100 su Evolution non è replicabile: l'evoluzione è la variazione di baseFrequency da «frequenza» a «frequenzaFinale». Il seme resta fisso per evitare scatti; l'Offset animato in X non è modellato.",
+  "Valori del tutorial: opacità riflesso 30% poi 50%, Gaussian Blur 40 sul riflesso e 5-10 sull'acqua, Width 600. Stimati: colori, ampiezza e frequenza del displace, orizzonte, sole, tritone (blu al 35%).",
+  "Deep Glow sul sole approssimato da un box-shadow; i track matte (acqua e fractal) sono l'overflow nascosto dello specchio."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "riflesso",
+    "property": "opacity",
+    "equals": 0.3,
+    "when": {
+     "opacitaRiflessoIniziale": 0.3
+    }
+   },
+   {
+    "frame": "end",
+    "element": "riflesso",
+    "property": "opacity",
+    "equals": 0.5,
+    "when": {
+     "opacitaRiflessoFinale": 0.5
+    }
+   },
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "baseFrequency",
+    "equals": 0.012,
+    "when": {
+     "frequenza": 0.012
+    }
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "baseFrequency",
+    "equals": 0.02,
+    "when": {
+     "frequenzaFinale": 0.02
+    }
+   }
+  ]
+ }
+}

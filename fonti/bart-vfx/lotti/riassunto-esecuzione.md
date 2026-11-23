@@ -46,3 +46,10 @@ fine
 - lotto 26: agente codice 1: You've hit your 5-hour limit · resets 2:10am (Europe/Rome) · automatico-ok 5, da guardare 1 (miniatura-sincronizzata-frame), non scritte 0
 - lotto 25: agente codice 1: You've hit your 5-hour limit · resets 2:10am (Europe/Rome) · automatico-ok 1, da guardare 1 (venetian-blinds-wipe), non scritte 4
 fine
+
+## Esecuzione 2026-11-23T07:07 · lotti 25-28 · sonnet · 3 in parallelo
+- lotto 26: agente esito già presente · pipeline già presente
+- lotto 27: agente esito già presente · pipeline già presente
+- lotto 25: agente ok: lotto 25: 6 scritte, 0 non esprimibili (le 4 nuove, 161-164, verificate con anteprime; 159 e 160 c'erano già in libreria e non le ho riscritte); `valida.mjs` e i test passano (702/0). · automatico-ok 4, da guardare 2 (venetian-blinds-wipe, acqua-tramonto-riflesso), non scritte 0
+- lotto 28: agente ok: lotto 28: 6 scritte, 0 non esprimibili. Validazione e test passano (702/702), e le anteprime dei due motori coincidono. · automatico-ok 3, da guardare 3 (apertura-cc-jaws, wave-warp-sfondo, text-slide-mid-stop), non scritte 0
+fine

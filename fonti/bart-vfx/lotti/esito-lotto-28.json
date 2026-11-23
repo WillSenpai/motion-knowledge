@@ -1,0 +1,44 @@
+[
+ {
+  "slug": "apertura-cc-jaws",
+  "esito": "scritta",
+  "motivo": "Ritaglio rettangolare animato (clip) dal centro verso il pieno quadro; direzione orizzontale (90 del tutorial) o verticale.",
+  "casi": ["default", "verticale", "lenta"],
+  "stime": ["durata 36 fotogrammi", "easing power2.inOut", "i denti e il bordo di CC Jaws non sono modellati"]
+ },
+ {
+  "slug": "wave-warp-sfondo",
+  "esito": "scritta",
+  "motivo": "Fasce verdi con filtro di spostamento (feTurbulence + feDisplacementMap) a ampiezza e frequenza crescenti, scoperte da un ritaglio che sale dal basso. Wave Warp è sinusoidale: qui è rumore frattale, approssimazione dichiarata.",
+  "casi": ["default", "onde-larghe", "verde-brillante"],
+  "stime": ["wave speed 4 non modellato (il moto viene da ampiezza e frequenza crescenti)", "ampiezza 40 → 130 px", "frequenza 0,004 → 0,008", "colori verdi", "direzione del ritaglio (dal basso)", "durata 60 fotogrammi"]
+ },
+ {
+  "slug": "solido-bianco-3d-testo",
+  "esito": "scritta",
+  "motivo": "Prospettiva del quadro, solid bianco con rotateX/rotateY e translateZ che sfuma, testo nero a scala 30% che lo attraversa in profondità. Verificato con le immagini: i due motori coincidono (SSIM ≥ 0,9995 sul caso base).",
+  "casi": ["default", "solid-vicino", "testo-grande"],
+  "stime": ["scala 30 letta come 30%", "rotazioni 25° → 10° su Y e -6° su X", "Z solid 400, Z testo 600 → -600", "tempi di dissolvenza", "durata 60 fotogrammi", "il null parentato è sostituito da un'animazione di translateZ"]
+ },
+ {
+  "slug": "banner-testo-scorrevole",
+  "esito": "scritta",
+  "motivo": "Nastro di 6 copie del testo di larghezza fissa (Motion Tile) che trasla di esattamente un periodo: ciclo senza stacco.",
+  "casi": ["default", "sinistra", "stretto-veloce"],
+  "stime": ["periodo 960 px", "altezza banner 220 px", "corpo 72 px", "durata 90 fotogrammi", "il testo deve stare nella larghezza del periodo"]
+ },
+ {
+  "slug": "typewriter-blinking-cursor",
+  "esito": "scritta",
+  "motivo": "Traccia chars (macchina da scrivere) con testo a sinistra e cursore affiancato in una riga flessibile, che segue il testo; opacità a salti per il lampeggio.",
+  "casi": ["default", "lenta", "cursore-largo"],
+  "stime": ["6 lampeggi sulla durata (velocità 2 = 2 Hz a 90 fotogrammi; cambiando la durata cambia la frequenza)", "scrittura fino al 60% della durata", "corpo 80 px", "dimensioni del cursore"]
+ },
+ {
+  "slug": "text-slide-mid-stop",
+  "esito": "scritta",
+  "motivo": "Translate Y in px con quattro keyframe: partenza sotto il quadro, arrivo al centro (power4.out), sosta, uscita verso l'alto (power3.in). Y AE 3000 e -500 convertiti rispetto al centro (960): +2040 e -1460.",
+  "casi": ["default", "sosta-lunga", "veloce"],
+  "stime": ["sosta tra 35% e 60% della durata", "easing di arrivo e uscita", "durata 90 fotogrammi", "il disegno a mano della curva nel Value Graph non è riprodotto"]
+ }
+]

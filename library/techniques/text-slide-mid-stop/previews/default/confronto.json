@@ -1,0 +1,33 @@
+{
+  "compId": "text-slide-mid-stop",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.997066
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.997069
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.99715
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-23T07:33:44.638Z",
+  "ssimMinimo": 0.997066
+}

@@ -1,0 +1,45 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «luce-segue-linea»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "luce-segue-linea",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "mxWgO1tg54w",
+   "titolo": "How to Create a Viral Hook for Instagram Reels (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=mxWgO1tg54w&t=173s",
+   "minuti": [
+    "2:53",
+    "3:13"
+   ]
+  }
+ ],
+ "principio": "Una linea luminosa attraversa il testo e un radial blur o un light sweep, parentati alla linea, illuminano solo le lettere vicine. Una maschera rettangolare animata rivela il bagliore in una striscia che scorre.",
+ "passi_ae": [
+  "Duplicare il livello linea, applicare CC Radial Fast Blur con Amount 85 e zoom impostato su brightest",
+  "Parentare il glow alla linea e keyframe di posizione per farlo viaggiare sul testo",
+  "Keyframe su Center per tenere la luce a destra",
+  "Applicare CC Light Sweep al livello di testo glow, Direction a 0 gradi",
+  "Keyframe su Center e allineare al punto della linea, applicare mid-graph",
+  "Aumentare l'intensità e poi Exposure a 0,8 con Deep Glow",
+  "Rettangolo come maschera, keyframe di mask path all'inizio",
+  "Spostare la maschera attraverso lo schermo, applicare mid-graph, allargare la luce"
+ ],
+ "keywords": [
+  "luce",
+  "che",
+  "segue",
+  "una",
+  "linea",
+  "sul",
+  "testo"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

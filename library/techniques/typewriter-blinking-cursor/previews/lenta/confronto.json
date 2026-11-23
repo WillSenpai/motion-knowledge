@@ -1,0 +1,33 @@
+{
+  "compId": "typewriter-blinking-cursor--lenta",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 1
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 75,
+      "secondi": 2.5,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 149,
+      "secondi": 4.9667,
+      "ssim": 0.999999
+    }
+  ],
+  "creato": "2026-11-23T07:33:13.219Z",
+  "ssimMinimo": 0.999999
+}

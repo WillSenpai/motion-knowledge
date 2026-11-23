@@ -1,0 +1,45 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «acqua-tramonto-riflesso»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "acqua-tramonto-riflesso",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "h9iER4TgUDg",
+   "titolo": "Steal that 3D Animation to get views on Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=h9iER4TgUDg&t=479s",
+   "minuti": [
+    "7:59",
+    "9:25"
+   ]
+  }
+ ],
+ "principio": "L'acqua è un solid con gradiente da arancione scuro a nero deformato da Turbulent Displace con evoluzione animata; il riflesso del sole è Fractal Noise Dynamic Twist stirato in larghezza, il glow limitato da track matte e blurato, e un Tritone sposta le ombre sul blu.",
+ "passi_ae": [
+  "Rettangolo solid 'water' con Gradient Ramp: colore superiore arancione scuro, finale nero",
+  "Effetto Turbulent Displace, Size ridotto, Amount leggermente aumentato",
+  "Alt+click sullo stopwatch di Evolution con espressione time*100",
+  "Offset animato in X verso destra",
+  "Duplicare il sole e precomporre 'reflection' con un solid nero 'fractal'",
+  "Fractal Noise: Fractal Type Dynamic Twist, Contrast aumentato, Uniform Scaling disattivato, Width a 600 e Scale Height ridotta",
+  "Livello 3D, rotazione X per la profondita, Turbulent Displace copiato dall'acqua",
+  "Track matte del riflesso impostato sul livello 'fractal' (come detto nel parlato, dal pannello dei modi)",
+  "Deep Glow sul riflesso e sul sole, raggio aumentato",
+  "Track matte del riflesso impostato sul livello acqua"
+ ],
+ "keywords": [
+  "acqua",
+  "tramonto",
+  "con",
+  "riflesso"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

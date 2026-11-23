@@ -1,0 +1,288 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-178",
+ "slug": "wave-warp-sfondo",
+ "name": "Sfondo con Wave Warp",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Sfondo verde a fasce che si deforma in onde sempre più ampie, mentre un ritaglio rettangolare (la maschera del tutorial) lo scopre dal basso: Wave Warp su un solid verde con maschera. L'onda è un filtro di spostamento (feTurbulence + feDisplacementMap) la cui ampiezza e frequenza crescono nel tempo.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "label": "Durata (fotogrammi)",
+   "min": 8,
+   "max": 900
+  },
+  "coloreScuro": {
+   "type": "color",
+   "default": "#146b36",
+   "label": "Verde scuro delle fasce"
+  },
+  "coloreChiaro": {
+   "type": "color",
+   "default": "#6fe08f",
+   "label": "Verde chiaro delle fasce"
+  },
+  "periodo": {
+   "type": "number",
+   "default": 260,
+   "label": "Passo delle fasce (px)",
+   "min": 60,
+   "max": 600,
+   "step": 10
+  },
+  "ampiezzaIniziale": {
+   "type": "number",
+   "default": 40,
+   "label": "Ampiezza dell'onda all'inizio (px)",
+   "min": 0,
+   "max": 400,
+   "step": 5
+  },
+  "ampiezza": {
+   "type": "number",
+   "default": 130,
+   "label": "Ampiezza dell'onda alla fine (px)",
+   "min": 0,
+   "max": 400,
+   "step": 5
+  },
+  "frequenzaIniziale": {
+   "type": "number",
+   "default": 0.004,
+   "label": "Frequenza dell'onda all'inizio",
+   "min": 0.0005,
+   "max": 0.03,
+   "step": 0.0005
+  },
+  "frequenzaFinale": {
+   "type": "number",
+   "default": 0.008,
+   "label": "Frequenza dell'onda alla fine (più alta = onde più strette)",
+   "min": 0.0005,
+   "max": 0.03,
+   "step": 0.0005
+  },
+  "rimanente": {
+   "type": "number",
+   "default": 0,
+   "label": "Parte alta del quadro ancora vuota alla fine (% dell'altezza; 0 = sfondo a tutto quadro)",
+   "min": 0,
+   "max": 90,
+   "step": 1
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing del ritaglio e dell'onda",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "sine.inOut"
+   ]
+  },
+  "background": {
+   "type": "color",
+   "default": "#041a0d",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "displace"
+   }
+  },
+  {
+   "id": "riquadro",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "fondoOnda",
+   "type": "shape",
+   "parent": "riquadro",
+   "style": {
+    "position": "absolute",
+    "left": "-100px",
+    "top": "-100px",
+    "width": "1280px",
+    "height": "2120px",
+    "background": {
+     "template": "repeating-linear-gradient(180deg, {coloreChiaro} 0px, {coloreScuro} {periodo|px}, {coloreChiaro} {periodo|px})"
+    },
+    "filter": "url(#fx)"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fx",
+   "property": "displaceScale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "ampiezzaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "ampiezza"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "baseFrequency",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "frequenzaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "frequenzaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "fx",
+   "property": "seed",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 3
+    },
+    {
+     "t": 1,
+     "value": 3
+    }
+   ]
+  },
+  {
+   "element": "riquadro",
+   "property": "clip",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "rimanente"
+      },
+      0,
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Quadro scuro: il ritaglio è chiuso (100% dall'alto).",
+  "final": "Sfondo a fasce verdi ondulate a tutto quadro (con «rimanente» = 0)."
+ },
+ "constraints": [
+  "Wave Warp è un'onda sinusoidale con velocità propria: qui è una deformazione da rumore frattale, che a bassa frequenza dà ondulazioni morbide ma non un'onda regolare. Approssimazione dichiarata.",
+  "Wave speed 4 (valore del tutorial) non è modellato: il moto nasce dall'aumento graduale di ampiezza e frequenza (seed fisso 3). Le fasce orizzontali servono a rendere visibile la deformazione.",
+  "La maschera rettangolare con i due punti trascinati verso il basso è resa come ritaglio che sale dal basso (clip). Durata, ampiezza (40 → 130 px), frequenza e colori sono stimati."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 40,
+    "when": {
+     "ampiezzaIniziale": 40
+    }
+   },
+   {
+    "frame": "end",
+    "element": "fx",
+    "property": "displaceScale",
+    "equals": 130,
+    "when": {
+     "ampiezza": 130
+    }
+   },
+   {
+    "frame": 0,
+    "element": "riquadro",
+    "property": "clip",
+    "equals": [
+     100,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "riquadro",
+    "property": "clip",
+    "equals": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "when": {
+     "rimanente": 0
+    }
+   }
+  ]
+ }
+}

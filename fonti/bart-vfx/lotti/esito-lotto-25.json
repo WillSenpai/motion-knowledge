@@ -1,0 +1,8 @@
+[
+ {"slug": "venetian-blinds-wipe", "esito": "scritta", "motivo": "già presente in libreria (motion-159, v1.0.0, con test e anteprime) da una generazione precedente del lotto; non riscritta", "casi": ["aperta-tutta", "strisce-larghe"], "stime": []},
+ {"slug": "curved-motion-path", "esito": "scritta", "motivo": "già presente in libreria (motion-160, v1.0.0, con test e anteprime) da una generazione precedente del lotto; non riscritta", "casi": ["arco-sale", "diritta"], "stime": []},
+ {"slug": "acqua-tramonto-riflesso", "esito": "scritta", "motivo": "approssimazione: riflesso come gradiente radiale sfocato (non Fractal Noise Dynamic Twist); Evolution time*100 resa con variazione di baseFrequency", "casi": ["onde-forti", "riflesso-largo"], "stime": ["colori", "ampiezza e frequenza displace", "orizzonte e sole", "tritone blu al 35%"]},
+ {"slug": "luce-segue-linea", "esito": "scritta", "motivo": "CC Radial Fast Blur e Deep Glow non modellati: alone sfocato dietro la linea e banda di background-clip sincronizzata", "casi": ["alone-largo", "lenta"], "stime": ["colori", "dimensioni linea e alone", "durata"]},
+ {"slug": "envelope-icon", "esito": "scritta", "motivo": "alette come path SVG riempiti, aletta superiore con rotateX", "casi": ["salita-alta", "veloce"], "stime": ["colori", "dimensioni busta 640x440", "salita del biglietto", "tempi"]},
+ {"slug": "counter-rotating-frame-push", "esito": "scritta", "motivo": "keyframe sovrapposti copiati dal tutorial resi con inversione + apertura finale; perni delle rotazioni stimati", "casi": ["forte", "veloce"], "stime": ["spostamento 40 px", "perni 50% 90% e centro", "tempo di inversione 45%"]}
+]

@@ -1,0 +1,33 @@
+{
+  "compId": "acqua-tramonto-riflesso",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994286
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.994285
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.994285
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.994248
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.994223
+    }
+  ],
+  "creato": "2026-11-23T07:19:23.627Z",
+  "ssimMinimo": 0.994223
+}

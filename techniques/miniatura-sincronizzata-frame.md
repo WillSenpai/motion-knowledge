@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["miniatura","sincronizzata","frame"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Miniatura sincronizzata al frame
 
@@ -116,7 +116,7 @@ Nessuna ricetta ancora.
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
 | Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9057 |
-| Estetica | fogli guardati | no (solo controlli automatici) |
+| Estetica | fogli guardati | sì (Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori) |
 | Video | render | non eseguito (serve approvazione) |
 
 Anteprime: [default](../library/techniques/miniatura-sincronizzata-frame/previews/default/foglio.jpg) · [frame-alto](../library/techniques/miniatura-sincronizzata-frame/previews/frame-alto/foglio.jpg) · [lento](../library/techniques/miniatura-sincronizzata-frame/previews/lento/foglio.jpg)
@@ -127,4 +127,4 @@ Anteprime: [default](../library/techniques/miniatura-sincronizzata-frame/preview
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-22 | Prima versione |
+| 1.0.0 | 2026-11-23 | Prima versione |

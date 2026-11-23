@@ -1,0 +1,507 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-179",
+ "slug": "solido-bianco-3d-testo",
+ "name": "Solido bianco 3D con testo nero",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Un solid bianco 3D, ruotato e vicino alla camera, copre la scena e sfuma, mentre un testo nero 3D (scala 30) lo attraversa allontanandosi in profondità con opacità e movimento. Prospettiva CSS sul quadro, rotateX/rotateY e translateZ sugli elementi del gruppo 3D.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "SCENA",
+   "label": "Testo della scena sotto il solid"
+  },
+  "testoNero": {
+   "type": "string",
+   "default": "SOLID",
+   "label": "Testo nero che attraversa il solid"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "label": "Durata (fotogrammi)",
+   "min": 8,
+   "max": 900
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1200,
+   "label": "Prospettiva della camera (px)",
+   "min": 300,
+   "max": 4000,
+   "step": 50,
+   "unit": "px"
+  },
+  "rotazioneY": {
+   "type": "number",
+   "default": 25,
+   "label": "Rotazione Y iniziale del solid e del testo (°)",
+   "min": -80,
+   "max": 80,
+   "step": 1
+  },
+  "rotazioneFinaleY": {
+   "type": "number",
+   "default": 10,
+   "label": "Rotazione Y finale (°)",
+   "min": -80,
+   "max": 80,
+   "step": 1
+  },
+  "rotazioneX": {
+   "type": "number",
+   "default": -6,
+   "label": "Rotazione X del solid e del testo (°)",
+   "min": -80,
+   "max": 80,
+   "step": 1
+  },
+  "zSolido": {
+   "type": "number",
+   "default": 400,
+   "label": "Distanza Z del solid dalla scena, verso la camera (px)",
+   "min": 0,
+   "max": 1000,
+   "step": 10
+  },
+  "zTestoInizio": {
+   "type": "number",
+   "default": 600,
+   "label": "Z iniziale del testo nero (px, davanti al solid)",
+   "min": -1000,
+   "max": 1000,
+   "step": 10
+  },
+  "zTestoFine": {
+   "type": "number",
+   "default": -600,
+   "label": "Z finale del testo nero (px, oltre il solid)",
+   "min": -2000,
+   "max": 1000,
+   "step": 10
+  },
+  "scalaTesto": {
+   "type": "number",
+   "default": 30,
+   "label": "Scala del testo nero (%)",
+   "min": 5,
+   "max": 300,
+   "step": 1
+  },
+  "dimensioneNero": {
+   "type": "number",
+   "default": 520,
+   "label": "Corpo del testo nero prima della scala (px)",
+   "min": 40,
+   "max": 1500,
+   "step": 10,
+   "unit": "px"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing del movimento",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "expo.out"
+   ]
+  },
+  "coloreSolido": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del solid"
+  },
+  "coloreNero": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Colore del testo che attraversa"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo della scena"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 900,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#1c3a5e",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "testoScena",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "width": "100%",
+    "top": "50%",
+    "marginTop": "-0.55em",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "solido",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "-110px",
+    "top": "-140px",
+    "width": "1300px",
+    "height": "2200px",
+    "background": {
+     "param": "coloreSolido"
+    }
+   }
+  },
+  {
+   "id": "testoNero",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "testoNero"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "width": "100%",
+    "top": "50%",
+    "marginTop": "-0.55em",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "dimensioneNero",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreNero"
+    },
+    "textAlign": "center"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "solido",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "zSolido"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "zSolido"
+     }
+    }
+   ]
+  },
+  {
+   "element": "solido",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneY"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneFinaleY"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "solido",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneX"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneX"
+     }
+    }
+   ]
+  },
+  {
+   "element": "solido",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.35,
+     "value": 1
+    },
+    {
+     "t": 0.9,
+     "value": 0,
+     "easing": "power2.inOut"
+    }
+   ]
+  },
+  {
+   "element": "testoNero",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "zTestoInizio"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "zTestoFine"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testoNero",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneY"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneFinaleY"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testoNero",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneX"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneX"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testoNero",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaTesto",
+      "scale": 0.01
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaTesto",
+      "scale": 0.01
+     }
+    }
+   ]
+  },
+  {
+   "element": "testoNero",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.2,
+     "value": 1,
+     "easing": "power2.out"
+    },
+    {
+     "t": 0.6,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "power3.in"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Solid bianco opaco davanti alla scena; il testo nero non è ancora visibile.",
+  "final": "Solid dissolto: resta visibile la scena; il testo nero è già svanito in lontananza."
+ },
+ "constraints": [
+  "Il null duplicato e parentato del tutorial è sostituito da un'unica animazione di translateZ del testo (zTestoInizio → zTestoFine).",
+  "Scala 30 (valore del tutorial) è letta come 30%: il testo nero ha corpo 520 px prima della scala, quindi circa 156 px. Rotazioni (25° → 10° su Y, -6° su X), distanze Z, tempi di dissolvenza e durata sono stimati.",
+  "I due testi sono centrati in assoluto (non nel flex del gruppo, dove si disporrebbero in fila). Il solid è un rettangolo di 1300×2200 px che copre il quadro anche dopo rotazione e prospettiva. Z e rotazione vanno tenute in equilibrio (Z maggiore di metà larghezza × seno della rotazione, altrimenti una parte del solid finisce dietro la scena e i motori ordinano la profondità in modo diverso; Z lontano dalla prospettiva): se un bordo del solid si avvicina al piano della camera (Z vicino alla prospettiva) i motori lo ritagliano in modo diverso e il foglio non coincide; la scena sotto è un testo semplice, sostituibile."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "solido",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "solido",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "testoNero",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "testoNero",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "solido",
+    "property": "translateZ",
+    "equals": 400,
+    "when": {
+     "zSolido": 400
+    }
+   },
+   {
+    "frame": 0,
+    "element": "testoNero",
+    "property": "scale",
+    "equals": 0.3,
+    "when": {
+     "scalaTesto": 30
+    }
+   },
+   {
+    "frame": 0,
+    "element": "testoNero",
+    "property": "translateZ",
+    "equals": 600,
+    "when": {
+     "zTestoInizio": 600
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testoNero",
+    "property": "translateZ",
+    "equals": -600,
+    "when": {
+     "zTestoFine": -600
+    }
+   }
+  ]
+ }
+}

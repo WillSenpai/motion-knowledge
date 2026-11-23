@@ -1,0 +1,33 @@
+{
+  "compId": "apertura-cc-jaws--lenta",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.867372
+    },
+    {
+      "frame": 21,
+      "secondi": 0.7,
+      "ssim": 0.94852
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.987744
+    },
+    {
+      "frame": 71,
+      "secondi": 2.3667,
+      "ssim": 0.999999
+    }
+  ],
+  "creato": "2026-11-23T07:26:21.645Z",
+  "ssimMinimo": 0.867372
+}

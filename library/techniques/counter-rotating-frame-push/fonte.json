@@ -1,0 +1,46 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «counter-rotating-frame-push»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "counter-rotating-frame-push",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "wKRW5QTLs7k",
+   "titolo": "How to create Animated Messages for Instagram | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=wKRW5QTLs7k&t=72s",
+   "minuti": [
+    "1:12",
+    "2:25"
+   ]
+  }
+ ],
+ "principio": "Due null in catena ruotano in direzioni opposte (circa da -8 a 8 gradi, poi invertite) con spostamenti laterali contrari e keyframe contrari sovrapposti: il contenitore sembra spingere contro il bordo prima di aprirsi.",
+ "passi_ae": [
+  "Due null object 'frame controller' con parent in catena e frame agganciato al primo",
+  "Alt+Shift+B e Alt+Shift+R per keyframe di Position e Rotation",
+  "Rotazione del primo a +8 con X spostato a destra; del secondo a -8 con X a sinistra",
+  "Copia dei keyframe e incollati dietro quelli originali, poi trascinati sovrapposti",
+  "F9 su tutti i keyframe e allungamento con Alt sull'ultimo",
+  "Seleziona i due frame controller, premi R",
+  "Rotazione del primo da 8 a -8 e nel mezzo da -8 a 8"
+ ],
+ "keywords": [
+  "controller",
+  "con",
+  "rotazioni",
+  "contrarie",
+  "cornice",
+  "counter",
+  "rotating",
+  "frame",
+  "push"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

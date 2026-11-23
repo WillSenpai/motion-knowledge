@@ -1,0 +1,45 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «text-slide-mid-stop»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "text-slide-mid-stop",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "XUhVorNjIGE",
+   "titolo": "Graphs Explained (Key to Smooth Edits) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=XUhVorNjIGE&t=287s",
+   "minuti": [
+    "4:47",
+    "8:10"
+   ]
+  }
+ ],
+ "principio": "Con Separate Dimensions si dà alla Y un tratto piatto nella curva di velocità: il testo parte veloce, si ferma al centro dello schermo e poi riparte.",
+ "passi_ae": [
+  "Keyframe di posizione: Y in basso, poi Y in alto, Easy Ease (F9 per gli Easy Ease sui keyframe selezionati)",
+  "Tasto destro sulla posizione > Separate Dimensions, poi tenere Ctrl e selezionare Z e X per tenere solo la curva Y",
+  "Nel Value Graph (Ctrl + rotella per ingrandire) mostrare le maniglie gialle; il primo keyframe viene trascinato in basso, il secondo in alto",
+  "Appiattire il tratto centrale in modo che la velocita sia zero dove il testo si ferma",
+  "Spostare la curva in alto o in basso finche il punto di stop non coincide con il centro; poi ritoccare per evitare il rimbalzo indietro"
+ ],
+ "keywords": [
+  "testo",
+  "con",
+  "sosta",
+  "metà",
+  "percorso",
+  "text",
+  "slide",
+  "mid",
+  "stop"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

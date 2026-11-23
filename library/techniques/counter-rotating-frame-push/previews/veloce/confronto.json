@@ -1,0 +1,33 @@
+{
+  "compId": "counter-rotating-frame-push--veloce",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998174
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.998147
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.998608
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.998123
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.99856
+    }
+  ],
+  "creato": "2026-11-23T07:25:17.819Z",
+  "ssimMinimo": 0.998123
+}

@@ -1,0 +1,39 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «typewriter-blinking-cursor»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "typewriter-blinking-cursor",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "oveMo0zgiqI",
+   "titolo": "5 Text Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=oveMo0zgiqI&t=46s",
+   "minuti": [
+    "0:46",
+    "1:30"
+   ]
+  }
+ ],
+ "principio": "Il testo si scrive da sinistra a destra con un cursore lampeggiante automatico, il cui lampeggio viene rallentato.",
+ "passi_ae": [
+  "Scrivere il testo con paragrafo allineato a sinistra (una centrale lo rivelerebbe dal centro).",
+  "Applicare Blinking Cursor (Typewriter Console) al livello.",
+  "Impostare la velocità del lampeggio a 2."
+ ],
+ "keywords": [
+  "typewriter",
+  "con",
+  "cursore",
+  "lampeggiante",
+  "blinking",
+  "cursor"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

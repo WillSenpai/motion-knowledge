@@ -1,0 +1,483 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-163",
+ "slug": "envelope-icon",
+ "name": "Busta con alette",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Icona di busta da lettere: retro arrotondato, alette laterali e inferiore ottenute da rettangoli convertiti in Bezier con un punto trascinato verso l'alto, aletta superiore che si apre e biglietto con gradiente lineare a due colori che esce dalla busta. Linee sottili di 2 px semitrasparenti (opacità 20%) suggeriscono le pieghe.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "label": "Durata (fotogrammi)",
+   "min": 6,
+   "max": 600
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing dell'uscita del biglietto",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power3.out"
+   ]
+  },
+  "easingApertura": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing dell'apertura dell'aletta",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut"
+   ]
+  },
+  "coloreRetro": {
+   "type": "color",
+   "default": "#c98a3c",
+   "label": "Retro della busta"
+  },
+  "coloreAletteA": {
+   "type": "color",
+   "default": "#f2b45a",
+   "label": "Aletta inferiore"
+  },
+  "coloreAletteB": {
+   "type": "color",
+   "default": "#e29a3a",
+   "label": "Alette laterali e superiore"
+  },
+  "coloreBigliettoA": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Biglietto: primo colore del gradiente"
+  },
+  "coloreBigliettoB": {
+   "type": "color",
+   "default": "#cfe3ff",
+   "label": "Biglietto: secondo colore del gradiente"
+  },
+  "colorePieghe": {
+   "type": "color",
+   "default": "#5a3410",
+   "label": "Linee delle pieghe"
+  },
+  "spessorePieghe": {
+   "type": "number",
+   "default": 2,
+   "label": "Spessore delle linee (px)",
+   "min": 1,
+   "max": 8,
+   "step": 0.5
+  },
+  "opacitaPieghe": {
+   "type": "number",
+   "default": 0.2,
+   "label": "Opacità delle linee (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  "salita": {
+   "type": "number",
+   "default": 420,
+   "label": "Quanto sale il biglietto (px)",
+   "min": 0,
+   "max": 700,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#e8ecf2",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "busta",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "width": "640px",
+    "height": "440px"
+   }
+  },
+  {
+   "id": "retro",
+   "type": "shape",
+   "parent": "busta",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "640px",
+    "height": "440px",
+    "borderRadius": "36px",
+    "background": {
+     "param": "coloreRetro"
+    },
+    "zIndex": 0
+   }
+  },
+  {
+   "id": "lidSvg",
+   "type": "svg",
+   "parent": "busta",
+   "attrs": {
+    "viewBox": "0 0 640 230"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "640px",
+    "height": "230px",
+    "transformOrigin": "50% 0%",
+    "zIndex": 1
+   }
+  },
+  {
+   "id": "lid",
+   "type": "path",
+   "parent": "lidSvg",
+   "attrs": {
+    "d": "M 0 0 L 640 0 L 320 230 Z",
+    "fill": {
+     "param": "coloreAletteB"
+    }
+   }
+  },
+  {
+   "id": "biglietto",
+   "type": "shape",
+   "parent": "busta",
+   "style": {
+    "position": "absolute",
+    "left": "100px",
+    "top": "240px",
+    "width": "440px",
+    "height": "190px",
+    "borderRadius": "24px",
+    "background": {
+     "template": "linear-gradient(160deg, {coloreBigliettoA} 0%, {coloreBigliettoB} 100%)"
+    },
+    "boxShadow": "0px 6px 18px rgba(0,0,0,0.15)",
+    "zIndex": 2
+   }
+  },
+  {
+   "id": "rigaA",
+   "type": "shape",
+   "parent": "biglietto",
+   "style": {
+    "position": "absolute",
+    "left": "40px",
+    "top": "50px",
+    "width": "260px",
+    "height": "22px",
+    "borderRadius": "11px",
+    "background": "rgba(30,60,120,0.35)"
+   }
+  },
+  {
+   "id": "rigaB",
+   "type": "shape",
+   "parent": "biglietto",
+   "style": {
+    "position": "absolute",
+    "left": "40px",
+    "top": "100px",
+    "width": "360px",
+    "height": "16px",
+    "borderRadius": "8px",
+    "background": "rgba(30,60,120,0.2)"
+   }
+  },
+  {
+   "id": "rigaC",
+   "type": "shape",
+   "parent": "biglietto",
+   "style": {
+    "position": "absolute",
+    "left": "40px",
+    "top": "136px",
+    "width": "320px",
+    "height": "16px",
+    "borderRadius": "8px",
+    "background": "rgba(30,60,120,0.2)"
+   }
+  },
+  {
+   "id": "fronte",
+   "type": "svg",
+   "parent": "busta",
+   "attrs": {
+    "viewBox": "0 0 640 440"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "640px",
+    "height": "440px",
+    "zIndex": 3
+   }
+  },
+  {
+   "id": "alettaSx",
+   "type": "path",
+   "parent": "fronte",
+   "attrs": {
+    "d": "M 36 0 Q 0 0 0 36 L 0 404 Q 0 440 36 440 L 320 232 Z",
+    "fill": {
+     "param": "coloreAletteB"
+    }
+   }
+  },
+  {
+   "id": "alettaDx",
+   "type": "path",
+   "parent": "fronte",
+   "attrs": {
+    "d": "M 604 0 Q 640 0 640 36 L 640 404 Q 640 440 604 440 L 320 232 Z",
+    "fill": {
+     "param": "coloreAletteB"
+    }
+   }
+  },
+  {
+   "id": "alettaBasso",
+   "type": "path",
+   "parent": "fronte",
+   "attrs": {
+    "d": "M 36 440 Q 0 440 0 404 L 320 232 L 640 404 Q 640 440 604 440 Z",
+    "fill": {
+     "param": "coloreAletteA"
+    }
+   }
+  },
+  {
+   "id": "pieghe",
+   "type": "svg",
+   "parent": "busta",
+   "attrs": {
+    "viewBox": "0 0 640 440"
+   },
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "640px",
+    "height": "440px",
+    "zIndex": 4,
+    "opacity": {
+     "param": "opacitaPieghe"
+    }
+   }
+  },
+  {
+   "id": "piegaSx",
+   "type": "path",
+   "parent": "pieghe",
+   "attrs": {
+    "d": "M 0 404 L 320 232",
+    "stroke": {
+     "param": "colorePieghe"
+    },
+    "strokeWidth": {
+     "param": "spessorePieghe"
+    },
+    "fill": "none",
+    "strokeLinecap": "round"
+   }
+  },
+  {
+   "id": "piegaDx",
+   "type": "path",
+   "parent": "pieghe",
+   "attrs": {
+    "d": "M 640 404 L 320 232",
+    "stroke": {
+     "param": "colorePieghe"
+    },
+    "strokeWidth": {
+     "param": "spessorePieghe"
+    },
+    "fill": "none",
+    "strokeLinecap": "round"
+   }
+  },
+  {
+   "id": "piegaLidSx",
+   "type": "path",
+   "parent": "pieghe",
+   "attrs": {
+    "d": "M 0 36 L 320 232",
+    "stroke": {
+     "param": "colorePieghe"
+    },
+    "strokeWidth": {
+     "param": "spessorePieghe"
+    },
+    "fill": "none",
+    "strokeLinecap": "round"
+   }
+  },
+  {
+   "id": "piegaLidDx",
+   "type": "path",
+   "parent": "pieghe",
+   "attrs": {
+    "d": "M 640 36 L 320 232",
+    "stroke": {
+     "param": "colorePieghe"
+    },
+    "strokeWidth": {
+     "param": "spessorePieghe"
+    },
+    "fill": "none",
+    "strokeLinecap": "round"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "busta",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.85
+    },
+    {
+     "t": 0.35,
+     "value": 1,
+     "easing": {
+      "param": "easingApertura"
+     }
+    }
+   ]
+  },
+  {
+   "element": "lidSvg",
+   "property": "rotateX",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.4,
+     "value": 180,
+     "easing": {
+      "param": "easingApertura"
+     }
+    }
+   ]
+  },
+  {
+   "element": "biglietto",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.4,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "salita",
+       "scale": -1
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Busta chiusa e leggermente ridotta, biglietto nascosto dietro le alette.",
+  "final": "Busta a scala piena, aletta superiore aperta, biglietto salito di «salita» px."
+ },
+ "constraints": [
+  "Le alette sono path SVG riempiti, non shape layer Bezier: stessa geometria (rettangolo con il punto centrale trascinato verso l'alto), fill a tinta unita. L'aletta superiore si apre con rotateX da 0 a 180° attorno al bordo alto; il cambio di colore interno non è modellato.",
+  "Valori del tutorial: stroke 2 px, opacità 20% (in un passaggio 20-50%). Stimati: tutti i colori, il gradiente del biglietto, la dimensione della busta (640x440), la salita del biglietto, i tempi di apertura e uscita.",
+  "Il biglietto sta dietro le alette (zIndex) finché non esce dal V superiore; la sua posizione di partenza è sotto il vertice del V, quindi risulta coperto."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "lidSvg",
+    "property": "rotateX",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "lidSvg",
+    "property": "rotateX",
+    "equals": 180
+   },
+   {
+    "frame": 0,
+    "element": "biglietto",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "biglietto",
+    "property": "translate",
+    "equals": [
+     0,
+     -420
+    ],
+    "when": {
+     "salita": 420
+    }
+   }
+  ]
+ }
+}

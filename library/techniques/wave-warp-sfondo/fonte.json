@@ -1,0 +1,39 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «wave-warp-sfondo»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "wave-warp-sfondo",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "Y_ySbQJ-kEE",
+   "titolo": "How to Edit Premium UI Animations (Starbucks Edition)  | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Y_ySbQJ-kEE&t=1084s",
+   "minuti": [
+    "18:04",
+    "19:09"
+   ]
+  }
+ ],
+ "principio": "Wave Warp su un solid verde con maschera rettangolare crea onde che si allargano e si muovono in verticale.",
+ "passi_ae": [
+  "Solid verde chiamato green bg, colore piu chiaro in hex",
+  "Effetto Wave Warp; scala aumentata",
+  "Mask rettangolare; keyframe di mask path, spostare indietro, trascinare i due punti verso il basso con Shift",
+  "Ampiezza dell'onda allargata; wave speed a 3, poi a 4"
+ ],
+ "keywords": [
+  "sfondo",
+  "con",
+  "wave",
+  "warp"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

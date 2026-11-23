@@ -1,0 +1,33 @@
+{
+  "compId": "envelope-icon--veloce",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999204
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999896
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.99985
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999716
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999767
+    }
+  ],
+  "creato": "2026-11-23T07:23:43.248Z",
+  "ssimMinimo": 0.999204
+}

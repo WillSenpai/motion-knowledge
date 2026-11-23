@@ -1,0 +1,474 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-180",
+ "slug": "banner-testo-scorrevole",
+ "name": "Banner di testo scorrevole (Motion Tile)",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Un banner largo e basso con il testo ripetuto che scorre senza fine in orizzontale, come Motion Tile con Position animata. Il nastro contiene 6 copie identiche di larghezza fissa e trasla esattamente di una larghezza: l'ultimo fotogramma coincide con il primo, quindi il ciclo si ripete senza stacco.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "NUOVA COLLEZIONE  •",
+   "label": "Testo del banner (una ripetizione, separatore incluso)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 90,
+   "label": "Durata (fotogrammi)",
+   "min": 8,
+   "max": 900
+  },
+  "periodo": {
+   "type": "number",
+   "default": 960,
+   "label": "Larghezza di una ripetizione (px): distanza percorsa in un ciclo",
+   "min": 420,
+   "max": 1400,
+   "step": 10
+  },
+  "altezzaBanner": {
+   "type": "number",
+   "default": 220,
+   "label": "Altezza del banner (px)",
+   "min": 60,
+   "max": 600,
+   "step": 5
+  },
+  "direzione": {
+   "type": "enum",
+   "default": "destra",
+   "label": "Verso dello scorrimento",
+   "options": [
+    "destra",
+    "sinistra"
+   ]
+  },
+  "easing": {
+   "type": "easing",
+   "default": "linear",
+   "label": "Easing (linear = velocità costante, ciclo senza stacco)",
+   "suggested": [
+    "linear",
+    "sine.inOut"
+   ]
+  },
+  "coloreBanner": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del banner"
+  },
+  "color": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 72,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 900,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#d94a2b",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "banner",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "relative",
+    "width": "100%",
+    "height": {
+     "param": "altezzaBanner",
+     "unit": "px"
+    },
+    "background": {
+     "param": "coloreBanner"
+    },
+    "overflow": "hidden"
+   }
+  },
+  {
+   "id": "nastro",
+   "type": "shape",
+   "parent": "banner",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "height": "100%",
+    "display": "flex",
+    "flexDirection": "row",
+    "width": {
+     "param": "periodo",
+     "unit": "px",
+     "scale": 6
+    }
+   }
+  },
+  {
+   "id": "copia1",
+   "type": "shape",
+   "parent": "nastro",
+   "style": {
+    "width": {
+     "param": "periodo",
+     "unit": "px"
+    },
+    "height": "100%",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "flexShrink": 0
+   }
+  },
+  {
+   "id": "testo1",
+   "type": "text",
+   "parent": "copia1",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia2",
+   "type": "shape",
+   "parent": "nastro",
+   "style": {
+    "width": {
+     "param": "periodo",
+     "unit": "px"
+    },
+    "height": "100%",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "flexShrink": 0
+   }
+  },
+  {
+   "id": "testo2",
+   "type": "text",
+   "parent": "copia2",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia3",
+   "type": "shape",
+   "parent": "nastro",
+   "style": {
+    "width": {
+     "param": "periodo",
+     "unit": "px"
+    },
+    "height": "100%",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "flexShrink": 0
+   }
+  },
+  {
+   "id": "testo3",
+   "type": "text",
+   "parent": "copia3",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia4",
+   "type": "shape",
+   "parent": "nastro",
+   "style": {
+    "width": {
+     "param": "periodo",
+     "unit": "px"
+    },
+    "height": "100%",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "flexShrink": 0
+   }
+  },
+  {
+   "id": "testo4",
+   "type": "text",
+   "parent": "copia4",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia5",
+   "type": "shape",
+   "parent": "nastro",
+   "style": {
+    "width": {
+     "param": "periodo",
+     "unit": "px"
+    },
+    "height": "100%",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "flexShrink": 0
+   }
+  },
+  {
+   "id": "testo5",
+   "type": "text",
+   "parent": "copia5",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "copia6",
+   "type": "shape",
+   "parent": "nastro",
+   "style": {
+    "width": {
+     "param": "periodo",
+     "unit": "px"
+    },
+    "height": "100%",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "flexShrink": 0
+   }
+  },
+  {
+   "id": "testo6",
+   "type": "text",
+   "parent": "copia6",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "nastro",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "destra": [
+        {
+         "param": "periodo",
+         "scale": -1
+        },
+        0
+       ],
+       "sinistra": [
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "direzione",
+      "map": {
+       "destra": [
+        0,
+        0
+       ],
+       "sinistra": [
+        {
+         "param": "periodo",
+         "scale": -1
+        },
+        0
+       ]
+      }
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Banner a tutta larghezza con il testo ripetuto (nastro spostato di una ripetizione verso sinistra se direzione = destra).",
+  "final": "Nastro spostato di una ripetizione: aspetto identico al primo fotogramma, ciclo ripetibile."
+ },
+ "constraints": [
+  "Motion Tile del tutorial usa un Output Width per ripetere il banner: qui 6 copie di larghezza «periodo». Con periodo ≥ 420 px bastano a coprire 1080 px più una ripetizione di scorrimento.",
+  "Il testo di una ripetizione deve stare nella larghezza del periodo (default 960 px con corpo 72 px per «NUOVA COLLEZIONE  •»): se è più largo sborda sulla copia vicina.",
+  "Il tutorial muove il banner «dal lato sinistro verso destra» (direzione destra, default). Altezza del banner (220 px), periodo, colori e durata (90 fotogrammi, una ripetizione ogni 3 s) sono stimati. Il banner è pre-composto nel tutorial, qui è un elemento diretto."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "nastro",
+    "property": "translate",
+    "equals": [
+     -960,
+     0
+    ],
+    "when": {
+     "direzione": "destra",
+     "periodo": 960
+    }
+   },
+   {
+    "frame": "end",
+    "element": "nastro",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ],
+    "when": {
+     "direzione": "destra"
+    }
+   },
+   {
+    "frame": 0,
+    "element": "nastro",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ],
+    "when": {
+     "direzione": "sinistra"
+    }
+   },
+   {
+    "frame": "end",
+    "element": "nastro",
+    "property": "translate",
+    "equals": [
+     -960,
+     0
+    ],
+    "when": {
+     "direzione": "sinistra",
+     "periodo": 960
+    }
+   }
+  ]
+ }
+}

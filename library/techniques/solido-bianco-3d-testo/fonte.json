@@ -1,0 +1,38 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «solido-bianco-3d-testo»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "solido-bianco-3d-testo",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "_X2sGlpk7a4",
+   "titolo": "Creating From Scratch by BartVFX (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=_X2sGlpk7a4&t=515s",
+   "minuti": [
+    "8:35",
+    "9:16"
+   ]
+  }
+ ],
+ "principio": "Un solid bianco 3D ruotato copre la scena e sfuma mentre un testo nero 3D scala a circa 30 e lo attraversa con opacità e movimento.",
+ "passi_ae": [
+  "Nuovo solid bianco, 3D attivo, ruotato e posizionato vicino alla camera",
+  "Testo nero ruotato e scalato a circa 30; keyframe di opacita per la dissolvenza",
+  "Null duplicato e parentato per spostare il testo piu lontano dalla camera"
+ ],
+ "keywords": [
+  "solido",
+  "bianco",
+  "con",
+  "testo",
+  "nero"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

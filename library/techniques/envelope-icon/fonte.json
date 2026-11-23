@@ -1,0 +1,45 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «envelope-icon»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "envelope-icon",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "N1Eu8GK40R8",
+   "titolo": "How to Smoothly Slide Out Assets (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=N1Eu8GK40R8&t=53s",
+   "minuti": [
+    "0:53",
+    "1:46"
+   ]
+  }
+ ],
+ "principio": "Rettangoli convertiti in Bezier con un punto trascinato in alto fanno le alette; un biglietto con gradiente lineare a due colori esce dalla busta e linee sottili di 2 px semitrasparenti suggeriscono le pieghe.",
+ "passi_ae": [
+  "Strumento rettangolo, convert to Bezier path",
+  "G per aggiungere un punto e trascinarlo verso l'alto",
+  "Ctrl+R per mostrare e allineare le guide",
+  "Retro duplicato e rinominato back con colore diverso",
+  "Strumento rounded rectangle, roundness regolata e ricentro",
+  "Riempimento Linear Gradient con i punti trascinati",
+  "Colori campionati dal picker",
+  "Shape con fill none e stroke attivato",
+  "Stroke width a 2 px",
+  "Opacità tra 20% e 50%, poi più bassa (20%)"
+ ],
+ "keywords": [
+  "busta",
+  "con",
+  "alette",
+  "envelope",
+  "icon"
+ ],
+ "related": [],
+ "difficolta": "intermediate"
+}

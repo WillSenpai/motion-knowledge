@@ -1,0 +1,148 @@
+[
+ {
+  "slug": "venetian-blinds-wipe",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "venetian-blinds-wipe",
+    "ssimMinimo": 0.99,
+    "foglio": "library/techniques/venetian-blinds-wipe/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "venetian-blinds-wipe--aperta-tutta",
+    "ssimMinimo": 0.9934,
+    "foglio": "library/techniques/venetian-blinds-wipe/previews/aperta-tutta/foglio.jpg"
+   },
+   {
+    "caso": "venetian-blinds-wipe--strisce-larghe",
+    "ssimMinimo": 0.9932,
+    "foglio": "library/techniques/venetian-blinds-wipe/previews/strisce-larghe/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "venetian-blinds-wipe",
+   "venetian-blinds-wipe--aperta-tutta",
+   "venetian-blinds-wipe--strisce-larghe"
+  ]
+ },
+ {
+  "slug": "curved-motion-path",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "curved-motion-path",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/curved-motion-path/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "curved-motion-path--arco-sale",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/curved-motion-path/previews/arco-sale/foglio.jpg"
+   },
+   {
+    "caso": "curved-motion-path--diritta",
+    "ssimMinimo": 0.9998,
+    "foglio": "library/techniques/curved-motion-path/previews/diritta/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "acqua-tramonto-riflesso",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "acqua-tramonto-riflesso",
+    "ssimMinimo": 0.9942,
+    "foglio": "library/techniques/acqua-tramonto-riflesso/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "acqua-tramonto-riflesso--onde-forti",
+    "ssimMinimo": 0.9944,
+    "foglio": "library/techniques/acqua-tramonto-riflesso/previews/onde-forti/foglio.jpg"
+   },
+   {
+    "caso": "acqua-tramonto-riflesso--riflesso-largo",
+    "ssimMinimo": 0.9941,
+    "foglio": "library/techniques/acqua-tramonto-riflesso/previews/riflesso-largo/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "acqua-tramonto-riflesso",
+   "acqua-tramonto-riflesso--onde-forti",
+   "acqua-tramonto-riflesso--riflesso-largo"
+  ]
+ },
+ {
+  "slug": "luce-segue-linea",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "luce-segue-linea",
+    "ssimMinimo": 0.9984,
+    "foglio": "library/techniques/luce-segue-linea/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "luce-segue-linea--alone-largo",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/luce-segue-linea/previews/alone-largo/foglio.jpg"
+   },
+   {
+    "caso": "luce-segue-linea--lenta",
+    "ssimMinimo": 0.9983,
+    "foglio": "library/techniques/luce-segue-linea/previews/lenta/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "envelope-icon",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "envelope-icon",
+    "ssimMinimo": 0.9993,
+    "foglio": "library/techniques/envelope-icon/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "envelope-icon--salita-alta",
+    "ssimMinimo": 0.9993,
+    "foglio": "library/techniques/envelope-icon/previews/salita-alta/foglio.jpg"
+   },
+   {
+    "caso": "envelope-icon--veloce",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/envelope-icon/previews/veloce/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "counter-rotating-frame-push",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "counter-rotating-frame-push",
+    "ssimMinimo": 0.9982,
+    "foglio": "library/techniques/counter-rotating-frame-push/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "counter-rotating-frame-push--forte",
+    "ssimMinimo": 0.9984,
+    "foglio": "library/techniques/counter-rotating-frame-push/previews/forte/foglio.jpg"
+   },
+   {
+    "caso": "counter-rotating-frame-push--veloce",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/counter-rotating-frame-push/previews/veloce/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]
