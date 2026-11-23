@@ -69,9 +69,12 @@
         "additionalProperties": false,
         "properties": {
           "element": {"type": "string"},
-          "property": {"enum": ["translate", "translateZ", "rotateX", "rotateY", "opacity", "scale", "rotate", "blur", "trim", "clip", "clipCircle", "color", "background", "shadow", "wiggle", "width", "height", "radius", "bgPos", "chars", "counter", "stdDeviation", "displaceScale", "baseFrequency", "seed", "shift", "mask", "maskInv", "d"]},
+          "property": {"enum": ["translate", "translateZ", "rotateX", "rotateY", "opacity", "scale", "rotate", "blur", "trim", "clip", "clipCircle", "color", "background", "shadow", "wiggle", "width", "height", "radius", "bgPos", "chars", "counter", "stdDeviation", "displaceScale", "baseFrequency", "seed", "shift", "mask", "maskInv", "maskPath", "d"]},
           "decimals": {"type": "integer"}, "prefix": {"type": "string"}, "suffix": {"type": "string"},
           "seed": {"type": "number", "description": "seme del rumore per wiggle"},
+          "maskFeather": {"description": "maskPath: sfumatura del bordo in px (valore o {param})"},
+          "maskInvert": {"description": "maskPath: visibile fuori dalla forma (valore o {param})"},
+          "maskViewBox": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "maskPath: [larghezza, altezza] dello spazio del tracciato; default la composizione"},
           "shadowColor": {"description": "colore dell'ombra o del bagliore (valore o {param})"},
           "unit": {"enum": ["%", "px", "deg", ""]},
           "enabledBy": {"type": "string"},

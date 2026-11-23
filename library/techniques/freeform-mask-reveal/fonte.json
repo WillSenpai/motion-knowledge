@@ -1,0 +1,25 @@
+{
+ "tipo": "original",
+ "riferimento": "Capacità «mask-shape» richiesta da 151 voci del catalogo Bart_VFX (maschere disegnate con la penna, Mask Path animato, Mask Feather). Implementata nel motore come proprietà maskPath.",
+ "licenza": "tecnica originale; nessun materiale della fonte incluso",
+ "principio": "Una maschera a forma libera è un tracciato Bézier usato come maschera alfa. Animare il tracciato (stessa struttura, punti spostati) rivela o nasconde un livello con un bordo organico; la sfumatura ammorbidisce il bordo.",
+ "keywords": [
+  "maschera",
+  "forma libera",
+  "mask path",
+  "penna",
+  "bezier",
+  "feather",
+  "sfumatura",
+  "rivelazione",
+  "freeform mask",
+  "organica"
+ ],
+ "related": [
+  "organic-expanding-mask-reveal",
+  "edge-blur-mask",
+  "circle-mask-expand-reveal"
+ ],
+ "difficolta": "intermediate",
+ "guardato": "Fogli dei casi guardati (23/11): maschera a forma libera identica nei due motori; il tracciato si trasforma, la sfumatura e l'inversione funzionano"
+}

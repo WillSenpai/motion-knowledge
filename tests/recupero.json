@@ -89,5 +89,9 @@
   {
     "domanda": "riprendere download Telegram WinError 5 FloodWait gzip",
     "atteso": "telegram-download-resilience"
+  },
+  {
+    "domanda": "maschera a forma libera disegnata con la penna che rivela un livello",
+    "atteso": "freeform-mask-reveal"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-23T08:06:41.753Z",
+  "generato": "2026-11-23T08:28:34.131Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -3564,6 +3564,81 @@
           "library/techniques/frame-layout-morph/previews/default/foglio.jpg",
           "library/techniques/frame-layout-morph/previews/quadrato-largo/foglio.jpg",
           "library/techniques/frame-layout-morph/previews/veloce-chiaro/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-202",
+      "slug": "freeform-mask-reveal",
+      "name": "Maschera a forma libera che si espande",
+      "type": "technique",
+      "category": "forma",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "maschera",
+        "forma libera",
+        "mask path",
+        "penna",
+        "bezier",
+        "feather",
+        "sfumatura",
+        "rivelazione",
+        "freeform mask",
+        "organica",
+        "freeform",
+        "mask",
+        "reveal"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "forma"
+      ],
+      "note": "techniques/freeform-mask-reveal.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "RELATED_TO": [
+          "organic-expanding-mask-reveal",
+          "edge-blur-mask",
+          "circle-mask-expand-reveal"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/freeform-mask-reveal/previews/default/confronto.json",
+          "library/techniques/freeform-mask-reveal/previews/invertita/confronto.json",
+          "library/techniques/freeform-mask-reveal/previews/netta/confronto.json",
+          "library/techniques/freeform-mask-reveal/previews/solo-forma/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/freeform-mask-reveal/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "freeform-mask-reveal",
+            "freeform-mask-reveal--invertita",
+            "freeform-mask-reveal--netta",
+            "freeform-mask-reveal--solo-forma"
+          ]
+        },
+        "hyperframes": "library/techniques/freeform-mask-reveal/hyperframes",
+        "test": [
+          "library/techniques/freeform-mask-reveal/tests/invertita.params.json",
+          "library/techniques/freeform-mask-reveal/tests/netta.params.json",
+          "library/techniques/freeform-mask-reveal/tests/solo-forma.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/freeform-mask-reveal/previews/default/foglio.jpg",
+          "library/techniques/freeform-mask-reveal/previews/invertita/foglio.jpg",
+          "library/techniques/freeform-mask-reveal/previews/netta/foglio.jpg",
+          "library/techniques/freeform-mask-reveal/previews/solo-forma/foglio.jpg"
         ]
       }
     },
@@ -9715,6 +9790,74 @@
       }
     },
     {
+      "id": "motion-189",
+      "slug": "stylized-map-masks",
+      "name": "Mappa stilizzata con maschere a forma libera",
+      "type": "technique",
+      "category": "forma",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "mappa",
+        "stilizzata",
+        "maschere",
+        "forma libera",
+        "penna",
+        "continenti",
+        "mask path",
+        "duplicato",
+        "specchiato",
+        "stylized",
+        "map",
+        "masks"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "forma"
+      ],
+      "note": "techniques/stylized-map-masks.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "RELATED_TO": [
+          "freeform-mask-reveal"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/stylized-map-masks/previews/default/confronto.json",
+          "library/techniques/stylized-map-masks/previews/lenta/confronto.json",
+          "library/techniques/stylized-map-masks/previews/netta/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/stylized-map-masks/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "stylized-map-masks",
+            "stylized-map-masks--lenta",
+            "stylized-map-masks--netta"
+          ]
+        },
+        "hyperframes": "library/techniques/stylized-map-masks/hyperframes",
+        "test": [
+          "library/techniques/stylized-map-masks/tests/lenta.params.json",
+          "library/techniques/stylized-map-masks/tests/netta.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/stylized-map-masks/previews/default/foglio.jpg",
+          "library/techniques/stylized-map-masks/previews/lenta/foglio.jpg",
+          "library/techniques/stylized-map-masks/previews/netta/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-065",
       "slug": "taglio-camera-su-picco",
       "name": "Taglio di camera sul picco di velocità",
@@ -15366,6 +15509,56 @@
       "a": "library/techniques/frame-layout-morph/previews/veloce-chiaro/confronto.json"
     },
     {
+      "da": "freeform-mask-reveal",
+      "tipo": "RELATED_TO",
+      "a": "organic-expanding-mask-reveal"
+    },
+    {
+      "da": "freeform-mask-reveal",
+      "tipo": "RELATED_TO",
+      "a": "edge-blur-mask"
+    },
+    {
+      "da": "freeform-mask-reveal",
+      "tipo": "RELATED_TO",
+      "a": "circle-mask-expand-reveal"
+    },
+    {
+      "da": "freeform-mask-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "freeform-mask-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "freeform-mask-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "freeform-mask-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/freeform-mask-reveal/previews/default/confronto.json"
+    },
+    {
+      "da": "freeform-mask-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/freeform-mask-reveal/previews/invertita/confronto.json"
+    },
+    {
+      "da": "freeform-mask-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/freeform-mask-reveal/previews/netta/confronto.json"
+    },
+    {
+      "da": "freeform-mask-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/freeform-mask-reveal/previews/solo-forma/confronto.json"
+    },
+    {
       "da": "glitch-displacement",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -18884,6 +19077,41 @@
       "da": "stroke-flash-duplicate",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/stroke-flash-duplicate/previews/rosso/confronto.json"
+    },
+    {
+      "da": "stylized-map-masks",
+      "tipo": "RELATED_TO",
+      "a": "freeform-mask-reveal"
+    },
+    {
+      "da": "stylized-map-masks",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "stylized-map-masks",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "stylized-map-masks",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "stylized-map-masks",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/stylized-map-masks/previews/default/confronto.json"
+    },
+    {
+      "da": "stylized-map-masks",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/stylized-map-masks/previews/lenta/confronto.json"
+    },
+    {
+      "da": "stylized-map-masks",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/stylized-map-masks/previews/netta/confronto.json"
     },
     {
       "da": "taglio-camera-su-picco",

@@ -70,6 +70,12 @@ export function validaSpec(spec, {slugNoti = null} = {}) {
     if (['stdDeviation', 'displaceScale', 'baseFrequency', 'seed', 'shift'].includes(tr.property) && tipoEl !== 'filter') err.push(`tracks[${i}]: ${tr.property} si applica solo a un elemento filter`);
     if (['chars', 'counter'].includes(tr.property) && !['text'].includes(tipoEl)) err.push(`tracks[${i}]: ${tr.property} si applica solo a un elemento text`);
     for (const k of tr.keyframes) if (Array.isArray(k.value) && vettori[tr.property] && k.value.length !== vettori[tr.property]) err.push(`tracks[${i}]: ${tr.property} vuole ${vettori[tr.property]} valori`);
+    if (tr.property === 'maskPath') {
+      // maschera a forma libera: tutti i keyframe sono tracciati SVG con la stessa struttura (stessi comandi, stesso numero di punti)
+      const vals = tr.keyframes.map((k) => (typeof k.value === 'string' ? k.value : (k.value?.param ? P[k.value.param]?.default : null)));
+      if (vals.some((v) => typeof v !== 'string' || !/^\s*[Mm]/.test(v))) err.push(`tracks[${i}]: maskPath vuole tracciati SVG (stringhe che iniziano con M)`);
+      else { const forma = (v) => v.replace(/-?\d*\.?\d+(?:e-?\d+)?/gi, '#').replace(/\s+/g, ''); if (new Set(vals.map(forma)).size > 1) err.push(`tracks[${i}]: i tracciati di maskPath devono avere la stessa struttura per interpolare`); }
+    }
     if (tr.property === 'wiggle') for (const k of tr.keyframes) if (Array.isArray(k.value) && ![3, 4].includes(k.value.length)) err.push(`tracks[${i}]: wiggle vuole [ampX px, ampY px, Hz] o [ampX, ampY, Hz, rotazione °]`);
     if (tr.property === 'shadow' && !tr.shadowColor) err.push(`tracks[${i}]: shadow richiede shadowColor`);
     if (tipoEl === 'path' && !['trim', 'opacity', 'd'].includes(tr.property)) err.push(`tracks[${i}]: su un path sono ammessi solo trim e opacity (sposta il movimento sull'elemento svg)`);

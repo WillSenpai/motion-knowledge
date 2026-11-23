@@ -1,0 +1,33 @@
+{
+  "compId": "freeform-mask-reveal",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99989
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.997693
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.998428
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.998428
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.998428
+    }
+  ],
+  "creato": "2026-11-23T08:22:33.402Z",
+  "ssimMinimo": 0.997693
+}

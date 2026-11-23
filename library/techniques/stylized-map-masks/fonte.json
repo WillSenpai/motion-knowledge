@@ -1,0 +1,40 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: voce di catalogo «stylized-map-masks» (1 video)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale del video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "stylized-map-masks",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "dxObKpp2_3o",
+   "titolo": "Bart_VFX (video dxObKpp2_3o)",
+   "url": "https://www.youtube.com/watch?v=dxObKpp2_3o&t=62s",
+   "minuti": [
+    "1:02",
+    "2:30"
+   ]
+  }
+ ],
+ "principio": "Una massa di terra è una maschera disegnata con la penna su un livello colorato; la maschera si duplica, si sposta e si specchia/ruota per ottenere una seconda massa. Ora la forma è un tracciato maskPath.",
+ "keywords": [
+  "mappa",
+  "stilizzata",
+  "maschere",
+  "forma libera",
+  "penna",
+  "continenti",
+  "mask path",
+  "duplicato",
+  "specchiato"
+ ],
+ "related": [
+  "freeform-mask-reveal"
+ ],
+ "difficolta": "intermediate",
+ "guardato": "Fogli dei casi guardati (23/11): maschera a forma libera identica nei due motori; il tracciato si trasforma, la sfumatura e l'inversione funzionano"
+}

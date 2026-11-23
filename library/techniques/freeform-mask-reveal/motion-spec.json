@@ -1,0 +1,207 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-202",
+ "slug": "freeform-mask-reveal",
+ "name": "Maschera a forma libera che si espande",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Un pannello (gradiente) viene rivelato da una maschera a forma libera: un tracciato Bézier a mano libera che si trasforma da una piccola macchia a una forma che copre tutta la scena, con bordo sfumato regolabile. Equivale a una maschera disegnata con la penna in After Effects con la forma di maschera animata (Mask Path) e Mask Feather. Il tracciato è un parametro: si può sostituire con qualunque forma purché i due tracciati abbiano la stessa struttura.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "FORMA",
+   "label": "Testo sul pannello"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "formaIniziale": {
+   "type": "string",
+   "default": "M540 960 C560 940 580 960 570 990 C580 1010 560 1030 540 1020 C520 1030 500 1010 510 990 C500 960 520 940 540 960 Z",
+   "label": "Tracciato iniziale della maschera (SVG, spazio 1080x1920)"
+  },
+  "formaFinale": {
+   "type": "string",
+   "default": "M-200 -200 C300 -420 900 -260 1300 -160 C1500 400 1380 1200 1320 2100 C700 2300 100 2200 -300 2100 C-460 1400 -380 600 -200 -200 Z",
+   "label": "Tracciato finale (stessa struttura dell'iniziale)"
+  },
+  "sfumatura": {
+   "type": "number",
+   "default": 18,
+   "label": "Sfumatura del bordo (px)",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px"
+  },
+  "invertita": {
+   "type": "boolean",
+   "default": false,
+   "label": "Maschera invertita (visibile fuori dalla forma)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing dell'espansione",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ]
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#e0533d",
+   "label": "Colore del pannello (alto, se il gradiente è attivo)"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#e0533d",
+   "label": "Colore in basso (diverso da quello in alto = gradiente)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#fff6e8",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0910",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "pannello",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1920px",
+    "backgroundImage": {
+     "template": "linear-gradient(180deg, {coloreA} 0%, {coloreB} 100%)"
+    },
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "pannello",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "pannello",
+   "property": "maskPath",
+   "maskFeather": {
+    "param": "sfumatura"
+   },
+   "maskInvert": {
+    "param": "invertita"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "formaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "formaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Una piccola macchia al centro (il pannello è visibile solo dentro la macchia).",
+  "final": "La forma copre l'intera scena: il pannello è tutto visibile (con invertita il pannello sparisce)."
+ },
+ "constraints": [
+  "Maschera a forma libera: il tracciato SVG è nello spazio 1080×1920 della composizione e viene scalato sul riquadro del pannello (qui coincidenti).",
+  "L'interpolazione fra i due tracciati richiede la stessa struttura (stessi comandi e stesso numero di punti): non si può trasformare un cerchio in una stella con più punti.",
+  "Il bordo sfumato è una sfocatura gaussiana (px) del tracciato, non il Mask Feather di After Effects (che sfuma in modo diverso nello spazio dei pixel): il risultato è simile, non identico.",
+  "Una sola maschera per elemento; le maschere multiple con operazioni (aggiungi, sottrai) si ottengono con più elementi sovrapposti o con un tracciato composto con la regola evenodd.",
+  "Il pannello di default è a colore piatto (coloreA = coloreB): con un gradiente i due motori differiscono di un rumore di fondo (SSIM 0,994 invece di 0,998-0,9999) per la dithering del gradiente, non per la maschera. Provato: stesso tracciato, gradiente → 0,9942; colore piatto → 0,9979-0,9999."
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "pannello",
+    "property": "maskPath",
+    "equals": "M540 960 C560 940 580 960 570 990 C580 1010 560 1030 540 1020 C520 1030 500 1010 510 990 C500 960 520 940 540 960 Z"
+   },
+   {
+    "frame": "end",
+    "element": "pannello",
+    "property": "maskPath",
+    "equals": "M-200 -200 C300 -420 900 -260 1300 -160 C1500 400 1380 1200 1320 2100 C700 2300 100 2200 -300 2100 C-460 1400 -380 600 -200 -200 Z"
+   }
+  ]
+ }
+}

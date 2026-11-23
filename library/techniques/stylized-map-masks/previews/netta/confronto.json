@@ -1,0 +1,33 @@
+{
+  "compId": "stylized-map-masks--netta",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999975
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999983
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.99997
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.999991
+    }
+  ],
+  "creato": "2026-11-23T08:25:50.990Z",
+  "ssimMinimo": 0.99997
+}

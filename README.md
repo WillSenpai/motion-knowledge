@@ -7,7 +7,7 @@ Archivio di tecniche di motion design ispirate ad After Effects, tradotte in cod
 
 ## Tecniche
 <!-- tecniche:inizio -->
-195 tecniche in 15 categorie. Stato: R = Remotion, H = HyperFrames (impl. = implementata, valid. = fogli guardati e motori a confronto, proto = approssimata o con divario aperto, — = non implementata, rif. = voce di riferimento).
+197 tecniche in 15 categorie. Stato: R = Remotion, H = HyperFrames (impl. = implementata, valid. = fogli guardati e motori a confronto, proto = approssimata o con divario aperto, — = non implementata, rif. = voce di riferimento).
 
 ### effetto (74)
 - motion-008 [[light-sweep-text]] · R valid. · H valid.
@@ -111,6 +111,30 @@ Archivio di tecniche di motion design ispirate ad After Effects, tradotte in cod
 - motion-191 [[checkout-card-light-sweep]] · R impl. · H impl.
 - motion-195 [[timer-ring-stroke]] · R impl. · H impl.
 
+### forma (22)
+- motion-011 [[rounded-rect-expand]] · R valid. · H valid.
+- motion-020 [[shape-path-morph]] · R valid. · H valid.
+- motion-046 [[ombra-interna]] · R impl. · H impl.
+- motion-060 [[bounce-posizione-rotazione]] · R impl. · H impl.
+- motion-075 [[cambio-colore-fill-keyframe]] · R impl. · H impl.
+- motion-105 [[cerchio-espansione-impatto]] · R impl. · H impl.
+- motion-114 [[null-controller-spinta]] · R impl. · H impl.
+- motion-120 [[mask-path-animation]] · R impl. · H impl.
+- motion-122 [[roundness-morph]] · R impl. · H impl.
+- motion-124 [[outline-frame-shape]] · R impl. · H impl.
+- motion-126 [[gradient-background]] · R valid. · H valid.
+- motion-143 [[lancio-esplosione-elementi]] · R impl. · H impl.
+- motion-151 [[bezier-modeled-shape]] · R impl. · H impl.
+- motion-157 [[grid-background]] · R impl. · H impl.
+- motion-168 [[pen-arrow-shape]] · R impl. · H impl.
+- motion-169 [[pen-tip-draws-frame]] · R impl. · H impl.
+- motion-175 [[sfondo-duplicato-cresce-sfocato]] · R impl. · H impl.
+- motion-185 [[circle-follows-path]] · R impl. · H impl.
+- motion-188 [[gradient-stroke-frame]] · R impl. · H impl.
+- motion-189 [[stylized-map-masks]] · R valid. · H valid.
+- motion-196 [[stroke-flash-duplicate]] · R impl. · H impl.
+- motion-202 [[freeform-mask-reveal]] · R valid. · H valid.
+
 ### testo (21)
 - motion-040 [[typewriter-text]] · R impl. · H impl.
 - motion-041 [[text-slide-eased-peak]] · R impl. · H impl.
@@ -133,28 +157,6 @@ Archivio di tecniche di motion design ispirate ad After Effects, tradotte in cod
 - motion-184 [[per-letter-color-cycle]] · R impl. · H impl.
 - motion-193 [[text-base-cut-slit]] · R impl. · H impl.
 - motion-194 [[rotated-3d-text-fade]] · R valid. · H valid.
-
-### forma (20)
-- motion-011 [[rounded-rect-expand]] · R valid. · H valid.
-- motion-020 [[shape-path-morph]] · R valid. · H valid.
-- motion-046 [[ombra-interna]] · R impl. · H impl.
-- motion-060 [[bounce-posizione-rotazione]] · R impl. · H impl.
-- motion-075 [[cambio-colore-fill-keyframe]] · R impl. · H impl.
-- motion-105 [[cerchio-espansione-impatto]] · R impl. · H impl.
-- motion-114 [[null-controller-spinta]] · R impl. · H impl.
-- motion-120 [[mask-path-animation]] · R impl. · H impl.
-- motion-122 [[roundness-morph]] · R impl. · H impl.
-- motion-124 [[outline-frame-shape]] · R impl. · H impl.
-- motion-126 [[gradient-background]] · R valid. · H valid.
-- motion-143 [[lancio-esplosione-elementi]] · R impl. · H impl.
-- motion-151 [[bezier-modeled-shape]] · R impl. · H impl.
-- motion-157 [[grid-background]] · R impl. · H impl.
-- motion-168 [[pen-arrow-shape]] · R impl. · H impl.
-- motion-169 [[pen-tip-draws-frame]] · R impl. · H impl.
-- motion-175 [[sfondo-duplicato-cresce-sfocato]] · R impl. · H impl.
-- motion-185 [[circle-follows-path]] · R impl. · H impl.
-- motion-188 [[gradient-stroke-frame]] · R impl. · H impl.
-- motion-196 [[stroke-flash-duplicate]] · R impl. · H impl.
 
 ### transizione (15)
 - motion-010 [[slide-directional-blur]] · R valid. · H valid.

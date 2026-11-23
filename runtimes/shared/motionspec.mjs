@@ -105,7 +105,9 @@ export function risolviSpec(spec, override = {}) {
       fn = fnRev;
     }
     const keyframes = kf.map((k, i) => ({frame: Math.round(k.t * (durataFiglio - 1)), valore: k.valore, easing: fn[i], nomeEasing: k.nomeEasing}));
-    tracce.push({elemento: tr.element, proprieta: tr.property, unita: tr.unit || '', stagger, figli: n, keyframes, seme: tr.seed ?? 1, formato: {decimals: tr.decimals, prefix: tr.prefix, suffix: tr.suffix}, coloreOmbra: tr.shadowColor ? risolviValore(tr.shadowColor, P) : null});
+    tracce.push({elemento: tr.element, proprieta: tr.property, unita: tr.unit || '', stagger, figli: n, keyframes, seme: tr.seed ?? 1, formato: {decimals: tr.decimals, prefix: tr.prefix, suffix: tr.suffix}, coloreOmbra: tr.shadowColor ? risolviValore(tr.shadowColor, P) : null,
+      // maskPath: sfumatura (px), inversione e spazio delle coordinate del tracciato (default: tutta la composizione)
+      maskOpts: tr.property === 'maskPath' ? {feather: Number(risolviValore(tr.maskFeather ?? 0, P)) || 0, invert: !!risolviValore(tr.maskInvert ?? false, P), viewBox: tr.maskViewBox || [spec.canvas.width, spec.canvas.height]} : null});
   }
   // posterizeFps: il movimento avanza a scatti (es. 12 fps in una composizione a 30), come Posterize Time di After Effects
   const posterize = spec.posterizeFps !== undefined ? Number(risolviValore(spec.posterizeFps, P)) || 0 : 0;
@@ -149,7 +151,7 @@ export function rumore(seme, x) {
 }
 
 /** Proprietà che GSAP non sa interpolare come tween: in HyperFrames richiedono il campionatore (hf-seek). */
-export const PROPRIETA_CAMPIONATE = ['wiggle', 'd', 'chars', 'counter', 'stdDeviation', 'displaceScale', 'baseFrequency', 'seed', 'shift', 'mask', 'maskInv']; // mask: GSAP interpola male le stringhe radial-gradient (provato con edge-blur-mask: il livello spariva a metà)
+export const PROPRIETA_CAMPIONATE = ['wiggle', 'd', 'chars', 'counter', 'stdDeviation', 'displaceScale', 'baseFrequency', 'seed', 'shift', 'mask', 'maskInv', 'maskPath']; // mask: GSAP interpola male le stringhe radial-gradient (provato con edge-blur-mask: il livello spariva a metà)
 export function richiedeCampionatore(spec, posterize = spec.posterizeFps ? 1 : 0) {
   if (posterize) return true;
   if (spec.tracks.some((t) => PROPRIETA_CAMPIONATE.includes(t.property))) return true;
@@ -180,7 +182,7 @@ export function statoElemento(risolta, idElemento, f, i = 0) {
   if (risolta.posterize) { const passo = risolta.fps / risolta.posterize; f = Math.floor(f / passo + 1e-9) * passo; }
   const s = {};
   for (const tr of risolta.tracce) if (tr.elemento === idElemento) {
-    s[tr.proprieta] = {valore: campiona(tr, f, i), unita: tr.unita, coloreOmbra: tr.coloreOmbra, formato: tr.formato};
+    s[tr.proprieta] = {valore: campiona(tr, f, i), unita: tr.unita, coloreOmbra: tr.coloreOmbra, formato: tr.formato, maskOpts: tr.maskOpts};
     if (tr.proprieta === 'wiggle') {
       // [ampiezzaX px, ampiezzaY px, frequenza Hz, ampiezza rotazione °]: come il Wiggly Selector di After Effects,
       // offset di rumore diverso per ogni figlio (seme + i)
@@ -218,6 +220,7 @@ export function statoInCss(s) {
   if (s.bgPos) css.backgroundPosition = `${s.bgPos.valore[0]}% ${s.bgPos.valore[1]}%`;
   if (s.mask) css.WebkitMaskImage = css.maskImage = maskInCss(s.mask.valore, false);
   if (s.maskInv) css.WebkitMaskImage = css.maskImage = maskInCss(s.maskInv.valore, true);
+  if (s.maskPath) Object.assign(css, maskPathInCss(s.maskPath.valore, s.maskPath.maskOpts));
   if (s.color) css.color = s.color.valore;
   if (s.background) css.backgroundColor = s.background.valore;
   return css;
@@ -243,6 +246,21 @@ export function maskInCss([cx, cy, rx, ry, f], inverti) {
   return inverti
     ? `radial-gradient(ellipse ${rx}% ${ry}% at ${cx}% ${cy}%, transparent ${dentro}%, #000 100%)`
     : `radial-gradient(ellipse ${rx}% ${ry}% at ${cx}% ${cy}%, #000 ${dentro}%, transparent 100%)`;
+}
+
+/**
+ * Maschera a forma libera: un tracciato SVG (coordinate nello spazio `viewBox`, di norma la composizione) usato come maschera alfa.
+ * Il tracciato è animabile come `d` (morph fra tracciati con la stessa struttura). `feather` = sfumatura del bordo in px,
+ * `invert` = visibile fuori dalla forma (regola evenodd sul rettangolo intero + tracciato). Stesso codice per Remotion e HyperFrames:
+ * l'immagine SVG è un data URI, quindi il browser la disegna uguale in entrambi.
+ */
+export function maskPathInCss(d, {feather = 0, invert = false, viewBox = [1080, 1920]} = {}) {
+  const [w, h] = viewBox;
+  const percorso = invert ? `M0 0H${w}V${h}H0Z ${d}` : d;
+  const filtro = feather > 0 ? `<defs><filter id="f" filterUnits="userSpaceOnUse" x="${-w}" y="${-h}" width="${3 * w}" height="${3 * h}"><feGaussianBlur stdDeviation="${feather}"/></filter></defs>` : '';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${filtro}<path d="${percorso}" fill="#000" fill-rule="${invert ? 'evenodd' : 'nonzero'}"${feather > 0 ? ' filter="url(#f)"' : ''}/></svg>`;
+  const url = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  return {WebkitMaskImage: url, maskImage: url, WebkitMaskSize: '100% 100%', maskSize: '100% 100%', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat'};
 }
 
 /** clip: [alto, destra, basso, sinistra] in % → inset() (wipe e reveal rettangolari, come una maschera animata). */

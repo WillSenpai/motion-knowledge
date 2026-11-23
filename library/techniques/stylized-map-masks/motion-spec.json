@@ -1,0 +1,207 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-189",
+ "slug": "stylized-map-masks",
+ "name": "Mappa stilizzata con maschere a forma libera",
+ "category": "forma",
+ "version": "1.0.0",
+ "description": "Due masse di terra stilizzate disegnate come maschere a forma libera (tracciato con la penna) su livelli colorati: la seconda è la copia ruotata di 180° (nel tutorial è il duplicato specchiato e ruotato), con un altro colore. Le forme nascono dal centro e si aprono con un'espansione morbida; il tracciato è sostituibile.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 45,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "forma": {
+   "type": "string",
+   "default": "M170 640 L300 500 L470 470 L610 560 L640 720 L560 880 L400 940 L240 880 Z",
+   "label": "Tracciato finale della massa di terra (SVG, spazio 1080x1920)"
+  },
+  "formaIniziale": {
+   "type": "string",
+   "default": "M382 695 L392 684 L406 682 L417 689 L419 702 L413 714 L400 719 L387 714 Z",
+   "label": "Tracciato iniziale (stessa struttura della forma finale)"
+  },
+  "sfumatura": {
+   "type": "number",
+   "default": 3,
+   "label": "Sfumatura del bordo (px)",
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "unit": "px"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing dell'apertura",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ]
+  },
+  "coloreTerra": {
+   "type": "color",
+   "default": "#f2c14e",
+   "label": "Colore della prima massa"
+  },
+  "coloreCopia": {
+   "type": "color",
+   "default": "#e0533d",
+   "label": "Colore della copia ruotata"
+  },
+  "background": {
+   "type": "color",
+   "default": "#10223a",
+   "label": "Sfondo (mare)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "terraA",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1920px",
+    "backgroundColor": {
+     "param": "coloreTerra"
+    }
+   }
+  },
+  {
+   "id": "terraB",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "1080px",
+    "height": "1920px",
+    "backgroundColor": {
+     "param": "coloreCopia"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "terraA",
+   "property": "maskPath",
+   "maskFeather": {
+    "param": "sfumatura"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "formaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "forma"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "terraB",
+   "property": "maskPath",
+   "maskFeather": {
+    "param": "sfumatura"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "formaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "forma"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "terraB",
+   "property": "rotate",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 180
+    },
+    {
+     "t": 1,
+     "value": 180
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Due punti al centro delle forme (mare vuoto).",
+  "final": "Due masse di terra: la prima in alto a sinistra, la copia ruotata di 180° in basso a destra."
+ },
+ "constraints": [
+  "Maschere a forma libera: maskPath (tracciato SVG con sfumatura). Il duplicato è ruotato di 180° intorno al centro della composizione, non specchiato in orizzontale come nel tutorial (Flip Horizontal): la proprietà scale del motore è uniforme.",
+  "La forma della mappa è un poligono di 8 punti inventato (stima): nel video le maschere sono disegnate a mano sulla forma voluta."
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "terraA",
+    "property": "maskPath",
+    "equals": "M382 695 L392 684 L406 682 L417 689 L419 702 L413 714 L400 719 L387 714 Z"
+   },
+   {
+    "frame": "end",
+    "element": "terraA",
+    "property": "maskPath",
+    "equals": "M170 640 L300 500 L470 470 L610 560 L640 720 L560 880 L400 940 L240 880 Z"
+   },
+   {
+    "frame": "end",
+    "element": "terraB",
+    "property": "rotate",
+    "equals": 180
+   }
+  ]
+ }
+}

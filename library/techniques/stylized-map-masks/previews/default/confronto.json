@@ -1,0 +1,33 @@
+{
+  "compId": "stylized-map-masks",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99999
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999909
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999887
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.999875
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.999871
+    }
+  ],
+  "creato": "2026-11-23T08:25:17.376Z",
+  "ssimMinimo": 0.999871
+}
