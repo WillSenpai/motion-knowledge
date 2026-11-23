@@ -1,0 +1,65 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «apertura-dof-animata»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "apertura-dof-animata",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "4Bv00LnTXQ4",
+   "titolo": "I made SPOTIFY AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=4Bv00LnTXQ4&t=885s",
+   "minuti": [
+    "14:45",
+    "15:30"
+   ]
+  },
+  {
+   "id": "TAVb4EzhP1M",
+   "titolo": "How to Animate Storytelling Visuals (IShowSpeed at WrestleMania) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=TAVb4EzhP1M&t=1182s",
+   "minuti": [
+    "19:42",
+    "20:24"
+   ]
+  },
+  {
+   "id": "jczP2euorYc",
+   "titolo": "Creating UI Animation that feels 3D (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=jczP2euorYc&t=612s",
+   "minuti": [
+    "10:12",
+    "11:14"
+   ]
+  }
+ ],
+ "principio": "L'Aperture della camera è animata (0 → 200/300, o 150 → 0) con piano di fuoco fisso sul logo o sul pulsante: la scena passa da nitida a sfocata e viceversa, guidando lo sguardo.",
+ "passi_ae": [
+  "Camera options: attivare depth of field",
+  "Aperture a 0 con keyframe, poi 300 più avanti, poi 600",
+  "Focus distance regolato dalla vista custom sulla barra",
+  "Camera options: attivare Depth of Field",
+  "Aperture a 0 con stopwatch, avanzare e impostare 200",
+  "Focus distance sul logo nella Custom View 1, poi Aperture a 300",
+  "Camera options: Depth of Field attivato, Aperture 150",
+  "Keyframe di aperture a 0 all'inizio, con timing dell'effetto",
+  "Focus distance impostato sul pulsante 'subscribe' (vista laterale)",
+  "Aperture ridotta a 50"
+ ],
+ "keywords": [
+  "apertura",
+  "della",
+  "profondità",
+  "campo",
+  "animata",
+  "dof"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

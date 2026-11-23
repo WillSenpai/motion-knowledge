@@ -1,0 +1,33 @@
+{
+  "compId": "rotoscope-text-behind-subject--veloce-power4",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.996141
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.994928
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.994592
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.994189
+    },
+    {
+      "frame": 17,
+      "secondi": 0.5667,
+      "ssim": 0.993837
+    }
+  ],
+  "creato": "2026-11-23T11:37:32.577Z",
+  "ssimMinimo": 0.993837
+}

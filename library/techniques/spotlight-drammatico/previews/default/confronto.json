@@ -1,0 +1,33 @@
+{
+  "compId": "spotlight-drammatico",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.991017
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.991016
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.990904
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.989761
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.876805
+    }
+  ],
+  "creato": "2026-11-23T11:48:38.309Z",
+  "ssimMinimo": 0.876805
+}

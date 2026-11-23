@@ -1,0 +1,299 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-222",
+ "slug": "rotoscope-text-behind-subject",
+ "name": "Testo dietro il soggetto (rotoscopia)",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Il soggetto isolato con Rotobrush (ritaglio con alpha) sta sopra il testo, che a sua volta sta sopra lo sfondo: il testo passa dietro la testa. Il testo viene scalato per coprire la zona dietro il soggetto. Si usano due immagini: sfondo e soggetto con alpha; senza immagini, una sagoma di fallback.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "BEHIND",
+   "label": "Testo"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 300,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "sfondo": {
+   "type": "string",
+   "default": "",
+   "label": "Sfondo: file o URL (vuoto = gradiente)"
+  },
+  "soggetto": {
+   "type": "string",
+   "default": "",
+   "label": "Soggetto con alpha (PNG ritagliato) o URL (vuoto = sagoma a gradiente)"
+  },
+  "scalaIniziale": {
+   "type": "number",
+   "default": 0.8,
+   "label": "Scala iniziale del testo",
+   "min": 0.2,
+   "max": 3,
+   "step": 0.05
+  },
+  "scalaFinale": {
+   "type": "number",
+   "default": 1.15,
+   "label": "Scala finale del testo (copre la zona dietro la testa)",
+   "min": 0.2,
+   "max": 3,
+   "step": 0.05
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing del testo",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.out"
+   ]
+  },
+  "ombra": {
+   "type": "number",
+   "default": 0.4,
+   "label": "Ombra del testo sullo sfondo (0-1)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "isolation": "isolate"
+   }
+  },
+  {
+   "id": "sfondoImg",
+   "type": "image",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "sfondo",
+     "url": true,
+     "fallback": "linear-gradient(170deg, #2a4d8f 0%, #101a38 100%)"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "position": "relative",
+    "zIndex": 0,
+    "whiteSpace": "nowrap"
+   }
+  },
+  {
+   "id": "soggettoImg",
+   "type": "image",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": 1,
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "soggetto",
+     "url": true,
+     "fallback": "radial-gradient(ellipse 15% 9% at 50% 47%, #e8b48a 0%, #e8b48a 98%, transparent 100%), radial-gradient(ellipse 36% 20% at 50% 80%, #1d2433 0%, #1d2433 98%, transparent 100%), radial-gradient(ellipse 6% 5% at 50% 59%, #e8b48a 0%, #e8b48a 98%, transparent 100%)"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "testo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "scalaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.2,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "shadow",
+   "shadowColor": "#000000",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      16,
+      40,
+      {
+       "param": "ombra"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Sfondo con soggetto; il testo è invisibile.",
+  "final": "Testo grande tra sfondo e soggetto: le lettere centrali sono coperte dalla testa e dal corpo."
+ },
+ "constraints": [
+  "La rotoscopia (Rotobrush, Freeze, Refine Edge) non è un'operazione di rendering: la sagoma del soggetto arriva come immagine PNG con alpha nel parametro «soggetto». Senza file una sagoma generica (testa, spalle) mostra l'ordine dei livelli sfondo → testo → soggetto.",
+  "Shift Edge -15 / -50, Chatter 50%, Feather 5 sono controlli del ritaglio e non sono modellati: l'alpha del PNG dev'essere già pulita. Un frame congelato = un'immagine fissa (nessun movimento del soggetto).",
+  "Stimati: scala del testo 0,8 → 1,15 (Bart «scala il testo per coprire la zona dietro la testa» senza valori), durata 30 fotogrammi, expo.out, ombra 0,4.",
+  "Con il testo di default («BEHIND», 300 px) la testa di fallback copre le lettere centrali: se cambi testo o dimensione, controlla che la sagoma ne copra una parte."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "scale",
+    "equals": 0.8,
+    "when": {
+     "scalaIniziale": 0.8
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "scale",
+    "equals": 1.15,
+    "when": {
+     "scalaFinale": 1.15
+    }
+   }
+  ]
+ }
+}

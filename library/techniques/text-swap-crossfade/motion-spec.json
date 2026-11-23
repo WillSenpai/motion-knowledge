@@ -1,0 +1,79 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-215",
+ "slug": "text-swap-crossfade",
+ "name": "Cambio testo con dissolvenza",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Una parola esce scendendo e svanendo in un istante, mentre la successiva entra salendo da 0% a 100% di opacità, con un fotogramma di sfasamento tra i due livelli per un cambio più fluido (Ctrl+D sul livello, keyframe spostati).",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "testoA": {"type": "string", "default": "UNO", "label": "Parola in uscita"},
+  "testoB": {"type": "string", "default": "DUE", "label": "Parola in entrata"},
+  "durationInFrames": {"type": "integer", "default": 30, "min": 8, "max": 600, "label": "Durata (fotogrammi)"},
+  "distanza": {"type": "number", "default": 160, "min": 0, "max": 800, "step": 10, "unit": "px", "label": "Spostamento verticale (px)"},
+  "tUscita": {"type": "number", "default": 0.4, "min": 0.05, "max": 0.9, "step": 0.01, "label": "Inizio uscita della prima parola (0-1)"},
+  "tEntrata": {"type": "number", "default": 0.4333, "min": 0.05, "max": 0.9, "step": 0.0001, "label": "Inizio entrata della seconda (0-1; +1 fotogramma a 30 fotogrammi)"},
+  "tFine": {"type": "number", "default": 0.8, "min": 0.15, "max": 1, "step": 0.01, "label": "Fine del movimento (0-1)"},
+  "easingEntrata": {"type": "easing", "default": "expo.out", "suggested": ["expo.out", "power4.out", "power3.out"], "label": "Easing dell'entrata"},
+  "easingUscita": {"type": "easing", "default": "power3.in", "suggested": ["power3.in", "power2.in", "expo.in"], "label": "Easing dell'uscita"},
+  "colorA": {"type": "color", "default": "#f4efe6", "label": "Colore della prima parola"},
+  "colorB": {"type": "color", "default": "#ff8a3d", "label": "Colore della seconda parola"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 240, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+  "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "gruppoA", "type": "group", "parent": "frame"},
+  {"id": "testoA", "type": "text", "parent": "gruppoA", "text": {"param": "testoA"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "colorA"}}},
+  {"id": "gruppoB", "type": "group", "parent": "frame"},
+  {"id": "testoB", "type": "text", "parent": "gruppoB", "text": {"param": "testoB"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "colorB"}}}
+ ],
+ "tracks": [
+  {"element": "gruppoA", "property": "translate", "unit": "px", "keyframes": [
+   {"t": 0, "value": [0, 0]},
+   {"t": {"param": "tUscita"}, "value": [0, 0]},
+   {"t": {"param": "tFine"}, "value": [0, {"param": "distanza"}], "easing": {"param": "easingUscita"}},
+   {"t": 1, "value": [0, {"param": "distanza"}]}]},
+  {"element": "gruppoA", "property": "opacity", "keyframes": [
+   {"t": 0, "value": 1},
+   {"t": {"param": "tUscita"}, "value": 1},
+   {"t": {"param": "tFine"}, "value": 0, "easing": {"param": "easingUscita"}},
+   {"t": 1, "value": 0}]},
+  {"element": "gruppoB", "property": "translate", "unit": "px", "keyframes": [
+   {"t": 0, "value": [0, {"param": "distanza"}]},
+   {"t": {"param": "tEntrata"}, "value": [0, {"param": "distanza"}]},
+   {"t": {"param": "tFine"}, "value": [0, 0], "easing": {"param": "easingEntrata"}},
+   {"t": 1, "value": [0, 0]}]},
+  {"element": "gruppoB", "property": "opacity", "keyframes": [
+   {"t": 0, "value": 0},
+   {"t": {"param": "tEntrata"}, "value": 0},
+   {"t": {"param": "tFine"}, "value": 1, "easing": {"param": "easingEntrata"}},
+   {"t": 1, "value": 1}]}
+ ],
+ "states": {
+  "initial": "La prima parola è al centro; la seconda è nascosta, sotto di 160 px.",
+  "final": "La seconda parola è al centro; la prima è uscita verso il basso."
+ },
+ "constraints": [
+  "Stimati: distanza di 160 px, uscita al 40% della durata, fine del movimento all'80% (il tutorial non dà valori). Lo sfasamento di 1 fotogramma (valore dichiarato) è tEntrata − tUscita ≈ 0,0333 su 30 fotogrammi; con altre durate va ricalcolato (1 / (durata − 1)).",
+  "Esce scendendo e svanendo, entra salendo: il tutorial dice «scende» per la parola in uscita e «sale» per la successiva. Le altre varianti (svanire sul posto, taglio sull'impatto) si ottengono con distanza 0 o con tFine vicino a tUscita.",
+  "Easing: uscita power3.in, entrata expo.out (curva con coda lunga, come i keyframe «allargati» del tutorial).",
+  "Il parlato non dà numeri sull'opacità oltre «a 0%»: l'uscita arriva a 0, l'entrata a 1."
+ ],
+ "requires": ["easing-curves"],
+ "validation": {
+  "checks": [
+   {"frame": 0, "element": "gruppoA", "property": "translate", "equals": [0, 0]},
+   {"frame": 0, "element": "gruppoA", "property": "opacity", "equals": 1},
+   {"frame": 0, "element": "gruppoB", "property": "opacity", "equals": 0},
+   {"frame": 0, "element": "gruppoB", "property": "translate", "equals": [0, 160], "when": {"distanza": 160}},
+   {"frame": "end", "element": "gruppoA", "property": "opacity", "equals": 0},
+   {"frame": "end", "element": "gruppoB", "property": "opacity", "equals": 1},
+   {"frame": "end", "element": "gruppoB", "property": "translate", "equals": [0, 0]}
+  ]
+ }
+}

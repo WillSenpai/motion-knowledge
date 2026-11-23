@@ -309,6 +309,23 @@ export function primitiveFiltro(tipo, v = {}) {
         ['feBlend', {in: 'r2', in2: 'g', mode: 'screen', result: 'rg'}],
         ['feBlend', {in: 'rg', in2: 'b2', mode: 'screen'}]];
     }
+    case 'posterize': { // Posterize di After Effects: v.levels livelli per canale (statico)
+      const n = Math.max(2, Math.round(v.levels ?? 8)), t = Array.from({length: n}, (_, k) => +(k / (n - 1)).toFixed(4)).join(' ');
+      return [['feComponentTransfer', {in: 'SourceGraphic'}, [['feFuncR', {type: 'discrete', tableValues: t}], ['feFuncG', {type: 'discrete', tableValues: t}], ['feFuncB', {type: 'discrete', tableValues: t}]]]];
+    }
+    case 'threshold': { // CC Threshold: bianco sopra la soglia di luminanza v.threshold (0..1), nero sotto
+      const s = Math.min(1, Math.max(0, v.threshold ?? 0.5)), t = Array.from({length: 100}, (_, k) => (k / 100 < s ? 0 : 1)).join(' ');
+      return [['feColorMatrix', {in: 'SourceGraphic', type: 'matrix', values: '0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0', result: 'luma'}],
+        ['feComponentTransfer', {in: 'luma'}, [['feFuncR', {type: 'discrete', tableValues: t}], ['feFuncG', {type: 'discrete', tableValues: t}], ['feFuncB', {type: 'discrete', tableValues: t}]]]];
+    }
+    case 'pixelate': { // Mosaic: blocchi di v.blockSize px (statico): campiona il pixel centrale di ogni blocco e lo espande
+      const b = Math.max(2, Math.round(v.blockSize ?? 20)), m = b / 2;
+      return [['feFlood', {x: m - 0.5, y: m - 0.5, width: 1, height: 1, result: 'punto'}],
+        ['feComposite', {in: 'punto', width: b, height: b, result: 'cella'}],
+        ['feTile', {in: 'cella', result: 'griglia'}],
+        ['feComposite', {in: 'SourceGraphic', in2: 'griglia', operator: 'in', result: 'campione'}],
+        ['feMorphology', {in: 'campione', operator: 'dilate', radius: m}]];
+    }
     default: throw new Error(`filtro sconosciuto: ${tipo}`);
   }
 }

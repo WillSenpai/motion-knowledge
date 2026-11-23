@@ -1,0 +1,38 @@
+{
+  "compId": "fill-color-change",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999962
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999962
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999962
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.999962
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.99998
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.99998
+    }
+  ],
+  "creato": "2026-11-23T11:44:30.127Z",
+  "ssimMinimo": 0.999962
+}

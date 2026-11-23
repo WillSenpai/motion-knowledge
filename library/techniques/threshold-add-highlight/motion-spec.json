@@ -1,0 +1,57 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-212",
+ "slug": "threshold-add-highlight",
+ "name": "CC Threshold con Add",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "CC Threshold (60-70) su un livello di regolazione isola le zone luminose in bianco e nero; con la modalità Add il nero non aggiunge nulla e resta solo il bianco, che evidenzia il soggetto luminoso. Qui una copia della scena passa per il filtro soglia ed è sommata (plus-lighter) alla scena originale.",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "text": {"type": "string", "default": "SOGGETTO", "label": "Testo"},
+  "durationInFrames": {"type": "integer", "default": 24, "min": 4, "max": 600, "label": "Durata (fotogrammi)"},
+  "soglia": {"type": "number", "default": 65, "min": 0, "max": 100, "step": 1, "label": "Soglia di luminanza (CC Threshold: 60-70)"},
+  "intensita": {"type": "number", "default": 1, "min": 0, "max": 1, "step": 0.05, "label": "Intensità dell'evidenza (opacità finale)"},
+  "easing": {"type": "easing", "default": "power2.inOut", "suggested": ["power2.inOut", "expo.out", "sine.inOut"], "label": "Easing"},
+  "immagine": {"type": "string", "default": "", "label": "Immagine o video del soggetto: file o URL (vuoto = gradiente con disco luminoso)"},
+  "color": {"type": "color", "default": "#f4efe6", "label": "Colore del testo"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 140, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+  "background": {"type": "color", "default": "#05060a", "label": "Sfondo"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "fxSoglia", "type": "filter", "parent": "frame", "attrs": {"tipo": "threshold", "threshold": {"param": "soglia", "scale": 0.01}}},
+  {"id": "scena", "type": "group", "parent": "frame", "style": {"isolation": "isolate"}},
+  {"id": "sfondoScena", "type": "image", "parent": "scena", "style": {"position": "absolute", "left": "0px", "top": "0px", "width": "100%", "height": "100%", "zIndex": -1, "backgroundSize": "cover", "backgroundImage": {"param": "immagine", "url": true, "fallback": "radial-gradient(circle at 50% 38%, #fff6dc 0%, #c9a46a 14%, #3a4a6b 40%, #0a0d16 75%)"}}},
+  {"id": "testo", "type": "text", "parent": "scena", "text": {"param": "text"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}},
+  {"id": "evidenza", "type": "group", "parent": "frame", "style": {"filter": "url(#fxSoglia)", "mixBlendMode": "plus-lighter"}},
+  {"id": "sfondoCopia", "type": "image", "parent": "evidenza", "style": {"position": "absolute", "left": "0px", "top": "0px", "width": "100%", "height": "100%", "zIndex": -1, "backgroundSize": "cover", "backgroundImage": {"param": "immagine", "url": true, "fallback": "radial-gradient(circle at 50% 38%, #fff6dc 0%, #c9a46a 14%, #3a4a6b 40%, #0a0d16 75%)"}}},
+  {"id": "testoCopia", "type": "text", "parent": "evidenza", "text": {"param": "text"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}}
+ ],
+ "tracks": [
+  {"element": "evidenza", "property": "opacity", "keyframes": [
+   {"t": 0, "value": 0},
+   {"t": 1, "value": {"param": "intensita"}, "easing": {"param": "easing"}}]}
+ ],
+ "states": {
+  "initial": "Scena originale, nessuna evidenza (opacità 0 del livello Add).",
+  "final": "Le zone sopra la soglia sono sommate in bianco puro sulla scena: il soggetto luminoso risalta, il resto resta com'è."
+ },
+ "constraints": [
+  "Il livello di regolazione di AE agisce su tutto ciò che sta sotto: qui la scena è duplicata (stessi elementi nello stesso ordine) e la copia passa per il filtro SVG threshold. Per un contenuto diverso dal testo, duplicare gli elementi anche in «evidenza».",
+  "Soglia 60-70 del tutorial letta come percentuale di luminanza (default 65, stimato): il filtro lavora in luminanza Rec.709 e il risultato può discostarsi dal CC Threshold; ritoccare il parametro a occhio.",
+  "Add = mix-blend-mode plus-lighter: il nero aggiunge 0 e sparisce, come la modalità Add di AE. L'ingresso è un'opacità animata 0 → 1 (stimata, il tutorial non dà un tempo).",
+  "Il filtro threshold è statico: la soglia non si anima, solo l'opacità dell'evidenza.",
+  "Senza immagine il «soggetto» è il testo più un disco luminoso nel gradiente di ripiego; con un file reale in «immagine» si evidenzia il vero soggetto."
+ ],
+ "requires": ["easing-curves"],
+ "validation": {
+  "checks": [
+   {"frame": 0, "element": "evidenza", "property": "opacity", "equals": 0},
+   {"frame": "end", "element": "evidenza", "property": "opacity", "equals": 1, "when": {"intensita": 1}}
+  ]
+ }
+}

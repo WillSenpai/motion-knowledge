@@ -1,0 +1,499 @@
+[
+ {
+  "id": "motion-218",
+  "slug": "spot-colorati-contrasto",
+  "nome": "Spot colorati e livelli che ignorano le luci",
+  "categoria": "3d",
+  "frequenza": 2,
+  "sintesi": "Due spot di colore diverso (blu sopra, altro sotto) illuminano l'immagine da posizioni separate per un contrasto cromatico futuristico; Accepts Lights disattivato su un livello lo mantiene visibile e colorabile.",
+  "capacita": [
+   "light",
+   "3d",
+   "color",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Properties > Material Options: Accepts Lights disattivato (detto 'accept slides')",
+   "Sfondo con opacità abbassata con T, colore aggiunto",
+   "Colore della luce cambiato in blu",
+   "Comp 1920x1080, immagine su camera con null e cam control",
+   "Layer > New > Light > Spot, colore blu come primo tentativo",
+   "Luce posizionata in alto sull'immagine",
+   "Luce duplicata e spostata più in basso, colore viola poi rosso",
+   "Luce superiore provata in verde, poi arancione, scelto come colore finale",
+   "Testo: Accepts Lights disattivato, così non viene colpito dalle luci"
+  ],
+  "valori": {
+   "colori_provati": "blu, viola, rosso, verde, arancione"
+  },
+  "fonti": [
+   {
+    "id": "T1031",
+    "video": "dnNc-1Pn2xw",
+    "titolo": "I just spilled 3D Sauce",
+    "minuti": [
+     "3:19",
+     "3:40"
+    ],
+    "url": "https://www.youtube.com/watch?v=dnNc-1Pn2xw&t=199s",
+    "verifica": true
+   },
+   {
+    "id": "T1059",
+    "video": "ebimcRpbSQg",
+    "titolo": "Minimalistic Animation: Less, but Better",
+    "minuti": [
+     "0:30",
+     "3:25"
+    ],
+    "url": "https://www.youtube.com/watch?v=ebimcRpbSQg&t=30s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-219",
+  "slug": "rack-focus-profondita-di-campo",
+  "nome": "Rack focus con profondità di campo",
+  "categoria": "camera",
+  "frequenza": 12,
+  "sintesi": "Con Depth of Field attivo (Aperture 150-500) il piano a fuoco è deciso dal Focus Distance (rettangolo in Custom View): tutto il resto sfuma. Keyframando il Focus Distance il fuoco passa da sfondo a soggetto a testo o logo.",
+  "capacita": [
+   "camera",
+   "depth-of-field",
+   "blur"
+  ],
+  "passi_ae": [
+   "Camera options: attivare depth of field, qualità alta per il costo",
+   "Vista custom 1 per posizionare il rettangolo di focus sul soggetto",
+   "Keyframe di focus distance, poi spostarlo verso il testo nel momento in cui è visibile",
+   "Aumentare l'aperture per sfocare il soggetto; keyframe su aperture per disattivarlo più avanti",
+   "Tornare allo sfondo a metà animazione per mostrare entrambi",
+   "Nelle opzioni della camera attivare Depth of Field",
+   "Impostare Aperture a 500",
+   "Spostare il triangolo di focus sul testo o sulla barra di ricerca",
+   "Creare un keyframe di Focus Distance, spostarsi avanti e regolarlo finche' il testo e' a fuoco",
+   "Camera Options > Depth of Field: attivare",
+   "Aperture: basso (zero = tutto nitido), alto = piu sfocato",
+   "Nella vista Custom View 1 il rettangolo della camera mostra il Focus Distance; portarlo sul testo",
+   "Ultimo frame: allineare Focus Distance al testo",
+   "Cronometro su Focus Distance per cambiare il fuoco nel tempo; graph con picco a sinistra",
+   "Camera Options: attiva Depth of Field; regola Focus Distance sullo sfondo",
+   "Keyframe di Focus Distance e spostamento del rettangolo di fuoco sul titolo in primo piano",
+   "Aperture a 170, perché il valore precedente era troppo basso",
+   "Tutti i keyframe selezionati e grafico medio",
+   "Camera Options: attivare Depth of Field",
+   "Rettangolo di Focus Distance (nella Custom View) portato sul testo",
+   "Aumentare l'Aperture: le forme escono dal fuoco",
+   "Impostare Focus Distance sui blocchi tramite la seconda finestra",
+   "Aumentare Aperture",
+   "Camera Options: Depth of Field attivo, Aperture a 200",
+   "Focus Distance con keyframe, prima sull'uomo e poi sul testo"
+  ],
+  "valori": {
+   "aperture": 200,
+   "aperture_visto_nel_video": 570,
+   "apertura": 250,
+   "apertura_alternativa": 400,
+   "aperture_prova": 350,
+   "aperture_finale": 75,
+   "apertura_diaframma": "20-30"
+  },
+  "fonti": [
+   {
+    "id": "T0079",
+    "video": "3dCImrHBHD0",
+    "titolo": "The Editing Style Every Editor Should Learn | After Effects",
+    "minuti": [
+     "28:44",
+     "30:57"
+    ],
+    "url": "https://www.youtube.com/watch?v=3dCImrHBHD0&t=1724s",
+    "verifica": true
+   },
+   {
+    "id": "T0196",
+    "video": "7uu3rbpD2vM",
+    "titolo": "Creating 3D Scene from Scratch",
+    "minuti": [
+     "6:32",
+     "6:53"
+    ],
+    "url": "https://www.youtube.com/watch?v=7uu3rbpD2vM&t=392s",
+    "verifica": true
+   },
+   {
+    "id": "T0267",
+    "video": "ADv2S5wsB54",
+    "titolo": "My Techniques for Viral 3D Editing",
+    "minuti": [
+     "0:43",
+     "3:02"
+    ],
+    "url": "https://www.youtube.com/watch?v=ADv2S5wsB54&t=43s",
+    "verifica": true
+   },
+   {
+    "id": "T0449",
+    "video": "H5rGPLmVjhs",
+    "titolo": "Slow It Down (3D Editing)",
+    "minuti": [
+     "5:12",
+     "5:58"
+    ],
+    "url": "https://www.youtube.com/watch?v=H5rGPLmVjhs&t=312s",
+    "verifica": true
+   },
+   {
+    "id": "T0533",
+    "video": "LFlr05B9crM",
+    "titolo": "Steal This 3D Technique to SKYROCKET Engagement on Instagram",
+    "minuti": [
+     "4:39",
+     "4:59"
+    ],
+    "url": "https://www.youtube.com/watch?v=LFlr05B9crM&t=279s",
+    "verifica": true
+   },
+   {
+    "id": "T1115",
+    "video": "ghKIjJfIGyo",
+    "titolo": "Steal My Editing Workflow",
+    "minuti": [
+     "10:27",
+     "10:47"
+    ],
+    "url": "https://www.youtube.com/watch?v=ghKIjJfIGyo&t=627s",
+    "verifica": true
+   },
+   {
+    "id": "T1165",
+    "video": "h9iER4TgUDg",
+    "titolo": "Steal that 3D Animation to get views on Instagram",
+    "minuti": [
+     "16:23",
+     "17:26"
+    ],
+    "url": "https://www.youtube.com/watch?v=h9iER4TgUDg&t=983s",
+    "verifica": true
+   },
+   {
+    "id": "T1298",
+    "video": "o99OBn458K0",
+    "titolo": "BartVFX creates 3D Animation",
+    "minuti": [
+     "8:04",
+     "8:48"
+    ],
+    "url": "https://www.youtube.com/watch?v=o99OBn458K0&t=484s",
+    "verifica": true
+   },
+   {
+    "id": "T1370",
+    "video": "qnMmGx6_fbM",
+    "titolo": "These Minimalistic Animations are The Viral Code",
+    "minuti": [
+     "4:20",
+     "5:32"
+    ],
+    "url": "https://www.youtube.com/watch?v=qnMmGx6_fbM&t=260s",
+    "verifica": true
+   },
+   {
+    "id": "T1392",
+    "video": "qsFpXYhL15A",
+    "titolo": "Full 3D Animation Tutorial (Watch me edit)",
+    "minuti": [
+     "13:45",
+     "14:29"
+    ],
+    "url": "https://www.youtube.com/watch?v=qsFpXYhL15A&t=825s",
+    "verifica": true
+   },
+   {
+    "id": "T1450",
+    "video": "tT2KzNIVyhk",
+    "titolo": "I Accidentally Created a SICK 3D Edit",
+    "minuti": [
+     "7:14",
+     "7:36"
+    ],
+    "url": "https://www.youtube.com/watch?v=tT2KzNIVyhk&t=434s",
+    "verifica": true
+   },
+   {
+    "id": "T1495",
+    "video": "wPUDhGWc8-w",
+    "titolo": "Full 3D Viral Editing by BartVFX",
+    "minuti": [
+     "7:48",
+     "8:10"
+    ],
+    "url": "https://www.youtube.com/watch?v=wPUDhGWc8-w&t=468s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-220",
+  "slug": "apertura-dof-animata",
+  "nome": "Apertura della profondità di campo animata",
+  "categoria": "camera",
+  "frequenza": 3,
+  "sintesi": "L'Aperture della camera è animata (0 → 200/300, o 150 → 0) con piano di fuoco fisso sul logo o sul pulsante: la scena passa da nitida a sfocata e viceversa, guidando lo sguardo.",
+  "capacita": [
+   "camera",
+   "depth-of-field",
+   "blur"
+  ],
+  "passi_ae": [
+   "Camera options: attivare depth of field",
+   "Aperture a 0 con keyframe, poi 300 più avanti, poi 600",
+   "Focus distance regolato dalla vista custom sulla barra",
+   "Camera options: attivare Depth of Field",
+   "Aperture a 0 con stopwatch, avanzare e impostare 200",
+   "Focus distance sul logo nella Custom View 1, poi Aperture a 300",
+   "Camera options: Depth of Field attivato, Aperture 150",
+   "Keyframe di aperture a 0 all'inizio, con timing dell'effetto",
+   "Focus distance impostato sul pulsante 'subscribe' (vista laterale)",
+   "Aperture ridotta a 50",
+   "Alt+clic sullo stopwatch del Point of Interest, espressione wiggle(1, 12)"
+  ],
+  "valori": {
+   "aperture_iniziale": 0,
+   "aperture_intermedia": 300,
+   "aperture_finale": 50,
+   "apertura_iniziale": 0,
+   "apertura_finale": 200,
+   "apertura_alternativa": 300,
+   "aperture_valore_iniziale": 150,
+   "aperture_keyframe": 0,
+   "wiggle_point_of_interest": "1, 12"
+  },
+  "fonti": [
+   {
+    "id": "T0122",
+    "video": "4Bv00LnTXQ4",
+    "titolo": "I made SPOTIFY AD and showed you how",
+    "minuti": [
+     "14:45",
+     "15:30"
+    ],
+    "url": "https://www.youtube.com/watch?v=4Bv00LnTXQ4&t=885s",
+    "verifica": true
+   },
+   {
+    "id": "T0732",
+    "video": "TAVb4EzhP1M",
+    "titolo": "How to Animate Storytelling Visuals (IShowSpeed at WrestleMania)",
+    "minuti": [
+     "19:42",
+     "20:24"
+    ],
+    "url": "https://www.youtube.com/watch?v=TAVb4EzhP1M&t=1182s",
+    "verifica": true
+   },
+   {
+    "id": "T1223",
+    "video": "jczP2euorYc",
+    "titolo": "Creating UI Animation that feels 3D",
+    "minuti": [
+     "10:12",
+     "11:14"
+    ],
+    "url": "https://www.youtube.com/watch?v=jczP2euorYc&t=612s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-221",
+  "slug": "carosello-cilindrico-polaroid",
+  "nome": "Cilindro di polaroid che orbita",
+  "categoria": "3d",
+  "frequenza": 1,
+  "sintesi": "Polaroid precomposte disposte su un cilindro (CC Cylinder) ruotano attorno al soggetto con Y Rotation animata; il rendering diviso Inside/Outside fa passare le immagini posteriori dietro il soggetto. Approssimabile con card su un anello ruotato in CSS 3D.",
+  "capacita": [
+   "3d",
+   "rotate",
+   "image",
+   "depth-of-field"
+  ],
+  "passi_ae": [
+   "Precomporre ogni Polaroid con una propria composizione, poi precomporre il gruppo in una composizione Cylinder.",
+   "Applicare CC Cylinder al livello: è già 3D e i Polaroid si attaccano al corpo.",
+   "Impostare la composizione Cylinder in larghezza 3000 e altezza 1200 per evitare tagli.",
+   "Impostare Render su Outside sul primo cilindro e duplicarlo con Render su Inside, posizionandolo sotto il video rotobrush.",
+   "Impostare Radius a 105, Z Position a 0 e Y Rotation con keyframe da 0 a 320 con F9 e Graph Editor (picco a sinistra)."
+  ],
+  "valori": {
+   "larghezza_composizione": 3000,
+   "altezza_composizione": 1200,
+   "radius": 105,
+   "y_rotation_gradi": 320,
+   "z_position": 0
+  },
+  "fonti": [
+   {
+    "id": "T1304",
+    "video": "o9WsUnpWj_Y",
+    "titolo": "You won't believe the results!",
+    "minuti": [
+     "3:53",
+     "7:27"
+    ],
+    "url": "https://www.youtube.com/watch?v=o9WsUnpWj_Y&t=233s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-222",
+  "slug": "rotoscope-text-behind-subject",
+  "nome": "Rotoscopia del soggetto e testo dietro",
+  "categoria": "effetto",
+  "frequenza": 4,
+  "sintesi": "Rotobrush su un frame (poi Freeze) o sulla clip isola il soggetto; bordo ripulito con Shift Edge, Chatter e Feather. Il testo inserito tra il soggetto ritagliato e lo sfondo passa dietro la testa; un singolo frame congelato dà un ritaglio fermo.",
+  "capacita": [
+   "footage",
+   "mask-shape",
+   "image"
+  ],
+  "passi_ae": [
+   "Trim della clip a un frame; doppio clic sul layer; strumento Rotobrush",
+   "Trascinare sul corpo del soggetto; Alt per deselezionare; attenzione alle scarpe",
+   "Freeze, poi tornare alla finestra principale",
+   "Shift Edge a -50 per eliminare le macchie bianche",
+   "Precomposizione del layer (nome 'Man'), poi Time Freeze Frame",
+   "Doppio click sul layer, Rotobrush sul corpo, attenzione ai bordi della testa",
+   "Congelare il frame (Freeze Frame) e duplicare il layer",
+   "Sul layer originale eliminare il Rotobrush",
+   "Testo tra i due layer, spostato in avanti nel tempo",
+   "Scalare il testo per coprire la zona dietro la testa",
+   "Trim del layer a un frame; doppio clic; strumento Rotobrush",
+   "Trascinare sul corpo del soggetto; Alt per deselezionare",
+   "Precomp 'man'; Time > Freeze Frame; precomp di nuovo",
+   "Doppio clic sulla clip al primo frame; strumento Rotobrush",
+   "Ctrl+trascinare per aumentare la dimensione del cerchio; selezionare il soggetto; Alt per deselezionare",
+   "Refine Edge sui capelli: dipende dalla luce e puo non funzionare",
+   "Window > Preview, Play per la scansione; Freeze al termine",
+   "Shift Edge a -15 per eliminare l'area di errore",
+   "Chatter al 50%; Feather a 5; contrasto da regolare"
+  ],
+  "valori": {
+   "shift_edge": -15,
+   "chatter_percentuale": 50,
+   "feather": 5
+  },
+  "fonti": [
+   {
+    "id": "T0320",
+    "video": "CgaCC9IBpaw",
+    "titolo": "Make Your Videos Pop With That Shadow Trick",
+    "minuti": [
+     "0:23",
+     "1:05"
+    ],
+    "url": "https://www.youtube.com/watch?v=CgaCC9IBpaw&t=23s",
+    "verifica": true
+   },
+   {
+    "id": "T0509",
+    "video": "KBatNPKypYA",
+    "titolo": "Get More Views with 3 Easy Hook Tricks",
+    "minuti": [
+     "1:56",
+     "3:02"
+    ],
+    "url": "https://www.youtube.com/watch?v=KBatNPKypYA&t=116s",
+    "verifica": true
+   },
+   {
+    "id": "T0629",
+    "video": "Od7ERuG9mX4",
+    "titolo": "BartVFX 3D Viral Reel Recreated",
+    "minuti": [
+     "0:00",
+     "1:00"
+    ],
+    "url": "https://www.youtube.com/watch?v=Od7ERuG9mX4&t=0s",
+    "verifica": true
+   },
+   {
+    "id": "T1485",
+    "video": "wLonEjHmLbc",
+    "titolo": "Reveal and Attach Objects in After Effects",
+    "minuti": [
+     "0:44",
+     "2:10"
+    ],
+    "url": "https://www.youtube.com/watch?v=wLonEjHmLbc&t=44s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-223",
+  "slug": "screen-blend-light-overlay-transition",
+  "nome": "Transizione luminosa con blend Screen",
+  "categoria": "transizione",
+  "frequenza": 3,
+  "sintesi": "Un film burn o light leak sovrapposto al video in modalità Screen: le zone chiare si sommano e danno un bagliore che copre il taglio. Allineare la parte più chiara al punto di stacco, accorciare l'inizio per renderla più veloce, ruotare se serve.",
+  "capacita": [
+   "footage",
+   "color",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Film burn in Full HD, convertito in 3D e posto sotto i livelli",
+   "Rotazione Z di 90 gradi, poi cambio di modalità in Screen",
+   "Raggio aumentato (valore non dato)",
+   "Video portato a 50 (il parametro non è chiarito nel parlato)",
+   "Transizione del pack allineata con la parte più chiara sopra il video",
+   "Modalità di fusione Screen",
+   "Trascinare una light leak lunga dal pacchetto effetti",
+   "Modalità di fusione: Screen",
+   "Tagliare l'inizio per renderla più rapida"
+  ],
+  "valori": {
+   "rotazione_z_gradi": 90,
+   "valore_video_detto": 50,
+   "modalita_fusione": "Screen"
+  },
+  "fonti": [
+   {
+    "id": "T0293",
+    "video": "BMkp7LLVqvY",
+    "titolo": "Making Animation in 10 minutes (Editing Challenge)",
+    "minuti": [
+     "5:02",
+     "5:46"
+    ],
+    "url": "https://www.youtube.com/watch?v=BMkp7LLVqvY&t=302s",
+    "verifica": true
+   },
+   {
+    "id": "T0426",
+    "video": "FGSinmiAC4c",
+    "titolo": "Use This Effect to Break Anything!",
+    "minuti": [
+     "7:39",
+     "8:01"
+    ],
+    "url": "https://www.youtube.com/watch?v=FGSinmiAC4c&t=459s",
+    "verifica": true
+   },
+   {
+    "id": "T0656",
+    "video": "PIVW7eS1kZ8",
+    "titolo": "I Will Recreate the First Reel That Pops Up on my Instagram Feed",
+    "minuti": [
+     "10:41",
+     "11:26"
+    ],
+    "url": "https://www.youtube.com/watch?v=PIVW7eS1kZ8&t=641s",
+    "verifica": true
+   }
+  ]
+ }
+]

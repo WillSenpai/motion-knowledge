@@ -1,0 +1,54 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «chart-line-growth-mask»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "chart-line-growth-mask",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "-vOouetMTno",
+   "titolo": "How to make Viral SAAS Editing Style (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=-vOouetMTno&t=539s",
+   "minuti": [
+    "8:59",
+    "9:48"
+   ]
+  },
+  {
+   "id": "oEPz3vCSvGo",
+   "titolo": "Edit Like Iman Gadzhi in 2025 (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=oEPz3vCSvGo&t=0s",
+   "minuti": [
+    "0:00",
+    "0:21"
+   ]
+  }
+ ],
+ "principio": "La linea del grafico disegnata con la penna si rivela animando in una sola direzione il mask path (con punti aggiunti a mano) con easing morbido.",
+ "passi_ae": [
+  "Pen tool in modalità crea maschera, con shift per linee dritte; i punti hanno altezze casuali",
+  "Premere M per mostrare il mask path e creare un keyframe a circa 1 secondo",
+  "Secondo keyframe: selezionare i punti, Ctrl+T o doppio clic sulla maschera e scalare per far crescere il grafico",
+  "Selezionare i keyframe, premere F9 per easy ease, poi applicare il preset Flow \"mid graph\" dal graph editor",
+  "Il grafico si sposta verso l'alto come ultimo movimento",
+  "Pen tool: traccia la linea del grafico, poi scendi e risali"
+ ],
+ "keywords": [
+  "grafico",
+  "linea",
+  "che",
+  "cresce",
+  "chart",
+  "line",
+  "growth",
+  "mask"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

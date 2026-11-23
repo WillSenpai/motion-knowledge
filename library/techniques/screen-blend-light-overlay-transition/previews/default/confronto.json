@@ -1,0 +1,33 @@
+{
+  "compId": "screen-blend-light-overlay-transition",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.993634
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.992635
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.991266
+    },
+    {
+      "frame": 10,
+      "secondi": 0.3333,
+      "ssim": 0.992904
+    },
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 0.993501
+    }
+  ],
+  "creato": "2026-11-23T11:38:06.697Z",
+  "ssimMinimo": 0.991266
+}

@@ -1,0 +1,38 @@
+{
+  "compId": "rotoscope-text-behind-subject",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.996141
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.994789
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.994569
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.996179
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.996214
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.996225
+    }
+  ],
+  "creato": "2026-11-23T11:36:20.770Z",
+  "ssimMinimo": 0.994569
+}

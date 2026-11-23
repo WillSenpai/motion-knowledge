@@ -64,7 +64,7 @@ export function validaSpec(spec, {slugNoti = null} = {}) {
     if (e.count === undefined) err.push(`repeater ${e.id}: manca count`);
     if (spec.elements.some((x) => x.parent === e.id)) err.push(`repeater ${e.id}: non può avere elementi figli (la copia è descritta da style)`);
   }
-  for (const e of spec.elements) if (e.type === 'filter' && !['directional-blur', 'displace', 'grain', 'chromatic'].includes(e.attrs?.tipo)) err.push(`filtro ${e.id}: attrs.tipo deve essere directional-blur, displace, grain o chromatic`);
+  for (const e of spec.elements) if (e.type === 'filter' && !['directional-blur', 'displace', 'grain', 'chromatic', 'posterize', 'threshold', 'pixelate'].includes(e.attrs?.tipo)) err.push(`filtro ${e.id}: attrs.tipo deve essere directional-blur, displace, grain, chromatic, posterize, threshold o pixelate`);
   for (const [i, tr] of spec.tracks.entries()) {
     if (!ids.has(tr.element)) err.push(`tracks[${i}]: elemento "${tr.element}" inesistente`);
     if (tr.enabledBy && P[tr.enabledBy]?.type !== 'boolean') err.push(`tracks[${i}]: enabledBy deve puntare a un boolean`);

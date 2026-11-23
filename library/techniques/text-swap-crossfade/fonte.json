@@ -1,0 +1,54 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «text-swap-crossfade»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "text-swap-crossfade",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "201iywIy74c",
+   "titolo": "5 Editing Ideas You Should Try | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=201iywIy74c&t=139s",
+   "minuti": [
+    "2:19",
+    "3:04"
+   ]
+  },
+  {
+   "id": "Zg4QAyt-izY",
+   "titolo": "Smooth Movement + Bounce = Insane Edits | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Zg4QAyt-izY&t=650s",
+   "minuti": [
+    "10:50",
+    "11:34"
+   ]
+  }
+ ],
+ "principio": "Una parola esce (scende o svanisce in un istante) mentre la successiva entra (sale o sale da 0% a 100%), con un frame di sfasamento tra i due livelli o sull'impatto.",
+ "passi_ae": [
+  "Duplicare il livello di testo con Ctrl+D, poi U per mostrare i keyframe",
+  "Eliminare i tre keyframe a destra e posizionare la seconda parola subito dopo che la prima scende",
+  "Per la sostituzione finale, spostare i keyframe a sinistra o a destra per allineare il tempo",
+  "Sfasare di un frame il secondo livello, per un effetto più fluido",
+  "Keyframe di opacita di entrambi i testi con Alt+Shift+T, spostare avanti e portare a 0%",
+  "Accelerare la sparizione",
+  "Duplicare sale, eliminare i keyframe e tenere l'opacita a 100%; testo '1 plus 1' al centro"
+ ],
+ "keywords": [
+  "cambio",
+  "testo",
+  "con",
+  "dissolvenza",
+  "text",
+  "swap",
+  "crossfade"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "spot-colorati-contrasto--blu-rosso",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.992677
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.991457
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.991092
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.989679
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.989531
+    }
+  ],
+  "creato": "2026-11-23T11:29:42.237Z",
+  "ssimMinimo": 0.989531
+}

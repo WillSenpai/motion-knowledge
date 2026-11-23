@@ -1,0 +1,52 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «posterize-noise-sauce»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "posterize-noise-sauce",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "4Bv00LnTXQ4",
+   "titolo": "I made SPOTIFY AD and showed you how (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=4Bv00LnTXQ4&t=952s",
+   "minuti": [
+    "15:52",
+    "16:33"
+   ]
+  },
+  {
+   "id": "hG32mk5VVp4",
+   "titolo": "I made After Effects AD and showed you how (Full Tutorial) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=hG32mk5VVp4&t=617s",
+   "minuti": [
+    "10:17",
+    "11:40"
+   ]
+  }
+ ],
+ "principio": "Adjustment layer con Noise monocromatico (10-14%) e Posterize a 12-14 livelli, più Deep Glow sulle zone chiare: la grana nasconde le bande e l'immagine diventa stilizzata e luminosa.",
+ "passi_ae": [
+  "Adjustment layer rinominato sauce, con Noise: 14% e poi 10%, Use Color Noise disattivato",
+  "Posterize con valore 12",
+  "Deep Glow con radius aumentato e exposure ridotto; threshold regolato in Input",
+  "Livello di regolazione 'sauce' con Posterize a 12, poi 14",
+  "Effetto Noise sopra, valore 14 poi 12, Use Color Noise disattivato",
+  "Deep Glow sul logo con intensita 0.5 e raggio ridotto; raggio impostato a 2000 in un passaggio",
+  "Bit depth portata da 8 a 32 bit per evitare il color banding"
+ ],
+ "keywords": [
+  "posterize",
+  "grana",
+  "glow",
+  "sauce",
+  "noise"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Fogli e mappa delle differenze guardati (23/11): resa uguale a occhio; SSIM basso (0,93 / 0,78) per le soglie del posterize con grana e per la scena quasi nera, dove differenze minime pesano molto"
+}

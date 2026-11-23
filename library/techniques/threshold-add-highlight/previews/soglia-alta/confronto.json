@@ -1,0 +1,33 @@
+{
+  "compId": "threshold-add-highlight--soglia-alta",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.995764
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.995754
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.995339
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.995225
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.995225
+    }
+  ],
+  "creato": "2026-11-23T11:42:09.180Z",
+  "ssimMinimo": 0.995225
+}

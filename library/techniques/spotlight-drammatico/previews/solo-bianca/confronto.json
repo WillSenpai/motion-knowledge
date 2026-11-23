@@ -1,0 +1,33 @@
+{
+  "compId": "spotlight-drammatico--solo-bianca",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.991017
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.991015
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.990915
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.989321
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.877164
+    }
+  ],
+  "creato": "2026-11-23T11:49:43.966Z",
+  "ssimMinimo": 0.877164
+}

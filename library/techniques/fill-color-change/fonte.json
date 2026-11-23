@@ -1,0 +1,75 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «fill-color-change»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "fill-color-change",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "YXOSnWXWo_I",
+   "titolo": "How to actually make Trending UI Animations in After Effects! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=YXOSnWXWo_I&t=2092s",
+   "minuti": [
+    "34:52",
+    "36:13"
+   ]
+  },
+  {
+   "id": "cXbcQuS2frM",
+   "titolo": "The actual breakdown of Apple UI Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cXbcQuS2frM&t=362s",
+   "minuti": [
+    "6:02",
+    "6:22"
+   ]
+  },
+  {
+   "id": "cpQzSKuEAkM",
+   "titolo": "Learn Apple Style Motion Graphics in 20 minutes | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=cpQzSKuEAkM&t=746s",
+   "minuti": [
+    "12:26",
+    "12:47"
+   ]
+  },
+  {
+   "id": "e8PBPn6G73w",
+   "titolo": "How to actually make Apple UI Editing Style | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=e8PBPn6G73w&t=897s",
+   "minuti": [
+    "14:57",
+    "16:18"
+   ]
+  }
+ ],
+ "principio": "Un keyframe di Fill Color cambia tinta nell'istante dell'azione (nero-bianco, arancione), a volte con il testo che passa da Start a Pause.",
+ "passi_ae": [
+  "Keyframe di fill color sul puntatore, poi cambiare al colore dello stroke (bianco)",
+  "Strumento ellisse con Shift per il cerchio, riordinare il contenuto",
+  "Stroke a circa 16 con colore hex",
+  "Keyframe di opacita del cerchio a zero, poi spostarlo nel tempo fino al punto giusto",
+  "Keyframe di Fill Color (Effect Controls) sul primo tempo",
+  "Al secondo tempo applicare il codice esadecimale mostrato nel video",
+  "Effetto Fill sul livello BG per cambiare colore con keyframe",
+  "Tasto U sul cerchio",
+  "Keyframe di Fill Color al primo tempo",
+  "Al secondo keyframe applicare il colore esadecimale mostrato nel video"
+ ],
+ "keywords": [
+  "cambio",
+  "colore",
+  "del",
+  "riempimento",
+  "fill",
+  "color",
+  "change"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

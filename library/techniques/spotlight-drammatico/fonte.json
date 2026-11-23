@@ -1,0 +1,75 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «spotlight-drammatico»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "spotlight-drammatico",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "EGbdyIUKCgk",
+   "titolo": "Banger Animation Step by Step | After Effects Tutorial (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=EGbdyIUKCgk&t=655s",
+   "minuti": [
+    "10:55",
+    "12:02"
+   ]
+  },
+  {
+   "id": "F6t0c6EhEUw",
+   "titolo": "You Need This Editing Style in Your Videos (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=F6t0c6EhEUw&t=472s",
+   "minuti": [
+    "7:52",
+    "8:33"
+   ]
+  },
+  {
+   "id": "Jjp3zvT_sso",
+   "titolo": "How to create 3D Dark Scenes in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Jjp3zvT_sso&t=138s",
+   "minuti": [
+    "2:18",
+    "4:54"
+   ]
+  },
+  {
+   "id": "dnNc-1Pn2xw",
+   "titolo": "I just spilled 3D Sauce (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=dnNc-1Pn2xw&t=172s",
+   "minuti": [
+    "2:52",
+    "3:19"
+   ]
+  }
+ ],
+ "principio": "Uno o più spot light 3D dall'alto, con cono ristretto e intensità regolata, illuminano solo il soggetto o il testo lasciando i lati nel buio: atmosfera cupa, drammatica o misteriosa.",
+ "passi_ae": [
+  "Right click > New > Light, copiare le impostazioni del video",
+  "Vista custom view per orientare la luce dall'alto",
+  "Aumentare l'intensità e l'angolo del cono",
+  "Right click > New > Light, tipo Spot",
+  "Intensità diminuita",
+  "Cone Angle ridotto nelle impostazioni",
+  "Light rivolta verso il basso con keyframe di rotazione",
+  "Nuova luce Spotlight, colore bianco",
+  "Orientation per puntare la luce verso il testo",
+  "Double clic sulla luce, cone angle ridotto per non illuminare gli altri layer"
+ ],
+ "keywords": [
+  "spot",
+  "light",
+  "che",
+  "isola",
+  "soggetto",
+  "spotlight",
+  "drammatico"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Fogli e mappa delle differenze guardati (23/11): resa uguale a occhio; SSIM basso (0,93 / 0,78) per le soglie del posterize con grana e per la scena quasi nera, dove differenze minime pesano molto"
+}

@@ -1,0 +1,42 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 1 video (voce di catalogo «carosello-cilindrico-polaroid»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "carosello-cilindrico-polaroid",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "o9WsUnpWj_Y",
+   "titolo": "You won't believe the results! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=o9WsUnpWj_Y&t=233s",
+   "minuti": [
+    "3:53",
+    "7:27"
+   ]
+  }
+ ],
+ "principio": "Polaroid precomposte disposte su un cilindro (CC Cylinder) ruotano attorno al soggetto con Y Rotation animata; il rendering diviso Inside/Outside fa passare le immagini posteriori dietro il soggetto. Approssimabile con card su un anello ruotato in CSS 3D.",
+ "passi_ae": [
+  "Precomporre ogni Polaroid con una propria composizione, poi precomporre il gruppo in una composizione Cylinder.",
+  "Applicare CC Cylinder al livello: è già 3D e i Polaroid si attaccano al corpo.",
+  "Impostare la composizione Cylinder in larghezza 3000 e altezza 1200 per evitare tagli.",
+  "Impostare Render su Outside sul primo cilindro e duplicarlo con Render su Inside, posizionandolo sotto il video rotobrush.",
+  "Impostare Radius a 105, Z Position a 0 e Y Rotation con keyframe da 0 a 320 con F9 e Graph Editor (picco a sinistra)."
+ ],
+ "keywords": [
+  "cilindro",
+  "polaroid",
+  "che",
+  "orbita",
+  "carosello",
+  "cilindrico"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

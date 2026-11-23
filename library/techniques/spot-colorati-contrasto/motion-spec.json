@@ -1,0 +1,387 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-218",
+ "slug": "spot-colorati-contrasto",
+ "name": "Spot colorati e testo che ignora le luci",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Due luci spot di colore diverso illuminano l'immagine da posizioni separate (una in alto, una in basso) per un contrasto cromatico futuristico. Il testo ha «Accepts Lights» disattivato: resta sopra le luci e mantiene il suo colore. Approssimazione 2D: ogni spot è un gradiente radiale con fusione (screen, overlay o soft-light) e opacità animata.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "FUTURE",
+   "label": "Testo"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 230,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "immagine": {
+   "type": "string",
+   "default": "",
+   "label": "Immagine di sfondo: file o URL (vuoto = gradiente scuro)"
+  },
+  "coloreSpotAlto": {
+   "type": "color",
+   "default": "#ff7a1a",
+   "label": "Colore dello spot alto (Bart: blu, verde, poi arancione scelto)"
+  },
+  "coloreSpotBasso": {
+   "type": "color",
+   "default": "#7a3cff",
+   "label": "Colore dello spot basso (viola, poi rosso)"
+  },
+  "modalita": {
+   "type": "enum",
+   "default": "screen",
+   "label": "Fusione delle luci",
+   "options": [
+    "screen",
+    "overlay",
+    "soft-light"
+   ]
+  },
+  "intensita": {
+   "type": "number",
+   "default": 0.9,
+   "label": "Intensità degli spot (0-1)",
+   "min": 0.1,
+   "max": 1,
+   "step": 0.05
+  },
+  "opacitaSfondo": {
+   "type": "number",
+   "default": 0.55,
+   "label": "Opacità dell'immagine (abbassata con T)",
+   "min": 0.05,
+   "max": 1,
+   "step": 0.05
+  },
+  "raggio": {
+   "type": "number",
+   "default": 48,
+   "label": "Raggio degli spot (% della larghezza del riquadro)",
+   "min": 15,
+   "max": 100,
+   "step": 1
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing di accensione delle luci",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.out"
+   ]
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "isolation": "isolate"
+   }
+  },
+  {
+   "id": "sfondo",
+   "type": "image",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "immagine",
+     "url": true,
+     "fallback": "linear-gradient(165deg, #1b1f33 0%, #0a0c16 100%)"
+    }
+   }
+  },
+  {
+   "id": "spotAlto",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": 1,
+    "mixBlendMode": {
+     "param": "modalita",
+     "map": {
+      "screen": "screen",
+      "overlay": "overlay",
+      "soft-light": "soft-light"
+     }
+    },
+    "backgroundImage": {
+     "template": "radial-gradient(ellipse {raggio}% 22% at 50% 14%, {coloreSpotAlto} 0%, transparent 100%)"
+    }
+   }
+  },
+  {
+   "id": "spotBasso",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": 1,
+    "mixBlendMode": {
+     "param": "modalita",
+     "map": {
+      "screen": "screen",
+      "overlay": "overlay",
+      "soft-light": "soft-light"
+     }
+    },
+    "backgroundImage": {
+     "template": "radial-gradient(ellipse {raggio}% 22% at 50% 88%, {coloreSpotBasso} 0%, transparent 100%)"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "position": "relative",
+    "zIndex": 2
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "sfondo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "opacitaSfondo"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "opacitaSfondo"
+     }
+    }
+   ]
+  },
+  {
+   "element": "spotAlto",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "spotBasso",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.3,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensita"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "spotAlto",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      -120
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "spotBasso",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      120
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Immagine scura (opacità abbassata), spot spenti, testo visibile.",
+  "final": "Spot alto e basso accesi di colori diversi, immagine colorata dall'alto e dal basso; il testo resta del suo colore."
+ },
+ "constraints": [
+  "Approssimazione 2D: gli spot 3D di After Effects (posizione, cono, penombra) diventano due gradienti radiali ellittici (alto e basso) in fusione screen / overlay / soft-light. Nessuna ombra né falloff fisico.",
+  "«Accepts Lights» disattivato = il testo sta sopra le luci (zIndex 2, fuori dalla fusione): non viene colorato.",
+  "Colori provati da Bart (blu, viola, rosso, verde, arancione): sono parametri; i default (alto arancione, basso viola) sono stimati perché il tutorial non fissa una coppia unica.",
+  "Stimati: durata 30 fotogrammi, raggio 48%, intensità 0,9, opacità dello sfondo 0,55 (Bart abbassa l'opacità con T senza dire il valore), accensione in expo.out con spot basso in ritardo (30%).",
+  "Il tutorial usa un'immagine su camera con null e cam control (comp 1920x1080): qui il fondo è fisso; senza immagine mostra un gradiente scuro."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "spotAlto",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "spotAlto",
+    "property": "opacity",
+    "equals": 0.9,
+    "when": {
+     "intensita": 0.9
+    }
+   },
+   {
+    "frame": "end",
+    "element": "spotBasso",
+    "property": "opacity",
+    "equals": 0.9,
+    "when": {
+     "intensita": 0.9
+    }
+   },
+   {
+    "frame": "end",
+    "element": "sfondo",
+    "property": "opacity",
+    "equals": 0.55,
+    "when": {
+     "opacitaSfondo": 0.55
+    }
+   }
+  ]
+ }
+}

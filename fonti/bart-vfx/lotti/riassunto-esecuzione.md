@@ -64,3 +64,8 @@ fine
 ## Esecuzione 2026-11-23T08:51 · lotti 33-33 · sonnet · 1 in parallelo
 - lotto 33: agente ok: lotto 33: 7 scritte, 0 non esprimibili · automatico-ok 5, da guardare 2 (echo-scia-copie, repeater-road-lines), non scritte 0
 fine
+
+## Esecuzione 2026-11-23T11:22 · lotti 34-35 · sonnet · 2 in parallelo
+- lotto 35: agente ok: lotto 35: 6 scritte, 0 non esprimibili (`valida.mjs` e `libreria.test.mjs` passano, 859/859; non ho renderizzato anteprime, quindi l'aspetto visivo non è verificato). · automatico-ok 2, da guardare 4 (spot-colorati-contrasto, apertura-dof-animata, rotoscope-text-behind-subject, screen-blend-light-overlay-transition), non scritte 0
+- lotto 34: agente ok: lotto 34: 6 scritte, 0 non esprimibili (valida e test passano, 859/859; anteprime guardate per mosaico, threshold e spotlight, mentre posterize-noise-sauce l'ho solo osservato nel foglio). · automatico-ok 3, da guardare 4 (posterize-noise-sauce, threshold-add-highlight, mosaico-pixelazione, spotlight-drammatico), non scritte 0
+fine

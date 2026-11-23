@@ -1,0 +1,64 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-216",
+ "slug": "chart-line-growth-mask",
+ "name": "Grafico a linea che cresce",
+ "category": "grafico",
+ "version": "1.0.0",
+ "description": "La linea di un grafico disegnata a penna si rivela da sinistra a destra mentre i suoi punti salgono dalla linea di base alle altezze finali (mask path con punti aggiunti a mano, scalato in un secondo keyframe). Easing morbido e, come ultimo movimento, il grafico si sposta verso l'alto.",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "durationInFrames": {"type": "integer", "default": 60, "min": 12, "max": 600, "label": "Durata (fotogrammi)"},
+  "tFineCrescita": {"type": "number", "default": 0.5, "min": 0.1, "max": 1, "step": 0.01, "label": "Fine della crescita (0-1; 0,5 su 60 fotogrammi = 1 s, come il primo keyframe del tutorial)"},
+  "tInizioSalita": {"type": "number", "default": 0.7, "min": 0.1, "max": 1, "step": 0.01, "label": "Inizio dello spostamento verso l'alto (0-1)"},
+  "spostamento": {"type": "number", "default": 140, "min": 0, "max": 600, "step": 10, "unit": "px", "label": "Spostamento finale verso l'alto (px)"},
+  "easing": {"type": "easing", "default": "power2.inOut", "suggested": ["power2.inOut", "expo.out", "sine.inOut"], "label": "Easing della crescita (easy ease + curva «mid graph»)"},
+  "easingSalita": {"type": "easing", "default": "power2.inOut", "suggested": ["power2.inOut", "power3.inOut", "expo.out"], "label": "Easing dello spostamento"},
+  "spessore": {"type": "number", "default": 12, "min": 2, "max": 40, "step": 1, "unit": "px", "label": "Spessore della linea (px)"},
+  "coloreLinea": {"type": "color", "default": "#3b82f6", "label": "Colore della linea"},
+  "coloreAsse": {"type": "color", "default": "#2a3350", "label": "Colore dell'asse"},
+  "background": {"type": "color", "default": "#0b0f1a", "label": "Sfondo"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "grafico", "type": "svg", "parent": "frame", "attrs": {"viewBox": "0 0 900 520"}, "style": {"position": "absolute", "left": "90px", "top": "700px", "width": "900px", "height": "520px"}},
+  {"id": "asse", "type": "path", "parent": "grafico", "attrs": {"d": "M0 510 L900 510", "stroke": {"param": "coloreAsse"}, "strokeWidth": 4, "strokeLinecap": "round", "fill": "none"}},
+  {"id": "linea", "type": "path", "parent": "grafico", "attrs": {"d": "M0 500 L90 500 L180 500 L270 500 L360 500 L450 500 L540 500 L630 500 L720 500 L810 500 L900 500", "stroke": {"param": "coloreLinea"}, "strokeWidth": {"param": "spessore"}, "strokeLinecap": "round", "strokeLinejoin": "round", "fill": "none"}}
+ ],
+ "tracks": [
+  {"element": "linea", "property": "trim", "keyframes": [
+   {"t": 0, "value": [0, 0]},
+   {"t": {"param": "tFineCrescita"}, "value": [0, 1], "easing": {"param": "easing"}},
+   {"t": 1, "value": [0, 1]}]},
+  {"element": "linea", "property": "d", "keyframes": [
+   {"t": 0, "value": "M0 500 L90 500 L180 500 L270 500 L360 500 L450 500 L540 500 L630 500 L720 500 L810 500 L900 500"},
+   {"t": {"param": "tFineCrescita"}, "value": "M0 420 L90 330 L180 380 L270 250 L360 300 L450 170 L540 230 L630 120 L720 180 L810 70 L900 40", "easing": {"param": "easing"}},
+   {"t": 1, "value": "M0 420 L90 330 L180 380 L270 250 L360 300 L450 170 L540 230 L630 120 L720 180 L810 70 L900 40"}]},
+  {"element": "grafico", "property": "translate", "unit": "px", "keyframes": [
+   {"t": 0, "value": [0, 0]},
+   {"t": {"param": "tInizioSalita"}, "value": [0, 0]},
+   {"t": 1, "value": [0, {"param": "spostamento", "scale": -1}], "easing": {"param": "easingSalita"}}]}
+ ],
+ "states": {
+  "initial": "Solo l'asse: la linea è tutta piatta sulla linea di base e ancora non disegnata.",
+  "final": "Linea completa con punti a altezze diverse, spostata di 140 px verso l'alto."
+ },
+ "constraints": [
+  "Il mask path del tutorial (rivelazione a senso unico + punti scalati) è reso con due tracce sulla stessa linea: trim [0, 0 → 1] per la rivelazione da sinistra e morph del tracciato `d` dalla linea piatta alle altezze finali, con lo stesso easing. Stessa struttura (11 punti) nei due tracciati.",
+  "Le altezze dei punti sono casuali nel tutorial («altezze casuali»): qui fisse e dimostrative (stimate). Per altre altezze cambiare i tracciati nella spec.",
+  "Il primo keyframe a circa 1 s è tFineCrescita × durata (0,5 su 60 fotogrammi). Easy ease (F9) + preset Flow «mid graph» ≈ power2.inOut (stimato).",
+  "Lo spostamento verso l'alto è «l'ultimo movimento» (nessun valore nel tutorial): 140 px stimati.",
+  "Assi, griglia, area sotto la linea e punti etichettati del grafico non sono modellati."
+ ],
+ "requires": ["easing-curves"],
+ "validation": {
+  "checks": [
+   {"frame": 0, "element": "linea", "property": "trim", "equals": [0, 0]},
+   {"frame": "end", "element": "linea", "property": "trim", "equals": [0, 1]},
+   {"frame": 0, "element": "grafico", "property": "translate", "equals": [0, 0]},
+   {"frame": "end", "element": "grafico", "property": "translate", "equals": [0, -140], "when": {"spostamento": 140}}
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "apertura-dof-animata--forte-expo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994222
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.996886
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.996879
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.996724
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.9968
+    }
+  ],
+  "creato": "2026-11-23T11:33:19.543Z",
+  "ssimMinimo": 0.994222
+}

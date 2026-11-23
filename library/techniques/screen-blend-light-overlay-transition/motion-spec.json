@@ -1,0 +1,484 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-223",
+ "slug": "screen-blend-light-overlay-transition",
+ "name": "Transizione luminosa con blend Screen",
+ "category": "transizione",
+ "version": "1.0.0",
+ "description": "Un film burn o light leak sovrapposto in fusione Screen: le zone chiare si sommano e danno un bagliore che copre il taglio. Il picco della luce coincide con lo stacco tra due scene; il leak è ruotato (Z 90°) e scorre. Senza file la luce è procedurale; con un file reale in «immagine» si usa il vero film burn.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 240,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 21,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "testoA": {
+   "type": "string",
+   "default": "SCENA A",
+   "label": "Testo della prima scena"
+  },
+  "testoB": {
+   "type": "string",
+   "default": "SCENA B",
+   "label": "Testo della seconda scena"
+  },
+  "coloreA": {
+   "type": "color",
+   "default": "#1a2a4a",
+   "label": "Colore della scena A"
+  },
+  "coloreB": {
+   "type": "color",
+   "default": "#3a1a4a",
+   "label": "Colore della scena B"
+  },
+  "immagine": {
+   "type": "string",
+   "default": "",
+   "label": "Film burn / light leak: file o URL (vuoto = luce procedurale)"
+  },
+  "modalita": {
+   "type": "enum",
+   "default": "screen",
+   "label": "Fusione",
+   "options": [
+    "screen",
+    "add"
+   ]
+  },
+  "rotazioneZ": {
+   "type": "number",
+   "default": 90,
+   "label": "Rotazione Z del leak (gradi; Bart: 90)",
+   "min": -180,
+   "max": 180,
+   "step": 5,
+   "unit": "deg"
+  },
+  "intensita": {
+   "type": "number",
+   "default": 1,
+   "label": "Opacità al picco (0-1)",
+   "min": 0.1,
+   "max": 1,
+   "step": 0.05
+  },
+  "picco": {
+   "type": "number",
+   "default": 0.5,
+   "label": "Momento del picco e dello stacco (0-1 della durata)",
+   "min": 0.1,
+   "max": 0.9,
+   "step": 0.05
+  },
+  "scorrimento": {
+   "type": "number",
+   "default": 300,
+   "label": "Scorrimento laterale della luce (px)",
+   "min": 0,
+   "max": 800,
+   "step": 10,
+   "unit": "px"
+  },
+  "easingIn": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing dell'arrivo",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.out"
+   ]
+  },
+  "easingOut": {
+   "type": "easing",
+   "default": "power3.in",
+   "label": "Easing dell'uscita",
+   "suggested": [
+    "power3.in",
+    "power2.in",
+    "sine.in"
+   ]
+  },
+  "easingMoto": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing dello scorrimento",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "linear"
+   ]
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "isolation": "isolate"
+   }
+  },
+  {
+   "id": "sceneA",
+   "type": "group",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": 1
+   }
+  },
+  {
+   "id": "sceneB",
+   "type": "group",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": 2
+   }
+  },
+  {
+   "id": "sfondoA",
+   "type": "shape",
+   "parent": "sceneA",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "backgroundImage": {
+     "template": "linear-gradient(170deg, {coloreA} 0%, #07090f 100%)"
+    }
+   }
+  },
+  {
+   "id": "testoA",
+   "type": "text",
+   "parent": "sceneA",
+   "text": {
+    "param": "testoA"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "sfondoB",
+   "type": "shape",
+   "parent": "sceneB",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "backgroundImage": {
+     "template": "linear-gradient(170deg, {coloreB} 0%, #07090f 100%)"
+    }
+   }
+  },
+  {
+   "id": "testoB",
+   "type": "text",
+   "parent": "sceneB",
+   "text": {
+    "param": "testoB"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center"
+   }
+  },
+  {
+   "id": "leak",
+   "type": "image",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "-660px",
+    "top": "-240px",
+    "width": "2400px",
+    "height": "2400px",
+    "zIndex": 3,
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "immagine",
+     "url": true,
+     "fallback": "radial-gradient(ellipse 30% 22% at 38% 42%, #ffe9a8 0%, #ff7a1a 45%, transparent 100%), radial-gradient(ellipse 24% 30% at 66% 62%, #ff6a1a 0%, transparent 100%), radial-gradient(ellipse 20% 14% at 52% 30%, #ffe9a8 0%, transparent 100%)"
+    },
+    "mixBlendMode": {
+     "param": "modalita",
+     "map": {
+      "screen": "screen",
+      "add": "plus-lighter"
+     }
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "leak",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": {
+      "param": "intensita"
+     },
+     "easing": {
+      "param": "easingIn"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": {
+      "param": "easingOut"
+     }
+    }
+   ]
+  },
+  {
+   "element": "leak",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rotazioneZ"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneZ"
+     }
+    }
+   ]
+  },
+  {
+   "element": "leak",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "scorrimento",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "scorrimento"
+      },
+      0
+     ],
+     "easing": {
+      "param": "easingMoto"
+     }
+    }
+   ]
+  },
+  {
+   "element": "sceneB",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": "expo.out"
+    }
+   ]
+  },
+  {
+   "element": "sceneA",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": {
+      "param": "picco"
+     },
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "expo.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena A visibile, luce spenta.",
+  "final": "Scena B visibile, luce uscita; al picco la luce copre il quadro e subito dopo avviene lo stacco A → B."
+ },
+ "constraints": [
+  "Il film burn / light leak del pacchetto è un video proprietario: non incluso. Senza file la luce è fatta di gradienti radiali caldi in Screen (arancio con nucleo giallo); con un file reale in «immagine» si ottiene il vero film burn. Il leak è un quadrato 2400 px per poter ruotare di 90° senza mostrare i bordi.",
+  "Stimati: durata 21 fotogrammi (Bart: transizione breve, inizio tagliato «per renderla più rapida»), picco e stacco al 50%, scorrimento 300 px, easing in expo.out / out power3.in. Il «50» detto per il video non è chiarito nel parlato: non modellato.",
+  "Lo stacco tra le scene è una dissolvenza rapida (expo.out) che parte dal picco: la luce in Screen, ancora quasi al massimo, ne copre il passaggio. In una produzione il leak va sopra due clip e la parte più chiara sul punto di stacco.",
+  "Differenza da light-leak-screen-overlay (motion-069): qui ci sono due scene e lo stacco, e la rotazione Z di 90° è un parametro; lì il leak copre una scena sola.",
+  "Il livello 3D e il «raggio aumentato» (valore non dato) non sono modellati oltre la rotazione."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "leak",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 10,
+    "element": "leak",
+    "property": "opacity",
+    "equals": 1,
+    "when": {
+     "durationInFrames": 21,
+     "picco": 0.5,
+     "intensita": 1
+    }
+   },
+   {
+    "frame": "end",
+    "element": "leak",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "leak",
+    "property": "rotate",
+    "equals": 90,
+    "when": {
+     "rotazioneZ": 90
+    }
+   },
+   {
+    "frame": 0,
+    "element": "sceneA",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "sceneB",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "sceneA",
+    "property": "opacity",
+    "equals": 0
+   }
+  ]
+ }
+}

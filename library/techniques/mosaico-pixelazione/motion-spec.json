@@ -1,0 +1,58 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-213",
+ "slug": "mosaico-pixelazione",
+ "name": "Mosaico di blocchi",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Mosaic di After Effects con blocchi orizzontali e verticali uguali (80x80 su 1080 px = blocchi da circa 14 px): immagine e testo si pixelizzano per un buildup digitale o una texture a bassa risoluzione. Il filtro è statico: l'effetto entra o esce con una dissolvenza tra l'originale nitido e la copia a blocchi.",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "text": {"type": "string", "default": "PIXEL", "label": "Testo"},
+  "durationInFrames": {"type": "integer", "default": 30, "min": 4, "max": 600, "label": "Durata (fotogrammi)"},
+  "blocco": {"type": "number", "default": 14, "min": 2, "max": 200, "step": 1, "unit": "px", "label": "Lato del blocco (px; 80 blocchi su 1080 px ≈ 14)"},
+  "direzione": {"type": "enum", "default": "entra", "options": ["entra", "esce"], "label": "Mosaico: entra (nitido → a blocchi) o esce (a blocchi → nitido)"},
+  "easing": {"type": "easing", "default": "power2.inOut", "suggested": ["power2.inOut", "expo.out", "power3.in"], "label": "Easing della dissolvenza"},
+  "immagine": {"type": "string", "default": "", "label": "Immagine: file o URL (vuoto = gradiente con strisce)"},
+  "color": {"type": "color", "default": "#f4efe6", "label": "Colore del testo"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 300, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+  "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "fxMosaico", "type": "filter", "parent": "frame", "attrs": {"tipo": "pixelate", "blockSize": {"param": "blocco"}}},
+  {"id": "scena", "type": "group", "parent": "frame", "style": {"isolation": "isolate"}},
+  {"id": "sfondoScena", "type": "image", "parent": "scena", "style": {"position": "absolute", "left": "0px", "top": "0px", "width": "100%", "height": "100%", "zIndex": -1, "backgroundSize": "cover", "backgroundImage": {"param": "immagine", "url": true, "fallback": "repeating-linear-gradient(135deg, #ff5a36 0px, #ff5a36 90px, #1c2b5a 90px, #1c2b5a 180px)"}}},
+  {"id": "testo", "type": "text", "parent": "scena", "text": {"param": "text"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}},
+  {"id": "mosaico", "type": "group", "parent": "frame", "style": {"isolation": "isolate", "filter": "url(#fxMosaico)"}},
+  {"id": "sfondoMosaico", "type": "image", "parent": "mosaico", "style": {"position": "absolute", "left": "0px", "top": "0px", "width": "100%", "height": "100%", "zIndex": -1, "backgroundSize": "cover", "backgroundImage": {"param": "immagine", "url": true, "fallback": "repeating-linear-gradient(135deg, #ff5a36 0px, #ff5a36 90px, #1c2b5a 90px, #1c2b5a 180px)"}}},
+  {"id": "testoMosaico", "type": "text", "parent": "mosaico", "text": {"param": "text"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}}
+ ],
+ "tracks": [
+  {"element": "mosaico", "property": "opacity", "keyframes": [
+   {"t": 0, "value": {"param": "direzione", "map": {"entra": 0, "esce": 1}}},
+   {"t": 1, "value": {"param": "direzione", "map": {"entra": 1, "esce": 0}}, "easing": {"param": "easing"}}]}
+ ],
+ "states": {
+  "initial": "Con «entra»: immagine e testo nitidi (la copia a blocchi è trasparente).",
+  "final": "Con «entra»: tutto a blocchi (la copia a blocchi è opaca e copre l'originale)."
+ },
+ "constraints": [
+  "Mosaic di AE conta i blocchi (80 orizzontali = 80 verticali, collegati con un solo parent); qui si dà il lato del blocco in px (1080/80 ≈ 14 px, stimato). Il valore 200-250 citato per il «Mosaic» del testo è un'altra scala del plugin e non ha corrispondenza diretta: per blocchi più grossi alzare «blocco».",
+  "Il filtro pixelate è statico (nessuna traccia): niente buildup progressivo dei blocchi. Si anima solo l'opacità della copia a blocchi, che si dissolve sull'originale.",
+  "L'effetto con glow («radius aumentato») non è modellato: usare in coppia una tecnica di glow esistente (es. glow-da-duplicato-sfocato).",
+  "Contenuto dimostrativo: strisce diagonali e testo grande, per mostrare i blocchi anche sui bordi. Per un'immagine reale usare il parametro «immagine»."
+ ],
+ "requires": ["easing-curves"],
+ "validation": {
+  "checks": [
+   {"frame": 0, "element": "mosaico", "property": "opacity", "equals": 0, "when": {"direzione": "entra"}},
+   {"frame": "end", "element": "mosaico", "property": "opacity", "equals": 1, "when": {"direzione": "entra"}},
+   {"frame": 0, "element": "mosaico", "property": "opacity", "equals": 1, "when": {"direzione": "esce"}},
+   {"frame": "end", "element": "mosaico", "property": "opacity", "equals": 0, "when": {"direzione": "esce"}}
+  ]
+ }
+}

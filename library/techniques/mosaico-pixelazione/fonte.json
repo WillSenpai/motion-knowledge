@@ -1,0 +1,61 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «mosaico-pixelazione»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "mosaico-pixelazione",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "Wad0DnIHg3s",
+   "titolo": "Simple Techniques I Use to Make Fire Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Wad0DnIHg3s&t=220s",
+   "minuti": [
+    "3:40",
+    "4:43"
+   ]
+  },
+  {
+   "id": "gyo7An-3XrM",
+   "titolo": "How to actually make Banger Transitions | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=gyo7An-3XrM&t=49s",
+   "minuti": [
+    "0:49",
+    "1:14"
+   ]
+  },
+  {
+   "id": "nLrhFft-lS8",
+   "titolo": "Stop Making Flat Edits | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=nLrhFft-lS8&t=109s",
+   "minuti": [
+    "1:49",
+    "2:12"
+   ]
+  }
+ ],
+ "principio": "Mosaic con blocchi orizzontali e verticali collegati (80x80) pixelizza immagine o testo per un buildup digitale o una texture a bassa risoluzione, a volte con glow.",
+ "passi_ae": [
+  "Effetto Mosaic",
+  "Blocchi verticali collegati a quelli orizzontali (parent) per controllarli con un solo valore",
+  "Valore del mosaico intorno a 200",
+  "Effetto Glow con radius aumentato",
+  "Mosaic sull'adjustment layer",
+  "Horizontal Blocks 80, Vertical Blocks 80",
+  "Applicare Mosaic al livello di testo.",
+  "Collegare (parent) i blocchi verticali a quelli orizzontali, per controllarli con una sola proprietà.",
+  "Impostare il valore a 250."
+ ],
+ "keywords": [
+  "mosaico",
+  "blocchi",
+  "pixelazione"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

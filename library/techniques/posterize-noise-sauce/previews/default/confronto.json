@@ -1,0 +1,33 @@
+{
+  "compId": "posterize-noise-sauce",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.928913
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.927798
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.928551
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.929637
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.929572
+    }
+  ],
+  "creato": "2026-11-23T11:39:55.313Z",
+  "ssimMinimo": 0.927798
+}

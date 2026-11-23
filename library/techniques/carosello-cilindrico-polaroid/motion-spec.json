@@ -1,0 +1,679 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-221",
+ "slug": "carosello-cilindrico-polaroid",
+ "name": "Cilindro di polaroid che orbita",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Sei polaroid disposte su un anello (CC Cylinder) ruotano attorno al soggetto con la rotazione Y animata; quelle sul lato posteriore passano dietro il soggetto e quelle sul davanti lo coprono (nel progetto originale: rendering Inside/Outside). Approssimazione in CSS 3D: sei card su un anello a profondità reale con prospettiva.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1800,
+   "label": "Prospettiva (distanza della camera, px)",
+   "min": 400,
+   "max": 6000,
+   "step": 50,
+   "unit": "px"
+  },
+  "raggio": {
+   "type": "number",
+   "default": 420,
+   "label": "Raggio dell'anello (px; Radius 105 a scala del cilindro)",
+   "min": 100,
+   "max": 900,
+   "step": 10,
+   "unit": "px"
+  },
+  "rotazioneFinale": {
+   "type": "number",
+   "default": 320,
+   "label": "Rotazione Y finale (gradi)",
+   "min": -720,
+   "max": 720,
+   "step": 5,
+   "unit": "deg"
+  },
+  "inclinazione": {
+   "type": "number",
+   "default": -8,
+   "label": "Inclinazione dell'anello (gradi, rotateX)",
+   "min": -45,
+   "max": 45,
+   "step": 1,
+   "unit": "deg"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 250,
+   "label": "Larghezza della polaroid (px)",
+   "min": 60,
+   "max": 500,
+   "step": 1,
+   "unit": "px"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 310,
+   "label": "Altezza della polaroid (px)",
+   "min": 60,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "raggioAngoli": {
+   "type": "number",
+   "default": 10,
+   "label": "Raggio degli angoli (px)",
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px"
+  },
+  "soggetto": {
+   "type": "string",
+   "default": "",
+   "label": "Soggetto al centro: PNG con alpha o URL (vuoto = sagoma a gradiente)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "expo.out",
+   "label": "Easing della rotazione (picco a sinistra)",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.inOut"
+   ]
+  },
+  "foto1": {
+   "type": "string",
+   "default": "",
+   "label": "Polaroid 1: file o URL (vuoto = gradiente)"
+  },
+  "foto2": {
+   "type": "string",
+   "default": "",
+   "label": "Polaroid 2: file o URL (vuoto = gradiente)"
+  },
+  "foto3": {
+   "type": "string",
+   "default": "",
+   "label": "Polaroid 3: file o URL (vuoto = gradiente)"
+  },
+  "foto4": {
+   "type": "string",
+   "default": "",
+   "label": "Polaroid 4: file o URL (vuoto = gradiente)"
+  },
+  "foto5": {
+   "type": "string",
+   "default": "",
+   "label": "Polaroid 5: file o URL (vuoto = gradiente)"
+  },
+  "foto6": {
+   "type": "string",
+   "default": "",
+   "label": "Polaroid 6: file o URL (vuoto = gradiente)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "inclinazione",
+   "type": "group",
+   "parent": "scena"
+  },
+  {
+   "id": "anello",
+   "type": "group",
+   "parent": "inclinazione"
+  },
+  {
+   "id": "soggetto",
+   "type": "image",
+   "parent": "inclinazione",
+   "style": {
+    "width": "420px",
+    "height": "860px",
+    "borderRadius": "210px 210px 30px 30px",
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "soggetto",
+     "url": true,
+     "fallback": "linear-gradient(180deg, #f2f2f2 0%, #8a8fa8 100%)"
+    }
+   }
+  },
+  {
+   "id": "slot1",
+   "type": "group",
+   "parent": "anello"
+  },
+  {
+   "id": "polaroid1",
+   "type": "image",
+   "parent": "slot1",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggioAngoli",
+     "unit": "px"
+    },
+    "border": "10px solid #f4efe6",
+    "boxSizing": "border-box",
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "foto1",
+     "url": true,
+     "fallback": "linear-gradient(160deg, #ff9a8b 0%, #26283d 130%)"
+    }
+   }
+  },
+  {
+   "id": "slot2",
+   "type": "group",
+   "parent": "anello"
+  },
+  {
+   "id": "polaroid2",
+   "type": "image",
+   "parent": "slot2",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggioAngoli",
+     "unit": "px"
+    },
+    "border": "10px solid #f4efe6",
+    "boxSizing": "border-box",
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "foto2",
+     "url": true,
+     "fallback": "linear-gradient(160deg, #ffd36e 0%, #26283d 130%)"
+    }
+   }
+  },
+  {
+   "id": "slot3",
+   "type": "group",
+   "parent": "anello"
+  },
+  {
+   "id": "polaroid3",
+   "type": "image",
+   "parent": "slot3",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggioAngoli",
+     "unit": "px"
+    },
+    "border": "10px solid #f4efe6",
+    "boxSizing": "border-box",
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "foto3",
+     "url": true,
+     "fallback": "linear-gradient(160deg, #7be0b0 0%, #26283d 130%)"
+    }
+   }
+  },
+  {
+   "id": "slot4",
+   "type": "group",
+   "parent": "anello"
+  },
+  {
+   "id": "polaroid4",
+   "type": "image",
+   "parent": "slot4",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggioAngoli",
+     "unit": "px"
+    },
+    "border": "10px solid #f4efe6",
+    "boxSizing": "border-box",
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "foto4",
+     "url": true,
+     "fallback": "linear-gradient(160deg, #6ec6ff 0%, #26283d 130%)"
+    }
+   }
+  },
+  {
+   "id": "slot5",
+   "type": "group",
+   "parent": "anello"
+  },
+  {
+   "id": "polaroid5",
+   "type": "image",
+   "parent": "slot5",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggioAngoli",
+     "unit": "px"
+    },
+    "border": "10px solid #f4efe6",
+    "boxSizing": "border-box",
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "foto5",
+     "url": true,
+     "fallback": "linear-gradient(160deg, #b69cff 0%, #26283d 130%)"
+    }
+   }
+  },
+  {
+   "id": "slot6",
+   "type": "group",
+   "parent": "anello"
+  },
+  {
+   "id": "polaroid6",
+   "type": "image",
+   "parent": "slot6",
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "borderRadius": {
+     "param": "raggioAngoli",
+     "unit": "px"
+    },
+    "border": "10px solid #f4efe6",
+    "boxSizing": "border-box",
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "foto6",
+     "url": true,
+     "fallback": "linear-gradient(160deg, #ff8fc7 0%, #26283d 130%)"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "inclinazione",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inclinazione"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inclinazione"
+     }
+    }
+   ]
+  },
+  {
+   "element": "anello",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rotazioneFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "slot1",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "polaroid1",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "raggio"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "raggio"
+     }
+    }
+   ]
+  },
+  {
+   "element": "slot2",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 60
+    },
+    {
+     "t": 1,
+     "value": 60
+    }
+   ]
+  },
+  {
+   "element": "polaroid2",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "raggio"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "raggio"
+     }
+    }
+   ]
+  },
+  {
+   "element": "slot3",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 120
+    },
+    {
+     "t": 1,
+     "value": 120
+    }
+   ]
+  },
+  {
+   "element": "polaroid3",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "raggio"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "raggio"
+     }
+    }
+   ]
+  },
+  {
+   "element": "slot4",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 180
+    },
+    {
+     "t": 1,
+     "value": 180
+    }
+   ]
+  },
+  {
+   "element": "polaroid4",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "raggio"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "raggio"
+     }
+    }
+   ]
+  },
+  {
+   "element": "slot5",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 240
+    },
+    {
+     "t": 1,
+     "value": 240
+    }
+   ]
+  },
+  {
+   "element": "polaroid5",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "raggio"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "raggio"
+     }
+    }
+   ]
+  },
+  {
+   "element": "slot6",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 300
+    },
+    {
+     "t": 1,
+     "value": 300
+    }
+   ]
+  },
+  {
+   "element": "polaroid6",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "raggio"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "raggio"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Anello fermo a 0°, prima polaroid di fronte al soggetto.",
+  "final": "Anello ruotato di 320° (default): le polaroid hanno girato attorno al soggetto."
+ },
+ "constraints": [
+  "Approssimazione: CC Cylinder (un solo livello piegato) diventa sei card piatte su un anello, ognuna ruotata di 60° e spostata del raggio in Z; l'anello intero ruota in Y. Le card non sono curve e il numero è fisso (6). Le card sul retro mostrano l'immagine specchiata (visibili da dietro), non la faccia interna del cilindro.",
+  "Inside/Outside: l'ordine di profondità lo dà il motore 3D del browser (preserve-3d): le card dietro il soggetto stanno dietro, quelle davanti lo coprono. Nel video originale il soggetto è un rotobrush sopra il cilindro Inside e sotto quello Outside.",
+  "Valori di Bart: Radius 105 (a comp 3000x1200), Y Rotation 0 → 320 con F9 e picco a sinistra (expo.out). Il raggio qui è in px della composizione 1080x1920, stimato a 420; l'inclinazione di -8° è stimata (nel tutorial l'anello è dritto).",
+  "Senza immagini le polaroid hanno sei gradienti diversi e il soggetto una sagoma chiara; con foto1..foto6 e soggetto (PNG con alpha) si usano le immagini reali.",
+  "La profondità di campo citata nelle capacità non è applicata: nel tutorial segue il cilindro solo in post."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "anello",
+    "property": "rotateY",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "anello",
+    "property": "rotateY",
+    "equals": 320,
+    "when": {
+     "rotazioneFinale": 320
+    }
+   },
+   {
+    "frame": "end",
+    "element": "polaroid3",
+    "property": "translateZ",
+    "equals": 420,
+    "when": {
+     "raggio": 420
+    }
+   },
+   {
+    "frame": 0,
+    "element": "slot4",
+    "property": "rotateY",
+    "equals": 180
+   }
+  ]
+ }
+}

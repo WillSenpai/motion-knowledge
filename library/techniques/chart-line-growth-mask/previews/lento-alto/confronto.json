@@ -1,0 +1,43 @@
+{
+  "compId": "chart-line-growth-mask--lento-alto",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999992
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.999959
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.999933
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.999933
+    },
+    {
+      "frame": 62,
+      "secondi": 2.0667,
+      "ssim": 0.999933
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.999938
+    }
+  ],
+  "creato": "2026-11-23T11:48:05.373Z",
+  "ssimMinimo": 0.999933
+}

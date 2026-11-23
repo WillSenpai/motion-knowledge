@@ -1,0 +1,77 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 4 video (voce di catalogo «rotoscope-text-behind-subject»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "rotoscope-text-behind-subject",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "CgaCC9IBpaw",
+   "titolo": "Make Your Videos Pop With That Shadow Trick (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=CgaCC9IBpaw&t=23s",
+   "minuti": [
+    "0:23",
+    "1:05"
+   ]
+  },
+  {
+   "id": "KBatNPKypYA",
+   "titolo": "Get More Views with 3 Easy Hook Tricks (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=KBatNPKypYA&t=116s",
+   "minuti": [
+    "1:56",
+    "3:02"
+   ]
+  },
+  {
+   "id": "Od7ERuG9mX4",
+   "titolo": "BartVFX 3D Viral Reel Recreated (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=Od7ERuG9mX4&t=0s",
+   "minuti": [
+    "0:00",
+    "1:00"
+   ]
+  },
+  {
+   "id": "wLonEjHmLbc",
+   "titolo": "Reveal and Attach Objects in After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=wLonEjHmLbc&t=44s",
+   "minuti": [
+    "0:44",
+    "2:10"
+   ]
+  }
+ ],
+ "principio": "Rotobrush su un frame (poi Freeze) o sulla clip isola il soggetto; bordo ripulito con Shift Edge, Chatter e Feather. Il testo inserito tra il soggetto ritagliato e lo sfondo passa dietro la testa; un singolo frame congelato dà un ritaglio fermo.",
+ "passi_ae": [
+  "Trim della clip a un frame; doppio clic sul layer; strumento Rotobrush",
+  "Trascinare sul corpo del soggetto; Alt per deselezionare; attenzione alle scarpe",
+  "Freeze, poi tornare alla finestra principale",
+  "Shift Edge a -50 per eliminare le macchie bianche",
+  "Precomposizione del layer (nome 'Man'), poi Time Freeze Frame",
+  "Doppio click sul layer, Rotobrush sul corpo, attenzione ai bordi della testa",
+  "Congelare il frame (Freeze Frame) e duplicare il layer",
+  "Sul layer originale eliminare il Rotobrush",
+  "Testo tra i due layer, spostato in avanti nel tempo",
+  "Scalare il testo per coprire la zona dietro la testa"
+ ],
+ "keywords": [
+  "rotoscopia",
+  "del",
+  "soggetto",
+  "testo",
+  "dietro",
+  "rotoscope",
+  "text",
+  "behind",
+  "subject"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

@@ -1,0 +1,69 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-211",
+ "slug": "posterize-noise-sauce",
+ "name": "Posterize, grana e glow (sauce)",
+ "category": "effetto",
+ "version": "1.0.0",
+ "description": "Livello di regolazione «sauce»: Noise monocromatico (14% che scende a 12%) sotto un Posterize a 12 livelli per canale, più un glow sulle zone chiare. La grana nasconde le bande del posterize e l'immagine diventa stilizzata e luminosa. Il glow è una copia sfocata in Screen sopra l'immagine già posterizzata.",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "text": {"type": "string", "default": "SAUCE", "label": "Testo"},
+  "durationInFrames": {"type": "integer", "default": 30, "min": 4, "max": 600, "label": "Durata (fotogrammi)"},
+  "livelli": {"type": "integer", "default": 12, "min": 2, "max": 32, "label": "Posterize: livelli per canale (12-14 nel tutorial)"},
+  "rumoreIniziale": {"type": "number", "default": 14, "min": 0, "max": 70, "step": 1, "unit": "%", "label": "Noise iniziale (%)"},
+  "rumoreFinale": {"type": "number", "default": 12, "min": 0, "max": 70, "step": 1, "unit": "%", "label": "Noise finale (%)"},
+  "intensitaGlow": {"type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "label": "Intensità del glow (0-1)"},
+  "raggioGlow": {"type": "number", "default": 40, "min": 2, "max": 200, "step": 1, "unit": "px", "label": "Raggio del glow (px)"},
+  "easing": {"type": "easing", "default": "power2.out", "suggested": ["power2.out", "expo.out", "power2.inOut"], "label": "Easing del glow e della grana"},
+  "coloreAlto": {"type": "color", "default": "#7a4bc2", "label": "Scena (alto)"},
+  "coloreBasso": {"type": "color", "default": "#140a26", "label": "Scena (basso)"},
+  "color": {"type": "color", "default": "#f4efe6", "label": "Colore del testo"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 240, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+  "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "fxPoster", "type": "filter", "parent": "frame", "attrs": {"tipo": "posterize", "levels": {"param": "livelli"}}},
+  {"id": "fxGrana", "type": "filter", "parent": "frame", "attrs": {"tipo": "grain"}},
+  {"id": "stack", "type": "group", "parent": "frame", "style": {"isolation": "isolate"}},
+  {"id": "scena", "type": "group", "parent": "stack", "style": {"filter": "url(#fxPoster)"}},
+  {"id": "sfondoScena", "type": "shape", "parent": "scena", "style": {"position": "absolute", "left": "0px", "top": "0px", "width": "100%", "height": "100%", "zIndex": -1, "backgroundImage": {"template": "linear-gradient(180deg, {coloreAlto} 0%, {coloreBasso} 100%)"}}},
+  {"id": "testo", "type": "text", "parent": "scena", "text": {"param": "text"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}},
+  {"id": "granaLivello", "type": "shape", "parent": "scena", "style": {"position": "absolute", "left": "0px", "top": "0px", "width": "100%", "height": "100%", "filter": "url(#fxGrana)", "mixBlendMode": "overlay"}},
+  {"id": "glow", "type": "text", "parent": "stack", "text": {"param": "text"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}, "filter": {"template": "blur({raggioGlow|px})"}, "mixBlendMode": "screen"}}
+ ],
+ "tracks": [
+  {"element": "granaLivello", "property": "opacity", "keyframes": [
+   {"t": 0, "value": {"param": "rumoreIniziale", "scale": 0.03}},
+   {"t": 1, "value": {"param": "rumoreFinale", "scale": 0.03}, "easing": {"param": "easing"}}]},
+  {"element": "fxGrana", "property": "baseFrequency", "keyframes": [{"t": 0, "value": 0.8}, {"t": 1, "value": 0.8}]},
+  {"element": "fxGrana", "property": "seed", "keyframes": [{"t": 0, "value": 1}, {"t": 1, "value": {"param": "durationInFrames"}}]},
+  {"element": "glow", "property": "opacity", "keyframes": [
+   {"t": 0, "value": 0},
+   {"t": 1, "value": {"param": "intensitaGlow"}, "easing": {"param": "easing"}}]}
+ ],
+ "states": {
+  "initial": "Immagine posterizzata con grana al 14% e nessun glow.",
+  "final": "Stessa immagine con grana al 12% e glow sulle zone chiare."
+ },
+ "constraints": [
+  "Ordine come nel tutorial: grana sotto, Posterize sopra, glow in cima. La grana sta dentro il gruppo posterizzato: i livelli di Posterize agiscono anche su di lei e spezzano le bande.",
+  "Il filtro posterize è statico (livelli per canale, uguale in AE e qui): il passaggio da 12 a 14 del tutorial si ottiene cambiando il parametro «livelli», non animandolo.",
+  "Stimato: l'opacità della grana è Noise × 0,03 (il Noise di After Effects e feTurbulence non hanno la stessa scala); la grana cambia seme a ogni fotogramma (grana viva), monocromatica (Use Color Noise spento).",
+  "Deep Glow (a pagamento) è approssimato da una copia sfocata del testo in Screen: raggio 2000 e exposure ridotto del tutorial diventano un blur di 40 px e un'opacità 0,5 (valore «intensità 0.5 sul logo»). Il threshold in Input non è modellato: il glow nasce da tutto il testo.",
+  "Bit depth a 32 bit: serve ad AE per evitare il color banding, qui non ha equivalente (le pipeline web lavorano a 8 bit per canale)."
+ ],
+ "requires": ["easing-curves"],
+ "validation": {
+  "checks": [
+   {"frame": 0, "element": "granaLivello", "property": "opacity", "equals": 0.42, "when": {"rumoreIniziale": 14}},
+   {"frame": "end", "element": "granaLivello", "property": "opacity", "equals": 0.36, "when": {"rumoreFinale": 12}},
+   {"frame": 0, "element": "glow", "property": "opacity", "equals": 0},
+   {"frame": "end", "element": "glow", "property": "opacity", "equals": 0.5, "when": {"intensitaGlow": 0.5}}
+  ]
+ }
+}

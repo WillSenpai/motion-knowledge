@@ -1,0 +1,33 @@
+{
+  "compId": "spotlight-drammatico--cono-stretto",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.988967
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.988954
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.988917
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.986823
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.780679
+    }
+  ],
+  "creato": "2026-11-23T11:49:11.151Z",
+  "ssimMinimo": 0.780679
+}

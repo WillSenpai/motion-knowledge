@@ -1,0 +1,92 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 12 video (voce di catalogo «rack-focus-profondita-di-campo»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "rack-focus-profondita-di-campo",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 12
+ },
+ "video": [
+  {
+   "id": "3dCImrHBHD0",
+   "titolo": "The Editing Style Every Editor Should Learn | After Effects (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=3dCImrHBHD0&t=1724s",
+   "minuti": [
+    "28:44",
+    "30:57"
+   ]
+  },
+  {
+   "id": "7uu3rbpD2vM",
+   "titolo": "Creating 3D Scene from Scratch (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=7uu3rbpD2vM&t=392s",
+   "minuti": [
+    "6:32",
+    "6:53"
+   ]
+  },
+  {
+   "id": "ADv2S5wsB54",
+   "titolo": "My Techniques for Viral 3D Editing (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ADv2S5wsB54&t=43s",
+   "minuti": [
+    "0:43",
+    "3:02"
+   ]
+  },
+  {
+   "id": "H5rGPLmVjhs",
+   "titolo": "Slow It Down (3D Editing) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=H5rGPLmVjhs&t=312s",
+   "minuti": [
+    "5:12",
+    "5:58"
+   ]
+  },
+  {
+   "id": "LFlr05B9crM",
+   "titolo": "Steal This 3D Technique to SKYROCKET Engagement on Instagram (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=LFlr05B9crM&t=279s",
+   "minuti": [
+    "4:39",
+    "4:59"
+   ]
+  },
+  {
+   "id": "ghKIjJfIGyo",
+   "titolo": "Steal My Editing Workflow (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ghKIjJfIGyo&t=627s",
+   "minuti": [
+    "10:27",
+    "10:47"
+   ]
+  }
+ ],
+ "principio": "Con Depth of Field attivo (Aperture 150-500) il piano a fuoco è deciso dal Focus Distance (rettangolo in Custom View): tutto il resto sfuma. Keyframando il Focus Distance il fuoco passa da sfondo a soggetto a testo o logo.",
+ "passi_ae": [
+  "Camera options: attivare depth of field, qualità alta per il costo",
+  "Vista custom 1 per posizionare il rettangolo di focus sul soggetto",
+  "Keyframe di focus distance, poi spostarlo verso il testo nel momento in cui è visibile",
+  "Aumentare l'aperture per sfocare il soggetto; keyframe su aperture per disattivarlo più avanti",
+  "Tornare allo sfondo a metà animazione per mostrare entrambi",
+  "Nelle opzioni della camera attivare Depth of Field",
+  "Impostare Aperture a 500",
+  "Spostare il triangolo di focus sul testo o sulla barra di ricerca",
+  "Creare un keyframe di Focus Distance, spostarsi avanti e regolarlo finche' il testo e' a fuoco",
+  "Camera Options > Depth of Field: attivare"
+ ],
+ "keywords": [
+  "rack",
+  "focus",
+  "con",
+  "profondità",
+  "campo",
+  "profondita"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

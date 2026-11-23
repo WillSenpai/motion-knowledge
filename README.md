@@ -7,9 +7,9 @@ Archivio di tecniche di motion design ispirate ad After Effects, tradotte in cod
 
 ## Tecniche
 <!-- tecniche:inizio -->
-205 tecniche in 15 categorie. Stato: R = Remotion, H = HyperFrames (impl. = implementata, valid. = fogli guardati e motori a confronto, proto = approssimata o con divario aperto, — = non implementata, rif. = voce di riferimento).
+218 tecniche in 15 categorie. Stato: R = Remotion, H = HyperFrames (impl. = implementata, valid. = fogli guardati e motori a confronto, proto = approssimata o con divario aperto, — = non implementata, rif. = voce di riferimento).
 
-### effetto (77)
+### effetto (81)
 - motion-008 [[light-sweep-text]] · R valid. · H valid.
 - motion-009 [[text-glow]] · R valid. · H valid.
 - motion-013 [[drop-shadow-morbida]] · R valid. · H valid.
@@ -87,8 +87,12 @@ Archivio di tecniche di motion design ispirate ad After Effects, tradotte in cod
 - motion-205 [[echo-scia-copie]] · R proto · H proto
 - motion-208 [[repeater-road-lines]] · R valid. · H valid.
 - motion-209 [[tape-strip-motion-tile]] · R valid. · H valid.
+- motion-211 [[posterize-noise-sauce]] · R proto · H proto
+- motion-212 [[threshold-add-highlight]] · R proto · H proto
+- motion-213 [[mosaico-pixelazione]] · R proto · H proto
+- motion-222 [[rotoscope-text-behind-subject]] · R proto · H proto
 
-### ui (25)
+### ui (26)
 - motion-024 [[click-press-scale]] · R impl. · H impl.
 - motion-025 [[rounded-rect-container]] · R proto · H proto
 - motion-030 [[pointer-cursor-move]] · R impl. · H impl.
@@ -114,6 +118,7 @@ Archivio di tecniche di motion design ispirate ad After Effects, tradotte in cod
 - motion-191 [[checkout-card-light-sweep]] · R impl. · H impl.
 - motion-195 [[timer-ring-stroke]] · R impl. · H impl.
 - motion-210 [[scrolling-text-banner]] · R valid. · H valid.
+- motion-214 [[fill-color-change]] · R valid. · H valid.
 
 ### forma (23)
 - motion-011 [[rounded-rect-expand]] · R valid. · H valid.
@@ -140,7 +145,7 @@ Archivio di tecniche di motion design ispirate ad After Effects, tradotte in cod
 - motion-202 [[freeform-mask-reveal]] · R valid. · H valid.
 - motion-203 [[hypnotic-repeater-ellipses]] · R valid. · H valid.
 
-### testo (21)
+### testo (22)
 - motion-040 [[typewriter-text]] · R impl. · H impl.
 - motion-041 [[text-slide-eased-peak]] · R impl. · H impl.
 - motion-059 [[bounce-posizione]] · R impl. · H impl.
@@ -162,8 +167,28 @@ Archivio di tecniche di motion design ispirate ad After Effects, tradotte in cod
 - motion-184 [[per-letter-color-cycle]] · R impl. · H impl.
 - motion-193 [[text-base-cut-slit]] · R impl. · H impl.
 - motion-194 [[rotated-3d-text-fade]] · R valid. · H valid.
+- motion-215 [[text-swap-crossfade]] · R valid. · H valid.
 
-### transizione (15)
+### 3d (17)
+- motion-026 [[separazione-z-con-scala]] · R impl. · H impl.
+- motion-052 [[card-3d-entrata-sfasata]] · R impl. · H impl.
+- motion-053 [[scatter-3d-casuale]] · R impl. · H impl.
+- motion-054 [[livelli-ruotati-opposti]] · R impl. · H impl.
+- motion-066 [[piano-sfondo-3d-atmosfera]] · R impl. · H impl.
+- motion-067 [[rotazione-z-livello-3d]] · R impl. · H impl.
+- motion-097 [[spotlight-ombre-proiettate]] · R proto · H proto
+- motion-101 [[tumble-banconota-cc-cylinder]] · R impl. · H impl.
+- motion-133 [[allineamento-profondita-match]] · R impl. · H impl.
+- motion-134 [[scorrimento-livelli-3d]] · R proto · H proto
+- motion-170 [[pin-testo-3d-preset]] · R impl. · H impl.
+- motion-171 [[forma-duplicata-flip-3d]] · R impl. · H impl.
+- motion-179 [[solido-bianco-3d-testo]] · R impl. · H impl.
+- motion-204 [[tunnel-3d]] · R valid. · H valid.
+- motion-217 [[spotlight-drammatico]] · R proto · H proto
+- motion-218 [[spot-colorati-contrasto]] · R proto · H proto
+- motion-221 [[carosello-cilindrico-polaroid]] · R valid. · H valid.
+
+### transizione (16)
 - motion-010 [[slide-directional-blur]] · R valid. · H valid.
 - motion-042 [[opposite-direction-slide-swap]] · R impl. · H impl.
 - motion-050 [[track-matte-shape-reveal]] · R proto · H proto
@@ -179,24 +204,9 @@ Archivio di tecniche di motion design ispirate ad After Effects, tradotte in cod
 - motion-138 [[blur-flash-transizione]] · R impl. · H impl.
 - motion-159 [[venetian-blinds-wipe]] · R proto · H proto
 - motion-177 [[apertura-cc-jaws]] · R proto · H proto
+- motion-223 [[screen-blend-light-overlay-transition]] · R proto · H proto
 
-### 3d (14)
-- motion-026 [[separazione-z-con-scala]] · R impl. · H impl.
-- motion-052 [[card-3d-entrata-sfasata]] · R impl. · H impl.
-- motion-053 [[scatter-3d-casuale]] · R impl. · H impl.
-- motion-054 [[livelli-ruotati-opposti]] · R impl. · H impl.
-- motion-066 [[piano-sfondo-3d-atmosfera]] · R impl. · H impl.
-- motion-067 [[rotazione-z-livello-3d]] · R impl. · H impl.
-- motion-097 [[spotlight-ombre-proiettate]] · R proto · H proto
-- motion-101 [[tumble-banconota-cc-cylinder]] · R impl. · H impl.
-- motion-133 [[allineamento-profondita-match]] · R impl. · H impl.
-- motion-134 [[scorrimento-livelli-3d]] · R proto · H proto
-- motion-170 [[pin-testo-3d-preset]] · R impl. · H impl.
-- motion-171 [[forma-duplicata-flip-3d]] · R impl. · H impl.
-- motion-179 [[solido-bianco-3d-testo]] · R impl. · H impl.
-- motion-204 [[tunnel-3d]] · R valid. · H valid.
-
-### grafico (8)
+### grafico (9)
 - motion-086 [[sfondo-gradiente-colori]] · R proto · H proto
 - motion-088 [[griglia-sfondo]] · R proto · H proto
 - motion-102 [[inner-glow-gradiente-logo]] · R proto · H proto
@@ -205,8 +215,9 @@ Archivio di tecniche di motion design ispirate ad After Effects, tradotte in cod
 - motion-161 [[acqua-tramonto-riflesso]] · R proto · H proto
 - motion-206 [[bar-chart-repeater]] · R valid. · H valid.
 - motion-207 [[linee-sfondo-repeater]] · R valid. · H valid.
+- motion-216 [[chart-line-growth-mask]] · R valid. · H valid.
 
-### camera (7)
+### camera (9)
 - motion-012 [[camera-shake-wiggle-poi]] · R valid. · H valid.
 - motion-021 [[shake-verticale-preset]] · R proto · H proto
 - motion-036 [[wiggle-posizione-tremolio]] · R valid. · H valid.
@@ -214,6 +225,8 @@ Archivio di tecniche di motion design ispirate ad After Effects, tradotte in cod
 - motion-084 [[camera-segue-elemento]] · R impl. · H impl.
 - motion-100 [[camera-loop-ripartenza]] · R impl. · H impl.
 - motion-130 [[shake-transform-espressione]] · R impl. · H impl.
+- motion-219 [[rack-focus-profondita-di-campo]] · R valid. · H valid.
+- motion-220 [[apertura-dof-animata]] · R proto · H proto
 
 ### kinetic-typography (7)
 - motion-001 [[masked-text-reveal]] · R valid. · H valid.

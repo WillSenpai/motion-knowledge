@@ -1,0 +1,33 @@
+{
+  "compId": "rack-focus-profondita-di-campo--fuoco-forte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99511
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.997586
+    },
+    {
+      "frame": 21,
+      "secondi": 0.7,
+      "ssim": 0.996815
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.997049
+    },
+    {
+      "frame": 71,
+      "secondi": 2.3667,
+      "ssim": 0.996984
+    }
+  ],
+  "creato": "2026-11-23T11:32:06.929Z",
+  "ssimMinimo": 0.99511
+}

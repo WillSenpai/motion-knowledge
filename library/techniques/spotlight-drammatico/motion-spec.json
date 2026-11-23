@@ -1,0 +1,495 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-217",
+ "slug": "spotlight-drammatico",
+ "name": "Spot light che isola il soggetto",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Uno spot dall'alto con cono ristretto illumina solo il soggetto e lascia i lati nel buio (atmosfera cupa e misteriosa); una seconda luce, rossa, può puntare un altro elemento. Approssimazione 2D: un velo scuro con un foro ellittico sfumato che si stringe sul testo principale e un secondo foro rosso sul testo secondario.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "BUIO",
+   "label": "Soggetto illuminato dalla prima luce"
+  },
+  "testoSecondo": {
+   "type": "string",
+   "default": "ROSSO",
+   "label": "Secondo elemento (illuminato dalla luce rossa)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "min": 8,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "power3.inOut",
+    "expo.out"
+   ],
+   "label": "Easing del restringimento del cono"
+  },
+  "easingLuce": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "power2.out"
+   ],
+   "label": "Easing dell'accensione della luce rossa"
+  },
+  "coneLarghezza": {
+   "type": "number",
+   "default": 48,
+   "min": 10,
+   "max": 120,
+   "step": 1,
+   "label": "Larghezza finale del cono (% del quadro; cone angle ridotto)"
+  },
+  "coneAltezza": {
+   "type": "number",
+   "default": 13,
+   "min": 4,
+   "max": 80,
+   "step": 1,
+   "label": "Altezza finale del cono (% del quadro)"
+  },
+  "sfumatura": {
+   "type": "number",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "label": "Sfumatura del cono (feather, 100 nel tutorial)"
+  },
+  "buio": {
+   "type": "number",
+   "default": 0.92,
+   "min": 0,
+   "max": 1,
+   "step": 0.02,
+   "label": "Oscurità fuori dal cono (0-1)"
+  },
+  "intensitaRossa": {
+   "type": "number",
+   "default": 0.9,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Intensità della luce rossa (0 = spenta)"
+  },
+  "tRossa": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0,
+   "max": 0.9,
+   "step": 0.05,
+   "label": "Accensione della luce rossa (0-1 della durata)"
+  },
+  "coloreLuce": {
+   "type": "color",
+   "default": "#ff2a2a",
+   "label": "Colore della seconda luce"
+  },
+  "coloreParete": {
+   "type": "color",
+   "default": "#2b3447",
+   "label": "Colore della parete"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del soggetto"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 230,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#05060a",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "isolation": "isolate"
+   }
+  },
+  {
+   "id": "parete",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "background": {
+     "template": "linear-gradient(180deg, {coloreParete} 0%, {background} 100%)"
+    }
+   }
+  },
+  {
+   "id": "gruppoSoggetto",
+   "type": "group",
+   "parent": "scena"
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "gruppoSoggetto",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "gruppoSecondo",
+   "type": "group",
+   "parent": "scena"
+  },
+  {
+   "id": "testoSecondo",
+   "type": "text",
+   "parent": "gruppoSecondo",
+   "text": {
+    "param": "testoSecondo"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "velo",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "background": {
+     "template": "rgba(0,0,0,{buio})"
+    }
+   }
+  },
+  {
+   "id": "gruppoRosso",
+   "type": "group",
+   "parent": "scena"
+  },
+  {
+   "id": "testoRosso",
+   "type": "text",
+   "parent": "gruppoRosso",
+   "text": {
+    "param": "testoSecondo"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "coloreLuce"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "testo",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      -330
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      -330
+     ]
+    }
+   ]
+  },
+  {
+   "element": "testoSecondo",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      330
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      330
+     ]
+    }
+   ]
+  },
+  {
+   "element": "testoRosso",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      330
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      330
+     ]
+    }
+   ]
+  },
+  {
+   "element": "velo",
+   "property": "maskInv",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      50,
+      33,
+      200,
+      200,
+      {
+       "param": "sfumatura"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      50,
+      33,
+      {
+       "param": "coneLarghezza"
+      },
+      {
+       "param": "coneAltezza"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "gruppoRosso",
+   "property": "mask",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      50,
+      67,
+      {
+       "param": "coneLarghezza"
+      },
+      {
+       "param": "coneAltezza"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      50,
+      67,
+      {
+       "param": "coneLarghezza"
+      },
+      {
+       "param": "coneAltezza"
+      },
+      {
+       "param": "sfumatura"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "gruppoRosso",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "tRossa"
+     },
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "intensitaRossa"
+     },
+     "easing": {
+      "param": "easingLuce"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Scena tutta illuminata (il foro del velo è più grande del quadro), luce rossa spenta.",
+  "final": "Velo scuro con un cono stretto sul soggetto in alto; il testo in basso, nel buio, è raggiunto dalla seconda luce rossa."
+ },
+ "constraints": [
+  "APPROSSIMAZIONE 2D: gli adapter non hanno luci 3D, spot con cono e vista custom. Il cono è una maschera ellittica sfumata sul velo scuro (maskInv) che si stringe; la seconda luce è una copia del secondo testo, colorata, con una maschera ellittica analoga e opacità animata. Nessuna ombra proiettata.",
+  "Mappatura dei valori di Bart: feather 100 = sfumatura 100; «cone angle ridotto» = larghezza 48% × altezza 13% (stimate), intensità = oscurità del velo 0,92 (stimata) e intensità della luce rossa 0,9. La prima luce che si abbassa per un'atmosfera più cupa si ottiene alzando «buio».",
+  "Il soggetto sta a 330 px sopra il centro e il secondo elemento a 330 px sotto: le maschere sono centrate al 33% e al 67% dell'altezza, quindi cambiando la dimensione del testo o le posizioni vanno riviste.",
+  "Rotazione/orientamento della luce con keyframe e vista laterale non sono modellati: il cono si limita a stringersi."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "velo",
+    "property": "maskInv",
+    "equals": [
+     50,
+     33,
+     200,
+     200,
+     100
+    ],
+    "when": {
+     "sfumatura": 100
+    }
+   },
+   {
+    "frame": "end",
+    "element": "velo",
+    "property": "maskInv",
+    "equals": [
+     50,
+     33,
+     48,
+     13,
+     100
+    ],
+    "when": {
+     "coneLarghezza": 48,
+     "coneAltezza": 13,
+     "sfumatura": 100
+    }
+   },
+   {
+    "frame": 0,
+    "element": "gruppoRosso",
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "gruppoRosso",
+    "property": "opacity",
+    "equals": 0.9,
+    "when": {
+     "intensitaRossa": 0.9
+    }
+   }
+  ]
+ }
+}

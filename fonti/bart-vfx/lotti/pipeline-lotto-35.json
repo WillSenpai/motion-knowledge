@@ -1,0 +1,154 @@
+[
+ {
+  "slug": "spot-colorati-contrasto",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "spot-colorati-contrasto",
+    "ssimMinimo": 0.9895,
+    "foglio": "library/techniques/spot-colorati-contrasto/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "spot-colorati-contrasto--blu-rosso",
+    "ssimMinimo": 0.9895,
+    "foglio": "library/techniques/spot-colorati-contrasto/previews/blu-rosso/foglio.jpg"
+   },
+   {
+    "caso": "spot-colorati-contrasto--verde-overlay",
+    "ssimMinimo": 0.9885,
+    "foglio": "library/techniques/spot-colorati-contrasto/previews/verde-overlay/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "spot-colorati-contrasto",
+   "spot-colorati-contrasto--blu-rosso",
+   "spot-colorati-contrasto--verde-overlay"
+  ]
+ },
+ {
+  "slug": "rack-focus-profondita-di-campo",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "rack-focus-profondita-di-campo",
+    "ssimMinimo": 0.9953,
+    "foglio": "library/techniques/rack-focus-profondita-di-campo/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "rack-focus-profondita-di-campo--fermo",
+    "ssimMinimo": 0.9954,
+    "foglio": "library/techniques/rack-focus-profondita-di-campo/previews/fermo/foglio.jpg"
+   },
+   {
+    "caso": "rack-focus-profondita-di-campo--fuoco-forte",
+    "ssimMinimo": 0.9951,
+    "foglio": "library/techniques/rack-focus-profondita-di-campo/previews/fuoco-forte/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "apertura-dof-animata",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "apertura-dof-animata",
+    "ssimMinimo": 0.9942,
+    "foglio": "library/techniques/apertura-dof-animata/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "apertura-dof-animata--forte-expo",
+    "ssimMinimo": 0.9942,
+    "foglio": "library/techniques/apertura-dof-animata/previews/forte-expo/foglio.jpg"
+   },
+   {
+    "caso": "apertura-dof-animata--sfocato-a-nitido",
+    "ssimMinimo": 0.9953,
+    "foglio": "library/techniques/apertura-dof-animata/previews/sfocato-a-nitido/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "apertura-dof-animata",
+   "apertura-dof-animata--forte-expo"
+  ]
+ },
+ {
+  "slug": "carosello-cilindrico-polaroid",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "carosello-cilindrico-polaroid",
+    "ssimMinimo": 0.9983,
+    "foglio": "library/techniques/carosello-cilindrico-polaroid/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "carosello-cilindrico-polaroid--inverso-inclinato",
+    "ssimMinimo": 0.9983,
+    "foglio": "library/techniques/carosello-cilindrico-polaroid/previews/inverso-inclinato/foglio.jpg"
+   },
+   {
+    "caso": "carosello-cilindrico-polaroid--mezzo-giro-largo",
+    "ssimMinimo": 0.9982,
+    "foglio": "library/techniques/carosello-cilindrico-polaroid/previews/mezzo-giro-largo/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "rotoscope-text-behind-subject",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "rotoscope-text-behind-subject",
+    "ssimMinimo": 0.9946,
+    "foglio": "library/techniques/rotoscope-text-behind-subject/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "rotoscope-text-behind-subject--testo-lungo-ombra",
+    "ssimMinimo": 0.9956,
+    "foglio": "library/techniques/rotoscope-text-behind-subject/previews/testo-lungo-ombra/foglio.jpg"
+   },
+   {
+    "caso": "rotoscope-text-behind-subject--veloce-power4",
+    "ssimMinimo": 0.9938,
+    "foglio": "library/techniques/rotoscope-text-behind-subject/previews/veloce-power4/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "rotoscope-text-behind-subject",
+   "rotoscope-text-behind-subject--veloce-power4"
+  ]
+ },
+ {
+  "slug": "screen-blend-light-overlay-transition",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "screen-blend-light-overlay-transition",
+    "ssimMinimo": 0.9913,
+    "foglio": "library/techniques/screen-blend-light-overlay-transition/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "screen-blend-light-overlay-transition--burn-lungo-add",
+    "ssimMinimo": 0.9876,
+    "foglio": "library/techniques/screen-blend-light-overlay-transition/previews/burn-lungo-add/foglio.jpg"
+   },
+   {
+    "caso": "screen-blend-light-overlay-transition--rapido",
+    "ssimMinimo": 0.989,
+    "foglio": "library/techniques/screen-blend-light-overlay-transition/previews/rapido/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "screen-blend-light-overlay-transition",
+   "screen-blend-light-overlay-transition--burn-lungo-add",
+   "screen-blend-light-overlay-transition--rapido"
+  ]
+ }
+]

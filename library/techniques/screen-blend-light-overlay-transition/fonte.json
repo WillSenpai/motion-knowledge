@@ -1,0 +1,66 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 3 video (voce di catalogo «screen-blend-light-overlay-transition»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "screen-blend-light-overlay-transition",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "BMkp7LLVqvY",
+   "titolo": "Making Animation in 10 minutes (Editing Challenge) (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=BMkp7LLVqvY&t=302s",
+   "minuti": [
+    "5:02",
+    "5:46"
+   ]
+  },
+  {
+   "id": "FGSinmiAC4c",
+   "titolo": "Use This Effect to Break Anything! (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=FGSinmiAC4c&t=459s",
+   "minuti": [
+    "7:39",
+    "8:01"
+   ]
+  },
+  {
+   "id": "PIVW7eS1kZ8",
+   "titolo": "I Will Recreate the First Reel That Pops Up on my Instagram Feed (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=PIVW7eS1kZ8&t=641s",
+   "minuti": [
+    "10:41",
+    "11:26"
+   ]
+  }
+ ],
+ "principio": "Un film burn o light leak sovrapposto al video in modalità Screen: le zone chiare si sommano e danno un bagliore che copre il taglio. Allineare la parte più chiara al punto di stacco, accorciare l'inizio per renderla più veloce, ruotare se serve.",
+ "passi_ae": [
+  "Film burn in Full HD, convertito in 3D e posto sotto i livelli",
+  "Rotazione Z di 90 gradi, poi cambio di modalità in Screen",
+  "Raggio aumentato (valore non dato)",
+  "Video portato a 50 (il parametro non è chiarito nel parlato)",
+  "Transizione del pack allineata con la parte più chiara sopra il video",
+  "Modalità di fusione Screen",
+  "Trascinare una light leak lunga dal pacchetto effetti",
+  "Modalità di fusione: Screen",
+  "Tagliare l'inizio per renderla più rapida"
+ ],
+ "keywords": [
+  "transizione",
+  "luminosa",
+  "con",
+  "blend",
+  "screen",
+  "light",
+  "overlay",
+  "transition"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

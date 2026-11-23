@@ -1,0 +1,75 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-214",
+ "slug": "fill-color-change",
+ "name": "Cambio colore del riempimento",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Pulsante UI: nell'istante dell'azione un keyframe di Fill Color cambia la tinta del riempimento (nero → arancione) e il testo passa da «Start» a «Pause» con una dissolvenza incrociata. Variante pulsante di cambio-colore-fill-keyframe.",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "testoIniziale": {"type": "string", "default": "Start", "label": "Testo prima dell'azione"},
+  "testoFinale": {"type": "string", "default": "Pause", "label": "Testo dopo l'azione"},
+  "durationInFrames": {"type": "integer", "default": 36, "min": 8, "max": 600, "label": "Durata (fotogrammi)"},
+  "coloreIniziale": {"type": "color", "default": "#111111", "label": "Riempimento prima dell'azione"},
+  "coloreFinale": {"type": "color", "default": "#ff8a3d", "label": "Riempimento dopo l'azione (arancione del tutorial)"},
+  "tInizio": {"type": "number", "default": 0.4, "min": 0.05, "max": 0.9, "step": 0.01, "label": "Istante dell'azione (0-1 della durata)"},
+  "tFine": {"type": "number", "default": 0.5, "min": 0.1, "max": 0.95, "step": 0.01, "label": "Fine del cambio (0-1; vicino a tInizio = cambio netto)"},
+  "easing": {"type": "easing", "default": "power2.inOut", "suggested": ["power2.inOut", "expo.out", "linear"], "label": "Easing del cambio"},
+  "larghezza": {"type": "number", "default": 560, "min": 100, "max": 1000, "step": 10, "unit": "px", "label": "Larghezza del pulsante (px)"},
+  "altezza": {"type": "number", "default": 170, "min": 40, "max": 400, "step": 10, "unit": "px", "label": "Altezza del pulsante (px)"},
+  "raggio": {"type": "number", "default": 85, "min": 0, "max": 200, "step": 1, "unit": "px", "label": "Raggio degli angoli (px)"},
+  "color": {"type": "color", "default": "#ffffff", "label": "Colore del testo"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 72, "min": 12, "max": 300, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+  "background": {"type": "color", "default": "#efece6", "label": "Sfondo"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "pulsante", "type": "shape", "parent": "frame", "style": {"width": {"param": "larghezza", "unit": "px"}, "height": {"param": "altezza", "unit": "px"}, "borderRadius": {"param": "raggio", "unit": "px"}, "background": {"param": "coloreIniziale"}}},
+  {"id": "gruppoIniziale", "type": "group", "parent": "frame"},
+  {"id": "testoIniziale", "type": "text", "parent": "gruppoIniziale", "text": {"param": "testoIniziale"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}},
+  {"id": "gruppoFinale", "type": "group", "parent": "frame"},
+  {"id": "testoFinale", "type": "text", "parent": "gruppoFinale", "text": {"param": "testoFinale"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}}
+ ],
+ "tracks": [
+  {"element": "pulsante", "property": "background", "keyframes": [
+   {"t": 0, "value": {"param": "coloreIniziale"}},
+   {"t": {"param": "tInizio"}, "value": {"param": "coloreIniziale"}},
+   {"t": {"param": "tFine"}, "value": {"param": "coloreFinale"}, "easing": {"param": "easing"}},
+   {"t": 1, "value": {"param": "coloreFinale"}}]},
+  {"element": "gruppoIniziale", "property": "opacity", "keyframes": [
+   {"t": 0, "value": 1},
+   {"t": {"param": "tInizio"}, "value": 1},
+   {"t": {"param": "tFine"}, "value": 0, "easing": "power3.in"},
+   {"t": 1, "value": 0}]},
+  {"element": "gruppoFinale", "property": "opacity", "keyframes": [
+   {"t": 0, "value": 0},
+   {"t": {"param": "tInizio"}, "value": 0},
+   {"t": {"param": "tFine"}, "value": 1, "easing": "power3.out"},
+   {"t": 1, "value": 1}]}
+ ],
+ "states": {
+  "initial": "Pulsante nero con il testo «Start».",
+  "final": "Pulsante arancione con il testo «Pause»."
+ },
+ "constraints": [
+  "Colori hex mostrati nel video non leggibili dalla trascrizione: nero → arancione sono stimati (il tutorial parla di «arancione o marrone» e di nero → bianco per il puntatore). Il cambio vale per il riempimento; lo stroke e il cerchio con opacità del tutorial non sono modellati.",
+  "Il tempo dell'azione (0,4-0,5) è stimato. L'interpolazione del colore è lineare in RGB, come in GSAP; con tFine = tInizio il cambio è netto.",
+  "Lo scambio Start → Pause è una dissolvenza incrociata di due testi (nel tutorial il livello è diviso con Ctrl+Shift+D e il testo cambiato); nessuna traslazione.",
+  "Variante di cambio-colore-fill-keyframe (stessa tecnica del Fill Color, qui su un pulsante con testo che cambia)."
+ ],
+ "requires": ["easing-curves"],
+ "validation": {
+  "checks": [
+   {"frame": 0, "element": "pulsante", "property": "background", "equals": "#111111", "when": {"coloreIniziale": "#111111"}},
+   {"frame": "end", "element": "pulsante", "property": "background", "equals": "rgba(255, 138, 61, 1)", "when": {"coloreFinale": "#ff8a3d"}},
+   {"frame": 0, "element": "gruppoIniziale", "property": "opacity", "equals": 1},
+   {"frame": "end", "element": "gruppoIniziale", "property": "opacity", "equals": 0},
+   {"frame": 0, "element": "gruppoFinale", "property": "opacity", "equals": 0},
+   {"frame": "end", "element": "gruppoFinale", "property": "opacity", "equals": 1}
+  ]
+ }
+}

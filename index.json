@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-23T09:17:50.413Z",
+  "generato": "2026-11-23T11:50:14.867Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -246,6 +246,68 @@
           "library/techniques/apertura-cc-jaws/previews/default/foglio.jpg",
           "library/techniques/apertura-cc-jaws/previews/lenta/foglio.jpg",
           "library/techniques/apertura-cc-jaws/previews/verticale/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-220",
+      "slug": "apertura-dof-animata",
+      "name": "Apertura della profondità di campo animata",
+      "type": "technique",
+      "category": "camera",
+      "status_remotion": "prototyped",
+      "status_hyperframes": "prototyped",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "apertura",
+        "della",
+        "profondità",
+        "campo",
+        "animata",
+        "dof"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "camera"
+      ],
+      "note": "techniques/apertura-dof-animata.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/apertura-dof-animata/previews/default/confronto.json",
+          "library/techniques/apertura-dof-animata/previews/forte-expo/confronto.json",
+          "library/techniques/apertura-dof-animata/previews/sfocato-a-nitido/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/apertura-dof-animata/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "apertura-dof-animata",
+            "apertura-dof-animata--forte-expo",
+            "apertura-dof-animata--sfocato-a-nitido"
+          ]
+        },
+        "hyperframes": "library/techniques/apertura-dof-animata/hyperframes",
+        "test": [
+          "library/techniques/apertura-dof-animata/tests/forte-expo.params.json",
+          "library/techniques/apertura-dof-animata/tests/sfocato-a-nitido.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/apertura-dof-animata/previews/default/foglio.jpg",
+          "library/techniques/apertura-dof-animata/previews/forte-expo/foglio.jpg",
+          "library/techniques/apertura-dof-animata/previews/sfocato-a-nitido/foglio.jpg"
         ]
       }
     },
@@ -1440,6 +1502,68 @@
       }
     },
     {
+      "id": "motion-221",
+      "slug": "carosello-cilindrico-polaroid",
+      "name": "Cilindro di polaroid che orbita",
+      "type": "technique",
+      "category": "3d",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "cilindro",
+        "polaroid",
+        "che",
+        "orbita",
+        "carosello",
+        "cilindrico"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "3d"
+      ],
+      "note": "techniques/carosello-cilindrico-polaroid.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/carosello-cilindrico-polaroid/previews/default/confronto.json",
+          "library/techniques/carosello-cilindrico-polaroid/previews/inverso-inclinato/confronto.json",
+          "library/techniques/carosello-cilindrico-polaroid/previews/mezzo-giro-largo/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/carosello-cilindrico-polaroid/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "carosello-cilindrico-polaroid",
+            "carosello-cilindrico-polaroid--inverso-inclinato",
+            "carosello-cilindrico-polaroid--mezzo-giro-largo"
+          ]
+        },
+        "hyperframes": "library/techniques/carosello-cilindrico-polaroid/hyperframes",
+        "test": [
+          "library/techniques/carosello-cilindrico-polaroid/tests/inverso-inclinato.params.json",
+          "library/techniques/carosello-cilindrico-polaroid/tests/mezzo-giro-largo.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/carosello-cilindrico-polaroid/previews/default/foglio.jpg",
+          "library/techniques/carosello-cilindrico-polaroid/previews/inverso-inclinato/foglio.jpg",
+          "library/techniques/carosello-cilindrico-polaroid/previews/mezzo-giro-largo/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-105",
       "slug": "cerchio-espansione-impatto",
       "name": "Cerchio che si espande come impatto",
@@ -1565,6 +1689,66 @@
         "anteprime": [
           "library/techniques/character-stagger/previews/default/foglio.jpg",
           "library/techniques/character-stagger/previews/uscita/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-216",
+      "slug": "chart-line-growth-mask",
+      "name": "Grafico a linea che cresce",
+      "type": "technique",
+      "category": "grafico",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "grafico",
+        "linea",
+        "che",
+        "cresce",
+        "chart",
+        "line",
+        "growth",
+        "mask"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "grafico"
+      ],
+      "note": "techniques/chart-line-growth-mask.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/chart-line-growth-mask/previews/default/confronto.json",
+          "library/techniques/chart-line-growth-mask/previews/lento-alto/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/chart-line-growth-mask/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "chart-line-growth-mask",
+            "chart-line-growth-mask--lento-alto"
+          ]
+        },
+        "hyperframes": "library/techniques/chart-line-growth-mask/hyperframes",
+        "test": [
+          "library/techniques/chart-line-growth-mask/tests/lento-alto.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/chart-line-growth-mask/previews/default/foglio.jpg",
+          "library/techniques/chart-line-growth-mask/previews/lento-alto/foglio.jpg"
         ]
       }
     },
@@ -3196,6 +3380,65 @@
           "library/techniques/feathered-mask-vignette/previews/default/foglio.jpg",
           "library/techniques/feathered-mask-vignette/previews/feather-largo/foglio.jpg",
           "library/techniques/feathered-mask-vignette/previews/feather-stretto/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-214",
+      "slug": "fill-color-change",
+      "name": "Cambio colore del riempimento",
+      "type": "technique",
+      "category": "ui",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "cambio",
+        "colore",
+        "del",
+        "riempimento",
+        "fill",
+        "color",
+        "change"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "ui"
+      ],
+      "note": "techniques/fill-color-change.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/fill-color-change/previews/default/confronto.json",
+          "library/techniques/fill-color-change/previews/verde-stop/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/fill-color-change/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "fill-color-change",
+            "fill-color-change--verde-stop"
+          ]
+        },
+        "hyperframes": "library/techniques/fill-color-change/hyperframes",
+        "test": [
+          "library/techniques/fill-color-change/tests/verde-stop.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/fill-color-change/previews/default/foglio.jpg",
+          "library/techniques/fill-color-change/previews/verde-stop/foglio.jpg"
         ]
       }
     },
@@ -6264,6 +6507,65 @@
       }
     },
     {
+      "id": "motion-213",
+      "slug": "mosaico-pixelazione",
+      "name": "Mosaico di blocchi",
+      "type": "technique",
+      "category": "effetto",
+      "status_remotion": "prototyped",
+      "status_hyperframes": "prototyped",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "mosaico",
+        "blocchi",
+        "pixelazione"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "effetto"
+      ],
+      "note": "techniques/mosaico-pixelazione.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/mosaico-pixelazione/previews/blocchi-grandi/confronto.json",
+          "library/techniques/mosaico-pixelazione/previews/default/confronto.json",
+          "library/techniques/mosaico-pixelazione/previews/esce/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/mosaico-pixelazione/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "mosaico-pixelazione",
+            "mosaico-pixelazione--blocchi-grandi",
+            "mosaico-pixelazione--esce"
+          ]
+        },
+        "hyperframes": "library/techniques/mosaico-pixelazione/hyperframes",
+        "test": [
+          "library/techniques/mosaico-pixelazione/tests/blocchi-grandi.params.json",
+          "library/techniques/mosaico-pixelazione/tests/esce.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/mosaico-pixelazione/previews/blocchi-grandi/foglio.jpg",
+          "library/techniques/mosaico-pixelazione/previews/default/foglio.jpg",
+          "library/techniques/mosaico-pixelazione/previews/esce/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-068",
       "slug": "null-controller-globale",
       "name": "Null controller globale per muovere tutto",
@@ -7643,6 +7945,67 @@
       }
     },
     {
+      "id": "motion-211",
+      "slug": "posterize-noise-sauce",
+      "name": "Posterize, grana e glow (sauce)",
+      "type": "technique",
+      "category": "effetto",
+      "status_remotion": "prototyped",
+      "status_hyperframes": "prototyped",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "posterize",
+        "grana",
+        "glow",
+        "sauce",
+        "noise"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "effetto"
+      ],
+      "note": "techniques/posterize-noise-sauce.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/posterize-noise-sauce/previews/default/confronto.json",
+          "library/techniques/posterize-noise-sauce/previews/livelli-bassi/confronto.json",
+          "library/techniques/posterize-noise-sauce/previews/senza-glow/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/posterize-noise-sauce/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "posterize-noise-sauce",
+            "posterize-noise-sauce--livelli-bassi",
+            "posterize-noise-sauce--senza-glow"
+          ]
+        },
+        "hyperframes": "library/techniques/posterize-noise-sauce/hyperframes",
+        "test": [
+          "library/techniques/posterize-noise-sauce/tests/livelli-bassi.params.json",
+          "library/techniques/posterize-noise-sauce/tests/senza-glow.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/posterize-noise-sauce/previews/default/foglio.jpg",
+          "library/techniques/posterize-noise-sauce/previews/livelli-bassi/foglio.jpg",
+          "library/techniques/posterize-noise-sauce/previews/senza-glow/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-014",
       "slug": "posterize-time-scatti",
       "name": "Posterize Time Scatti",
@@ -7765,6 +8128,69 @@
           "library/techniques/profondita-testo-2d-ombra-maschera/previews/default/foglio.jpg",
           "library/techniques/profondita-testo-2d-ombra-maschera/previews/feather-30/foglio.jpg",
           "library/techniques/profondita-testo-2d-ombra-maschera/previews/ombra-forte-scura/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-219",
+      "slug": "rack-focus-profondita-di-campo",
+      "name": "Rack focus con profondità di campo",
+      "type": "technique",
+      "category": "camera",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "rack",
+        "focus",
+        "con",
+        "profondità",
+        "campo",
+        "profondita",
+        "di"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "camera"
+      ],
+      "note": "techniques/rack-focus-profondita-di-campo.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/rack-focus-profondita-di-campo/previews/default/confronto.json",
+          "library/techniques/rack-focus-profondita-di-campo/previews/fermo/confronto.json",
+          "library/techniques/rack-focus-profondita-di-campo/previews/fuoco-forte/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/rack-focus-profondita-di-campo/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "rack-focus-profondita-di-campo",
+            "rack-focus-profondita-di-campo--fermo",
+            "rack-focus-profondita-di-campo--fuoco-forte"
+          ]
+        },
+        "hyperframes": "library/techniques/rack-focus-profondita-di-campo/hyperframes",
+        "test": [
+          "library/techniques/rack-focus-profondita-di-campo/tests/fermo.params.json",
+          "library/techniques/rack-focus-profondita-di-campo/tests/fuoco-forte.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/rack-focus-profondita-di-campo/previews/default/foglio.jpg",
+          "library/techniques/rack-focus-profondita-di-campo/previews/fermo/foglio.jpg",
+          "library/techniques/rack-focus-profondita-di-campo/previews/fuoco-forte/foglio.jpg"
         ]
       }
     },
@@ -8139,6 +8565,71 @@
           "library/techniques/rotazione-z-livello-3d/previews/antiorario-90/foglio.jpg",
           "library/techniques/rotazione-z-livello-3d/previews/default/foglio.jpg",
           "library/techniques/rotazione-z-livello-3d/previews/giro-completo/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-222",
+      "slug": "rotoscope-text-behind-subject",
+      "name": "Testo dietro il soggetto (rotoscopia)",
+      "type": "technique",
+      "category": "effetto",
+      "status_remotion": "prototyped",
+      "status_hyperframes": "prototyped",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "rotoscopia",
+        "del",
+        "soggetto",
+        "testo",
+        "dietro",
+        "rotoscope",
+        "text",
+        "behind",
+        "subject"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "effetto"
+      ],
+      "note": "techniques/rotoscope-text-behind-subject.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/rotoscope-text-behind-subject/previews/default/confronto.json",
+          "library/techniques/rotoscope-text-behind-subject/previews/testo-lungo-ombra/confronto.json",
+          "library/techniques/rotoscope-text-behind-subject/previews/veloce-power4/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/rotoscope-text-behind-subject/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "rotoscope-text-behind-subject",
+            "rotoscope-text-behind-subject--testo-lungo-ombra",
+            "rotoscope-text-behind-subject--veloce-power4"
+          ]
+        },
+        "hyperframes": "library/techniques/rotoscope-text-behind-subject/hyperframes",
+        "test": [
+          "library/techniques/rotoscope-text-behind-subject/tests/testo-lungo-ombra.params.json",
+          "library/techniques/rotoscope-text-behind-subject/tests/veloce-power4.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/rotoscope-text-behind-subject/previews/default/foglio.jpg",
+          "library/techniques/rotoscope-text-behind-subject/previews/testo-lungo-ombra/foglio.jpg",
+          "library/techniques/rotoscope-text-behind-subject/previews/veloce-power4/foglio.jpg"
         ]
       }
     },
@@ -8645,6 +9136,70 @@
           "library/techniques/scorrimento-livelli-3d/previews/blu-scuro/foglio.jpg",
           "library/techniques/scorrimento-livelli-3d/previews/da-destra/foglio.jpg",
           "library/techniques/scorrimento-livelli-3d/previews/default/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-223",
+      "slug": "screen-blend-light-overlay-transition",
+      "name": "Transizione luminosa con blend Screen",
+      "type": "technique",
+      "category": "transizione",
+      "status_remotion": "prototyped",
+      "status_hyperframes": "prototyped",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "transizione",
+        "luminosa",
+        "con",
+        "blend",
+        "screen",
+        "light",
+        "overlay",
+        "transition"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "transizione"
+      ],
+      "note": "techniques/screen-blend-light-overlay-transition.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/screen-blend-light-overlay-transition/previews/burn-lungo-add/confronto.json",
+          "library/techniques/screen-blend-light-overlay-transition/previews/default/confronto.json",
+          "library/techniques/screen-blend-light-overlay-transition/previews/rapido/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/screen-blend-light-overlay-transition/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "screen-blend-light-overlay-transition",
+            "screen-blend-light-overlay-transition--burn-lungo-add",
+            "screen-blend-light-overlay-transition--rapido"
+          ]
+        },
+        "hyperframes": "library/techniques/screen-blend-light-overlay-transition/hyperframes",
+        "test": [
+          "library/techniques/screen-blend-light-overlay-transition/tests/burn-lungo-add.params.json",
+          "library/techniques/screen-blend-light-overlay-transition/tests/rapido.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/screen-blend-light-overlay-transition/previews/burn-lungo-add/foglio.jpg",
+          "library/techniques/screen-blend-light-overlay-transition/previews/default/foglio.jpg",
+          "library/techniques/screen-blend-light-overlay-transition/previews/rapido/foglio.jpg"
         ]
       }
     },
@@ -9718,6 +10273,133 @@
           "library/techniques/split-text-into-layers/previews/default/foglio.jpg",
           "library/techniques/split-text-into-layers/previews/lento/foglio.jpg",
           "library/techniques/split-text-into-layers/previews/per-lettera/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-218",
+      "slug": "spot-colorati-contrasto",
+      "name": "Spot colorati e testo che ignora le luci",
+      "type": "technique",
+      "category": "3d",
+      "status_remotion": "prototyped",
+      "status_hyperframes": "prototyped",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "spot",
+        "colorati",
+        "livelli",
+        "che",
+        "ignorano",
+        "luci",
+        "contrasto"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "3d"
+      ],
+      "note": "techniques/spot-colorati-contrasto.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/spot-colorati-contrasto/previews/blu-rosso/confronto.json",
+          "library/techniques/spot-colorati-contrasto/previews/default/confronto.json",
+          "library/techniques/spot-colorati-contrasto/previews/verde-overlay/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/spot-colorati-contrasto/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "spot-colorati-contrasto",
+            "spot-colorati-contrasto--blu-rosso",
+            "spot-colorati-contrasto--verde-overlay"
+          ]
+        },
+        "hyperframes": "library/techniques/spot-colorati-contrasto/hyperframes",
+        "test": [
+          "library/techniques/spot-colorati-contrasto/tests/blu-rosso.params.json",
+          "library/techniques/spot-colorati-contrasto/tests/verde-overlay.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/spot-colorati-contrasto/previews/blu-rosso/foglio.jpg",
+          "library/techniques/spot-colorati-contrasto/previews/default/foglio.jpg",
+          "library/techniques/spot-colorati-contrasto/previews/verde-overlay/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-217",
+      "slug": "spotlight-drammatico",
+      "name": "Spot light che isola il soggetto",
+      "type": "technique",
+      "category": "3d",
+      "status_remotion": "prototyped",
+      "status_hyperframes": "prototyped",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "spot",
+        "light",
+        "che",
+        "isola",
+        "soggetto",
+        "spotlight",
+        "drammatico"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "3d"
+      ],
+      "note": "techniques/spotlight-drammatico.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves",
+          "masking"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/spotlight-drammatico/previews/cono-stretto/confronto.json",
+          "library/techniques/spotlight-drammatico/previews/default/confronto.json",
+          "library/techniques/spotlight-drammatico/previews/solo-bianca/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/spotlight-drammatico/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "spotlight-drammatico",
+            "spotlight-drammatico--cono-stretto",
+            "spotlight-drammatico--solo-bianca"
+          ]
+        },
+        "hyperframes": "library/techniques/spotlight-drammatico/hyperframes",
+        "test": [
+          "library/techniques/spotlight-drammatico/tests/cono-stretto.params.json",
+          "library/techniques/spotlight-drammatico/tests/solo-bianca.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/spotlight-drammatico/previews/cono-stretto/foglio.jpg",
+          "library/techniques/spotlight-drammatico/previews/default/foglio.jpg",
+          "library/techniques/spotlight-drammatico/previews/solo-bianca/foglio.jpg"
         ]
       }
     },
@@ -11081,6 +11763,65 @@
       }
     },
     {
+      "id": "motion-215",
+      "slug": "text-swap-crossfade",
+      "name": "Cambio testo con dissolvenza",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "cambio",
+        "testo",
+        "con",
+        "dissolvenza",
+        "text",
+        "swap",
+        "crossfade"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/text-swap-crossfade.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/text-swap-crossfade/previews/default/confronto.json",
+          "library/techniques/text-swap-crossfade/previews/rapido/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/text-swap-crossfade/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "text-swap-crossfade",
+            "text-swap-crossfade--rapido"
+          ]
+        },
+        "hyperframes": "library/techniques/text-swap-crossfade/hyperframes",
+        "test": [
+          "library/techniques/text-swap-crossfade/tests/rapido.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/text-swap-crossfade/previews/default/foglio.jpg",
+          "library/techniques/text-swap-crossfade/previews/rapido/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-183",
       "slug": "text-tracking-expansion",
       "name": "Espansione del tracking",
@@ -11262,6 +12003,62 @@
           "library/techniques/texture-track-matte-wiggle/previews/default/foglio.jpg",
           "library/techniques/texture-track-matte-wiggle/previews/leggera/foglio.jpg",
           "library/techniques/texture-track-matte-wiggle/previews/scatti-veloci/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-212",
+      "slug": "threshold-add-highlight",
+      "name": "CC Threshold con Add",
+      "type": "technique",
+      "category": "effetto",
+      "status_remotion": "prototyped",
+      "status_hyperframes": "prototyped",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "threshold",
+        "con",
+        "add",
+        "highlight"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "effetto"
+      ],
+      "note": "techniques/threshold-add-highlight.md",
+      "updated": "2026-11-23",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/threshold-add-highlight/previews/default/confronto.json",
+          "library/techniques/threshold-add-highlight/previews/soglia-alta/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/threshold-add-highlight/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "threshold-add-highlight",
+            "threshold-add-highlight--soglia-alta"
+          ]
+        },
+        "hyperframes": "library/techniques/threshold-add-highlight/hyperframes",
+        "test": [
+          "library/techniques/threshold-add-highlight/tests/soglia-alta.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/threshold-add-highlight/previews/default/foglio.jpg",
+          "library/techniques/threshold-add-highlight/previews/soglia-alta/foglio.jpg"
         ]
       }
     },
@@ -14089,6 +14886,41 @@
       "a": "library/techniques/apertura-cc-jaws/previews/verticale/confronto.json"
     },
     {
+      "da": "apertura-dof-animata",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "apertura-dof-animata",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "apertura-dof-animata",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "apertura-dof-animata",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "apertura-dof-animata",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/apertura-dof-animata/previews/default/confronto.json"
+    },
+    {
+      "da": "apertura-dof-animata",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/apertura-dof-animata/previews/forte-expo/confronto.json"
+    },
+    {
+      "da": "apertura-dof-animata",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/apertura-dof-animata/previews/sfocato-a-nitido/confronto.json"
+    },
+    {
       "da": "background-color-flip",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -14764,6 +15596,41 @@
       "a": "library/techniques/card-flip-3d/previews/uscita/confronto.json"
     },
     {
+      "da": "carosello-cilindrico-polaroid",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "carosello-cilindrico-polaroid",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "carosello-cilindrico-polaroid",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "carosello-cilindrico-polaroid",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "carosello-cilindrico-polaroid",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/carosello-cilindrico-polaroid/previews/default/confronto.json"
+    },
+    {
+      "da": "carosello-cilindrico-polaroid",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/carosello-cilindrico-polaroid/previews/inverso-inclinato/confronto.json"
+    },
+    {
+      "da": "carosello-cilindrico-polaroid",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/carosello-cilindrico-polaroid/previews/mezzo-giro-largo/confronto.json"
+    },
+    {
       "da": "cerchio-espansione-impatto",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -14842,6 +15709,36 @@
       "da": "character-stagger",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/character-stagger/previews/uscita/confronto.json"
+    },
+    {
+      "da": "chart-line-growth-mask",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "chart-line-growth-mask",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "chart-line-growth-mask",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "chart-line-growth-mask",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "chart-line-growth-mask",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/chart-line-growth-mask/previews/default/confronto.json"
+    },
+    {
+      "da": "chart-line-growth-mask",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/chart-line-growth-mask/previews/lento-alto/confronto.json"
     },
     {
       "da": "chat-bubble-tail",
@@ -15787,6 +16684,36 @@
       "da": "feathered-mask-vignette",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/feathered-mask-vignette/previews/feather-stretto/confronto.json"
+    },
+    {
+      "da": "fill-color-change",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "fill-color-change",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "fill-color-change",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "fill-color-change",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "fill-color-change",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/fill-color-change/previews/default/confronto.json"
+    },
+    {
+      "da": "fill-color-change",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/fill-color-change/previews/verde-stop/confronto.json"
     },
     {
       "da": "find-edges-flash",
@@ -17584,6 +18511,41 @@
       "a": "library/techniques/miniatura-sincronizzata-frame/previews/lento/confronto.json"
     },
     {
+      "da": "mosaico-pixelazione",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "mosaico-pixelazione",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "mosaico-pixelazione",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "mosaico-pixelazione",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "mosaico-pixelazione",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/mosaico-pixelazione/previews/blocchi-grandi/confronto.json"
+    },
+    {
+      "da": "mosaico-pixelazione",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/mosaico-pixelazione/previews/default/confronto.json"
+    },
+    {
+      "da": "mosaico-pixelazione",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/mosaico-pixelazione/previews/esce/confronto.json"
+    },
+    {
       "da": "null-controller-globale",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -18374,6 +19336,41 @@
       "a": "library/techniques/pointer-cursor-shape/previews/ombra-profonda/confronto.json"
     },
     {
+      "da": "posterize-noise-sauce",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "posterize-noise-sauce",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "posterize-noise-sauce",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "posterize-noise-sauce",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "posterize-noise-sauce",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/posterize-noise-sauce/previews/default/confronto.json"
+    },
+    {
+      "da": "posterize-noise-sauce",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/posterize-noise-sauce/previews/livelli-bassi/confronto.json"
+    },
+    {
+      "da": "posterize-noise-sauce",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/posterize-noise-sauce/previews/senza-glow/confronto.json"
+    },
+    {
       "da": "posterize-time-scatti",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -18447,6 +19444,41 @@
       "da": "profondita-testo-2d-ombra-maschera",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/profondita-testo-2d-ombra-maschera/previews/ombra-forte-scura/confronto.json"
+    },
+    {
+      "da": "rack-focus-profondita-di-campo",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "rack-focus-profondita-di-campo",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "rack-focus-profondita-di-campo",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "rack-focus-profondita-di-campo",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "rack-focus-profondita-di-campo",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/rack-focus-profondita-di-campo/previews/default/confronto.json"
+    },
+    {
+      "da": "rack-focus-profondita-di-campo",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/rack-focus-profondita-di-campo/previews/fermo/confronto.json"
+    },
+    {
+      "da": "rack-focus-profondita-di-campo",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/rack-focus-profondita-di-campo/previews/fuoco-forte/confronto.json"
     },
     {
       "da": "radial-blur-animato",
@@ -18657,6 +19689,41 @@
       "da": "rotazione-z-livello-3d",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/rotazione-z-livello-3d/previews/giro-completo/confronto.json"
+    },
+    {
+      "da": "rotoscope-text-behind-subject",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "rotoscope-text-behind-subject",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "rotoscope-text-behind-subject",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "rotoscope-text-behind-subject",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "rotoscope-text-behind-subject",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/rotoscope-text-behind-subject/previews/default/confronto.json"
+    },
+    {
+      "da": "rotoscope-text-behind-subject",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/rotoscope-text-behind-subject/previews/testo-lungo-ombra/confronto.json"
+    },
+    {
+      "da": "rotoscope-text-behind-subject",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/rotoscope-text-behind-subject/previews/veloce-power4/confronto.json"
     },
     {
       "da": "rough-edges-mano",
@@ -18937,6 +20004,41 @@
       "da": "scorrimento-livelli-3d",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/scorrimento-livelli-3d/previews/default/confronto.json"
+    },
+    {
+      "da": "screen-blend-light-overlay-transition",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "screen-blend-light-overlay-transition",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "screen-blend-light-overlay-transition",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "screen-blend-light-overlay-transition",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "screen-blend-light-overlay-transition",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/screen-blend-light-overlay-transition/previews/burn-lungo-add/confronto.json"
+    },
+    {
+      "da": "screen-blend-light-overlay-transition",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/screen-blend-light-overlay-transition/previews/default/confronto.json"
+    },
+    {
+      "da": "screen-blend-light-overlay-transition",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/screen-blend-light-overlay-transition/previews/rapido/confronto.json"
     },
     {
       "da": "scrolling-text-banner",
@@ -19532,6 +20634,81 @@
       "da": "split-text-into-layers",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/split-text-into-layers/previews/per-lettera/confronto.json"
+    },
+    {
+      "da": "spot-colorati-contrasto",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "spot-colorati-contrasto",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "spot-colorati-contrasto",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "spot-colorati-contrasto",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "spot-colorati-contrasto",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/spot-colorati-contrasto/previews/blu-rosso/confronto.json"
+    },
+    {
+      "da": "spot-colorati-contrasto",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/spot-colorati-contrasto/previews/default/confronto.json"
+    },
+    {
+      "da": "spot-colorati-contrasto",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/spot-colorati-contrasto/previews/verde-overlay/confronto.json"
+    },
+    {
+      "da": "spotlight-drammatico",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "spotlight-drammatico",
+      "tipo": "REQUIRES",
+      "a": "masking"
+    },
+    {
+      "da": "spotlight-drammatico",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "spotlight-drammatico",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "spotlight-drammatico",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "spotlight-drammatico",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/spotlight-drammatico/previews/cono-stretto/confronto.json"
+    },
+    {
+      "da": "spotlight-drammatico",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/spotlight-drammatico/previews/default/confronto.json"
+    },
+    {
+      "da": "spotlight-drammatico",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/spotlight-drammatico/previews/solo-bianca/confronto.json"
     },
     {
       "da": "spotlight-ombre-proiettate",
@@ -20229,6 +21406,36 @@
       "a": "library/techniques/text-slide-mid-stop/previews/veloce/confronto.json"
     },
     {
+      "da": "text-swap-crossfade",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "text-swap-crossfade",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "text-swap-crossfade",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "text-swap-crossfade",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "text-swap-crossfade",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/text-swap-crossfade/previews/default/confronto.json"
+    },
+    {
+      "da": "text-swap-crossfade",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/text-swap-crossfade/previews/rapido/confronto.json"
+    },
+    {
       "da": "text-tracking-expansion",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -20337,6 +21544,36 @@
       "da": "texture-track-matte-wiggle",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/texture-track-matte-wiggle/previews/scatti-veloci/confronto.json"
+    },
+    {
+      "da": "threshold-add-highlight",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "threshold-add-highlight",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "threshold-add-highlight",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "threshold-add-highlight",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "threshold-add-highlight",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/threshold-add-highlight/previews/default/confronto.json"
+    },
+    {
+      "da": "threshold-add-highlight",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/threshold-add-highlight/previews/soglia-alta/confronto.json"
     },
     {
       "da": "thumbnail-stagger-slide-in",

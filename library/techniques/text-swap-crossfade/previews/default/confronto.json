@@ -1,0 +1,48 @@
+{
+  "compId": "text-swap-crossfade",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999143
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999143
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999143
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999143
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999141
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.998846
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 0.999384
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999384
+    }
+  ],
+  "creato": "2026-11-23T11:45:52.397Z",
+  "ssimMinimo": 0.998846
+}

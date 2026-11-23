@@ -1,0 +1,354 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-220",
+ "slug": "apertura-dof-animata",
+ "name": "Apertura della profondità di campo animata",
+ "category": "camera",
+ "version": "1.0.0",
+ "description": "L'Aperture della camera è animata (0 → 200/300, oppure 150 → 0) con piano di fuoco fisso sul soggetto (logo o pulsante): sfondo e primo piano passano da nitidi a sfocati, o viceversa, e guidano lo sguardo. Approssimazione 2D: blur animato sui livelli fuori fuoco.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LOGO",
+   "label": "Testo"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "label": "Dimensione (px)",
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "unit": "px"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0b0909",
+   "label": "Sfondo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 36,
+   "label": "Durata (fotogrammi)",
+   "min": 4,
+   "max": 600
+  },
+  "immagine": {
+   "type": "string",
+   "default": "",
+   "label": "Sfondo: file o URL (vuoto = gradiente)"
+  },
+  "soggetto": {
+   "type": "string",
+   "default": "",
+   "label": "Soggetto a fuoco: file o URL (vuoto = sagoma a gradiente)"
+  },
+  "sfocaturaIniziale": {
+   "type": "number",
+   "default": 0,
+   "label": "Sfocatura iniziale (px; Aperture 0 = nitido)",
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px"
+  },
+  "sfocaturaFinale": {
+   "type": "number",
+   "default": 20,
+   "label": "Sfocatura finale (px; Aperture 200-300 ≈ 20-30 px)",
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "unit": "px"
+  },
+  "scalaFinale": {
+   "type": "number",
+   "default": 1.05,
+   "label": "Scala finale dello sfondo (1 = fermo)",
+   "min": 1,
+   "max": 1.4,
+   "step": 0.01
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "label": "Easing dell'apertura",
+   "suggested": [
+    "power2.inOut",
+    "expo.out",
+    "sine.inOut"
+   ]
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scena",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "isolation": "isolate"
+   }
+  },
+  {
+   "id": "sfondo",
+   "type": "image",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "immagine",
+     "url": true,
+     "fallback": "linear-gradient(160deg, #3a2a66 0%, #14203d 55%, #0b0f1a 100%)"
+    }
+   }
+  },
+  {
+   "id": "griglia",
+   "type": "shape",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "0px",
+    "top": "0px",
+    "width": "100%",
+    "height": "100%",
+    "zIndex": -1,
+    "opacity": 0.35,
+    "backgroundImage": "repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0px, rgba(255,255,255,0.18) 3px, transparent 3px, transparent 90px)"
+   }
+  },
+  {
+   "id": "soggetto",
+   "type": "image",
+   "parent": "scena",
+   "style": {
+    "position": "absolute",
+    "left": "240px",
+    "top": "420px",
+    "width": "600px",
+    "height": "760px",
+    "zIndex": 1,
+    "borderRadius": "300px 300px 40px 40px",
+    "backgroundSize": "cover",
+    "backgroundPosition": "center",
+    "backgroundImage": {
+     "param": "soggetto",
+     "url": true,
+     "fallback": "linear-gradient(180deg, #ffb07a 0%, #e0566b 100%)"
+    }
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "scena",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "textAlign": "center",
+    "position": "relative",
+    "zIndex": 2,
+    "top": "640px"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "sfondo",
+   "property": "blur",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "sfocaturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "sfocaturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "griglia",
+   "property": "blur",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "sfocaturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "sfocaturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "testo",
+   "property": "blur",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "sfocaturaIniziale"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "sfocaturaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "sfondo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaFinale"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "soggetto",
+   "property": "blur",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Sfocatura iniziale (default 0): tutto nitido.",
+  "final": "Sfondo e testo sfocati; il soggetto resta a fuoco."
+ },
+ "constraints": [
+  "Il piano di fuoco è fisso sul soggetto (blur 0 costante); l'Aperture animata diventa il blur di sfondo e testo, dal valore iniziale al finale. Imposta iniziale > finale per l'effetto inverso (150 → 0).",
+  "Aperture → px: 0 = 0 px, 200 ≈ 20 px, 300 ≈ 30 px (stimato, 1 unità ≈ 0,1 px). Valori del tutorial: 0 → 300 → 600 / 50, 0 → 200, 150 → 0.",
+  "Non modellato: il wiggle(1, 12) sul Point of Interest e il passaggio intermedio a 300 con ritorno a 50 (si ottiene componendo due istanze).",
+  "Il testo è a distanza uguale allo sfondo (fuori dal piano del soggetto): è sfocato quanto lo sfondo."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "sfondo",
+    "property": "blur",
+    "equals": 0,
+    "when": {
+     "sfocaturaIniziale": 0
+    }
+   },
+   {
+    "frame": "end",
+    "element": "sfondo",
+    "property": "blur",
+    "equals": 20,
+    "when": {
+     "sfocaturaFinale": 20
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "blur",
+    "equals": 20,
+    "when": {
+     "sfocaturaFinale": 20
+    }
+   },
+   {
+    "frame": "end",
+    "element": "soggetto",
+    "property": "blur",
+    "equals": 0
+   }
+  ]
+ }
+}

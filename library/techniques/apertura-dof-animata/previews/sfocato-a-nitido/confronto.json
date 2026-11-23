@@ -1,0 +1,33 @@
+{
+  "compId": "apertura-dof-animata--sfocato-a-nitido",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.996251
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.996224
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.996323
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.996852
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.995325
+    }
+  ],
+  "creato": "2026-11-23T11:33:55.547Z",
+  "ssimMinimo": 0.995325
+}

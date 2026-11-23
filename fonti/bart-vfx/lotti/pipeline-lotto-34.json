@@ -1,0 +1,156 @@
+[
+ {
+  "slug": "posterize-noise-sauce",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "posterize-noise-sauce",
+    "ssimMinimo": 0.9278,
+    "foglio": "library/techniques/posterize-noise-sauce/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "posterize-noise-sauce--livelli-bassi",
+    "ssimMinimo": 0.9452,
+    "foglio": "library/techniques/posterize-noise-sauce/previews/livelli-bassi/foglio.jpg"
+   },
+   {
+    "caso": "posterize-noise-sauce--senza-glow",
+    "ssimMinimo": 0.9298,
+    "foglio": "library/techniques/posterize-noise-sauce/previews/senza-glow/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "posterize-noise-sauce",
+   "posterize-noise-sauce--livelli-bassi",
+   "posterize-noise-sauce--senza-glow"
+  ]
+ },
+ {
+  "slug": "threshold-add-highlight",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "threshold-add-highlight",
+    "ssimMinimo": 0.9944,
+    "foglio": "library/techniques/threshold-add-highlight/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "threshold-add-highlight--soglia-alta",
+    "ssimMinimo": 0.9952,
+    "foglio": "library/techniques/threshold-add-highlight/previews/soglia-alta/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "threshold-add-highlight"
+  ]
+ },
+ {
+  "slug": "mosaico-pixelazione",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "mosaico-pixelazione",
+    "ssimMinimo": 0.9949,
+    "foglio": "library/techniques/mosaico-pixelazione/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "mosaico-pixelazione--blocchi-grandi",
+    "ssimMinimo": 0.9953,
+    "foglio": "library/techniques/mosaico-pixelazione/previews/blocchi-grandi/foglio.jpg"
+   },
+   {
+    "caso": "mosaico-pixelazione--esce",
+    "ssimMinimo": 0.9949,
+    "foglio": "library/techniques/mosaico-pixelazione/previews/esce/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "mosaico-pixelazione",
+   "mosaico-pixelazione--esce"
+  ]
+ },
+ {
+  "slug": "fill-color-change",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "fill-color-change",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/fill-color-change/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "fill-color-change--verde-stop",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/fill-color-change/previews/verde-stop/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "text-swap-crossfade",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "text-swap-crossfade",
+    "ssimMinimo": 0.9988,
+    "foglio": "library/techniques/text-swap-crossfade/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "text-swap-crossfade--rapido",
+    "ssimMinimo": 0.9973,
+    "foglio": "library/techniques/text-swap-crossfade/previews/rapido/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "chart-line-growth-mask",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "chart-line-growth-mask",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/chart-line-growth-mask/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "chart-line-growth-mask--lento-alto",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/chart-line-growth-mask/previews/lento-alto/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "spotlight-drammatico",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "spotlight-drammatico",
+    "ssimMinimo": 0.8768,
+    "foglio": "library/techniques/spotlight-drammatico/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "spotlight-drammatico--cono-stretto",
+    "ssimMinimo": 0.7807,
+    "foglio": "library/techniques/spotlight-drammatico/previews/cono-stretto/foglio.jpg"
+   },
+   {
+    "caso": "spotlight-drammatico--solo-bianca",
+    "ssimMinimo": 0.8772,
+    "foglio": "library/techniques/spotlight-drammatico/previews/solo-bianca/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "spotlight-drammatico",
+   "spotlight-drammatico--cono-stretto",
+   "spotlight-drammatico--solo-bianca"
+  ]
+ }
+]

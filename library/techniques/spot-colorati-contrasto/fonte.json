@@ -1,0 +1,56 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "bart-vfx: 2 video (voce di catalogo «spot-colorati-contrasto»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "bart-vfx",
+  "voce": "spot-colorati-contrasto",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "dnNc-1Pn2xw",
+   "titolo": "I just spilled 3D Sauce (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=dnNc-1Pn2xw&t=199s",
+   "minuti": [
+    "3:19",
+    "3:40"
+   ]
+  },
+  {
+   "id": "ebimcRpbSQg",
+   "titolo": "Minimalistic Animation: Less, but Better (bart-vfx)",
+   "url": "https://www.youtube.com/watch?v=ebimcRpbSQg&t=30s",
+   "minuti": [
+    "0:30",
+    "3:25"
+   ]
+  }
+ ],
+ "principio": "Due spot di colore diverso (blu sopra, altro sotto) illuminano l'immagine da posizioni separate per un contrasto cromatico futuristico; Accepts Lights disattivato su un livello lo mantiene visibile e colorabile.",
+ "passi_ae": [
+  "Properties > Material Options: Accepts Lights disattivato (detto 'accept slides')",
+  "Sfondo con opacità abbassata con T, colore aggiunto",
+  "Colore della luce cambiato in blu",
+  "Comp 1920x1080, immagine su camera con null e cam control",
+  "Layer > New > Light > Spot, colore blu come primo tentativo",
+  "Luce posizionata in alto sull'immagine",
+  "Luce duplicata e spostata più in basso, colore viola poi rosso",
+  "Luce superiore provata in verde, poi arancione, scelto come colore finale",
+  "Testo: Accepts Lights disattivato, così non viene colpito dalle luci"
+ ],
+ "keywords": [
+  "spot",
+  "colorati",
+  "livelli",
+  "che",
+  "ignorano",
+  "luci",
+  "contrasto"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "Foglio del caso principale guardato (23/11): effetto visibile e coerente nei due motori"
+}

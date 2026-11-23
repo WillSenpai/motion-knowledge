@@ -1,0 +1,33 @@
+{
+  "compId": "spot-colorati-contrasto--verde-overlay",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.992544
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.991038
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.990457
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.988698
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.988468
+    }
+  ],
+  "creato": "2026-11-23T11:30:18.300Z",
+  "ssimMinimo": 0.988468
+}

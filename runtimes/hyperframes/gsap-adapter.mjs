@@ -21,9 +21,14 @@ export function costruisciDom(R, contenitore) {
         svgF.setAttribute('width', '0'); svgF.setAttribute('height', '0'); svgF.style.position = 'absolute';
         const fl = document.createElementNS(SVG_NS, 'filter');
         for (const [k, v] of Object.entries({id: e.id, x: '-20%', y: '-20%', width: '140%', height: '140%', 'color-interpolation-filters': 'sRGB'})) fl.setAttribute(k, v);
-        const prim = primitiveFiltro(e.attributi.tipo, {...e.attributi, ...statoFiltro(R, e.id, 0)}).map(([nome, a]) => {
+        const prim = primitiveFiltro(e.attributi.tipo, {...e.attributi, ...statoFiltro(R, e.id, 0)}).map(([nome, a, figli]) => {
           const p = document.createElementNS(SVG_NS, nome);
           for (const [k, v] of Object.entries(a)) p.setAttribute(k, String(v));
+          for (const [n2, a2] of figli || []) { // primitive annidate (feFuncR… dentro feComponentTransfer)
+            const c = document.createElementNS(SVG_NS, n2);
+            for (const [k, v] of Object.entries(a2)) c.setAttribute(k, String(v));
+            p.appendChild(c);
+          }
           fl.appendChild(p); return p;
         });
         svgF.appendChild(fl); host.appendChild(svgF);

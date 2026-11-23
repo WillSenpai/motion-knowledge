@@ -1,0 +1,38 @@
+{
+  "compId": "screen-blend-light-overlay-transition--rapido",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.993634
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 0.992863
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.993055
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.993164
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.988987
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.993501
+    }
+  ],
+  "creato": "2026-11-23T11:39:21.277Z",
+  "ssimMinimo": 0.988987
+}

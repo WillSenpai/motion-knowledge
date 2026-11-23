@@ -1,0 +1,410 @@
+[
+ {
+  "id": "motion-211",
+  "slug": "posterize-noise-sauce",
+  "nome": "Posterize, grana e glow (sauce)",
+  "categoria": "effetto",
+  "frequenza": 2,
+  "sintesi": "Adjustment layer con Noise monocromatico (10-14%) e Posterize a 12-14 livelli, più Deep Glow sulle zone chiare: la grana nasconde le bande e l'immagine diventa stilizzata e luminosa.",
+  "capacita": [
+   "posterize",
+   "grain",
+   "glow"
+  ],
+  "passi_ae": [
+   "Adjustment layer rinominato sauce, con Noise: 14% e poi 10%, Use Color Noise disattivato",
+   "Posterize con valore 12",
+   "Deep Glow con radius aumentato e exposure ridotto; threshold regolato in Input",
+   "Livello di regolazione 'sauce' con Posterize a 12, poi 14",
+   "Effetto Noise sopra, valore 14 poi 12, Use Color Noise disattivato",
+   "Deep Glow sul logo con intensita 0.5 e raggio ridotto; raggio impostato a 2000 in un passaggio",
+   "Bit depth portata da 8 a 32 bit per evitare il color banding"
+  ],
+  "valori": {
+   "noise_iniziale": 14,
+   "noise_finale": 12,
+   "posterize": 12,
+   "posterize_iniziale": 12,
+   "posterize_finale": 14,
+   "deep_glow_intensita_logo": 0.5,
+   "raggio_deep_glow": 2000,
+   "bit_depth": 32
+  },
+  "fonti": [
+   {
+    "id": "T0124",
+    "video": "4Bv00LnTXQ4",
+    "titolo": "I made SPOTIFY AD and showed you how",
+    "minuti": [
+     "15:52",
+     "16:33"
+    ],
+    "url": "https://www.youtube.com/watch?v=4Bv00LnTXQ4&t=952s",
+    "verifica": true
+   },
+   {
+    "id": "T1176",
+    "video": "hG32mk5VVp4",
+    "titolo": "I made After Effects AD and showed you how (Full Tutorial)",
+    "minuti": [
+     "10:17",
+     "11:40"
+    ],
+    "url": "https://www.youtube.com/watch?v=hG32mk5VVp4&t=617s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-212",
+  "slug": "threshold-add-highlight",
+  "nome": "CC Threshold con Add",
+  "categoria": "effetto",
+  "frequenza": 1,
+  "sintesi": "CC Threshold (60-70) isola il soggetto luminoso e la modalità Add rimuove i neri, lasciando solo il soggetto evidenziato.",
+  "capacita": [
+   "color"
+  ],
+  "passi_ae": [
+   "Adjustment layer con CC Threshold, tra 60 e 70 per l'intensità",
+   "Modalità del layer su Add"
+  ],
+  "valori": {
+   "soglia_cc_threshold": "60-70"
+  },
+  "fonti": [
+   {
+    "id": "T1148",
+    "video": "gyo7An-3XrM",
+    "titolo": "How to actually make Banger Transitions | After Effects",
+    "minuti": [
+     "3:45",
+     "4:07"
+    ],
+    "url": "https://www.youtube.com/watch?v=gyo7An-3XrM&t=225s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-213",
+  "slug": "mosaico-pixelazione",
+  "nome": "Mosaico di blocchi",
+  "categoria": "effetto",
+  "frequenza": 3,
+  "sintesi": "Mosaic con blocchi orizzontali e verticali collegati (80x80) pixelizza immagine o testo per un buildup digitale o una texture a bassa risoluzione, a volte con glow.",
+  "capacita": [
+   "posterize",
+   "blur"
+  ],
+  "passi_ae": [
+   "Effetto Mosaic",
+   "Blocchi verticali collegati a quelli orizzontali (parent) per controllarli con un solo valore",
+   "Valore del mosaico intorno a 200",
+   "Effetto Glow con radius aumentato",
+   "Mosaic sull'adjustment layer",
+   "Horizontal Blocks 80, Vertical Blocks 80",
+   "Applicare Mosaic al livello di testo.",
+   "Collegare (parent) i blocchi verticali a quelli orizzontali, per controllarli con una sola proprietà.",
+   "Impostare il valore a 250."
+  ],
+  "valori": {
+   "mosaic_blocchi": 200,
+   "blocchi_orizzontali": 80,
+   "blocchi_verticali": 80,
+   "mosaic": 250
+  },
+  "fonti": [
+   {
+    "id": "T0808",
+    "video": "Wad0DnIHg3s",
+    "titolo": "Simple Techniques I Use to Make Fire Edits | After Effects",
+    "minuti": [
+     "3:40",
+     "4:43"
+    ],
+    "url": "https://www.youtube.com/watch?v=Wad0DnIHg3s&t=220s",
+    "verifica": true
+   },
+   {
+    "id": "T1141",
+    "video": "gyo7An-3XrM",
+    "titolo": "How to actually make Banger Transitions | After Effects",
+    "minuti": [
+     "0:49",
+     "1:14"
+    ],
+    "url": "https://www.youtube.com/watch?v=gyo7An-3XrM&t=49s",
+    "verifica": false
+   },
+   {
+    "id": "T1281",
+    "video": "nLrhFft-lS8",
+    "titolo": "Stop Making Flat Edits | After Effects",
+    "minuti": [
+     "1:49",
+     "2:12"
+    ],
+    "url": "https://www.youtube.com/watch?v=nLrhFft-lS8&t=109s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-214",
+  "slug": "fill-color-change",
+  "nome": "Cambio colore del riempimento",
+  "categoria": "ui",
+  "frequenza": 4,
+  "sintesi": "Un keyframe di Fill Color cambia tinta nell'istante dell'azione (nero-bianco, arancione), a volte con il testo che passa da Start a Pause.",
+  "capacita": [
+   "color",
+   "text-swap"
+  ],
+  "passi_ae": [
+   "Keyframe di fill color sul puntatore, poi cambiare al colore dello stroke (bianco)",
+   "Strumento ellisse con Shift per il cerchio, riordinare il contenuto",
+   "Stroke a circa 16 con colore hex",
+   "Keyframe di opacita del cerchio a zero, poi spostarlo nel tempo fino al punto giusto",
+   "Keyframe di Fill Color (Effect Controls) sul primo tempo",
+   "Al secondo tempo applicare il codice esadecimale mostrato nel video",
+   "Effetto Fill sul livello BG per cambiare colore con keyframe",
+   "Tasto U sul cerchio",
+   "Keyframe di Fill Color al primo tempo",
+   "Al secondo keyframe applicare il colore esadecimale mostrato nel video",
+   "Nascondere la freccia dietro il testo con Opacity 0 sul keyframe",
+   "Duplicare il pulsante e il testo Start con Ctrl+C, Ctrl+V",
+   "Keyframe di Fill Color sul pulsante, colore arancione o marrone",
+   "Il testo duplicato con Ctrl+Shift+D: il livello viene diviso, poi cambiato in Pause con il codice esadecimale mostrato"
+  ],
+  "valori": {
+   "spessore_stroke": 16
+  },
+  "fonti": [
+   {
+    "id": "T0829",
+    "video": "YXOSnWXWo_I",
+    "titolo": "How to actually make Trending UI Animations in After Effects!",
+    "minuti": [
+     "34:52",
+     "36:13"
+    ],
+    "url": "https://www.youtube.com/watch?v=YXOSnWXWo_I&t=2092s",
+    "verifica": true
+   },
+   {
+    "id": "T0967",
+    "video": "cXbcQuS2frM",
+    "titolo": "The actual breakdown of Apple UI Editing Style | After Effects",
+    "minuti": [
+     "6:02",
+     "6:22"
+    ],
+    "url": "https://www.youtube.com/watch?v=cXbcQuS2frM&t=362s",
+    "verifica": true
+   },
+   {
+    "id": "T0992",
+    "video": "cpQzSKuEAkM",
+    "titolo": "Learn Apple Style Motion Graphics in 20 minutes | After Effects",
+    "minuti": [
+     "12:26",
+     "12:47"
+    ],
+    "url": "https://www.youtube.com/watch?v=cpQzSKuEAkM&t=746s",
+    "verifica": true
+   },
+   {
+    "id": "T1054",
+    "video": "e8PBPn6G73w",
+    "titolo": "How to actually make Apple UI Editing Style | After Effects",
+    "minuti": [
+     "14:57",
+     "16:18"
+    ],
+    "url": "https://www.youtube.com/watch?v=e8PBPn6G73w&t=897s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-215",
+  "slug": "text-swap-crossfade",
+  "nome": "Cambio testo con dissolvenza",
+  "categoria": "testo",
+  "frequenza": 2,
+  "sintesi": "Una parola esce (scende o svanisce in un istante) mentre la successiva entra (sale o sale da 0% a 100%), con un frame di sfasamento tra i due livelli o sull'impatto.",
+  "capacita": [
+   "text-swap",
+   "opacity",
+   "translate"
+  ],
+  "passi_ae": [
+   "Duplicare il livello di testo con Ctrl+D, poi U per mostrare i keyframe",
+   "Eliminare i tre keyframe a destra e posizionare la seconda parola subito dopo che la prima scende",
+   "Per la sostituzione finale, spostare i keyframe a sinistra o a destra per allineare il tempo",
+   "Sfasare di un frame il secondo livello, per un effetto più fluido",
+   "Keyframe di opacita di entrambi i testi con Alt+Shift+T, spostare avanti e portare a 0%",
+   "Accelerare la sparizione",
+   "Duplicare sale, eliminare i keyframe e tenere l'opacita a 100%; testo '1 plus 1' al centro"
+  ],
+  "valori": {
+   "sfasamento_frame": 1,
+   "opacita_finale": 0
+  },
+  "fonti": [
+   {
+    "id": "T0031",
+    "video": "201iywIy74c",
+    "titolo": "5 Editing Ideas You Should Try | After Effects",
+    "minuti": [
+     "2:19",
+     "3:04"
+    ],
+    "url": "https://www.youtube.com/watch?v=201iywIy74c&t=139s",
+    "verifica": true
+   },
+   {
+    "id": "T0874",
+    "video": "Zg4QAyt-izY",
+    "titolo": "Smooth Movement + Bounce = Insane Edits | After Effects Tutorial",
+    "minuti": [
+     "10:50",
+     "11:34"
+    ],
+    "url": "https://www.youtube.com/watch?v=Zg4QAyt-izY&t=650s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-216",
+  "slug": "chart-line-growth-mask",
+  "nome": "Grafico a linea che cresce",
+  "categoria": "grafico",
+  "frequenza": 2,
+  "sintesi": "La linea del grafico disegnata con la penna si rivela animando in una sola direzione il mask path (con punti aggiunti a mano) con easing morbido.",
+  "capacita": [
+   "chart",
+   "mask-shape",
+   "trim-path"
+  ],
+  "passi_ae": [
+   "Pen tool in modalità crea maschera, con shift per linee dritte; i punti hanno altezze casuali",
+   "Premere M per mostrare il mask path e creare un keyframe a circa 1 secondo",
+   "Secondo keyframe: selezionare i punti, Ctrl+T o doppio clic sulla maschera e scalare per far crescere il grafico",
+   "Selezionare i keyframe, premere F9 per easy ease, poi applicare il preset Flow \"mid graph\" dal graph editor",
+   "Il grafico si sposta verso l'alto come ultimo movimento",
+   "Pen tool: traccia la linea del grafico, poi scendi e risali"
+  ],
+  "valori": {
+   "durata_primo_keyframe_secondi": 1
+  },
+  "fonti": [
+   {
+    "id": "T0018",
+    "video": "-vOouetMTno",
+    "titolo": "How to make Viral SAAS Editing Style",
+    "minuti": [
+     "8:59",
+     "9:48"
+    ],
+    "url": "https://www.youtube.com/watch?v=-vOouetMTno&t=539s",
+    "verifica": true
+   },
+   {
+    "id": "T1311",
+    "video": "oEPz3vCSvGo",
+    "titolo": "Edit Like Iman Gadzhi in 2025",
+    "minuti": [
+     "0:00",
+     "0:21"
+    ],
+    "url": "https://www.youtube.com/watch?v=oEPz3vCSvGo&t=0s",
+    "verifica": true
+   }
+  ]
+ },
+ {
+  "id": "motion-217",
+  "slug": "spotlight-drammatico",
+  "nome": "Spot light che isola il soggetto",
+  "categoria": "3d",
+  "frequenza": 4,
+  "sintesi": "Uno o più spot light 3D dall'alto, con cono ristretto e intensità regolata, illuminano solo il soggetto o il testo lasciando i lati nel buio: atmosfera cupa, drammatica o misteriosa.",
+  "capacita": [
+   "light",
+   "3d",
+   "shadow",
+   "gradient"
+  ],
+  "passi_ae": [
+   "Right click > New > Light, copiare le impostazioni del video",
+   "Vista custom view per orientare la luce dall'alto",
+   "Aumentare l'intensità e l'angolo del cono",
+   "Right click > New > Light, tipo Spot",
+   "Intensità diminuita",
+   "Cone Angle ridotto nelle impostazioni",
+   "Light rivolta verso il basso con keyframe di rotazione",
+   "Nuova luce Spotlight, colore bianco",
+   "Orientation per puntare la luce verso il testo",
+   "Double clic sulla luce, cone angle ridotto per non illuminare gli altri layer",
+   "Intensity aumentata, feather lasciato a 100",
+   "Ctrl+D sulla luce e puntamento verso un altro asset, colore rosso per una delle luci",
+   "Intensity della prima luce ridotta per un'atmosfera più cupa",
+   "Layer > New > Light, tipo Spot, impostazioni di default come punto di partenza",
+   "Vista laterale per portare la luce dall'alto",
+   "Doppio click sulla luce: cone angle modificato e intensity aumentata",
+   "Effetti attivati per vedere il risultato finale"
+  ],
+  "valori": {
+   "feather": 100
+  },
+  "fonti": [
+   {
+    "id": "T0370",
+    "video": "EGbdyIUKCgk",
+    "titolo": "Banger Animation Step by Step | After Effects Tutorial",
+    "minuti": [
+     "10:55",
+     "12:02"
+    ],
+    "url": "https://www.youtube.com/watch?v=EGbdyIUKCgk&t=655s",
+    "verifica": true
+   },
+   {
+    "id": "T0403",
+    "video": "F6t0c6EhEUw",
+    "titolo": "You Need This Editing Style in Your Videos",
+    "minuti": [
+     "7:52",
+     "8:33"
+    ],
+    "url": "https://www.youtube.com/watch?v=F6t0c6EhEUw&t=472s",
+    "verifica": true
+   },
+   {
+    "id": "T0502",
+    "video": "Jjp3zvT_sso",
+    "titolo": "How to create 3D Dark Scenes in After Effects",
+    "minuti": [
+     "2:18",
+     "4:54"
+    ],
+    "url": "https://www.youtube.com/watch?v=Jjp3zvT_sso&t=138s",
+    "verifica": true
+   },
+   {
+    "id": "T1030",
+    "video": "dnNc-1Pn2xw",
+    "titolo": "I just spilled 3D Sauce",
+    "minuti": [
+     "2:52",
+     "3:19"
+    ],
+    "url": "https://www.youtube.com/watch?v=dnNc-1Pn2xw&t=172s",
+    "verifica": true
+   }
+  ]
+ }
+]

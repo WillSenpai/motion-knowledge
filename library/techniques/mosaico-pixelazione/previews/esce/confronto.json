@@ -1,0 +1,33 @@
+{
+  "compId": "mosaico-pixelazione--esce",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998674
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.998484
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.997446
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.995874
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.994891
+    }
+  ],
+  "creato": "2026-11-23T11:43:52.052Z",
+  "ssimMinimo": 0.994891
+}
