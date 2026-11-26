@@ -8,11 +8,11 @@ keywords: ["catena","null","con","keyframe","sovrapposti","overlapping","chain"]
 fonte: bart-vfx
 frequenza: 21
 generated_by: genera-conoscenza
-updated: 2026-11-20
+updated: 2026-11-26
 ---
 # Catena di null con keyframe sovrapposti
 
-## Ricerca · catena null con keyframe sovrapposti overlapping chain principio regola
+## Ricerca · catena null con keyframe sovrapposti overlapping chain principio regola, keyframe sovrapposti per un oggetto da A a B a C, il secondo movimento parte a metà del primo, perché si sente la pausa nel punto B
 
 > Principio ricavato da 21 video di bart-vfx (22 passaggi in cui compare). Nota generata da `scripts/fonti/genera-conoscenza.mjs` a partire da `fonti/bart-vfx/catalogo.json`.
 
@@ -35,6 +35,8 @@ Per movimenti (soprattutto di camera) che non si fermano mai: ogni movimento viv
 
 Valori citati: rotazione_controller = -270 · frame_entrata = 20-25 · frame_uscita = 5-10 · frame_scala = 7 · opacita_livello_precedente_percentuale = 80
 
+- Mettere in fila i movimenti sulla stessa proprietà dello stesso elemento: in B resta una sosta che rende il movimento rigido.
+
 ## Fonti
 - [This Editing Method Makes Any Reel Look Premium](https://www.youtube.com/watch?v=3E9IqnLcy9Q&t=247s) (4:07–4:49)
 - [The Editing Style Every Editor Should Learn | After Effects](https://www.youtube.com/watch?v=3dCImrHBHD0&t=382s) (6:22–7:06)
@@ -49,7 +51,9 @@ Valori citati: rotazione_controller = -270 · frame_entrata = 20-25 · frame_usc
 - [Watch Me Edit 3D Animation From Scratch: BartVFX](https://www.youtube.com/watch?v=UzSu6cfVEC8&t=231s) (3:51–5:26)
 - [How to actually make Trending UI Animations in After Effects!](https://www.youtube.com/watch?v=YXOSnWXWo_I&t=474s) (7:54–11:21)
 - … altre 10 in `fonti/bart-vfx/catalogo.json`
+- [Overlapping Keyframes: Biggest Trick to Smooth Animation (MahdiEdits)](https://www.youtube.com/watch?v=jp-XjJGxXHg&t=35s) (0:35-2:30)
 
 ## Collegamenti
 - [[bart-vfx]]
 - [[easing-curves]]
+- [[movimento-sovrapposto-abc]]

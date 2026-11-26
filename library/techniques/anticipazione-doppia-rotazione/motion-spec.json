@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-227",
+  "slug": "anticipazione-doppia-rotazione",
+  "name": "Rotazione con anticipazione dell'anticipazione",
+  "category": "forma",
+  "version": "1.0.0",
+  "description": "Una barra imperniata a sinistra fa un minuscolo scatto nel verso dell'azione, poi si carica all'indietro (anticipazione), scatta in avanti veloce (azione) e si riassesta a 0. Il primo scatto è l'«anticipazione dell'anticipazione»: nel value graph di After Effects si ottiene tirando la maniglia del primo keyframe oltre la linea dello zero. Dal tutorial MotionXP «After Effects Easing...like a pro» (4:01-5:49): zigzag lineare, poi Easy Ease su tutti i keyframe, poi esagerazione delle curve. I gradi e le posizioni dei keyframe sono stime dal grafico (4:30-5:49).",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "duration": {"param": "durationInFrames"},
+  "units": {"time": "fotogrammi interi", "rotate": "gradi"},
+  "parameters": {
+    "durationInFrames": {"type": "integer", "default": 36, "min": 10, "max": 180, "label": "Durata (fotogrammi)"},
+    "preAnticipazione": {"type": "number", "default": 5, "min": 0, "max": 30, "step": 1, "unit": "deg", "label": "Scatto iniziale nel verso dell'azione (gradi; 0 = anticipazione semplice)"},
+    "anticipazione": {"type": "number", "default": -28, "min": -90, "max": 0, "step": 1, "unit": "deg", "label": "Carica all'indietro (gradi, negativo = verso l'alto)"},
+    "azione": {"type": "number", "default": 32, "min": 0, "max": 120, "step": 1, "unit": "deg", "label": "Punto massimo dell'azione (gradi)"},
+    "tPre": {"type": "number", "default": 0.12, "min": 0.02, "max": 0.3, "step": 0.01, "label": "Fine dello scatto iniziale (0-1)"},
+    "tCarica": {"type": "number", "default": 0.45, "min": 0.1, "max": 0.7, "step": 0.01, "label": "Fine della carica (0-1)"},
+    "tAzione": {"type": "number", "default": 0.6, "min": 0.15, "max": 0.9, "step": 0.01, "label": "Fine dell'azione veloce (0-1)"},
+    "lunghezza": {"type": "number", "default": 560, "min": 40, "max": 1000, "step": 2, "unit": "px", "label": "Lunghezza della barra (px)"},
+    "color": {"type": "color", "default": "#e8743b", "label": "Colore"},
+    "background": {"type": "color", "default": "#14131f", "label": "Sfondo"}
+  },
+  "elements": [
+    {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+    {"id": "barra", "type": "shape", "parent": "frame", "style": {"position": "absolute", "left": "260px", "top": "930px", "width": {"param": "lunghezza", "unit": "px"}, "height": "60px", "borderRadius": "30px", "background": {"param": "color"}, "transformOrigin": "30px 50%"}}
+  ],
+  "tracks": [
+    {"element": "barra", "property": "rotate", "unit": "deg",
+     "keyframes": [
+       {"t": 0, "value": 0},
+       {"t": {"param": "tPre"}, "value": {"param": "preAnticipazione"}, "easing": "sine.inOut"},
+       {"t": {"param": "tCarica"}, "value": {"param": "anticipazione"}, "easing": "power2.inOut"},
+       {"t": {"param": "tAzione"}, "value": {"param": "azione"}, "easing": "power3.inOut"},
+       {"t": 1, "value": 0, "easing": "power3.out"}
+     ]}
+  ],
+  "states": {
+    "initial": "Barra orizzontale (0°).",
+    "final": "Barra di nuovo orizzontale (0°) dopo scatto, carica, azione e assestamento."
+  },
+  "constraints": [
+    "L'azione è più veloce della carica: la carica dura più fotogrammi dell'azione.",
+    "Lo scatto iniziale deve essere piccolo (pochi gradi): se è grande diventa un movimento a sé e confonde la lettura.",
+    "I keyframe devono avere tempi crescenti: tPre < tCarica < tAzione < 1."
+  ],
+  "requires": ["easing-curves", "anticipazione-prima-del-movimento"],
+  "validation": {
+    "checks": [
+      {"frame": 0, "element": "barra", "property": "rotate", "equals": 0},
+      {"frame": "end", "element": "barra", "property": "rotate", "equals": 0}
+    ]
+  }
+}

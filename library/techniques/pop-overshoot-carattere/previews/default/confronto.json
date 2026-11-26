@@ -1,0 +1,38 @@
+{
+  "compId": "pop-overshoot-carattere",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999998
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999991
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999963
+    },
+    {
+      "frame": 17,
+      "secondi": 0.5667,
+      "ssim": 0.999962
+    }
+  ],
+  "creato": "2026-11-25T23:37:30.017Z",
+  "ssimMinimo": 0.999962
+}

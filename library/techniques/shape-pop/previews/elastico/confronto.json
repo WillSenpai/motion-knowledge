@@ -1,0 +1,38 @@
+{
+  "compId": "shape-pop--elastico",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.999959
+    },
+    {
+      "frame": 8,
+      "secondi": 0.2667,
+      "ssim": 0.999951
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999941
+    },
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 0.999936
+    },
+    {
+      "frame": 39,
+      "secondi": 1.3,
+      "ssim": 0.999959
+    }
+  ],
+  "creato": "2026-11-25T23:39:20.905Z",
+  "ssimMinimo": 0.999936
+}

@@ -1,161 +1,177 @@
 [
-  {
-    "domanda": "Trova un'animazione di testo che utilizza una maschera e un easing in uscita",
-    "atteso": "masked-text-reveal"
-  },
-  {
-    "domanda": "lettere in sequenza",
-    "atteso": "character-stagger"
-  },
-  {
-    "domanda": "particelle logo 3D",
-    "atteso": "smaterializzazione-logo-3d"
-  },
-  {
-    "domanda": "titolo con stagger e uscita",
-    "atteso": "titolo-maschera-stagger-uscita"
-  },
-  {
-    "domanda": "transizione con sfocatura di movimento",
-    "atteso": [
-      "testo-scorrimento-sfocatura",
-      "slide-directional-blur"
-    ],
-    "nota": "entrambe corrette: il preset HyperFrames e la sua versione in MotionSpec"
-  },
-  {
-    "domanda": "casella dietro al testo",
-    "atteso": "testo-casella-adattiva"
-  },
-  {
-    "domanda": "linea che si disegna sotto una parola",
-    "atteso": [
-      "trim-path-draw",
-      "parola-sottolineata",
-      "line-draw-text-reveal"
-    ],
-    "nota": "corrette: la ricetta è una linea disegnata sotto una parola; line-draw-text-reveal (Bart_VFX, 23/11) è affine: la linea disegnata rivela il testo. trim-path-draw e la ricetta restano nei primi tre risultati"
-  },
-  {
-    "domanda": "forma che compare con effetto molla",
-    "atteso": "shape-pop"
-  },
-  {
-    "domanda": "parola sottolineata per dare enfasi",
-    "atteso": "parola-sottolineata"
-  },
-  {
-    "domanda": "parola che sale da sotto un bordo invisibile",
-    "atteso": "masked-text-reveal",
-    "parafrasi": true
-  },
-  {
-    "domanda": "scritta che compare una lettera alla volta",
-    "atteso": "character-stagger",
-    "parafrasi": true
-  },
-  {
-    "domanda": "raggi che esplodono attorno a una parola per darle enfasi",
-    "atteso": "testo-burst-pop",
-    "parafrasi": true
-  },
-  {
-    "domanda": "bagliore luminoso attorno al testo",
-    "atteso": "text-glow"
-  },
-  {
-    "domanda": "banda di luce che attraversa le lettere",
-    "atteso": "light-sweep-text"
-  },
-  {
-    "domanda": "testo che scorre con sfocatura nella direzione del movimento",
-    "atteso": [
-      "slide-directional-blur",
-      "testo-scorrimento-sfocatura"
-    ]
-  },
-  {
-    "domanda": "rettangolo arrotondato che si allarga",
-    "atteso": "rounded-rect-expand"
-  },
-  {
-    "domanda": "scaricare emoji animate Telegram in JSON Lottie",
-    "atteso": "telegram-emoji-lottie-pipeline"
-  },
-  {
-    "domanda": "seek Lottie deterministico con autoplay loop disattivati",
-    "atteso": "lottie-deterministic-seek"
-  },
-  {
-    "domanda": "riprendere download Telegram WinError 5 FloodWait gzip",
-    "atteso": "telegram-download-resilience"
-  },
-  {
-    "domanda": "maschera a forma libera disegnata con la penna che rivela un livello",
-    "atteso": "freeform-mask-reveal"
-  },
-  {
-    "domanda": "quanti fotogrammi di anticipazione prima di un movimento",
-    "atteso": "anticipazione-prima-del-movimento"
-  },
-  {
-    "domanda": "quanta influenza dare all'easing dei keyframe",
-    "atteso": "influenza-easing-valori-di-riferimento"
-  },
-  {
-    "domanda": "come rendere fluida la camera senza che si fermi di colpo",
-    "atteso": "movimento-camera-fluido-senza-arresto"
-  },
-  {
-    "domanda": "quanti LUFS per YouTube podcast e TV, target di loudness per piattaforma",
-    "atteso": "audio-loudness-target-piattaforme"
-  },
-  {
-    "domanda": "in che ordine applicare gain effetti traccia e master nella catena audio",
-    "atteso": "audio-catena-ordine-elaborazione"
-  },
-  {
-    "domanda": "come livellare voci e clip con volumi diversi prima della compressione",
-    "atteso": "audio-livellare-dialogo-per-clip"
-  },
-  {
-    "domanda": "quanto ridurre il rumore di fondo della voce senza artefatti",
-    "atteso": "audio-denoise-conservativo"
-  },
-  {
-    "domanda": "come equalizzare la voce: passa-alto, frequenze fastidiose e aria",
-    "atteso": "audio-eq-voce-correttivo"
-  },
-  {
-    "domanda": "come comprimere la voce: ratio attacco rilascio makeup ed expander",
-    "atteso": "audio-compressione-expander-voce"
-  },
-  {
-    "domanda": "come togliere le esse aspre della voce con il de-esser",
-    "atteso": "audio-de-esser-sibilanti"
-  },
-  {
-    "domanda": "come impostare il limiter sul master per true peak e loudness",
-    "atteso": "audio-limiter-true-peak-master"
-  },
-  {
-    "domanda": "a che livello mettere la musica sotto la voce e come farle spazio con l'EQ",
-    "atteso": "audio-musica-sotto-voce-eq-ducking"
-  },
-  {
-    "domanda": "come accorciare o allungare un brano tagliando sulle battute",
-    "atteso": "audio-montaggio-musica-battute"
-  },
-  {
-    "domanda": "come sincronizzare audio separato e correggere la deriva nel tempo",
-    "atteso": "audio-sincronia-deriva-latenza"
-  },
-  {
-    "domanda": "come togliere click di bocca, respiri e riverbero dalla voce",
-    "atteso": "audio-click-respiri-riverbero"
-  },
-  {
-    "domanda": "come ascoltare e confrontare un mix audio in modo affidabile",
-    "atteso": "audio-monitoraggio-ascolto-ab"
-  }
+ {
+  "domanda": "Trova un'animazione di testo che utilizza una maschera e un easing in uscita",
+  "atteso": "masked-text-reveal"
+ },
+ {
+  "domanda": "lettere in sequenza",
+  "atteso": "character-stagger"
+ },
+ {
+  "domanda": "particelle logo 3D",
+  "atteso": "smaterializzazione-logo-3d"
+ },
+ {
+  "domanda": "titolo con stagger e uscita",
+  "atteso": "titolo-maschera-stagger-uscita"
+ },
+ {
+  "domanda": "transizione con sfocatura di movimento",
+  "atteso": [
+   "testo-scorrimento-sfocatura",
+   "slide-directional-blur"
+  ],
+  "nota": "entrambe corrette: il preset HyperFrames e la sua versione in MotionSpec"
+ },
+ {
+  "domanda": "casella dietro al testo",
+  "atteso": "testo-casella-adattiva"
+ },
+ {
+  "domanda": "linea che si disegna sotto una parola",
+  "atteso": [
+   "trim-path-draw",
+   "parola-sottolineata",
+   "line-draw-text-reveal"
+  ],
+  "nota": "corrette: la ricetta è una linea disegnata sotto una parola; line-draw-text-reveal (Bart_VFX, 23/11) è affine: la linea disegnata rivela il testo. trim-path-draw e la ricetta restano nei primi tre risultati"
+ },
+ {
+  "domanda": "forma che compare con effetto molla",
+  "atteso": "shape-pop"
+ },
+ {
+  "domanda": "parola sottolineata per dare enfasi",
+  "atteso": "parola-sottolineata"
+ },
+ {
+  "domanda": "parola che sale da sotto un bordo invisibile",
+  "atteso": "masked-text-reveal",
+  "parafrasi": true
+ },
+ {
+  "domanda": "scritta che compare una lettera alla volta",
+  "atteso": "character-stagger",
+  "parafrasi": true
+ },
+ {
+  "domanda": "raggi che esplodono attorno a una parola per darle enfasi",
+  "atteso": "testo-burst-pop",
+  "parafrasi": true
+ },
+ {
+  "domanda": "bagliore luminoso attorno al testo",
+  "atteso": "text-glow"
+ },
+ {
+  "domanda": "banda di luce che attraversa le lettere",
+  "atteso": "light-sweep-text"
+ },
+ {
+  "domanda": "testo che scorre con sfocatura nella direzione del movimento",
+  "atteso": [
+   "slide-directional-blur",
+   "testo-scorrimento-sfocatura"
+  ]
+ },
+ {
+  "domanda": "rettangolo arrotondato che si allarga",
+  "atteso": "rounded-rect-expand"
+ },
+ {
+  "domanda": "scaricare emoji animate Telegram in JSON Lottie",
+  "atteso": "telegram-emoji-lottie-pipeline"
+ },
+ {
+  "domanda": "seek Lottie deterministico con autoplay loop disattivati",
+  "atteso": "lottie-deterministic-seek"
+ },
+ {
+  "domanda": "riprendere download Telegram WinError 5 FloodWait gzip",
+  "atteso": "telegram-download-resilience"
+ },
+ {
+  "domanda": "maschera a forma libera disegnata con la penna che rivela un livello",
+  "atteso": "freeform-mask-reveal"
+ },
+ {
+  "domanda": "quanti fotogrammi di anticipazione prima di un movimento",
+  "atteso": "anticipazione-prima-del-movimento"
+ },
+ {
+  "domanda": "quanta influenza dare all'easing dei keyframe",
+  "atteso": "influenza-easing-valori-di-riferimento"
+ },
+ {
+  "domanda": "come rendere fluida la camera senza che si fermi di colpo",
+  "atteso": "movimento-camera-fluido-senza-arresto"
+ },
+ {
+  "domanda": "quanti LUFS per YouTube podcast e TV, target di loudness per piattaforma",
+  "atteso": "audio-loudness-target-piattaforme"
+ },
+ {
+  "domanda": "in che ordine applicare gain effetti traccia e master nella catena audio",
+  "atteso": "audio-catena-ordine-elaborazione"
+ },
+ {
+  "domanda": "come livellare voci e clip con volumi diversi prima della compressione",
+  "atteso": "audio-livellare-dialogo-per-clip"
+ },
+ {
+  "domanda": "quanto ridurre il rumore di fondo della voce senza artefatti",
+  "atteso": "audio-denoise-conservativo"
+ },
+ {
+  "domanda": "come equalizzare la voce: passa-alto, frequenze fastidiose e aria",
+  "atteso": "audio-eq-voce-correttivo"
+ },
+ {
+  "domanda": "come comprimere la voce: ratio attacco rilascio makeup ed expander",
+  "atteso": "audio-compressione-expander-voce"
+ },
+ {
+  "domanda": "come togliere le esse aspre della voce con il de-esser",
+  "atteso": "audio-de-esser-sibilanti"
+ },
+ {
+  "domanda": "come impostare il limiter sul master per true peak e loudness",
+  "atteso": "audio-limiter-true-peak-master"
+ },
+ {
+  "domanda": "a che livello mettere la musica sotto la voce e come farle spazio con l'EQ",
+  "atteso": "audio-musica-sotto-voce-eq-ducking"
+ },
+ {
+  "domanda": "come accorciare o allungare un brano tagliando sulle battute",
+  "atteso": "audio-montaggio-musica-battute"
+ },
+ {
+  "domanda": "come sincronizzare audio separato e correggere la deriva nel tempo",
+  "atteso": "audio-sincronia-deriva-latenza"
+ },
+ {
+  "domanda": "come togliere click di bocca, respiri e riverbero dalla voce",
+  "atteso": "audio-click-respiri-riverbero"
+ },
+ {
+  "domanda": "come ascoltare e confrontare un mix audio in modo affidabile",
+  "atteso": "audio-monitoraggio-ascolto-ab"
+ },
+ {
+  "domanda": "oggetto che cade con la gravità e sbatte a terra con impatto",
+  "atteso": "caduta-gravita-impatto"
+ },
+ {
+  "domanda": "movimento da A a B a C senza pausa con keyframe sovrapposti",
+  "atteso": "movimento-sovrapposto-abc"
+ },
+ {
+  "domanda": "pop di scala con overshoot, stesso timing ma carattere diverso",
+  "atteso": "pop-overshoot-carattere"
+ },
+ {
+  "domanda": "anticipazione dell'anticipazione su una rotazione",
+  "atteso": "anticipazione-doppia-rotazione"
+ }
 ]

@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-226",
+  "slug": "pop-overshoot-carattere",
+  "name": "Pop con overshoot: tre caratteri con lo stesso timing",
+  "category": "forma",
+  "version": "1.0.0",
+  "description": "Un cerchio cresce da 0 a un picco (110%) e torna al 100%: tre keyframe con lo stesso timing, ma l'easing di ciascun segmento cambia il carattere. Default «altoparlante» (ease forte sul primo e sull'ultimo keyframe: colpisce duro sul picco e rimbalza); variante «morbido» (ease forte attorno al picco); variante «aggancio» (nessun ease in partenza, picco più tardi, ultimo segmento che scatta in posizione). Dal tutorial MotionXP «After Effects Easing...like a pro» (5:57-7:16): keyframe di scala a 10 fotogrammi, picco 110, ritorno 4 fotogrammi dopo, a 24 fps (osservati a 6:04-6:10). Le curve dei tre caratteri sono stime ricavate dal grafico e dal parlato.",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "duration": {"param": "durationInFrames"},
+  "units": {"time": "fotogrammi interi", "scale": "rapporto (1 = 100%)"},
+  "parameters": {
+    "durationInFrames": {"type": "integer", "default": 18, "min": 6, "max": 120, "label": "Durata (fotogrammi)"},
+    "tPicco": {"type": "number", "default": 0.7, "min": 0.3, "max": 0.9, "step": 0.01, "label": "Istante del picco (0-1; nella fonte 10 fotogrammi su 14 = 0,7)"},
+    "picco": {"type": "number", "default": 1.1, "min": 1, "max": 1.5, "step": 0.01, "label": "Scala al picco (1,1 = 110%)"},
+    "easingSalita": {"type": "easing", "default": "power3.in", "suggested": ["power3.in", "power3.out", "expo.out", "power2.inOut"], "label": "Easing da 0 al picco"},
+    "easingRitorno": {"type": "easing", "default": "power3.out", "suggested": ["power3.out", "sine.inOut", "power3.in", "power2.inOut"], "label": "Easing dal picco al 100%"},
+    "lato": {"type": "number", "default": 380, "min": 20, "max": 1000, "step": 2, "unit": "px", "label": "Diametro (px)"},
+    "color": {"type": "color", "default": "#e8743b", "label": "Colore"},
+    "background": {"type": "color", "default": "#14131f", "label": "Sfondo"}
+  },
+  "elements": [
+    {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+    {"id": "cerchio", "type": "shape", "parent": "frame", "style": {"width": {"param": "lato", "unit": "px"}, "height": {"param": "lato", "unit": "px"}, "borderRadius": "50%", "background": {"param": "color"}}}
+  ],
+  "tracks": [
+    {"element": "cerchio", "property": "scale",
+     "keyframes": [
+       {"t": 0, "value": 0},
+       {"t": {"param": "tPicco"}, "value": {"param": "picco"}, "easing": {"param": "easingSalita"}},
+       {"t": 1, "value": 1, "easing": {"param": "easingRitorno"}}
+     ]}
+  ],
+  "states": {
+    "initial": "Scala 0.",
+    "final": "Scala 1 dopo un solo superamento (picco)."
+  },
+  "constraints": [
+    "Stesso timing, carattere diverso: prima di spostare i keyframe prova a cambiare solo le curve (timing = distanza tra keyframe, spacing = easing).",
+    "L'overshoot vale per scala e posizione, mai per opacità o colore.",
+    "Un elastico con molti rimbalzi (vedi shape-pop, variante elastico) è un accento: su ogni elemento della scena diventa un tic."
+  ],
+  "requires": ["easing-curves"],
+  "validation": {
+    "checks": [
+      {"frame": 0, "element": "cerchio", "property": "scale", "equals": 0},
+      {"frame": "end", "element": "cerchio", "property": "scale", "equals": 1}
+    ]
+  }
+}

@@ -54,7 +54,9 @@ const q = (s) => (process.platform === 'win32' ? `"${s}"` : s);
 
 // Remotion: un still per fotogramma (bundle in cache dopo il primo)
 for (const f of frames) {
-  sh('npx', ['remotion', 'still', 'motion-knowledge/runtimes/remotion/index.tsx', id, q(path.join(dirOut, `remotion-f${pad(f)}.png`)), `--frame=${f}`, '--log=error']);
+  // MK_REMOTION_ENTRY: una cartella creata da `npx remotion bundle` (evita la cache dei bundle, che può servire
+  // composizioni vecchie quando la libreria è in un worktree o in un'altra copia)
+  sh('npx', ['remotion', 'still', process.env.MK_REMOTION_ENTRY ? q(process.env.MK_REMOTION_ENTRY) : 'motion-knowledge/runtimes/remotion/index.tsx', id, q(path.join(dirOut, `remotion-f${pad(f)}.png`)), `--frame=${f}`, '--log=error']);
 }
 // HyperFrames: snapshot agli istanti esatti f/fps
 const tmp = path.join(dirOut, '.hf');

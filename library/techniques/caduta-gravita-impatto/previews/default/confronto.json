@@ -1,0 +1,38 @@
+{
+  "compId": "caduta-gravita-impatto",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 2,
+      "secondi": 0.0667,
+      "ssim": 1
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.99999
+    },
+    {
+      "frame": 8,
+      "secondi": 0.2667,
+      "ssim": 0.999983
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999978
+    },
+    {
+      "frame": 16,
+      "secondi": 0.5333,
+      "ssim": 0.999983
+    }
+  ],
+  "creato": "2026-11-25T23:35:32.803Z",
+  "ssimMinimo": 0.999978
+}

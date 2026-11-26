@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-224",
+  "slug": "caduta-gravita-impatto",
+  "name": "Caduta con gravità e impatto",
+  "category": "forma",
+  "version": "1.0.0",
+  "description": "Un oggetto cade da fuori campo accelerando come sotto la gravità (nessuna frenata prima del suolo: velocità massima all'impatto), supera di poco il suolo e in pochi fotogrammi si assesta. Dal tutorial MotionXP «After Effects Easing...like a pro» (1:44-3:57): due keyframe a 10 fotogrammi, ease solo in partenza e maniglia spezzata all'impatto, terzo keyframe 3 fotogrammi dopo con ease in uscita. Valori a 24 fps osservati (2:26-2:47, grafico a 3:56); la conversione a 30 fps e le curve cubic-bezier sono stime.",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "duration": {"param": "durationInFrames"},
+  "units": {"time": "fotogrammi interi", "distance": "px"},
+  "parameters": {
+    "durationInFrames": {"type": "integer", "default": 17, "min": 6, "max": 120, "label": "Durata totale (fotogrammi): caduta + assestamento"},
+    "fineCaduta": {"type": "number", "default": 0.75, "min": 0.4, "max": 0.95, "step": 0.01, "label": "Istante dell'impatto (0-1 della durata; 0,75 di 17 = 12 fotogrammi di caduta e 4-5 di assestamento)"},
+    "altezza": {"type": "number", "default": 1300, "min": 100, "max": 2400, "step": 10, "unit": "px", "label": "Altezza di partenza sopra il suolo (px)"},
+    "affondo": {"type": "number", "default": 26, "min": 0, "max": 120, "step": 1, "unit": "px", "label": "Overshoot sotto il suolo all'impatto (px; 0 = nessun affondo)"},
+    "easingCaduta": {"type": "easing", "default": "cubic-bezier(0.45, 0.15, 0.85, 0.55)", "suggested": ["cubic-bezier(0.45, 0.15, 0.85, 0.55)", "power2.in", "power3.in", "cubic-bezier(0.6, 0, 1, 1)"], "label": "Curva di caduta: accelera e arriva al massimo della velocità (mai .out o .inOut)"},
+    "easingAssestamento": {"type": "easing", "default": "power2.out", "suggested": ["power2.out", "power3.out", "spring(0.7)"], "label": "Ritorno dal fondo al suolo"},
+    "lato": {"type": "number", "default": 260, "min": 20, "max": 900, "step": 2, "unit": "px", "label": "Lato del quadrato (px)"},
+    "color": {"type": "color", "default": "#e8743b", "label": "Colore"},
+    "background": {"type": "color", "default": "#14131f", "label": "Sfondo"}
+  },
+  "elements": [
+    {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+    {"id": "suolo", "type": "shape", "parent": "frame", "style": {"position": "absolute", "left": "140px", "top": "1090px", "width": "800px", "height": "6px", "borderRadius": "3px", "background": "rgba(244,239,230,0.25)"}},
+    {"id": "oggetto", "type": "shape", "parent": "frame", "style": {"position": "absolute", "left": "410px", "top": "830px", "width": {"param": "lato", "unit": "px"}, "height": {"param": "lato", "unit": "px"}, "borderRadius": "14%", "background": {"param": "color"}}}
+  ],
+  "tracks": [
+    {"element": "oggetto", "property": "translate", "unit": "px",
+     "keyframes": [
+       {"t": 0, "value": [0, {"param": "altezza", "scale": -1}]},
+       {"t": {"param": "fineCaduta"}, "value": [0, {"param": "affondo"}], "easing": {"param": "easingCaduta"}},
+       {"t": 1, "value": [0, 0], "easing": {"param": "easingAssestamento"}}
+     ]}
+  ],
+  "states": {
+    "initial": "Oggetto fuori campo, `altezza` px sopra il suolo, già in movimento (la curva parte con una velocità non nulla).",
+    "final": "Oggetto fermo sul suolo (traslazione 0, 0)."
+  },
+  "constraints": [
+    "La caduta non deve mai rallentare prima dell'impatto: la gravità non lo permette. Niente ease in arrivo sul keyframe d'impatto (in After Effects: maniglia spezzata col convert vertex tool).",
+    "L'assestamento è breve (3 fotogrammi a 24 fps nella fonte): se dura troppo l'oggetto sembra di gomma.",
+    "Per un oggetto leggero (pallone) aumentare l'affondo o aggiungere un rimbalzo; per uno pesante (palla da bowling) affondo piccolo e nessun rimbalzo."
+  ],
+  "requires": ["easing-curves"],
+  "validation": {
+    "checks": [
+      {"frame": 0, "element": "oggetto", "property": "translate", "equals": [0, -1300], "when": {"altezza": 1300}},
+      {"frame": "end", "element": "oggetto", "property": "translate", "equals": [0, 0]}
+    ]
+  }
+}

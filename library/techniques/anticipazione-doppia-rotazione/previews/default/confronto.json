@@ -1,0 +1,48 @@
+{
+  "compId": "anticipazione-doppia-rotazione",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999994
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999967
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999965
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999955
+    },
+    {
+      "frame": 16,
+      "secondi": 0.5333,
+      "ssim": 0.999945
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999957
+    },
+    {
+      "frame": 21,
+      "secondi": 0.7,
+      "ssim": 0.999941
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.999994
+    }
+  ],
+  "creato": "2026-11-25T23:38:35.113Z",
+  "ssimMinimo": 0.999941
+}

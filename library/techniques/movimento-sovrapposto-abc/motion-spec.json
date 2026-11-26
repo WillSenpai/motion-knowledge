@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-225",
+  "slug": "movimento-sovrapposto-abc",
+  "name": "Movimento A→B→C con keyframe sovrapposti",
+  "category": "forma",
+  "version": "1.0.0",
+  "description": "Un oggetto va da A a B e poi da B a C senza fermarsi in B: il secondo movimento vive su un genitore (il null di After Effects) e parte prima che il primo finisca, circa a metà. Le traslazioni si sommano e il punto B viene attraversato in curva. Dal tutorial MahdiEdits «Overlapping Keyframes: Biggest Trick to Smooth Animation» (0:35-2:30). Con `inizioSecondo` = `fineAB` si ottiene la versione amatoriale con la pausa in B, utile per il confronto.",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "duration": {"param": "durationInFrames"},
+  "units": {"time": "fotogrammi interi", "distance": "px"},
+  "parameters": {
+    "durationInFrames": {"type": "integer", "default": 40, "min": 10, "max": 240, "label": "Durata (fotogrammi)"},
+    "fineAB": {"type": "number", "default": 0.6, "min": 0.2, "max": 0.9, "step": 0.01, "label": "Fine del movimento A→B (0-1)"},
+    "inizioSecondo": {"type": "number", "default": 0.3, "min": 0.02, "max": 0.9, "step": 0.01, "label": "Inizio del movimento B→C sul genitore (0-1). Metà di fineAB = sovrapposizione consigliata; uguale a fineAB = pausa in B"},
+    "ax": {"type": "number", "default": -300, "min": -540, "max": 540, "step": 1, "unit": "px", "label": "Punto A, x rispetto a B (px)"},
+    "ay": {"type": "number", "default": 0, "min": -960, "max": 960, "step": 1, "unit": "px", "label": "Punto A, y rispetto a B (px)"},
+    "cx": {"type": "number", "default": 0, "min": -540, "max": 540, "step": 1, "unit": "px", "label": "Spostamento B→C, x (px)"},
+    "cy": {"type": "number", "default": -520, "min": -960, "max": 960, "step": 1, "unit": "px", "label": "Spostamento B→C, y (px)"},
+    "easing": {"type": "easing", "default": "power2.inOut", "suggested": ["power2.inOut", "power3.inOut", "sine.inOut"], "label": "Easing di ciascun movimento"},
+    "lato": {"type": "number", "default": 150, "min": 20, "max": 600, "step": 2, "unit": "px", "label": "Diametro dell'oggetto (px)"},
+    "color": {"type": "color", "default": "#f4efe6", "label": "Colore"},
+    "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+  },
+  "elements": [
+    {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+    {"id": "nullC", "type": "group", "parent": "frame"},
+    {"id": "oggetto", "type": "shape", "parent": "nullC", "style": {"position": "absolute", "left": "690px", "top": "1100px", "width": {"param": "lato", "unit": "px"}, "height": {"param": "lato", "unit": "px"}, "borderRadius": "50%", "background": {"param": "color"}}}
+  ],
+  "tracks": [
+    {"element": "oggetto", "property": "translate", "unit": "px",
+     "keyframes": [
+       {"t": 0, "value": [{"param": "ax"}, {"param": "ay"}]},
+       {"t": {"param": "fineAB"}, "value": [0, 0], "easing": {"param": "easing"}},
+       {"t": 1, "value": [0, 0]}
+     ]},
+    {"element": "nullC", "property": "translate", "unit": "px",
+     "keyframes": [
+       {"t": 0, "value": [0, 0]},
+       {"t": {"param": "inizioSecondo"}, "value": [0, 0]},
+       {"t": 1, "value": [{"param": "cx"}, {"param": "cy"}], "easing": {"param": "easing"}}
+     ]}
+  ],
+  "states": {
+    "initial": "Oggetto nel punto A; il genitore è fermo.",
+    "final": "Oggetto nel punto C (B + spostamento del genitore); nessun fotogramma di sosta in B se inizioSecondo < fineAB."
+  },
+  "constraints": [
+    "Il secondo movimento deve stare su un elemento genitore: in GSAP due tween sovrapposti sulla stessa proprietà dello stesso elemento si sovrascrivono invece di sommarsi.",
+    "inizioSecondo deve essere minore di fineAB per eliminare la pausa; circa la metà del primo movimento è il punto di partenza indicato dalla fonte.",
+    "Si può ripetere con altri genitori annidati (D, E…): ogni movimento nuovo su un livello in più."
+  ],
+  "requires": ["easing-curves", "overlapping-null-chain"],
+  "validation": {
+    "checks": [
+      {"frame": 0, "element": "oggetto", "property": "translate", "equals": [-300, 0], "when": {"ax": -300, "ay": 0}},
+      {"frame": 0, "element": "nullC", "property": "translate", "equals": [0, 0]},
+      {"frame": "end", "element": "nullC", "property": "translate", "equals": [0, -520], "when": {"cx": 0, "cy": -520}},
+      {"frame": "end", "element": "oggetto", "property": "translate", "equals": [0, 0]}
+    ]
+  }
+}

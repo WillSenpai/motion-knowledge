@@ -1,0 +1,38 @@
+{
+  "compId": "movimento-sovrapposto-abc--diagonale",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999977
+    },
+    {
+      "frame": 6,
+      "secondi": 0.2,
+      "ssim": 0.999984
+    },
+    {
+      "frame": 10,
+      "secondi": 0.3333,
+      "ssim": 0.999973
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999978
+    },
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 0.999979
+    },
+    {
+      "frame": 39,
+      "secondi": 1.3,
+      "ssim": 0.999977
+    }
+  ],
+  "creato": "2026-11-25T23:37:10.023Z",
+  "ssimMinimo": 0.999973
+}
