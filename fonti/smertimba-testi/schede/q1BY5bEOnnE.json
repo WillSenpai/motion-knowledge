@@ -1,0 +1,28 @@
+{
+ "video": "q1BY5bEOnnE",
+ "titolo": "Scrolling Text Animation in After Effects | Rolling Text Animation",
+ "tecniche": [
+  {
+   "nome": "Rolling text with CC RepeTile and slit matte",
+   "categoria": "testo",
+   "principio": "CC RepeTile (Expand Down 2000) ripete il testo in colonna; un rettangolo sottile largo quanto lo schermo fa da track matte; la posizione Y scorre dalla colonna sotto fino al testo originale con speed graph a frenata: le parole rotolano come un rullo che si ferma.",
+   "passi_ae": [
+    "CC RepeTile Expand Down 2000",
+    "Rettangolo poco più alto del testo, scala X tutto schermo",
+    "Track matte testo = shape",
+    "Position Y: dal basso → reset, F9, maniglia finale a sinistra",
+    "Motion blur"
+   ],
+   "valori": {
+    "expand_down": 2000
+   },
+   "minuti": [
+    "0:00",
+    "2:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Variante di odometer/rolling."
+}

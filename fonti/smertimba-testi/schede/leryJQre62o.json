@@ -1,0 +1,37 @@
+{
+ "video": "leryJQre62o",
+ "titolo": "Flicker Text Animation Tutorial in After Effects | Flickering Text Effect",
+ "tecniche": [
+  {
+   "nome": "Random-order flicker reveal with stroke copy and glow",
+   "categoria": "testo",
+   "principio": "Animatore opacità 0 con Start 0→100% in 1 s, Randomize Order e Random Seed animato 0→25, Smoothness 0%: le lettere compaiono a lampi casuali. Una copia solo contorno (stroke bianco 1 px) con seed diverso (50) mescola lettere piene e vuote; due Glow (default + radius 500) su adjustment layer.",
+   "passi_ae": [
+    "Animate > Opacity 0",
+    "Start 0 → 100% in 1 s",
+    "Randomize Order, Random Seed 0 → 25",
+    "Smoothness 0%",
+    "Ctrl+D: copia No Fill, stroke 1 px bianco, seed spostato a 50",
+    "Adjustment layer Glow + Glow radius 500"
+   ],
+   "valori": {
+    "durata_s": 1,
+    "random_seed": [
+     0,
+     25
+    ],
+    "seed_copia": 50,
+    "smoothness": 0,
+    "stroke_px": 1,
+    "glow2_radius": 500
+   },
+   "minuti": [
+    "0:00",
+    "3:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

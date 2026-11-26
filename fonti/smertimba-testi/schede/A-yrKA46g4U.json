@@ -1,0 +1,28 @@
+{
+ "video": "A-yrKA46g4U",
+ "titolo": "Text Bounce Animation Tutorial in After Effects | Text Bounce Effect",
+ "tecniche": [
+  {
+   "nome": "Expression selector bouncy letter drop",
+   "categoria": "testo",
+   "principio": "Animatore posizione Y -200 e opacità 0 con expression selector (espressione di rimbalzo nei commenti): le lettere cadono una ad una e rimbalzano senza keyframe.",
+   "passi_ae": [
+    "Animate > Position, Add > Opacity",
+    "Add > Selector > Expression",
+    "Amount: espressione bounce dal commento",
+    "Position Y -200, opacità 0",
+    "Motion blur"
+   ],
+   "valori": {
+    "position_y": -200
+   },
+   "minuti": [
+    "0:00",
+    "1:05"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Espressione non letta (nel commento del video)."
+}

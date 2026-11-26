@@ -1,0 +1,43 @@
+{
+  "compId": "tracking-collapse-reveal--dal-centro",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999998
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999993
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999995
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 19,
+      "secondi": 0.6333,
+      "ssim": 1
+    },
+    {
+      "frame": 23,
+      "secondi": 0.7667,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-26T18:18:35.871Z",
+  "ssimMinimo": 0.999993
+}

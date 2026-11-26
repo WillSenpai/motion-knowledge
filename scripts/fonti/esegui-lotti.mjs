@@ -19,7 +19,7 @@ const [da, al] = (intervallo || '').split('-').map(Number);
 if (!dirFonte || !da) { console.error('uso: esegui-lotti.mjs fonti/bart-vfx 09-11 [--paralleli 3] [--modello sonnet]'); process.exit(2); }
 const LOTTI = path.join(VAULT, dirFonte, 'lotti');
 // Permessi minimi per gli agenti: leggere, scrivere solo spec e esiti, eseguire solo validatore e test (niente `node` arbitrario).
-const PERMESSI = ['Read', 'Glob', 'Grep', 'Write(motion-knowledge/library/techniques/**)', 'Edit(motion-knowledge/library/techniques/**)', 'Write(motion-knowledge/fonti/bart-vfx/lotti/esito-lotto-*.json)', 'Bash(node motion-knowledge/scripts/valida.mjs)', 'Bash(node --test motion-knowledge/tests/libreria.test.mjs)'];
+const PERMESSI = ['Read', 'Glob', 'Grep', 'Write(motion-knowledge/library/techniques/**)', 'Edit(motion-knowledge/library/techniques/**)', `Write(motion-knowledge/${dirFonte}/lotti/esito-lotto-*.json)`, 'Bash(node motion-knowledge/scripts/valida.mjs)', 'Bash(node --test motion-knowledge/tests/libreria.test.mjs)'];
 const nn = (n) => String(n).padStart(2, '0');
 const riassunto = path.join(LOTTI, 'riassunto-esecuzione.md');
 const log = (s) => { fs.appendFileSync(riassunto, s + '\n'); console.log(s); };
@@ -28,7 +28,7 @@ function agente(n) {
   return new Promise((res) => {
     const esito = path.join(LOTTI, `esito-lotto-${nn(n)}.json`);
     if (fs.existsSync(esito)) return res('esito già presente');
-    const prompt = `Sei l'agente del lotto ${nn(n)}. Leggi motion-knowledge/fonti/bart-vfx/lotti/ISTRUZIONI-AGENTE.md e segui alla lettera le istruzioni per il lotto ${nn(n)}. Rispondi con UNA riga.`;
+    const prompt = `Sei l'agente del lotto ${nn(n)}. Leggi motion-knowledge/${dirFonte}/lotti/ISTRUZIONI-AGENTE.md e segui alla lettera le istruzioni per il lotto ${nn(n)}. Rispondi con UNA riga.`;
     const p = spawn('claude', ['-p', prompt, '--model', MODELLO, '--allowedTools', PERMESSI.join(','), '--permission-mode', 'acceptEdits'], {cwd: WS});
     let out = '';
     p.stdout.on('data', (d) => (out += d)); p.stderr.on('data', (d) => (out += d));

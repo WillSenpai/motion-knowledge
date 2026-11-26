@@ -1,0 +1,52 @@
+{
+ "video": "y8LWMIcfZbQ",
+ "titolo": "Snappy Text Animation Tutorial in After Effects | Typography Tutorial",
+ "tecniche": [
+  {
+   "nome": "Snappy tracking collapse with secondary tracking push",
+   "categoria": "testo",
+   "principio": "Animatore 1: Y +100, tracking -100 e opacità 0, Start 0→100% in 1 s con speed graph a picco centrale (maniglie verso l'interno); animatore 2 di solo tracking 0→30 da 20 f a 1 s 20 f con lo stesso grafico, che spinge le lettere ancora più larghe.",
+   "passi_ae": [
+    "Animate > Position Y 100, Add Opacity 0, Add Tracking -100",
+    "Start 0 → 100% in 1 s, F9, maniglie all'interno (picco al centro)",
+    "Animate > Tracking (animator 2) 0 → 30 da 0:20 a 1:20, stesso grafico",
+    "Motion blur"
+   ],
+   "valori": {
+    "position_y": 100,
+    "tracking": -100,
+    "tracking2": 30,
+    "start2_frame": 20
+   },
+   "minuti": [
+    "0:00",
+    "3:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Giant ghost text background with soft shadow",
+   "categoria": "testo",
+   "principio": "Una copia del testo scalata a 800% dello stesso colore dello sfondo, con Drop Shadow distanza 0 softness 500 e opacità 20%: un'eco tipografica gigante e appena visibile fa da sfondo.",
+   "passi_ae": [
+    "Solido BG azzurro chiaro",
+    "Ctrl+D testo, scala 800%, colore = BG",
+    "Drop Shadow distanza 0, softness 500",
+    "Opacità livello 20%"
+   ],
+   "valori": {
+    "scala_pct": 800,
+    "softness": 500,
+    "opacita_pct": 20
+   },
+   "minuti": [
+    "2:30",
+    "4:15"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

@@ -1,0 +1,152 @@
+[
+ {
+  "slug": "range-ramp-text-reveal",
+  "rif": "character-stagger",
+  "frequenza": 5,
+  "sintesi": "Animatore di posizione (Y da +75 a +150 px, o X 400 di lato, o Y negativa dall'alto) e opacità 0, range selector offset -100% → 100% in 1 s con Shape Ramp Up, Ease High 25-50%, Ease Low 100%: le lettere salgono e compaiono in sequenza morbida. Già coperta da character-stagger con distanza e direzione.",
+  "valori": {
+   "position_y": 75,
+   "ease_high": 25,
+   "ease_low": 100,
+   "durata_s": 1,
+   "varianti": {
+    "alto": -100,
+    "lato_x": 400
+   }
+  }
+ },
+ {
+  "slug": "pop-overshoot-carattere",
+  "rif": "pop-overshoot-carattere",
+  "frequenza": 2,
+  "sintesi": "Animatore 1 di scala 0% (con Y +200 e opacità 0) a rampa 1 s Ease 50/50; animatore 2 duplicato sfasato di 10 frame con scala 150% e Y -100 (metà, segno opposto): ogni lettera supera la misura e la posizione e si assesta. Comp a 60 fps.",
+  "valori": {
+   "scale_start_pct": 0,
+   "overshoot_scale_pct": 150,
+   "offset_delay_frames": 10,
+   "durata_s": 1,
+   "ease_high": 50,
+   "ease_low": 50,
+   "position_y": 200,
+   "overshoot_position_y": -100,
+   "delay_frames": 10,
+   "fps": 60
+  }
+ },
+ {
+  "slug": "turbulent-forme-liquide",
+  "rif": "turbulent-forme-liquide",
+  "frequenza": 2,
+  "sintesi": "Turbulent Displace amount 15, size 15 sul testo; il Random Seed animato (0 → 25-100, o espressione time*5) cambia la deformazione a ogni fotogramma o a scatti: testo che ribolle come disegnato a mano; due Glow (default + raggio 600).",
+  "valori": {
+   "amount": 15,
+   "size": 15,
+   "random_seed_end": [
+    25,
+    100
+   ],
+   "seed_expression": "time*5",
+   "glow2_radius": 600,
+   "fps": 60
+  }
+ },
+ {
+  "slug": "word-based-text-reveal",
+  "rif": "character-stagger",
+  "frequenza": 1,
+  "sintesi": "Come la rampa per lettera con Based On: Words: le parole intere salgono (Y 100) e compaiono in sequenza, Ease High 25%, Ease Low 100%.",
+  "valori": {
+   "position_y": 100,
+   "ease_high": 25,
+   "ease_low": 100
+  }
+ },
+ {
+  "slug": "lampeggio-opacita-hold",
+  "rif": "lampeggio-opacita-hold",
+  "frequenza": 1,
+  "sintesi": "Animatore opacità 0% con wiggly selector a 50 wiggles/s, correlation 50% (100% tutte insieme, 0% singole); un keyframe di opacità 0 → 100% dell'animatore ferma il lampeggio.",
+  "valori": {
+   "wiggles_per_second": 50,
+   "correlation_pct": 50
+  }
+ },
+ {
+  "slug": "number-counter-expression",
+  "rif": "number-counter-expression",
+  "frequenza": 1,
+  "sintesi": "Uno Slider Control in secondi (60 → 0 su tutta la comp) letto da un'espressione su Source Text, formattata in minuti e secondi a due cifre.",
+  "valori": {
+   "secondi": 60
+  }
+ },
+ {
+  "slug": "trim-path-draw",
+  "rif": "trim-path-draw",
+  "frequenza": 1,
+  "sintesi": "Maschere aperte ricalcate al centro del tratto di ogni lettera di un font corsivo; l'effetto Stroke (Reveal Original Image, All Masks, Stroke Sequentially, brush 30) con End 0 → 100% in 2 s scopre il testo come scritto a mano.",
+  "valori": {
+   "brush_size": 30,
+   "durata_s": 2,
+   "font_size": 500
+  }
+ },
+ {
+  "slug": "text-glow",
+  "rif": "text-glow",
+  "frequenza": 1,
+  "sintesi": "Sette Drop Shadow con distanza 0, opacità 100 e softness 10, 50, 100, 200, 400, 1000, 2000 (l'ultima al 50%) su un font sottile danno un neon morbido; il colore viene da un solo Color Control.",
+  "valori": {
+   "softness": [
+    10,
+    50,
+    100,
+    200,
+    400,
+    1000,
+    2000
+   ],
+   "ultima_opacita": 50
+  }
+ },
+ {
+  "slug": "testo-diviso-meta-maschera",
+  "rif": "testo-diviso-meta-maschera",
+  "frequenza": 1,
+  "sintesi": "Due copie del testo, metà superiore e inferiore (maschera e maschera invertita); in 15 frame la metà alta va a (+20, -10) e la bassa a (-20, +10) con picco a sinistra, un'ombra morbida (200) compare sulla metà alta; skew -10 su tutto.",
+  "valori": {
+   "offset_top": [
+    20,
+    -10
+   ],
+   "offset_bottom": [
+    -20,
+    10
+   ],
+   "frame": 15,
+   "skew": -10,
+   "shadow_softness": 200
+  }
+ },
+ {
+  "slug": "odometer-number-roll",
+  "rif": "odometer-number-roll",
+  "frequenza": 1,
+  "sintesi": "CC RepeTile ripete il testo in colonna, una fessura orizzontale larga quanto lo schermo fa da track matte, la colonna scorre in Y fino al testo originale con frenata lunga: le parole rotolano e si fermano.",
+  "valori": {
+   "expand_down": 2000
+  }
+ },
+ {
+  "slug": "testo-dietro-soggetto-contorno",
+  "rif": "rotoscope-text-behind-subject",
+  "frequenza": 1,
+  "sintesi": "Come il testo dietro il soggetto, più una copia solo contorno sopra tutto: dove il soggetto copre le lettere resta il contorno; due Glow (50 e 200) sul contorno.",
+  "valori": {
+   "glow_radius": [
+    50,
+    200
+   ]
+  }
+ }
+]

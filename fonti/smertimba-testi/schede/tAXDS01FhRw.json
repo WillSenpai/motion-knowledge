@@ -1,0 +1,31 @@
+{
+ "video": "tAXDS01FhRw",
+ "titolo": "How to Add WIGGLE TEXT in After Effects",
+ "tecniche": [
+  {
+   "nome": "Turbulent displace boiling text",
+   "categoria": "testo",
+   "principio": "Turbulent Displace (amount 15, size 15) deforma leggermente il testo; animare Random Seed nel tempo lo fa ribollire come disegnato a mano; più alto il valore finale, più veloce.",
+   "passi_ae": [
+    "Effect Turbulent Displace (o su adjustment layer)",
+    "Amount 15, Size 15",
+    "Evolution Options: keyframe Random Seed 0 → 25 (o 100) a fine layer"
+   ],
+   "valori": {
+    "amount": 15,
+    "size": 15,
+    "random_seed_end": [
+     25,
+     100
+    ]
+   },
+   "minuti": [
+    "0:00",
+    "1:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

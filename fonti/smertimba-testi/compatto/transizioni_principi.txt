@@ -1,0 +1,2 @@
+T0023 | Save animation preset | Un effetto animato si salva come preset e si riapplica a nuovi testi trascinandolo. | Selezionare effetto; Animation > Save Animation Preset
+T0079 | Reverse-duplicate outro | L'uscita si ottiene duplicando il precomp dell'entrata, mettendolo dopo e invertendolo con Time Reverse Layer. | Precompose, Trim Comp to Work Area; Ctrl+D, spostare dopo

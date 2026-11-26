@@ -1,0 +1,38 @@
+{
+ "video": "eUpSgRDUmYU",
+ "titolo": "3D Text Animation in After Effects | No Plugins | Extrude Text",
+ "tecniche": [
+  {
+   "nome": "Extruded 3D text rotating loop with spot and ambient light",
+   "categoria": "3d",
+   "principio": "Renderer Cinema 4D: testo 3D con extrusion 50 e bevel convesso, spot light 100% e ambient 5-10%; rotazione Y 0→359° in 5 s per un loop; anchor point spostato al centro della profondità per una rotazione uniforme.",
+   "passi_ae": [
+    "Comp renderer Cinema 4D",
+    "Testo 3D, Geometry Options Extrusion Depth 50",
+    "Bevel Convex",
+    "Spot light 100%, Ambient light 5-10%",
+    "Y rotation 0 → 359 in 5 s",
+    "Anchor point a metà estrusione (vista Top, Pan Behind)"
+   ],
+   "valori": {
+    "extrusion": 50,
+    "rotazione_y": [
+     0,
+     359
+    ],
+    "durata_s": 5,
+    "ambient_pct": [
+     5,
+     10
+    ]
+   },
+   "minuti": [
+    "0:00",
+    "3:20"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Estrusione reale non disponibile nel motore web: approssimabile con copie impilate."
+}

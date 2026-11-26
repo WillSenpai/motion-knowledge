@@ -1,0 +1,31 @@
+{
+ "video": "708O2-6IJ8g",
+ "titolo": "Text Position Animation in After Effects | Text Reveal Animation | Title Animations",
+ "tecniche": [
+  {
+   "nome": "Range-ramp text reveal with direction variants",
+   "categoria": "testo",
+   "principio": "Reveal a rampa con Y +75 e opacità 0, Ease High 50%, Ease Low 100%; cambiando la posizione iniziale arriva dall'alto (Y -100) o di lato (X 400).",
+   "passi_ae": [
+    "Position Y 75, opacità 0",
+    "Offset -100% → 100% in 1 s",
+    "Ramp Up, Ease High 50, Ease Low 100",
+    "Varianti: Y -100 dall'alto, X 400 di lato"
+   ],
+   "valori": {
+    "position_y": 75,
+    "varianti": {
+     "alto": -100,
+     "lato_x": 400
+    }
+   },
+   "minuti": [
+    "0:00",
+    "1:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

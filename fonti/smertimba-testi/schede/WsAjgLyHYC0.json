@@ -1,0 +1,25 @@
+{
+ "video": "WsAjgLyHYC0",
+ "titolo": "How to Add VIDEO INSIDE TEXT in After Effects",
+ "tecniche": [
+  {
+   "nome": "Video inside text (track matte)",
+   "categoria": "testo",
+   "principio": "Il video sta sotto il testo e usa il livello di testo come alpha matte: il video si vede solo dentro le lettere.",
+   "passi_ae": [
+    "Video in timeline",
+    "Type tool, testo centrato",
+    "Toggle Switches/Modes: colonna Track Matte",
+    "Track matte del video = livello di testo"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:00",
+    "0:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Una sola tecnica."
+}

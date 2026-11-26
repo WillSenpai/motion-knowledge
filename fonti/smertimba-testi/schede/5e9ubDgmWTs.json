@@ -1,0 +1,30 @@
+{
+ "video": "5e9ubDgmWTs",
+ "titolo": "How to Make SMOOTH TEXT ANIMATION in After Effects",
+ "tecniche": [
+  {
+   "nome": "Word-by-word range-ramp reveal",
+   "categoria": "testo",
+   "principio": "Reveal a rampa con Based On: Words: le parole intere salgono e compaiono in sequenza.",
+   "passi_ae": [
+    "Position Y 100, opacità 0%",
+    "Offset -100% → 100%",
+    "Based On: Words, Ramp Up",
+    "Ease High 25%, Ease Low 100%",
+    "Motion blur"
+   ],
+   "valori": {
+    "position_y": 100,
+    "ease_high": 25,
+    "ease_low": 100
+   },
+   "minuti": [
+    "0:00",
+    "1:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

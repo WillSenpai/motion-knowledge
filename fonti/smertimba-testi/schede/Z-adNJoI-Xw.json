@@ -1,0 +1,30 @@
+{
+ "video": "Z-adNJoI-Xw",
+ "titolo": "Handwriting Text Effect Animation Tutorial in After Effects | Write On Effect",
+ "tecniche": [
+  {
+   "nome": "Handwriting write-on with traced masks and stroke reveal",
+   "categoria": "testo",
+   "principio": "Si ricalcano con la penna maschere aperte lungo il tratto di ogni lettera di un font corsivo; l'effetto Stroke (Reveal Original Image, All Masks, Stroke Sequentially, brush 30) con End 0→100% in 2 s scopre il testo come se fosse scritto a mano.",
+   "passi_ae": [
+    "Font script grande (500 px)",
+    "Pen: maschere aperte sul centro del tratto, una per lettera",
+    "Effect Stroke: Paint Style Reveal Original Image, All Masks, Stroke Sequentially",
+    "Brush Size 30",
+    "End 0 → 100% in 2 s, F9"
+   ],
+   "valori": {
+    "brush_size": 30,
+    "durata_s": 2,
+    "font_size": 500
+   },
+   "minuti": [
+    "0:00",
+    "2:35"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

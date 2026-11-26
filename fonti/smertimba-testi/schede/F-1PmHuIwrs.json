@@ -1,0 +1,50 @@
+{
+ "video": "F-1PmHuIwrs",
+ "titolo": "Stretching Text Effect in After Effects | Text Bounce Effect",
+ "tecniche": [
+  {
+   "nome": "Stretch pop-up width overshoot",
+   "categoria": "testo",
+   "principio": "Effetto Transform senza scala uniforme: scale width 0 → 125 in 3 frame → 100 in altri 3: il testo si allarga di scatto con un superamento orizzontale; shutter angle manuale per il motion blur.",
+   "passi_ae": [
+    "Effect Transform sul testo",
+    "Uncheck Uniform Scale",
+    "Scale Width 0 → 125 (3 frame) → 100 (3 frame)",
+    "Uncheck Use Composition Shutter Angle, alzarlo",
+    "Animation > Save Animation Preset"
+   ],
+   "valori": {
+    "scale_width": [
+     0,
+     125,
+     100
+    ],
+    "frame_per_tratto": 3
+   },
+   "minuti": [
+    "0:00",
+    "0:58"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Save animation preset",
+   "categoria": "flusso-di-lavoro",
+   "principio": "Un effetto animato si salva come preset e si riapplica a nuovi testi trascinandolo.",
+   "passi_ae": [
+    "Selezionare effetto",
+    "Animation > Save Animation Preset",
+    "Trascinare il preset da Effects & Presets"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:30",
+    "0:58"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

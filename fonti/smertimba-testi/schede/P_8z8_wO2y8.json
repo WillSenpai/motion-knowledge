@@ -1,0 +1,42 @@
+{
+ "video": "P_8z8_wO2y8",
+ "titolo": "Cinematic Trailer Title Animation Tutorial in After Effects | No Plugins",
+ "tecniche": [
+  {
+   "nome": "Cinematic trailer title: tracking squeeze, glass reflection fill, Z fly-in, flare, letterbox",
+   "categoria": "testo",
+   "principio": "Tracking da 100 (lettere ai bordi) a 0 in 6 s con easy ease; dentro il testo (track matte) una mappa di riflessi che scorre (Motion Tile, X → 3000) sfocata 25 con CC Glass e CC Blobbylize basati sull'alpha del testo per il rilievo; il precomp 3D arriva da Z -3000 a 0 in 2 s con frenata lunga e motion blur; poi lens flare in Screen fino al 75%, nebbia al 30%, barre nere CC Jaws (completion 75), Curves S + blu, rumore 2%.",
+   "passi_ae": [
+    "Tracking 100 → 0 in 6 s, F9",
+    "Mappa: Motion Tile (Tile Center X → 3000) + Gaussian 25, track matte alpha del testo",
+    "CC Glass (bump = alpha testo, softness 20, height -50, displacement -200, light 250 point)",
+    "CC Blobbylize (softness 10, cut away 5)",
+    "Curves più luminoso",
+    "Precomp 3D: Z -3000 → 0 in 2 s, maniglie a sinistra, motion blur",
+    "Lens flare Screen 0 → 75% da 2 s, nebbia Screen 30%",
+    "CC Jaws height 0, completion 75",
+    "Curves S + blu, Noise 2% non colorato"
+   ],
+   "valori": {
+    "tracking": [
+     100,
+     0
+    ],
+    "durata_tracking_s": 6,
+    "z_start": -3000,
+    "fly_in_s": 2,
+    "flare_opacita": 75,
+    "nebbia_pct": 30,
+    "letterbox_completion": 75,
+    "rumore_pct": 2
+   },
+   "minuti": [
+    "0:00",
+    "7:40"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Riflessi CC Glass approssimabili con gradiente che scorre dentro il testo."
+}

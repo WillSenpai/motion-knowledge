@@ -86,13 +86,17 @@ export function risolviSpec(spec, override = {}) {
     const el = elementi.find((e) => e.id === tr.element);
     const n = el.figli ? el.figli.length : 1;
     const stagger = tr.stagger ? Math.round(risolviValore(tr.stagger, P)) : 0;
+    // staggerOrder (Randomize Order del range selector di After Effects): rango di partenza di ogni figlio
+    const ordine = ordineStagger(tr.staggerOrder !== undefined ? risolviValore(tr.staggerOrder, P) : 'normal', n, Number(risolviValore(tr.seed ?? 1, P)) || 1);
+    const ultimoRango = ordine ? Math.max(...ordine) : n - 1;
     // Convenzione After Effects: una durata di D fotogrammi occupa i fotogrammi 0..D-1, quindi t = 1 cade su D-1.
     // Con lo stagger ogni figlio ha una finestra di durataFiglio fotogrammi e l'ultimo finisce su D-1.
-    const durataFiglio = durata - stagger * (n - 1);
-    if (durataFiglio < 2) throw new Error(`${spec.slug}: stagger ${stagger} × ${n - 1} lascia meno di 2 fotogrammi per figlio (durata ${durata})`);
+    const durataFiglio = durata - stagger * ultimoRango;
+    if (durataFiglio < 2) throw new Error(`${spec.slug}: stagger ${stagger} × ${ultimoRango} lascia meno di 2 fotogrammi per figlio (durata ${durata})`);
     let kf = tr.keyframes.map((k) => ({
       t: Number(risolviValore(k.t, P)),
       valore: risolviValore(k.value, P),
+      passo: k.step !== undefined ? risolviValore(k.step, P) : null, // step del singolo keyframe (tracking animato)
       nomeEasing: k.easing !== undefined ? risolviValore(k.easing, P) : 'linear',
     }));
     let fn = kf.map((k) => easing(k.nomeEasing));
@@ -109,9 +113,11 @@ export function risolviSpec(spec, override = {}) {
       kf = rev.map((k, i) => ({...k, nomeEasing: nomiRev[i]}));
       fn = fnRev;
     }
-    const keyframes = kf.map((k, i) => ({frame: Math.round(k.t * (durataFiglio - 1)), valore: k.valore, easing: fn[i], nomeEasing: k.nomeEasing}));
-    tracce.push({elemento: tr.element, proprieta: tr.property, unita: tr.unit || '', stagger, figli: n, keyframes, seme: tr.seed ?? 1, formato: {decimals: tr.decimals, prefix: tr.prefix, suffix: tr.suffix}, coloreOmbra: tr.shadowColor ? risolviValore(tr.shadowColor, P) : null,
+    const keyframes = kf.map((k, i) => ({frame: Math.round(k.t * (durataFiglio - 1)), valore: k.valore, passo: k.passo, easing: fn[i], nomeEasing: k.nomeEasing}));
+    tracce.push({elemento: tr.element, proprieta: tr.property, unita: tr.unit || '', stagger, ordine, figli: n, keyframes, seme: tr.seed ?? 1, formato: {decimals: tr.decimals, prefix: tr.prefix, suffix: tr.suffix}, coloreOmbra: tr.shadowColor ? risolviValore(tr.shadowColor, P) : null,
       passo: tr.step !== undefined ? risolviValore(tr.step, P) : null, // incremento per copia (ripetitore): valore_i = valore + passo × i
+      // stepOrigin 'center': valore_i = valore + passo × (i - (n-1)/2), come il Tracking di After Effects su un paragrafo centrato
+      centroPasso: tr.stepOrigin !== undefined && risolviValore(tr.stepOrigin, P) === 'center' ? (n - 1) / 2 : 0,
       // maskPath: sfumatura (px), inversione e spazio delle coordinate del tracciato (default: tutta la composizione)
       maskOpts: tr.property === 'maskPath' ? {feather: Number(risolviValore(tr.maskFeather ?? 0, P)) || 0, invert: !!risolviValore(tr.maskInvert ?? false, P), viewBox: tr.maskViewBox || [spec.canvas.width, spec.canvas.height]} : null});
   }
@@ -174,11 +180,37 @@ export function conPasso(v, passo, i) {
   return typeof v === 'number' && typeof passo === 'number' ? v + passo * i : v;
 }
 
+/**
+ * Ordine di partenza dei figli di uno stagger: null = in sequenza (0, 1, 2…); altrimenti il rango di ogni figlio.
+ * 'random' = permutazione deterministica dal seme (Randomize Order + Random Seed), 'reverse' = dall'ultimo,
+ * 'center' = dal centro verso i bordi (i figli simmetrici partono insieme), 'edges' = dai bordi verso il centro.
+ */
+export function ordineStagger(modo, n, seme = 1) {
+  if (!modo || modo === 'normal' || n < 2) return null;
+  const idx = [...Array(n).keys()];
+  if (modo === 'reverse') return idx.map((i) => n - 1 - i);
+  if (modo === 'center' || modo === 'edges') {
+    const d = idx.map((i) => Math.abs(i - (n - 1) / 2));
+    const livelli = [...new Set(d)].sort((a, b) => (modo === 'center' ? a - b : b - a));
+    return d.map((x) => livelli.indexOf(x));
+  }
+  if (modo === 'random') {
+    let a = (Math.floor(seme * 9973) >>> 0) || 1; // xorshift32 con seme: stesso ordine in Remotion e HyperFrames
+    const r = () => { a ^= a << 13; a >>>= 0; a ^= a >>> 17; a ^= a << 5; a >>>= 0; return a / 4294967296; };
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    const rango = Array(n); idx.forEach((figlio, k) => (rango[figlio] = k));
+    return rango;
+  }
+  throw new Error(`staggerOrder sconosciuto: ${modo} (normal, random, reverse, center, edges)`);
+}
+export const rangoStagger = (traccia, i) => (traccia.ordine ? traccia.ordine[i] : i);
+
 /** Valore di una traccia al fotogramma `f` (per il figlio `i` se la traccia ha stagger o passo). */
-export const campiona = (traccia, f, i = 0) => conPasso(campionaBase(traccia, f, i), traccia.passo, i);
+export const campiona = (traccia, f, i = 0) => conPasso(campionaBase(traccia, f, i), traccia.passo, i - (traccia.centroPasso || 0));
 function campionaBase(traccia, f, i = 0) {
-  const k = traccia.keyframes;
-  const x = f - i * traccia.stagger;
+  const c = i - (traccia.centroPasso || 0);
+  const k = traccia.keyframes.map((kk) => (kk.passo === null || kk.passo === undefined ? kk : {...kk, valore: conPasso(kk.valore, kk.passo, c)}));
+  const x = f - rangoStagger(traccia, i) * traccia.stagger;
   if (x <= k[0].frame) return k[0].valore;
   for (let j = 1; j < k.length; j++) {
     // keyframe sullo stesso fotogramma (scatto): vince l'ultimo, come il tween di durata zero di GSAP in HyperFrames
@@ -219,7 +251,9 @@ export function statoInCss(s) {
   if (s.rotate) tf.push(`rotate(${s.rotate.valore}deg)`);
   if (s.rotateY) tf.push(`rotateY(${s.rotateY.valore}deg)`);
   if (s.rotateX) tf.push(`rotateX(${s.rotateX.valore}deg)`);
+  // scaleX/scaleY: scala su un asse (Uniform Scale spento in After Effects); non usarle insieme a `scale` sullo stesso elemento
   if (s.scale) tf.push(`scale(${s.scale.valore})`);
+  else if (s.scaleX || s.scaleY) tf.push(`scale(${s.scaleX ? s.scaleX.valore : 1}, ${s.scaleY ? s.scaleY.valore : 1})`);
   if (tf.length) css.transform = tf.join(' ');
   if (s.opacity) css.opacity = s.opacity.valore;
   const filtri = [];

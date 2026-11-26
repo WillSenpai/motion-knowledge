@@ -1,0 +1,34 @@
+{
+ "video": "MP5bqOgMr6E",
+ "titolo": "Dripping Liquid Text Tutorial in After Effects  | Drip Effect",
+ "tecniche": [
+  {
+   "nome": "CC Smear liquid drip from letters",
+   "categoria": "testo",
+   "principio": "CC Smear trascina pixel da un punto From (poco sopra il bordo inferiore di una lettera) verso un punto To fuori schermo: Reach 0→600-1000 in 2 s con easing in partenza lenta fa colare la lettera; più istanze con raggio diverso (100) e tempi sfalsati per più gocce.",
+   "passi_ae": [
+    "CC Smear sul testo",
+    "From: appena sopra il bordo inferiore della lettera; To: sotto fuori comp",
+    "Reach 0 → 600-1000 in 2 s, F9, prima maniglia a destra",
+    "Ctrl+D CC Smear per altre lettere, Radius 100",
+    "Sfasare i keyframe"
+   ],
+   "valori": {
+    "reach": [
+     0,
+     600,
+     1000
+    ],
+    "radius": 100,
+    "durata_s": 2
+   },
+   "minuti": [
+    "0:00",
+    "3:35"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Deformazione di pixel non presente nei motori: approssimabile con forme di goccia che si allungano."
+}

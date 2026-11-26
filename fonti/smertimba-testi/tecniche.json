@@ -1,0 +1,2288 @@
+[
+ {
+  "id": "T0001",
+  "video": "-VCxTi8sJ-s",
+  "titolo": "Smooth Text Animation in After Effects",
+  "indice": 0,
+  "nome": "Range-ramp text reveal from bottom",
+  "categoria": "testo",
+  "principio": "Animatore posizione Y +100 e opacità 0%, range selector offset -100%→100% in 1 s con Ramp Up, Ease High 25%, Ease Low 100%: lettere salgono in sequenza.",
+  "passi_ae": [
+   "Animate > Position, Add > Opacity",
+   "Position Y 100, opacità 0%",
+   "Offset -100% → 100% in 1 s",
+   "Advanced: Shape Ramp Up, Ease High 25%, Ease Low 100%",
+   "Motion blur"
+  ],
+  "valori": {
+   "position_y": 100,
+   "ease_high": 25,
+   "ease_low": 100,
+   "durata_s": 1
+  },
+  "minuti": [
+   "0:00",
+   "0:55"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0002",
+  "video": "0G3NjWK_mDU",
+  "titolo": "Smooth Randomized Text Animation in After Effects",
+  "indice": 0,
+  "nome": "Random-order range-ramp reveal",
+  "categoria": "testo",
+  "principio": "Reveal a rampa (Y in basso, opacità 0) con Ease High/Low 50% e Randomize Order: le lettere compaiono in ordine casuale; Random Seed cambia l'ordine.",
+  "passi_ae": [
+   "Position Y +, opacità 0%",
+   "Offset -100% → 100% in qualche secondo",
+   "Ramp Up, Ease High 50%, Ease Low 50%",
+   "Randomize Order on, Random Seed",
+   "Motion blur"
+  ],
+  "valori": {
+   "ease_high": 50,
+   "ease_low": 50
+  },
+  "minuti": [
+   "0:00",
+   "1:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0003",
+  "video": "2u5R8yt53v4",
+  "titolo": "How to add VIDEO inside TEXT | After Effects Tutorial",
+  "indice": 0,
+  "nome": "Video inside text with zoom-through",
+  "categoria": "testo",
+  "principio": "Il video usa il testo come track matte alpha; spostato l'anchor su una lettera, la scala del testo cresce in 5 s fino a riempire lo schermo (speed graph con maniglia a destra: partenza lenta, accelera): si entra attraverso la lettera fino a vedere solo il video.",
+  "passi_ae": [
+   "Track matte video = testo",
+   "Pan Behind: anchor su una parte di lettera",
+   "Scale 100% → enorme in 5 s",
+   "F9, speed graph prima maniglia tutta a destra"
+  ],
+  "valori": {
+   "durata_s": 5
+  },
+  "minuti": [
+   "0:00",
+   "1:50"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0004",
+  "video": "3LYKtywGQz0",
+  "titolo": "Split Typography Animation Tutorial in After Effects | Creative Typography | Split-Stack Text",
+  "indice": 0,
+  "nome": "Split-stack word sequence (word splits to reveal next)",
+  "categoria": "testo",
+  "principio": "Ogni parola (con lo stesso sfondo) è un precomp duplicato e tagliato a metà con maschera e maschera invertita; dopo il reveal snappy (Y 60, tracking -150, opacità 0, Start 0→100% in 15 f, maniglie all'interno) le due metà si separano in alto e in basso in 1 s e scoprono la parola successiva in mezzo; tre parole impilate, skew -8, zoom out finale 100→90% del null.",
+  "passi_ae": [
+   "Animator: Position 60, Tracking -150, Opacity 0, Start 0→100% in 15 f, F9 maniglie all'interno",
+   "Solido BG + testo in precomp",
+   "Maschera metà superiore, copia con maschera invertita",
+   "Position: metà su e giù in 1 s (da 0:15 a 1:15)",
+   "Parola 2 al centro (150 px), stesso procedimento, poi parola 3",
+   "Transform skew -8",
+   "Null: scala 100 → 90 tra 2 s e 3 s"
+  ],
+  "valori": {
+   "position_y": 60,
+   "tracking": -150,
+   "reveal_frames": 15,
+   "split_s": 1,
+   "skew": -8,
+   "scala_finale": 90
+  },
+  "minuti": [
+   "0:00",
+   "5:30"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0005",
+  "video": "3LYKtywGQz0",
+  "titolo": "Split Typography Animation Tutorial in After Effects | Creative Typography | Split-Stack Text",
+  "indice": 1,
+  "nome": "Animated block noise edges background",
+  "categoria": "effetto",
+  "principio": "Fractal Noise Block (contrasto 200, luminosità -75, scala 40, complessità 1, evolution time*100) + Find Edges invertito + Tint, opacità 10% in Screen: griglia di contorni che lampeggiano come sfondo tech.",
+  "passi_ae": [
+   "Solido: Fractal Noise Block, contrast 200, brightness -75, scale 40, complexity 1",
+   "Evolution: time*100",
+   "Find Edges invert",
+   "Tint map white to colore",
+   "Opacità 10%, mode Screen"
+  ],
+  "valori": {
+   "scale": 40,
+   "evolution": "time*100",
+   "opacita_pct": 10
+  },
+  "minuti": [
+   "6:00",
+   "7:30"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0006",
+  "video": "3eZI6E2jApw",
+  "titolo": "Cinematic Text Tutorial in After Effects | Cinematic Blur Effect | Text Animation",
+  "indice": 0,
+  "nome": "Cinematic blur-scale random reveal with slow tracking drift",
+  "categoria": "testo",
+  "principio": "Animatore con blur 100, scala 150% e opacità 0, range a rampa 2 s (Ease High 0, Ease Low 50%) con ordine casuale: le lettere si mettono a fuoco rimpicciolendo; un secondo animatore porta il tracking da 0 a 5-10 in 3 s per una lenta espansione.",
+  "passi_ae": [
+   "Animate > Blur, Add Opacity, Add Scale",
+   "Scale 150, Blur 100, Opacity 0",
+   "Offset -100% → 100% in 2 s",
+   "Ramp Up, Ease High 0, Ease Low 50%, Randomize Order",
+   "Animator 2 Tracking 0 → 5-10 in 3 s"
+  ],
+  "valori": {
+   "scale_pct": 150,
+   "blur": 100,
+   "durata_s": 2,
+   "tracking_finale": [
+    5,
+    10
+   ]
+  },
+  "minuti": [
+   "0:00",
+   "1:40"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0007",
+  "video": "50jjngdM1Eo",
+  "titolo": "5 Title Animations in After Effects | After Effects Tutorial",
+  "indice": 0,
+  "nome": "Range-ramp text reveal from bottom",
+  "categoria": "testo",
+  "principio": "Y +150, opacità 0, offset -100→100% in 1 s, Ramp Up, Ease High 25, Ease Low 100.",
+  "passi_ae": [
+   "Position Y 150, opacità 0",
+   "Offset -100 → 100% in 1 s",
+   "Ramp Up, Ease High 25, Ease Low 100"
+  ],
+  "valori": {
+   "position_y": 150
+  },
+  "minuti": [
+   "0:15",
+   "1:05"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0008",
+  "video": "50jjngdM1Eo",
+  "titolo": "5 Title Animations in After Effects | After Effects Tutorial",
+  "indice": 1,
+  "nome": "Tracking collapse snap reveal",
+  "categoria": "testo",
+  "principio": "Y +150, tracking -110, opacità 0, Start 0→100% in 1 s con maniglie verso l'interno: le lettere schizzano dal centro.",
+  "passi_ae": [
+   "Position Y 150, Tracking -110, Opacity 0",
+   "Start 0 → 100% in 1 s, F9, maniglie all'interno"
+  ],
+  "valori": {
+   "tracking": -110
+  },
+  "minuti": [
+   "1:05",
+   "2:20"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0009",
+  "video": "50jjngdM1Eo",
+  "titolo": "5 Title Animations in After Effects | After Effects Tutorial",
+  "indice": 2,
+  "nome": "Random blur reveal",
+  "categoria": "testo",
+  "principio": "Animatore blur 150 e opacità 0 a rampa, Ease High 0, Ease Low -50, Randomize Order: le lettere si mettono a fuoco a caso.",
+  "passi_ae": [
+   "Animate > Blur 150, Add Opacity 0",
+   "Offset -100 → 100% in 1 s, Ramp Up",
+   "Ease High 0, Ease Low -50, Randomize Order"
+  ],
+  "valori": {
+   "blur": 150
+  },
+  "minuti": [
+   "2:20",
+   "3:15"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0010",
+  "video": "50jjngdM1Eo",
+  "titolo": "5 Title Animations in After Effects | After Effects Tutorial",
+  "indice": 3,
+  "nome": "Per-character scale-up ramp",
+  "categoria": "testo",
+  "principio": "Scala 0 e opacità 0 a rampa, Ease High 25, Ease Low 100.",
+  "passi_ae": [
+   "Scale 0, Opacity 0",
+   "Offset -100 → 100%",
+   "Ramp Up, Ease High 25, Ease Low 100"
+  ],
+  "valori": {},
+  "minuti": [
+   "3:15",
+   "3:50"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0011",
+  "video": "50jjngdM1Eo",
+  "titolo": "5 Title Animations in After Effects | After Effects Tutorial",
+  "indice": 4,
+  "nome": "Tracking expand from center",
+  "categoria": "testo",
+  "principio": "Tracking -110 e opacità 0, Start 0→100% con picco: le lettere incollate al centro si allargano rapide ai lati.",
+  "passi_ae": [
+   "Tracking -110, opacity 0",
+   "Start 0 → 100% in 1 s, F9, maniglie all'interno"
+  ],
+  "valori": {
+   "tracking": -110
+  },
+  "minuti": [
+   "3:50",
+   "4:40"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0012",
+  "video": "5e9ubDgmWTs",
+  "titolo": "How to Make SMOOTH TEXT ANIMATION in After Effects",
+  "indice": 0,
+  "nome": "Word-by-word range-ramp reveal",
+  "categoria": "testo",
+  "principio": "Reveal a rampa con Based On: Words: le parole intere salgono e compaiono in sequenza.",
+  "passi_ae": [
+   "Position Y 100, opacità 0%",
+   "Offset -100% → 100%",
+   "Based On: Words, Ramp Up",
+   "Ease High 25%, Ease Low 100%",
+   "Motion blur"
+  ],
+  "valori": {
+   "position_y": 100,
+   "ease_high": 25,
+   "ease_low": 100
+  },
+  "minuti": [
+   "0:00",
+   "1:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0013",
+  "video": "5uyi28nY4wk",
+  "titolo": "Text Reveal Animation in After Effects | Sliding Text Animation",
+  "indice": 0,
+  "nome": "Mask slide-up text reveal with speed graph",
+  "categoria": "testo",
+  "principio": "Una maschera rettangolare sopra il testo lo taglia; il testo parte sotto il bordo e sale in posizione in 1 s con easy ease e maniglia di velocità tirata a sinistra (partenza rapida, frenata lunga).",
+  "passi_ae": [
+   "Rectangle tool sul testo selezionato: maschera metà superiore, bordo appena sotto il testo",
+   "Animate > Position Y in basso fuori maschera",
+   "Keyframe → 0 dopo 1 s",
+   "F9, Speed Graph: maniglia del secondo punto a sinistra",
+   "Motion blur"
+  ],
+  "valori": {
+   "durata_s": 1
+  },
+  "minuti": [
+   "0:00",
+   "1:10"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0014",
+  "video": "708O2-6IJ8g",
+  "titolo": "Text Position Animation in After Effects | Text Reveal Animation | Title Animations",
+  "indice": 0,
+  "nome": "Range-ramp text reveal with direction variants",
+  "categoria": "testo",
+  "principio": "Reveal a rampa con Y +75 e opacità 0, Ease High 50%, Ease Low 100%; cambiando la posizione iniziale arriva dall'alto (Y -100) o di lato (X 400).",
+  "passi_ae": [
+   "Position Y 75, opacità 0",
+   "Offset -100% → 100% in 1 s",
+   "Ramp Up, Ease High 50, Ease Low 100",
+   "Varianti: Y -100 dall'alto, X 400 di lato"
+  ],
+  "valori": {
+   "position_y": 75,
+   "varianti": {
+    "alto": -100,
+    "lato_x": 400
+   }
+  },
+  "minuti": [
+   "0:00",
+   "1:50"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0015",
+  "video": "7cMQWBSf3ME",
+  "titolo": "Line Text Reveal Animation Tutorial in After Effects | Mask Text Reveal",
+  "indice": 0,
+  "nome": "Wiper line reveal swapping two words",
+  "categoria": "testo",
+  "principio": "Una linea bianca verticale (stroke 20) cresce dal centro con trim 50/50 → 0/100 in 15 f, poi scorre a destra in 1 s trascinando un rettangolo-maschera collegato alla sua posizione: la prima parola compare dietro la linea; tornando indietro la stessa maschera (invertita sulla seconda parola) nasconde la prima e rivela la seconda; poi la linea si richiude. Speed graph simmetrico.",
+  "passi_ae": [
+   "Due parole sovrapposte al centro",
+   "Linea pen stroke 20 bianca, più alta del testo",
+   "Rettangolo comp size, anchor sul lato destro, allineato alla linea",
+   "Mask position collegata alla linea via pick whip",
+   "Set Matte parola 1 = mask; parola 2 Set Matte invertito",
+   "Trim Start/End 50/50 → 100/0 in 15 f",
+   "Position linea: attraversa in 1 s e torna in 1 s",
+   "Trim invertiti in uscita (Time Reverse Keyframes)",
+   "F9, maniglie simmetriche"
+  ],
+  "valori": {
+   "stroke_px": 20,
+   "trim_frames": 15,
+   "traversata_s": 1
+  },
+  "minuti": [
+   "0:00",
+   "8:05"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0016",
+  "video": "8IdYwy7qz7s",
+  "titolo": "Text Fade In and Fade Out Animation Tutorial in After Effects | Text Animation | No Plugins",
+  "indice": 0,
+  "nome": "Left-to-right fade in and fade out with two animators",
+  "categoria": "testo",
+  "principio": "Animatore opacità 0% a rampa (Ease 50/50) rivela da sinistra a destra in 1 s; duplicato con Ramp Down e keyframe a 2 s lo fa svanire nello stesso verso; righe diverse si incatenano duplicando il livello.",
+  "passi_ae": [
+   "Animate > Opacity 0",
+   "Offset -100 → 100% in 1 s, Ramp Up, Ease 50/50",
+   "Ctrl+D, Animator 2 keyframe a 2 s, Ramp Down",
+   "Duplicare livello per la riga successiva"
+  ],
+  "valori": {
+   "durata_s": 1,
+   "uscita_s": 2
+  },
+  "minuti": [
+   "0:00",
+   "2:50"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0017",
+  "video": "8x2bGXbKvgk",
+  "titolo": "Callout Title Tutorial in After Effects | Animated Call Out Title | Motion Track",
+  "indice": 0,
+  "nome": "Callout title: dot, leader lines and expanding placeholder bars",
+  "categoria": "ui",
+  "principio": "Un cerchio (stroke 5) e due linee spezzate si disegnano con trim path End 0→100% in 10 f, sfasati di 5 f; due rettangoli pieni (400x90) con anchor sul lato della linea crescono in X da 0 e i testi salgono dal basso dentro di loro (Set Matte sul rettangolo); tutto allungato a 2 s con Alt-trascina, testi con picco a sinistra.",
+  "passi_ae": [
+   "Ellisse stroke 5 al centro",
+   "Pen: line 1 e line 2",
+   "Rettangoli ph1/ph2 400x90, anchor verso la linea",
+   "Trim Paths End 0 → 100 in 10 f: dot 0, line1 5 f, line2 10 f",
+   "ph1 a 15 f: scala X 0 → 100 in 10 f; testo Y dal basso",
+   "ph2 a 20 f stessa cosa",
+   "Set Matte testo = suo rettangolo",
+   "Alt+trascina keyframe fino a 2 s, F9, testi maniglie a sinistra"
+  ],
+  "valori": {
+   "stroke_px": 5,
+   "rett": [
+    400,
+    90
+   ],
+   "trim_frames": 10,
+   "stagger_frames": 5,
+   "durata_totale_s": 2
+  },
+  "minuti": [
+   "0:00",
+   "7:50"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0018",
+  "video": "99FUeOo4fiQ",
+  "titolo": "Countdown Timer Tutorial in After Effects",
+  "indice": 0,
+  "nome": "Countdown timer from slider",
+  "categoria": "testo",
+  "principio": "Un'espressione su Source Text legge uno Slider Control in secondi e lo formatta mm:ss; il slider va da 60 a 0 su tutta la durata.",
+  "passi_ae": [
+   "Slider Control sul testo",
+   "Alt+clic Source Text: espressione (commento)",
+   "Expressions engine Legacy ExtendScript se errore",
+   "Slider 60 a inizio → 0 a fine"
+  ],
+  "valori": {
+   "secondi": 60
+  },
+  "minuti": [
+   "0:00",
+   "2:05"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": true
+ },
+ {
+  "id": "T0019",
+  "video": "9xI9Yn6TE4A",
+  "titolo": "Smooth Bouncy Text Animation Tutorial in After Effects | Overshoot Bounce | No Plugins",
+  "indice": 0,
+  "nome": "Expression selector overshoot bounce per character (frequency/decay)",
+  "categoria": "testo",
+  "principio": "Animatore con posizione Y 100, scala Y 0% (non uniforme) e opacità 0, governato da un expression selector di overshoot: ogni lettera entra con un rimbalzo smorzato; frequency è la velocità dell'oscillazione (1 lento, 10 nervoso), decay la durata (5 ideale, 50 quasi nulla). Si salva come preset.",
+  "passi_ae": [
+   "Animate > Position, Add Scale, Add Opacity, Add Selector > Expression",
+   "Amount: espressione overshoot dalla descrizione",
+   "Position Y 100, Scale [100, 0], Opacity 0",
+   "Frequency 1-10, Decay ~5",
+   "Save Animation Preset sull'animatore"
+  ],
+  "valori": {
+   "position_y": 100,
+   "scale_y_pct": 0,
+   "frequency": 1,
+   "decay": 5
+  },
+  "minuti": [
+   "0:00",
+   "3:05"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": true
+ },
+ {
+  "id": "T0020",
+  "video": "A-yrKA46g4U",
+  "titolo": "Text Bounce Animation Tutorial in After Effects | Text Bounce Effect",
+  "indice": 0,
+  "nome": "Expression selector bouncy letter drop",
+  "categoria": "testo",
+  "principio": "Animatore posizione Y -200 e opacità 0 con expression selector (espressione di rimbalzo nei commenti): le lettere cadono una ad una e rimbalzano senza keyframe.",
+  "passi_ae": [
+   "Animate > Position, Add > Opacity",
+   "Add > Selector > Expression",
+   "Amount: espressione bounce dal commento",
+   "Position Y -200, opacità 0",
+   "Motion blur"
+  ],
+  "valori": {
+   "position_y": -200
+  },
+  "minuti": [
+   "0:00",
+   "1:05"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": true
+ },
+ {
+  "id": "T0021",
+  "video": "DOpIqhq2nHI",
+  "titolo": "How to Add VIDEO INSIDE TEXT in After Effects | Video In Text",
+  "indice": 0,
+  "nome": "Video inside text (track matte)",
+  "categoria": "testo",
+  "principio": "Il video usa il testo centrato come track matte alpha e si vede solo dentro le lettere.",
+  "passi_ae": [
+   "Video in timeline",
+   "Testo centrato con Align",
+   "Track matte del video = testo"
+  ],
+  "valori": {},
+  "minuti": [
+   "0:00",
+   "0:30"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0022",
+  "video": "F-1PmHuIwrs",
+  "titolo": "Stretching Text Effect in After Effects | Text Bounce Effect",
+  "indice": 0,
+  "nome": "Stretch pop-up width overshoot",
+  "categoria": "testo",
+  "principio": "Effetto Transform senza scala uniforme: scale width 0 → 125 in 3 frame → 100 in altri 3: il testo si allarga di scatto con un superamento orizzontale; shutter angle manuale per il motion blur.",
+  "passi_ae": [
+   "Effect Transform sul testo",
+   "Uncheck Uniform Scale",
+   "Scale Width 0 → 125 (3 frame) → 100 (3 frame)",
+   "Uncheck Use Composition Shutter Angle, alzarlo",
+   "Animation > Save Animation Preset"
+  ],
+  "valori": {
+   "scale_width": [
+    0,
+    125,
+    100
+   ],
+   "frame_per_tratto": 3
+  },
+  "minuti": [
+   "0:00",
+   "0:58"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0023",
+  "video": "F-1PmHuIwrs",
+  "titolo": "Stretching Text Effect in After Effects | Text Bounce Effect",
+  "indice": 1,
+  "nome": "Save animation preset",
+  "categoria": "flusso-di-lavoro",
+  "principio": "Un effetto animato si salva come preset e si riapplica a nuovi testi trascinandolo.",
+  "passi_ae": [
+   "Selezionare effetto",
+   "Animation > Save Animation Preset",
+   "Trascinare il preset da Effects & Presets"
+  ],
+  "valori": {},
+  "minuti": [
+   "0:30",
+   "0:58"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0024",
+  "video": "G8QnnVfJsnE",
+  "titolo": "SMOOTH TEXT Animation in After Effects",
+  "indice": 0,
+  "nome": "Range-ramp text reveal from bottom",
+  "categoria": "testo",
+  "principio": "Come il reveal a rampa: Y +150 px, opacità 0, offset -100%→100% in 1 s, Ramp Up, Ease High 25%, Ease Low 100%.",
+  "passi_ae": [
+   "Position Y 150, opacità 0",
+   "Offset -100% → 100% in 1 s",
+   "Ramp Up, Ease High 25%, Ease Low 100%",
+   "Motion blur"
+  ],
+  "valori": {
+   "position_y": 150,
+   "ease_high": 25,
+   "ease_low": 100
+  },
+  "minuti": [
+   "0:00",
+   "0:58"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0025",
+  "video": "I5aqP_cn4J8",
+  "titolo": "How to Reveal Text in After Effects | New Track Matte | After Effects 2026",
+  "indice": 0,
+  "nome": "Track matte box text reveal",
+  "categoria": "testo",
+  "principio": "Un rettangolo pieno sopra il testo fa da alpha matte; il testo sale dal basso fuori dal box alla sua posizione in 1 s con speed graph a frenata: compare tagliato dal bordo.",
+  "passi_ae": [
+   "Rectangle fill, no stroke, copre il testo",
+   "Track matte testo → shape",
+   "Position: dal basso → posizione in 1 s",
+   "F9, maniglia seconda a sinistra",
+   "Motion blur"
+  ],
+  "valori": {
+   "durata_s": 1
+  },
+  "minuti": [
+   "0:00",
+   "2:40"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0026",
+  "video": "IDWLfMn1Msw",
+  "titolo": "Turbulent Displace Text Effect in After Effects | NO PLUGINS | Text Effects for TIKTOK",
+  "indice": 0,
+  "nome": "Turbulent displace boiling text with time expression and double glow",
+  "categoria": "testo",
+  "principio": "Turbulent Displace amount 15 size 15 con Random Seed = time*5: il testo cambia deformazione a scatti; due Glow (default + raggio 600) lo fanno brillare. Split layer per cambiare parola mantenendo l'effetto.",
+  "passi_ae": [
+   "Turbulent Displace Amount 15, Size 15",
+   "Alt+clic Random Seed: time*5",
+   "Glow default, duplicato con Glow Radius 600",
+   "Ctrl+Shift+D per dividere e cambiare testo"
+  ],
+  "valori": {
+   "amount": 15,
+   "size": 15,
+   "seed_expression": "time*5",
+   "glow2_radius": 600,
+   "fps": 60
+  },
+  "minuti": [
+   "0:00",
+   "1:45"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0027",
+  "video": "IkdDOeFau5s",
+  "titolo": "Expanding Text Animation Tutorial in After Effects | Expanding Text Effect",
+  "indice": 0,
+  "nome": "Slow tracking expansion with fade out and glow",
+  "categoria": "testo",
+  "principio": "Tracking 0 → 75 in 5 s con easy ease (variante: maniglia a sinistra, scatto e frenata) e opacità 100→0 nell'ultimo mezzo secondo; due Glow (default + raggio 500 intensità 0,5) su adjustment layer.",
+  "passi_ae": [
+   "Paragraph center",
+   "Animate > Tracking 0 → 75 (0-5 s)",
+   "Opacity 100 → 0 negli ultimi 0,5 s",
+   "F9",
+   "Glow default + Glow 2 radius 500, intensity 0.5"
+  ],
+  "valori": {
+   "tracking_end": 75,
+   "durata_s": 5,
+   "fade_s": 0.5,
+   "glow2_radius": 500
+  },
+  "minuti": [
+   "0:00",
+   "2:50"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0028",
+  "video": "JngZAn0gcQk",
+  "titolo": "Snappy Text Animation in After Effects | After Effects Text Animation",
+  "indice": 0,
+  "nome": "Snappy rise with tracking collapse",
+  "categoria": "testo",
+  "principio": "Animatore posizione Y +100, tracking -100 e opacità 0 con range Start 0→100% in 1 s; speed graph con maniglia destra tutta a sinistra e sinistra al 75%: le lettere salgono e si separano di scatto.",
+  "passi_ae": [
+   "Animate > Position Y 100, Add Opacity, Add Tracking -100",
+   "Opacity 0",
+   "Start 0 → 100% in 1 s",
+   "F9, speed graph influenze 100/75",
+   "Motion blur"
+  ],
+  "valori": {
+   "position_y": 100,
+   "tracking": -100,
+   "influence": [
+    75,
+    100
+   ]
+  },
+  "minuti": [
+   "0:00",
+   "1:22"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0029",
+  "video": "JnlTu5fdaGY",
+  "titolo": "Typewriter Text Effect Tutorial in After Effects | Without Expressions",
+  "indice": 0,
+  "nome": "Typewriter via range start and smoothness 0",
+  "categoria": "testo",
+  "principio": "Animatore opacità 0% con range Start 0 → 100% in 5 s e Smoothness 0%: le lettere appaiono a scatto una dopo l'altra.",
+  "passi_ae": [
+   "Animate > Opacity 0%",
+   "Range Start 0% → 100% (0-5 s)",
+   "Advanced Smoothness 0%",
+   "Spostare keyframe finale per la velocità"
+  ],
+  "valori": {
+   "durata_s": 5,
+   "smoothness": 0
+  },
+  "minuti": [
+   "0:00",
+   "1:30"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0030",
+  "video": "KlwOili8Txo",
+  "titolo": "How to ADD SHAKE TO TEXT in After Effects",
+  "indice": 0,
+  "nome": "Wiggly position shake",
+  "categoria": "testo",
+  "principio": "Animatore di posizione (20,20) con wiggly selector: ogni carattere trema a caso; Based On Words muove le parole intere; Wiggles/Second regola la velocità.",
+  "passi_ae": [
+   "Animate > Position 20,20",
+   "Add > Selector > Wiggly",
+   "Based On: Words (facoltativo)",
+   "Wiggles/Second 30 per più veloce",
+   "Motion blur",
+   "Position 50,50 per più movimento"
+  ],
+  "valori": {
+   "position_amp": [
+    20,
+    20
+   ],
+   "wiggles_per_second": 30,
+   "position_amp_forte": [
+    50,
+    50
+   ]
+  },
+  "minuti": [
+   "0:00",
+   "0:56"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0031",
+  "video": "LfsQU7O6NYE",
+  "titolo": "Smooth Text Fade Animation in After Effects",
+  "indice": 0,
+  "nome": "Random per-character fade in and fade out",
+  "categoria": "testo",
+  "principio": "Animatore opacità 0% a rampa con ordine casuale fa entrare le lettere in dissolvenza; un animatore duplicato con Shape Ramp Down e seed diverso, sfasato di ~2 s, le fa svanire in ordine casuale diverso.",
+  "passi_ae": [
+   "Animate > Opacity 0%",
+   "Offset -100% → 100%",
+   "Ramp Up, Ease 50/50, Randomize Order",
+   "Ctrl+D, Animator 2: Ramp Down, Random Seed ≠ 0",
+   "Keyframe animator 2 spostati a ~2 s"
+  ],
+  "valori": {
+   "ease_high": 50,
+   "ease_low": 50,
+   "uscita_dopo_s": 2
+  },
+  "minuti": [
+   "0:00",
+   "1:15"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0032",
+  "video": "MP5bqOgMr6E",
+  "titolo": "Dripping Liquid Text Tutorial in After Effects  | Drip Effect",
+  "indice": 0,
+  "nome": "CC Smear liquid drip from letters",
+  "categoria": "testo",
+  "principio": "CC Smear trascina pixel da un punto From (poco sopra il bordo inferiore di una lettera) verso un punto To fuori schermo: Reach 0→600-1000 in 2 s con easing in partenza lenta fa colare la lettera; più istanze con raggio diverso (100) e tempi sfalsati per più gocce.",
+  "passi_ae": [
+   "CC Smear sul testo",
+   "From: appena sopra il bordo inferiore della lettera; To: sotto fuori comp",
+   "Reach 0 → 600-1000 in 2 s, F9, prima maniglia a destra",
+   "Ctrl+D CC Smear per altre lettere, Radius 100",
+   "Sfasare i keyframe"
+  ],
+  "valori": {
+   "reach": [
+    0,
+    600,
+    1000
+   ],
+   "radius": 100,
+   "durata_s": 2
+  },
+  "minuti": [
+   "0:00",
+   "3:35"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0033",
+  "video": "NDJgK1bJq04",
+  "titolo": "Make Text Bounce Infinitely With This Trick in After Effects",
+  "indice": 0,
+  "nome": "Looping wave bounce of letters",
+  "categoria": "testo",
+  "principio": "Animatore posizione Y -50/-100 con range Shape Smooth e offset -100→+100 in 2 s; un secondo animatore sfasato di 1 s; loopOut() sugli offset: un'onda continua attraversa le lettere all'infinito.",
+  "passi_ae": [
+   "Animate > Position Y -50 o -100",
+   "Offset -100 → 100 in 2 s",
+   "Shape Smooth",
+   "Ctrl+D, animator 2 keyframe +1 s",
+   "loopOut() su entrambi gli offset"
+  ],
+  "valori": {
+   "position_y": [
+    -50,
+    -100
+   ],
+   "periodo_s": 2,
+   "sfasamento_s": 1
+  },
+  "minuti": [
+   "0:00",
+   "1:25"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0034",
+  "video": "OknCLOVI9RY",
+  "titolo": "5 BEST TEXT ANIMATION PRESETS in After Effects",
+  "indice": 0,
+  "nome": "Slow fade on preset",
+  "categoria": "testo",
+  "principio": "Preset Slow Fade On: dissolvenza morbida delle lettere in sequenza.",
+  "passi_ae": [
+   "Animation Presets > Text > Animate In > Slow Fade On"
+  ],
+  "valori": {},
+  "minuti": [
+   "0:50",
+   "1:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0035",
+  "video": "OknCLOVI9RY",
+  "titolo": "5 BEST TEXT ANIMATION PRESETS in After Effects",
+  "indice": 1,
+  "nome": "Scale in from point preset",
+  "categoria": "testo",
+  "principio": "Preset Scale In From Point: le lettere crescono da un punto (centro; con Scale Animator Point 0 da sinistra).",
+  "passi_ae": [
+   "Animate In: Scale In From Point",
+   "Scale Animator Point 0 per partire da sinistra",
+   "Motion blur"
+  ],
+  "valori": {},
+  "minuti": [
+   "1:00",
+   "1:30"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0036",
+  "video": "OknCLOVI9RY",
+  "titolo": "5 BEST TEXT ANIMATION PRESETS in After Effects",
+  "indice": 2,
+  "nome": "Evaporate reversed (blur in)",
+  "categoria": "testo",
+  "principio": "Preset Evaporate Out (blur) invertito con Time Reverse Keyframes: le lettere entrano da sfocate e sparse.",
+  "passi_ae": [
+   "Blurs > Evaporate Out",
+   "Time Reverse Keyframes"
+  ],
+  "valori": {},
+  "minuti": [
+   "1:30",
+   "2:05"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0037",
+  "video": "OknCLOVI9RY",
+  "titolo": "5 BEST TEXT ANIMATION PRESETS in After Effects",
+  "indice": 3,
+  "nome": "3D rotate by character X preset",
+  "categoria": "testo",
+  "principio": "Preset 3D Rotate by Character X: ogni lettera gira come una carta su X.",
+  "passi_ae": [
+   "3D Text > 3D Rotating in by Character X"
+  ],
+  "valori": {},
+  "minuti": [
+   "2:05",
+   "2:25"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0038",
+  "video": "P_8z8_wO2y8",
+  "titolo": "Cinematic Trailer Title Animation Tutorial in After Effects | No Plugins",
+  "indice": 0,
+  "nome": "Cinematic trailer title: tracking squeeze, glass reflection fill, Z fly-in, flare, letterbox",
+  "categoria": "testo",
+  "principio": "Tracking da 100 (lettere ai bordi) a 0 in 6 s con easy ease; dentro il testo (track matte) una mappa di riflessi che scorre (Motion Tile, X → 3000) sfocata 25 con CC Glass e CC Blobbylize basati sull'alpha del testo per il rilievo; il precomp 3D arriva da Z -3000 a 0 in 2 s con frenata lunga e motion blur; poi lens flare in Screen fino al 75%, nebbia al 30%, barre nere CC Jaws (completion 75), Curves S + blu, rumore 2%.",
+  "passi_ae": [
+   "Tracking 100 → 0 in 6 s, F9",
+   "Mappa: Motion Tile (Tile Center X → 3000) + Gaussian 25, track matte alpha del testo",
+   "CC Glass (bump = alpha testo, softness 20, height -50, displacement -200, light 250 point)",
+   "CC Blobbylize (softness 10, cut away 5)",
+   "Curves più luminoso",
+   "Precomp 3D: Z -3000 → 0 in 2 s, maniglie a sinistra, motion blur",
+   "Lens flare Screen 0 → 75% da 2 s, nebbia Screen 30%",
+   "CC Jaws height 0, completion 75",
+   "Curves S + blu, Noise 2% non colorato"
+  ],
+  "valori": {
+   "tracking": [
+    100,
+    0
+   ],
+   "durata_tracking_s": 6,
+   "z_start": -3000,
+   "fly_in_s": 2,
+   "flare_opacita": 75,
+   "nebbia_pct": 30,
+   "letterbox_completion": 75,
+   "rumore_pct": 2
+  },
+  "minuti": [
+   "0:00",
+   "7:40"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0039",
+  "video": "SLUvxnrmAKE",
+  "titolo": "Mirror Text Animation in After Effects | Text Reflection Effect | Cinematic Title",
+  "indice": 0,
+  "nome": "Mirror reflection text with feathered fade",
+  "categoria": "testo",
+  "principio": "Adjustment layer con Mirror (angolo 90°, centro sotto il testo) crea il riflesso; una maschera feather 150 lo sfuma; nel precomp il testo sale da una maschera in 2 s: titolo con riflesso sul pavimento.",
+  "passi_ae": [
+   "Precompose testo",
+   "Adjustment layer: Mirror, Reflection Angle 90, Center Y",
+   "Maschera rettangolare metà superiore + poco riflesso, Feather 150",
+   "Nel precomp: maschera e Position Y dal basso → 0 in 2 s, F9"
+  ],
+  "valori": {
+   "reflection_angle": 90,
+   "feather": 150,
+   "durata_s": 2
+  },
+  "minuti": [
+   "0:00",
+   "2:35"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0040",
+  "video": "Ud9Z5a4ReZ8",
+  "titolo": "How to Make Text Flicker in After Effects",
+  "indice": 0,
+  "nome": "Wiggly opacity flicker",
+  "categoria": "testo",
+  "principio": "Animatore di opacità 0% con wiggly selector ad alta frequenza: le lettere lampeggiano a caso; la correlation decide se lampeggiano insieme (100%) o singolarmente (0%). Un keyframe di opacità 0→100% ferma il flicker.",
+  "passi_ae": [
+   "Animate > Opacity, opacità 0%",
+   "Add > Selector > Wiggly",
+   "Wiggles/Second 50",
+   "Correlation 50%",
+   "Per fermare: keyframe opacità animatore 0 → 100%"
+  ],
+  "valori": {
+   "wiggles_per_second": 50,
+   "correlation_pct": 50
+  },
+  "minuti": [
+   "0:00",
+   "0:50"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0041",
+  "video": "WsAjgLyHYC0",
+  "titolo": "How to Add VIDEO INSIDE TEXT in After Effects",
+  "indice": 0,
+  "nome": "Video inside text (track matte)",
+  "categoria": "testo",
+  "principio": "Il video sta sotto il testo e usa il livello di testo come alpha matte: il video si vede solo dentro le lettere.",
+  "passi_ae": [
+   "Video in timeline",
+   "Type tool, testo centrato",
+   "Toggle Switches/Modes: colonna Track Matte",
+   "Track matte del video = livello di testo"
+  ],
+  "valori": {},
+  "minuti": [
+   "0:00",
+   "0:30"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0042",
+  "video": "YXntLUAXIeE",
+  "titolo": "3D Text Tutorial in After Effects | No Plugins | 3D Text Animation",
+  "indice": 0,
+  "nome": "Reflective extruded 3D text with environment map, orbit camera and turbulent displace",
+  "categoria": "3d",
+  "principio": "Testo estruso (100, bevel angolare 3) in Cinema 4D che riflette un environment layer (immagine colorata con Motion Tile); due Glow (threshold 50, radius 1000); camera che orbita in 3 s; scala per carattere a rampa (Ease 100/50); Turbulent Displace 25 con evolution 0→1 giro.",
+  "passi_ae": [
+   "Renderer Cinema 4D, Extrusion 100, Bevel Angular 3",
+   "Immagine 25% + Motion Tile 400x350 mirror edges, precomp come Environment Layer",
+   "Material Reflection 100%, sharpness 30%",
+   "Glow threshold 50 + Glow radius 1000",
+   "Camera 35 mm, orbita in 3 s, F9",
+   "Per-character 3D, scale 0 a rampa, Ease High 100, Low 50",
+   "Turbulent Displace amount 25, evolution 0 → 1 giro"
+  ],
+  "valori": {
+   "extrusion": 100,
+   "glow2_radius": 1000,
+   "turbulent_amount": 25,
+   "durata_s": 3
+  },
+  "minuti": [
+   "0:00",
+   "5:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0043",
+  "video": "Yc2KvUguMuQ",
+  "titolo": "How To Make TYPEWRITER Effect in After Effects",
+  "indice": 0,
+  "nome": "Typewriter preset",
+  "categoria": "testo",
+  "principio": "Preset Typewriter: i caratteri compaiono uno alla volta tra due keyframe; la distanza tra i keyframe regola la velocità.",
+  "passi_ae": [
+   "Effects & Presets: Typewriter sul testo",
+   "U per vedere i due keyframe",
+   "Spostare il secondo keyframe per cambiare velocità"
+  ],
+  "valori": {},
+  "minuti": [
+   "0:00",
+   "0:30"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0044",
+  "video": "Z-adNJoI-Xw",
+  "titolo": "Handwriting Text Effect Animation Tutorial in After Effects | Write On Effect",
+  "indice": 0,
+  "nome": "Handwriting write-on with traced masks and stroke reveal",
+  "categoria": "testo",
+  "principio": "Si ricalcano con la penna maschere aperte lungo il tratto di ogni lettera di un font corsivo; l'effetto Stroke (Reveal Original Image, All Masks, Stroke Sequentially, brush 30) con End 0→100% in 2 s scopre il testo come se fosse scritto a mano.",
+  "passi_ae": [
+   "Font script grande (500 px)",
+   "Pen: maschere aperte sul centro del tratto, una per lettera",
+   "Effect Stroke: Paint Style Reveal Original Image, All Masks, Stroke Sequentially",
+   "Brush Size 30",
+   "End 0 → 100% in 2 s, F9"
+  ],
+  "valori": {
+   "brush_size": 30,
+   "durata_s": 2,
+   "font_size": 500
+  },
+  "minuti": [
+   "0:00",
+   "2:35"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0045",
+  "video": "ZgmTOcjSs6w",
+  "titolo": "Float Shake Text in After Effects | Float Effect | Shake Effect | No Plugins",
+  "indice": 0,
+  "nome": "Wiggle position preset float and shake",
+  "categoria": "testo",
+  "principio": "Preset Wiggle Position su un precomp del testo: speed 1 e amount 20 = fluttuare lento; speed 10 amount 50 = shake. Il precomp permette di cambiare testo senza interrompere il movimento.",
+  "passi_ae": [
+   "Precompose del testo",
+   "Preset Wiggle - Position",
+   "Float: speed 1, amount 20",
+   "Shake: speed 10, amount 50",
+   "Shutter angle manuale per motion blur"
+  ],
+  "valori": {
+   "float": {
+    "speed": 1,
+    "amount": 20
+   },
+   "shake": {
+    "speed": 10,
+    "amount": 50
+   }
+  },
+  "minuti": [
+   "0:00",
+   "2:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0046",
+  "video": "_CEpgznn-XU",
+  "titolo": "Text Along Path Tutorial in After Effects | Text On Path",
+  "indice": 0,
+  "nome": "Text along path with first margin",
+  "categoria": "testo",
+  "principio": "Una maschera tracciata con la penna (punti curvi) diventa il percorso del testo; Perpendicular to Path orienta le lettere; First Margin animato da fuori schermo all'altro lato in 5 s fa viaggiare il testo lungo la curva.",
+  "passi_ae": [
+   "Pen tool sul testo: maschera curva",
+   "Text > Path Options > Path: Mask 1",
+   "Perpendicular to Path on, Force Alignment off",
+   "First Margin: da fuori a sinistra → fuori a destra in 5 s",
+   "Motion blur"
+  ],
+  "valori": {
+   "durata_s": 5
+  },
+  "minuti": [
+   "0:00",
+   "2:05"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0047",
+  "video": "_c_xSyOevCI",
+  "titolo": "Add Text Behind Moving Object in After Effects | Rotobrush Tutorial",
+  "indice": 0,
+  "nome": "Text behind moving subject via Roto Brush",
+  "categoria": "testo",
+  "principio": "Roto Brush isola il soggetto per tutta la clip; il video originale sotto, la copia scontornata sopra e il testo nel mezzo: il testo appare dietro la persona in movimento.",
+  "passi_ae": [
+   "Roto Brush: pennellata, Alt per togliere, Quality Best",
+   "Propagare frame per frame, Freeze",
+   "Duplicare video, togliere roto alla copia di sotto",
+   "Testo fra i due livelli"
+  ],
+  "valori": {},
+  "minuti": [
+   "0:00",
+   "3:15"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0048",
+  "video": "_ljbkDL23iU",
+  "titolo": "Stretch Text Tutorial in After Effects | No Plugins | Stretch Effect",
+  "indice": 0,
+  "nome": "Stretch wipe in and out (CC Scale Wipe)",
+  "categoria": "testo",
+  "principio": "Due CC Scale Wipe (stretch 20) con direzione 0° e 180°: il centro del primo scorre in 1,5 s e il testo entra stirato in verticale dall'alto; il secondo, da 1 s a 2,5 s, lo stira e lo porta via verso il basso. Speed graph veloce-lento-veloce.",
+  "passi_ae": [
+   "Precompose testo",
+   "CC Scale Wipe x2, Stretch 20",
+   "Wipe 1: Direction 0, Center Y da fuori a pulito in 1,5 s",
+   "Wipe 2: Direction 180, Center Y da pulito a fuori (1 s → 2,5 s)",
+   "F9, maniglie: veloce all'inizio e alla fine, lento al centro"
+  ],
+  "valori": {
+   "stretch": 20,
+   "durata_s": 1.5
+  },
+  "minuti": [
+   "0:00",
+   "3:10"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0049",
+  "video": "_ljbkDL23iU",
+  "titolo": "Stretch Text Tutorial in After Effects | No Plugins | Stretch Effect",
+  "indice": 1,
+  "nome": "Subtle float wiggle with wave warp, glow and RGB split finish",
+  "categoria": "effetto",
+  "principio": "Rifinitura: Wiggle Position 0,5/s ampiezza 10, Glow + Glow radius 250 intensità 0,5, Wave Warp (direzione 0, larghezza 250, velocità 0,2), VR Digital Glitch con solo color distortion 10 e Gaussian Blur 2-3 per un leggero sdoppiamento RGB.",
+  "passi_ae": [
+   "Wiggle Position: 0.5 wiggles/s, amount 10",
+   "Glow + Glow radius 250, intensity 0.5",
+   "Wave Warp direction 0, width 250, speed 0.2",
+   "VR Digital Glitch: color distortion 10, resto 0",
+   "Gaussian Blur 2-3"
+  ],
+  "valori": {
+   "wiggle": [
+    0.5,
+    10
+   ],
+   "glow2_radius": 250,
+   "wave_width": 250,
+   "wave_speed": 0.2,
+   "color_distortion": 10,
+   "blur": 2.5
+  },
+  "minuti": [
+   "3:10",
+   "6:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0050",
+  "video": "eUpSgRDUmYU",
+  "titolo": "3D Text Animation in After Effects | No Plugins | Extrude Text",
+  "indice": 0,
+  "nome": "Extruded 3D text rotating loop with spot and ambient light",
+  "categoria": "3d",
+  "principio": "Renderer Cinema 4D: testo 3D con extrusion 50 e bevel convesso, spot light 100% e ambient 5-10%; rotazione Y 0→359° in 5 s per un loop; anchor point spostato al centro della profondità per una rotazione uniforme.",
+  "passi_ae": [
+   "Comp renderer Cinema 4D",
+   "Testo 3D, Geometry Options Extrusion Depth 50",
+   "Bevel Convex",
+   "Spot light 100%, Ambient light 5-10%",
+   "Y rotation 0 → 359 in 5 s",
+   "Anchor point a metà estrusione (vista Top, Pan Behind)"
+  ],
+  "valori": {
+   "extrusion": 50,
+   "rotazione_y": [
+    0,
+    359
+   ],
+   "durata_s": 5,
+   "ambient_pct": [
+    5,
+    10
+   ]
+  },
+  "minuti": [
+   "0:00",
+   "3:20"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0051",
+  "video": "g0bK8ug-7PM",
+  "titolo": "Rolling Text Animation Tutorial in After Effects | Scrolling Text | No Plugins",
+  "indice": 0,
+  "nome": "Per-letter alternating roll with Offset effect",
+  "categoria": "testo",
+  "principio": "Ogni lettera (copie del precomp ritagliato con maschere) ha un effetto Offset il cui Shift Center Y parte da -2000 (lettere dispari, dall'alto) o +2200 (pari, dal basso) e arriva a 0 in 4 s con forte frenata: le lettere scorrono a rullo in verso alternato fino a fermarsi; reveal iniziale con CC Jaws (completion 100→0 in 5 f), CC Force Motion Blur 16 campioni, zoom 125→100% e tre Glow (default, 500, 1000 a 0,2).",
+  "passi_ae": [
+   "Precomp testo, Crop Comp to Region of Interest",
+   "Duplicato per ogni lettera, maschera rettangolare per lettera",
+   "Effect Offset: Shift Center To, keyframe finale a 4 s",
+   "Inizio: Y -2000 lettere 1,3,5,7; +2200 lettere 2,4,6",
+   "F9, maniglie a sinistra",
+   "Adjustment: CC Jaws height 0, completion 100 → 0 in 5 f",
+   "CC Force Motion Blur 16 samples sopra CC Jaws",
+   "Precomp scala 125 → 100 (0-4 s)",
+   "Glow + Glow 500 + Glow 1000 intensità 0.2"
+  ],
+  "valori": {
+   "offset_y": [
+    -2000,
+    2200
+   ],
+   "durata_s": 4,
+   "jaws_frames": 5,
+   "scala": [
+    125,
+    100
+   ],
+   "glow": [
+    500,
+    1000
+   ]
+  },
+  "minuti": [
+   "0:00",
+   "7:15"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0052",
+  "video": "g4mCN6kewHM",
+  "titolo": "3D Cinematic Title Animation Tutorial in After Effects | Element 3D Text Animation",
+  "indice": 0,
+  "nome": "Element 3D chrome text random-rotation assemble",
+  "categoria": "3d",
+  "principio": "Plugin Element 3D: testo estruso cromato con ambiente; con Multi-Object le lettere partono ruotate a caso (-180) e allargate in X (1,2) e tornano al loro posto in 6 s con forte frenata; nebbia di Fractal Noise, particelle in Screen, camera che avanza in Z.",
+  "passi_ae": [
+   "Element 3D, Custom Text Path Layer",
+   "Extrude, Bevel, materiale Chrome, ambiente",
+   "Multi-Object: Rotation Random Multi -180 → 0, X Displace 1.2 → 0 in 6 s",
+   "F9, maniglie a sinistra",
+   "Fractal Noise contrast 200, brightness -50, complexity 10, scale 300, evolution 2 giri, 20%",
+   "Camera Z push in 6 s"
+  ],
+  "valori": {
+   "rotazione_casuale": -180,
+   "x_displace": 1.2,
+   "durata_s": 6
+  },
+  "minuti": [
+   "0:00",
+   "9:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0053",
+  "video": "gPL0YoR6F4s",
+  "titolo": "BOUNCE TEXT Animation in After Effects | NO EXPRESSIONS",
+  "indice": 0,
+  "nome": "Scale-up bounce with counter-position animator",
+  "categoria": "testo",
+  "principio": "Animatore 1 (Y +200, scala 0, opacità 0) a rampa 1 s Ease 50/50; animatore 2 duplicato sfasato di 10 frame con Y -100 (metà, segno opposto) e scala 150%: ogni lettera sale, supera la posizione e la scala e si assesta. Comp a 60 fps.",
+  "passi_ae": [
+   "Animate > Position Y 200, Add Scale 0, Add Opacity 0",
+   "Offset -100% → 100% in 1 s, Ramp Up, Ease 50/50",
+   "Ctrl+D animatore, keyframe +10 frame",
+   "Animator 2: Position -100, Scale 150%, opacità eliminata",
+   "Motion blur"
+  ],
+  "valori": {
+   "position_y": 200,
+   "overshoot_position_y": -100,
+   "overshoot_scale_pct": 150,
+   "delay_frames": 10,
+   "fps": 60
+  },
+  "minuti": [
+   "0:00",
+   "1:50"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0054",
+  "video": "gsihkt5sO2w",
+  "titolo": "Easy Neon Glow Tutorial in After Effects | No Plugins",
+  "indice": 0,
+  "nome": "Stacked drop shadow neon glow",
+  "categoria": "testo",
+  "principio": "Sette Drop Shadow con distanza 0, opacità 100 e softness crescente 10, 50, 100, 200, 400, 1000, 2000 (l'ultima opacità 50) creano un bagliore neon morbido su testo sottile; il colore è legato a un Color Control.",
+  "passi_ae": [
+   "Font sottile (Montserrat Thin)",
+   "Color Control",
+   "Drop Shadow: colore legato via pick whip, opacità 100, distanza 0, softness 10",
+   "Duplicati: 50, 100, 200, 400, 1000, 2000 (opacità 50)"
+  ],
+  "valori": {
+   "softness": [
+    10,
+    50,
+    100,
+    200,
+    400,
+    1000,
+    2000
+   ],
+   "ultima_opacita": 50
+  },
+  "minuti": [
+   "0:00",
+   "2:50"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0055",
+  "video": "h6VgmO0rAcY",
+  "titolo": "AUTO RESIZING TEXT BOX in After Effects",
+  "indice": 0,
+  "nome": "Auto-resizing text background box",
+  "categoria": "testo",
+  "principio": "Catena di effetti sul testo: Shift Channels (alpha Full On) riempie il riquadro, Fill colora, Minimax (alpha e colore) espande il riquadro di un raggio, CC Composite riporta il testo sopra: un box che segue la lunghezza del testo.",
+  "passi_ae": [
+   "Shift Channels: Take Alpha From Full On",
+   "Fill: colore box",
+   "Minimax: Channel Alpha and Color, Radius",
+   "CC Composite",
+   "Save animation preset"
+  ],
+  "valori": {
+   "minimax_radius": "stimato 20-40"
+  },
+  "minuti": [
+   "0:00",
+   "1:10"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": true
+ },
+ {
+  "id": "T0056",
+  "video": "hfCAdQQJrqw",
+  "titolo": "Light Stroke Text Tutorial in After Effects | Text Reveal | Text Animation",
+  "indice": 0,
+  "nome": "Light stroke outline reveal with flares following mask paths",
+  "categoria": "testo",
+  "principio": "Create Masks from Text: l'effetto Stroke (On Transparent, hardness 100, brush 4, All Masks, non sequenziale) disegna i contorni di tutte le lettere insieme con End 0→100% in 2 s; un Lens Flare in Screen per ogni maschera ha il centro incollato al tracciato e segue la punta; i flare entrano e escono in 10 frame.",
+  "passi_ae": [
+   "Create > Create Masks from Text, eliminare testo",
+   "Stroke: On Transparent, Hardness 100, Brush Size 4, All Masks, Stroke Sequentially off",
+   "End 0 → 100% in 2 s",
+   "Solido con Lens Flare (brightness 20) in Screen, uno per maschera",
+   "Mask Path copiato in Flare Center",
+   "Opacità flare 0→100 in 10 f e 100→0 negli ultimi 10 f",
+   "Hue/Saturation per colore"
+  ],
+  "valori": {
+   "brush_size": 4,
+   "durata_s": 2,
+   "flare_brightness": 20,
+   "fade_frames": 10
+  },
+  "minuti": [
+   "0:00",
+   "4:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0057",
+  "video": "hs5ikCOqCG0",
+  "titolo": "Dynamic Text Animation Tutorial in After Effects | Motion Graphics Tutorial",
+  "indice": 0,
+  "nome": "Per-letter directional entry with stretch, inertial bounce and speed trails",
+  "categoria": "testo",
+  "principio": "Ogni lettera è un livello: J entra da sinistra, P da destra, U dall'alto e M dal basso; U e M arrivano stirate in Y (anchor sul bordo opposto) e tornano al 100%; un'espressione di rimbalzo inerziale sui keyframe (20 f) aggiunge overshoot; tratti bianchi (stroke 44 px) con trim start/end 0→100% in 15 f (start sfasato 3-4 f) fanno da scie dietro U e M.",
+  "passi_ae": [
+   "Una lettera per livello",
+   "Anchor U in basso, M in alto",
+   "Position da fuori schermo (4 direzioni) → posto a 20 f",
+   "Scala Y U e M da molto stirata → 100",
+   "Espressione inertial bounce (commento) su ogni proprietà",
+   "F9, prima maniglia tutta a destra",
+   "Linea stroke 44 px: trim Start/End 0 → 100 in 15 f, start +3-4 f, rotazione 180 per U",
+   "Motion blur"
+  ],
+  "valori": {
+   "durata_frames": 20,
+   "trail_stroke": 44,
+   "trail_frames": 15,
+   "trail_offset_frames": 3.5
+  },
+  "minuti": [
+   "0:00",
+   "7:10"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": true
+ },
+ {
+  "id": "T0058",
+  "video": "j4Q_BQbnMVw",
+  "titolo": "Outline Text Effect Tutorial in After Effects | Text Outline Effect",
+  "indice": 0,
+  "nome": "Text behind subject with outline copy on top",
+  "categoria": "testo",
+  "principio": "Con il soggetto scontornato (Roto Brush) sopra il testo pieno, una copia del testo solo contorno sta sopra tutto: dove il soggetto copre le lettere resta visibile il contorno; un null li muove insieme e due Glow (raggio 50 e 200) sul contorno.",
+  "passi_ae": [
+   "Roto Brush sul video, Freeze",
+   "Duplicare video: sotto originale, sopra scontornato",
+   "Testo pieno fra i due",
+   "Ctrl+D testo sopra a tutto, swap fill/stroke",
+   "Null genitore dei due testi",
+   "Glow radius 50 + Glow radius 200 sul contorno"
+  ],
+  "valori": {
+   "glow_radius": [
+    50,
+    200
+   ]
+  },
+  "minuti": [
+   "0:00",
+   "3:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0059",
+  "video": "je1dGqiiNQg",
+  "titolo": "Slice Text Animation in After Effects | No Plugins",
+  "indice": 0,
+  "nome": "Slice text in half with diagonal split and shadow",
+  "categoria": "testo",
+  "principio": "Due copie del precomp del testo, una con maschera sulla metà superiore e l'altra con la stessa maschera invertita; in 15 frame la metà alta va a (+20, -10) e la bassa a (-20, +10) con picco a sinistra, mentre una drop shadow (softness 200) appare sulla metà superiore; un Transform skew -10 sull'insieme.",
+  "passi_ae": [
+   "Precompose testo, maschera rettangolare metà superiore",
+   "Ctrl+D: copia bottom con maschera invertita (expansion -1 se linea)",
+   "Position: top +20,-10; bottom -20,+10 in 15 f",
+   "Drop Shadow top softness 200, opacità 0→100",
+   "F9, maniglie a sinistra",
+   "Adjustment Transform Skew -10"
+  ],
+  "valori": {
+   "offset_top": [
+    20,
+    -10
+   ],
+   "offset_bottom": [
+    -20,
+    10
+   ],
+   "frame": 15,
+   "skew": -10,
+   "shadow_softness": 200
+  },
+  "minuti": [
+   "0:00",
+   "4:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0060",
+  "video": "kzAfU_0dylo",
+  "titolo": "Camera Fly Through 3D Text Tutorial in After Effects",
+  "indice": 0,
+  "nome": "Camera tracked 3D text fly-through",
+  "categoria": "3d",
+  "principio": "3D Camera Tracker su un drone che avanza; da un punto tracciato si crea testo e camera; il testo ruotato (X 90°) ed estruso con luci viene attraversato dalla camera reale del video.",
+  "passi_ae": [
+   "3D Camera Tracker",
+   "Selezione punti > Create Text and Camera",
+   "Rotazione X 90, Y/Z regolate",
+   "Extrusion (Cinema 4D), point light + ambient 40%",
+   "Bevel convex depth 1"
+  ],
+  "valori": {
+   "ambient_pct": 40
+  },
+  "minuti": [
+   "0:00",
+   "4:55"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0061",
+  "video": "lRYGnwitZpY",
+  "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial",
+  "indice": 0,
+  "nome": "Range-ramp text reveal from bottom",
+  "categoria": "testo",
+  "principio": "Y +100, opacità 0, offset -100→100% in 1 s, Ramp Up, Ease High 50, Ease Low 100.",
+  "passi_ae": [
+   "Position Y 100, opacità 0",
+   "Offset -100 → 100% in 1 s",
+   "Ramp Up, Ease High 50, Ease Low 100",
+   "Motion blur"
+  ],
+  "valori": {
+   "position_y": 100
+  },
+  "minuti": [
+   "0:15",
+   "1:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0062",
+  "video": "lRYGnwitZpY",
+  "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial",
+  "indice": 1,
+  "nome": "Per-character scale-up ramp",
+  "categoria": "testo",
+  "principio": "Scala 0% a rampa, Ease High 50, Ease Low 100.",
+  "passi_ae": [
+   "Scale 0%",
+   "Offset -100 → 100%",
+   "Ramp Up 50/100"
+  ],
+  "valori": {},
+  "minuti": [
+   "1:00",
+   "1:25"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0063",
+  "video": "lRYGnwitZpY",
+  "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial",
+  "indice": 2,
+  "nome": "Random flicker reveal smoothness 0",
+  "categoria": "testo",
+  "principio": "Opacità 0, Smoothness 0, Randomize Order, Start 0→100% e Random Seed 0→50 in 1 s.",
+  "passi_ae": [
+   "Opacity 0",
+   "Smoothness 0, Randomize Order",
+   "Start 0 → 100%, Random Seed 0 → 50 in 1 s"
+  ],
+  "valori": {
+   "random_seed": [
+    0,
+    50
+   ]
+  },
+  "minuti": [
+   "1:25",
+   "2:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0064",
+  "video": "lRYGnwitZpY",
+  "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial",
+  "indice": 3,
+  "nome": "Smooth fade ramp",
+  "categoria": "testo",
+  "principio": "Opacità 0, offset -100→100% in 1 s, Ramp Up, Ease 25/25.",
+  "passi_ae": [
+   "Opacity 0",
+   "Offset -100 → 100%",
+   "Ramp Up, Ease 25/25"
+  ],
+  "valori": {},
+  "minuti": [
+   "2:00",
+   "2:20"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0065",
+  "video": "lRYGnwitZpY",
+  "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial",
+  "indice": 4,
+  "nome": "Typewriter preset",
+  "categoria": "testo",
+  "principio": "Preset Typewriter, primo keyframe all'inizio, secondo a 1 s.",
+  "passi_ae": [
+   "Typewriter preset",
+   "Keyframe 0 → 1 s"
+  ],
+  "valori": {},
+  "minuti": [
+   "2:20",
+   "2:45"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0066",
+  "video": "lRYGnwitZpY",
+  "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial",
+  "indice": 5,
+  "nome": "Whole-layer scale pop 0-125-100",
+  "categoria": "testo",
+  "principio": "Anchor al centro, scala 0→125% in 3-4 f → 100% in 3-4 f; ideale per sottotitoli.",
+  "passi_ae": [
+   "Anchor centro",
+   "Scale 0 → 125 → 100 (3-4 f ciascuno)",
+   "Motion blur"
+  ],
+  "valori": {
+   "scale": [
+    0,
+    125,
+    100
+   ]
+  },
+  "minuti": [
+   "2:45",
+   "3:20"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0067",
+  "video": "lRYGnwitZpY",
+  "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial",
+  "indice": 6,
+  "nome": "Mask slide-up text reveal with speed graph",
+  "categoria": "testo",
+  "principio": "Maschera rettangolare sopra il testo, posizione dal basso fuori maschera → 0 in 1 s, maniglia seconda a sinistra.",
+  "passi_ae": [
+   "Maschera rettangolo metà superiore",
+   "Position Y fuori → 0 in 1 s",
+   "F9, maniglia a sinistra"
+  ],
+  "valori": {},
+  "minuti": [
+   "3:20",
+   "4:20"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0068",
+  "video": "lRYGnwitZpY",
+  "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial",
+  "indice": 7,
+  "nome": "Snappy rise with tracking collapse",
+  "categoria": "testo",
+  "principio": "Y +100, tracking -110, opacità 0, Start 0→100% in 1 s con maniglie a sinistra e a destra all'80%.",
+  "passi_ae": [
+   "Position 100, Tracking -110, Opacity 0",
+   "Start 0 → 100% in 1 s",
+   "F9, influenze 100/80"
+  ],
+  "valori": {
+   "tracking": -110,
+   "influence": 80
+  },
+  "minuti": [
+   "4:20",
+   "5:05"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0069",
+  "video": "lRYGnwitZpY",
+  "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial",
+  "indice": 8,
+  "nome": "Per-character 3D flip reveal",
+  "categoria": "testo",
+  "principio": "Per-character 3D, rotazione Y -90 e opacità 0, rampa 1 s Ease 50/100.",
+  "passi_ae": [
+   "Enable Per-character 3D",
+   "Rotation Y -90, opacity 0",
+   "Ramp Up, Ease 50/100"
+  ],
+  "valori": {
+   "rotation_y": -90
+  },
+  "minuti": [
+   "5:05",
+   "5:30"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0070",
+  "video": "lRYGnwitZpY",
+  "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial",
+  "indice": 9,
+  "nome": "Random blur reveal",
+  "categoria": "testo",
+  "principio": "Blur 200 e opacità 0 a rampa con Ease 0/0 e Randomize Order.",
+  "passi_ae": [
+   "Blur 200, opacity 0",
+   "Offset -100 → 100%",
+   "Ramp Up, Ease 0/0, Randomize Order"
+  ],
+  "valori": {
+   "blur": 200
+  },
+  "minuti": [
+   "5:30",
+   "6:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0071",
+  "video": "leryJQre62o",
+  "titolo": "Flicker Text Animation Tutorial in After Effects | Flickering Text Effect",
+  "indice": 0,
+  "nome": "Random-order flicker reveal with stroke copy and glow",
+  "categoria": "testo",
+  "principio": "Animatore opacità 0 con Start 0→100% in 1 s, Randomize Order e Random Seed animato 0→25, Smoothness 0%: le lettere compaiono a lampi casuali. Una copia solo contorno (stroke bianco 1 px) con seed diverso (50) mescola lettere piene e vuote; due Glow (default + radius 500) su adjustment layer.",
+  "passi_ae": [
+   "Animate > Opacity 0",
+   "Start 0 → 100% in 1 s",
+   "Randomize Order, Random Seed 0 → 25",
+   "Smoothness 0%",
+   "Ctrl+D: copia No Fill, stroke 1 px bianco, seed spostato a 50",
+   "Adjustment layer Glow + Glow radius 500"
+  ],
+  "valori": {
+   "durata_s": 1,
+   "random_seed": [
+    0,
+    25
+   ],
+   "seed_copia": 50,
+   "smoothness": 0,
+   "stroke_px": 1,
+   "glow2_radius": 500
+  },
+  "minuti": [
+   "0:00",
+   "3:50"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0072",
+  "video": "p-ycZBTEoMU",
+  "titolo": "POP UP BOUNCE Animation in After Effects | TEXT ANIMATION",
+  "indice": 0,
+  "nome": "Per-character pop-up with overshoot (two scale animators)",
+  "categoria": "testo",
+  "principio": "Animatore 1 di scala 0% con range a rampa rivela i caratteri; un secondo animatore duplicato a 150%, sfasato di 10 frame, crea il superamento: ogni lettera cresce oltre 100% e torna.",
+  "passi_ae": [
+   "Animate > Scale 0%",
+   "Range selector offset -100% → 100% in 1 s",
+   "Shape Ramp Up, Ease High 50%, Ease Low 50%",
+   "Ctrl+D animatore, Animator 2 scala 150%",
+   "Keyframe dell'animatore 2 spostati +10 frame",
+   "Motion blur"
+  ],
+  "valori": {
+   "scale_start_pct": 0,
+   "overshoot_scale_pct": 150,
+   "offset_delay_frames": 10,
+   "durata_s": 1,
+   "ease_high": 50,
+   "ease_low": 50
+  },
+  "minuti": [
+   "0:00",
+   "0:55"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0073",
+  "video": "pB87DPnq_qU",
+  "titolo": "POP UP Text Tutorial in After Effects | Text Bounce Effect",
+  "indice": 0,
+  "nome": "Whole-layer scale pop 0-125-100",
+  "categoria": "testo",
+  "principio": "Anchor point al centro (Ctrl+doppio clic Pan Behind), scala del livello 0 → 125% in 3 frame → 100% in 3 frame: pop secco con superamento. Si divide e duplica il livello per righe successive.",
+  "passi_ae": [
+   "Paragraph center, anchor al centro",
+   "S: Scale 0% → 125% (3 f) → 100% (3 f)",
+   "Motion blur",
+   "Split layer e duplicato per la riga successiva"
+  ],
+  "valori": {
+   "scale": [
+    0,
+    125,
+    100
+   ],
+   "frame_per_tratto": 3
+  },
+  "minuti": [
+   "0:00",
+   "1:45"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0074",
+  "video": "q1BY5bEOnnE",
+  "titolo": "Scrolling Text Animation in After Effects | Rolling Text Animation",
+  "indice": 0,
+  "nome": "Rolling text with CC RepeTile and slit matte",
+  "categoria": "testo",
+  "principio": "CC RepeTile (Expand Down 2000) ripete il testo in colonna; un rettangolo sottile largo quanto lo schermo fa da track matte; la posizione Y scorre dalla colonna sotto fino al testo originale con speed graph a frenata: le parole rotolano come un rullo che si ferma.",
+  "passi_ae": [
+   "CC RepeTile Expand Down 2000",
+   "Rettangolo poco più alto del testo, scala X tutto schermo",
+   "Track matte testo = shape",
+   "Position Y: dal basso → reset, F9, maniglia finale a sinistra",
+   "Motion blur"
+  ],
+  "valori": {
+   "expand_down": 2000
+  },
+  "minuti": [
+   "0:00",
+   "2:10"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0075",
+  "video": "r3Hs9eP3muk",
+  "titolo": "Scale Text Animation in After Effects | Text Animation Tutorial",
+  "indice": 0,
+  "nome": "Per-character scale-up ramp",
+  "categoria": "testo",
+  "principio": "Animatore di scala 0% con range a rampa: ogni lettera cresce da 0 al 100% in sequenza, Ease High 50%, Ease Low 100%.",
+  "passi_ae": [
+   "Animate > Scale 0%",
+   "Offset -100% → 100% in 1 s",
+   "Ramp Up, Ease High 50%, Ease Low 100%",
+   "Motion blur"
+  ],
+  "valori": {
+   "scale_start_pct": 0,
+   "ease_high": 50,
+   "ease_low": 100,
+   "durata_s": 1
+  },
+  "minuti": [
+   "0:00",
+   "1:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0076",
+  "video": "rDwdXeouQVU",
+  "titolo": "Text Bounce Effect Tutorial in After Effects | No Expressions",
+  "indice": 0,
+  "nome": "Three-animator decaying letter bounce",
+  "categoria": "testo",
+  "principio": "Tre animatori di posizione duplicati (Y -100, poi +50, poi -10), ognuno sfasato di 5 frame, con range a rampa: le lettere cadono e rimbalzano con ampiezza decrescente; un animatore di opacità Start 0→100% in 0,5 s aggiunge la dissolvenza.",
+  "passi_ae": [
+   "Animator 1 Position Y -100, offset -100→100% in 1 s, Ramp Down, Ease High 100",
+   "Ctrl+D Animator 2 Y +50, Ease 50/50",
+   "Ctrl+D Animator 3 Y -10",
+   "Keyframe sfasati di 5 frame",
+   "Animator Opacity 0, Start 0→100% in 0,5 s"
+  ],
+  "valori": {
+   "bounce_y": [
+    -100,
+    50,
+    -10
+   ],
+   "delay_frames": 5,
+   "fade_s": 0.5
+  },
+  "minuti": [
+   "0:00",
+   "2:35"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0077",
+  "video": "tAXDS01FhRw",
+  "titolo": "How to Add WIGGLE TEXT in After Effects",
+  "indice": 0,
+  "nome": "Turbulent displace boiling text",
+  "categoria": "testo",
+  "principio": "Turbulent Displace (amount 15, size 15) deforma leggermente il testo; animare Random Seed nel tempo lo fa ribollire come disegnato a mano; più alto il valore finale, più veloce.",
+  "passi_ae": [
+   "Effect Turbulent Displace (o su adjustment layer)",
+   "Amount 15, Size 15",
+   "Evolution Options: keyframe Random Seed 0 → 25 (o 100) a fine layer"
+  ],
+  "valori": {
+   "amount": 15,
+   "size": 15,
+   "random_seed_end": [
+    25,
+    100
+   ]
+  },
+  "minuti": [
+   "0:00",
+   "1:00"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0078",
+  "video": "v8NIICaq51I",
+  "titolo": "Animated Title Tutorial in After Effects | Text Animation",
+  "indice": 0,
+  "nome": "Center-line split title with matte halves",
+  "categoria": "testo",
+  "principio": "Due righe divise dalla linea orizzontale centrale: un rettangolo (nascosto) sulla metà inferiore fa da Set Matte, invertito per la riga sopra; la riga alta sale dal basso (Y 120) e la bassa scende dall'alto (Y -120) con tracking -100 e Start 0→100% in 2 s a picco centrale, la seconda sfasata di 15 f; null scala 100→90%; skew -8; uscita = precomp duplicato con Time Reverse Layer.",
+  "passi_ae": [
+   "Due parole sopra/sotto la linea centrale",
+   "Rettangolo metà inferiore nascosto, Set Matte su entrambi (invert per la prima)",
+   "Animator: Position 120 (prima), -120 (seconda), Tracking -100",
+   "Start 0 → 100% in 2 s, F9 maniglie all'interno, seconda +15 f",
+   "Null scala 100 → 90 (1:15 → 3:15)",
+   "Transform skew -8",
+   "Precomp, trim, duplicato con Time Reverse Layer per l'uscita"
+  ],
+  "valori": {
+   "position_y": 120,
+   "tracking": -100,
+   "durata_s": 2,
+   "delay_frames": 15,
+   "skew": -8,
+   "scala_finale": 90
+  },
+  "minuti": [
+   "0:00",
+   "6:45"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0079",
+  "video": "v8NIICaq51I",
+  "titolo": "Animated Title Tutorial in After Effects | Text Animation",
+  "indice": 1,
+  "nome": "Reverse-duplicate outro",
+  "categoria": "flusso-di-lavoro",
+  "principio": "L'uscita si ottiene duplicando il precomp dell'entrata, mettendolo dopo e invertendolo con Time Reverse Layer.",
+  "passi_ae": [
+   "Precompose, Trim Comp to Work Area",
+   "Ctrl+D, spostare dopo",
+   "Time > Time Reverse Layer"
+  ],
+  "valori": {},
+  "minuti": [
+   "5:10",
+   "6:20"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0080",
+  "video": "vYR9ESkNiWM",
+  "titolo": "Element 3D Text Tutorial in After Effects | 3D Text Animation in Element 3D",
+  "indice": 0,
+  "nome": "Element 3D layered chrome text with glowing texture and DOF",
+  "categoria": "3d",
+  "principio": "Plugin Element 3D: tre copie del testo impilate in Z (cromo davanti e dietro, nero lucido con texture di Fractal Noise Block + Find Edges in illuminazione), piano specchiato, luci 360, ambient occlusion, passaggi Illumination (Add + Glow 100) e AO (Multiply), camera orbitale e profondità di campo con focus distance animato 320 → 500.",
+  "passi_ae": [
+   "Texture comp: Fractal Noise Block contrast 400, complexity 3, time*100, Find Edges invert, Tint",
+   "Element 3D: tre modelli in Z, Chrome/Black Gloss",
+   "Illumination texture UV 4x4",
+   "Piano 10x10 mirror",
+   "Output Illumination + Glow 100 in Add; AO in Multiply",
+   "Camera DOF aperture 40, focus 320 → 500, blur 150"
+  ],
+  "valori": {
+   "focus_distance": [
+    320,
+    500
+   ],
+   "aperture": 40,
+   "blur_level": 150
+  },
+  "minuti": [
+   "0:00",
+   "11:30"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0081",
+  "video": "xdSx_c_V3NM",
+  "titolo": "Text Flip Animation in After Effects | Text Animation | Text Reveal",
+  "indice": 0,
+  "nome": "Per-character 3D flip reveal",
+  "categoria": "testo",
+  "principio": "Per-character 3D con rotazione Y 90° e opacità 0, range a rampa 1 s Ease 50/50: ogni lettera ruota dal profilo verso la camera; variante su X -90°. Renderer Classic 3D per il motion blur.",
+  "passi_ae": [
+   "Animate > Enable Per-character 3D",
+   "Animate > Rotation Y 90, Add Opacity 0",
+   "Offset -100 → 100% in 1 s, Ramp Up, Ease 50/50",
+   "Variante X rotation -90",
+   "Motion blur (renderer Classic 3D)"
+  ],
+  "valori": {
+   "rotation_y": 90,
+   "rotation_x_variante": -90,
+   "durata_s": 1
+  },
+  "minuti": [
+   "0:00",
+   "1:50"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0082",
+  "video": "y8LWMIcfZbQ",
+  "titolo": "Snappy Text Animation Tutorial in After Effects | Typography Tutorial",
+  "indice": 0,
+  "nome": "Snappy tracking collapse with secondary tracking push",
+  "categoria": "testo",
+  "principio": "Animatore 1: Y +100, tracking -100 e opacità 0, Start 0→100% in 1 s con speed graph a picco centrale (maniglie verso l'interno); animatore 2 di solo tracking 0→30 da 20 f a 1 s 20 f con lo stesso grafico, che spinge le lettere ancora più larghe.",
+  "passi_ae": [
+   "Animate > Position Y 100, Add Opacity 0, Add Tracking -100",
+   "Start 0 → 100% in 1 s, F9, maniglie all'interno (picco al centro)",
+   "Animate > Tracking (animator 2) 0 → 30 da 0:20 a 1:20, stesso grafico",
+   "Motion blur"
+  ],
+  "valori": {
+   "position_y": 100,
+   "tracking": -100,
+   "tracking2": 30,
+   "start2_frame": 20
+  },
+  "minuti": [
+   "0:00",
+   "3:10"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0083",
+  "video": "y8LWMIcfZbQ",
+  "titolo": "Snappy Text Animation Tutorial in After Effects | Typography Tutorial",
+  "indice": 1,
+  "nome": "Giant ghost text background with soft shadow",
+  "categoria": "testo",
+  "principio": "Una copia del testo scalata a 800% dello stesso colore dello sfondo, con Drop Shadow distanza 0 softness 500 e opacità 20%: un'eco tipografica gigante e appena visibile fa da sfondo.",
+  "passi_ae": [
+   "Solido BG azzurro chiaro",
+   "Ctrl+D testo, scala 800%, colore = BG",
+   "Drop Shadow distanza 0, softness 500",
+   "Opacità livello 20%"
+  ],
+  "valori": {
+   "scala_pct": 800,
+   "softness": 500,
+   "opacita_pct": 20
+  },
+  "minuti": [
+   "2:30",
+   "4:15"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0084",
+  "video": "yR5bparLMNI",
+  "titolo": "3D Text Animation Tutorial in After Effects | NO PLUGINS | Reflective 3D Text",
+  "indice": 0,
+  "nome": "Reflective extruded 3D text with camera push and pan",
+  "categoria": "3d",
+  "principio": "Testo 3D (Cinema 4D) estruso 50 con 4 luci parallele attorno, environment layer da HDRI sfocato (4) in movimento lento, riflessione 100% e shininess 50%; camera che in 5 s passa dal primo carattere al secondo con un pan a sinistra; Curves a S e blu.",
+  "passi_ae": [
+   "Renderer Cinema 4D, testo 3D, Extrusion 50",
+   "4 Parallel light ai lati con point of interest sul testo",
+   "Comp HDRI: Gaussian Blur 4, Position lenta, Environment Layer",
+   "Material: Reflection 100%, Specular Shininess 50%, Cast Shadows on",
+   "Camera 35 mm: keyframe POI e Position, 0-5 s",
+   "Bevel Angular, Curves S + blu"
+  ],
+  "valori": {
+   "extrusion": 50,
+   "durata_s": 5
+  },
+  "minuti": [
+   "0:00",
+   "7:10"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ },
+ {
+  "id": "T0085",
+  "video": "zJIgPIOk6nI",
+  "titolo": "Smooth Text Animation in After Effects | Text Reveal Animation | Title Animation",
+  "indice": 0,
+  "nome": "Tracking collapse reveal",
+  "categoria": "testo",
+  "principio": "Animatore tracking -100 (lettere sovrapposte) e opacità 0, range Start 0→100% in 1 s con speed graph a S (maniglie verso l'interno): le lettere si aprono dal centro e compaiono.",
+  "passi_ae": [
+   "Paragraph center",
+   "Animate > Tracking -100, Add > Opacity 0",
+   "Range Start 0 → 100% in 1 s",
+   "F9, speed graph: maniglie verso l'interno",
+   "Motion blur"
+  ],
+  "valori": {
+   "tracking": -100,
+   "durata_s": 1
+  },
+  "minuti": [
+   "0:00",
+   "1:20"
+  ],
+  "osservato_o_stimato": "detto nel parlato",
+  "serve_verifica_visiva": false
+ }
+]

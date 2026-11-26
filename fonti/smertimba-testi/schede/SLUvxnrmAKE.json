@@ -1,0 +1,29 @@
+{
+ "video": "SLUvxnrmAKE",
+ "titolo": "Mirror Text Animation in After Effects | Text Reflection Effect | Cinematic Title",
+ "tecniche": [
+  {
+   "nome": "Mirror reflection text with feathered fade",
+   "categoria": "testo",
+   "principio": "Adjustment layer con Mirror (angolo 90°, centro sotto il testo) crea il riflesso; una maschera feather 150 lo sfuma; nel precomp il testo sale da una maschera in 2 s: titolo con riflesso sul pavimento.",
+   "passi_ae": [
+    "Precompose testo",
+    "Adjustment layer: Mirror, Reflection Angle 90, Center Y",
+    "Maschera rettangolare metà superiore + poco riflesso, Feather 150",
+    "Nel precomp: maschera e Position Y dal basso → 0 in 2 s, F9"
+   ],
+   "valori": {
+    "reflection_angle": 90,
+    "feather": 150,
+    "durata_s": 2
+   },
+   "minuti": [
+    "0:00",
+    "2:35"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

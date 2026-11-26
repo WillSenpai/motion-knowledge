@@ -1,0 +1,29 @@
+{
+ "video": "zJIgPIOk6nI",
+ "titolo": "Smooth Text Animation in After Effects | Text Reveal Animation | Title Animation",
+ "tecniche": [
+  {
+   "nome": "Tracking collapse reveal",
+   "categoria": "testo",
+   "principio": "Animatore tracking -100 (lettere sovrapposte) e opacità 0, range Start 0→100% in 1 s con speed graph a S (maniglie verso l'interno): le lettere si aprono dal centro e compaiono.",
+   "passi_ae": [
+    "Paragraph center",
+    "Animate > Tracking -100, Add > Opacity 0",
+    "Range Start 0 → 100% in 1 s",
+    "F9, speed graph: maniglie verso l'interno",
+    "Motion blur"
+   ],
+   "valori": {
+    "tracking": -100,
+    "durata_s": 1
+   },
+   "minuti": [
+    "0:00",
+    "1:20"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

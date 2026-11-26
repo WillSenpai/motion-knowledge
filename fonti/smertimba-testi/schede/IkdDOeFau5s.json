@@ -1,0 +1,31 @@
+{
+ "video": "IkdDOeFau5s",
+ "titolo": "Expanding Text Animation Tutorial in After Effects | Expanding Text Effect",
+ "tecniche": [
+  {
+   "nome": "Slow tracking expansion with fade out and glow",
+   "categoria": "testo",
+   "principio": "Tracking 0 → 75 in 5 s con easy ease (variante: maniglia a sinistra, scatto e frenata) e opacità 100→0 nell'ultimo mezzo secondo; due Glow (default + raggio 500 intensità 0,5) su adjustment layer.",
+   "passi_ae": [
+    "Paragraph center",
+    "Animate > Tracking 0 → 75 (0-5 s)",
+    "Opacity 100 → 0 negli ultimi 0,5 s",
+    "F9",
+    "Glow default + Glow 2 radius 500, intensity 0.5"
+   ],
+   "valori": {
+    "tracking_end": 75,
+    "durata_s": 5,
+    "fade_s": 0.5,
+    "glow2_radius": 500
+   },
+   "minuti": [
+    "0:00",
+    "2:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

@@ -1,0 +1,58 @@
+{
+ "video": "_ljbkDL23iU",
+ "titolo": "Stretch Text Tutorial in After Effects | No Plugins | Stretch Effect",
+ "tecniche": [
+  {
+   "nome": "Stretch wipe in and out (CC Scale Wipe)",
+   "categoria": "testo",
+   "principio": "Due CC Scale Wipe (stretch 20) con direzione 0° e 180°: il centro del primo scorre in 1,5 s e il testo entra stirato in verticale dall'alto; il secondo, da 1 s a 2,5 s, lo stira e lo porta via verso il basso. Speed graph veloce-lento-veloce.",
+   "passi_ae": [
+    "Precompose testo",
+    "CC Scale Wipe x2, Stretch 20",
+    "Wipe 1: Direction 0, Center Y da fuori a pulito in 1,5 s",
+    "Wipe 2: Direction 180, Center Y da pulito a fuori (1 s → 2,5 s)",
+    "F9, maniglie: veloce all'inizio e alla fine, lento al centro"
+   ],
+   "valori": {
+    "stretch": 20,
+    "durata_s": 1.5
+   },
+   "minuti": [
+    "0:00",
+    "3:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Subtle float wiggle with wave warp, glow and RGB split finish",
+   "categoria": "effetto",
+   "principio": "Rifinitura: Wiggle Position 0,5/s ampiezza 10, Glow + Glow radius 250 intensità 0,5, Wave Warp (direzione 0, larghezza 250, velocità 0,2), VR Digital Glitch con solo color distortion 10 e Gaussian Blur 2-3 per un leggero sdoppiamento RGB.",
+   "passi_ae": [
+    "Wiggle Position: 0.5 wiggles/s, amount 10",
+    "Glow + Glow radius 250, intensity 0.5",
+    "Wave Warp direction 0, width 250, speed 0.2",
+    "VR Digital Glitch: color distortion 10, resto 0",
+    "Gaussian Blur 2-3"
+   ],
+   "valori": {
+    "wiggle": [
+     0.5,
+     10
+    ],
+    "glow2_radius": 250,
+    "wave_width": 250,
+    "wave_speed": 0.2,
+    "color_distortion": 10,
+    "blur": 2.5
+   },
+   "minuti": [
+    "3:10",
+    "6:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

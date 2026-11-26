@@ -1,0 +1,304 @@
+[
+ {
+  "id": "motion-229",
+  "slug": "cinematic-blur-random-reveal",
+  "nome": "Titolo cinematografico: sfocatura e scala in ordine casuale",
+  "categoria": "testo",
+  "frequenza": 4,
+  "sintesi": "Animatore blur 100-200, scala 150% e opacità 0 a rampa in 1-2 s (Ease High 0, Ease Low 0/50) con Randomize Order: le lettere si mettono a fuoco e si rimpiccioliscono a caso; un secondo animatore porta il tracking da 0 a 5-10 in 3 s per una lenta espansione. Preset Evaporate invertito: stessa idea.",
+  "capacita": [
+   "blur",
+   "scale",
+   "opacity",
+   "text-split",
+   "stagger-order",
+   "step-center"
+  ],
+  "passi_ae": [
+   "Animate > Blur, Add Opacity, Add Scale",
+   "Scale 150, Blur 100, Opacity 0",
+   "Offset -100% → 100% in 2 s",
+   "Ramp Up, Ease High 0, Ease Low 50%, Randomize Order",
+   "Animator 2 Tracking 0 → 5-10 in 3 s",
+   "Animate > Blur 150, Add Opacity 0",
+   "Offset -100 → 100% in 1 s, Ramp Up",
+   "Ease High 0, Ease Low -50, Randomize Order",
+   "Blur 200, opacity 0",
+   "Offset -100 → 100%",
+   "Ramp Up, Ease 0/0, Randomize Order",
+   "Blurs > Evaporate Out"
+  ],
+  "valori": {
+   "scale_pct": 150,
+   "blur": 200,
+   "durata_s": 2,
+   "tracking_finale": [
+    5,
+    10
+   ]
+  },
+  "fonti": [
+   {
+    "video": "3eZI6E2jApw",
+    "minuti": [
+     "0:00",
+     "1:40"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "50jjngdM1Eo",
+    "minuti": [
+     "2:20",
+     "3:15"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "lRYGnwitZpY",
+    "minuti": [
+     "5:30",
+     "6:00"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "OknCLOVI9RY",
+    "minuti": [
+     "1:30",
+     "2:05"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-230",
+  "slug": "char-scale-up-ramp",
+  "nome": "Lettere che crescono da zero a rampa",
+  "categoria": "testo",
+  "frequenza": 4,
+  "sintesi": "Animatore di scala 0% (con o senza opacità 0) e range a rampa 1 s, Ease High 25-50%, Ease Low 100%: ogni lettera cresce dal suo centro in sequenza; il preset Scale In From Point parte dal centro della parola (ordine dal centro) o da sinistra.",
+  "capacita": [
+   "scale",
+   "opacity",
+   "text-split",
+   "stagger-order"
+  ],
+  "passi_ae": [
+   "Scale 0, Opacity 0",
+   "Offset -100 → 100%",
+   "Ramp Up, Ease High 25, Ease Low 100",
+   "Scale 0%",
+   "Ramp Up 50/100",
+   "Animate > Scale 0%",
+   "Offset -100% → 100% in 1 s",
+   "Ramp Up, Ease High 50%, Ease Low 100%",
+   "Motion blur",
+   "Animate In: Scale In From Point",
+   "Scale Animator Point 0 per partire da sinistra"
+  ],
+  "valori": {
+   "scale_start_pct": 0,
+   "ease_high": 50,
+   "ease_low": 100,
+   "durata_s": 1
+  },
+  "fonti": [
+   {
+    "video": "50jjngdM1Eo",
+    "minuti": [
+     "3:15",
+     "3:50"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "lRYGnwitZpY",
+    "minuti": [
+     "1:00",
+     "1:25"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "r3Hs9eP3muk",
+    "minuti": [
+     "0:00",
+     "1:00"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "OknCLOVI9RY",
+    "minuti": [
+     "1:00",
+     "1:30"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-231",
+  "slug": "char-fade-ramp-in-out",
+  "nome": "Dissolvenza a rampa delle lettere, entrata e uscita",
+  "categoria": "testo",
+  "frequenza": 3,
+  "sintesi": "Animatore opacità 0% con offset -100% → 100% in 1 s, Ramp Up, Ease 25/25 o 50/50: le lettere si accendono da sinistra a destra; un secondo animatore duplicato con Ramp Down e keyframe a 2 s le spegne nello stesso verso. Il tempo di lettura è la distanza tra fine entrata e inizio uscita; le righe successive si incatenano.",
+  "capacita": [
+   "opacity",
+   "text-split"
+  ],
+  "passi_ae": [
+   "Animate > Opacity 0",
+   "Offset -100 → 100% in 1 s, Ramp Up, Ease 50/50",
+   "Ctrl+D, Animator 2 keyframe a 2 s, Ramp Down",
+   "Duplicare livello per la riga successiva",
+   "Opacity 0",
+   "Offset -100 → 100%",
+   "Ramp Up, Ease 25/25",
+   "Animation Presets > Text > Animate In > Slow Fade On"
+  ],
+  "valori": {
+   "durata_s": 1,
+   "uscita_s": 2
+  },
+  "fonti": [
+   {
+    "video": "8IdYwy7qz7s",
+    "minuti": [
+     "0:00",
+     "2:50"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "lRYGnwitZpY",
+    "minuti": [
+     "2:00",
+     "2:20"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "OknCLOVI9RY",
+    "minuti": [
+     "0:50",
+     "1:00"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-232",
+  "slug": "char-flip-3d-reveal",
+  "nome": "Lettere che girano in 3D (flip per carattere)",
+  "categoria": "testo",
+  "frequenza": 3,
+  "sintesi": "Per-character 3D, rotazione Y ±90° (o X -90°) e opacità 0, range a rampa 1 s Ease 50/50 o 50/100: ogni lettera ruota dal profilo verso lo spettatore in sequenza; preset 3D Rotate by Character X.",
+  "capacita": [
+   "3d",
+   "perspective",
+   "opacity",
+   "text-split"
+  ],
+  "passi_ae": [
+   "Animate > Enable Per-character 3D",
+   "Animate > Rotation Y 90, Add Opacity 0",
+   "Offset -100 → 100% in 1 s, Ramp Up, Ease 50/50",
+   "Variante X rotation -90",
+   "Motion blur (renderer Classic 3D)",
+   "Enable Per-character 3D",
+   "Rotation Y -90, opacity 0",
+   "Ramp Up, Ease 50/100",
+   "3D Text > 3D Rotating in by Character X"
+  ],
+  "valori": {
+   "rotation_y": -90,
+   "rotation_x_variante": -90,
+   "durata_s": 1
+  },
+  "fonti": [
+   {
+    "video": "xdSx_c_V3NM",
+    "minuti": [
+     "0:00",
+     "1:50"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "lRYGnwitZpY",
+    "minuti": [
+     "5:05",
+     "5:30"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "OknCLOVI9RY",
+    "minuti": [
+     "2:05",
+     "2:25"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-233",
+  "slug": "immagine-dentro-testo-zoom",
+  "nome": "Video dentro il testo e zoom attraverso la lettera",
+  "categoria": "testo",
+  "frequenza": 3,
+  "sintesi": "Il video usa il testo come track matte alpha e si vede solo dentro le lettere; con l'anchor spostato su una lettera, la scala del testo cresce in 5 s (partenza lenta, accelera) finché si entra nella lettera e resta solo il video.",
+  "capacita": [
+   "image",
+   "scale",
+   "text-clip"
+  ],
+  "passi_ae": [
+   "Video in timeline",
+   "Testo centrato con Align",
+   "Track matte del video = testo",
+   "Type tool, testo centrato",
+   "Toggle Switches/Modes: colonna Track Matte",
+   "Track matte del video = livello di testo",
+   "Track matte video = testo",
+   "Pan Behind: anchor su una parte di lettera",
+   "Scale 100% → enorme in 5 s",
+   "F9, speed graph prima maniglia tutta a destra"
+  ],
+  "valori": {
+   "durata_s": 5
+  },
+  "fonti": [
+   {
+    "video": "DOpIqhq2nHI",
+    "minuti": [
+     "0:00",
+     "0:30"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "WsAjgLyHYC0",
+    "minuti": [
+     "0:00",
+     "0:30"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "2u5R8yt53v4",
+    "minuti": [
+     "0:00",
+     "1:50"
+    ],
+    "verifica": false
+   }
+  ]
+ }
+]

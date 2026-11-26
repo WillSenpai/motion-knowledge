@@ -1,0 +1,28 @@
+{
+ "video": "kzAfU_0dylo",
+ "titolo": "Camera Fly Through 3D Text Tutorial in After Effects",
+ "tecniche": [
+  {
+   "nome": "Camera tracked 3D text fly-through",
+   "categoria": "3d",
+   "principio": "3D Camera Tracker su un drone che avanza; da un punto tracciato si crea testo e camera; il testo ruotato (X 90°) ed estruso con luci viene attraversato dalla camera reale del video.",
+   "passi_ae": [
+    "3D Camera Tracker",
+    "Selezione punti > Create Text and Camera",
+    "Rotazione X 90, Y/Z regolate",
+    "Extrusion (Cinema 4D), point light + ambient 40%",
+    "Bevel convex depth 1"
+   ],
+   "valori": {
+    "ambient_pct": 40
+   },
+   "minuti": [
+    "0:00",
+    "4:55"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Richiede tracciamento camera su footage: non esprimibile."
+}

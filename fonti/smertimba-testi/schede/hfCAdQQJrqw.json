@@ -1,0 +1,33 @@
+{
+ "video": "hfCAdQQJrqw",
+ "titolo": "Light Stroke Text Tutorial in After Effects | Text Reveal | Text Animation",
+ "tecniche": [
+  {
+   "nome": "Light stroke outline reveal with flares following mask paths",
+   "categoria": "testo",
+   "principio": "Create Masks from Text: l'effetto Stroke (On Transparent, hardness 100, brush 4, All Masks, non sequenziale) disegna i contorni di tutte le lettere insieme con End 0→100% in 2 s; un Lens Flare in Screen per ogni maschera ha il centro incollato al tracciato e segue la punta; i flare entrano e escono in 10 frame.",
+   "passi_ae": [
+    "Create > Create Masks from Text, eliminare testo",
+    "Stroke: On Transparent, Hardness 100, Brush Size 4, All Masks, Stroke Sequentially off",
+    "End 0 → 100% in 2 s",
+    "Solido con Lens Flare (brightness 20) in Screen, uno per maschera",
+    "Mask Path copiato in Flare Center",
+    "Opacità flare 0→100 in 10 f e 100→0 negli ultimi 10 f",
+    "Hue/Saturation per colore"
+   ],
+   "valori": {
+    "brush_size": 4,
+    "durata_s": 2,
+    "flare_brightness": 20,
+    "fade_frames": 10
+   },
+   "minuti": [
+    "0:00",
+    "4:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

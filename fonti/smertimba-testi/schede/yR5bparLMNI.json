@@ -1,0 +1,30 @@
+{
+ "video": "yR5bparLMNI",
+ "titolo": "3D Text Animation Tutorial in After Effects | NO PLUGINS | Reflective 3D Text",
+ "tecniche": [
+  {
+   "nome": "Reflective extruded 3D text with camera push and pan",
+   "categoria": "3d",
+   "principio": "Testo 3D (Cinema 4D) estruso 50 con 4 luci parallele attorno, environment layer da HDRI sfocato (4) in movimento lento, riflessione 100% e shininess 50%; camera che in 5 s passa dal primo carattere al secondo con un pan a sinistra; Curves a S e blu.",
+   "passi_ae": [
+    "Renderer Cinema 4D, testo 3D, Extrusion 50",
+    "4 Parallel light ai lati con point of interest sul testo",
+    "Comp HDRI: Gaussian Blur 4, Position lenta, Environment Layer",
+    "Material: Reflection 100%, Specular Shininess 50%, Cast Shadows on",
+    "Camera 35 mm: keyframe POI e Position, 0-5 s",
+    "Bevel Angular, Curves S + blu"
+   ],
+   "valori": {
+    "extrusion": 50,
+    "durata_s": 5
+   },
+   "minuti": [
+    "0:00",
+    "7:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Non esprimibile: estrusione e riflessi."
+}

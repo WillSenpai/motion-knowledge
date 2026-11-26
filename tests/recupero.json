@@ -173,5 +173,25 @@
  {
   "domanda": "anticipazione dell'anticipazione su una rotazione",
   "atteso": "anticipazione-doppia-rotazione"
+ },
+ {
+  "domanda": "sfondo mesh con grana e bokeh in profondità",
+  "atteso": "sfondo-mesh-grana-profondita"
+ },
+ {
+  "domanda": "camera che zooma e scorre lungo le celle con una molla",
+  "atteso": "camera-percorso-molla-celle"
+ },
+ {
+  "domanda": "caption parola per parola con evidenziatore",
+  "atteso": "caption-parola-per-parola-evidenziatore"
+ },
+ {
+  "domanda": "come scegliere la musica di sottofondo adatta al video",
+  "atteso": "audio-scelta-musica-emozione"
+ },
+ {
+  "domanda": "lettere sovrapposte al centro che si aprono con il tracking e salgono",
+  "atteso": "tracking-collapse-reveal"
  }
 ]

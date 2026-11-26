@@ -1,0 +1,33 @@
+{
+ "video": "NDJgK1bJq04",
+ "titolo": "Make Text Bounce Infinitely With This Trick in After Effects",
+ "tecniche": [
+  {
+   "nome": "Looping wave bounce of letters",
+   "categoria": "testo",
+   "principio": "Animatore posizione Y -50/-100 con range Shape Smooth e offset -100→+100 in 2 s; un secondo animatore sfasato di 1 s; loopOut() sugli offset: un'onda continua attraversa le lettere all'infinito.",
+   "passi_ae": [
+    "Animate > Position Y -50 o -100",
+    "Offset -100 → 100 in 2 s",
+    "Shape Smooth",
+    "Ctrl+D, animator 2 keyframe +1 s",
+    "loopOut() su entrambi gli offset"
+   ],
+   "valori": {
+    "position_y": [
+     -50,
+     -100
+    ],
+    "periodo_s": 2,
+    "sfasamento_s": 1
+   },
+   "minuti": [
+    "0:00",
+    "1:25"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

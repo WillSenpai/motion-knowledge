@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-23T21:29:30.117Z",
+  "generato": "2026-11-26T18:28:25.817Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -185,6 +185,74 @@
           "library/techniques/anchor-point-pivot-motion/previews/default/foglio.jpg",
           "library/techniques/anchor-point-pivot-motion/previews/perno-bordo-alto/foglio.jpg",
           "library/techniques/anchor-point-pivot-motion/previews/perno-centro/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-227",
+      "slug": "anticipazione-doppia-rotazione",
+      "name": "Rotazione con anticipazione dell'anticipazione",
+      "type": "technique",
+      "category": "forma",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "anticipazione",
+        "carica",
+        "scatto",
+        "rotazione",
+        "perno",
+        "value",
+        "graph",
+        "anticipation",
+        "wind-up",
+        "rotation"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "keyframe"
+      ],
+      "note": "techniques/anticipazione-doppia-rotazione.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves",
+          "anticipazione-prima-del-movimento"
+        ],
+        "RELATED_TO": [
+          "anticipazione-prima-del-movimento",
+          "graph-editor-value-graph-o-speed-graph",
+          "anchor-point-pivot-motion"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/anticipazione-doppia-rotazione/previews/default/confronto.json",
+          "library/techniques/anticipazione-doppia-rotazione/previews/semplice/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/anticipazione-doppia-rotazione/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "anticipazione-doppia-rotazione",
+            "anticipazione-doppia-rotazione--semplice"
+          ]
+        },
+        "hyperframes": "library/techniques/anticipazione-doppia-rotazione/hyperframes",
+        "test": [
+          "library/techniques/anticipazione-doppia-rotazione/tests/semplice.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/anticipazione-doppia-rotazione/previews/default/foglio.jpg",
+          "library/techniques/anticipazione-doppia-rotazione/previews/semplice/foglio.jpg"
         ]
       }
     },
@@ -1113,6 +1181,79 @@
           "library/techniques/bounce-posizione/previews/da-sinistra-morbido/foglio.jpg",
           "library/techniques/bounce-posizione/previews/dall-alto-back/foglio.jpg",
           "library/techniques/bounce-posizione/previews/default/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-224",
+      "slug": "caduta-gravita-impatto",
+      "name": "Caduta con gravità e impatto",
+      "type": "technique",
+      "category": "forma",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "caduta",
+        "gravita",
+        "impatto",
+        "atterraggio",
+        "peso",
+        "affondo",
+        "assestamento",
+        "fall",
+        "gravity",
+        "impact",
+        "landing"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "keyframe"
+      ],
+      "note": "techniques/caduta-gravita-impatto.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "slow-in-slow-out-peso-e-accelerazione",
+          "materialita-e-peso-del-movimento",
+          "squash-and-stretch-scale-y",
+          "overshoot-e-assestamento"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/caduta-gravita-impatto/previews/default/confronto.json",
+          "library/techniques/caduta-gravita-impatto/previews/leggero/confronto.json",
+          "library/techniques/caduta-gravita-impatto/previews/pesante/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/caduta-gravita-impatto/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "caduta-gravita-impatto",
+            "caduta-gravita-impatto--leggero",
+            "caduta-gravita-impatto--pesante"
+          ]
+        },
+        "hyperframes": "library/techniques/caduta-gravita-impatto/hyperframes",
+        "test": [
+          "library/techniques/caduta-gravita-impatto/tests/leggero.params.json",
+          "library/techniques/caduta-gravita-impatto/tests/pesante.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/caduta-gravita-impatto/previews/default/foglio.jpg",
+          "library/techniques/caduta-gravita-impatto/previews/leggero/foglio.jpg",
+          "library/techniques/caduta-gravita-impatto/previews/pesante/foglio.jpg"
         ]
       }
     },
@@ -6566,6 +6707,80 @@
       }
     },
     {
+      "id": "motion-225",
+      "slug": "movimento-sovrapposto-abc",
+      "name": "Movimento A→B→C con keyframe sovrapposti",
+      "type": "technique",
+      "category": "forma",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "sovrapposti",
+        "sovrapposizione",
+        "null",
+        "genitore",
+        "parent",
+        "pausa",
+        "fluido",
+        "continuo",
+        "overlapping",
+        "keyframes",
+        "smooth"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "keyframe"
+      ],
+      "note": "techniques/movimento-sovrapposto-abc.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves",
+          "overlapping-null-chain"
+        ],
+        "RELATED_TO": [
+          "overlapping-null-chain",
+          "camera-segue-elemento",
+          "null-controller-parenting",
+          "movimento-camera-fluido-senza-arresto"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/movimento-sovrapposto-abc/previews/default/confronto.json",
+          "library/techniques/movimento-sovrapposto-abc/previews/diagonale/confronto.json",
+          "library/techniques/movimento-sovrapposto-abc/previews/sequenziale/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/movimento-sovrapposto-abc/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "movimento-sovrapposto-abc",
+            "movimento-sovrapposto-abc--diagonale",
+            "movimento-sovrapposto-abc--sequenziale"
+          ]
+        },
+        "hyperframes": "library/techniques/movimento-sovrapposto-abc/hyperframes",
+        "test": [
+          "library/techniques/movimento-sovrapposto-abc/tests/diagonale.params.json",
+          "library/techniques/movimento-sovrapposto-abc/tests/sequenziale.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/movimento-sovrapposto-abc/previews/default/foglio.jpg",
+          "library/techniques/movimento-sovrapposto-abc/previews/diagonale/foglio.jpg",
+          "library/techniques/movimento-sovrapposto-abc/previews/sequenziale/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-068",
       "slug": "null-controller-globale",
       "name": "Null controller globale per muovere tutto",
@@ -7941,6 +8156,78 @@
           "library/techniques/pointer-cursor-shape/previews/default/foglio.jpg",
           "library/techniques/pointer-cursor-shape/previews/grande-piatto/foglio.jpg",
           "library/techniques/pointer-cursor-shape/previews/ombra-profonda/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-226",
+      "slug": "pop-overshoot-carattere",
+      "name": "Pop con overshoot: tre caratteri con lo stesso timing",
+      "type": "technique",
+      "category": "forma",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "overshoot",
+        "pop",
+        "scala",
+        "picco",
+        "carattere",
+        "altoparlante",
+        "aggancio",
+        "morbido",
+        "scale",
+        "spacing"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "keyframe"
+      ],
+      "note": "techniques/pop-overshoot-carattere.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "shape-pop",
+          "overshoot-e-assestamento",
+          "timing-e-spacing-distanza-tra-frame",
+          "click-press-scale"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/pop-overshoot-carattere/previews/aggancio/confronto.json",
+          "library/techniques/pop-overshoot-carattere/previews/default/confronto.json",
+          "library/techniques/pop-overshoot-carattere/previews/morbido/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/pop-overshoot-carattere/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "pop-overshoot-carattere",
+            "pop-overshoot-carattere--aggancio",
+            "pop-overshoot-carattere--morbido"
+          ]
+        },
+        "hyperframes": "library/techniques/pop-overshoot-carattere/hyperframes",
+        "test": [
+          "library/techniques/pop-overshoot-carattere/tests/aggancio.params.json",
+          "library/techniques/pop-overshoot-carattere/tests/morbido.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/pop-overshoot-carattere/previews/aggancio/foglio.jpg",
+          "library/techniques/pop-overshoot-carattere/previews/default/foglio.jpg",
+          "library/techniques/pop-overshoot-carattere/previews/morbido/foglio.jpg"
         ]
       }
     },
@@ -9933,6 +10220,7 @@
           "tests/libreria.test.mjs",
           "library/techniques/shape-pop/previews/cerchio/confronto.json",
           "library/techniques/shape-pop/previews/default/confronto.json",
+          "library/techniques/shape-pop/previews/elastico/confronto.json",
           "library/techniques/shape-pop/previews/pillola/confronto.json",
           "library/techniques/shape-pop/previews/uscita/confronto.json"
         ]
@@ -9944,6 +10232,7 @@
           "composizioni": [
             "shape-pop",
             "shape-pop--cerchio",
+            "shape-pop--elastico",
             "shape-pop--pillola",
             "shape-pop--uscita"
           ]
@@ -9951,12 +10240,14 @@
         "hyperframes": "library/techniques/shape-pop/hyperframes",
         "test": [
           "library/techniques/shape-pop/tests/cerchio.params.json",
+          "library/techniques/shape-pop/tests/elastico.params.json",
           "library/techniques/shape-pop/tests/pillola.params.json",
           "library/techniques/shape-pop/tests/uscita.params.json"
         ],
         "anteprime": [
           "library/techniques/shape-pop/previews/cerchio/foglio.jpg",
           "library/techniques/shape-pop/previews/default/foglio.jpg",
+          "library/techniques/shape-pop/previews/elastico/foglio.jpg",
           "library/techniques/shape-pop/previews/pillola/foglio.jpg",
           "library/techniques/shape-pop/previews/uscita/foglio.jpg"
         ]
@@ -12376,6 +12667,92 @@
       }
     },
     {
+      "id": "motion-228",
+      "slug": "tracking-collapse-reveal",
+      "name": "Rivelazione dal tracking compresso",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "tracking",
+        "spaziatura",
+        "lettere",
+        "sovrapposte",
+        "centro",
+        "compresso",
+        "aprono",
+        "salgono",
+        "snappy",
+        "scattante",
+        "rivelazione",
+        "testo",
+        "titolo",
+        "letter spacing",
+        "collapse",
+        "reveal",
+        "ordine casuale",
+        "randomize order",
+        "range selector"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/tracking-collapse-reveal.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "text-tracking-expansion",
+          "character-stagger",
+          "text-slide-eased-peak"
+        ],
+        "ALTERNATIVE_TO": [
+          "text-tracking-expansion"
+        ],
+        "DERIVED_FROM": [
+          "character-stagger"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/tracking-collapse-reveal/previews/dal-centro/confronto.json",
+          "library/techniques/tracking-collapse-reveal/previews/default/confronto.json",
+          "library/techniques/tracking-collapse-reveal/previews/ordine-casuale/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/tracking-collapse-reveal/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "tracking-collapse-reveal",
+            "tracking-collapse-reveal--dal-centro",
+            "tracking-collapse-reveal--ordine-casuale"
+          ]
+        },
+        "hyperframes": "library/techniques/tracking-collapse-reveal/hyperframes",
+        "test": [
+          "library/techniques/tracking-collapse-reveal/tests/dal-centro.params.json",
+          "library/techniques/tracking-collapse-reveal/tests/ordine-casuale.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/tracking-collapse-reveal/previews/dal-centro/foglio.jpg",
+          "library/techniques/tracking-collapse-reveal/previews/default/foglio.jpg",
+          "library/techniques/tracking-collapse-reveal/previews/ordine-casuale/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-003",
       "slug": "trim-path-draw",
       "name": "Trim Path Draw",
@@ -13678,7 +14055,7 @@
       ],
       "tags": [],
       "note": "knowledge/anticipazione-prima-del-movimento.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {},
       "file": {}
     },
@@ -14193,6 +14570,50 @@
       "file": {}
     },
     {
+      "id": "knowledge-audio-scelta-musica-emozione",
+      "slug": "audio-scelta-musica-emozione",
+      "name": "Scegliere la musica giusta: emozione, contesto, ritmo",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "audio",
+        "musica",
+        "scelta",
+        "sottofondo",
+        "bgm",
+        "emozione",
+        "genere",
+        "stile",
+        "strumentazione",
+        "strumento principale",
+        "tempo",
+        "bpm",
+        "ritmo",
+        "densità",
+        "stem",
+        "contesto",
+        "punti di taglio",
+        "build",
+        "libreria"
+      ],
+      "tags": [],
+      "note": "knowledge/audio-scelta-musica-emozione.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "RELATED_TO": [
+          "audio-musica-sotto-voce-eq-ducking",
+          "audio-montaggio-musica-battute",
+          "audio-ducking-voce-prima",
+          "audio-densita-sfx-silenzio"
+        ]
+      },
+      "file": {}
+    },
+    {
       "id": "knowledge-audio-sincronia-deriva-latenza",
       "slug": "audio-sincronia-deriva-latenza",
       "name": "Sincronia audio-video: battito, latenza, deriva",
@@ -14258,6 +14679,79 @@
         "RELATED_TO": [
           "cut-sync-at-motion-peak",
           "audio-densita-sfx-silenzio"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-camera-percorso-molla-celle",
+      "slug": "camera-percorso-molla-celle",
+      "name": "Camera che zooma e scorre lungo una serie di elementi",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "camera",
+        "zoom",
+        "zoom in",
+        "binari",
+        "cella per cella",
+        "percorso",
+        "path",
+        "catmull-rom",
+        "molla",
+        "spring",
+        "smorzamento critico",
+        "segue",
+        "follow",
+        "celle",
+        "conta una per una",
+        "pan",
+        "carrellata"
+      ],
+      "tags": [],
+      "note": "knowledge/camera-percorso-molla-celle.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "RELATED_TO": [
+          "null-camera-rig"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-caption-parola-per-parola-evidenziatore",
+      "slug": "caption-parola-per-parola-evidenziatore",
+      "name": "Caption parola per parola con evidenziatore (stile After Effects)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "caption",
+        "sottotitoli",
+        "karaoke",
+        "parola per parola",
+        "evidenziatore",
+        "highlight",
+        "pill",
+        "kinetic typography",
+        "after effects",
+        "animatore di testo",
+        "fantasma",
+        "parole chiave"
+      ],
+      "tags": [],
+      "note": "knowledge/caption-parola-per-parola-evidenziatore.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "RELATED_TO": [
+          "split-text-into-layers"
         ]
       },
       "file": {}
@@ -14540,7 +15034,7 @@
       ],
       "tags": [],
       "note": "knowledge/graph-editor-value-graph-o-speed-graph.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {},
       "file": {}
     },
@@ -14766,7 +15260,7 @@
       ],
       "tags": [],
       "note": "knowledge/materialita-e-peso-del-movimento.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {},
       "file": {}
     },
@@ -15041,7 +15535,7 @@
       ],
       "tags": [],
       "note": "knowledge/overlapping-null-chain.md",
-      "updated": "2026-11-20",
+      "updated": "2026-11-26",
       "relazioni": {},
       "file": {}
     },
@@ -15070,7 +15564,7 @@
       ],
       "tags": [],
       "note": "knowledge/overshoot-e-assestamento.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {},
       "file": {}
     },
@@ -15344,6 +15838,41 @@
       "note": "knowledge/sequenza-e-gerarchia-nel-tempo.md",
       "updated": "2026-11-23",
       "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-sfondo-mesh-grana-profondita",
+      "slug": "sfondo-mesh-grana-profondita",
+      "name": "Sfondo mesh con grana e profondità, uno per scena",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "sfondo",
+        "background",
+        "mesh gradient",
+        "gradiente mesh",
+        "grana",
+        "grain",
+        "pellicola",
+        "vignetta",
+        "bokeh",
+        "profondità",
+        "aurora",
+        "light sweep",
+        "sfondo animato"
+      ],
+      "tags": [],
+      "note": "knowledge/sfondo-mesh-grana-profondita.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "RELATED_TO": [
+          "null-camera-rig"
+        ]
+      },
       "file": {}
     },
     {
@@ -15681,7 +16210,7 @@
       ],
       "tags": [],
       "note": "knowledge/timing-e-spacing-distanza-tra-frame.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {},
       "file": {}
     },
@@ -15764,6 +16293,224 @@
       "tags": [],
       "note": "knowledge/verifica-profondita-vista-custom.md",
       "updated": "2026-11-20",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "COPY-LEX-001",
+      "slug": "COPY-LEX-001",
+      "name": "Sintomo concreto prima dell'astrazione",
+      "type": "learning-unit",
+      "category": "lexical-strategy",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "lessico",
+        "sintomo",
+        "concreto",
+        "astratto",
+        "esempio",
+        "specificity"
+      ],
+      "tags": [],
+      "note": "knowledge/copy-voice/COPY-LEX-001.md",
+      "updated": null,
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "COPY-SYN-001",
+      "slug": "COPY-SYN-001",
+      "name": "Parallelismo con variabile informativa",
+      "type": "learning-unit",
+      "category": "copywriting",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "parallelismo",
+        "confronto",
+        "sintassi",
+        "informazione",
+        "accento",
+        "parallel structure"
+      ],
+      "tags": [],
+      "note": "knowledge/copy-voice/COPY-SYN-001.md",
+      "updated": null,
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "COPY-VOICE-001",
+      "slug": "COPY-VOICE-001",
+      "name": "Cambio di destinatario e ruolo",
+      "type": "learning-unit",
+      "category": "copy-voice",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "destinatario",
+        "narratore",
+        "ruolo",
+        "interlocutore",
+        "seconda persona",
+        "delivery"
+      ],
+      "tags": [],
+      "note": "knowledge/copy-voice/COPY-VOICE-001.md",
+      "updated": null,
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "HOOK-001",
+      "slug": "HOOK-001",
+      "name": "Promessa quantitativa mantenuta",
+      "type": "learning-unit",
+      "category": "hook",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "hook",
+        "apertura",
+        "promessa",
+        "numero",
+        "elenco",
+        "payoff",
+        "promise"
+      ],
+      "tags": [],
+      "note": "knowledge/copy-voice/HOOK-001.md",
+      "updated": null,
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "RETENTION-001",
+      "slug": "RETENTION-001",
+      "name": "Rinvio con risposta verificabile",
+      "type": "learning-unit",
+      "category": "narrative-attention",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "attenzione",
+        "promessa",
+        "rinvio",
+        "risposta",
+        "open loop",
+        "retention"
+      ],
+      "tags": [],
+      "note": "knowledge/copy-voice/RETENTION-001.md",
+      "updated": null,
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "STORY-001",
+      "slug": "STORY-001",
+      "name": "Esito iniziale e ritorno alla decisione",
+      "type": "learning-unit",
+      "category": "storytelling",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "esito",
+        "flashback",
+        "decisione",
+        "storytelling",
+        "payoff",
+        "narrative"
+      ],
+      "tags": [],
+      "note": "knowledge/copy-voice/STORY-001.md",
+      "updated": null,
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "VOICE-EMPH-001",
+      "slug": "VOICE-EMPH-001",
+      "name": "Selezionare il termine che cambia la risposta",
+      "type": "learning-unit",
+      "category": "vocal-delivery",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "enfasi",
+        "parola",
+        "contrasto",
+        "durata",
+        "intensità",
+        "prosodia",
+        "emphasis"
+      ],
+      "tags": [],
+      "note": "knowledge/copy-voice/VOICE-EMPH-001.md",
+      "updated": null,
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "VOICE-PAUSE-001",
+      "slug": "VOICE-PAUSE-001",
+      "name": "Sospensione prima della conseguenza",
+      "type": "learning-unit",
+      "category": "vocal-delivery",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "pausa",
+        "silenzio",
+        "conseguenza",
+        "battuta",
+        "ritmo",
+        "pause"
+      ],
+      "tags": [],
+      "note": "knowledge/copy-voice/VOICE-PAUSE-001.md",
+      "updated": null,
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "VOICE-PROSODY-001",
+      "slug": "VOICE-PROSODY-001",
+      "name": "Domanda e consegna come intenzioni distinte",
+      "type": "learning-unit",
+      "category": "prosody",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "prosodia",
+        "domanda",
+        "consegna",
+        "intonazione",
+        "CTA",
+        "intonation"
+      ],
+      "tags": [],
+      "note": "knowledge/copy-voice/VOICE-PROSODY-001.md",
+      "updated": null,
       "relazioni": {},
       "file": {}
     },
@@ -15964,6 +16711,56 @@
       "da": "anchor-point-pivot-motion",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/anchor-point-pivot-motion/previews/perno-centro/confronto.json"
+    },
+    {
+      "da": "anticipazione-doppia-rotazione",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "anticipazione-doppia-rotazione",
+      "tipo": "REQUIRES",
+      "a": "anticipazione-prima-del-movimento"
+    },
+    {
+      "da": "anticipazione-doppia-rotazione",
+      "tipo": "RELATED_TO",
+      "a": "anticipazione-prima-del-movimento"
+    },
+    {
+      "da": "anticipazione-doppia-rotazione",
+      "tipo": "RELATED_TO",
+      "a": "graph-editor-value-graph-o-speed-graph"
+    },
+    {
+      "da": "anticipazione-doppia-rotazione",
+      "tipo": "RELATED_TO",
+      "a": "anchor-point-pivot-motion"
+    },
+    {
+      "da": "anticipazione-doppia-rotazione",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "anticipazione-doppia-rotazione",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "anticipazione-doppia-rotazione",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "anticipazione-doppia-rotazione",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/anticipazione-doppia-rotazione/previews/default/confronto.json"
+    },
+    {
+      "da": "anticipazione-doppia-rotazione",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/anticipazione-doppia-rotazione/previews/semplice/confronto.json"
     },
     {
       "da": "apertura-cc-jaws",
@@ -16489,6 +17286,61 @@
       "da": "bounce-posizione",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/bounce-posizione/previews/default/confronto.json"
+    },
+    {
+      "da": "caduta-gravita-impatto",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "caduta-gravita-impatto",
+      "tipo": "RELATED_TO",
+      "a": "slow-in-slow-out-peso-e-accelerazione"
+    },
+    {
+      "da": "caduta-gravita-impatto",
+      "tipo": "RELATED_TO",
+      "a": "materialita-e-peso-del-movimento"
+    },
+    {
+      "da": "caduta-gravita-impatto",
+      "tipo": "RELATED_TO",
+      "a": "squash-and-stretch-scale-y"
+    },
+    {
+      "da": "caduta-gravita-impatto",
+      "tipo": "RELATED_TO",
+      "a": "overshoot-e-assestamento"
+    },
+    {
+      "da": "caduta-gravita-impatto",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "caduta-gravita-impatto",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "caduta-gravita-impatto",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "caduta-gravita-impatto",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/caduta-gravita-impatto/previews/default/confronto.json"
+    },
+    {
+      "da": "caduta-gravita-impatto",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/caduta-gravita-impatto/previews/leggero/confronto.json"
+    },
+    {
+      "da": "caduta-gravita-impatto",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/caduta-gravita-impatto/previews/pesante/confronto.json"
     },
     {
       "da": "cambio-colore-fill-keyframe",
@@ -19666,6 +20518,66 @@
       "a": "library/techniques/mosaico-pixelazione/previews/esce/confronto.json"
     },
     {
+      "da": "movimento-sovrapposto-abc",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "movimento-sovrapposto-abc",
+      "tipo": "REQUIRES",
+      "a": "overlapping-null-chain"
+    },
+    {
+      "da": "movimento-sovrapposto-abc",
+      "tipo": "RELATED_TO",
+      "a": "overlapping-null-chain"
+    },
+    {
+      "da": "movimento-sovrapposto-abc",
+      "tipo": "RELATED_TO",
+      "a": "camera-segue-elemento"
+    },
+    {
+      "da": "movimento-sovrapposto-abc",
+      "tipo": "RELATED_TO",
+      "a": "null-controller-parenting"
+    },
+    {
+      "da": "movimento-sovrapposto-abc",
+      "tipo": "RELATED_TO",
+      "a": "movimento-camera-fluido-senza-arresto"
+    },
+    {
+      "da": "movimento-sovrapposto-abc",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "movimento-sovrapposto-abc",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "movimento-sovrapposto-abc",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "movimento-sovrapposto-abc",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/movimento-sovrapposto-abc/previews/default/confronto.json"
+    },
+    {
+      "da": "movimento-sovrapposto-abc",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/movimento-sovrapposto-abc/previews/diagonale/confronto.json"
+    },
+    {
+      "da": "movimento-sovrapposto-abc",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/movimento-sovrapposto-abc/previews/sequenziale/confronto.json"
+    },
+    {
       "da": "null-controller-globale",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -20454,6 +21366,61 @@
       "da": "pointer-cursor-shape",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/pointer-cursor-shape/previews/ombra-profonda/confronto.json"
+    },
+    {
+      "da": "pop-overshoot-carattere",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "pop-overshoot-carattere",
+      "tipo": "RELATED_TO",
+      "a": "shape-pop"
+    },
+    {
+      "da": "pop-overshoot-carattere",
+      "tipo": "RELATED_TO",
+      "a": "overshoot-e-assestamento"
+    },
+    {
+      "da": "pop-overshoot-carattere",
+      "tipo": "RELATED_TO",
+      "a": "timing-e-spacing-distanza-tra-frame"
+    },
+    {
+      "da": "pop-overshoot-carattere",
+      "tipo": "RELATED_TO",
+      "a": "click-press-scale"
+    },
+    {
+      "da": "pop-overshoot-carattere",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "pop-overshoot-carattere",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "pop-overshoot-carattere",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "pop-overshoot-carattere",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/pop-overshoot-carattere/previews/aggancio/confronto.json"
+    },
+    {
+      "da": "pop-overshoot-carattere",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/pop-overshoot-carattere/previews/default/confronto.json"
+    },
+    {
+      "da": "pop-overshoot-carattere",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/pop-overshoot-carattere/previews/morbido/confronto.json"
     },
     {
       "da": "posterize-noise-sauce",
@@ -21579,6 +22546,11 @@
       "da": "shape-pop",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/shape-pop/previews/default/confronto.json"
+    },
+    {
+      "da": "shape-pop",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/shape-pop/previews/elastico/confronto.json"
     },
     {
       "da": "shape-pop",
@@ -22871,6 +23843,66 @@
       "a": "library/techniques/track-matte-shape-reveal/previews/pillola/confronto.json"
     },
     {
+      "da": "tracking-collapse-reveal",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "tracking-collapse-reveal",
+      "tipo": "RELATED_TO",
+      "a": "text-tracking-expansion"
+    },
+    {
+      "da": "tracking-collapse-reveal",
+      "tipo": "RELATED_TO",
+      "a": "character-stagger"
+    },
+    {
+      "da": "tracking-collapse-reveal",
+      "tipo": "RELATED_TO",
+      "a": "text-slide-eased-peak"
+    },
+    {
+      "da": "tracking-collapse-reveal",
+      "tipo": "ALTERNATIVE_TO",
+      "a": "text-tracking-expansion"
+    },
+    {
+      "da": "tracking-collapse-reveal",
+      "tipo": "DERIVED_FROM",
+      "a": "character-stagger"
+    },
+    {
+      "da": "tracking-collapse-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "tracking-collapse-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "tracking-collapse-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "tracking-collapse-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/tracking-collapse-reveal/previews/dal-centro/confronto.json"
+    },
+    {
+      "da": "tracking-collapse-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/tracking-collapse-reveal/previews/default/confronto.json"
+    },
+    {
+      "da": "tracking-collapse-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/tracking-collapse-reveal/previews/ordine-casuale/confronto.json"
+    },
+    {
       "da": "trim-path-draw",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -23711,6 +24743,26 @@
       "a": "audio-montaggio-musica-battute"
     },
     {
+      "da": "audio-scelta-musica-emozione",
+      "tipo": "RELATED_TO",
+      "a": "audio-musica-sotto-voce-eq-ducking"
+    },
+    {
+      "da": "audio-scelta-musica-emozione",
+      "tipo": "RELATED_TO",
+      "a": "audio-montaggio-musica-battute"
+    },
+    {
+      "da": "audio-scelta-musica-emozione",
+      "tipo": "RELATED_TO",
+      "a": "audio-ducking-voce-prima"
+    },
+    {
+      "da": "audio-scelta-musica-emozione",
+      "tipo": "RELATED_TO",
+      "a": "audio-densita-sfx-silenzio"
+    },
+    {
       "da": "audio-sincronia-deriva-latenza",
       "tipo": "RELATED_TO",
       "a": "audio-sync-transiente-frame"
@@ -23726,6 +24778,16 @@
       "a": "audio-densita-sfx-silenzio"
     },
     {
+      "da": "camera-percorso-molla-celle",
+      "tipo": "RELATED_TO",
+      "a": "null-camera-rig"
+    },
+    {
+      "da": "caption-parola-per-parola-evidenziatore",
+      "tipo": "RELATED_TO",
+      "a": "split-text-into-layers"
+    },
+    {
       "da": "lottie-deterministic-seek",
       "tipo": "RELATED_TO",
       "a": "telegram-emoji-lottie-pipeline"
@@ -23734,6 +24796,11 @@
       "da": "lottie-deterministic-seek",
       "tipo": "RELATED_TO",
       "a": "render-quality-settings"
+    },
+    {
+      "da": "sfondo-mesh-grana-profondita",
+      "tipo": "RELATED_TO",
+      "a": "null-camera-rig"
     },
     {
       "da": "telegram-download-resilience",

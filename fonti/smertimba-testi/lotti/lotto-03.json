@@ -1,0 +1,196 @@
+[
+ {
+  "id": "motion-239",
+  "slug": "onda-lettere-loop",
+  "nome": "Onda continua che attraversa le lettere",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Animatore di posizione Y -50/-100 con range Shape Smooth che scorre da -100% a +100% in 2 s, un secondo uguale sfasato di 1 s, loopOut su entrambi: un'onda (o un rimbalzo) attraversa la parola all'infinito.",
+  "capacita": [
+   "translate",
+   "text-split"
+  ],
+  "passi_ae": [
+   "Animate > Position Y -50 o -100",
+   "Offset -100 → 100 in 2 s",
+   "Shape Smooth",
+   "Ctrl+D, animator 2 keyframe +1 s",
+   "loopOut() su entrambi gli offset"
+  ],
+  "valori": {
+   "position_y": [
+    -50,
+    -100
+   ],
+   "periodo_s": 2,
+   "sfasamento_s": 1
+  },
+  "fonti": [
+   {
+    "video": "NDJgK1bJq04",
+    "minuti": [
+     "0:00",
+     "1:25"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-240",
+  "slug": "testo-riflesso-specchio",
+  "nome": "Titolo con riflesso a specchio",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Mirror su adjustment layer (angolo 90°, centro sotto il testo) crea il riflesso capovolto; una maschera con feather 150 lo sfuma verso il basso; il testo sale da una maschera in 2 s con frenata lunga e il riflesso lo segue a specchio.",
+  "capacita": [
+   "3d",
+   "mask-shape",
+   "clip",
+   "translate"
+  ],
+  "passi_ae": [
+   "Precompose testo",
+   "Adjustment layer: Mirror, Reflection Angle 90, Center Y",
+   "Maschera rettangolare metà superiore + poco riflesso, Feather 150",
+   "Nel precomp: maschera e Position Y dal basso → 0 in 2 s, F9"
+  ],
+  "valori": {
+   "reflection_angle": 90,
+   "feather": 150,
+   "durata_s": 2
+  },
+  "fonti": [
+   {
+    "video": "SLUvxnrmAKE",
+    "minuti": [
+     "0:00",
+     "2:35"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-241",
+  "slug": "parole-impilate-che-si-aprono",
+  "nome": "Parole impilate: la parola si apre e scopre la successiva",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Ogni parola compare con un reveal snappy (Y 60, tracking -150, 15 frame, picco centrale), poi le sue due metà (stessa maschera, una invertita) si separano in alto e in basso in 1 s e al centro compare la parola successiva più piccola; tre parole impilate, skew -8, zoom finale 100 → 90%.",
+  "capacita": [
+   "clip",
+   "translate",
+   "text-split",
+   "step-center"
+  ],
+  "passi_ae": [
+   "Animator: Position 60, Tracking -150, Opacity 0, Start 0→100% in 15 f, F9 maniglie all'interno",
+   "Solido BG + testo in precomp",
+   "Maschera metà superiore, copia con maschera invertita",
+   "Position: metà su e giù in 1 s (da 0:15 a 1:15)",
+   "Parola 2 al centro (150 px), stesso procedimento, poi parola 3",
+   "Transform skew -8",
+   "Null: scala 100 → 90 tra 2 s e 3 s"
+  ],
+  "valori": {
+   "position_y": 60,
+   "tracking": -150,
+   "reveal_frames": 15,
+   "split_s": 1,
+   "skew": -8,
+   "scala_finale": 90
+  },
+  "fonti": [
+   {
+    "video": "3LYKtywGQz0",
+    "minuti": [
+     "0:00",
+     "5:30"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-242",
+  "slug": "titolo-due-righe-linea-centrale",
+  "nome": "Titolo su due righe che nascono dalla linea centrale",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Due parole sopra e sotto la linea orizzontale centrale, ciascuna visibile solo nella sua metà: la riga alta sale dal basso (Y 120) e la bassa scende dall'alto (Y -120) con tracking -100 e Start 0 → 100% in 2 s a picco centrale, la seconda sfasata di 15 frame; zoom 100 → 90%, skew -8; uscita = stessa animazione al contrario.",
+  "capacita": [
+   "clip",
+   "translate",
+   "text-split",
+   "step-center",
+   "scale"
+  ],
+  "passi_ae": [
+   "Due parole sopra/sotto la linea centrale",
+   "Rettangolo metà inferiore nascosto, Set Matte su entrambi (invert per la prima)",
+   "Animator: Position 120 (prima), -120 (seconda), Tracking -100",
+   "Start 0 → 100% in 2 s, F9 maniglie all'interno, seconda +15 f",
+   "Null scala 100 → 90 (1:15 → 3:15)",
+   "Transform skew -8",
+   "Precomp, trim, duplicato con Time Reverse Layer per l'uscita"
+  ],
+  "valori": {
+   "position_y": 120,
+   "tracking": -100,
+   "durata_s": 2,
+   "delay_frames": 15,
+   "skew": -8,
+   "scala_finale": 90
+  },
+  "fonti": [
+   {
+    "video": "v8NIICaq51I",
+    "minuti": [
+     "0:00",
+     "6:45"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-243",
+  "slug": "linea-tergicristallo-scambia-parole",
+  "nome": "Linea che rivela una parola e la scambia con un'altra",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Una linea verticale bianca (20 px) cresce dal centro in 15 frame, poi attraversa la parola in 1 s trascinando una maschera collegata: dietro di lei compare la prima parola; tornando indietro nasconde la prima e rivela la seconda (maschera invertita), poi si richiude. Speed graph simmetrico.",
+  "capacita": [
+   "clip",
+   "trim-path",
+   "translate"
+  ],
+  "passi_ae": [
+   "Due parole sovrapposte al centro",
+   "Linea pen stroke 20 bianca, più alta del testo",
+   "Rettangolo comp size, anchor sul lato destro, allineato alla linea",
+   "Mask position collegata alla linea via pick whip",
+   "Set Matte parola 1 = mask; parola 2 Set Matte invertito",
+   "Trim Start/End 50/50 → 100/0 in 15 f",
+   "Position linea: attraversa in 1 s e torna in 1 s",
+   "Trim invertiti in uscita (Time Reverse Keyframes)",
+   "F9, maniglie simmetriche"
+  ],
+  "valori": {
+   "stroke_px": 20,
+   "trim_frames": 15,
+   "traversata_s": 1
+  },
+  "fonti": [
+   {
+    "video": "7cMQWBSf3ME",
+    "minuti": [
+     "0:00",
+     "8:05"
+    ],
+    "verifica": false
+   }
+  ]
+ }
+]

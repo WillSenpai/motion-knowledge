@@ -1,0 +1,28 @@
+{
+ "video": "I5aqP_cn4J8",
+ "titolo": "How to Reveal Text in After Effects | New Track Matte | After Effects 2026",
+ "tecniche": [
+  {
+   "nome": "Track matte box text reveal",
+   "categoria": "testo",
+   "principio": "Un rettangolo pieno sopra il testo fa da alpha matte; il testo sale dal basso fuori dal box alla sua posizione in 1 s con speed graph a frenata: compare tagliato dal bordo.",
+   "passi_ae": [
+    "Rectangle fill, no stroke, copre il testo",
+    "Track matte testo → shape",
+    "Position: dal basso → posizione in 1 s",
+    "F9, maniglia seconda a sinistra",
+    "Motion blur"
+   ],
+   "valori": {
+    "durata_s": 1
+   },
+   "minuti": [
+    "0:00",
+    "2:40"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Equivale a mask slide-up reveal."
+}

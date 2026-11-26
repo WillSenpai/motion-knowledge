@@ -1,0 +1,32 @@
+{
+ "video": "pB87DPnq_qU",
+ "titolo": "POP UP Text Tutorial in After Effects | Text Bounce Effect",
+ "tecniche": [
+  {
+   "nome": "Whole-layer scale pop 0-125-100",
+   "categoria": "testo",
+   "principio": "Anchor point al centro (Ctrl+doppio clic Pan Behind), scala del livello 0 → 125% in 3 frame → 100% in 3 frame: pop secco con superamento. Si divide e duplica il livello per righe successive.",
+   "passi_ae": [
+    "Paragraph center, anchor al centro",
+    "S: Scale 0% → 125% (3 f) → 100% (3 f)",
+    "Motion blur",
+    "Split layer e duplicato per la riga successiva"
+   ],
+   "valori": {
+    "scale": [
+     0,
+     125,
+     100
+    ],
+    "frame_per_tratto": 3
+   },
+   "minuti": [
+    "0:00",
+    "1:45"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

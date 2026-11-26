@@ -1,0 +1,30 @@
+{
+ "video": "LfsQU7O6NYE",
+ "titolo": "Smooth Text Fade Animation in After Effects",
+ "tecniche": [
+  {
+   "nome": "Random per-character fade in and fade out",
+   "categoria": "testo",
+   "principio": "Animatore opacità 0% a rampa con ordine casuale fa entrare le lettere in dissolvenza; un animatore duplicato con Shape Ramp Down e seed diverso, sfasato di ~2 s, le fa svanire in ordine casuale diverso.",
+   "passi_ae": [
+    "Animate > Opacity 0%",
+    "Offset -100% → 100%",
+    "Ramp Up, Ease 50/50, Randomize Order",
+    "Ctrl+D, Animator 2: Ramp Down, Random Seed ≠ 0",
+    "Keyframe animator 2 spostati a ~2 s"
+   ],
+   "valori": {
+    "ease_high": 50,
+    "ease_low": 50,
+    "uscita_dopo_s": 2
+   },
+   "minuti": [
+    "0:00",
+    "1:15"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

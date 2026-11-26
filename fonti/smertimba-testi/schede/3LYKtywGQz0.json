@@ -1,0 +1,58 @@
+{
+ "video": "3LYKtywGQz0",
+ "titolo": "Split Typography Animation Tutorial in After Effects | Creative Typography | Split-Stack Text",
+ "tecniche": [
+  {
+   "nome": "Split-stack word sequence (word splits to reveal next)",
+   "categoria": "testo",
+   "principio": "Ogni parola (con lo stesso sfondo) è un precomp duplicato e tagliato a metà con maschera e maschera invertita; dopo il reveal snappy (Y 60, tracking -150, opacità 0, Start 0→100% in 15 f, maniglie all'interno) le due metà si separano in alto e in basso in 1 s e scoprono la parola successiva in mezzo; tre parole impilate, skew -8, zoom out finale 100→90% del null.",
+   "passi_ae": [
+    "Animator: Position 60, Tracking -150, Opacity 0, Start 0→100% in 15 f, F9 maniglie all'interno",
+    "Solido BG + testo in precomp",
+    "Maschera metà superiore, copia con maschera invertita",
+    "Position: metà su e giù in 1 s (da 0:15 a 1:15)",
+    "Parola 2 al centro (150 px), stesso procedimento, poi parola 3",
+    "Transform skew -8",
+    "Null: scala 100 → 90 tra 2 s e 3 s"
+   ],
+   "valori": {
+    "position_y": 60,
+    "tracking": -150,
+    "reveal_frames": 15,
+    "split_s": 1,
+    "skew": -8,
+    "scala_finale": 90
+   },
+   "minuti": [
+    "0:00",
+    "5:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Animated block noise edges background",
+   "categoria": "effetto",
+   "principio": "Fractal Noise Block (contrasto 200, luminosità -75, scala 40, complessità 1, evolution time*100) + Find Edges invertito + Tint, opacità 10% in Screen: griglia di contorni che lampeggiano come sfondo tech.",
+   "passi_ae": [
+    "Solido: Fractal Noise Block, contrast 200, brightness -75, scale 40, complexity 1",
+    "Evolution: time*100",
+    "Find Edges invert",
+    "Tint map white to colore",
+    "Opacità 10%, mode Screen"
+   ],
+   "valori": {
+    "scale": 40,
+    "evolution": "time*100",
+    "opacita_pct": 10
+   },
+   "minuti": [
+    "6:00",
+    "7:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

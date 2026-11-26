@@ -1,0 +1,29 @@
+{
+ "video": "Ud9Z5a4ReZ8",
+ "titolo": "How to Make Text Flicker in After Effects",
+ "tecniche": [
+  {
+   "nome": "Wiggly opacity flicker",
+   "categoria": "testo",
+   "principio": "Animatore di opacità 0% con wiggly selector ad alta frequenza: le lettere lampeggiano a caso; la correlation decide se lampeggiano insieme (100%) o singolarmente (0%). Un keyframe di opacità 0→100% ferma il flicker.",
+   "passi_ae": [
+    "Animate > Opacity, opacità 0%",
+    "Add > Selector > Wiggly",
+    "Wiggles/Second 50",
+    "Correlation 50%",
+    "Per fermare: keyframe opacità animatore 0 → 100%"
+   ],
+   "valori": {
+    "wiggles_per_second": 50,
+    "correlation_pct": 50
+   },
+   "minuti": [
+    "0:00",
+    "0:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

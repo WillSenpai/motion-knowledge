@@ -1,0 +1,28 @@
+{
+ "video": "h6VgmO0rAcY",
+ "titolo": "AUTO RESIZING TEXT BOX in After Effects",
+ "tecniche": [
+  {
+   "nome": "Auto-resizing text background box",
+   "categoria": "testo",
+   "principio": "Catena di effetti sul testo: Shift Channels (alpha Full On) riempie il riquadro, Fill colora, Minimax (alpha e colore) espande il riquadro di un raggio, CC Composite riporta il testo sopra: un box che segue la lunghezza del testo.",
+   "passi_ae": [
+    "Shift Channels: Take Alpha From Full On",
+    "Fill: colore box",
+    "Minimax: Channel Alpha and Color, Radius",
+    "CC Composite",
+    "Save animation preset"
+   ],
+   "valori": {
+    "minimax_radius": "stimato 20-40"
+   },
+   "minuti": [
+    "0:00",
+    "1:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Nel motore web equivale a un padding attorno al testo."
+}

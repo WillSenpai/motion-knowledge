@@ -1,0 +1,32 @@
+{
+ "video": "gPL0YoR6F4s",
+ "titolo": "BOUNCE TEXT Animation in After Effects | NO EXPRESSIONS",
+ "tecniche": [
+  {
+   "nome": "Scale-up bounce with counter-position animator",
+   "categoria": "testo",
+   "principio": "Animatore 1 (Y +200, scala 0, opacità 0) a rampa 1 s Ease 50/50; animatore 2 duplicato sfasato di 10 frame con Y -100 (metà, segno opposto) e scala 150%: ogni lettera sale, supera la posizione e la scala e si assesta. Comp a 60 fps.",
+   "passi_ae": [
+    "Animate > Position Y 200, Add Scale 0, Add Opacity 0",
+    "Offset -100% → 100% in 1 s, Ramp Up, Ease 50/50",
+    "Ctrl+D animatore, keyframe +10 frame",
+    "Animator 2: Position -100, Scale 150%, opacità eliminata",
+    "Motion blur"
+   ],
+   "valori": {
+    "position_y": 200,
+    "overshoot_position_y": -100,
+    "overshoot_scale_pct": 150,
+    "delay_frames": 10,
+    "fps": 60
+   },
+   "minuti": [
+    "0:00",
+    "1:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Variante del pop-up a due animatori con posizione."
+}

@@ -1,0 +1,34 @@
+{
+ "video": "7cMQWBSf3ME",
+ "titolo": "Line Text Reveal Animation Tutorial in After Effects | Mask Text Reveal",
+ "tecniche": [
+  {
+   "nome": "Wiper line reveal swapping two words",
+   "categoria": "testo",
+   "principio": "Una linea bianca verticale (stroke 20) cresce dal centro con trim 50/50 → 0/100 in 15 f, poi scorre a destra in 1 s trascinando un rettangolo-maschera collegato alla sua posizione: la prima parola compare dietro la linea; tornando indietro la stessa maschera (invertita sulla seconda parola) nasconde la prima e rivela la seconda; poi la linea si richiude. Speed graph simmetrico.",
+   "passi_ae": [
+    "Due parole sovrapposte al centro",
+    "Linea pen stroke 20 bianca, più alta del testo",
+    "Rettangolo comp size, anchor sul lato destro, allineato alla linea",
+    "Mask position collegata alla linea via pick whip",
+    "Set Matte parola 1 = mask; parola 2 Set Matte invertito",
+    "Trim Start/End 50/50 → 100/0 in 15 f",
+    "Position linea: attraversa in 1 s e torna in 1 s",
+    "Trim invertiti in uscita (Time Reverse Keyframes)",
+    "F9, maniglie simmetriche"
+   ],
+   "valori": {
+    "stroke_px": 20,
+    "trim_frames": 15,
+    "traversata_s": 1
+   },
+   "minuti": [
+    "0:00",
+    "8:05"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

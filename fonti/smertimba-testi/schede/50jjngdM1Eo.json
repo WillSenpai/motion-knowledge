@@ -1,0 +1,98 @@
+{
+ "video": "50jjngdM1Eo",
+ "titolo": "5 Title Animations in After Effects | After Effects Tutorial",
+ "tecniche": [
+  {
+   "nome": "Range-ramp text reveal from bottom",
+   "categoria": "testo",
+   "principio": "Y +150, opacità 0, offset -100→100% in 1 s, Ramp Up, Ease High 25, Ease Low 100.",
+   "passi_ae": [
+    "Position Y 150, opacità 0",
+    "Offset -100 → 100% in 1 s",
+    "Ramp Up, Ease High 25, Ease Low 100"
+   ],
+   "valori": {
+    "position_y": 150
+   },
+   "minuti": [
+    "0:15",
+    "1:05"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Tracking collapse snap reveal",
+   "categoria": "testo",
+   "principio": "Y +150, tracking -110, opacità 0, Start 0→100% in 1 s con maniglie verso l'interno: le lettere schizzano dal centro.",
+   "passi_ae": [
+    "Position Y 150, Tracking -110, Opacity 0",
+    "Start 0 → 100% in 1 s, F9, maniglie all'interno"
+   ],
+   "valori": {
+    "tracking": -110
+   },
+   "minuti": [
+    "1:05",
+    "2:20"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Random blur reveal",
+   "categoria": "testo",
+   "principio": "Animatore blur 150 e opacità 0 a rampa, Ease High 0, Ease Low -50, Randomize Order: le lettere si mettono a fuoco a caso.",
+   "passi_ae": [
+    "Animate > Blur 150, Add Opacity 0",
+    "Offset -100 → 100% in 1 s, Ramp Up",
+    "Ease High 0, Ease Low -50, Randomize Order"
+   ],
+   "valori": {
+    "blur": 150
+   },
+   "minuti": [
+    "2:20",
+    "3:15"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Per-character scale-up ramp",
+   "categoria": "testo",
+   "principio": "Scala 0 e opacità 0 a rampa, Ease High 25, Ease Low 100.",
+   "passi_ae": [
+    "Scale 0, Opacity 0",
+    "Offset -100 → 100%",
+    "Ramp Up, Ease High 25, Ease Low 100"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:15",
+    "3:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Tracking expand from center",
+   "categoria": "testo",
+   "principio": "Tracking -110 e opacità 0, Start 0→100% con picco: le lettere incollate al centro si allargano rapide ai lati.",
+   "passi_ae": [
+    "Tracking -110, opacity 0",
+    "Start 0 → 100% in 1 s, F9, maniglie all'interno"
+   ],
+   "valori": {
+    "tracking": -110
+   },
+   "minuti": [
+    "3:50",
+    "4:40"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Raccolta di 5 varianti già viste."
+}

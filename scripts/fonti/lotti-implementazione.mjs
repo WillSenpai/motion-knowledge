@@ -18,7 +18,10 @@ const DISPONIBILI = new Set(['translate', 'opacity', 'scale', 'rotate', 'blur', 
   // 20/11/2026: mask-shape (solo maschere ellittiche sfumate: l'agente segnala le altre «non-esprimibile»), chromatic-aberration, morph,
   // image (con gradiente di ripiego), expression-bounce (approssimato con spring/back), cursor/shake/zoom (sono scala, posizione, wiggle),
   // light-leak (gradiente radiale in fusione screen), typewriter e counter (proprietà chars e counter)
-  'mask-shape', 'chromatic-aberration', 'morph', 'image', 'expression-bounce', 'cursor', 'shake', 'zoom', 'light-leak', 'typewriter', 'counter']);
+  'mask-shape', 'chromatic-aberration', 'morph', 'image', 'expression-bounce', 'cursor', 'shake', 'zoom', 'light-leak', 'typewriter', 'counter',
+  // 23/11: repeater, clip; 26/11 (Smertimba): ordine dello stagger (staggerOrder), step centrato e per keyframe (tracking), scaleX/scaleY,
+  // testo che ritaglia un'immagine (backgroundClip: text, come text-gradient-fill)
+  'repeater', 'clip', 'stagger-order', 'step-center', 'scale-xy', 'text-clip']);
 const catalogo = JSON.parse(fs.readFileSync(path.join(DIR, 'catalogo.json'), 'utf8'));
 const esistenti = new Set(fs.readdirSync(path.join(VAULT, 'library/techniques')));
 const idUsati = new Set(fs.readdirSync(path.join(VAULT, 'library/techniques')).map((s) => {

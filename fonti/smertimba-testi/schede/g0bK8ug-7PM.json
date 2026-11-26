@@ -1,0 +1,45 @@
+{
+ "video": "g0bK8ug-7PM",
+ "titolo": "Rolling Text Animation Tutorial in After Effects | Scrolling Text | No Plugins",
+ "tecniche": [
+  {
+   "nome": "Per-letter alternating roll with Offset effect",
+   "categoria": "testo",
+   "principio": "Ogni lettera (copie del precomp ritagliato con maschere) ha un effetto Offset il cui Shift Center Y parte da -2000 (lettere dispari, dall'alto) o +2200 (pari, dal basso) e arriva a 0 in 4 s con forte frenata: le lettere scorrono a rullo in verso alternato fino a fermarsi; reveal iniziale con CC Jaws (completion 100→0 in 5 f), CC Force Motion Blur 16 campioni, zoom 125→100% e tre Glow (default, 500, 1000 a 0,2).",
+   "passi_ae": [
+    "Precomp testo, Crop Comp to Region of Interest",
+    "Duplicato per ogni lettera, maschera rettangolare per lettera",
+    "Effect Offset: Shift Center To, keyframe finale a 4 s",
+    "Inizio: Y -2000 lettere 1,3,5,7; +2200 lettere 2,4,6",
+    "F9, maniglie a sinistra",
+    "Adjustment: CC Jaws height 0, completion 100 → 0 in 5 f",
+    "CC Force Motion Blur 16 samples sopra CC Jaws",
+    "Precomp scala 125 → 100 (0-4 s)",
+    "Glow + Glow 500 + Glow 1000 intensità 0.2"
+   ],
+   "valori": {
+    "offset_y": [
+     -2000,
+     2200
+    ],
+    "durata_s": 4,
+    "jaws_frames": 5,
+    "scala": [
+     125,
+     100
+    ],
+    "glow": [
+     500,
+     1000
+    ]
+   },
+   "minuti": [
+    "0:00",
+    "7:15"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

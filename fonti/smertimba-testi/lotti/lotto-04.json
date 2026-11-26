@@ -1,0 +1,216 @@
+[
+ {
+  "id": "motion-244",
+  "slug": "callout-punto-linea-etichette",
+  "nome": "Callout: punto, linee guida ed etichette che si aprono",
+  "categoria": "ui",
+  "frequenza": 1,
+  "sintesi": "Un cerchio (stroke 5) e due linee spezzate si disegnano con trim End 0 → 100% in 10 frame, sfasati di 5; due barre piene (400×90) crescono in larghezza dal lato della linea e i testi salgono dal basso dentro di loro (visibili solo dentro la barra); tutto in 2 s, testi con picco a sinistra.",
+  "capacita": [
+   "trim-path",
+   "scale-xy",
+   "clip",
+   "translate"
+  ],
+  "passi_ae": [
+   "Ellisse stroke 5 al centro",
+   "Pen: line 1 e line 2",
+   "Rettangoli ph1/ph2 400x90, anchor verso la linea",
+   "Trim Paths End 0 → 100 in 10 f: dot 0, line1 5 f, line2 10 f",
+   "ph1 a 15 f: scala X 0 → 100 in 10 f; testo Y dal basso",
+   "ph2 a 20 f stessa cosa",
+   "Set Matte testo = suo rettangolo",
+   "Alt+trascina keyframe fino a 2 s, F9, testi maniglie a sinistra"
+  ],
+  "valori": {
+   "stroke_px": 5,
+   "rett": [
+    400,
+    90
+   ],
+   "trim_frames": 10,
+   "stagger_frames": 5,
+   "durata_totale_s": 2
+  },
+  "fonti": [
+   {
+    "video": "8x2bGXbKvgk",
+    "minuti": [
+     "0:00",
+     "7:50"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-245",
+  "slug": "lettere-a-rullo-alternate",
+  "nome": "Lettere che rotolano in verso alternato",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Ogni lettera (isolata da una maschera) scorre come un rullo con l'effetto Offset: le dispari arrivano dall'alto (-2000), le pari dal basso (+2200) e tutte si fermano insieme a 4 s con forte frenata; apertura con barre CC Jaws in 5 frame, zoom 125 → 100%, tre Glow (default, 500, 1000 a 0,2).",
+  "capacita": [
+   "translate",
+   "clip",
+   "repeater",
+   "text-split"
+  ],
+  "passi_ae": [
+   "Precomp testo, Crop Comp to Region of Interest",
+   "Duplicato per ogni lettera, maschera rettangolare per lettera",
+   "Effect Offset: Shift Center To, keyframe finale a 4 s",
+   "Inizio: Y -2000 lettere 1,3,5,7; +2200 lettere 2,4,6",
+   "F9, maniglie a sinistra",
+   "Adjustment: CC Jaws height 0, completion 100 → 0 in 5 f",
+   "CC Force Motion Blur 16 samples sopra CC Jaws",
+   "Precomp scala 125 → 100 (0-4 s)",
+   "Glow + Glow 500 + Glow 1000 intensità 0.2"
+  ],
+  "valori": {
+   "offset_y": [
+    -2000,
+    2200
+   ],
+   "durata_s": 4,
+   "jaws_frames": 5,
+   "scala": [
+    125,
+    100
+   ],
+   "glow": [
+    500,
+    1000
+   ]
+  },
+  "fonti": [
+   {
+    "video": "g0bK8ug-7PM",
+    "minuti": [
+     "0:00",
+     "7:15"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-246",
+  "slug": "stretch-wipe-in-out",
+  "nome": "Testo che entra e esce stirato (Scale Wipe)",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Due CC Scale Wipe (stretch 20) in verso opposto: il testo entra stirato in verticale dall'alto in 1,5 s e poi si stira e se ne va verso il basso; curva veloce-lento-veloce.",
+  "capacita": [
+   "scale-xy",
+   "clip",
+   "translate"
+  ],
+  "passi_ae": [
+   "Precompose testo",
+   "CC Scale Wipe x2, Stretch 20",
+   "Wipe 1: Direction 0, Center Y da fuori a pulito in 1,5 s",
+   "Wipe 2: Direction 180, Center Y da pulito a fuori (1 s → 2,5 s)",
+   "F9, maniglie: veloce all'inizio e alla fine, lento al centro"
+  ],
+  "valori": {
+   "stretch": 20,
+   "durata_s": 1.5
+  },
+  "fonti": [
+   {
+    "video": "_ljbkDL23iU",
+    "minuti": [
+     "0:00",
+     "3:10"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-247",
+  "slug": "testo-fantasma-gigante-sfondo",
+  "nome": "Eco gigante del testo come sfondo",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Una copia del titolo scalata all'800%, dello stesso colore dello sfondo, con ombra morbida (distanza 0, softness 500) al 20% di opacità: un'eco tipografica gigante, appena visibile, dietro il titolo animato.",
+  "capacita": [
+   "scale",
+   "shadow",
+   "opacity"
+  ],
+  "passi_ae": [
+   "Solido BG azzurro chiaro",
+   "Ctrl+D testo, scala 800%, colore = BG",
+   "Drop Shadow distanza 0, softness 500",
+   "Opacità livello 20%"
+  ],
+  "valori": {
+   "scala_pct": 800,
+   "softness": 500,
+   "opacita_pct": 20
+  },
+  "fonti": [
+   {
+    "video": "y8LWMIcfZbQ",
+    "minuti": [
+     "2:30",
+     "4:15"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-248",
+  "slug": "titolo-trailer-cinematografico",
+  "nome": "Titolo da trailer: tracking che si stringe, riflessi e volo in Z",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Tracking da 100 (lettere ai bordi) a 0 in 6 s; dentro il testo scorre una mappa di riflessi sfocata con rilievo (CC Glass); il titolo arriva da Z -3000 a 0 in 2 s con frenata lunga e motion blur; poi un flare in Screen al 75%, nebbia al 30%, barre nere (CC Jaws), curve a S con blu, grana 2%.",
+  "capacita": [
+   "translate",
+   "text-split",
+   "step-center",
+   "3d",
+   "gradient",
+   "light-leak",
+   "text-clip"
+  ],
+  "passi_ae": [
+   "Tracking 100 → 0 in 6 s, F9",
+   "Mappa: Motion Tile (Tile Center X → 3000) + Gaussian 25, track matte alpha del testo",
+   "CC Glass (bump = alpha testo, softness 20, height -50, displacement -200, light 250 point)",
+   "CC Blobbylize (softness 10, cut away 5)",
+   "Curves più luminoso",
+   "Precomp 3D: Z -3000 → 0 in 2 s, maniglie a sinistra, motion blur",
+   "Lens flare Screen 0 → 75% da 2 s, nebbia Screen 30%",
+   "CC Jaws height 0, completion 75",
+   "Curves S + blu, Noise 2% non colorato"
+  ],
+  "valori": {
+   "tracking": [
+    100,
+    0
+   ],
+   "durata_tracking_s": 6,
+   "z_start": -3000,
+   "fly_in_s": 2,
+   "flare_opacita": 75,
+   "nebbia_pct": 30,
+   "letterbox_completion": 75,
+   "rumore_pct": 2
+  },
+  "fonti": [
+   {
+    "video": "P_8z8_wO2y8",
+    "minuti": [
+     "0:00",
+     "7:40"
+    ],
+    "verifica": false
+   }
+  ]
+ }
+]

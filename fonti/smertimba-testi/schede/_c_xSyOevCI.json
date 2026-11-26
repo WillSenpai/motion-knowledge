@@ -1,0 +1,25 @@
+{
+ "video": "_c_xSyOevCI",
+ "titolo": "Add Text Behind Moving Object in After Effects | Rotobrush Tutorial",
+ "tecniche": [
+  {
+   "nome": "Text behind moving subject via Roto Brush",
+   "categoria": "testo",
+   "principio": "Roto Brush isola il soggetto per tutta la clip; il video originale sotto, la copia scontornata sopra e il testo nel mezzo: il testo appare dietro la persona in movimento.",
+   "passi_ae": [
+    "Roto Brush: pennellata, Alt per togliere, Quality Best",
+    "Propagare frame per frame, Freeze",
+    "Duplicare video, togliere roto alla copia di sotto",
+    "Testo fra i due livelli"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:00",
+    "3:15"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Già in libreria come text-behind-subject / rotoscope."
+}

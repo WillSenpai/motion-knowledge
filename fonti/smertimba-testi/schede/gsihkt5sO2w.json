@@ -1,0 +1,36 @@
+{
+ "video": "gsihkt5sO2w",
+ "titolo": "Easy Neon Glow Tutorial in After Effects | No Plugins",
+ "tecniche": [
+  {
+   "nome": "Stacked drop shadow neon glow",
+   "categoria": "testo",
+   "principio": "Sette Drop Shadow con distanza 0, opacità 100 e softness crescente 10, 50, 100, 200, 400, 1000, 2000 (l'ultima opacità 50) creano un bagliore neon morbido su testo sottile; il colore è legato a un Color Control.",
+   "passi_ae": [
+    "Font sottile (Montserrat Thin)",
+    "Color Control",
+    "Drop Shadow: colore legato via pick whip, opacità 100, distanza 0, softness 10",
+    "Duplicati: 50, 100, 200, 400, 1000, 2000 (opacità 50)"
+   ],
+   "valori": {
+    "softness": [
+     10,
+     50,
+     100,
+     200,
+     400,
+     1000,
+     2000
+    ],
+    "ultima_opacita": 50
+   },
+   "minuti": [
+    "0:00",
+    "2:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

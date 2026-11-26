@@ -1,0 +1,37 @@
+{
+ "video": "KlwOili8Txo",
+ "titolo": "How to ADD SHAKE TO TEXT in After Effects",
+ "tecniche": [
+  {
+   "nome": "Wiggly position shake",
+   "categoria": "testo",
+   "principio": "Animatore di posizione (20,20) con wiggly selector: ogni carattere trema a caso; Based On Words muove le parole intere; Wiggles/Second regola la velocità.",
+   "passi_ae": [
+    "Animate > Position 20,20",
+    "Add > Selector > Wiggly",
+    "Based On: Words (facoltativo)",
+    "Wiggles/Second 30 per più veloce",
+    "Motion blur",
+    "Position 50,50 per più movimento"
+   ],
+   "valori": {
+    "position_amp": [
+     20,
+     20
+    ],
+    "wiggles_per_second": 30,
+    "position_amp_forte": [
+     50,
+     50
+    ]
+   },
+   "minuti": [
+    "0:00",
+    "0:56"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

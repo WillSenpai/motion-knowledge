@@ -1,0 +1,197 @@
+{
+ "video": "lRYGnwitZpY",
+ "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial",
+ "tecniche": [
+  {
+   "nome": "Range-ramp text reveal from bottom",
+   "categoria": "testo",
+   "principio": "Y +100, opacità 0, offset -100→100% in 1 s, Ramp Up, Ease High 50, Ease Low 100.",
+   "passi_ae": [
+    "Position Y 100, opacità 0",
+    "Offset -100 → 100% in 1 s",
+    "Ramp Up, Ease High 50, Ease Low 100",
+    "Motion blur"
+   ],
+   "valori": {
+    "position_y": 100
+   },
+   "minuti": [
+    "0:15",
+    "1:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Per-character scale-up ramp",
+   "categoria": "testo",
+   "principio": "Scala 0% a rampa, Ease High 50, Ease Low 100.",
+   "passi_ae": [
+    "Scale 0%",
+    "Offset -100 → 100%",
+    "Ramp Up 50/100"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:00",
+    "1:25"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Random flicker reveal smoothness 0",
+   "categoria": "testo",
+   "principio": "Opacità 0, Smoothness 0, Randomize Order, Start 0→100% e Random Seed 0→50 in 1 s.",
+   "passi_ae": [
+    "Opacity 0",
+    "Smoothness 0, Randomize Order",
+    "Start 0 → 100%, Random Seed 0 → 50 in 1 s"
+   ],
+   "valori": {
+    "random_seed": [
+     0,
+     50
+    ]
+   },
+   "minuti": [
+    "1:25",
+    "2:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Smooth fade ramp",
+   "categoria": "testo",
+   "principio": "Opacità 0, offset -100→100% in 1 s, Ramp Up, Ease 25/25.",
+   "passi_ae": [
+    "Opacity 0",
+    "Offset -100 → 100%",
+    "Ramp Up, Ease 25/25"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:00",
+    "2:20"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Typewriter preset",
+   "categoria": "testo",
+   "principio": "Preset Typewriter, primo keyframe all'inizio, secondo a 1 s.",
+   "passi_ae": [
+    "Typewriter preset",
+    "Keyframe 0 → 1 s"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:20",
+    "2:45"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Whole-layer scale pop 0-125-100",
+   "categoria": "testo",
+   "principio": "Anchor al centro, scala 0→125% in 3-4 f → 100% in 3-4 f; ideale per sottotitoli.",
+   "passi_ae": [
+    "Anchor centro",
+    "Scale 0 → 125 → 100 (3-4 f ciascuno)",
+    "Motion blur"
+   ],
+   "valori": {
+    "scale": [
+     0,
+     125,
+     100
+    ]
+   },
+   "minuti": [
+    "2:45",
+    "3:20"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Mask slide-up text reveal with speed graph",
+   "categoria": "testo",
+   "principio": "Maschera rettangolare sopra il testo, posizione dal basso fuori maschera → 0 in 1 s, maniglia seconda a sinistra.",
+   "passi_ae": [
+    "Maschera rettangolo metà superiore",
+    "Position Y fuori → 0 in 1 s",
+    "F9, maniglia a sinistra"
+   ],
+   "valori": {},
+   "minuti": [
+    "3:20",
+    "4:20"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Snappy rise with tracking collapse",
+   "categoria": "testo",
+   "principio": "Y +100, tracking -110, opacità 0, Start 0→100% in 1 s con maniglie a sinistra e a destra all'80%.",
+   "passi_ae": [
+    "Position 100, Tracking -110, Opacity 0",
+    "Start 0 → 100% in 1 s",
+    "F9, influenze 100/80"
+   ],
+   "valori": {
+    "tracking": -110,
+    "influence": 80
+   },
+   "minuti": [
+    "4:20",
+    "5:05"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Per-character 3D flip reveal",
+   "categoria": "testo",
+   "principio": "Per-character 3D, rotazione Y -90 e opacità 0, rampa 1 s Ease 50/100.",
+   "passi_ae": [
+    "Enable Per-character 3D",
+    "Rotation Y -90, opacity 0",
+    "Ramp Up, Ease 50/100"
+   ],
+   "valori": {
+    "rotation_y": -90
+   },
+   "minuti": [
+    "5:05",
+    "5:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Random blur reveal",
+   "categoria": "testo",
+   "principio": "Blur 200 e opacità 0 a rampa con Ease 0/0 e Randomize Order.",
+   "passi_ae": [
+    "Blur 200, opacity 0",
+    "Offset -100 → 100%",
+    "Ramp Up, Ease 0/0, Randomize Order"
+   ],
+   "valori": {
+    "blur": 200
+   },
+   "minuti": [
+    "5:30",
+    "6:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Raccolta di 10 varianti già viste."
+}

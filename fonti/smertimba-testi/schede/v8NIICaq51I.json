@@ -1,0 +1,52 @@
+{
+ "video": "v8NIICaq51I",
+ "titolo": "Animated Title Tutorial in After Effects | Text Animation",
+ "tecniche": [
+  {
+   "nome": "Center-line split title with matte halves",
+   "categoria": "testo",
+   "principio": "Due righe divise dalla linea orizzontale centrale: un rettangolo (nascosto) sulla metà inferiore fa da Set Matte, invertito per la riga sopra; la riga alta sale dal basso (Y 120) e la bassa scende dall'alto (Y -120) con tracking -100 e Start 0→100% in 2 s a picco centrale, la seconda sfasata di 15 f; null scala 100→90%; skew -8; uscita = precomp duplicato con Time Reverse Layer.",
+   "passi_ae": [
+    "Due parole sopra/sotto la linea centrale",
+    "Rettangolo metà inferiore nascosto, Set Matte su entrambi (invert per la prima)",
+    "Animator: Position 120 (prima), -120 (seconda), Tracking -100",
+    "Start 0 → 100% in 2 s, F9 maniglie all'interno, seconda +15 f",
+    "Null scala 100 → 90 (1:15 → 3:15)",
+    "Transform skew -8",
+    "Precomp, trim, duplicato con Time Reverse Layer per l'uscita"
+   ],
+   "valori": {
+    "position_y": 120,
+    "tracking": -100,
+    "durata_s": 2,
+    "delay_frames": 15,
+    "skew": -8,
+    "scala_finale": 90
+   },
+   "minuti": [
+    "0:00",
+    "6:45"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Reverse-duplicate outro",
+   "categoria": "flusso-di-lavoro",
+   "principio": "L'uscita si ottiene duplicando il precomp dell'entrata, mettendolo dopo e invertendolo con Time Reverse Layer.",
+   "passi_ae": [
+    "Precompose, Trim Comp to Work Area",
+    "Ctrl+D, spostare dopo",
+    "Time > Time Reverse Layer"
+   ],
+   "valori": {},
+   "minuti": [
+    "5:10",
+    "6:20"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

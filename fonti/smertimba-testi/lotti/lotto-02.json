@@ -1,0 +1,249 @@
+[
+ {
+  "id": "motion-234",
+  "slug": "lettere-cadono-rimbalzano",
+  "nome": "Lettere che cadono e rimbalzano",
+  "categoria": "testo",
+  "frequenza": 3,
+  "sintesi": "Le lettere arrivano una a una (Y -100/-200 dall'alto o +100 dal basso, scala Y 0 → 100) con un rimbalzo smorzato: con un expression selector di overshoot (frequency 1 = lento, 10 = nervoso; decay 5 ideale) oppure senza espressioni con tre animatori di posizione (-100, +50, -10) sfasati di 5 frame più una dissolvenza di 0,5 s.",
+  "capacita": [
+   "translate",
+   "opacity",
+   "scale",
+   "text-split",
+   "expression-bounce"
+  ],
+  "passi_ae": [
+   "Animate > Position, Add Scale, Add Opacity, Add Selector > Expression",
+   "Amount: espressione overshoot dalla descrizione",
+   "Position Y 100, Scale [100, 0], Opacity 0",
+   "Frequency 1-10, Decay ~5",
+   "Save Animation Preset sull'animatore",
+   "Animate > Position, Add > Opacity",
+   "Add > Selector > Expression",
+   "Amount: espressione bounce dal commento",
+   "Position Y -200, opacità 0",
+   "Motion blur",
+   "Animator 1 Position Y -100, offset -100→100% in 1 s, Ramp Down, Ease High 100",
+   "Ctrl+D Animator 2 Y +50, Ease 50/50"
+  ],
+  "valori": {
+   "position_y": -200,
+   "scale_y_pct": 0,
+   "frequency": 1,
+   "decay": 5,
+   "bounce_y": [
+    -100,
+    50,
+    -10
+   ],
+   "delay_frames": 5,
+   "fade_s": 0.5
+  },
+  "fonti": [
+   {
+    "video": "9xI9Yn6TE4A",
+    "minuti": [
+     "0:00",
+     "3:05"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "A-yrKA46g4U",
+    "minuti": [
+     "0:00",
+     "1:05"
+    ],
+    "verifica": true
+   },
+   {
+    "video": "rDwdXeouQVU",
+    "minuti": [
+     "0:00",
+     "2:35"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-235",
+  "slug": "random-order-char-reveal",
+  "nome": "Lettere in ordine casuale (dissolvenza in e out)",
+  "categoria": "testo",
+  "frequenza": 2,
+  "sintesi": "Rampa con Ease 50/50 e Randomize Order: le lettere compaiono (anche salendo dal basso) in ordine casuale, il Random Seed cambia l'ordine; un animatore duplicato con Ramp Down e seed diverso, sfasato di circa 2 s, le fa svanire in un altro ordine casuale.",
+  "capacita": [
+   "opacity",
+   "translate",
+   "text-split",
+   "stagger-order"
+  ],
+  "passi_ae": [
+   "Position Y +, opacità 0%",
+   "Offset -100% → 100% in qualche secondo",
+   "Ramp Up, Ease High 50%, Ease Low 50%",
+   "Randomize Order on, Random Seed",
+   "Motion blur",
+   "Animate > Opacity 0%",
+   "Offset -100% → 100%",
+   "Ramp Up, Ease 50/50, Randomize Order",
+   "Ctrl+D, Animator 2: Ramp Down, Random Seed ≠ 0",
+   "Keyframe animator 2 spostati a ~2 s"
+  ],
+  "valori": {
+   "ease_high": 50,
+   "ease_low": 50,
+   "uscita_dopo_s": 2
+  },
+  "fonti": [
+   {
+    "video": "0G3NjWK_mDU",
+    "minuti": [
+     "0:00",
+     "1:00"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "LfsQU7O6NYE",
+    "minuti": [
+     "0:00",
+     "1:15"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-236",
+  "slug": "random-flicker-reveal",
+  "nome": "Lampi casuali delle lettere (flicker reveal)",
+  "categoria": "testo",
+  "frequenza": 2,
+  "sintesi": "Opacità 0, Smoothness 0%, Randomize Order, Start 0 → 100% e Random Seed 0 → 25/50 in 1 s: le lettere si accendono a scatti in ordine casuale e cambiante. Variante: copia solo contorno (stroke 1 px) con seed diverso sopra la piena, e due Glow (default + raggio 500).",
+  "capacita": [
+   "opacity",
+   "text-split",
+   "stagger-order",
+   "glow"
+  ],
+  "passi_ae": [
+   "Opacity 0",
+   "Smoothness 0, Randomize Order",
+   "Start 0 → 100%, Random Seed 0 → 50 in 1 s",
+   "Animate > Opacity 0",
+   "Start 0 → 100% in 1 s",
+   "Randomize Order, Random Seed 0 → 25",
+   "Smoothness 0%",
+   "Ctrl+D: copia No Fill, stroke 1 px bianco, seed spostato a 50",
+   "Adjustment layer Glow + Glow radius 500"
+  ],
+  "valori": {
+   "random_seed": [
+    0,
+    25
+   ],
+   "durata_s": 1,
+   "seed_copia": 50,
+   "smoothness": 0,
+   "stroke_px": 1,
+   "glow2_radius": 500
+  },
+  "fonti": [
+   {
+    "video": "lRYGnwitZpY",
+    "minuti": [
+     "1:25",
+     "2:00"
+    ],
+    "verifica": false
+   },
+   {
+    "video": "leryJQre62o",
+    "minuti": [
+     "0:00",
+     "3:50"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-237",
+  "slug": "stretch-pop-larghezza",
+  "nome": "Pop stirato in larghezza",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Effetto Transform con scala non uniforme: larghezza 0 → 125 in 3 frame → 100 in 3 frame, altezza fissa: il testo si spalanca in orizzontale con un superamento; shutter angle alto per il motion blur; salvato come preset.",
+  "capacita": [
+   "scale-xy"
+  ],
+  "passi_ae": [
+   "Effect Transform sul testo",
+   "Uncheck Uniform Scale",
+   "Scale Width 0 → 125 (3 frame) → 100 (3 frame)",
+   "Uncheck Use Composition Shutter Angle, alzarlo",
+   "Animation > Save Animation Preset"
+  ],
+  "valori": {
+   "scale_width": [
+    0,
+    125,
+    100
+   ],
+   "frame_per_tratto": 3
+  },
+  "fonti": [
+   {
+    "video": "F-1PmHuIwrs",
+    "minuti": [
+     "0:00",
+     "0:58"
+    ],
+    "verifica": false
+   }
+  ]
+ },
+ {
+  "id": "motion-238",
+  "slug": "lettere-quattro-direzioni-scie",
+  "nome": "Lettere da quattro direzioni con stiramento e scie",
+  "categoria": "testo",
+  "frequenza": 1,
+  "sintesi": "Ogni lettera è un livello: la prima entra da sinistra, l'ultima da destra, quelle centrali dall'alto e dal basso arrivando stirate in verticale (anchor sul bordo opposto) e tornando al 100% in 20 frame con un rimbalzo inerziale; tratti bianchi (44 px) che si disegnano e si cancellano in 15 frame fanno da scie di velocità.",
+  "capacita": [
+   "translate",
+   "scale-xy",
+   "trim-path",
+   "expression-bounce"
+  ],
+  "passi_ae": [
+   "Una lettera per livello",
+   "Anchor U in basso, M in alto",
+   "Position da fuori schermo (4 direzioni) → posto a 20 f",
+   "Scala Y U e M da molto stirata → 100",
+   "Espressione inertial bounce (commento) su ogni proprietà",
+   "F9, prima maniglia tutta a destra",
+   "Linea stroke 44 px: trim Start/End 0 → 100 in 15 f, start +3-4 f, rotazione 180 per U",
+   "Motion blur"
+  ],
+  "valori": {
+   "durata_frames": 20,
+   "trail_stroke": 44,
+   "trail_frames": 15,
+   "trail_offset_frames": 3.5
+  },
+  "fonti": [
+   {
+    "video": "hs5ikCOqCG0",
+    "minuti": [
+     "0:00",
+     "7:10"
+    ],
+    "verifica": true
+   }
+  ]
+ }
+]

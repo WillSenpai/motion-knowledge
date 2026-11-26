@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-228",
+  "slug": "tracking-collapse-reveal",
+  "name": "Rivelazione dal tracking compresso",
+  "category": "testo",
+  "version": "1.0.0",
+  "description": "Le lettere partono sovrapposte al centro della parola (Tracking -100 di After Effects), più in basso e trasparenti; il range selector Start le libera una dopo l'altra e ognuna scatta al suo posto con una curva a picco centrale (maniglie del Speed Graph verso l'interno): la parola si apre dal centro e sale. Tracking = traslazione per lettera con step centrato sul keyframe iniziale.",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+  "duration": {"param": "durationInFrames"},
+  "units": {"time": "fotogrammi interi", "translate": "px", "compressione": "px per lettera (avvicinamento verso il centro)", "fontSize": "px"},
+  "parameters": {
+    "text": {"type": "string", "default": "SNAPPY", "label": "Testo"},
+    "durationInFrames": {"type": "integer", "default": 30, "min": 8, "max": 300, "label": "Durata (fotogrammi)"},
+    "staggerFrames": {"type": "integer", "default": 2, "min": 0, "max": 10, "label": "Ritardo tra lettere (fotogrammi)"},
+    "staggerOrder": {"type": "enum", "options": ["normal", "center", "random", "reverse"], "default": "normal", "label": "Ordine delle lettere"},
+    "compressione": {"type": "number", "default": 95, "min": 0, "max": 300, "step": 1, "unit": "px", "label": "Compressione del tracking (px per lettera)"},
+    "salita": {"type": "number", "default": 100, "min": -400, "max": 400, "step": 1, "unit": "px", "label": "Spostamento iniziale in Y (px)"},
+    "easing": {"type": "easing", "default": "power4.inOut", "suggested": ["power4.inOut", "expo.inOut", "power3.out", "expo.out"], "label": "Curva (picco centrale = snappy)"},
+    "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+    "fontSize": {"type": "number", "default": 150, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+    "color": {"type": "color", "default": "#f4efe6", "label": "Colore del testo"},
+    "background": {"type": "color", "default": "#101318", "label": "Sfondo"}
+  },
+  "elements": [
+    {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+    {"id": "chars", "type": "text-split", "parent": "frame", "split": "chars", "text": {"param": "text"},
+     "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}}
+  ],
+  "tracks": [
+    {"element": "chars", "property": "translate", "unit": "px", "stagger": {"param": "staggerFrames"}, "staggerOrder": {"param": "staggerOrder"}, "stepOrigin": "center",
+     "keyframes": [
+       {"t": 0, "value": [0, {"param": "salita"}], "step": [{"param": "compressione", "scale": -1}, 0]},
+       {"t": 1, "value": [0, 0], "easing": {"param": "easing"}}
+     ]},
+    {"element": "chars", "property": "opacity", "stagger": {"param": "staggerFrames"}, "staggerOrder": {"param": "staggerOrder"},
+     "keyframes": [
+       {"t": 0, "value": 0},
+       {"t": 0.45, "value": 1, "easing": "power2.out"}
+     ]}
+  ],
+  "states": {
+    "initial": "Lettere ammassate al centro della parola (ognuna spostata verso il centro di (i - centro) × compressione px), abbassate di `salita` px, opacità 0.",
+    "final": "Parola con spaziatura naturale, a riposo, opacità 1."
+  },
+  "constraints": [
+    "Il tracking è una traslazione per lettera: step del keyframe iniziale = -compressione × (i - (n-1)/2). Con lettere di larghezza molto diversa la sovrapposizione iniziale non è perfetta (in After Effects il tracking segue le larghezze reali).",
+    "compressione ≈ larghezza media della lettera per sovrapporle del tutto (Arial Black 150 px ≈ 95 px); valori stimati, non citati nei tutorial.",
+    "Easing power4.inOut è la resa stimata delle maniglie del Speed Graph tirate verso l'interno (picco al centro); expo.out per la variante con picco a sinistra.",
+    "durationInFrames - staggerFrames × (lettere - 1) ≥ 2."
+  ],
+  "requires": ["easing-curves"],
+  "validation": {
+    "checks": [
+      {"frame": 0, "element": "chars", "child": 0, "property": "opacity", "equals": 0},
+      {"frame": 0, "element": "chars", "child": 0, "property": "translate", "equals": [237.5, 100], "when": {"text": "SNAPPY", "compressione": 95, "salita": 100}},
+      {"frame": "end", "element": "chars", "child": "last", "property": "translate", "equals": [0, 0]},
+      {"frame": "end", "element": "chars", "child": "last", "property": "opacity", "equals": 1}
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 5 video (voce di catalogo «tracking-collapse-reveal»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "tracking-collapse-reveal",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 5
+ },
+ "video": [
+  {
+   "id": "zJIgPIOk6nI",
+   "titolo": "Smooth Text Animation in After Effects | Text Reveal Animation | Title Animation (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=zJIgPIOk6nI&t=0s",
+   "minuti": [
+    "0:00",
+    "1:20"
+   ]
+  },
+  {
+   "id": "50jjngdM1Eo",
+   "titolo": "5 Title Animations in After Effects | After Effects Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=50jjngdM1Eo&t=65s",
+   "minuti": [
+    "1:05",
+    "2:20"
+   ]
+  },
+  {
+   "id": "JngZAn0gcQk",
+   "titolo": "Snappy Text Animation in After Effects | After Effects Text Animation (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=JngZAn0gcQk&t=0s",
+   "minuti": [
+    "0:00",
+    "1:22"
+   ]
+  },
+  {
+   "id": "lRYGnwitZpY",
+   "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=lRYGnwitZpY&t=260s",
+   "minuti": [
+    "4:20",
+    "5:05"
+   ]
+  },
+  {
+   "id": "y8LWMIcfZbQ",
+   "titolo": "Snappy Text Animation Tutorial in After Effects | Typography Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=y8LWMIcfZbQ&t=0s",
+   "minuti": [
+    "0:00",
+    "3:10"
+   ]
+  }
+ ],
+ "principio": "Ogni lettera parte spostata verso il centro della parola di (i - centro) × compressione e più in basso; uno stagger (anche in ordine casuale o dal centro) le libera e ognuna scatta al suo posto con una curva a picco centrale.",
+ "passi_ae": [
+  "Paragraph center",
+  "Animate > Tracking -100, Add > Opacity 0",
+  "Range Start 0 → 100% in 1 s",
+  "F9, speed graph: maniglie verso l'interno",
+  "Motion blur",
+  "Position Y 150, Tracking -110, Opacity 0",
+  "Start 0 → 100% in 1 s, F9, maniglie all'interno",
+  "Tracking -110, opacity 0",
+  "Animate > Position Y 100, Add Opacity, Add Tracking -100",
+  "Opacity 0"
+ ],
+ "keywords": [
+  "tracking",
+  "spaziatura",
+  "lettere",
+  "sovrapposte",
+  "centro",
+  "compresso",
+  "aprono",
+  "salgono",
+  "snappy",
+  "scattante",
+  "rivelazione",
+  "testo",
+  "titolo",
+  "letter spacing",
+  "collapse",
+  "reveal",
+  "ordine casuale",
+  "randomize order",
+  "range selector"
+ ],
+ "related": [
+  "text-tracking-expansion",
+  "character-stagger",
+  "text-slide-eased-peak"
+ ],
+ "difficolta": "media",
+ "guardato": "26/11: fogli default, ordine-casuale e dal-centro guardati; lettere ammassate al centro che si aprono e salgono, ordine casuale visibile (I e A per prime); SSIM ≥ 0,99999 tra i motori",
+ "derived_from": [
+  "character-stagger"
+ ],
+ "alternative_to": [
+  "text-tracking-expansion"
+ ],
+ "requires": [
+  "easing-curves"
+ ]
+}

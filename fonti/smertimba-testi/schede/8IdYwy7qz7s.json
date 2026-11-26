@@ -1,0 +1,28 @@
+{
+ "video": "8IdYwy7qz7s",
+ "titolo": "Text Fade In and Fade Out Animation Tutorial in After Effects | Text Animation | No Plugins",
+ "tecniche": [
+  {
+   "nome": "Left-to-right fade in and fade out with two animators",
+   "categoria": "testo",
+   "principio": "Animatore opacità 0% a rampa (Ease 50/50) rivela da sinistra a destra in 1 s; duplicato con Ramp Down e keyframe a 2 s lo fa svanire nello stesso verso; righe diverse si incatenano duplicando il livello.",
+   "passi_ae": [
+    "Animate > Opacity 0",
+    "Offset -100 → 100% in 1 s, Ramp Up, Ease 50/50",
+    "Ctrl+D, Animator 2 keyframe a 2 s, Ramp Down",
+    "Duplicare livello per la riga successiva"
+   ],
+   "valori": {
+    "durata_s": 1,
+    "uscita_s": 2
+   },
+   "minuti": [
+    "0:00",
+    "2:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

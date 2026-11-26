@@ -1,0 +1,24 @@
+{
+ "video": "Yc2KvUguMuQ",
+ "titolo": "How To Make TYPEWRITER Effect in After Effects",
+ "tecniche": [
+  {
+   "nome": "Typewriter preset",
+   "categoria": "testo",
+   "principio": "Preset Typewriter: i caratteri compaiono uno alla volta tra due keyframe; la distanza tra i keyframe regola la velocità.",
+   "passi_ae": [
+    "Effects & Presets: Typewriter sul testo",
+    "U per vedere i due keyframe",
+    "Spostare il secondo keyframe per cambiare velocità"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:00",
+    "0:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

@@ -1,0 +1,70 @@
+{
+ "video": "OknCLOVI9RY",
+ "titolo": "5 BEST TEXT ANIMATION PRESETS in After Effects",
+ "tecniche": [
+  {
+   "nome": "Slow fade on preset",
+   "categoria": "testo",
+   "principio": "Preset Slow Fade On: dissolvenza morbida delle lettere in sequenza.",
+   "passi_ae": [
+    "Animation Presets > Text > Animate In > Slow Fade On"
+   ],
+   "valori": {},
+   "minuti": [
+    "0:50",
+    "1:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Scale in from point preset",
+   "categoria": "testo",
+   "principio": "Preset Scale In From Point: le lettere crescono da un punto (centro; con Scale Animator Point 0 da sinistra).",
+   "passi_ae": [
+    "Animate In: Scale In From Point",
+    "Scale Animator Point 0 per partire da sinistra",
+    "Motion blur"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:00",
+    "1:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "Evaporate reversed (blur in)",
+   "categoria": "testo",
+   "principio": "Preset Evaporate Out (blur) invertito con Time Reverse Keyframes: le lettere entrano da sfocate e sparse.",
+   "passi_ae": [
+    "Blurs > Evaporate Out",
+    "Time Reverse Keyframes"
+   ],
+   "valori": {},
+   "minuti": [
+    "1:30",
+    "2:05"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  },
+  {
+   "nome": "3D rotate by character X preset",
+   "categoria": "testo",
+   "principio": "Preset 3D Rotate by Character X: ogni lettera gira come una carta su X.",
+   "passi_ae": [
+    "3D Text > 3D Rotating in by Character X"
+   ],
+   "valori": {},
+   "minuti": [
+    "2:05",
+    "2:25"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Preset di AE: utili come riferimento, il typewriter già noto."
+}

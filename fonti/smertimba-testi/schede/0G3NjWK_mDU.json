@@ -1,0 +1,29 @@
+{
+ "video": "0G3NjWK_mDU",
+ "titolo": "Smooth Randomized Text Animation in After Effects",
+ "tecniche": [
+  {
+   "nome": "Random-order range-ramp reveal",
+   "categoria": "testo",
+   "principio": "Reveal a rampa (Y in basso, opacità 0) con Ease High/Low 50% e Randomize Order: le lettere compaiono in ordine casuale; Random Seed cambia l'ordine.",
+   "passi_ae": [
+    "Position Y +, opacità 0%",
+    "Offset -100% → 100% in qualche secondo",
+    "Ramp Up, Ease High 50%, Ease Low 50%",
+    "Randomize Order on, Random Seed",
+    "Motion blur"
+   ],
+   "valori": {
+    "ease_high": 50,
+    "ease_low": 50
+   },
+   "minuti": [
+    "0:00",
+    "1:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

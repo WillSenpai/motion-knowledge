@@ -1,0 +1,31 @@
+{
+ "video": "IDWLfMn1Msw",
+ "titolo": "Turbulent Displace Text Effect in After Effects | NO PLUGINS | Text Effects for TIKTOK",
+ "tecniche": [
+  {
+   "nome": "Turbulent displace boiling text with time expression and double glow",
+   "categoria": "testo",
+   "principio": "Turbulent Displace amount 15 size 15 con Random Seed = time*5: il testo cambia deformazione a scatti; due Glow (default + raggio 600) lo fanno brillare. Split layer per cambiare parola mantenendo l'effetto.",
+   "passi_ae": [
+    "Turbulent Displace Amount 15, Size 15",
+    "Alt+clic Random Seed: time*5",
+    "Glow default, duplicato con Glow Radius 600",
+    "Ctrl+Shift+D per dividere e cambiare testo"
+   ],
+   "valori": {
+    "amount": 15,
+    "size": 15,
+    "seed_expression": "time*5",
+    "glow2_radius": 600,
+    "fps": 60
+   },
+   "minuti": [
+    "0:00",
+    "1:45"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

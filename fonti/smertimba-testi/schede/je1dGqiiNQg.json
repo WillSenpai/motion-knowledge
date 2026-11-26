@@ -1,0 +1,39 @@
+{
+ "video": "je1dGqiiNQg",
+ "titolo": "Slice Text Animation in After Effects | No Plugins",
+ "tecniche": [
+  {
+   "nome": "Slice text in half with diagonal split and shadow",
+   "categoria": "testo",
+   "principio": "Due copie del precomp del testo, una con maschera sulla metà superiore e l'altra con la stessa maschera invertita; in 15 frame la metà alta va a (+20, -10) e la bassa a (-20, +10) con picco a sinistra, mentre una drop shadow (softness 200) appare sulla metà superiore; un Transform skew -10 sull'insieme.",
+   "passi_ae": [
+    "Precompose testo, maschera rettangolare metà superiore",
+    "Ctrl+D: copia bottom con maschera invertita (expansion -1 se linea)",
+    "Position: top +20,-10; bottom -20,+10 in 15 f",
+    "Drop Shadow top softness 200, opacità 0→100",
+    "F9, maniglie a sinistra",
+    "Adjustment Transform Skew -10"
+   ],
+   "valori": {
+    "offset_top": [
+     20,
+     -10
+    ],
+    "offset_bottom": [
+     -20,
+     10
+    ],
+    "frame": 15,
+    "skew": -10,
+    "shadow_softness": 200
+   },
+   "minuti": [
+    "0:00",
+    "4:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

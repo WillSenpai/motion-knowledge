@@ -1,0 +1,28 @@
+{
+ "video": "JnlTu5fdaGY",
+ "titolo": "Typewriter Text Effect Tutorial in After Effects | Without Expressions",
+ "tecniche": [
+  {
+   "nome": "Typewriter via range start and smoothness 0",
+   "categoria": "testo",
+   "principio": "Animatore opacità 0% con range Start 0 → 100% in 5 s e Smoothness 0%: le lettere appaiono a scatto una dopo l'altra.",
+   "passi_ae": [
+    "Animate > Opacity 0%",
+    "Range Start 0% → 100% (0-5 s)",
+    "Advanced Smoothness 0%",
+    "Spostare keyframe finale per la velocità"
+   ],
+   "valori": {
+    "durata_s": 5,
+    "smoothness": 0
+   },
+   "minuti": [
+    "0:00",
+    "1:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

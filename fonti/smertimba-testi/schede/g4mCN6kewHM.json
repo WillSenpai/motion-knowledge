@@ -1,0 +1,31 @@
+{
+ "video": "g4mCN6kewHM",
+ "titolo": "3D Cinematic Title Animation Tutorial in After Effects | Element 3D Text Animation",
+ "tecniche": [
+  {
+   "nome": "Element 3D chrome text random-rotation assemble",
+   "categoria": "3d",
+   "principio": "Plugin Element 3D: testo estruso cromato con ambiente; con Multi-Object le lettere partono ruotate a caso (-180) e allargate in X (1,2) e tornano al loro posto in 6 s con forte frenata; nebbia di Fractal Noise, particelle in Screen, camera che avanza in Z.",
+   "passi_ae": [
+    "Element 3D, Custom Text Path Layer",
+    "Extrude, Bevel, materiale Chrome, ambiente",
+    "Multi-Object: Rotation Random Multi -180 → 0, X Displace 1.2 → 0 in 6 s",
+    "F9, maniglie a sinistra",
+    "Fractal Noise contrast 200, brightness -50, complexity 10, scale 300, evolution 2 giri, 20%",
+    "Camera Z push in 6 s"
+   ],
+   "valori": {
+    "rotazione_casuale": -180,
+    "x_displace": 1.2,
+    "durata_s": 6
+   },
+   "minuti": [
+    "0:00",
+    "9:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Plugin a pagamento; l'assemblaggio da rotazioni casuali per lettera è esprimibile in 2D/3D CSS."
+}

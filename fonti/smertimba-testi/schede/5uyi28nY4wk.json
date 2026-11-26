@@ -1,0 +1,28 @@
+{
+ "video": "5uyi28nY4wk",
+ "titolo": "Text Reveal Animation in After Effects | Sliding Text Animation",
+ "tecniche": [
+  {
+   "nome": "Mask slide-up text reveal with speed graph",
+   "categoria": "testo",
+   "principio": "Una maschera rettangolare sopra il testo lo taglia; il testo parte sotto il bordo e sale in posizione in 1 s con easy ease e maniglia di velocità tirata a sinistra (partenza rapida, frenata lunga).",
+   "passi_ae": [
+    "Rectangle tool sul testo selezionato: maschera metà superiore, bordo appena sotto il testo",
+    "Animate > Position Y in basso fuori maschera",
+    "Keyframe → 0 dopo 1 s",
+    "F9, Speed Graph: maniglia del secondo punto a sinistra",
+    "Motion blur"
+   ],
+   "valori": {
+    "durata_s": 1
+   },
+   "minuti": [
+    "0:00",
+    "1:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

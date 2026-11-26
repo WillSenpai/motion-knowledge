@@ -1,0 +1,31 @@
+{
+ "video": "9xI9Yn6TE4A",
+ "titolo": "Smooth Bouncy Text Animation Tutorial in After Effects | Overshoot Bounce | No Plugins",
+ "tecniche": [
+  {
+   "nome": "Expression selector overshoot bounce per character (frequency/decay)",
+   "categoria": "testo",
+   "principio": "Animatore con posizione Y 100, scala Y 0% (non uniforme) e opacità 0, governato da un expression selector di overshoot: ogni lettera entra con un rimbalzo smorzato; frequency è la velocità dell'oscillazione (1 lento, 10 nervoso), decay la durata (5 ideale, 50 quasi nulla). Si salva come preset.",
+   "passi_ae": [
+    "Animate > Position, Add Scale, Add Opacity, Add Selector > Expression",
+    "Amount: espressione overshoot dalla descrizione",
+    "Position Y 100, Scale [100, 0], Opacity 0",
+    "Frequency 1-10, Decay ~5",
+    "Save Animation Preset sull'animatore"
+   ],
+   "valori": {
+    "position_y": 100,
+    "scale_y_pct": 0,
+    "frequency": 1,
+    "decay": 5
+   },
+   "minuti": [
+    "0:00",
+    "3:05"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Espressione nella descrizione, non letta: comportamento detto nel parlato."
+}

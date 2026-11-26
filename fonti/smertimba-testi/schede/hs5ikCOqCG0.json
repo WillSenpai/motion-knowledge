@@ -1,0 +1,34 @@
+{
+ "video": "hs5ikCOqCG0",
+ "titolo": "Dynamic Text Animation Tutorial in After Effects | Motion Graphics Tutorial",
+ "tecniche": [
+  {
+   "nome": "Per-letter directional entry with stretch, inertial bounce and speed trails",
+   "categoria": "testo",
+   "principio": "Ogni lettera è un livello: J entra da sinistra, P da destra, U dall'alto e M dal basso; U e M arrivano stirate in Y (anchor sul bordo opposto) e tornano al 100%; un'espressione di rimbalzo inerziale sui keyframe (20 f) aggiunge overshoot; tratti bianchi (stroke 44 px) con trim start/end 0→100% in 15 f (start sfasato 3-4 f) fanno da scie dietro U e M.",
+   "passi_ae": [
+    "Una lettera per livello",
+    "Anchor U in basso, M in alto",
+    "Position da fuori schermo (4 direzioni) → posto a 20 f",
+    "Scala Y U e M da molto stirata → 100",
+    "Espressione inertial bounce (commento) su ogni proprietà",
+    "F9, prima maniglia tutta a destra",
+    "Linea stroke 44 px: trim Start/End 0 → 100 in 15 f, start +3-4 f, rotazione 180 per U",
+    "Motion blur"
+   ],
+   "valori": {
+    "durata_frames": 20,
+    "trail_stroke": 44,
+    "trail_frames": 15,
+    "trail_offset_frames": 3.5
+   },
+   "minuti": [
+    "0:00",
+    "7:10"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Espressione non letta (inertial bounce)."
+}

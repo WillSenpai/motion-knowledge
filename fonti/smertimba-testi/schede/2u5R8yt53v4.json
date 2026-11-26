@@ -1,0 +1,27 @@
+{
+ "video": "2u5R8yt53v4",
+ "titolo": "How to add VIDEO inside TEXT | After Effects Tutorial",
+ "tecniche": [
+  {
+   "nome": "Video inside text with zoom-through",
+   "categoria": "testo",
+   "principio": "Il video usa il testo come track matte alpha; spostato l'anchor su una lettera, la scala del testo cresce in 5 s fino a riempire lo schermo (speed graph con maniglia a destra: partenza lenta, accelera): si entra attraverso la lettera fino a vedere solo il video.",
+   "passi_ae": [
+    "Track matte video = testo",
+    "Pan Behind: anchor su una parte di lettera",
+    "Scale 100% → enorme in 5 s",
+    "F9, speed graph prima maniglia tutta a destra"
+   ],
+   "valori": {
+    "durata_s": 5
+   },
+   "minuti": [
+    "0:00",
+    "1:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

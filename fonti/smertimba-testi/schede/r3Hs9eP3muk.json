@@ -1,0 +1,30 @@
+{
+ "video": "r3Hs9eP3muk",
+ "titolo": "Scale Text Animation in After Effects | Text Animation Tutorial",
+ "tecniche": [
+  {
+   "nome": "Per-character scale-up ramp",
+   "categoria": "testo",
+   "principio": "Animatore di scala 0% con range a rampa: ogni lettera cresce da 0 al 100% in sequenza, Ease High 50%, Ease Low 100%.",
+   "passi_ae": [
+    "Animate > Scale 0%",
+    "Offset -100% → 100% in 1 s",
+    "Ramp Up, Ease High 50%, Ease Low 100%",
+    "Motion blur"
+   ],
+   "valori": {
+    "scale_start_pct": 0,
+    "ease_high": 50,
+    "ease_low": 100,
+    "durata_s": 1
+   },
+   "minuti": [
+    "0:00",
+    "1:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

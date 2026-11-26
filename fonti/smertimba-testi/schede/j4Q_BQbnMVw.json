@@ -1,0 +1,32 @@
+{
+ "video": "j4Q_BQbnMVw",
+ "titolo": "Outline Text Effect Tutorial in After Effects | Text Outline Effect",
+ "tecniche": [
+  {
+   "nome": "Text behind subject with outline copy on top",
+   "categoria": "testo",
+   "principio": "Con il soggetto scontornato (Roto Brush) sopra il testo pieno, una copia del testo solo contorno sta sopra tutto: dove il soggetto copre le lettere resta visibile il contorno; un null li muove insieme e due Glow (raggio 50 e 200) sul contorno.",
+   "passi_ae": [
+    "Roto Brush sul video, Freeze",
+    "Duplicare video: sotto originale, sopra scontornato",
+    "Testo pieno fra i due",
+    "Ctrl+D testo sopra a tutto, swap fill/stroke",
+    "Null genitore dei due testi",
+    "Glow radius 50 + Glow radius 200 sul contorno"
+   ],
+   "valori": {
+    "glow_radius": [
+     50,
+     200
+    ]
+   },
+   "minuti": [
+    "0:00",
+    "3:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Richiede sagoma del soggetto (immagine con alpha)."
+}

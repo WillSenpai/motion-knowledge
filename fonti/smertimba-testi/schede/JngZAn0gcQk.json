@@ -1,0 +1,33 @@
+{
+ "video": "JngZAn0gcQk",
+ "titolo": "Snappy Text Animation in After Effects | After Effects Text Animation",
+ "tecniche": [
+  {
+   "nome": "Snappy rise with tracking collapse",
+   "categoria": "testo",
+   "principio": "Animatore posizione Y +100, tracking -100 e opacità 0 con range Start 0→100% in 1 s; speed graph con maniglia destra tutta a sinistra e sinistra al 75%: le lettere salgono e si separano di scatto.",
+   "passi_ae": [
+    "Animate > Position Y 100, Add Opacity, Add Tracking -100",
+    "Opacity 0",
+    "Start 0 → 100% in 1 s",
+    "F9, speed graph influenze 100/75",
+    "Motion blur"
+   ],
+   "valori": {
+    "position_y": 100,
+    "tracking": -100,
+    "influence": [
+     75,
+     100
+    ]
+   },
+   "minuti": [
+    "0:00",
+    "1:22"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

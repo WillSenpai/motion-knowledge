@@ -1,0 +1,28 @@
+{
+ "video": "_CEpgznn-XU",
+ "titolo": "Text Along Path Tutorial in After Effects | Text On Path",
+ "tecniche": [
+  {
+   "nome": "Text along path with first margin",
+   "categoria": "testo",
+   "principio": "Una maschera tracciata con la penna (punti curvi) diventa il percorso del testo; Perpendicular to Path orienta le lettere; First Margin animato da fuori schermo all'altro lato in 5 s fa viaggiare il testo lungo la curva.",
+   "passi_ae": [
+    "Pen tool sul testo: maschera curva",
+    "Text > Path Options > Path: Mask 1",
+    "Perpendicular to Path on, Force Alignment off",
+    "First Margin: da fuori a sinistra → fuori a destra in 5 s",
+    "Motion blur"
+   ],
+   "valori": {
+    "durata_s": 5
+   },
+   "minuti": [
+    "0:00",
+    "2:05"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

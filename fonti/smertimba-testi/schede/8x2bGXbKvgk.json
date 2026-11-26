@@ -1,0 +1,38 @@
+{
+ "video": "8x2bGXbKvgk",
+ "titolo": "Callout Title Tutorial in After Effects | Animated Call Out Title | Motion Track",
+ "tecniche": [
+  {
+   "nome": "Callout title: dot, leader lines and expanding placeholder bars",
+   "categoria": "ui",
+   "principio": "Un cerchio (stroke 5) e due linee spezzate si disegnano con trim path End 0→100% in 10 f, sfasati di 5 f; due rettangoli pieni (400x90) con anchor sul lato della linea crescono in X da 0 e i testi salgono dal basso dentro di loro (Set Matte sul rettangolo); tutto allungato a 2 s con Alt-trascina, testi con picco a sinistra.",
+   "passi_ae": [
+    "Ellisse stroke 5 al centro",
+    "Pen: line 1 e line 2",
+    "Rettangoli ph1/ph2 400x90, anchor verso la linea",
+    "Trim Paths End 0 → 100 in 10 f: dot 0, line1 5 f, line2 10 f",
+    "ph1 a 15 f: scala X 0 → 100 in 10 f; testo Y dal basso",
+    "ph2 a 20 f stessa cosa",
+    "Set Matte testo = suo rettangolo",
+    "Alt+trascina keyframe fino a 2 s, F9, testi maniglie a sinistra"
+   ],
+   "valori": {
+    "stroke_px": 5,
+    "rett": [
+     400,
+     90
+    ],
+    "trim_frames": 10,
+    "stagger_frames": 5,
+    "durata_totale_s": 2
+   },
+   "minuti": [
+    "0:00",
+    "7:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

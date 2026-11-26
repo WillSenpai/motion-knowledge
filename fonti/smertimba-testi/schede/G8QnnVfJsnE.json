@@ -1,0 +1,29 @@
+{
+ "video": "G8QnnVfJsnE",
+ "titolo": "SMOOTH TEXT Animation in After Effects",
+ "tecniche": [
+  {
+   "nome": "Range-ramp text reveal from bottom",
+   "categoria": "testo",
+   "principio": "Come il reveal a rampa: Y +150 px, opacità 0, offset -100%→100% in 1 s, Ramp Up, Ease High 25%, Ease Low 100%.",
+   "passi_ae": [
+    "Position Y 150, opacità 0",
+    "Offset -100% → 100% in 1 s",
+    "Ramp Up, Ease High 25%, Ease Low 100%",
+    "Motion blur"
+   ],
+   "valori": {
+    "position_y": 150,
+    "ease_high": 25,
+    "ease_low": 100
+   },
+   "minuti": [
+    "0:00",
+    "0:58"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Duplicato quasi identico di -VCxTi8sJ-s."
+}

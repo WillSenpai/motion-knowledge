@@ -2,7 +2,7 @@
 // su una timeline in pausa (seek deterministico, come richiede HyperFrames).
 // Gli easing sono funzioni del motore condiviso: GSAP accetta `ease: (t) => ...`, quindi la curva è identica a Remotion.
 // Nei progetti generati questo file sta in lib/ accanto a motionspec.mjs ed easing.mjs (import riscritti dal builder).
-import {risolviSpec, conPasso, stileBase, trimInCss, statoElemento, statoInCss, clipInCss, ombraInCss, maskInCss, primitiveFiltro, statoFiltro, testoCampionato} from '../shared/motionspec.mjs';
+import {risolviSpec, conPasso, stileBase, trimInCss, statoElemento, statoInCss, clipInCss, ombraInCss, maskInCss, primitiveFiltro, statoFiltro, testoCampionato, rangoStagger} from '../shared/motionspec.mjs';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -87,6 +87,8 @@ function propsGsap(proprieta, unita, v, tr = {}) {
     case 'clipCircle': return {clipPath: `circle(${v[0]}% at ${v[1]}% ${v[2]}%)`};
     case 'rotateX': return {rotationX: v};
     case 'rotateY': return {rotationY: v};
+    case 'scaleX': return {scaleX: v};
+    case 'scaleY': return {scaleY: v};
     case 'clip': return {clipPath: clipInCss(v)};
     case 'color': return {color: v};
     case 'background': return {backgroundColor: v};
@@ -113,12 +115,12 @@ export function aggiungiTween(tl, R, nodi, inizio = 0, {statoInizialeA = inizio}
     const bersagli = Array.isArray(nodi[tr.elemento]) ? nodi[tr.elemento] : [nodi[tr.elemento]];
     bersagli.forEach((el, i) => {
       const k = tr.keyframes;
-      const ritardo = i * tr.stagger;
-      tl.set(el, propsGsap(tr.proprieta, tr.unita, conPasso(k[0].valore, tr.passo, i), tr), statoInizialeA);
+      const ritardo = rangoStagger(tr, i) * tr.stagger;
+      tl.set(el, propsGsap(tr.proprieta, tr.unita, conPasso(conPasso(k[0].valore, k[0].passo, i - (tr.centroPasso || 0)), tr.passo, i - (tr.centroPasso || 0)), tr), statoInizialeA);
       for (let j = 1; j < k.length; j++) {
         const da = k[j - 1].frame + ritardo;
         const dur = (k[j].frame - k[j - 1].frame) / fps;
-        tl.to(el, {...propsGsap(tr.proprieta, tr.unita, conPasso(k[j].valore, tr.passo, i), tr), duration: dur, ease: k[j].easing, immediateRender: false}, inizio + da / fps);
+        tl.to(el, {...propsGsap(tr.proprieta, tr.unita, conPasso(conPasso(k[j].valore, k[j].passo, i - (tr.centroPasso || 0)), tr.passo, i - (tr.centroPasso || 0)), tr), duration: dur, ease: k[j].easing, immediateRender: false}, inizio + da / fps);
       }
     });
   }

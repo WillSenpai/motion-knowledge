@@ -1,0 +1,35 @@
+{
+ "video": "ZgmTOcjSs6w",
+ "titolo": "Float Shake Text in After Effects | Float Effect | Shake Effect | No Plugins",
+ "tecniche": [
+  {
+   "nome": "Wiggle position preset float and shake",
+   "categoria": "testo",
+   "principio": "Preset Wiggle Position su un precomp del testo: speed 1 e amount 20 = fluttuare lento; speed 10 amount 50 = shake. Il precomp permette di cambiare testo senza interrompere il movimento.",
+   "passi_ae": [
+    "Precompose del testo",
+    "Preset Wiggle - Position",
+    "Float: speed 1, amount 20",
+    "Shake: speed 10, amount 50",
+    "Shutter angle manuale per motion blur"
+   ],
+   "valori": {
+    "float": {
+     "speed": 1,
+     "amount": 20
+    },
+    "shake": {
+     "speed": 10,
+     "amount": 50
+    }
+   },
+   "minuti": [
+    "0:00",
+    "2:00"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

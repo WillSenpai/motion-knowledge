@@ -70,7 +70,7 @@
         "additionalProperties": false,
         "properties": {
           "element": {"type": "string"},
-          "property": {"enum": ["translate", "translateZ", "rotateX", "rotateY", "opacity", "scale", "rotate", "blur", "trim", "clip", "clipCircle", "color", "background", "shadow", "wiggle", "width", "height", "radius", "bgPos", "chars", "counter", "stdDeviation", "displaceScale", "baseFrequency", "seed", "shift", "mask", "maskInv", "maskPath", "d"]},
+          "property": {"enum": ["translate", "translateZ", "rotateX", "rotateY", "opacity", "scale", "scaleX", "scaleY", "rotate", "blur", "trim", "clip", "clipCircle", "color", "background", "shadow", "wiggle", "width", "height", "radius", "bgPos", "chars", "counter", "stdDeviation", "displaceScale", "baseFrequency", "seed", "shift", "mask", "maskInv", "maskPath", "d"]},
           "decimals": {"type": "integer"}, "prefix": {"type": "string"}, "suffix": {"type": "string"},
           "seed": {"type": "number", "description": "seme del rumore per wiggle"},
           "step": {"description": "repeater/text-split: incremento per copia, valore_i = valore + passo × i (numero o vettore, anche {param})"},
@@ -81,10 +81,12 @@
           "unit": {"enum": ["%", "px", "deg", ""]},
           "enabledBy": {"type": "string"},
           "stagger": {},
+          "stepOrigin": {"description": "step: 'start' (default, valore + passo × i) o 'center' (valore + passo × (i - (n-1)/2), tracking centrato)"},
+          "staggerOrder": {"description": "ordine di partenza dei figli dello stagger: normal, random (con seed), reverse, center, edges (valore o {param})"},
           "keyframes": {
             "type": "array",
             "minItems": 2,
-            "items": {"type": "object", "required": ["t", "value"], "properties": {"t": {}, "value": {}, "easing": {}}}
+            "items": {"type": "object", "required": ["t", "value"], "properties": {"t": {}, "value": {}, "easing": {}, "step": {"description": "incremento per figlio di questo keyframe (si somma allo step della traccia)"}}}
           }
         }
       }

@@ -1,0 +1,34 @@
+{
+ "video": "vYR9ESkNiWM",
+ "titolo": "Element 3D Text Tutorial in After Effects | 3D Text Animation in Element 3D",
+ "tecniche": [
+  {
+   "nome": "Element 3D layered chrome text with glowing texture and DOF",
+   "categoria": "3d",
+   "principio": "Plugin Element 3D: tre copie del testo impilate in Z (cromo davanti e dietro, nero lucido con texture di Fractal Noise Block + Find Edges in illuminazione), piano specchiato, luci 360, ambient occlusion, passaggi Illumination (Add + Glow 100) e AO (Multiply), camera orbitale e profondità di campo con focus distance animato 320 → 500.",
+   "passi_ae": [
+    "Texture comp: Fractal Noise Block contrast 400, complexity 3, time*100, Find Edges invert, Tint",
+    "Element 3D: tre modelli in Z, Chrome/Black Gloss",
+    "Illumination texture UV 4x4",
+    "Piano 10x10 mirror",
+    "Output Illumination + Glow 100 in Add; AO in Multiply",
+    "Camera DOF aperture 40, focus 320 → 500, blur 150"
+   ],
+   "valori": {
+    "focus_distance": [
+     320,
+     500
+    ],
+    "aperture": 40,
+    "blur_level": 150
+   },
+   "minuti": [
+    "0:00",
+    "11:30"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": "Plugin a pagamento: non esprimibile."
+}

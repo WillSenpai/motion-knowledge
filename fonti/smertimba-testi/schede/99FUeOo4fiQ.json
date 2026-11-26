@@ -1,0 +1,27 @@
+{
+ "video": "99FUeOo4fiQ",
+ "titolo": "Countdown Timer Tutorial in After Effects",
+ "tecniche": [
+  {
+   "nome": "Countdown timer from slider",
+   "categoria": "testo",
+   "principio": "Un'espressione su Source Text legge uno Slider Control in secondi e lo formatta mm:ss; il slider va da 60 a 0 su tutta la durata.",
+   "passi_ae": [
+    "Slider Control sul testo",
+    "Alt+clic Source Text: espressione (commento)",
+    "Expressions engine Legacy ExtendScript se errore",
+    "Slider 60 a inizio → 0 a fine"
+   ],
+   "valori": {
+    "secondi": 60
+   },
+   "minuti": [
+    "0:00",
+    "2:05"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": true
+  }
+ ],
+ "note": "Espressione nel commento, non letta."
+}

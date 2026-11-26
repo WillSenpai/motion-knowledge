@@ -1,0 +1,30 @@
+{
+ "video": "xdSx_c_V3NM",
+ "titolo": "Text Flip Animation in After Effects | Text Animation | Text Reveal",
+ "tecniche": [
+  {
+   "nome": "Per-character 3D flip reveal",
+   "categoria": "testo",
+   "principio": "Per-character 3D con rotazione Y 90° e opacità 0, range a rampa 1 s Ease 50/50: ogni lettera ruota dal profilo verso la camera; variante su X -90°. Renderer Classic 3D per il motion blur.",
+   "passi_ae": [
+    "Animate > Enable Per-character 3D",
+    "Animate > Rotation Y 90, Add Opacity 0",
+    "Offset -100 → 100% in 1 s, Ramp Up, Ease 50/50",
+    "Variante X rotation -90",
+    "Motion blur (renderer Classic 3D)"
+   ],
+   "valori": {
+    "rotation_y": 90,
+    "rotation_x_variante": -90,
+    "durata_s": 1
+   },
+   "minuti": [
+    "0:00",
+    "1:50"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}

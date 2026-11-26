@@ -1,0 +1,31 @@
+{
+ "video": "-VCxTi8sJ-s",
+ "titolo": "Smooth Text Animation in After Effects",
+ "tecniche": [
+  {
+   "nome": "Range-ramp text reveal from bottom",
+   "categoria": "testo",
+   "principio": "Animatore posizione Y +100 e opacità 0%, range selector offset -100%→100% in 1 s con Ramp Up, Ease High 25%, Ease Low 100%: lettere salgono in sequenza.",
+   "passi_ae": [
+    "Animate > Position, Add > Opacity",
+    "Position Y 100, opacità 0%",
+    "Offset -100% → 100% in 1 s",
+    "Advanced: Shape Ramp Up, Ease High 25%, Ease Low 100%",
+    "Motion blur"
+   ],
+   "valori": {
+    "position_y": 100,
+    "ease_high": 25,
+    "ease_low": 100,
+    "durata_s": 1
+   },
+   "minuti": [
+    "0:00",
+    "0:55"
+   ],
+   "osservato_o_stimato": "detto nel parlato",
+   "serve_verifica_visiva": false
+  }
+ ],
+ "note": ""
+}
