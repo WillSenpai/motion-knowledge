@@ -1,0 +1,86 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 4 video (voce di catalogo «cinematic-blur-random-reveal»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "cinematic-blur-random-reveal",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "3eZI6E2jApw",
+   "titolo": "Cinematic Text Tutorial in After Effects | Cinematic Blur Effect | Text Animation (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=3eZI6E2jApw&t=0s",
+   "minuti": [
+    "0:00",
+    "1:40"
+   ]
+  },
+  {
+   "id": "50jjngdM1Eo",
+   "titolo": "5 Title Animations in After Effects | After Effects Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=50jjngdM1Eo&t=140s",
+   "minuti": [
+    "2:20",
+    "3:15"
+   ]
+  },
+  {
+   "id": "lRYGnwitZpY",
+   "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=lRYGnwitZpY&t=330s",
+   "minuti": [
+    "5:30",
+    "6:00"
+   ]
+  },
+  {
+   "id": "OknCLOVI9RY",
+   "titolo": "5 BEST TEXT ANIMATION PRESETS in After Effects (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=OknCLOVI9RY&t=90s",
+   "minuti": [
+    "1:30",
+    "2:05"
+   ]
+  }
+ ],
+ "principio": "Animatore blur 100-200, scala 150% e opacità 0 a rampa in 1-2 s (Ease High 0, Ease Low 0/50) con Randomize Order: le lettere si mettono a fuoco e si rimpiccioliscono a caso; un secondo animatore porta il tracking da 0 a 5-10 in 3 s per una lenta espansione. Preset Evaporate invertito: stessa idea.",
+ "passi_ae": [
+  "Animate > Blur, Add Opacity, Add Scale",
+  "Scale 150, Blur 100, Opacity 0",
+  "Offset -100% → 100% in 2 s",
+  "Ramp Up, Ease High 0, Ease Low 50%, Randomize Order",
+  "Animator 2 Tracking 0 → 5-10 in 3 s",
+  "Animate > Blur 150, Add Opacity 0",
+  "Offset -100 → 100% in 1 s, Ramp Up",
+  "Ease High 0, Ease Low -50, Randomize Order",
+  "Blur 200, opacity 0",
+  "Offset -100 → 100%"
+ ],
+ "keywords": [
+  "titolo",
+  "cinematografico",
+  "sfocatura",
+  "scala",
+  "ordine",
+  "casuale",
+  "cinematic",
+  "blur",
+  "random",
+  "reveal",
+  "messa a fuoco",
+  "lettere",
+  "ordine casuale",
+  "random order",
+  "evaporate",
+  "trailer"
+ ],
+ "related": [
+  "tracking-collapse-reveal"
+ ],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio default guardato; lettere sfocate e grandi che si mettono a fuoco in ordine casuale, i due motori coincidono"
+}

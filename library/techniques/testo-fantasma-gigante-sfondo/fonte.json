@@ -1,0 +1,46 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 1 video (voce di catalogo «testo-fantasma-gigante-sfondo»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "testo-fantasma-gigante-sfondo",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "y8LWMIcfZbQ",
+   "titolo": "Snappy Text Animation Tutorial in After Effects | Typography Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=y8LWMIcfZbQ&t=150s",
+   "minuti": [
+    "2:30",
+    "4:15"
+   ]
+  }
+ ],
+ "principio": "Una copia del titolo scalata all'800%, dello stesso colore dello sfondo, con ombra morbida (distanza 0, softness 500) al 20% di opacità: un'eco tipografica gigante, appena visibile, dietro il titolo animato.",
+ "passi_ae": [
+  "Solido BG azzurro chiaro",
+  "Ctrl+D testo, scala 800%, colore = BG",
+  "Drop Shadow distanza 0, softness 500",
+  "Opacità livello 20%"
+ ],
+ "keywords": [
+  "eco",
+  "gigante",
+  "del",
+  "testo",
+  "come",
+  "sfondo",
+  "fantasma",
+  "rilievo",
+  "ombra morbida",
+  "testo enorme",
+  "ghost"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio guardato; eco gigante del testo in rilievo d'ombra sullo sfondo, titolo che compare sopra"
+}

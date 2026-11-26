@@ -1,0 +1,38 @@
+{
+  "compId": "cinematic-blur-random-reveal--sfocatura-forte",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999264
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.998933
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999197
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.999831
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.999999
+    }
+  ],
+  "creato": "2026-11-26T18:41:22.315Z",
+  "ssimMinimo": 0.998933
+}

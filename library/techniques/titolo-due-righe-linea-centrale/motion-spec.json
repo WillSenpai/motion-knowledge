@@ -1,0 +1,442 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-242",
+  "slug": "titolo-due-righe-linea-centrale",
+  "name": "Titolo su due righe che nascono dalla linea centrale",
+  "category": "testo",
+  "version": "1.0.0",
+  "description": "Due parole nascono dalla linea orizzontale centrale, ognuna visibile solo nella sua metà: la riga alta sale da sotto la linea, la bassa scende da sopra, aprendosi dal tracking compresso; la seconda parte 15 fotogrammi dopo. Zoom 100 → 90% e skew -8. Uscita = stessa animazione al contrario.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspectRatio": "9:16"
+  },
+  "duration": {
+    "param": "durationInFrames"
+  },
+  "units": {
+    "time": "fotogrammi interi",
+    "fontSize": "px"
+  },
+  "parameters": {
+    "rigaAlta": {
+      "type": "string",
+      "default": "MOTION",
+      "label": "Riga alta"
+    },
+    "rigaBassa": {
+      "type": "string",
+      "default": "DESIGN",
+      "label": "Riga bassa"
+    },
+    "durationInFrames": {
+      "type": "integer",
+      "default": 105,
+      "min": 30,
+      "max": 600,
+      "label": "Durata (fotogrammi)"
+    },
+    "staggerFrames": {
+      "type": "integer",
+      "default": 3,
+      "min": 0,
+      "max": 5,
+      "label": "Ritardo tra lettere (fotogrammi)"
+    },
+    "salita": {
+      "type": "number",
+      "default": 120,
+      "min": 0,
+      "max": 400,
+      "step": 1,
+      "unit": "px",
+      "label": "Distanza di partenza dalla posizione finale (px)"
+    },
+    "compressione": {
+      "type": "number",
+      "default": 18,
+      "min": 0,
+      "max": 150,
+      "step": 1,
+      "unit": "px",
+      "label": "Tracking iniziale (px per lettera)"
+    },
+    "skew": {
+      "type": "number",
+      "default": -8,
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "unit": "deg",
+      "label": "Inclinazione (gradi)"
+    },
+    "scalaFinale": {
+      "type": "number",
+      "default": 0.9,
+      "min": 0.5,
+      "max": 1.3,
+      "step": 0.01,
+      "label": "Scala finale"
+    },
+    "easing": {
+      "type": "easing",
+      "default": "power4.inOut",
+      "suggested": [
+        "power4.inOut",
+        "expo.inOut",
+        "expo.out"
+      ],
+      "label": "Curva delle lettere"
+    },
+    "fase": {
+      "type": "enum",
+      "options": [
+        "in",
+        "out"
+      ],
+      "default": "in",
+      "label": "Fase: entrata o uscita (inverso temporale)"
+    },
+    "coloreSecondo": {
+      "type": "color",
+      "default": "#ff7a29",
+      "label": "Colore della riga bassa"
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": "Arial Black",
+      "label": "Font"
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 170,
+      "min": 12,
+      "max": 600,
+      "step": 1,
+      "unit": "px",
+      "label": "Dimensione (px)"
+    },
+    "color": {
+      "type": "color",
+      "default": "#f4efe6",
+      "label": "Colore del testo"
+    },
+    "background": {
+      "type": "color",
+      "default": "#101318",
+      "label": "Sfondo"
+    }
+  },
+  "elements": [
+    {
+      "id": "frame",
+      "type": "frame",
+      "style": {
+        "background": {
+          "param": "background"
+        }
+      }
+    },
+    {
+      "id": "zoom",
+      "type": "group",
+      "parent": "frame"
+    },
+    {
+      "id": "skew",
+      "type": "group",
+      "parent": "zoom",
+      "style": {
+        "transform": {
+          "template": "skewX({skew}deg)"
+        }
+      }
+    },
+    {
+      "id": "metaAlta",
+      "type": "group",
+      "parent": "skew",
+      "style": {
+        "clipPath": "inset(0% 0% 50% 0%)"
+      }
+    },
+    {
+      "id": "boxAlto",
+      "type": "group",
+      "parent": "metaAlta",
+      "style": {
+        "height": "960px",
+        "alignItems": "flex-end"
+      }
+    },
+    {
+      "id": "alta",
+      "type": "text-split",
+      "parent": "boxAlto",
+      "split": "chars",
+      "text": {
+        "param": "rigaAlta"
+      },
+      "style": {
+        "fontFamily": {
+          "param": "fontFamily"
+        },
+        "fontSize": {
+          "param": "fontSize",
+          "unit": "px"
+        },
+        "color": {
+          "param": "color"
+        },
+        "lineHeight": 0.9
+      }
+    },
+    {
+      "id": "metaBassa",
+      "type": "group",
+      "parent": "skew",
+      "style": {
+        "clipPath": "inset(50% 0% 0% 0%)"
+      }
+    },
+    {
+      "id": "boxBasso",
+      "type": "group",
+      "parent": "metaBassa",
+      "style": {
+        "top": "960px",
+        "height": "960px",
+        "alignItems": "flex-start"
+      }
+    },
+    {
+      "id": "bassa",
+      "type": "text-split",
+      "parent": "boxBasso",
+      "split": "chars",
+      "text": {
+        "param": "rigaBassa"
+      },
+      "style": {
+        "fontFamily": {
+          "param": "fontFamily"
+        },
+        "fontSize": {
+          "param": "fontSize",
+          "unit": "px"
+        },
+        "color": {
+          "param": "coloreSecondo"
+        },
+        "lineHeight": 0.75
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "element": "alta",
+      "property": "translate",
+      "unit": "px",
+      "stagger": {
+        "param": "staggerFrames"
+      },
+      "stepOrigin": "center",
+      "keyframes": [
+        {
+          "t": 0,
+          "value": [
+            0,
+            {
+              "param": "salita"
+            }
+          ],
+          "step": [
+            {
+              "param": "compressione",
+              "scale": -1
+            },
+            0
+          ]
+        },
+        {
+          "t": 0.506,
+          "value": [
+            0,
+            0
+          ],
+          "easing": {
+            "param": "easing"
+          }
+        }
+      ]
+    },
+    {
+      "element": "bassa",
+      "property": "translate",
+      "unit": "px",
+      "stagger": {
+        "param": "staggerFrames"
+      },
+      "stepOrigin": "center",
+      "keyframes": [
+        {
+          "t": 0,
+          "value": [
+            0,
+            {
+              "param": "salita",
+              "scale": -1
+            }
+          ],
+          "step": [
+            {
+              "param": "compressione",
+              "scale": -1
+            },
+            0
+          ]
+        },
+        {
+          "t": 0.169,
+          "value": [
+            0,
+            {
+              "param": "salita",
+              "scale": -1
+            }
+          ],
+          "step": [
+            {
+              "param": "compressione",
+              "scale": -1
+            },
+            0
+          ]
+        },
+        {
+          "t": 0.674,
+          "value": [
+            0,
+            0
+          ],
+          "easing": {
+            "param": "easing"
+          }
+        }
+      ]
+    },
+    {
+      "element": "zoom",
+      "property": "scale",
+      "keyframes": [
+        {
+          "t": 0,
+          "value": 1
+        },
+        {
+          "t": 0.433,
+          "value": 1
+        },
+        {
+          "t": 1,
+          "value": {
+            "param": "scalaFinale"
+          },
+          "easing": "power2.inOut"
+        }
+      ]
+    }
+  ],
+  "playback": {
+    "reverseWhen": {
+      "param": "fase",
+      "equals": "out"
+    }
+  },
+  "states": {
+    "initial": "Fase in: entrambe le righe nascoste oltre la linea centrale.",
+    "final": "Fase in: le due righe a riposo attaccate alla linea centrale, scala 90%."
+  },
+  "constraints": [
+    "Set Matte reso con due gruppi a tutto quadro con clip-path statico sulla metà alta e bassa.",
+    "Interlinea 0,9 (alta) e 0,75 (bassa): le maiuscole restano a pochi px dalla linea a 170 px. Usare maiuscole senza accenti né discendenti.",
+    "Con D = 105, parole di 6 lettere e stagger 3: riga alta 0-60, riga bassa 15-75, zoom 45-104. Con lunghezze diverse gli istanti si spostano di qualche fotogramma.",
+    "salita ≤ circa 0,75 × fontSize per nascondere del tutto le righe all'inizio (120 px dal tutorial). Compressione 18 px per lettera ≈ Tracking -100 (stimato). Curve «picco centrale» = power4.inOut.",
+    "L'uscita è l'inverso temporale con easing specchiato (Time Reverse Layer)."
+  ],
+  "requires": [
+    "easing-curves",
+    "masking"
+  ],
+  "validation": {
+    "checks": [
+      {
+        "frame": 0,
+        "element": "alta",
+        "child": 0,
+        "property": "translate",
+        "equals": [
+          45,
+          120
+        ],
+        "when": {
+          "fase": "in",
+          "rigaAlta": "MOTION",
+          "compressione": 18,
+          "salita": 120
+        }
+      },
+      {
+        "frame": "end",
+        "element": "alta",
+        "child": "last",
+        "property": "translate",
+        "equals": [
+          0,
+          0
+        ],
+        "when": {
+          "fase": "in"
+        }
+      },
+      {
+        "frame": "end",
+        "element": "bassa",
+        "child": "last",
+        "property": "translate",
+        "equals": [
+          0,
+          0
+        ],
+        "when": {
+          "fase": "in"
+        }
+      },
+      {
+        "frame": 0,
+        "element": "bassa",
+        "child": 0,
+        "property": "translate",
+        "equals": [
+          0,
+          0
+        ],
+        "when": {
+          "fase": "out"
+        }
+      },
+      {
+        "frame": "end",
+        "element": "zoom",
+        "property": "scale",
+        "equals": 0.9,
+        "when": {
+          "fase": "in",
+          "scalaFinale": 0.9
+        }
+      }
+    ]
+  }
+}

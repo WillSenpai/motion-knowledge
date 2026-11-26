@@ -1,0 +1,52 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 1 video (voce di catalogo «titolo-trailer-cinematografico»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "titolo-trailer-cinematografico",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "P_8z8_wO2y8",
+   "titolo": "Cinematic Trailer Title Animation Tutorial in After Effects | No Plugins (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=P_8z8_wO2y8&t=0s",
+   "minuti": [
+    "0:00",
+    "7:40"
+   ]
+  }
+ ],
+ "principio": "Tracking da 100 (lettere ai bordi) a 0 in 6 s; dentro il testo scorre una mappa di riflessi sfocata con rilievo (CC Glass); il titolo arriva da Z -3000 a 0 in 2 s con frenata lunga e motion blur; poi un flare in Screen al 75%, nebbia al 30%, barre nere (CC Jaws), curve a S con blu, grana 2%.",
+ "passi_ae": [
+  "Tracking 100 → 0 in 6 s, F9",
+  "Mappa: Motion Tile (Tile Center X → 3000) + Gaussian 25, track matte alpha del testo",
+  "CC Glass (bump = alpha testo, softness 20, height -50, displacement -200, light 250 point)",
+  "CC Blobbylize (softness 10, cut away 5)",
+  "Curves più luminoso",
+  "Precomp 3D: Z -3000 → 0 in 2 s, maniglie a sinistra, motion blur",
+  "Lens flare Screen 0 → 75% da 2 s, nebbia Screen 30%",
+  "CC Jaws height 0, completion 75",
+  "Curves S + blu, Noise 2% non colorato"
+ ],
+ "keywords": [
+  "titolo",
+  "trailer",
+  "tracking",
+  "che",
+  "stringe",
+  "riflessi",
+  "volo",
+  "cinematografico",
+  "flare",
+  "barre nere",
+  "epico",
+  "film"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio guardato; tracking che si stringe con riflesso nel testo e flare finale; SSIM 0,989-0,991 (bagliori e gradienti), sotto soglia"
+}

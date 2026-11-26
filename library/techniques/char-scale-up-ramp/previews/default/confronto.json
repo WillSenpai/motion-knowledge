@@ -1,0 +1,33 @@
+{
+  "compId": "char-scale-up-ramp",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 1
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999988
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999892
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999999
+    }
+  ],
+  "creato": "2026-11-26T18:42:40.186Z",
+  "ssimMinimo": 0.999892
+}

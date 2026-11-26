@@ -1,0 +1,64 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 2 video (voce di catalogo «random-order-char-reveal»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "random-order-char-reveal",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "0G3NjWK_mDU",
+   "titolo": "Smooth Randomized Text Animation in After Effects (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=0G3NjWK_mDU&t=0s",
+   "minuti": [
+    "0:00",
+    "1:00"
+   ]
+  },
+  {
+   "id": "LfsQU7O6NYE",
+   "titolo": "Smooth Text Fade Animation in After Effects (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=LfsQU7O6NYE&t=0s",
+   "minuti": [
+    "0:00",
+    "1:15"
+   ]
+  }
+ ],
+ "principio": "Rampa con Ease 50/50 e Randomize Order: le lettere compaiono (anche salendo dal basso) in ordine casuale, il Random Seed cambia l'ordine; un animatore duplicato con Ramp Down e seed diverso, sfasato di circa 2 s, le fa svanire in un altro ordine casuale.",
+ "passi_ae": [
+  "Position Y +, opacità 0%",
+  "Offset -100% → 100% in qualche secondo",
+  "Ramp Up, Ease High 50%, Ease Low 50%",
+  "Randomize Order on, Random Seed",
+  "Motion blur",
+  "Animate > Opacity 0%",
+  "Offset -100% → 100%",
+  "Ramp Up, Ease 50/50, Randomize Order",
+  "Ctrl+D, Animator 2: Ramp Down, Random Seed ≠ 0",
+  "Keyframe animator 2 spostati a ~2 s"
+ ],
+ "keywords": [
+  "lettere",
+  "ordine",
+  "casuale",
+  "dissolvenza",
+  "out",
+  "random",
+  "order",
+  "char",
+  "reveal",
+  "ordine casuale",
+  "compaiono a caso",
+  "randomize order",
+  "seed",
+  "fade in fade out"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio default guardato; lettere che salgono in ordine casuale e poi svaniscono in un altro ordine"
+}

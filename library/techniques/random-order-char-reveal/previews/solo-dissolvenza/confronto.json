@@ -1,0 +1,48 @@
+{
+  "compId": "random-order-char-reveal--solo-dissolvenza",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999997
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999997
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 54,
+      "secondi": 1.8,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 67,
+      "secondi": 2.2333,
+      "ssim": 0.999995
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.999971
+    }
+  ],
+  "creato": "2026-11-26T19:07:11.151Z",
+  "ssimMinimo": 0.999971
+}

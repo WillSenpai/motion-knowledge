@@ -1,0 +1,44 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 1 video (voce di catalogo «stretch-pop-larghezza»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "stretch-pop-larghezza",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "F-1PmHuIwrs",
+   "titolo": "Stretching Text Effect in After Effects | Text Bounce Effect (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=F-1PmHuIwrs&t=0s",
+   "minuti": [
+    "0:00",
+    "0:58"
+   ]
+  }
+ ],
+ "principio": "Effetto Transform con scala non uniforme: larghezza 0 → 125 in 3 frame → 100 in 3 frame, altezza fissa: il testo si spalanca in orizzontale con un superamento; shutter angle alto per il motion blur; salvato come preset.",
+ "passi_ae": [
+  "Effect Transform sul testo",
+  "Uncheck Uniform Scale",
+  "Scale Width 0 → 125 (3 frame) → 100 (3 frame)",
+  "Uncheck Use Composition Shutter Angle, alzarlo",
+  "Animation > Save Animation Preset"
+ ],
+ "keywords": [
+  "pop",
+  "stirato",
+  "larghezza",
+  "stretch",
+  "scala non uniforme",
+  "orizzontale",
+  "superamento",
+  "overshoot"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio default guardato; il pop è rapidissimo (6 fotogrammi): nei fotogrammi campionati si vede soprattutto il motion blur, non la fase stretta"
+}

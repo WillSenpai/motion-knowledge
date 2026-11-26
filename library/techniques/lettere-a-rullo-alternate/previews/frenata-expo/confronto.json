@@ -1,0 +1,43 @@
+{
+  "compId": "lettere-a-rullo-alternate--frenata-expo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.996454
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.996896
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.997156
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.996502
+    },
+    {
+      "frame": 53,
+      "secondi": 1.7667,
+      "ssim": 0.998249
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.998501
+    }
+  ],
+  "creato": "2026-11-26T21:22:35.275Z",
+  "ssimMinimo": 0.996454
+}

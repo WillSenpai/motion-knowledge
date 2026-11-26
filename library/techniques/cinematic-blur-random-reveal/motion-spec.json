@@ -1,0 +1,60 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-229",
+ "slug": "cinematic-blur-random-reveal",
+ "name": "Titolo cinematografico: sfocatura e scala in ordine casuale",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Le lettere partono sfocate, ingrandite e trasparenti e si mettono a fuoco in ordine casuale (Randomize Order) in circa 2 s, mentre un secondo animatore allarga lentamente il tracking per 3 s. La stessa idea invertita dà Evaporate Out.",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "text": {"type": "string", "default": "CINEMATIC", "label": "Testo"},
+  "durationInFrames": {"type": "integer", "default": 90, "min": 8, "max": 600, "label": "Durata (fotogrammi)"},
+  "staggerFrames": {"type": "integer", "default": 4, "min": 0, "max": 20, "label": "Ritardo tra lettere (fotogrammi)"},
+  "seme": {"type": "integer", "default": 7, "min": 1, "max": 999, "label": "Seme dell'ordine casuale"},
+  "sfocatura": {"type": "number", "default": 100, "min": 0, "max": 300, "step": 1, "unit": "px", "label": "Sfocatura iniziale (px)"},
+  "scalaIniziale": {"type": "number", "default": 1.5, "min": 0.1, "max": 5, "step": 0.05, "label": "Scala iniziale (1.5 = 150%)"},
+  "quotaRivelazione": {"type": "number", "default": 0.5, "min": 0.05, "max": 1, "step": 0.01, "label": "Quota della finestra di ogni lettera usata per rivelarsi"},
+  "tracking": {"type": "number", "default": 8, "min": -40, "max": 80, "step": 0.5, "unit": "px", "label": "Espansione finale del tracking (px per lettera)"},
+  "easing": {"type": "easing", "default": "power3.out", "suggested": ["power3.out", "expo.out", "power2.out"], "label": "Curva della rivelazione (Ramp Up)"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 130, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+  "color": {"type": "color", "default": "#f4efe6", "label": "Colore del testo"},
+  "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "chars", "type": "text-split", "parent": "frame", "split": "chars", "text": {"param": "text"},
+   "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}}
+ ],
+ "tracks": [
+  {"element": "chars", "property": "blur", "stagger": {"param": "staggerFrames"}, "staggerOrder": "random", "seed": {"param": "seme"},
+   "keyframes": [{"t": 0, "value": {"param": "sfocatura"}}, {"t": {"param": "quotaRivelazione"}, "value": 0, "easing": {"param": "easing"}}]},
+  {"element": "chars", "property": "scale", "stagger": {"param": "staggerFrames"}, "staggerOrder": "random", "seed": {"param": "seme"},
+   "keyframes": [{"t": 0, "value": {"param": "scalaIniziale"}}, {"t": {"param": "quotaRivelazione"}, "value": 1, "easing": {"param": "easing"}}]},
+  {"element": "chars", "property": "opacity", "stagger": {"param": "staggerFrames"}, "staggerOrder": "random", "seed": {"param": "seme"},
+   "keyframes": [{"t": 0, "value": 0}, {"t": {"param": "quotaRivelazione"}, "value": 1, "easing": {"param": "easing"}}]},
+  {"element": "chars", "property": "translate", "unit": "px", "stepOrigin": "center",
+   "keyframes": [{"t": 0, "value": [0, 0], "step": [0, 0]}, {"t": 1, "value": [0, 0], "easing": "linear", "step": [{"param": "tracking"}, 0]}]}
+ ],
+ "states": {"initial": "Lettere invisibili, sfocate e al 150%.", "final": "Testo nitido a scala 100%, tracking allargato."},
+ "constraints": [
+  "blur CSS (deviazione standard) non coincide con Blurriness di After Effects: 100 px è il valore basso dell'intervallo citato (100-200).",
+  "Stagger (4 fotogrammi), quotaRivelazione (0,5), seme, curva power3.out (resa di Ramp Up, Ease High 0 / Low 50) e dimensione sono stime; il tracking 8 px per lettera interpreta il valore 5-10 come pixel (in After Effects è in millesimi di em, quindi più piccolo).",
+  "L'uscita (Evaporate Out) non è inclusa in questa spec.",
+  "durationInFrames - staggerFrames × (lettere - 1) ≥ 2."
+ ],
+ "requires": ["easing-curves"],
+ "validation": {
+  "checks": [
+   {"frame": 0, "element": "chars", "child": 0, "property": "opacity", "equals": 0},
+   {"frame": 0, "element": "chars", "child": 0, "property": "blur", "equals": 100, "when": {"sfocatura": 100}},
+   {"frame": 0, "element": "chars", "child": 0, "property": "scale", "equals": 1.5, "when": {"scalaIniziale": 1.5}},
+   {"frame": "end", "element": "chars", "child": "last", "property": "blur", "equals": 0},
+   {"frame": "end", "element": "chars", "child": "last", "property": "opacity", "equals": 1},
+   {"frame": "end", "element": "chars", "child": "last", "property": "translate", "equals": [32, 0], "when": {"text": "CINEMATIC", "tracking": 8}}
+  ]
+ }
+}

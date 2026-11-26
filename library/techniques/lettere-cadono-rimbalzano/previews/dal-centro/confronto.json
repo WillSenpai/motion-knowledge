@@ -1,0 +1,48 @@
+{
+  "compId": "lettere-cadono-rimbalzano--dal-centro",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 1
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 16,
+      "secondi": 0.5333,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 19,
+      "secondi": 0.6333,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.999999
+    }
+  ],
+  "creato": "2026-11-26T19:04:37.391Z",
+  "ssimMinimo": 0.999999
+}

@@ -1,0 +1,73 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 3 video (voce di catalogo «char-flip-3d-reveal»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "char-flip-3d-reveal",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "xdSx_c_V3NM",
+   "titolo": "Text Flip Animation in After Effects | Text Animation | Text Reveal (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=xdSx_c_V3NM&t=0s",
+   "minuti": [
+    "0:00",
+    "1:50"
+   ]
+  },
+  {
+   "id": "lRYGnwitZpY",
+   "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=lRYGnwitZpY&t=305s",
+   "minuti": [
+    "5:05",
+    "5:30"
+   ]
+  },
+  {
+   "id": "OknCLOVI9RY",
+   "titolo": "5 BEST TEXT ANIMATION PRESETS in After Effects (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=OknCLOVI9RY&t=125s",
+   "minuti": [
+    "2:05",
+    "2:25"
+   ]
+  }
+ ],
+ "principio": "Per-character 3D, rotazione Y ±90° (o X -90°) e opacità 0, range a rampa 1 s Ease 50/50 o 50/100: ogni lettera ruota dal profilo verso lo spettatore in sequenza; preset 3D Rotate by Character X.",
+ "passi_ae": [
+  "Animate > Enable Per-character 3D",
+  "Animate > Rotation Y 90, Add Opacity 0",
+  "Offset -100 → 100% in 1 s, Ramp Up, Ease 50/50",
+  "Variante X rotation -90",
+  "Motion blur (renderer Classic 3D)",
+  "Enable Per-character 3D",
+  "Rotation Y -90, opacity 0",
+  "Ramp Up, Ease 50/100",
+  "3D Text > 3D Rotating in by Character X"
+ ],
+ "keywords": [
+  "lettere",
+  "che",
+  "girano",
+  "flip",
+  "per",
+  "carattere",
+  "char",
+  "reveal",
+  "rotazione 3d",
+  "carta",
+  "asse Y",
+  "asse X",
+  "per character 3D",
+  "card flip",
+  "prospettiva"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio default guardato; lettere che entrano ruotando in Y con dissolvenza; la rotazione si legge poco nei fotogrammi campionati"
+}

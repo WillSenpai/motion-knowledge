@@ -1,0 +1,238 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-237",
+ "slug": "stretch-pop-larghezza",
+ "name": "Pop stirato in larghezza",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Il testo si spalanca in orizzontale da larghezza zero, supera la larghezza finale (125%) in 3 fotogrammi e torna al 100% in altri 3, ad altezza fissa, con sfocatura di movimento orizzontale. Effetto Transform con Uniform Scale spento in After Effects.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "POP",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 7,
+   "min": 3,
+   "max": 120,
+   "label": "Durata (fotogrammi; 7 = due tratti da 3)"
+  },
+  "picco": {
+   "type": "number",
+   "default": 1.25,
+   "min": 1,
+   "max": 2,
+   "step": 0.05,
+   "label": "Larghezza al superamento (1 = 100%)"
+  },
+  "sfocatura": {
+   "type": "number",
+   "default": 24,
+   "min": 0,
+   "max": 80,
+   "step": 1,
+   "label": "Sfocatura di movimento orizzontale (px)",
+   "unit": "px"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power3.out",
+   "suggested": [
+    "power3.out",
+    "expo.out",
+    "power4.out"
+   ],
+   "label": "Curva dell'apertura"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "label": "Dimensione (px)",
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#101318",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "mb",
+   "type": "filter",
+   "parent": "frame",
+   "attrs": {
+    "tipo": "directional-blur"
+   }
+  },
+  {
+   "id": "gruppo",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": "url(#mb)"
+   }
+  },
+  {
+   "id": "testo",
+   "type": "text",
+   "parent": "gruppo",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "testo",
+   "property": "scaleX",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": {
+      "param": "picco"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": "power2.inOut"
+    }
+   ]
+  },
+  {
+   "element": "mb",
+   "property": "stdDeviation",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "sfocatura"
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.5,
+     "value": [
+      {
+       "param": "sfocatura",
+       "scale": 0.35
+      },
+      0
+     ],
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ],
+     "easing": "power2.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo con larghezza zero (invisibile).",
+  "final": "Testo a larghezza naturale, nitido."
+ },
+ "constraints": [
+  "0 → 125 → 100 in tratti di 3 fotogrammi vengono dal tutorial (valido con durata 7; con altre durate i due tratti restano uguali). Dopo l'ultimo fotogramma il testo resta fermo.",
+  "Lo shutter angle alto è approssimato con una sfocatura direzionale orizzontale di intensità stimata.",
+  "Dimensione e curve sono stimate."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "testo",
+    "property": "scaleX",
+    "equals": 0
+   },
+   {
+    "frame": 3,
+    "element": "testo",
+    "property": "scaleX",
+    "equals": 1.25,
+    "when": {
+     "durationInFrames": 7,
+     "picco": 1.25
+    }
+   },
+   {
+    "frame": "end",
+    "element": "testo",
+    "property": "scaleX",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "mb",
+    "property": "stdDeviation",
+    "equals": [
+     0,
+     0
+    ]
+   }
+  ]
+ }
+}

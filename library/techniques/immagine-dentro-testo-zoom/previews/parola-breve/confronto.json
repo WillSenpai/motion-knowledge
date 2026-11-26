@@ -1,0 +1,38 @@
+{
+  "compId": "immagine-dentro-testo-zoom--parola-breve",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998372
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.997122
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.996808
+    },
+    {
+      "frame": 75,
+      "secondi": 2.5,
+      "ssim": 0.99309
+    },
+    {
+      "frame": 128,
+      "secondi": 4.2667,
+      "ssim": 0.986584
+    },
+    {
+      "frame": 149,
+      "secondi": 4.9667,
+      "ssim": 0.995319
+    }
+  ],
+  "creato": "2026-11-26T18:49:47.482Z",
+  "ssimMinimo": 0.986584
+}

@@ -1,0 +1,64 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 2 video (voce di catalogo «random-flicker-reveal»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "random-flicker-reveal",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 2
+ },
+ "video": [
+  {
+   "id": "lRYGnwitZpY",
+   "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=lRYGnwitZpY&t=85s",
+   "minuti": [
+    "1:25",
+    "2:00"
+   ]
+  },
+  {
+   "id": "leryJQre62o",
+   "titolo": "Flicker Text Animation Tutorial in After Effects | Flickering Text Effect (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=leryJQre62o&t=0s",
+   "minuti": [
+    "0:00",
+    "3:50"
+   ]
+  }
+ ],
+ "principio": "Opacità 0, Smoothness 0%, Randomize Order, Start 0 → 100% e Random Seed 0 → 25/50 in 1 s: le lettere si accendono a scatti in ordine casuale e cambiante. Variante: copia solo contorno (stroke 1 px) con seed diverso sopra la piena, e due Glow (default + raggio 500).",
+ "passi_ae": [
+  "Opacity 0",
+  "Smoothness 0, Randomize Order",
+  "Start 0 → 100%, Random Seed 0 → 50 in 1 s",
+  "Animate > Opacity 0",
+  "Start 0 → 100% in 1 s",
+  "Randomize Order, Random Seed 0 → 25",
+  "Smoothness 0%",
+  "Ctrl+D: copia No Fill, stroke 1 px bianco, seed spostato a 50",
+  "Adjustment layer Glow + Glow radius 500"
+ ],
+ "keywords": [
+  "lampi",
+  "casuali",
+  "delle",
+  "lettere",
+  "flicker",
+  "reveal",
+  "random",
+  "lampeggio",
+  "sfarfallio",
+  "neon",
+  "contorno",
+  "glow",
+  "bagliore",
+  "scatti",
+  "casuale"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: fogli guardati prima e dopo la correzione dell'adapter (fromTo): ora scatti netti uguali nei due motori, lettere piene e contorni mescolati con bagliore"
+}

@@ -1,0 +1,33 @@
+{
+  "compId": "stretch-pop-larghezza--lento",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999771
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.998573
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.998555
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999999
+    }
+  ],
+  "creato": "2026-11-26T19:11:29.302Z",
+  "ssimMinimo": 0.998555
+}

@@ -1,0 +1,960 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-241",
+ "slug": "parole-impilate-che-si-aprono",
+ "name": "Parole impilate: la parola si apre e scopre la successiva",
+ "category": "testo",
+ "version": "1.0.1",
+ "description": "Ogni parola compare di scatto (lettere dal basso con tracking compresso), poi si taglia a metà: la parte alta sale e la bassa scende, e al centro compare la parola successiva, più piccola. Tre parole impilate con skew -8 e zoom finale 100 → 90%.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "fontSize": "px"
+ },
+ "parameters": {
+  "parola1": {
+   "type": "string",
+   "default": "MOTION",
+   "label": "Prima parola"
+  },
+  "parola2": {
+   "type": "string",
+   "default": "DESIGN",
+   "label": "Seconda parola"
+  },
+  "parola3": {
+   "type": "string",
+   "default": "STUDIO",
+   "label": "Terza parola"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 90,
+   "min": 45,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "fontSize1": {
+   "type": "number",
+   "default": 190,
+   "min": 12,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione parola 1 (px)"
+  },
+  "fontSize2": {
+   "type": "number",
+   "default": 130,
+   "min": 12,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione parola 2 (px)"
+  },
+  "fontSize3": {
+   "type": "number",
+   "default": 95,
+   "min": 12,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione parola 3 (px)"
+  },
+  "apertura1": {
+   "type": "number",
+   "default": 125,
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Apertura delle metà della parola 1 (px per lato)"
+  },
+  "apertura2": {
+   "type": "number",
+   "default": 72,
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "unit": "px",
+   "label": "Apertura delle metà della parola 2 (px per lato)"
+  },
+  "salita": {
+   "type": "number",
+   "default": 60,
+   "min": -300,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Spostamento iniziale in Y (px)"
+  },
+  "compressione": {
+   "type": "number",
+   "default": 28,
+   "min": 0,
+   "max": 150,
+   "step": 1,
+   "unit": "px",
+   "label": "Tracking iniziale (px per lettera)"
+  },
+  "skew": {
+   "type": "number",
+   "default": -8,
+   "min": -30,
+   "max": 30,
+   "step": 1,
+   "unit": "deg",
+   "label": "Inclinazione (gradi)"
+  },
+  "scalaFinale": {
+   "type": "number",
+   "default": 0.9,
+   "min": 0.5,
+   "max": 1.3,
+   "step": 0.01,
+   "label": "Scala finale"
+  },
+  "easingReveal": {
+   "type": "easing",
+   "default": "power4.inOut",
+   "suggested": [
+    "power4.inOut",
+    "expo.inOut",
+    "expo.out"
+   ],
+   "label": "Curva del reveal"
+  },
+  "easingApertura": {
+   "type": "easing",
+   "default": "power4.inOut",
+   "suggested": [
+    "power4.inOut",
+    "power3.inOut",
+    "expo.inOut"
+   ],
+   "label": "Curva dell'apertura"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#101318",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "zoom",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "skew",
+   "type": "group",
+   "parent": "zoom",
+   "style": {
+    "transform": {
+     "template": "skewX({skew}deg)"
+    }
+   }
+  },
+  {
+   "id": "spinta2Alto",
+   "type": "group",
+   "parent": "skew"
+  },
+  {
+   "id": "spinta2Basso",
+   "type": "group",
+   "parent": "skew"
+  },
+  {
+   "id": "w1Alto",
+   "type": "group",
+   "parent": "spinta2Alto",
+   "style": {
+    "clipPath": "inset(0% 0% 50% 0%)"
+   }
+  },
+  {
+   "id": "c1Alto",
+   "type": "text-split",
+   "parent": "w1Alto",
+   "split": "chars",
+   "text": {
+    "param": "parola1"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize1",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "lineHeight": 0.9
+   }
+  },
+  {
+   "id": "w1Basso",
+   "type": "group",
+   "parent": "spinta2Basso",
+   "style": {
+    "clipPath": "inset(50% 0% 0% 0%)"
+   }
+  },
+  {
+   "id": "c1Basso",
+   "type": "text-split",
+   "parent": "w1Basso",
+   "split": "chars",
+   "text": {
+    "param": "parola1"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize1",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "lineHeight": 0.9
+   }
+  },
+  {
+   "id": "w2Alto",
+   "type": "group",
+   "parent": "skew",
+   "style": {
+    "clipPath": "inset(0% 0% 50% 0%)"
+   }
+  },
+  {
+   "id": "c2Alto",
+   "type": "text-split",
+   "parent": "w2Alto",
+   "split": "chars",
+   "text": {
+    "param": "parola2"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize2",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "lineHeight": 0.9
+   }
+  },
+  {
+   "id": "w2Basso",
+   "type": "group",
+   "parent": "skew",
+   "style": {
+    "clipPath": "inset(50% 0% 0% 0%)"
+   }
+  },
+  {
+   "id": "c2Basso",
+   "type": "text-split",
+   "parent": "w2Basso",
+   "split": "chars",
+   "text": {
+    "param": "parola2"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize2",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "lineHeight": 0.9
+   }
+  },
+  {
+   "id": "w3Intera",
+   "type": "group",
+   "parent": "skew"
+  },
+  {
+   "id": "c3Intera",
+   "type": "text-split",
+   "parent": "w3Intera",
+   "split": "chars",
+   "text": {
+    "param": "parola3"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize3",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "lineHeight": 0.9
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "c1Alto",
+   "property": "translate",
+   "unit": "px",
+   "stagger": 1,
+   "stepOrigin": "center",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "salita"
+      }
+     ],
+     "step": [
+      {
+       "param": "compressione",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.119,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easingReveal"
+     }
+    }
+   ]
+  },
+  {
+   "element": "c1Alto",
+   "property": "opacity",
+   "stagger": 1,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.119,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "w1Alto",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.169,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.506,
+     "value": [
+      0,
+      {
+       "param": "apertura1",
+       "scale": -1
+      }
+     ],
+     "easing": {
+      "param": "easingApertura"
+     }
+    }
+   ]
+  },
+  {
+   "element": "c1Basso",
+   "property": "translate",
+   "unit": "px",
+   "stagger": 1,
+   "stepOrigin": "center",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "salita"
+      }
+     ],
+     "step": [
+      {
+       "param": "compressione",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.119,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easingReveal"
+     }
+    }
+   ]
+  },
+  {
+   "element": "c1Basso",
+   "property": "opacity",
+   "stagger": 1,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.119,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "w1Basso",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.169,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.506,
+     "value": [
+      0,
+      {
+       "param": "apertura1",
+       "scale": 1
+      }
+     ],
+     "easing": {
+      "param": "easingApertura"
+     }
+    }
+   ]
+  },
+  {
+   "element": "c2Alto",
+   "property": "translate",
+   "unit": "px",
+   "stagger": 1,
+   "stepOrigin": "center",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "salita"
+      }
+     ],
+     "step": [
+      {
+       "param": "compressione",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.357,
+     "value": [
+      0,
+      {
+       "param": "salita"
+      }
+     ],
+     "step": [
+      {
+       "param": "compressione",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.476,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easingReveal"
+     }
+    }
+   ]
+  },
+  {
+   "element": "c2Alto",
+   "property": "opacity",
+   "stagger": 1,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.357,
+     "value": 0
+    },
+    {
+     "t": 0.476,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "w2Alto",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.506,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.843,
+     "value": [
+      0,
+      {
+       "param": "apertura2",
+       "scale": -1
+      }
+     ],
+     "easing": {
+      "param": "easingApertura"
+     }
+    }
+   ]
+  },
+  {
+   "element": "c2Basso",
+   "property": "translate",
+   "unit": "px",
+   "stagger": 1,
+   "stepOrigin": "center",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "salita"
+      }
+     ],
+     "step": [
+      {
+       "param": "compressione",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.357,
+     "value": [
+      0,
+      {
+       "param": "salita"
+      }
+     ],
+     "step": [
+      {
+       "param": "compressione",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.476,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easingReveal"
+     }
+    }
+   ]
+  },
+  {
+   "element": "c2Basso",
+   "property": "opacity",
+   "stagger": 1,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.357,
+     "value": 0
+    },
+    {
+     "t": 0.476,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "w2Basso",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.506,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.843,
+     "value": [
+      0,
+      {
+       "param": "apertura2",
+       "scale": 1
+      }
+     ],
+     "easing": {
+      "param": "easingApertura"
+     }
+    }
+   ]
+  },
+  {
+   "element": "c3Intera",
+   "property": "translate",
+   "unit": "px",
+   "stagger": 1,
+   "stepOrigin": "center",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "salita"
+      }
+     ],
+     "step": [
+      {
+       "param": "compressione",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.714,
+     "value": [
+      0,
+      {
+       "param": "salita"
+      }
+     ],
+     "step": [
+      {
+       "param": "compressione",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.833,
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easingReveal"
+     }
+    }
+   ]
+  },
+  {
+   "element": "c3Intera",
+   "property": "opacity",
+   "stagger": 1,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.714,
+     "value": 0
+    },
+    {
+     "t": 0.833,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "zoom",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.674,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "scalaFinale"
+     },
+     "easing": "power2.inOut"
+    }
+   ]
+  },
+  {
+   "element": "spinta2Alto",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.506,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.843,
+     "value": [
+      0,
+      {
+       "param": "apertura2",
+       "scale": -1
+      }
+     ],
+     "easing": {
+      "param": "easingApertura"
+     }
+    }
+   ]
+  },
+  {
+   "element": "spinta2Basso",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.506,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.843,
+     "value": [
+      0,
+      {
+       "param": "apertura2",
+       "scale": 1
+      }
+     ],
+     "easing": {
+      "param": "easingApertura"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Quadro vuoto: tutte le lettere trasparenti.",
+  "final": "Pila di cinque fasce: metà alta di parola 1 e 2, parola 3 intera al centro, metà bassa di parola 2 e 1; scala 90%."
+ },
+ "constraints": [
+  "La divisione con due maschere (una invertita) è resa con due copie di ogni parola in gruppi con clip-path statico sulla metà alta e bassa del quadro; i gruppi traslano in direzioni opposte portandosi dietro il ritaglio. Il taglio passa circa a metà delle maiuscole (interlinea 0,9).",
+  "Tempi (D = 90, parole di 6 lettere, stagger 1): reveal 1 ai fotogrammi 0-15, apertura 1 a 15-45, reveal 2 a 30-45, apertura 2 a 45-75, reveal 3 a 60-75, zoom 60-89. Con parole di lunghezza diversa gli istanti del reveal si spostano di pochi fotogrammi (t è normalizzato sulla finestra di ogni lettera).",
+  "Stimati: dimensioni, aperture, istanti di partenza delle parole 2 e 3. Tracking -150 di After Effects reso come 28 px per lettera a 190 px. Curve «picco centrale» = power4.inOut.",
+  "apertura1 ≥ apertura2 + metà altezza delle maiuscole della parola 2, altrimenti le fasce si sovrappongono.",
+  "Quando si apre la seconda parola, le metà della prima si allontanano della stessa apertura (gruppi spinta2Alto/spinta2Basso), come nel tutorial dove si riallineano le posizioni della prima parola: così le parole restano impilate senza sovrapporsi."
+ ],
+ "requires": [
+  "easing-curves",
+  "masking"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "c1Alto",
+    "child": 0,
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": 0,
+    "element": "c3Intera",
+    "child": 0,
+    "property": "opacity",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "c3Intera",
+    "child": "last",
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "w1Alto",
+    "property": "translate",
+    "equals": [
+     0,
+     -125
+    ],
+    "when": {
+     "apertura1": 125
+    }
+   },
+   {
+    "frame": "end",
+    "element": "w1Basso",
+    "property": "translate",
+    "equals": [
+     0,
+     125
+    ],
+    "when": {
+     "apertura1": 125
+    }
+   },
+   {
+    "frame": "end",
+    "element": "zoom",
+    "property": "scale",
+    "equals": 0.9,
+    "when": {
+     "scalaFinale": 0.9
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "compId": "cinematic-blur-random-reveal",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999501
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.999225
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999241
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.999758
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.999999
+    }
+  ],
+  "creato": "2026-11-26T18:40:39.262Z",
+  "ssimMinimo": 0.999225
+}

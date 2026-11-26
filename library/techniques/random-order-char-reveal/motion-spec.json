@@ -1,0 +1,266 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-235",
+ "slug": "random-order-char-reveal",
+ "name": "Lettere in ordine casuale (dissolvenza in e out)",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Le lettere compaiono in ordine casuale salendo dal basso e, dopo una pausa, svaniscono in un altro ordine casuale. Equivale a un range selector con Ramp Up, Ease 50/50 e Randomize Order, più un secondo animatore Ramp Down con Random Seed diverso.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "RANDOM ORDER",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 90,
+   "min": 20,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "staggerFrames": {
+   "type": "integer",
+   "default": 2,
+   "min": 0,
+   "max": 10,
+   "label": "Ritardo tra lettere (fotogrammi)"
+  },
+  "salita": {
+   "type": "number",
+   "default": 80,
+   "min": -400,
+   "max": 400,
+   "step": 1,
+   "label": "Spostamento iniziale in Y (px)",
+   "unit": "px"
+  },
+  "fineEntrata": {
+   "type": "number",
+   "default": 0.22,
+   "min": 0.05,
+   "max": 0.45,
+   "step": 0.01,
+   "label": "Fine entrata di ogni lettera (0-1)"
+  },
+  "inizioUscita": {
+   "type": "number",
+   "default": 0.8,
+   "min": 0.5,
+   "max": 0.95,
+   "step": 0.01,
+   "label": "Inizio uscita di ogni lettera (0-1)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "sine.inOut",
+   "suggested": [
+    "sine.inOut",
+    "power2.inOut",
+    "expo.out"
+   ],
+   "label": "Curva (Ease 50/50)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 100,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "label": "Dimensione (px)",
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#101318",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "chars",
+   "type": "text-split",
+   "split": "chars",
+   "parent": "frame",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "chars",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "staggerOrder": "random",
+   "seed": 1,
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": {
+      "param": "fineEntrata"
+     },
+     "value": 1,
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chars",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "staggerOrder": "random",
+   "seed": 1,
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "salita"
+      }
+     ]
+    },
+    {
+     "t": {
+      "param": "fineEntrata"
+     },
+     "value": [
+      0,
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "chars",
+   "property": "color",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "staggerOrder": "random",
+   "seed": 7,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "color"
+     }
+    },
+    {
+     "t": {
+      "param": "inizioUscita"
+     },
+     "value": {
+      "param": "color"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "background"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Lettere invisibili e abbassate di `salita` px.",
+  "final": "Lettere svanite (colore uguale allo sfondo)."
+ },
+ "constraints": [
+  "L'uscita porta il colore della lettera a quello dello sfondo (seconda proprietà, per avere un ordine casuale diverso dall'entrata): richiede uno sfondo a tinta unita.",
+  "Durata, stagger, spostamento, tempi e semi sono stimati; Ease 50/50 (resa sine.inOut) e uscita a circa 2 s vengono dal tutorial.",
+  "L'ordine casuale dipende dal seme del motore, non coincide con quello di After Effects. Motion blur non modellato.",
+  "durationInFrames - staggerFrames × (lettere - 1) ≥ 2.",
+  "Semi fissi nelle tracce (entrata 1, uscita 7): lo schema accetta solo numeri, per cambiare ordine si modifica il campo seed."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "chars",
+    "property": "opacity",
+    "equals": 0,
+    "child": 0
+   },
+   {
+    "frame": "end",
+    "element": "chars",
+    "property": "opacity",
+    "equals": 1,
+    "child": 0
+   },
+   {
+    "frame": "end",
+    "element": "chars",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ],
+    "child": "last"
+   }
+  ]
+ }
+}

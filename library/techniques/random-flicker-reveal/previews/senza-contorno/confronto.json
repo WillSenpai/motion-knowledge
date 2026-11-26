@@ -1,0 +1,48 @@
+{
+  "compId": "random-flicker-reveal--senza-contorno",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999489
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.998988
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999093
+    },
+    {
+      "frame": 12,
+      "secondi": 0.4,
+      "ssim": 0.999422
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999178
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.998886
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.998501
+    }
+  ],
+  "creato": "2026-11-26T20:50:42.304Z",
+  "ssimMinimo": 0.998501
+}

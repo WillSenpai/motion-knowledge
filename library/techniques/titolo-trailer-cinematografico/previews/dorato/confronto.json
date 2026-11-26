@@ -1,0 +1,43 @@
+{
+  "compId": "titolo-trailer-cinematografico--dorato",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.988624
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.988596
+    },
+    {
+      "frame": 54,
+      "secondi": 1.8,
+      "ssim": 0.988688
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.988663
+    },
+    {
+      "frame": 90,
+      "secondi": 3,
+      "ssim": 0.990471
+    },
+    {
+      "frame": 98,
+      "secondi": 3.2667,
+      "ssim": 0.990342
+    },
+    {
+      "frame": 179,
+      "secondi": 5.9667,
+      "ssim": 0.990384
+    }
+  ],
+  "creato": "2026-11-26T21:30:08.675Z",
+  "ssimMinimo": 0.988596
+}

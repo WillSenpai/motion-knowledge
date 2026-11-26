@@ -1,0 +1,54 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 1 video (voce di catalogo «callout-punto-linea-etichette»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "callout-punto-linea-etichette",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "8x2bGXbKvgk",
+   "titolo": "Callout Title Tutorial in After Effects | Animated Call Out Title | Motion Track (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=8x2bGXbKvgk&t=0s",
+   "minuti": [
+    "0:00",
+    "7:50"
+   ]
+  }
+ ],
+ "principio": "Un cerchio (stroke 5) e due linee spezzate si disegnano con trim End 0 → 100% in 10 frame, sfasati di 5; due barre piene (400×90) crescono in larghezza dal lato della linea e i testi salgono dal basso dentro di loro (visibili solo dentro la barra); tutto in 2 s, testi con picco a sinistra.",
+ "passi_ae": [
+  "Ellisse stroke 5 al centro",
+  "Pen: line 1 e line 2",
+  "Rettangoli ph1/ph2 400x90, anchor verso la linea",
+  "Trim Paths End 0 → 100 in 10 f: dot 0, line1 5 f, line2 10 f",
+  "ph1 a 15 f: scala X 0 → 100 in 10 f; testo Y dal basso",
+  "ph2 a 20 f stessa cosa",
+  "Set Matte testo = suo rettangolo",
+  "Alt+trascina keyframe fino a 2 s, F9, testi maniglie a sinistra"
+ ],
+ "keywords": [
+  "callout",
+  "punto",
+  "linee",
+  "guida",
+  "etichette",
+  "che",
+  "aprono",
+  "linea",
+  "etichetta",
+  "linea guida",
+  "didascalia",
+  "label",
+  "indicatore",
+  "barra",
+  "lower third"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio guardato; cerchio e linee guida si disegnano, poi le due etichette arancioni si aprono con il testo"
+}

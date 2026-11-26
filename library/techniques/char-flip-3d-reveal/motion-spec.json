@@ -1,0 +1,55 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-232",
+ "slug": "char-flip-3d-reveal",
+ "name": "Lettere che girano in 3D (flip per carattere)",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Per-character 3D: ogni lettera ruota dal profilo (rotazione Y -90°, o X -90°) verso lo spettatore mentre compare, in sequenza.",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "text": {"type": "string", "default": "FLIP 3D", "label": "Testo"},
+  "durationInFrames": {"type": "integer", "default": 30, "min": 8, "max": 600, "label": "Durata (fotogrammi)"},
+  "staggerFrames": {"type": "integer", "default": 3, "min": 0, "max": 10, "label": "Ritardo tra lettere (fotogrammi)"},
+  "rotazioneY": {"type": "number", "default": -90, "min": -180, "max": 180, "step": 1, "unit": "deg", "label": "Rotazione Y iniziale (°)"},
+  "rotazioneX": {"type": "number", "default": 0, "min": -180, "max": 180, "step": 1, "unit": "deg", "label": "Rotazione X iniziale (°)"},
+  "prospettiva": {"type": "number", "default": 1200, "min": 200, "max": 6000, "step": 50, "unit": "px", "label": "Prospettiva (px)"},
+  "easing": {"type": "easing", "default": "power3.out", "suggested": ["power3.out", "power2.inOut", "expo.out"], "label": "Curva (Ease 50/50)"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 160, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+  "color": {"type": "color", "default": "#f4efe6", "label": "Colore del testo"},
+  "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "chars", "type": "text-split", "parent": "frame", "split": "chars", "text": {"param": "text"},
+   "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}, "perspective": {"param": "prospettiva", "unit": "px"}}}
+ ],
+ "tracks": [
+  {"element": "chars", "property": "rotateY", "unit": "deg", "stagger": {"param": "staggerFrames"},
+   "keyframes": [{"t": 0, "value": {"param": "rotazioneY"}}, {"t": 1, "value": 0, "easing": {"param": "easing"}}]},
+  {"element": "chars", "property": "rotateX", "unit": "deg", "stagger": {"param": "staggerFrames"},
+   "keyframes": [{"t": 0, "value": {"param": "rotazioneX"}}, {"t": 1, "value": 0, "easing": {"param": "easing"}}]},
+  {"element": "chars", "property": "opacity", "stagger": {"param": "staggerFrames"},
+   "keyframes": [{"t": 0, "value": 0}, {"t": 1, "value": 1, "easing": {"param": "easing"}}]}
+ ],
+ "states": {"initial": "Lettere di profilo e invisibili.", "final": "Testo frontale e opaco."},
+ "constraints": [
+  "Stagger, prospettiva, dimensione e power3.out sono stime (Ease 50/50 o 50/100 nel tutorial); durata 1 s e angoli ±90° dal tutorial.",
+  "La prospettiva CSS è sul contenitore del testo (punto di fuga comune); ogni lettera ruota attorno al proprio centro, l'anchor per lettera non è regolabile. Motion blur non modellato.",
+  "durationInFrames - staggerFrames × (lettere - 1) ≥ 2."
+ ],
+ "requires": ["easing-curves"],
+ "validation": {
+  "checks": [
+   {"frame": 0, "element": "chars", "child": 0, "property": "rotateY", "equals": -90, "when": {"rotazioneY": -90}},
+   {"frame": 0, "element": "chars", "child": 0, "property": "rotateX", "equals": 0, "when": {"rotazioneX": 0}},
+   {"frame": 0, "element": "chars", "child": 0, "property": "opacity", "equals": 0},
+   {"frame": "end", "element": "chars", "child": "last", "property": "rotateY", "equals": 0},
+   {"frame": "end", "element": "chars", "child": "last", "property": "rotateX", "equals": 0},
+   {"frame": "end", "element": "chars", "child": "last", "property": "opacity", "equals": 1}
+  ]
+ }
+}

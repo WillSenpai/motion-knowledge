@@ -1,0 +1,70 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 3 video (voce di catalogo «lettere-cadono-rimbalzano»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "lettere-cadono-rimbalzano",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "9xI9Yn6TE4A",
+   "titolo": "Smooth Bouncy Text Animation Tutorial in After Effects | Overshoot Bounce | No Plugins (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=9xI9Yn6TE4A&t=0s",
+   "minuti": [
+    "0:00",
+    "3:05"
+   ]
+  },
+  {
+   "id": "A-yrKA46g4U",
+   "titolo": "Text Bounce Animation Tutorial in After Effects | Text Bounce Effect (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=A-yrKA46g4U&t=0s",
+   "minuti": [
+    "0:00",
+    "1:05"
+   ]
+  },
+  {
+   "id": "rDwdXeouQVU",
+   "titolo": "Text Bounce Effect Tutorial in After Effects | No Expressions (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=rDwdXeouQVU&t=0s",
+   "minuti": [
+    "0:00",
+    "2:35"
+   ]
+  }
+ ],
+ "principio": "Le lettere arrivano una a una (Y -100/-200 dall'alto o +100 dal basso, scala Y 0 → 100) con un rimbalzo smorzato: con un expression selector di overshoot (frequency 1 = lento, 10 = nervoso; decay 5 ideale) oppure senza espressioni con tre animatori di posizione (-100, +50, -10) sfasati di 5 frame più una dissolvenza di 0,5 s.",
+ "passi_ae": [
+  "Animate > Position, Add Scale, Add Opacity, Add Selector > Expression",
+  "Amount: espressione overshoot dalla descrizione",
+  "Position Y 100, Scale [100, 0], Opacity 0",
+  "Frequency 1-10, Decay ~5",
+  "Save Animation Preset sull'animatore",
+  "Animate > Position, Add > Opacity",
+  "Add > Selector > Expression",
+  "Amount: espressione bounce dal commento",
+  "Position Y -200, opacità 0",
+  "Motion blur"
+ ],
+ "keywords": [
+  "lettere",
+  "che",
+  "cadono",
+  "rimbalzano",
+  "rimbalzo",
+  "bounce",
+  "overshoot",
+  "smorzato",
+  "gravità",
+  "bouncy text",
+  "drop"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio default guardato; lettere che cadono una dopo l'altra con rimbalzo smorzato"
+}

@@ -1,0 +1,38 @@
+{
+  "compId": "char-flip-3d-reveal",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 1
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-26T18:47:10.567Z",
+  "ssimMinimo": 0.999999
+}

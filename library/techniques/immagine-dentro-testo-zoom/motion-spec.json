@@ -1,0 +1,55 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-233",
+ "slug": "immagine-dentro-testo-zoom",
+ "name": "Video dentro il testo e zoom attraverso la lettera",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Il video si vede solo dentro le lettere (track matte alpha); il testo cresce in 5 s attorno a un punto dentro una lettera, con partenza lenta e accelerazione, finché resta solo il video.",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "text": {"type": "string", "default": "VIDEO", "label": "Testo"},
+  "durationInFrames": {"type": "integer", "default": 150, "min": 8, "max": 600, "label": "Durata (fotogrammi)"},
+  "immagine": {"type": "string", "default": "", "label": "Immagine o fotogramma del video (URL; vuoto = gradiente)"},
+  "scalaFinale": {"type": "number", "default": 45, "min": 1, "max": 120, "step": 1, "label": "Scala finale (1 = 100%)"},
+  "ancoraX": {"type": "number", "default": 27, "min": 0, "max": 100, "step": 0.5, "label": "Punto di zoom X (% del testo, dentro un'asta)"},
+  "ancoraY": {"type": "number", "default": 50, "min": 0, "max": 100, "step": 0.5, "label": "Punto di zoom Y (% del testo)"},
+  "inizioPieno": {"type": "number", "default": 0.86, "min": 0.5, "max": 0.98, "step": 0.01, "label": "Da quando il video copre tutto (frazione)"},
+  "easing": {"type": "easing", "default": "expo.in", "suggested": ["expo.in", "power4.in", "power3.in"], "label": "Curva dello zoom (partenza lenta, accelera)"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 240, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+  "background": {"type": "color", "default": "#000000", "label": "Colore fuori dalle lettere (nero = matte esatta)"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "video", "type": "image", "parent": "frame",
+   "style": {"position": "absolute", "inset": 0, "backgroundImage": {"param": "immagine", "fallback": "linear-gradient(135deg, #ff5f45 0%, #ffd166 30%, #1fb6a6 65%, #3557ff 100%)", "url": true}}},
+  {"id": "matte", "type": "group", "parent": "frame", "style": {"background": {"param": "background"}, "mixBlendMode": "multiply"}},
+  {"id": "testo", "type": "text", "parent": "matte", "text": {"param": "text"},
+   "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": "#ffffff", "transformOrigin": {"template": "{ancoraX}% {ancoraY}%"}}},
+  {"id": "pieno", "type": "image", "parent": "frame",
+   "style": {"position": "absolute", "inset": 0, "backgroundImage": {"param": "immagine", "fallback": "linear-gradient(135deg, #ff5f45 0%, #ffd166 30%, #1fb6a6 65%, #3557ff 100%)", "url": true}}}
+ ],
+ "tracks": [
+  {"element": "testo", "property": "scale", "keyframes": [{"t": 0, "value": 1}, {"t": 1, "value": {"param": "scalaFinale"}, "easing": {"param": "easing"}}]},
+  {"element": "pieno", "property": "opacity", "keyframes": [{"t": 0, "value": 0}, {"t": {"param": "inizioPieno"}, "value": 0}, {"t": 1, "value": 1, "easing": "power2.inOut"}]}
+ ],
+ "states": {"initial": "Video visibile solo dentro il testo.", "final": "Solo il video a pieno quadro."},
+ "constraints": [
+  "La matte è un livello nero con testo bianco in mixBlendMode multiply sopra il video: il video resta fermo e scala solo la maschera. Con uno sfondo non nero il colore si moltiplica con il video fuori dalle lettere.",
+  "Il video è un'immagine fissa (parametro immagine, gradiente di ripiego). Per un filmato sostituire i due elementi image nella produzione.",
+  "Una dissolvenza finale sulla copia piena garantisce che resti solo il video anche se il tratto non copre tutto il quadro.",
+  "Scala finale, ancora, inizioPieno, expo.in e dimensione sono stime; con testo o font diversi va rimesso ancoraX/ancoraY dentro un'asta spessa (default: la I di VIDEO in Arial Black). Durata 5 s dal tutorial."
+ ],
+ "requires": ["easing-curves", "masking"],
+ "validation": {
+  "checks": [
+   {"frame": 0, "element": "testo", "property": "scale", "equals": 1},
+   {"frame": "end", "element": "testo", "property": "scale", "equals": 45, "when": {"scalaFinale": 45}},
+   {"frame": 0, "element": "pieno", "property": "opacity", "equals": 0},
+   {"frame": "end", "element": "pieno", "property": "opacity", "equals": 1}
+  ]
+ }
+}

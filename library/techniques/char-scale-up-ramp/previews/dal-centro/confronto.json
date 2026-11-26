@@ -1,0 +1,38 @@
+{
+  "compId": "char-scale-up-ramp--dal-centro",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999939
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 25,
+      "secondi": 0.8333,
+      "ssim": 0.99974
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-26T18:43:24.703Z",
+  "ssimMinimo": 0.99974
+}

@@ -1,0 +1,50 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 1 video (voce di catalogo «stretch-wipe-in-out»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "stretch-wipe-in-out",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "_ljbkDL23iU",
+   "titolo": "Stretch Text Tutorial in After Effects | No Plugins | Stretch Effect (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=_ljbkDL23iU&t=0s",
+   "minuti": [
+    "0:00",
+    "3:10"
+   ]
+  }
+ ],
+ "principio": "Due CC Scale Wipe (stretch 20) in verso opposto: il testo entra stirato in verticale dall'alto in 1,5 s e poi si stira e se ne va verso il basso; curva veloce-lento-veloce.",
+ "passi_ae": [
+  "Precompose testo",
+  "CC Scale Wipe x2, Stretch 20",
+  "Wipe 1: Direction 0, Center Y da fuori a pulito in 1,5 s",
+  "Wipe 2: Direction 180, Center Y da pulito a fuori (1 s → 2,5 s)",
+  "F9, maniglie: veloce all'inizio e alla fine, lento al centro"
+ ],
+ "keywords": [
+  "testo",
+  "che",
+  "entra",
+  "esce",
+  "stirato",
+  "scale",
+  "wipe",
+  "stretch",
+  "out",
+  "allungato",
+  "verticale",
+  "scale wipe",
+  "entra e esce",
+  "deformato"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio guardato; il testo entra stirato in verticale, si assesta, poi riparte stirato"
+}

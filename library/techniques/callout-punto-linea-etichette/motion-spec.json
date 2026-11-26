@@ -1,0 +1,63 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-244",
+ "slug": "callout-punto-linea-etichette",
+ "name": "Callout: punto, linee guida ed etichette che si aprono",
+ "category": "ui",
+ "version": "1.0.0",
+ "description": "Callout infografico: un cerchio e due linee spezzate si disegnano in sequenza (Trim Paths), poi due barre piene si aprono dal lato della linea e il testo sale dal basso restando visibile solo dentro la barra (equivalente del Set Matte).",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "testo1": {"type": "string", "default": "PUNTO UNO", "label": "Etichetta superiore"},
+  "testo2": {"type": "string", "default": "PUNTO DUE", "label": "Etichetta inferiore"},
+  "durationInFrames": {"type": "integer", "default": 60, "min": 12, "max": 900, "label": "Durata (fotogrammi)"},
+  "easingLinee": {"type": "easing", "default": "power2.inOut", "suggested": ["power2.inOut", "power3.inOut", "linear"], "label": "Easing delle linee"},
+  "easingBarre": {"type": "easing", "default": "power2.inOut", "suggested": ["power2.inOut", "power3.inOut", "expo.out"], "label": "Easing delle barre"},
+  "easingTesto": {"type": "easing", "default": "expo.out", "suggested": ["expo.out", "power4.out", "power3.out"], "label": "Easing del testo (picco a sinistra)"},
+  "spessore": {"type": "number", "default": 5, "min": 1, "max": 20, "step": 1, "unit": "px", "label": "Spessore del tratto (px)"},
+  "coloreLinea": {"type": "color", "default": "#f4efe6", "label": "Colore di cerchio e linee"},
+  "coloreBarra": {"type": "color", "default": "#ff7a2f", "label": "Colore delle barre"},
+  "coloreTesto": {"type": "color", "default": "#101318", "label": "Colore del testo"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 46, "min": 12, "max": 80, "step": 1, "unit": "px", "label": "Dimensione del testo (px)"},
+  "background": {"type": "color", "default": "#101318", "label": "Sfondo"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "disegno", "type": "svg", "parent": "frame", "attrs": {"viewBox": "0 0 1080 1920"}, "style": {"position": "absolute", "left": "0px", "top": "0px", "width": "1080px", "height": "1920px"}},
+  {"id": "punto", "type": "path", "parent": "disegno", "attrs": {"d": "M504 960 A36 36 0 1 1 576 960 A36 36 0 1 1 504 960", "stroke": {"param": "coloreLinea"}, "strokeWidth": {"param": "spessore"}, "strokeLinecap": "round", "fill": "none"}},
+  {"id": "linea1", "type": "path", "parent": "disegno", "attrs": {"d": "M565 935 L600 760 L650 760", "stroke": {"param": "coloreLinea"}, "strokeWidth": {"param": "spessore"}, "strokeLinecap": "round", "strokeLinejoin": "round", "fill": "none"}},
+  {"id": "linea2", "type": "path", "parent": "disegno", "attrs": {"d": "M515 985 L480 1160 L430 1160", "stroke": {"param": "coloreLinea"}, "strokeWidth": {"param": "spessore"}, "strokeLinecap": "round", "strokeLinejoin": "round", "fill": "none"}},
+  {"id": "barra1", "type": "shape", "parent": "frame", "style": {"position": "absolute", "left": "650px", "top": "715px", "width": "400px", "height": "90px", "background": {"param": "coloreBarra"}, "display": "flex", "alignItems": "center", "justifyContent": "center"}},
+  {"id": "etichetta1", "type": "text", "parent": "barra1", "text": {"param": "testo1"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "coloreTesto"}}},
+  {"id": "barra2", "type": "shape", "parent": "frame", "style": {"position": "absolute", "left": "30px", "top": "1115px", "width": "400px", "height": "90px", "background": {"param": "coloreBarra"}, "display": "flex", "alignItems": "center", "justifyContent": "center"}},
+  {"id": "etichetta2", "type": "text", "parent": "barra2", "text": {"param": "testo2"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "coloreTesto"}}}
+ ],
+ "tracks": [
+  {"element": "punto", "property": "trim", "keyframes": [{"t": 0, "value": [0, 0]}, {"t": 0.3333, "value": [0, 1], "easing": {"param": "easingLinee"}}]},
+  {"element": "linea1", "property": "trim", "keyframes": [{"t": 0.1667, "value": [0, 0]}, {"t": 0.5, "value": [0, 1], "easing": {"param": "easingLinee"}}]},
+  {"element": "linea2", "property": "trim", "keyframes": [{"t": 0.3333, "value": [0, 0]}, {"t": 0.6667, "value": [0, 1], "easing": {"param": "easingLinee"}}]},
+  {"element": "barra1", "property": "clip", "keyframes": [{"t": 0.5, "value": [0, 100, 0, 0]}, {"t": 0.8333, "value": [0, 0, 0, 0], "easing": {"param": "easingBarre"}}]},
+  {"element": "etichetta1", "property": "translate", "unit": "px", "keyframes": [{"t": 0.5, "value": [0, 90]}, {"t": 0.8333, "value": [0, 0], "easing": {"param": "easingTesto"}}]},
+  {"element": "barra2", "property": "clip", "keyframes": [{"t": 0.6667, "value": [0, 0, 0, 100]}, {"t": 1, "value": [0, 0, 0, 0], "easing": {"param": "easingBarre"}}]},
+  {"element": "etichetta2", "property": "translate", "unit": "px", "keyframes": [{"t": 0.6667, "value": [0, 90]}, {"t": 1, "value": [0, 0], "easing": {"param": "easingTesto"}}]}
+ ],
+ "states": {"initial": "Quadro vuoto: tratti non disegnati e barre chiuse.", "final": "Cerchio e linee completi, due barre aperte con il testo al centro."},
+ "constraints": [
+  "Tempi normalizzati sulla durata: 60 fotogrammi (2 s) = schema AE di 10 f con sfasamento di 5 f, stirato fino a 2 s.",
+  "Geometria di cerchio, linee e barre (400x90) fissa nello spazio 1080x1920; posizioni, colori, raggio 36 e corpo 46 sono stime.",
+  "Il testo è ritagliato dal clip della sua barra (equivalente di Set Matte): testi più lunghi di 400 px vengono tagliati.",
+  "Easing F9 reso con power2.inOut; picco a sinistra del testo con expo.out."
+ ],
+ "requires": ["easing-curves", "masking"],
+ "validation": {"checks": [
+  {"frame": 0, "element": "punto", "property": "trim", "equals": [0, 0]},
+  {"frame": "end", "element": "linea2", "property": "trim", "equals": [0, 1]},
+  {"frame": 0, "element": "barra1", "property": "clip", "equals": [0, 100, 0, 0]},
+  {"frame": "end", "element": "barra2", "property": "clip", "equals": [0, 0, 0, 0]},
+  {"frame": 0, "element": "etichetta1", "property": "translate", "equals": [0, 90]},
+  {"frame": "end", "element": "etichetta2", "property": "translate", "equals": [0, 0]}
+ ]}
+}

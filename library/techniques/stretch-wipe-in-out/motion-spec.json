@@ -1,0 +1,48 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-246",
+ "slug": "stretch-wipe-in-out",
+ "name": "Testo che entra ed esce stirato (Scale Wipe)",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Il testo entra stirato in verticale dall'alto e si compatta, poi si stira verso il basso e se ne va: due CC Scale Wipe in verso opposto, con curva veloce, lenta al centro, di nuovo veloce.",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "text": {"type": "string", "default": "STRETCH", "label": "Testo"},
+  "durationInFrames": {"type": "integer", "default": 75, "min": 20, "max": 900, "label": "Durata (fotogrammi)"},
+  "stiramento": {"type": "number", "default": 20, "min": 2, "max": 40, "step": 1, "label": "Stiramento (scala Y massima)"},
+  "easingEntrata": {"type": "easing", "default": "expo.out", "suggested": ["expo.out", "power4.out", "power3.out"], "label": "Easing di entrata"},
+  "easingUscita": {"type": "easing", "default": "power3.in", "suggested": ["power3.in", "expo.in", "power4.in"], "label": "Easing di uscita"},
+  "color": {"type": "color", "default": "#f4efe6", "label": "Colore del testo"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 170, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+  "background": {"type": "color", "default": "#16131f", "label": "Sfondo"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "entrata", "type": "shape", "parent": "frame", "style": {"transformOrigin": "50% 100%"}},
+  {"id": "testo", "type": "text", "parent": "entrata", "text": {"param": "text"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}, "transformOrigin": "50% 0%"}}
+ ],
+ "tracks": [
+  {"element": "entrata", "property": "scaleY", "keyframes": [{"t": 0, "value": {"param": "stiramento"}}, {"t": 0.608, "value": 1, "easing": {"param": "easingEntrata"}}]},
+  {"element": "entrata", "property": "opacity", "keyframes": [{"t": 0, "value": 0}, {"t": 0.15, "value": 1, "easing": "power2.out"}]},
+  {"element": "testo", "property": "scaleY", "keyframes": [{"t": 0.405, "value": 1}, {"t": 1, "value": {"param": "stiramento"}, "easing": {"param": "easingUscita"}}]},
+  {"element": "testo", "property": "opacity", "keyframes": [{"t": 0.82, "value": 1}, {"t": 1, "value": 0, "easing": "power3.in"}]}
+ ],
+ "states": {"initial": "Testo invisibile, stirato verso l'alto.", "final": "Testo uscito: stirato verso il basso e trasparente."},
+ "constraints": [
+  "CC Scale Wipe trascina le righe di pixel oltre il centro: qui è approssimato con scaleY uniforme dal bordo basso (entrata) e dal bordo alto (uscita).",
+  "Stretch 20 tradotto in scala Y 20 (stima); dissolvenze agli estremi aggiunte per ottenere ingresso e uscita puliti.",
+  "Entrata nei primi 45 fotogrammi (1,5 s), uscita da 30 a 74 (circa 1 s - 2,5 s)."
+ ],
+ "requires": ["easing-curves"],
+ "validation": {"checks": [
+  {"frame": 0, "element": "entrata", "property": "scaleY", "equals": 20, "when": {"stiramento": 20}},
+  {"frame": 0, "element": "entrata", "property": "opacity", "equals": 0},
+  {"frame": "end", "element": "entrata", "property": "scaleY", "equals": 1},
+  {"frame": "end", "element": "testo", "property": "scaleY", "equals": 20, "when": {"stiramento": 20}},
+  {"frame": "end", "element": "testo", "property": "opacity", "equals": 0}
+ ]}
+}

@@ -1,0 +1,48 @@
+{
+  "compId": "titolo-due-righe-linea-centrale--uscita",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998734
+    },
+    {
+      "frame": 16,
+      "secondi": 0.5333,
+      "ssim": 0.99967
+    },
+    {
+      "frame": 31,
+      "secondi": 1.0333,
+      "ssim": 0.997156
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 0.998071
+    },
+    {
+      "frame": 52,
+      "secondi": 1.7333,
+      "ssim": 0.996396
+    },
+    {
+      "frame": 74,
+      "secondi": 2.4667,
+      "ssim": 0.998285
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.998435
+    },
+    {
+      "frame": 104,
+      "secondi": 3.4667,
+      "ssim": 0.99861
+    }
+  ],
+  "creato": "2026-11-26T18:59:48.121Z",
+  "ssimMinimo": 0.996396
+}

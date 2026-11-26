@@ -1,0 +1,48 @@
+{
+  "compId": "stretch-wipe-in-out--leggero",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999868
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.996931
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.998626
+    },
+    {
+      "frame": 37,
+      "secondi": 1.2333,
+      "ssim": 0.998686
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.9986
+    },
+    {
+      "frame": 61,
+      "secondi": 2.0333,
+      "ssim": 0.999823
+    },
+    {
+      "frame": 74,
+      "secondi": 2.4667,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-26T21:25:19.729Z",
+  "ssimMinimo": 0.996931
+}

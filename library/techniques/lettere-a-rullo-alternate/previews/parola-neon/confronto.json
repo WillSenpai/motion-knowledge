@@ -1,0 +1,43 @@
+{
+  "compId": "lettere-a-rullo-alternate--parola-neon",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.996005
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.996742
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.996804
+    },
+    {
+      "frame": 60,
+      "secondi": 2,
+      "ssim": 0.996811
+    },
+    {
+      "frame": 71,
+      "secondi": 2.3667,
+      "ssim": 0.997899
+    },
+    {
+      "frame": 119,
+      "secondi": 3.9667,
+      "ssim": 0.998062
+    }
+  ],
+  "creato": "2026-11-26T21:23:28.664Z",
+  "ssimMinimo": 0.996005
+}

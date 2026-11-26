@@ -1,0 +1,48 @@
+{
+  "compId": "lettere-quattro-direzioni-scie",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.999412
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999619
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.9996
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.999121
+    },
+    {
+      "frame": 19,
+      "secondi": 0.6333,
+      "ssim": 0.998844
+    },
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 0.999281
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999281
+    }
+  ],
+  "creato": "2026-11-26T19:12:20.210Z",
+  "ssimMinimo": 0.998844
+}

@@ -1,0 +1,56 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 1 video (voce di catalogo «titolo-due-righe-linea-centrale»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "titolo-due-righe-linea-centrale",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "v8NIICaq51I",
+   "titolo": "Animated Title Tutorial in After Effects | Text Animation (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=v8NIICaq51I&t=0s",
+   "minuti": [
+    "0:00",
+    "6:45"
+   ]
+  }
+ ],
+ "principio": "Due parole sopra e sotto la linea orizzontale centrale, ciascuna visibile solo nella sua metà: la riga alta sale dal basso (Y 120) e la bassa scende dall'alto (Y -120) con tracking -100 e Start 0 → 100% in 2 s a picco centrale, la seconda sfasata di 15 frame; zoom 100 → 90%, skew -8; uscita = stessa animazione al contrario.",
+ "passi_ae": [
+  "Due parole sopra/sotto la linea centrale",
+  "Rettangolo metà inferiore nascosto, Set Matte su entrambi (invert per la prima)",
+  "Animator: Position 120 (prima), -120 (seconda), Tracking -100",
+  "Start 0 → 100% in 2 s, F9 maniglie all'interno, seconda +15 f",
+  "Null scala 100 → 90 (1:15 → 3:15)",
+  "Transform skew -8",
+  "Precomp, trim, duplicato con Time Reverse Layer per l'uscita"
+ ],
+ "keywords": [
+  "titolo",
+  "due",
+  "righe",
+  "che",
+  "nascono",
+  "dalla",
+  "linea",
+  "centrale",
+  "due righe",
+  "linea centrale",
+  "metà",
+  "salgono",
+  "scendono",
+  "matte",
+  "split",
+  "tracking"
+ ],
+ "related": [
+  "tracking-collapse-reveal"
+ ],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio default guardato; MOTION sale e DESIGN scende dalla linea centrale, con skew"
+}

@@ -1,0 +1,43 @@
+{
+  "compId": "titolo-trailer-cinematografico--teaser-breve",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.991137
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.991132
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.991041
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.991191
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.992405
+    },
+    {
+      "frame": 49,
+      "secondi": 1.6333,
+      "ssim": 0.992419
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.992489
+    }
+  ],
+  "creato": "2026-11-26T21:30:58.467Z",
+  "ssimMinimo": 0.991041
+}

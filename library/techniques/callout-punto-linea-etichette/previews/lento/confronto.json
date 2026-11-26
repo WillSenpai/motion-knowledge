@@ -1,0 +1,48 @@
+{
+  "compId": "callout-punto-linea-etichette--lento",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999993
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.999983
+    },
+    {
+      "frame": 40,
+      "secondi": 1.3333,
+      "ssim": 0.99998
+    },
+    {
+      "frame": 60,
+      "secondi": 2,
+      "ssim": 0.999972
+    },
+    {
+      "frame": 79,
+      "secondi": 2.6333,
+      "ssim": 0.999968
+    },
+    {
+      "frame": 99,
+      "secondi": 3.3,
+      "ssim": 0.999968
+    },
+    {
+      "frame": 119,
+      "secondi": 3.9667,
+      "ssim": 0.999968
+    }
+  ],
+  "creato": "2026-11-26T21:20:46.761Z",
+  "ssimMinimo": 0.999968
+}

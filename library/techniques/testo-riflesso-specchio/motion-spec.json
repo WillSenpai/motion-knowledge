@@ -1,0 +1,333 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-240",
+  "slug": "testo-riflesso-specchio",
+  "name": "Titolo con riflesso a specchio",
+  "category": "testo",
+  "version": "1.0.0",
+  "description": "Il titolo sale da una maschera con frenata lunga; sotto la linea di base una copia capovolta (Mirror di After Effects, angolo 90°) lo riflette e si sfuma verso il basso (maschera con feather 150). Il riflesso segue il titolo a specchio.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspectRatio": "9:16"
+  },
+  "duration": {
+    "param": "durationInFrames"
+  },
+  "units": {
+    "time": "fotogrammi interi",
+    "fontSize": "px"
+  },
+  "parameters": {
+    "text": {
+      "type": "string",
+      "default": "MIRROR",
+      "label": "Testo"
+    },
+    "durationInFrames": {
+      "type": "integer",
+      "default": 60,
+      "min": 8,
+      "max": 600,
+      "label": "Durata (fotogrammi)"
+    },
+    "easing": {
+      "type": "easing",
+      "default": "expo.out",
+      "suggested": [
+        "expo.out",
+        "power4.out",
+        "power3.out"
+      ],
+      "label": "Curva di entrata"
+    },
+    "asse": {
+      "type": "number",
+      "default": 960,
+      "min": 200,
+      "max": 1700,
+      "step": 1,
+      "unit": "px",
+      "label": "Asse dello specchio: base del titolo (px dall'alto)"
+    },
+    "sfumatura": {
+      "type": "number",
+      "default": 150,
+      "min": 10,
+      "max": 600,
+      "step": 1,
+      "unit": "px",
+      "label": "Lunghezza della sfumatura del riflesso (px)"
+    },
+    "opacitaRiflesso": {
+      "type": "number",
+      "default": 0.55,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "label": "Opacità del riflesso"
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": "Arial Black",
+      "label": "Font"
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 180,
+      "min": 12,
+      "max": 600,
+      "step": 1,
+      "unit": "px",
+      "label": "Dimensione (px)"
+    },
+    "color": {
+      "type": "color",
+      "default": "#f4efe6",
+      "label": "Colore del testo"
+    },
+    "background": {
+      "type": "color",
+      "default": "#0b0d12",
+      "label": "Sfondo"
+    }
+  },
+  "elements": [
+    {
+      "id": "frame",
+      "type": "frame",
+      "style": {
+        "background": {
+          "param": "background"
+        }
+      }
+    },
+    {
+      "id": "sopra",
+      "type": "group",
+      "parent": "frame",
+      "style": {
+        "height": {
+          "param": "asse",
+          "unit": "px"
+        },
+        "alignItems": "flex-end"
+      }
+    },
+    {
+      "id": "maschera",
+      "type": "mask",
+      "parent": "sopra",
+      "style": {
+        "display": "block",
+        "lineHeight": 0.9,
+        "fontSize": {
+          "param": "fontSize",
+          "unit": "px"
+        }
+      }
+    },
+    {
+      "id": "titolo",
+      "type": "text",
+      "parent": "maschera",
+      "text": {
+        "param": "text"
+      },
+      "style": {
+        "fontFamily": {
+          "param": "fontFamily"
+        },
+        "fontSize": {
+          "param": "fontSize",
+          "unit": "px"
+        },
+        "color": {
+          "param": "color"
+        },
+        "lineHeight": 0.9,
+        "display": "block"
+      }
+    },
+    {
+      "id": "riflesso",
+      "type": "group",
+      "parent": "frame",
+      "style": {
+        "opacity": {
+          "param": "opacitaRiflesso"
+        },
+        "maskImage": {
+          "template": "linear-gradient(to bottom, #000 {asse}px, transparent calc({asse}px + {sfumatura}px))"
+        },
+        "WebkitMaskImage": {
+          "template": "linear-gradient(to bottom, #000 {asse}px, transparent calc({asse}px + {sfumatura}px))"
+        }
+      }
+    },
+    {
+      "id": "specchio",
+      "type": "group",
+      "parent": "riflesso",
+      "style": {
+        "transform": "scaleY(-1)",
+        "transformOrigin": {
+          "template": "50% {asse}px"
+        }
+      }
+    },
+    {
+      "id": "sopraCopia",
+      "type": "group",
+      "parent": "specchio",
+      "style": {
+        "height": {
+          "param": "asse",
+          "unit": "px"
+        },
+        "alignItems": "flex-end"
+      }
+    },
+    {
+      "id": "mascheraCopia",
+      "type": "mask",
+      "parent": "sopraCopia",
+      "style": {
+        "display": "block",
+        "lineHeight": 0.9,
+        "fontSize": {
+          "param": "fontSize",
+          "unit": "px"
+        }
+      }
+    },
+    {
+      "id": "titoloCopia",
+      "type": "text",
+      "parent": "mascheraCopia",
+      "text": {
+        "param": "text"
+      },
+      "style": {
+        "fontFamily": {
+          "param": "fontFamily"
+        },
+        "fontSize": {
+          "param": "fontSize",
+          "unit": "px"
+        },
+        "color": {
+          "param": "color"
+        },
+        "lineHeight": 0.9,
+        "display": "block"
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "element": "titolo",
+      "property": "translate",
+      "unit": "%",
+      "keyframes": [
+        {
+          "t": 0,
+          "value": [
+            0,
+            105
+          ]
+        },
+        {
+          "t": 1,
+          "value": [
+            0,
+            0
+          ],
+          "easing": {
+            "param": "easing"
+          }
+        }
+      ]
+    },
+    {
+      "element": "titoloCopia",
+      "property": "translate",
+      "unit": "%",
+      "keyframes": [
+        {
+          "t": 0,
+          "value": [
+            0,
+            105
+          ]
+        },
+        {
+          "t": 1,
+          "value": [
+            0,
+            0
+          ],
+          "easing": {
+            "param": "easing"
+          }
+        }
+      ]
+    }
+  ],
+  "states": {
+    "initial": "Titolo e riflesso nascosti sulla linea dello specchio.",
+    "final": "Titolo a riposo sopra la linea, riflesso capovolto e sfumato sotto."
+  },
+  "constraints": [
+    "Mirror non esiste come effetto: il riflesso è una copia del testo in un gruppo con scaleY(-1) statico attorno all'asse (flip 2D, non serve il 3D).",
+    "La maschera con feather 150 è un gradiente lineare CSS (da opaco sull'asse a trasparente dopo `sfumatura` px). Opacità del riflesso 0,55 stimata.",
+    "Interlinea 0,9: la base delle maiuscole cade sull'asse. Gli accenti sulle maiuscole e i discendenti vengono tagliati dalla maschera: usare maiuscole senza accenti.",
+    "Una sola riga: lunghezza × fontSize compatibili con 1080 px."
+  ],
+  "requires": [
+    "easing-curves",
+    "masking"
+  ],
+  "validation": {
+    "checks": [
+      {
+        "frame": 0,
+        "element": "titolo",
+        "property": "translate",
+        "equals": [
+          0,
+          105
+        ]
+      },
+      {
+        "frame": 0,
+        "element": "titoloCopia",
+        "property": "translate",
+        "equals": [
+          0,
+          105
+        ]
+      },
+      {
+        "frame": "end",
+        "element": "titolo",
+        "property": "translate",
+        "equals": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": "end",
+        "element": "titoloCopia",
+        "property": "translate",
+        "equals": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

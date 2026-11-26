@@ -1,0 +1,750 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-238",
+ "slug": "lettere-quattro-direzioni-scie",
+ "name": "Lettere da quattro direzioni con stiramento e scie",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Quattro lettere, ognuna su un proprio livello: la prima entra da sinistra, l'ultima da destra, le due centrali dall'alto e dal basso stirate in verticale con anchor sul bordo opposto; tutte arrivano in 20 fotogrammi con un rimbalzo inerziale. Tratti bianchi si disegnano e si cancellano come scie di velocità.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "lettera1": {
+   "type": "string",
+   "default": "J",
+   "label": "Prima lettera (da sinistra)"
+  },
+  "lettera2": {
+   "type": "string",
+   "default": "U",
+   "label": "Seconda lettera (dall'alto)"
+  },
+  "lettera3": {
+   "type": "string",
+   "default": "M",
+   "label": "Terza lettera (dal basso)"
+  },
+  "lettera4": {
+   "type": "string",
+   "default": "P",
+   "label": "Quarta lettera (da destra)"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 12,
+   "max": 300,
+   "label": "Durata (fotogrammi; l'arrivo è al 69%)"
+  },
+  "distanzaX": {
+   "type": "number",
+   "default": 800,
+   "min": 100,
+   "max": 1600,
+   "step": 1,
+   "label": "Distanza di partenza orizzontale (px)",
+   "unit": "px"
+  },
+  "distanzaY": {
+   "type": "number",
+   "default": 1200,
+   "min": 200,
+   "max": 2400,
+   "step": 1,
+   "label": "Distanza di partenza verticale (px)",
+   "unit": "px"
+  },
+  "stiramento": {
+   "type": "number",
+   "default": 3,
+   "min": 1,
+   "max": 8,
+   "step": 0.1,
+   "label": "Stiramento verticale iniziale (1 = nessuno)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power3.out",
+   "suggested": [
+    "power3.out",
+    "expo.out",
+    "power4.out",
+    "power2.out"
+   ],
+   "label": "Curva di arrivo"
+  },
+  "spessoreScia": {
+   "type": "number",
+   "default": 44,
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "label": "Spessore delle scie (px)",
+   "unit": "px"
+  },
+  "coloreScia": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore delle scie"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 220,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "label": "Dimensione (px)",
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#d9482b",
+   "label": "Sfondo"
+  },
+  "rimbalzo": {
+   "type": "number",
+   "default": 40,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Superamento del rimbalzo (px)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "scie",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "svg-scia1",
+   "type": "svg",
+   "parent": "scie",
+   "attrs": {
+    "viewBox": "0 0 1080 1920"
+   },
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 0,
+    "width": "1080px",
+    "height": "1920px"
+   }
+  },
+  {
+   "id": "scia1",
+   "type": "path",
+   "parent": "svg-scia1",
+   "attrs": {
+    "d": "M0 960L330 960",
+    "fill": "none",
+    "stroke": {
+     "param": "coloreScia"
+    },
+    "strokeWidth": {
+     "param": "spessoreScia"
+    },
+    "strokeLinecap": "butt"
+   }
+  },
+  {
+   "id": "svg-scia2",
+   "type": "svg",
+   "parent": "scie",
+   "attrs": {
+    "viewBox": "0 0 1080 1920"
+   },
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 0,
+    "width": "1080px",
+    "height": "1920px"
+   }
+  },
+  {
+   "id": "scia2",
+   "type": "path",
+   "parent": "svg-scia2",
+   "attrs": {
+    "d": "M450 0L450 860",
+    "fill": "none",
+    "stroke": {
+     "param": "coloreScia"
+    },
+    "strokeWidth": {
+     "param": "spessoreScia"
+    },
+    "strokeLinecap": "butt"
+   }
+  },
+  {
+   "id": "svg-scia3",
+   "type": "svg",
+   "parent": "scie",
+   "attrs": {
+    "viewBox": "0 0 1080 1920"
+   },
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 0,
+    "width": "1080px",
+    "height": "1920px"
+   }
+  },
+  {
+   "id": "scia3",
+   "type": "path",
+   "parent": "svg-scia3",
+   "attrs": {
+    "d": "M630 1920L630 1060",
+    "fill": "none",
+    "stroke": {
+     "param": "coloreScia"
+    },
+    "strokeWidth": {
+     "param": "spessoreScia"
+    },
+    "strokeLinecap": "butt"
+   }
+  },
+  {
+   "id": "svg-scia4",
+   "type": "svg",
+   "parent": "scie",
+   "attrs": {
+    "viewBox": "0 0 1080 1920"
+   },
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 0,
+    "width": "1080px",
+    "height": "1920px"
+   }
+  },
+  {
+   "id": "scia4",
+   "type": "path",
+   "parent": "svg-scia4",
+   "attrs": {
+    "d": "M1080 960L750 960",
+    "fill": "none",
+    "stroke": {
+     "param": "coloreScia"
+    },
+    "strokeWidth": {
+     "param": "spessoreScia"
+    },
+    "strokeLinecap": "butt"
+   }
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "lettera1"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "lettera2"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "transformOrigin": "50% 100%"
+   }
+  },
+  {
+   "id": "l3",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "lettera3"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "transformOrigin": "50% 0%"
+   }
+  },
+  {
+   "id": "l4",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "lettera4"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "l1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "distanzaX",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.45,
+     "value": [
+      {
+       "param": "rimbalzo",
+       "scale": 1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.69,
+     "value": [
+      0,
+      0
+     ],
+     "easing": "sine.inOut"
+    }
+   ]
+  },
+  {
+   "element": "l2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanzaY",
+       "scale": -1
+      }
+     ]
+    },
+    {
+     "t": 0.45,
+     "value": [
+      0,
+      {
+       "param": "rimbalzo",
+       "scale": 1
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.69,
+     "value": [
+      0,
+      0
+     ],
+     "easing": "sine.inOut"
+    }
+   ]
+  },
+  {
+   "element": "l3",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "distanzaY"
+      }
+     ]
+    },
+    {
+     "t": 0.45,
+     "value": [
+      0,
+      {
+       "param": "rimbalzo",
+       "scale": -1
+      }
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.69,
+     "value": [
+      0,
+      0
+     ],
+     "easing": "sine.inOut"
+    }
+   ]
+  },
+  {
+   "element": "l4",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "distanzaX"
+      },
+      0
+     ]
+    },
+    {
+     "t": 0.45,
+     "value": [
+      {
+       "param": "rimbalzo",
+       "scale": -1
+      },
+      0
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    },
+    {
+     "t": 0.69,
+     "value": [
+      0,
+      0
+     ],
+     "easing": "sine.inOut"
+    }
+   ]
+  },
+  {
+   "element": "l2",
+   "property": "scaleY",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "stiramento"
+     }
+    },
+    {
+     "t": 0.69,
+     "value": 1,
+     "easing": "power2.inOut"
+    }
+   ]
+  },
+  {
+   "element": "l3",
+   "property": "scaleY",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "stiramento"
+     }
+    },
+    {
+     "t": 0.69,
+     "value": 1,
+     "easing": "power2.inOut"
+    }
+   ]
+  },
+  {
+   "element": "scia1",
+   "property": "trim",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.14,
+     "value": [
+      0,
+      0.45
+     ],
+     "easing": "power1.in"
+    },
+    {
+     "t": 0.52,
+     "value": [
+      0.7,
+      1
+     ],
+     "easing": "linear"
+    },
+    {
+     "t": 0.66,
+     "value": [
+      1,
+      1
+     ],
+     "easing": "power1.out"
+    }
+   ]
+  },
+  {
+   "element": "scia2",
+   "property": "trim",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.14,
+     "value": [
+      0,
+      0.45
+     ],
+     "easing": "power1.in"
+    },
+    {
+     "t": 0.52,
+     "value": [
+      0.7,
+      1
+     ],
+     "easing": "linear"
+    },
+    {
+     "t": 0.66,
+     "value": [
+      1,
+      1
+     ],
+     "easing": "power1.out"
+    }
+   ]
+  },
+  {
+   "element": "scia3",
+   "property": "trim",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.14,
+     "value": [
+      0,
+      0.45
+     ],
+     "easing": "power1.in"
+    },
+    {
+     "t": 0.52,
+     "value": [
+      0.7,
+      1
+     ],
+     "easing": "linear"
+    },
+    {
+     "t": 0.66,
+     "value": [
+      1,
+      1
+     ],
+     "easing": "power1.out"
+    }
+   ]
+  },
+  {
+   "element": "scia4",
+   "property": "trim",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.14,
+     "value": [
+      0,
+      0.45
+     ],
+     "easing": "power1.in"
+    },
+    {
+     "t": 0.52,
+     "value": [
+      0.7,
+      1
+     ],
+     "easing": "linear"
+    },
+    {
+     "t": 0.66,
+     "value": [
+      1,
+      1
+     ],
+     "easing": "power1.out"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Lettere fuori quadro (le centrali stirate), scie non ancora disegnate.",
+  "final": "Parola composta al centro, scie scomparse."
+ },
+ "constraints": [
+  "L'espressione inertial bounce è approssimata con keyframe: arrivo, piccolo superamento in px indipendente dalla distanza e ritorno a riposo; lo stiramento rientra con power2.inOut (senza rimbalzo) per restare visibile durante il viaggio.",
+  "Arrivo a 20 fotogrammi, scie da 15 fotogrammi con inizio ritardato di circa 4 e spessore 44 px vengono dal tutorial; distanze, stiramento, dimensione, colori e tracciati delle scie sono stimati.",
+  "Le scie hanno posizione fissa, tarata sui default (Arial Black 220 px, quattro lettere): con altre dimensioni non seguono esattamente le lettere.",
+  "Le lettere stirate usano l'anchor sul bordo del box del testo. Motion blur non modellato."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "l1",
+    "property": "translate",
+    "equals": [
+     -800,
+     0
+    ],
+    "when": {
+     "distanzaX": 800
+    }
+   },
+   {
+    "frame": 0,
+    "element": "l2",
+    "property": "scaleY",
+    "equals": 3,
+    "when": {
+     "stiramento": 3
+    }
+   },
+   {
+    "frame": "end",
+    "element": "l2",
+    "property": "translate",
+    "equals": [
+     0,
+     0
+    ]
+   },
+   {
+    "frame": "end",
+    "element": "l3",
+    "property": "scaleY",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "scia1",
+    "property": "trim",
+    "equals": [
+     1,
+     1
+    ]
+   }
+  ]
+ }
+}

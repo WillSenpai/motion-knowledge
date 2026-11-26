@@ -1,0 +1,81 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 4 video (voce di catalogo «char-scale-up-ramp»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "char-scale-up-ramp",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 4
+ },
+ "video": [
+  {
+   "id": "50jjngdM1Eo",
+   "titolo": "5 Title Animations in After Effects | After Effects Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=50jjngdM1Eo&t=195s",
+   "minuti": [
+    "3:15",
+    "3:50"
+   ]
+  },
+  {
+   "id": "lRYGnwitZpY",
+   "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=lRYGnwitZpY&t=60s",
+   "minuti": [
+    "1:00",
+    "1:25"
+   ]
+  },
+  {
+   "id": "r3Hs9eP3muk",
+   "titolo": "Scale Text Animation in After Effects | Text Animation Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=r3Hs9eP3muk&t=0s",
+   "minuti": [
+    "0:00",
+    "1:00"
+   ]
+  },
+  {
+   "id": "OknCLOVI9RY",
+   "titolo": "5 BEST TEXT ANIMATION PRESETS in After Effects (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=OknCLOVI9RY&t=60s",
+   "minuti": [
+    "1:00",
+    "1:30"
+   ]
+  }
+ ],
+ "principio": "Animatore di scala 0% (con o senza opacità 0) e range a rampa 1 s, Ease High 25-50%, Ease Low 100%: ogni lettera cresce dal suo centro in sequenza; il preset Scale In From Point parte dal centro della parola (ordine dal centro) o da sinistra.",
+ "passi_ae": [
+  "Scale 0, Opacity 0",
+  "Offset -100 → 100%",
+  "Ramp Up, Ease High 25, Ease Low 100",
+  "Scale 0%",
+  "Ramp Up 50/100",
+  "Animate > Scale 0%",
+  "Offset -100% → 100% in 1 s",
+  "Ramp Up, Ease High 50%, Ease Low 100%",
+  "Motion blur",
+  "Animate In: Scale In From Point"
+ ],
+ "keywords": [
+  "lettere",
+  "che",
+  "crescono",
+  "zero",
+  "rampa",
+  "char",
+  "scale",
+  "ramp",
+  "scala",
+  "da zero",
+  "scale up",
+  "per carattere",
+  "scale in from point"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio default guardato; lettere che crescono da zero in sequenza"
+}

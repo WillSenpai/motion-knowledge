@@ -1,0 +1,103 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-245",
+ "slug": "lettere-a-rullo-alternate",
+ "name": "Lettere che rotolano in verso alternato",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Ogni lettera scorre in una propria finestra come un rullo (effetto Offset di After Effects): le dispari arrivano dall'alto, le pari dal basso e si fermano insieme con una forte frenata, mentre un sipario si apre dal centro, la scena si stringe da 125% a 100% e tre bagliori avvolgono il testo.",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "lettera1": {"type": "string", "default": "R", "label": "Lettera 1"},
+  "lettera2": {"type": "string", "default": "O", "label": "Lettera 2"},
+  "lettera3": {"type": "string", "default": "L", "label": "Lettera 3"},
+  "lettera4": {"type": "string", "default": "L", "label": "Lettera 4"},
+  "lettera5": {"type": "string", "default": "I", "label": "Lettera 5"},
+  "lettera6": {"type": "string", "default": "N", "label": "Lettera 6"},
+  "lettera7": {"type": "string", "default": "G", "label": "Lettera 7"},
+  "durationInFrames": {"type": "integer", "default": 120, "min": 30, "max": 900, "label": "Durata (fotogrammi)"},
+  "passo": {"type": "number", "default": 165, "min": 40, "max": 400, "step": 1, "unit": "px", "label": "Altezza della finestra e passo del rullo (px)"},
+  "copie": {"type": "integer", "default": 16, "min": 2, "max": 80, "label": "Copie per rullo"},
+  "offsetDispari": {"type": "number", "default": 2000, "min": 0, "max": 6000, "step": 1, "unit": "px", "label": "Corsa delle lettere dispari, dall'alto (px)"},
+  "offsetPari": {"type": "number", "default": 2200, "min": 0, "max": 6000, "step": 1, "unit": "px", "label": "Corsa delle lettere pari, dal basso (px)"},
+  "easing": {"type": "easing", "default": "power4.out", "suggested": ["power4.out", "expo.out", "power3.out"], "label": "Frenata del rullo"},
+  "scalaIniziale": {"type": "number", "default": 1.25, "min": 1, "max": 2, "step": 0.05, "label": "Scala iniziale"},
+  "scia": {"type": "number", "default": 18, "min": 0, "max": 80, "step": 1, "unit": "px", "label": "Scia verticale iniziale (px)"},
+  "glow1": {"type": "number", "default": 8, "min": 0, "max": 60, "step": 1, "unit": "px", "label": "Bagliore stretto (px)"},
+  "glow2": {"type": "number", "default": 30, "min": 0, "max": 150, "step": 1, "unit": "px", "label": "Bagliore medio (px)"},
+  "glow3": {"type": "number", "default": 70, "min": 0, "max": 300, "step": 1, "unit": "px", "label": "Bagliore ampio (px)"},
+  "coloreGlow": {"type": "color", "default": "#ffb27a66", "label": "Colore dei bagliori (con alpha)"},
+  "color": {"type": "color", "default": "#f4efe6", "label": "Colore delle lettere"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 150, "min": 12, "max": 300, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+  "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "fxMoto", "type": "filter", "parent": "frame", "attrs": {"tipo": "directional-blur"}},
+  {"id": "zoom", "type": "group", "parent": "frame"},
+  {"id": "jaws", "type": "group", "parent": "zoom"},
+  {"id": "glow", "type": "group", "parent": "jaws", "style": {"filter": {"template": "drop-shadow(0px 0px {glow1|px} {coloreGlow}) drop-shadow(0px 0px {glow2|px} {coloreGlow}) drop-shadow(0px 0px {glow3|px} {coloreGlow})"}}},
+  {"id": "riga", "type": "group", "parent": "glow", "style": {"filter": "url(#fxMoto)"}},
+
+  {"id": "maschera1", "type": "mask", "parent": "riga", "style": {"display": "block", "height": {"param": "passo", "unit": "px"}}},
+  {"id": "ingombro1", "type": "text", "parent": "maschera1", "text": {"param": "lettera1"}, "style": {"display": "block", "color": "transparent", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}},
+  {"id": "rullo1", "type": "repeater", "parent": "maschera1", "count": {"param": "copie"}, "text": {"param": "lettera1"}, "style": {"height": {"param": "passo", "unit": "px"}, "color": {"param": "color"}, "textAlign": "center", "whiteSpace": "pre", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}},
+
+  {"id": "maschera2", "type": "mask", "parent": "riga", "style": {"display": "block", "height": {"param": "passo", "unit": "px"}}},
+  {"id": "ingombro2", "type": "text", "parent": "maschera2", "text": {"param": "lettera2"}, "style": {"display": "block", "color": "transparent", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}},
+  {"id": "rullo2", "type": "repeater", "parent": "maschera2", "count": {"param": "copie"}, "text": {"param": "lettera2"}, "style": {"height": {"param": "passo", "unit": "px"}, "color": {"param": "color"}, "textAlign": "center", "whiteSpace": "pre", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}},
+
+  {"id": "maschera3", "type": "mask", "parent": "riga", "style": {"display": "block", "height": {"param": "passo", "unit": "px"}}},
+  {"id": "ingombro3", "type": "text", "parent": "maschera3", "text": {"param": "lettera3"}, "style": {"display": "block", "color": "transparent", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}},
+  {"id": "rullo3", "type": "repeater", "parent": "maschera3", "count": {"param": "copie"}, "text": {"param": "lettera3"}, "style": {"height": {"param": "passo", "unit": "px"}, "color": {"param": "color"}, "textAlign": "center", "whiteSpace": "pre", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}},
+
+  {"id": "maschera4", "type": "mask", "parent": "riga", "style": {"display": "block", "height": {"param": "passo", "unit": "px"}}},
+  {"id": "ingombro4", "type": "text", "parent": "maschera4", "text": {"param": "lettera4"}, "style": {"display": "block", "color": "transparent", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}},
+  {"id": "rullo4", "type": "repeater", "parent": "maschera4", "count": {"param": "copie"}, "text": {"param": "lettera4"}, "style": {"height": {"param": "passo", "unit": "px"}, "color": {"param": "color"}, "textAlign": "center", "whiteSpace": "pre", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}},
+
+  {"id": "maschera5", "type": "mask", "parent": "riga", "style": {"display": "block", "height": {"param": "passo", "unit": "px"}}},
+  {"id": "ingombro5", "type": "text", "parent": "maschera5", "text": {"param": "lettera5"}, "style": {"display": "block", "color": "transparent", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}},
+  {"id": "rullo5", "type": "repeater", "parent": "maschera5", "count": {"param": "copie"}, "text": {"param": "lettera5"}, "style": {"height": {"param": "passo", "unit": "px"}, "color": {"param": "color"}, "textAlign": "center", "whiteSpace": "pre", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}},
+
+  {"id": "maschera6", "type": "mask", "parent": "riga", "style": {"display": "block", "height": {"param": "passo", "unit": "px"}}},
+  {"id": "ingombro6", "type": "text", "parent": "maschera6", "text": {"param": "lettera6"}, "style": {"display": "block", "color": "transparent", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}},
+  {"id": "rullo6", "type": "repeater", "parent": "maschera6", "count": {"param": "copie"}, "text": {"param": "lettera6"}, "style": {"height": {"param": "passo", "unit": "px"}, "color": {"param": "color"}, "textAlign": "center", "whiteSpace": "pre", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}},
+
+  {"id": "maschera7", "type": "mask", "parent": "riga", "style": {"display": "block", "height": {"param": "passo", "unit": "px"}}},
+  {"id": "ingombro7", "type": "text", "parent": "maschera7", "text": {"param": "lettera7"}, "style": {"display": "block", "color": "transparent", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}},
+  {"id": "rullo7", "type": "repeater", "parent": "maschera7", "count": {"param": "copie"}, "text": {"param": "lettera7"}, "style": {"height": {"param": "passo", "unit": "px"}, "color": {"param": "color"}, "textAlign": "center", "whiteSpace": "pre", "fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "lineHeight": {"param": "passo", "unit": "px"}}}
+ ],
+ "tracks": [
+  {"element": "jaws", "property": "clip", "keyframes": [{"t": 0, "value": [50, 0, 50, 0]}, {"t": 0.042, "value": [0, 0, 0, 0], "easing": "power2.inOut"}]},
+  {"element": "zoom", "property": "scale", "keyframes": [{"t": 0, "value": {"param": "scalaIniziale"}}, {"t": 1, "value": 1, "easing": "power2.inOut"}]},
+  {"element": "fxMoto", "property": "stdDeviation", "keyframes": [{"t": 0, "value": [0, {"param": "scia"}]}, {"t": 0.6, "value": [0, 0], "easing": "power2.out"}]},
+  {"element": "rullo1", "property": "translate", "unit": "px", "step": [0, {"param": "passo"}], "keyframes": [{"t": 0, "value": [0, {"param": "offsetDispari", "scale": -1}]}, {"t": 1, "value": [0, 0], "easing": {"param": "easing"}}]},
+  {"element": "rullo2", "property": "translate", "unit": "px", "step": [0, {"param": "passo", "scale": -1}], "keyframes": [{"t": 0, "value": [0, {"param": "offsetPari"}]}, {"t": 1, "value": [0, 0], "easing": {"param": "easing"}}]},
+  {"element": "rullo3", "property": "translate", "unit": "px", "step": [0, {"param": "passo"}], "keyframes": [{"t": 0, "value": [0, {"param": "offsetDispari", "scale": -1}]}, {"t": 1, "value": [0, 0], "easing": {"param": "easing"}}]},
+  {"element": "rullo4", "property": "translate", "unit": "px", "step": [0, {"param": "passo", "scale": -1}], "keyframes": [{"t": 0, "value": [0, {"param": "offsetPari"}]}, {"t": 1, "value": [0, 0], "easing": {"param": "easing"}}]},
+  {"element": "rullo5", "property": "translate", "unit": "px", "step": [0, {"param": "passo"}], "keyframes": [{"t": 0, "value": [0, {"param": "offsetDispari", "scale": -1}]}, {"t": 1, "value": [0, 0], "easing": {"param": "easing"}}]},
+  {"element": "rullo6", "property": "translate", "unit": "px", "step": [0, {"param": "passo", "scale": -1}], "keyframes": [{"t": 0, "value": [0, {"param": "offsetPari"}]}, {"t": 1, "value": [0, 0], "easing": {"param": "easing"}}]},
+  {"element": "rullo7", "property": "translate", "unit": "px", "step": [0, {"param": "passo"}], "keyframes": [{"t": 0, "value": [0, {"param": "offsetDispari", "scale": -1}]}, {"t": 1, "value": [0, 0], "easing": {"param": "easing"}}]}
+ ],
+ "states": {"initial": "Sipario chiuso sulla linea centrale, rulli all'inizio della corsa, scala 125%.", "final": "Parola composta e ferma, scala 100%."},
+ "constraints": [
+  "Numero di lettere fisso a 7 (un parametro per lettera): un text-split non può alternare il verso della corsa.",
+  "Il wrap di Offset è reso con copie ripetute: servono copie ≥ max(offsetDispari, offsetPari) / passo + 2; passo ≈ 1.1 × dimensione.",
+  "Raggi dei Glow (default, 500, 1000 in AE) ridotti a 8, 30 e 70 px come stima; l'intensità è data dall'alpha del colore.",
+  "CC Force Motion Blur approssimato con sfocatura direzionale verticale che si annulla al 60% della durata; CC Jaws con height 0 reso con un ritaglio rettangolare nei primi 5 fotogrammi (su 120).",
+  "Per parole più corte mettere uno spazio nelle lettere non usate: un valore vuoto ripristina la lettera di default.",
+  "Stime: passo, dimensione, copie, scia, easing."
+ ],
+ "requires": ["easing-curves", "masking"],
+ "validation": {"checks": [
+  {"frame": 0, "element": "rullo1", "property": "translate", "child": 0, "equals": [0, -2000], "when": {"offsetDispari": 2000}},
+  {"frame": 0, "element": "rullo2", "property": "translate", "child": 0, "equals": [0, 2200], "when": {"offsetPari": 2200}},
+  {"frame": "end", "element": "rullo1", "property": "translate", "child": 0, "equals": [0, 0]},
+  {"frame": "end", "element": "rullo7", "property": "translate", "child": 0, "equals": [0, 0]},
+  {"frame": "end", "element": "zoom", "property": "scale", "equals": 1},
+  {"frame": 0, "element": "jaws", "property": "clip", "equals": [50, 0, 50, 0]}
+ ]}
+}

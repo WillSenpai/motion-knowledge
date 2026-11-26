@@ -1,0 +1,48 @@
+{
+  "compId": "char-fade-ramp-in-out--lettura-lunga",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 16,
+      "secondi": 0.5333,
+      "ssim": 0.999998
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 1
+    },
+    {
+      "frame": 75,
+      "secondi": 2.5,
+      "ssim": 1
+    },
+    {
+      "frame": 117,
+      "secondi": 3.9,
+      "ssim": 1
+    },
+    {
+      "frame": 133,
+      "secondi": 4.4333,
+      "ssim": 0.999998
+    },
+    {
+      "frame": 149,
+      "secondi": 4.9667,
+      "ssim": 1
+    }
+  ],
+  "creato": "2026-11-26T21:32:46.840Z",
+  "ssimMinimo": 0.999998
+}

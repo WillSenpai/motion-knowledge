@@ -1,0 +1,55 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 1 video (voce di catalogo «linea-tergicristallo-scambia-parole»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "linea-tergicristallo-scambia-parole",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "7cMQWBSf3ME",
+   "titolo": "Line Text Reveal Animation Tutorial in After Effects | Mask Text Reveal (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=7cMQWBSf3ME&t=0s",
+   "minuti": [
+    "0:00",
+    "8:05"
+   ]
+  }
+ ],
+ "principio": "Una linea verticale bianca (20 px) cresce dal centro in 15 frame, poi attraversa la parola in 1 s trascinando una maschera collegata: dietro di lei compare la prima parola; tornando indietro nasconde la prima e rivela la seconda (maschera invertita), poi si richiude. Speed graph simmetrico.",
+ "passi_ae": [
+  "Due parole sovrapposte al centro",
+  "Linea pen stroke 20 bianca, più alta del testo",
+  "Rettangolo comp size, anchor sul lato destro, allineato alla linea",
+  "Mask position collegata alla linea via pick whip",
+  "Set Matte parola 1 = mask; parola 2 Set Matte invertito",
+  "Trim Start/End 50/50 → 100/0 in 15 f",
+  "Position linea: attraversa in 1 s e torna in 1 s",
+  "Trim invertiti in uscita (Time Reverse Keyframes)",
+  "F9, maniglie simmetriche"
+ ],
+ "keywords": [
+  "linea",
+  "che",
+  "rivela",
+  "una",
+  "parola",
+  "scambia",
+  "con",
+  "altra",
+  "tergicristallo",
+  "parole",
+  "scambia parola",
+  "sostituisce",
+  "wipe",
+  "line reveal",
+  "prima dopo"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio default guardato; la linea cresce, rivela BEFORE, torna indietro e lo scambia con AFTER"
+}

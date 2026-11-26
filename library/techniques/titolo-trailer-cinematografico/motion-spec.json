@@ -1,0 +1,71 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-248",
+ "slug": "titolo-trailer-cinematografico",
+ "name": "Titolo da trailer: tracking che si stringe, riflessi e volo in Z",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Titolo cinematografico: arriva dal fondo (Z -3000 → 0) con lunga frenata mentre il tracking largo si stringe lentamente; dentro le lettere scorrono riflessi metallici sfumati, poi si accendono un bagliore lente in screen, nebbia, barre nere, tinta blu e grana.",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "text": {"type": "string", "default": "ORIGINI", "label": "Titolo"},
+  "durationInFrames": {"type": "integer", "default": 180, "min": 30, "max": 900, "label": "Durata (fotogrammi)"},
+  "allargamento": {"type": "number", "default": 60, "min": 0, "max": 200, "step": 1, "unit": "px", "label": "Tracking iniziale (px per lettera dal centro)"},
+  "zInizio": {"type": "number", "default": 3000, "min": 0, "max": 8000, "step": 100, "unit": "px", "label": "Distanza di partenza in Z (px)"},
+  "prospettiva": {"type": "number", "default": 1400, "min": 300, "max": 6000, "step": 50, "unit": "px", "label": "Prospettiva (px)"},
+  "easingVolo": {"type": "easing", "default": "expo.out", "suggested": ["expo.out", "power4.out", "power3.out"], "label": "Easing del volo in Z"},
+  "easingTracking": {"type": "easing", "default": "power2.inOut", "suggested": ["power2.inOut", "sine.inOut", "power2.out"], "label": "Easing del tracking"},
+  "riflessoScuro": {"type": "color", "default": "#5d6470", "label": "Riflesso: tono scuro"},
+  "riflessoChiaro": {"type": "color", "default": "#ffffff", "label": "Riflesso: tono chiaro"},
+  "riflessoCaldo": {"type": "color", "default": "#d9b98a", "label": "Riflesso: tono caldo"},
+  "flare": {"type": "number", "default": 0.75, "min": 0, "max": 1, "step": 0.05, "label": "Opacità del bagliore lente"},
+  "coloreFlare": {"type": "color", "default": "#ffd9a0", "label": "Colore del bagliore lente"},
+  "nebbia": {"type": "number", "default": 0.3, "min": 0, "max": 1, "step": 0.05, "label": "Opacità della nebbia"},
+  "tinta": {"type": "color", "default": "#1b4a8a", "label": "Tinta blu (soft light)"},
+  "barre": {"type": "number", "default": 12.5, "min": 0, "max": 35, "step": 0.5, "unit": "%", "label": "Altezza di ogni barra nera (% del quadro)"},
+  "rumore": {"type": "number", "default": 2, "min": 0, "max": 15, "step": 1, "unit": "%", "label": "Grana (%)"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 120, "min": 12, "max": 300, "step": 1, "unit": "px", "label": "Dimensione (px)"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": "#000000", "perspective": {"param": "prospettiva", "unit": "px"}}},
+  {"id": "fxGrana", "type": "filter", "parent": "frame", "attrs": {"tipo": "grain", "baseFrequency": 0.8}},
+  {"id": "volo", "type": "group", "parent": "frame"},
+  {"id": "fondoTitolo", "type": "shape", "parent": "volo", "style": {"position": "absolute", "left": "-1%", "top": "-1%", "width": "102%", "height": "102%", "background": "#000000", "zIndex": -1}},
+  {"id": "lettere", "type": "text-split", "parent": "volo", "split": "chars", "text": {"param": "text"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": "#ffffff"}},
+  {"id": "riflessi", "type": "shape", "parent": "volo", "style": {"position": "absolute", "left": "0px", "top": "0px", "width": "100%", "height": "100%", "mixBlendMode": "multiply", "backgroundSize": "300% 100%", "backgroundImage": {"template": "linear-gradient(112deg, {riflessoScuro} 0%, {riflessoChiaro} 12%, {riflessoScuro} 24%, {riflessoCaldo} 37%, {riflessoChiaro} 48%, {riflessoScuro} 60%, {riflessoChiaro} 74%, {riflessoCaldo} 86%, {riflessoScuro} 100%)"}}},
+  {"id": "nebbia", "type": "shape", "parent": "frame", "style": {"position": "absolute", "left": "0px", "top": "0px", "width": "100%", "height": "100%", "mixBlendMode": "screen", "opacity": {"param": "nebbia"}, "backgroundImage": "radial-gradient(ellipse 80% 14% at 25% 60%, rgba(150,170,200,0.7) 0%, rgba(150,170,200,0) 100%), radial-gradient(ellipse 70% 11% at 80% 53%, rgba(150,170,200,0.55) 0%, rgba(150,170,200,0) 100%)"}},
+  {"id": "lente", "type": "shape", "parent": "frame", "style": {"position": "absolute", "left": "0px", "top": "0px", "width": "100%", "height": "100%", "mixBlendMode": "screen", "backgroundImage": {"template": "radial-gradient(ellipse 18% 6% at 70% 45%, #ffffff 0%, {coloreFlare} 30%, rgba(0,0,0,0) 100%), radial-gradient(ellipse 90% 0.7% at 70% 45%, {coloreFlare} 0%, rgba(0,0,0,0) 100%)"}}},
+  {"id": "blu", "type": "shape", "parent": "frame", "style": {"position": "absolute", "left": "0px", "top": "0px", "width": "100%", "height": "100%", "background": {"param": "tinta"}, "mixBlendMode": "soft-light"}},
+  {"id": "grana", "type": "shape", "parent": "frame", "style": {"position": "absolute", "left": "0px", "top": "0px", "width": "100%", "height": "100%", "filter": "url(#fxGrana)", "mixBlendMode": "overlay"}},
+  {"id": "barraAlta", "type": "shape", "parent": "frame", "style": {"position": "absolute", "left": "0px", "top": "0px", "width": "100%", "height": {"template": "{barre}%"}, "background": "#000000"}},
+  {"id": "barraBassa", "type": "shape", "parent": "frame", "style": {"position": "absolute", "left": "0px", "bottom": "0px", "width": "100%", "height": {"template": "{barre}%"}, "background": "#000000"}}
+ ],
+ "tracks": [
+  {"element": "volo", "property": "translateZ", "keyframes": [{"t": 0, "value": {"param": "zInizio", "scale": -1}}, {"t": 0.33, "value": 0, "easing": {"param": "easingVolo"}}]},
+  {"element": "lettere", "property": "translate", "unit": "px", "stepOrigin": "center", "keyframes": [{"t": 0, "value": [0, 0], "step": [{"param": "allargamento"}, 0]}, {"t": 1, "value": [0, 0], "easing": {"param": "easingTracking"}}]},
+  {"element": "riflessi", "property": "bgPos", "keyframes": [{"t": 0, "value": [0, 50]}, {"t": 1, "value": [100, 50]}]},
+  {"element": "lente", "property": "opacity", "keyframes": [{"t": 0.33, "value": 0}, {"t": 0.55, "value": {"param": "flare"}, "easing": "power2.inOut"}]},
+  {"element": "grana", "property": "opacity", "keyframes": [{"t": 0, "value": {"param": "rumore", "scale": 0.06}}, {"t": 1, "value": {"param": "rumore", "scale": 0.06}}]},
+  {"element": "fxGrana", "property": "seed", "keyframes": [{"t": 0, "value": 1}, {"t": 1, "value": {"param": "durationInFrames"}}]}
+ ],
+ "states": {"initial": "Titolo lontano e piccolo, lettere spaziate, nessun bagliore lente.", "final": "Titolo in primo piano con spaziatura naturale, riflessi scorsi, bagliore lente acceso."},
+ "constraints": [
+  "CC Glass e CC Blobbylize (rilievo e deformazione dei riflessi) non sono modellati: i riflessi sono un gradiente a bande che scorre, moltiplicato sul testo bianco.",
+  "Lo sfondo è fisso nero: il metodo con fusione multiply richiede testo bianco su nero.",
+  "Motion blur del volo non modellato; Curves a S e tinta blu approssimate con un velo in soft light.",
+  "CC Jaws (height 0, completion 75) reso con due barre nere statiche al 12,5% ciascuna (stima).",
+  "Tracking 100 → 0 tradotto in step di 60 px per lettera (stima); prospettiva, forma di nebbia e bagliore lente e istante di picco sono stime. Con titoli lunghi ridurre dimensione o allargamento."
+ ],
+ "requires": ["easing-curves"],
+ "validation": {"checks": [
+  {"frame": 0, "element": "volo", "property": "translateZ", "equals": -3000, "when": {"zInizio": 3000}},
+  {"frame": "end", "element": "volo", "property": "translateZ", "equals": 0},
+  {"frame": 0, "element": "lettere", "child": 0, "property": "translate", "equals": [-180, 0], "when": {"text": "ORIGINI", "allargamento": 60}},
+  {"frame": "end", "element": "lettere", "child": "last", "property": "translate", "equals": [0, 0]},
+  {"frame": 0, "element": "lente", "property": "opacity", "equals": 0},
+  {"frame": "end", "element": "lente", "property": "opacity", "equals": 0.75, "when": {"flare": 0.75}}
+ ]}
+}

@@ -1,0 +1,333 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-236",
+ "slug": "random-flicker-reveal",
+ "name": "Lampi casuali delle lettere (flicker reveal)",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Le lettere si accendono a scatti, in ordine casuale, lampeggiando prima di restare accese; sopra, una copia a solo contorno lampeggia con un ordine diverso, con un doppio bagliore. Resa di Opacity 0, Smoothness 0%, Randomize Order, Start 0-100% e Random Seed animato di After Effects.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "FLICKER",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 30,
+   "min": 12,
+   "max": 300,
+   "label": "Durata (fotogrammi)"
+  },
+  "staggerFrames": {
+   "type": "integer",
+   "default": 1,
+   "min": 0,
+   "max": 8,
+   "label": "Ritardo tra lettere (fotogrammi)"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 10,
+   "step": 0.5,
+   "unit": "px",
+   "label": "Spessore del contorno (px)"
+  },
+  "coloreContorno": {
+   "type": "color",
+   "default": "#ffffff",
+   "label": "Colore del contorno"
+  },
+  "coloreGlow": {
+   "type": "color",
+   "default": "#9fd0ff",
+   "label": "Colore del bagliore"
+  },
+  "glow": {
+   "type": "number",
+   "default": 12,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "label": "Raggio del primo bagliore (px)",
+   "unit": "px"
+  },
+  "glow2": {
+   "type": "number",
+   "default": 70,
+   "min": 0,
+   "max": 500,
+   "step": 1,
+   "label": "Raggio del secondo bagliore (px)",
+   "unit": "px"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 170,
+   "min": 12,
+   "max": 600,
+   "step": 1,
+   "label": "Dimensione (px)",
+   "unit": "px"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "background": {
+   "type": "color",
+   "default": "#07090d",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "bagliore",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "filter": {
+     "template": "drop-shadow(0px 0px {glow|px} {coloreGlow}) drop-shadow(0px 0px {glow2|px} {coloreGlow})"
+    }
+   }
+  },
+  {
+   "id": "livelloPieno",
+   "type": "group",
+   "parent": "bagliore"
+  },
+  {
+   "id": "pieno",
+   "type": "text-split",
+   "split": "chars",
+   "parent": "livelloPieno",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    }
+   }
+  },
+  {
+   "id": "livelloContorno",
+   "type": "group",
+   "parent": "bagliore"
+  },
+  {
+   "id": "contorno",
+   "type": "text-split",
+   "split": "chars",
+   "parent": "livelloContorno",
+   "text": {
+    "param": "text"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": "transparent",
+    "WebkitTextStroke": {
+     "template": "{spessore|px} {coloreContorno}"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "pieno",
+   "property": "opacity",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "staggerOrder": "random",
+   "seed": 25,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.15,
+     "value": 0
+    },
+    {
+     "t": 0.15,
+     "value": 1
+    },
+    {
+     "t": 0.3,
+     "value": 1
+    },
+    {
+     "t": 0.3,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": 1
+    },
+    {
+     "t": 0.65,
+     "value": 1
+    },
+    {
+     "t": 0.65,
+     "value": 0
+    },
+    {
+     "t": 0.8,
+     "value": 0
+    },
+    {
+     "t": 0.8,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "contorno",
+   "property": "opacity",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "staggerOrder": "random",
+   "seed": 50,
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.15,
+     "value": 0
+    },
+    {
+     "t": 0.15,
+     "value": 1
+    },
+    {
+     "t": 0.3,
+     "value": 1
+    },
+    {
+     "t": 0.3,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": 1
+    },
+    {
+     "t": 0.65,
+     "value": 1
+    },
+    {
+     "t": 0.65,
+     "value": 0
+    },
+    {
+     "t": 0.8,
+     "value": 0
+    },
+    {
+     "t": 0.8,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Nessuna lettera visibile.",
+  "final": "Parola accesa con contorno e bagliore."
+ },
+ "constraints": [
+  "Il Random Seed animato (0-25/50) non esiste nel motore: l'ordine è fisso per seme e ogni lettera lampeggia con scatti scritti a keyframe (Smoothness 0%).",
+  "Durata 1 s, semi 25 e 50 e contorno 1 px vengono dal tutorial; tempi degli scatti, stagger e raggi del bagliore sono stimati (il raggio 500 del Glow di After Effects non equivale al raggio di drop-shadow).",
+  "I due Glow sono due drop-shadow in sequenza.",
+  "durationInFrames - staggerFrames × (lettere - 1) ≥ 2.",
+  "Semi fissi nelle tracce (pieno 25, contorno 50): lo schema accetta solo numeri, per cambiare ordine si modifica il campo seed."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "pieno",
+    "property": "opacity",
+    "equals": 0,
+    "child": 0
+   },
+   {
+    "frame": 0,
+    "element": "contorno",
+    "property": "opacity",
+    "equals": 0,
+    "child": 0
+   },
+   {
+    "frame": "end",
+    "element": "pieno",
+    "property": "opacity",
+    "equals": 1,
+    "child": "last"
+   },
+   {
+    "frame": "end",
+    "element": "contorno",
+    "property": "opacity",
+    "equals": 1,
+    "child": "last"
+   }
+  ]
+ }
+}

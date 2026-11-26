@@ -1,0 +1,48 @@
+{
+  "compId": "onda-lettere-loop--rimbalzo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998741
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.998501
+    },
+    {
+      "frame": 43,
+      "secondi": 1.4333,
+      "ssim": 0.998324
+    },
+    {
+      "frame": 72,
+      "secondi": 2.4,
+      "ssim": 0.998166
+    },
+    {
+      "frame": 90,
+      "secondi": 3,
+      "ssim": 0.998386
+    },
+    {
+      "frame": 105,
+      "secondi": 3.5,
+      "ssim": 0.998216
+    },
+    {
+      "frame": 120,
+      "secondi": 4,
+      "ssim": 0.998386
+    },
+    {
+      "frame": 144,
+      "secondi": 4.8,
+      "ssim": 0.998741
+    }
+  ],
+  "creato": "2026-11-26T18:53:01.605Z",
+  "ssimMinimo": 0.998166
+}

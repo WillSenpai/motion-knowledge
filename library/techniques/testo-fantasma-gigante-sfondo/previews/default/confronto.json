@@ -1,0 +1,38 @@
+{
+  "compId": "testo-fantasma-gigante-sfondo",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998822
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.997697
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.998088
+    },
+    {
+      "frame": 21,
+      "secondi": 0.7,
+      "ssim": 0.997908
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.997925
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.997925
+    }
+  ],
+  "creato": "2026-11-26T21:26:59.743Z",
+  "ssimMinimo": 0.997697
+}

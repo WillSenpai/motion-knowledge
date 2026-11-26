@@ -1,0 +1,48 @@
+{
+  "compId": "random-order-char-reveal--lento-a-cascata",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 14,
+      "secondi": 0.4667,
+      "ssim": 0.999997
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 46,
+      "secondi": 1.5333,
+      "ssim": 0.999999
+    },
+    {
+      "frame": 65,
+      "secondi": 2.1667,
+      "ssim": 0.999998
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.999987
+    }
+  ],
+  "creato": "2026-11-26T19:06:19.996Z",
+  "ssimMinimo": 0.999987
+}

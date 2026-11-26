@@ -1,0 +1,53 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-231",
+ "slug": "char-fade-ramp-in-out",
+ "name": "Dissolvenza a rampa delle lettere, entrata e uscita",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Le lettere si accendono da sinistra a destra, restano leggibili e si spengono nello stesso verso (due animatori opacità, Ramp Up e Ramp Down).",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "text": {"type": "string", "default": "SLOW FADE", "label": "Testo"},
+  "durationInFrames": {"type": "integer", "default": 90, "min": 8, "max": 600, "label": "Durata (fotogrammi)"},
+  "staggerFrames": {"type": "integer", "default": 2, "min": 0, "max": 15, "label": "Ritardo tra lettere (fotogrammi)"},
+  "fineEntrata": {"type": "number", "default": 0.19, "min": 0.02, "max": 0.48, "step": 0.01, "label": "Fine entrata (frazione della finestra di ogni lettera)"},
+  "inizioUscita": {"type": "number", "default": 0.81, "min": 0.5, "max": 0.97, "step": 0.01, "label": "Inizio uscita (frazione della finestra)"},
+  "easing": {"type": "easing", "default": "sine.inOut", "suggested": ["sine.inOut", "power1.inOut", "power2.inOut"], "label": "Curva (Ease 50/50)"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 130, "min": 12, "max": 600, "step": 1, "unit": "px", "label": "Dimensione (px)"},
+  "color": {"type": "color", "default": "#f4efe6", "label": "Colore del testo"},
+  "background": {"type": "color", "default": "#0b0909", "label": "Sfondo"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "chars", "type": "text-split", "parent": "frame", "split": "chars", "text": {"param": "text"},
+   "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}}
+ ],
+ "tracks": [
+  {"element": "chars", "property": "opacity", "stagger": {"param": "staggerFrames"},
+   "keyframes": [
+    {"t": 0, "value": 0},
+    {"t": {"param": "fineEntrata"}, "value": 1, "easing": {"param": "easing"}},
+    {"t": {"param": "inizioUscita"}, "value": 1},
+    {"t": 1, "value": 0, "easing": {"param": "easing"}}
+   ]}
+ ],
+ "states": {"initial": "Testo invisibile.", "final": "Testo di nuovo invisibile."},
+ "constraints": [
+  "Stagger, frazioni di entrata e uscita (circa 0,5 s di dissolvenza per lettera, uscita che parte verso i 2 s), dimensione, durata totale di 3 s e sine.inOut sono stime; 1 s di scansione e uscita a 2 s dal tutorial.",
+  "Il tempo di lettura è la distanza tra fineEntrata e inizioUscita. Le righe successive incatenate si ottengono con una ricetta (fuori da questa spec).",
+  "durationInFrames - staggerFrames × (lettere - 1) ≥ 2."
+ ],
+ "requires": ["easing-curves"],
+ "validation": {
+  "checks": [
+   {"frame": 0, "element": "chars", "child": 0, "property": "opacity", "equals": 0},
+   {"frame": 45, "element": "chars", "child": 0, "property": "opacity", "equals": 1, "when": {"durationInFrames": 90, "staggerFrames": 2, "text": "SLOW FADE", "fineEntrata": 0.19, "inizioUscita": 0.81}},
+   {"frame": 45, "element": "chars", "child": "last", "property": "opacity", "equals": 1, "when": {"durationInFrames": 90, "staggerFrames": 2, "text": "SLOW FADE", "fineEntrata": 0.19, "inizioUscita": 0.81}},
+   {"frame": "end", "element": "chars", "child": "last", "property": "opacity", "equals": 0}
+  ]
+ }
+}

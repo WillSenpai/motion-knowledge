@@ -1,0 +1,53 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 1 video (voce di catalogo «lettere-quattro-direzioni-scie»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "lettere-quattro-direzioni-scie",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "hs5ikCOqCG0",
+   "titolo": "Dynamic Text Animation Tutorial in After Effects | Motion Graphics Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=hs5ikCOqCG0&t=0s",
+   "minuti": [
+    "0:00",
+    "7:10"
+   ]
+  }
+ ],
+ "principio": "Ogni lettera è un livello: la prima entra da sinistra, l'ultima da destra, quelle centrali dall'alto e dal basso arrivando stirate in verticale (anchor sul bordo opposto) e tornando al 100% in 20 frame con un rimbalzo inerziale; tratti bianchi (44 px) che si disegnano e si cancellano in 15 frame fanno da scie di velocità.",
+ "passi_ae": [
+  "Una lettera per livello",
+  "Anchor U in basso, M in alto",
+  "Position da fuori schermo (4 direzioni) → posto a 20 f",
+  "Scala Y U e M da molto stirata → 100",
+  "Espressione inertial bounce (commento) su ogni proprietà",
+  "F9, prima maniglia tutta a destra",
+  "Linea stroke 44 px: trim Start/End 0 → 100 in 15 f, start +3-4 f, rotazione 180 per U",
+  "Motion blur"
+ ],
+ "keywords": [
+  "lettere",
+  "quattro",
+  "direzioni",
+  "con",
+  "stiramento",
+  "scie",
+  "quattro direzioni",
+  "lettere separate",
+  "stirate",
+  "speed lines",
+  "dinamico",
+  "rimbalzo inerziale",
+  "jump",
+  "dynamic text"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio default guardato; J da sinistra, P da destra, U dall'alto e M dal basso stirate, scie bianche, assestamento"
+}

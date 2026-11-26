@@ -1,0 +1,52 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-247",
+ "slug": "testo-fantasma-gigante-sfondo",
+ "name": "Eco gigante del testo come sfondo",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Una copia del titolo ingrandita all'800%, dello stesso colore dello sfondo, con un'ombra morbida senza distanza al 20% di opacità: un'eco tipografica gigante, appena visibile, dietro il titolo che sale al suo posto.",
+ "canvas": {"width": 1080, "height": 1920, "fps": 30, "aspectRatio": "9:16"},
+ "duration": {"param": "durationInFrames"},
+ "parameters": {
+  "text": {"type": "string", "default": "ECHO", "label": "Testo"},
+  "durationInFrames": {"type": "integer", "default": 60, "min": 8, "max": 900, "label": "Durata (fotogrammi)"},
+  "scalaEco": {"type": "number", "default": 8, "min": 2, "max": 15, "step": 0.5, "label": "Scala dell'eco (8 = 800%)"},
+  "morbidezza": {"type": "number", "default": 60, "min": 0, "max": 250, "step": 1, "unit": "px", "label": "Morbidezza dell'ombra (px)"},
+  "opacitaEco": {"type": "number", "default": 0.2, "min": 0, "max": 1, "step": 0.05, "label": "Opacità dell'eco"},
+  "coloreOmbra": {"type": "color", "default": "#0d3552", "label": "Colore dell'ombra"},
+  "easing": {"type": "easing", "default": "expo.out", "suggested": ["expo.out", "power4.out", "power3.out"], "label": "Easing del titolo"},
+  "color": {"type": "color", "default": "#0d2233", "label": "Colore del titolo"},
+  "fontFamily": {"type": "string", "default": "Arial Black", "label": "Font"},
+  "fontSize": {"type": "number", "default": 190, "min": 12, "max": 400, "step": 1, "unit": "px", "label": "Dimensione del titolo (px)"},
+  "background": {"type": "color", "default": "#a9d8f0", "label": "Sfondo (anche colore dell'eco)"}
+ },
+ "elements": [
+  {"id": "frame", "type": "frame", "style": {"background": {"param": "background"}}},
+  {"id": "eco", "type": "group", "parent": "frame"},
+  {"id": "ecoTesto", "type": "text", "parent": "eco", "text": {"param": "text"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "background"}, "flexShrink": 0}},
+  {"id": "titolo", "type": "text", "parent": "frame", "text": {"param": "text"}, "style": {"fontFamily": {"param": "fontFamily"}, "fontSize": {"param": "fontSize", "unit": "px"}, "color": {"param": "color"}}}
+ ],
+ "tracks": [
+  {"element": "eco", "property": "opacity", "keyframes": [{"t": 0, "value": {"param": "opacitaEco"}}, {"t": 1, "value": {"param": "opacitaEco"}}]},
+  {"element": "eco", "property": "shadow", "shadowColor": {"param": "coloreOmbra"}, "keyframes": [{"t": 0, "value": [0, 0, {"param": "morbidezza"}, 1]}, {"t": 1, "value": [0, 0, {"param": "morbidezza"}, 1]}]},
+  {"element": "ecoTesto", "property": "scale", "keyframes": [{"t": 0, "value": {"param": "scalaEco"}}, {"t": 1, "value": {"param": "scalaEco"}}]},
+  {"element": "titolo", "property": "translate", "keyframes": [{"t": 0, "value": [0, 60]}, {"t": 0.5, "value": [0, 0], "easing": {"param": "easing"}}]},
+  {"element": "titolo", "property": "opacity", "keyframes": [{"t": 0, "value": 0}, {"t": 0.35, "value": 1, "easing": "power2.out"}]}
+ ],
+ "states": {"initial": "Solo l'eco gigante sullo sfondo; titolo trasparente e più in basso.", "final": "Titolo a riposo sopra l'eco."},
+ "constraints": [
+  "Ombra e opacità stanno su un gruppo non scalato: sull'elemento scalato la sfocatura verrebbe moltiplicata per la scala.",
+  "Softness 500 di After Effects tradotta in 60 px di drop-shadow (stima); colore dell'ombra, colori e animazione di entrata del titolo sono stime.",
+  "Con testi diversi si vedono porzioni diverse delle lettere giganti: regolare scalaEco."
+ ],
+ "requires": ["easing-curves"],
+ "validation": {"checks": [
+  {"frame": 0, "element": "eco", "property": "opacity", "equals": 0.2, "when": {"opacitaEco": 0.2}},
+  {"frame": 0, "element": "ecoTesto", "property": "scale", "equals": 8, "when": {"scalaEco": 8}},
+  {"frame": 0, "element": "titolo", "property": "opacity", "equals": 0},
+  {"frame": "end", "element": "titolo", "property": "translate", "equals": [0, 0]},
+  {"frame": "end", "element": "titolo", "property": "opacity", "equals": 1}
+ ]}
+}

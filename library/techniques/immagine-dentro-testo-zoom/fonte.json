@@ -1,0 +1,74 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 3 video (voce di catalogo «immagine-dentro-testo-zoom»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "immagine-dentro-testo-zoom",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "DOpIqhq2nHI",
+   "titolo": "How to Add VIDEO INSIDE TEXT in After Effects | Video In Text (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=DOpIqhq2nHI&t=0s",
+   "minuti": [
+    "0:00",
+    "0:30"
+   ]
+  },
+  {
+   "id": "WsAjgLyHYC0",
+   "titolo": "How to Add VIDEO INSIDE TEXT in After Effects (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=WsAjgLyHYC0&t=0s",
+   "minuti": [
+    "0:00",
+    "0:30"
+   ]
+  },
+  {
+   "id": "2u5R8yt53v4",
+   "titolo": "How to add VIDEO inside TEXT | After Effects Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=2u5R8yt53v4&t=0s",
+   "minuti": [
+    "0:00",
+    "1:50"
+   ]
+  }
+ ],
+ "principio": "Il video usa il testo come track matte alpha e si vede solo dentro le lettere; con l'anchor spostato su una lettera, la scala del testo cresce in 5 s (partenza lenta, accelera) finché si entra nella lettera e resta solo il video.",
+ "passi_ae": [
+  "Video in timeline",
+  "Testo centrato con Align",
+  "Track matte del video = testo",
+  "Type tool, testo centrato",
+  "Toggle Switches/Modes: colonna Track Matte",
+  "Track matte del video = livello di testo",
+  "Track matte video = testo",
+  "Pan Behind: anchor su una parte di lettera",
+  "Scale 100% → enorme in 5 s",
+  "F9, speed graph prima maniglia tutta a destra"
+ ],
+ "keywords": [
+  "video",
+  "dentro",
+  "testo",
+  "zoom",
+  "attraverso",
+  "lettera",
+  "immagine",
+  "video dentro il testo",
+  "immagine nel testo",
+  "track matte",
+  "zoom attraverso",
+  "entrare nella lettera",
+  "maschera testo",
+  "video in text",
+  "zoom through"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: fogli default e parola-breve guardati; immagine visibile solo nelle lettere, poi zoom dentro la lettera fino a riempire lo schermo"
+}

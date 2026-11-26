@@ -1,0 +1,504 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-243",
+  "slug": "linea-tergicristallo-scambia-parole",
+  "name": "Linea che rivela una parola e la scambia con un'altra",
+  "category": "testo",
+  "version": "1.0.0",
+  "description": "Una linea verticale cresce dal centro, attraversa il riquadro da sinistra a destra rivelando dietro di sé la prima parola, torna indietro nascondendola e rivelando la seconda, poi si richiude. La maschera è agganciata alla posizione della linea.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspectRatio": "9:16"
+  },
+  "duration": {
+    "param": "durationInFrames"
+  },
+  "units": {
+    "time": "fotogrammi interi",
+    "fontSize": "px"
+  },
+  "parameters": {
+    "parola1": {
+      "type": "string",
+      "default": "BEFORE",
+      "label": "Prima parola"
+    },
+    "parola2": {
+      "type": "string",
+      "default": "AFTER",
+      "label": "Seconda parola"
+    },
+    "durationInFrames": {
+      "type": "integer",
+      "default": 90,
+      "min": 20,
+      "max": 600,
+      "label": "Durata (fotogrammi)"
+    },
+    "easing": {
+      "type": "easing",
+      "default": "power2.inOut",
+      "suggested": [
+        "power2.inOut",
+        "power3.inOut",
+        "expo.inOut"
+      ],
+      "label": "Curva della traversata (simmetrica)"
+    },
+    "margine": {
+      "type": "number",
+      "default": 80,
+      "min": 0,
+      "max": 400,
+      "step": 1,
+      "unit": "px",
+      "label": "Margine laterale della corsa (px)"
+    },
+    "spessore": {
+      "type": "number",
+      "default": 20,
+      "min": 1,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "label": "Spessore della linea (px)"
+    },
+    "altezzaLinea": {
+      "type": "number",
+      "default": 320,
+      "min": 20,
+      "max": 1200,
+      "step": 1,
+      "unit": "px",
+      "label": "Altezza della linea (px)"
+    },
+    "coloreLinea": {
+      "type": "color",
+      "default": "#ffffff",
+      "label": "Colore della linea"
+    },
+    "coloreSecondo": {
+      "type": "color",
+      "default": "#ff7a29",
+      "label": "Colore della seconda parola"
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": "Arial Black",
+      "label": "Font"
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 160,
+      "min": 12,
+      "max": 600,
+      "step": 1,
+      "unit": "px",
+      "label": "Dimensione (px)"
+    },
+    "color": {
+      "type": "color",
+      "default": "#f4efe6",
+      "label": "Colore del testo"
+    },
+    "background": {
+      "type": "color",
+      "default": "#101318",
+      "label": "Sfondo"
+    }
+  },
+  "elements": [
+    {
+      "id": "frame",
+      "type": "frame",
+      "style": {
+        "background": {
+          "param": "background"
+        }
+      }
+    },
+    {
+      "id": "riquadro",
+      "type": "group",
+      "parent": "frame",
+      "style": {
+        "left": {
+          "param": "margine",
+          "unit": "px"
+        },
+        "right": {
+          "param": "margine",
+          "unit": "px"
+        }
+      }
+    },
+    {
+      "id": "maschera1",
+      "type": "group",
+      "parent": "riquadro"
+    },
+    {
+      "id": "testo1",
+      "type": "text",
+      "parent": "maschera1",
+      "text": {
+        "param": "parola1"
+      },
+      "style": {
+        "fontFamily": {
+          "param": "fontFamily"
+        },
+        "fontSize": {
+          "param": "fontSize",
+          "unit": "px"
+        },
+        "color": {
+          "param": "color"
+        },
+        "lineHeight": 0.9
+      }
+    },
+    {
+      "id": "maschera2",
+      "type": "group",
+      "parent": "riquadro"
+    },
+    {
+      "id": "testo2",
+      "type": "text",
+      "parent": "maschera2",
+      "text": {
+        "param": "parola2"
+      },
+      "style": {
+        "fontFamily": {
+          "param": "fontFamily"
+        },
+        "fontSize": {
+          "param": "fontSize",
+          "unit": "px"
+        },
+        "color": {
+          "param": "coloreSecondo"
+        },
+        "lineHeight": 0.9
+      }
+    },
+    {
+      "id": "carrello",
+      "type": "group",
+      "parent": "riquadro",
+      "style": {
+        "justifyContent": "flex-start"
+      }
+    },
+    {
+      "id": "linea",
+      "type": "svg",
+      "parent": "carrello",
+      "attrs": {
+        "viewBox": {
+          "template": "0 0 100 {altezzaLinea}"
+        }
+      },
+      "style": {
+        "width": "100px",
+        "height": {
+          "param": "altezzaLinea",
+          "unit": "px"
+        },
+        "marginLeft": "-50px"
+      }
+    },
+    {
+      "id": "tratto",
+      "type": "path",
+      "parent": "linea",
+      "attrs": {
+        "d": {
+          "template": "M50 0 L50 {altezzaLinea}"
+        },
+        "stroke": {
+          "param": "coloreLinea"
+        },
+        "strokeWidth": {
+          "param": "spessore"
+        },
+        "fill": "none",
+        "strokeLinecap": "butt"
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "element": "tratto",
+      "property": "trim",
+      "keyframes": [
+        {
+          "t": 0,
+          "value": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "t": 0.169,
+          "value": [
+            0,
+            1
+          ],
+          "easing": "power2.inOut"
+        },
+        {
+          "t": 0.843,
+          "value": [
+            0,
+            1
+          ]
+        },
+        {
+          "t": 1,
+          "value": [
+            0.5,
+            0.5
+          ],
+          "easing": "power2.inOut"
+        }
+      ]
+    },
+    {
+      "element": "carrello",
+      "property": "translate",
+      "unit": "%",
+      "keyframes": [
+        {
+          "t": 0,
+          "value": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.169,
+          "value": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.506,
+          "value": [
+            100,
+            0
+          ],
+          "easing": {
+            "param": "easing"
+          }
+        },
+        {
+          "t": 0.843,
+          "value": [
+            0,
+            0
+          ],
+          "easing": {
+            "param": "easing"
+          }
+        }
+      ]
+    },
+    {
+      "element": "maschera1",
+      "property": "clip",
+      "keyframes": [
+        {
+          "t": 0,
+          "value": [
+            0,
+            100,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.169,
+          "value": [
+            0,
+            100,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.506,
+          "value": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "easing": {
+            "param": "easing"
+          }
+        },
+        {
+          "t": 0.843,
+          "value": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "easing": {
+            "param": "easing"
+          }
+        }
+      ]
+    },
+    {
+      "element": "maschera2",
+      "property": "clip",
+      "keyframes": [
+        {
+          "t": 0,
+          "value": [
+            0,
+            0,
+            0,
+            100
+          ]
+        },
+        {
+          "t": 0.506,
+          "value": [
+            0,
+            0,
+            0,
+            100
+          ]
+        },
+        {
+          "t": 0.843,
+          "value": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "easing": {
+            "param": "easing"
+          }
+        }
+      ]
+    }
+  ],
+  "states": {
+    "initial": "Quadro senza parole; la linea nasce al bordo sinistro della corsa.",
+    "final": "Seconda parola intera, linea richiusa."
+  },
+  "constraints": [
+    "Mask position collegata con pick whip = stessa curva e stessi istanti su traslazione della linea (% del riquadro) e clip delle parole (% del riquadro).",
+    "Il Set Matte invertito lascerebbe la seconda parola visibile nella prima traversata: resta ritagliata del tutto fino all'inversione, come descritto («dietro di lei compare la prima parola»).",
+    "Con D = 90: apertura della linea 0-15, andata 15-45, ritorno 45-75, chiusura 75-89. Altezza della linea, margine e curva stimati.",
+    "Le parole devono essere più strette di 1080 - 2 × margine."
+  ],
+  "requires": [
+    "easing-curves",
+    "masking"
+  ],
+  "validation": {
+    "checks": [
+      {
+        "frame": 0,
+        "element": "maschera1",
+        "property": "clip",
+        "equals": [
+          0,
+          100,
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 0,
+        "element": "maschera2",
+        "property": "clip",
+        "equals": [
+          0,
+          0,
+          0,
+          100
+        ]
+      },
+      {
+        "frame": 0,
+        "element": "tratto",
+        "property": "trim",
+        "equals": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "frame": 45,
+        "element": "maschera1",
+        "property": "clip",
+        "equals": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "when": {
+          "durationInFrames": 90
+        }
+      },
+      {
+        "frame": 45,
+        "element": "carrello",
+        "property": "translate",
+        "equals": [
+          100,
+          0
+        ],
+        "when": {
+          "durationInFrames": 90
+        }
+      },
+      {
+        "frame": "end",
+        "element": "maschera1",
+        "property": "clip",
+        "equals": [
+          0,
+          100,
+          0,
+          0
+        ]
+      },
+      {
+        "frame": "end",
+        "element": "maschera2",
+        "property": "clip",
+        "equals": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "frame": "end",
+        "element": "tratto",
+        "property": "trim",
+        "equals": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  }
+}

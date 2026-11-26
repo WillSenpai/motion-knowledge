@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../schema/motionspec.schema.json",
+  "schemaVersion": "1.0",
+  "id": "motion-239",
+  "slug": "onda-lettere-loop",
+  "name": "Onda continua che attraversa le lettere",
+  "category": "testo",
+  "version": "1.0.0",
+  "description": "Un'onda attraversa la parola: ogni lettera sale e ridiscende con un rilievo morbido di 1 s, sfasata rispetto alla precedente. Equivale a un animatore Position Y con range selector Shape Smooth, Offset da -100% a +100%, duplicato e sfasato di 1 s con loopOut. Qui quattro rilievi consecutivi per lettera.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspectRatio": "9:16"
+  },
+  "duration": {
+    "param": "durationInFrames"
+  },
+  "units": {
+    "time": "fotogrammi interi",
+    "fontSize": "px"
+  },
+  "parameters": {
+    "text": {
+      "type": "string",
+      "default": "WAVES",
+      "label": "Testo"
+    },
+    "durationInFrames": {
+      "type": "integer",
+      "default": 145,
+      "min": 16,
+      "max": 900,
+      "label": "Durata (fotogrammi)"
+    },
+    "staggerFrames": {
+      "type": "integer",
+      "default": 6,
+      "min": 0,
+      "max": 20,
+      "label": "Ritardo di fase tra lettere (fotogrammi)"
+    },
+    "ampiezza": {
+      "type": "number",
+      "default": 50,
+      "min": 0,
+      "max": 300,
+      "step": 1,
+      "unit": "px",
+      "label": "Altezza dell'onda (px)"
+    },
+    "easingSalita": {
+      "type": "easing",
+      "default": "sine.inOut",
+      "suggested": [
+        "sine.inOut",
+        "power2.out"
+      ],
+      "label": "Curva di salita"
+    },
+    "easingDiscesa": {
+      "type": "easing",
+      "default": "sine.inOut",
+      "suggested": [
+        "sine.inOut",
+        "power2.in"
+      ],
+      "label": "Curva di discesa"
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": "Arial Black",
+      "label": "Font"
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 180,
+      "min": 12,
+      "max": 600,
+      "step": 1,
+      "unit": "px",
+      "label": "Dimensione (px)"
+    },
+    "color": {
+      "type": "color",
+      "default": "#f4efe6",
+      "label": "Colore del testo"
+    },
+    "background": {
+      "type": "color",
+      "default": "#101318",
+      "label": "Sfondo"
+    }
+  },
+  "elements": [
+    {
+      "id": "frame",
+      "type": "frame",
+      "style": {
+        "background": {
+          "param": "background"
+        }
+      }
+    },
+    {
+      "id": "chars",
+      "type": "text-split",
+      "parent": "frame",
+      "split": "chars",
+      "text": {
+        "param": "text"
+      },
+      "style": {
+        "fontFamily": {
+          "param": "fontFamily"
+        },
+        "fontSize": {
+          "param": "fontSize",
+          "unit": "px"
+        },
+        "color": {
+          "param": "color"
+        },
+        "lineHeight": 0.9
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "element": "chars",
+      "property": "translate",
+      "unit": "px",
+      "stagger": {
+        "param": "staggerFrames"
+      },
+      "keyframes": [
+        {
+          "t": 0,
+          "value": [
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.125,
+          "value": [
+            0,
+            {
+              "param": "ampiezza",
+              "scale": -1
+            }
+          ],
+          "easing": {
+            "param": "easingSalita"
+          }
+        },
+        {
+          "t": 0.25,
+          "value": [
+            0,
+            0
+          ],
+          "easing": {
+            "param": "easingDiscesa"
+          }
+        },
+        {
+          "t": 0.375,
+          "value": [
+            0,
+            {
+              "param": "ampiezza",
+              "scale": -1
+            }
+          ],
+          "easing": {
+            "param": "easingSalita"
+          }
+        },
+        {
+          "t": 0.5,
+          "value": [
+            0,
+            0
+          ],
+          "easing": {
+            "param": "easingDiscesa"
+          }
+        },
+        {
+          "t": 0.625,
+          "value": [
+            0,
+            {
+              "param": "ampiezza",
+              "scale": -1
+            }
+          ],
+          "easing": {
+            "param": "easingSalita"
+          }
+        },
+        {
+          "t": 0.75,
+          "value": [
+            0,
+            0
+          ],
+          "easing": {
+            "param": "easingDiscesa"
+          }
+        },
+        {
+          "t": 0.875,
+          "value": [
+            0,
+            {
+              "param": "ampiezza",
+              "scale": -1
+            }
+          ],
+          "easing": {
+            "param": "easingSalita"
+          }
+        },
+        {
+          "t": 1,
+          "value": [
+            0,
+            0
+          ],
+          "easing": {
+            "param": "easingDiscesa"
+          }
+        }
+      ]
+    }
+  ],
+  "states": {
+    "initial": "Parola ferma sulla linea di base.",
+    "final": "Parola ferma sulla linea di base: l'onda è uscita dall'ultima lettera."
+  },
+  "constraints": [
+    "Il motore non ha loopOut: la spec contiene 4 rilievi per lettera; l'onda entra dalla prima lettera ed esce dall'ultima. Per un tratto più lungo si ripete il clip (inizio e fine sono a riposo).",
+    "Periodo di un rilievo = (durationInFrames - staggerFrames × (lettere - 1) - 1) / 4 fotogrammi: con i default (5 lettere) 30 fotogrammi = 1 s. Con un testo di lunghezza diversa ricalcolare la durata: 121 + staggerFrames × (lettere - 1).",
+    "staggerFrames 6 = 1 s diviso per il numero di lettere (stimato). Ampiezza 50 px dal tutorial (50 o 100); Shape Smooth reso con sine.inOut (approssimazione).",
+    "durationInFrames - staggerFrames × (lettere - 1) ≥ 2."
+  ],
+  "requires": [
+    "easing-curves"
+  ],
+  "validation": {
+    "checks": [
+      {
+        "frame": 0,
+        "element": "chars",
+        "child": 0,
+        "property": "translate",
+        "equals": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 15,
+        "element": "chars",
+        "child": 0,
+        "property": "translate",
+        "equals": [
+          0,
+          -50
+        ],
+        "when": {
+          "text": "WAVES",
+          "durationInFrames": 145,
+          "staggerFrames": 6,
+          "ampiezza": 50
+        }
+      },
+      {
+        "frame": "end",
+        "element": "chars",
+        "child": "last",
+        "property": "translate",
+        "equals": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

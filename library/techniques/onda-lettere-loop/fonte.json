@@ -1,0 +1,47 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 1 video (voce di catalogo «onda-lettere-loop»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "onda-lettere-loop",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "NDJgK1bJq04",
+   "titolo": "Make Text Bounce Infinitely With This Trick in After Effects (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=NDJgK1bJq04&t=0s",
+   "minuti": [
+    "0:00",
+    "1:25"
+   ]
+  }
+ ],
+ "principio": "Animatore di posizione Y -50/-100 con range Shape Smooth che scorre da -100% a +100% in 2 s, un secondo uguale sfasato di 1 s, loopOut su entrambi: un'onda (o un rimbalzo) attraversa la parola all'infinito.",
+ "passi_ae": [
+  "Animate > Position Y -50 o -100",
+  "Offset -100 → 100 in 2 s",
+  "Shape Smooth",
+  "Ctrl+D, animator 2 keyframe +1 s",
+  "loopOut() su entrambi gli offset"
+ ],
+ "keywords": [
+  "onda",
+  "continua",
+  "che",
+  "attraversa",
+  "lettere",
+  "loop",
+  "continuo",
+  "ondeggia",
+  "wave",
+  "infinito",
+  "bounce loop"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio default guardato; un'onda continua attraversa WAVES"
+}

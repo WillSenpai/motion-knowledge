@@ -1,0 +1,56 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 1 video (voce di catalogo «parole-impilate-che-si-aprono»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "parole-impilate-che-si-aprono",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "3LYKtywGQz0",
+   "titolo": "Split Typography Animation Tutorial in After Effects | Creative Typography | Split-Stack Text (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=3LYKtywGQz0&t=0s",
+   "minuti": [
+    "0:00",
+    "5:30"
+   ]
+  }
+ ],
+ "principio": "Ogni parola compare con un reveal snappy (Y 60, tracking -150, 15 frame, picco centrale), poi le sue due metà (stessa maschera, una invertita) si separano in alto e in basso in 1 s e al centro compare la parola successiva più piccola; tre parole impilate, skew -8, zoom finale 100 → 90%.",
+ "passi_ae": [
+  "Animator: Position 60, Tracking -150, Opacity 0, Start 0→100% in 15 f, F9 maniglie all'interno",
+  "Solido BG + testo in precomp",
+  "Maschera metà superiore, copia con maschera invertita",
+  "Position: metà su e giù in 1 s (da 0:15 a 1:15)",
+  "Parola 2 al centro (150 px), stesso procedimento, poi parola 3",
+  "Transform skew -8",
+  "Null: scala 100 → 90 tra 2 s e 3 s"
+ ],
+ "keywords": [
+  "parole",
+  "impilate",
+  "parola",
+  "apre",
+  "scopre",
+  "successiva",
+  "che",
+  "aprono",
+  "split stack",
+  "parole impilate",
+  "metà",
+  "si apre",
+  "parola successiva",
+  "tagliata a metà",
+  "tipografia",
+  "split typography"
+ ],
+ "related": [
+  "tracking-collapse-reveal"
+ ],
+ "difficolta": "intermediate",
+ "guardato": "26/11: fogli guardati; corretto (le metà della prima parola seguono l'apertura della seconda, apertura2 72): tre parole in split-stack, composizione compatta"
+}

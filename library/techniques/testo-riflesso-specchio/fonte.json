@@ -1,0 +1,45 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 1 video (voce di catalogo «testo-riflesso-specchio»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "testo-riflesso-specchio",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "SLUvxnrmAKE",
+   "titolo": "Mirror Text Animation in After Effects | Text Reflection Effect | Cinematic Title (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=SLUvxnrmAKE&t=0s",
+   "minuti": [
+    "0:00",
+    "2:35"
+   ]
+  }
+ ],
+ "principio": "Mirror su adjustment layer (angolo 90°, centro sotto il testo) crea il riflesso capovolto; una maschera con feather 150 lo sfuma verso il basso; il testo sale da una maschera in 2 s con frenata lunga e il riflesso lo segue a specchio.",
+ "passi_ae": [
+  "Precompose testo",
+  "Adjustment layer: Mirror, Reflection Angle 90, Center Y",
+  "Maschera rettangolare metà superiore + poco riflesso, Feather 150",
+  "Nel precomp: maschera e Position Y dal basso → 0 in 2 s, F9"
+ ],
+ "keywords": [
+  "titolo",
+  "con",
+  "riflesso",
+  "specchio",
+  "testo",
+  "mirror",
+  "pavimento",
+  "capovolto",
+  "sfumato",
+  "reflection"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio default guardato; il testo sale da una maschera con riflesso capovolto e sfumato sotto"
+}

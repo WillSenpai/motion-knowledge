@@ -1,0 +1,48 @@
+{
+  "compId": "parole-impilate-che-si-aprono--dritto",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.998229
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.995994
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.998299
+    },
+    {
+      "frame": 60,
+      "secondi": 2,
+      "ssim": 0.998299
+    },
+    {
+      "frame": 70,
+      "secondi": 2.3333,
+      "ssim": 0.997101
+    },
+    {
+      "frame": 75,
+      "secondi": 2.5,
+      "ssim": 0.998299
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.998299
+    }
+  ],
+  "creato": "2026-11-26T20:59:35.716Z",
+  "ssimMinimo": 0.995994
+}

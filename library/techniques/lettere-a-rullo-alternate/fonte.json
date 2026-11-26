@@ -1,0 +1,52 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 1 video (voce di catalogo «lettere-a-rullo-alternate»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "lettere-a-rullo-alternate",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "g0bK8ug-7PM",
+   "titolo": "Rolling Text Animation Tutorial in After Effects | Scrolling Text | No Plugins (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=g0bK8ug-7PM&t=0s",
+   "minuti": [
+    "0:00",
+    "7:15"
+   ]
+  }
+ ],
+ "principio": "Ogni lettera (isolata da una maschera) scorre come un rullo con l'effetto Offset: le dispari arrivano dall'alto (-2000), le pari dal basso (+2200) e tutte si fermano insieme a 4 s con forte frenata; apertura con barre CC Jaws in 5 frame, zoom 125 → 100%, tre Glow (default, 500, 1000 a 0,2).",
+ "passi_ae": [
+  "Precomp testo, Crop Comp to Region of Interest",
+  "Duplicato per ogni lettera, maschera rettangolare per lettera",
+  "Effect Offset: Shift Center To, keyframe finale a 4 s",
+  "Inizio: Y -2000 lettere 1,3,5,7; +2200 lettere 2,4,6",
+  "F9, maniglie a sinistra",
+  "Adjustment: CC Jaws height 0, completion 100 → 0 in 5 f",
+  "CC Force Motion Blur 16 samples sopra CC Jaws",
+  "Precomp scala 125 → 100 (0-4 s)",
+  "Glow + Glow 500 + Glow 1000 intensità 0.2"
+ ],
+ "keywords": [
+  "lettere",
+  "che",
+  "rotolano",
+  "verso",
+  "alternato",
+  "rullo",
+  "alternate",
+  "slot machine",
+  "scorrono",
+  "colonna",
+  "rolling text",
+  "offset"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio guardato; lettere che scorrono in colonna in verso alternato e si fermano su ROLLING, con bagliore"
+}

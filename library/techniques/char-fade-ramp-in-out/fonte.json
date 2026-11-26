@@ -1,0 +1,72 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 3 video (voce di catalogo «char-fade-ramp-in-out»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "char-fade-ramp-in-out",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 3
+ },
+ "video": [
+  {
+   "id": "8IdYwy7qz7s",
+   "titolo": "Text Fade In and Fade Out Animation Tutorial in After Effects | Text Animation | No Plugins (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=8IdYwy7qz7s&t=0s",
+   "minuti": [
+    "0:00",
+    "2:50"
+   ]
+  },
+  {
+   "id": "lRYGnwitZpY",
+   "titolo": "10 Text Animations in After Effects | 10 Title Animations | After Effects Tutorial (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=lRYGnwitZpY&t=120s",
+   "minuti": [
+    "2:00",
+    "2:20"
+   ]
+  },
+  {
+   "id": "OknCLOVI9RY",
+   "titolo": "5 BEST TEXT ANIMATION PRESETS in After Effects (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=OknCLOVI9RY&t=50s",
+   "minuti": [
+    "0:50",
+    "1:00"
+   ]
+  }
+ ],
+ "principio": "Animatore opacità 0% con offset -100% → 100% in 1 s, Ramp Up, Ease 25/25 o 50/50: le lettere si accendono da sinistra a destra; un secondo animatore duplicato con Ramp Down e keyframe a 2 s le spegne nello stesso verso. Il tempo di lettura è la distanza tra fine entrata e inizio uscita; le righe successive si incatenano.",
+ "passi_ae": [
+  "Animate > Opacity 0",
+  "Offset -100 → 100% in 1 s, Ramp Up, Ease 50/50",
+  "Ctrl+D, Animator 2 keyframe a 2 s, Ramp Down",
+  "Duplicare livello per la riga successiva",
+  "Opacity 0",
+  "Offset -100 → 100%",
+  "Ramp Up, Ease 25/25",
+  "Animation Presets > Text > Animate In > Slow Fade On"
+ ],
+ "keywords": [
+  "dissolvenza",
+  "rampa",
+  "delle",
+  "lettere",
+  "entrata",
+  "uscita",
+  "char",
+  "fade",
+  "ramp",
+  "out",
+  "accensione",
+  "spegnimento",
+  "sinistra destra",
+  "entrata e uscita",
+  "fade in fade out"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "26/11: foglio default guardato; accensione da sinistra a destra, lettura, spegnimento nello stesso verso"
+}

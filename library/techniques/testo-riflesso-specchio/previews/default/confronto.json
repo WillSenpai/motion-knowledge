@@ -1,0 +1,33 @@
+{
+  "compId": "testo-riflesso-specchio",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.998418
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.997392
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.99838
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.998521
+    }
+  ],
+  "creato": "2026-11-26T18:53:35.362Z",
+  "ssimMinimo": 0.997392
+}
