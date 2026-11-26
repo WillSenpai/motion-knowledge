@@ -193,5 +193,85 @@
  {
   "domanda": "lettere sovrapposte al centro che si aprono con il tracking e salgono",
   "atteso": "tracking-collapse-reveal"
+ },
+ {
+  "domanda": "titolo cinematografico con lettere sfocate che si mettono a fuoco a caso",
+  "atteso": "cinematic-blur-random-reveal"
+ },
+ {
+  "domanda": "lettere che crescono da zero una dopo l'altra",
+  "atteso": "char-scale-up-ramp"
+ },
+ {
+  "domanda": "testo che si accende da sinistra a destra e poi si spegne",
+  "atteso": "char-fade-ramp-in-out"
+ },
+ {
+  "domanda": "lettere che girano in 3D come carte",
+  "atteso": "char-flip-3d-reveal"
+ },
+ {
+  "domanda": "video dentro le lettere e zoom attraverso una lettera",
+  "atteso": "immagine-dentro-testo-zoom"
+ },
+ {
+  "domanda": "lettere che cadono dall'alto e rimbalzano",
+  "atteso": "lettere-cadono-rimbalzano"
+ },
+ {
+  "domanda": "lettere che compaiono in ordine casuale e poi svaniscono",
+  "atteso": "random-order-char-reveal"
+ },
+ {
+  "domanda": "testo neon che sfarfalla a scatti prima di accendersi",
+  "atteso": "random-flicker-reveal"
+ },
+ {
+  "domanda": "testo che si spalanca in larghezza con un pop",
+  "atteso": "stretch-pop-larghezza"
+ },
+ {
+  "domanda": "lettere che arrivano da direzioni diverse con scie di velocità",
+  "atteso": "lettere-quattro-direzioni-scie"
+ },
+ {
+  "domanda": "onda continua che fa ondeggiare le lettere in loop",
+  "atteso": "onda-lettere-loop"
+ },
+ {
+  "domanda": "titolo con il riflesso a specchio sotto",
+  "atteso": "testo-riflesso-specchio"
+ },
+ {
+  "domanda": "parola tagliata a metà che si apre e rivela la parola successiva",
+  "atteso": "parole-impilate-che-si-aprono"
+ },
+ {
+  "domanda": "titolo su due righe che nascono dalla linea centrale",
+  "atteso": "titolo-due-righe-linea-centrale"
+ },
+ {
+  "domanda": "una linea attraversa il testo e lo sostituisce con un'altra parola",
+  "atteso": "linea-tergicristallo-scambia-parole"
+ },
+ {
+  "domanda": "didascalia con punto e linea che indica un oggetto ed etichette che si aprono",
+  "atteso": "callout-punto-linea-etichette"
+ },
+ {
+  "domanda": "lettere che scorrono a rullo in verso alternato e si fermano sulla parola",
+  "atteso": "lettere-a-rullo-alternate"
+ },
+ {
+  "domanda": "testo che entra e esce stirato in verticale",
+  "atteso": "stretch-wipe-in-out"
+ },
+ {
+  "domanda": "copia gigante del testo appena visibile come sfondo",
+  "atteso": "testo-fantasma-gigante-sfondo"
+ },
+ {
+  "domanda": "titolo da trailer di film con riflessi, tracking che si stringe e flare",
+  "atteso": "titolo-trailer-cinematografico"
  }
 ]

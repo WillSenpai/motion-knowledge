@@ -1,0 +1,124 @@
+[
+ {
+  "slug": "onda-lettere-loop",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "onda-lettere-loop",
+    "sospetto": "nessun cambiamento tra i fotogrammi (fermo?)",
+    "ssimMinimo": 0.9981,
+    "foglio": "library/techniques/onda-lettere-loop/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "onda-lettere-loop--ampia",
+    "sospetto": "nessun cambiamento tra i fotogrammi (fermo?)",
+    "ssimMinimo": 0.9977,
+    "foglio": "library/techniques/onda-lettere-loop/previews/ampia/foglio.jpg"
+   },
+   {
+    "caso": "onda-lettere-loop--rimbalzo",
+    "sospetto": "nessun cambiamento tra i fotogrammi (fermo?)",
+    "ssimMinimo": 0.9982,
+    "foglio": "library/techniques/onda-lettere-loop/previews/rimbalzo/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "onda-lettere-loop",
+   "onda-lettere-loop--ampia",
+   "onda-lettere-loop--rimbalzo"
+  ]
+ },
+ {
+  "slug": "testo-riflesso-specchio",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "testo-riflesso-specchio",
+    "ssimMinimo": 0.9974,
+    "foglio": "library/techniques/testo-riflesso-specchio/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "testo-riflesso-specchio--basso",
+    "ssimMinimo": 0.997,
+    "foglio": "library/techniques/testo-riflesso-specchio/previews/basso/foglio.jpg"
+   },
+   {
+    "caso": "testo-riflesso-specchio--lungo",
+    "ssimMinimo": 0.9971,
+    "foglio": "library/techniques/testo-riflesso-specchio/previews/lungo/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "parole-impilate-che-si-aprono",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "parole-impilate-che-si-aprono",
+    "ssimMinimo": 0.9965,
+    "foglio": "library/techniques/parole-impilate-che-si-aprono/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "parole-impilate-che-si-aprono--dritto",
+    "ssimMinimo": 0.996,
+    "foglio": "library/techniques/parole-impilate-che-si-aprono/previews/dritto/foglio.jpg"
+   },
+   {
+    "caso": "parole-impilate-che-si-aprono--parole",
+    "ssimMinimo": 0.9972,
+    "foglio": "library/techniques/parole-impilate-che-si-aprono/previews/parole/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "titolo-due-righe-linea-centrale",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "titolo-due-righe-linea-centrale",
+    "ssimMinimo": 0.9964,
+    "foglio": "library/techniques/titolo-due-righe-linea-centrale/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "titolo-due-righe-linea-centrale--parole",
+    "ssimMinimo": 0.9956,
+    "foglio": "library/techniques/titolo-due-righe-linea-centrale/previews/parole/foglio.jpg"
+   },
+   {
+    "caso": "titolo-due-righe-linea-centrale--uscita",
+    "ssimMinimo": 0.9964,
+    "foglio": "library/techniques/titolo-due-righe-linea-centrale/previews/uscita/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "linea-tergicristallo-scambia-parole",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "linea-tergicristallo-scambia-parole",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/linea-tergicristallo-scambia-parole/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "linea-tergicristallo-scambia-parole--rapida",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/linea-tergicristallo-scambia-parole/previews/rapida/foglio.jpg"
+   },
+   {
+    "caso": "linea-tergicristallo-scambia-parole--sottile",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/linea-tergicristallo-scambia-parole/previews/sottile/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

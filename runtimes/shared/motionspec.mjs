@@ -114,7 +114,7 @@ export function risolviSpec(spec, override = {}) {
       fn = fnRev;
     }
     const keyframes = kf.map((k, i) => ({frame: Math.round(k.t * (durataFiglio - 1)), valore: k.valore, passo: k.passo, easing: fn[i], nomeEasing: k.nomeEasing}));
-    tracce.push({elemento: tr.element, proprieta: tr.property, unita: tr.unit || '', stagger, ordine, figli: n, keyframes, seme: tr.seed ?? 1, formato: {decimals: tr.decimals, prefix: tr.prefix, suffix: tr.suffix}, coloreOmbra: tr.shadowColor ? risolviValore(tr.shadowColor, P) : null,
+    tracce.push({elemento: tr.element, proprieta: tr.property, unita: tr.unit || '', stagger, ordine, figli: n, keyframes, seme: Number(risolviValore(tr.seed ?? 1, P)) || 1, formato: {decimals: tr.decimals, prefix: tr.prefix, suffix: tr.suffix}, coloreOmbra: tr.shadowColor ? risolviValore(tr.shadowColor, P) : null,
       passo: tr.step !== undefined ? risolviValore(tr.step, P) : null, // incremento per copia (ripetitore): valore_i = valore + passo × i
       // stepOrigin 'center': valore_i = valore + passo × (i - (n-1)/2), come il Tracking di After Effects su un paragrafo centrato
       centroPasso: tr.stepOrigin !== undefined && risolviValore(tr.stepOrigin, P) === 'center' ? (n - 1) / 2 : 0,

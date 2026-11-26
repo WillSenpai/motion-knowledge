@@ -116,11 +116,16 @@ export function aggiungiTween(tl, R, nodi, inizio = 0, {statoInizialeA = inizio}
     bersagli.forEach((el, i) => {
       const k = tr.keyframes;
       const ritardo = rangoStagger(tr, i) * tr.stagger;
-      tl.set(el, propsGsap(tr.proprieta, tr.unita, conPasso(conPasso(k[0].valore, k[0].passo, i - (tr.centroPasso || 0)), tr.passo, i - (tr.centroPasso || 0)), tr), statoInizialeA);
+      const c = i - (tr.centroPasso || 0);
+      const props = (kk) => propsGsap(tr.proprieta, tr.unita, conPasso(conPasso(kk.valore, kk.passo, c), tr.passo, c), tr);
+      tl.set(el, props(k[0]), statoInizialeA);
       for (let j = 1; j < k.length; j++) {
         const da = k[j - 1].frame + ritardo;
         const dur = (k[j].frame - k[j - 1].frame) / fps;
-        tl.to(el, {...propsGsap(tr.proprieta, tr.unita, conPasso(conPasso(k[j].valore, k[j].passo, i - (tr.centroPasso || 0)), tr.passo, i - (tr.centroPasso || 0)), tr), duration: dur, ease: k[j].easing, immediateRender: false}, inizio + da / fps);
+        // fromTo, non to: il valore di partenza è quello del keyframe precedente, non quello letto al primo render
+        // (con seek fuori ordine un `to` registrava un punto di partenza sbagliato: random-flicker-reveal restava semitrasparente)
+        tl.fromTo(el, props(k[j - 1]), {...props(k[j]), duration: dur, ease: k[j].easing, immediateRender: false}, inizio + da / fps - (dur === 0 ? 1e-4 : 0));
+        // scatto (durata zero): anticipato di 0,1 ms così al seek esatto del fotogramma è già applicato, come in Remotion (vince l'ultimo keyframe)
       }
     });
   }

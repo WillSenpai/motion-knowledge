@@ -1,0 +1,52 @@
+[
+ {
+  "slug": "onda-lettere-loop",
+  "esito": "scritta",
+  "motivo": "esito ricostruito dalla sessione: l'agente ha scritto spec e test ma si è fermato per il limite d'uso prima dell'esito",
+  "casi": [
+   "ampia",
+   "rimbalzo"
+  ],
+  "stime": []
+ },
+ {
+  "slug": "testo-riflesso-specchio",
+  "esito": "scritta",
+  "motivo": "esito ricostruito dalla sessione: l'agente ha scritto spec e test ma si è fermato per il limite d'uso prima dell'esito",
+  "casi": [
+   "basso",
+   "lungo"
+  ],
+  "stime": []
+ },
+ {
+  "slug": "parole-impilate-che-si-aprono",
+  "esito": "scritta",
+  "motivo": "esito ricostruito dalla sessione: l'agente ha scritto spec e test ma si è fermato per il limite d'uso prima dell'esito",
+  "casi": [
+   "dritto",
+   "parole"
+  ],
+  "stime": []
+ },
+ {
+  "slug": "titolo-due-righe-linea-centrale",
+  "esito": "scritta",
+  "motivo": "esito ricostruito dalla sessione: l'agente ha scritto spec e test ma si è fermato per il limite d'uso prima dell'esito",
+  "casi": [
+   "parole",
+   "uscita"
+  ],
+  "stime": []
+ },
+ {
+  "slug": "linea-tergicristallo-scambia-parole",
+  "esito": "scritta",
+  "motivo": "esito ricostruito dalla sessione: l'agente ha scritto spec e test ma si è fermato per il limite d'uso prima dell'esito",
+  "casi": [
+   "rapida",
+   "sottile"
+  ],
+  "stime": []
+ }
+]

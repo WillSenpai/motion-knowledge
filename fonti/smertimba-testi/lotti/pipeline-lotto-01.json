@@ -1,0 +1,126 @@
+[
+ {
+  "slug": "cinematic-blur-random-reveal",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "cinematic-blur-random-reveal",
+    "ssimMinimo": 0.9992,
+    "foglio": "library/techniques/cinematic-blur-random-reveal/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "cinematic-blur-random-reveal--sfocatura-forte",
+    "ssimMinimo": 0.9989,
+    "foglio": "library/techniques/cinematic-blur-random-reveal/previews/sfocatura-forte/foglio.jpg"
+   },
+   {
+    "caso": "cinematic-blur-random-reveal--tracking-ampio",
+    "ssimMinimo": 0.9993,
+    "foglio": "library/techniques/cinematic-blur-random-reveal/previews/tracking-ampio/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "char-scale-up-ramp",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "char-scale-up-ramp",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/char-scale-up-ramp/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "char-scale-up-ramp--dal-centro",
+    "ssimMinimo": 0.9997,
+    "foglio": "library/techniques/char-scale-up-ramp/previews/dal-centro/foglio.jpg"
+   },
+   {
+    "caso": "char-scale-up-ramp--solo-scala",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/char-scale-up-ramp/previews/solo-scala/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "char-fade-ramp-in-out",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "char-fade-ramp-in-out",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/char-fade-ramp-in-out/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "char-fade-ramp-in-out--lettura-lunga",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/char-fade-ramp-in-out/previews/lettura-lunga/foglio.jpg"
+   },
+   {
+    "caso": "char-fade-ramp-in-out--scansione-rapida",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/char-fade-ramp-in-out/previews/scansione-rapida/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "char-fade-ramp-in-out",
+   "char-fade-ramp-in-out--lettura-lunga",
+   "char-fade-ramp-in-out--scansione-rapida"
+  ]
+ },
+ {
+  "slug": "char-flip-3d-reveal",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "char-flip-3d-reveal",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/char-flip-3d-reveal/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "char-flip-3d-reveal--asse-x",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/char-flip-3d-reveal/previews/asse-x/foglio.jpg"
+   },
+   {
+    "caso": "char-flip-3d-reveal--da-destra",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/char-flip-3d-reveal/previews/da-destra/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "immagine-dentro-testo-zoom",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "immagine-dentro-testo-zoom",
+    "ssimMinimo": 0.9953,
+    "foglio": "library/techniques/immagine-dentro-testo-zoom/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "immagine-dentro-testo-zoom--parola-breve",
+    "ssimMinimo": 0.9866,
+    "foglio": "library/techniques/immagine-dentro-testo-zoom/previews/parola-breve/foglio.jpg"
+   },
+   {
+    "caso": "immagine-dentro-testo-zoom--zoom-morbido",
+    "ssimMinimo": 0.9953,
+    "foglio": "library/techniques/immagine-dentro-testo-zoom/previews/zoom-morbido/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "immagine-dentro-testo-zoom--parola-breve"
+  ]
+ }
+]

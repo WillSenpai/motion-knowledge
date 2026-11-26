@@ -1,0 +1,128 @@
+[
+ {
+  "slug": "lettere-cadono-rimbalzano",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "lettere-cadono-rimbalzano",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/lettere-cadono-rimbalzano/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "lettere-cadono-rimbalzano--dal-basso",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/lettere-cadono-rimbalzano/previews/dal-basso/foglio.jpg"
+   },
+   {
+    "caso": "lettere-cadono-rimbalzano--dal-centro",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/lettere-cadono-rimbalzano/previews/dal-centro/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "random-order-char-reveal",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "random-order-char-reveal",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/random-order-char-reveal/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "random-order-char-reveal--lento-a-cascata",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/random-order-char-reveal/previews/lento-a-cascata/foglio.jpg"
+   },
+   {
+    "caso": "random-order-char-reveal--solo-dissolvenza",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/random-order-char-reveal/previews/solo-dissolvenza/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "random-order-char-reveal",
+   "random-order-char-reveal--lento-a-cascata",
+   "random-order-char-reveal--solo-dissolvenza"
+  ]
+ },
+ {
+  "slug": "random-flicker-reveal",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "random-flicker-reveal",
+    "ssimMinimo": 0.9694,
+    "foglio": "library/techniques/random-flicker-reveal/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "random-flicker-reveal--neon-caldo",
+    "ssimMinimo": 0.9782,
+    "foglio": "library/techniques/random-flicker-reveal/previews/neon-caldo/foglio.jpg"
+   },
+   {
+    "caso": "random-flicker-reveal--senza-contorno",
+    "ssimMinimo": 0.9807,
+    "foglio": "library/techniques/random-flicker-reveal/previews/senza-contorno/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "random-flicker-reveal",
+   "random-flicker-reveal--neon-caldo",
+   "random-flicker-reveal--senza-contorno"
+  ]
+ },
+ {
+  "slug": "stretch-pop-larghezza",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "stretch-pop-larghezza",
+    "ssimMinimo": 0.9991,
+    "foglio": "library/techniques/stretch-pop-larghezza/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "stretch-pop-larghezza--estremo",
+    "ssimMinimo": 0.9988,
+    "foglio": "library/techniques/stretch-pop-larghezza/previews/estremo/foglio.jpg"
+   },
+   {
+    "caso": "stretch-pop-larghezza--lento",
+    "ssimMinimo": 0.9986,
+    "foglio": "library/techniques/stretch-pop-larghezza/previews/lento/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "lettere-quattro-direzioni-scie",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "lettere-quattro-direzioni-scie",
+    "ssimMinimo": 0.9988,
+    "foglio": "library/techniques/lettere-quattro-direzioni-scie/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "lettere-quattro-direzioni-scie--senza-rimbalzo",
+    "ssimMinimo": 0.9976,
+    "foglio": "library/techniques/lettere-quattro-direzioni-scie/previews/senza-rimbalzo/foglio.jpg"
+   },
+   {
+    "caso": "lettere-quattro-direzioni-scie--senza-scie",
+    "ssimMinimo": 0.9988,
+    "foglio": "library/techniques/lettere-quattro-direzioni-scie/previews/senza-scie/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ }
+]

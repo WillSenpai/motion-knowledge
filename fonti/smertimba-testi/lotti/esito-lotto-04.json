@@ -1,0 +1,37 @@
+[
+ {
+  "slug": "callout-punto-linea-etichette",
+  "esito": "scritta",
+  "motivo": "Set Matte reso con il clip della barra che ritaglia anche il testo figlio; geometria fissa adattata al 9:16.",
+  "casi": ["default", "chiaro", "lento"],
+  "stime": ["posizioni di cerchio, linee e barre", "raggio 36", "dimensione 46", "colori"]
+ },
+ {
+  "slug": "lettere-a-rullo-alternate",
+  "esito": "scritta",
+  "motivo": "Offset reso con un repeater per lettera dentro una maschera (7 lettere fisse); CC Jaws con clip, motion blur con sfocatura direzionale, tre Glow con drop-shadow.",
+  "casi": ["default", "frenata-expo", "parola-neon"],
+  "stime": ["passo 165", "copie 16", "dimensione 150", "scia 18", "raggi glow 8, 30 e 70", "colori", "easing"]
+ },
+ {
+  "slug": "stretch-wipe-in-out",
+  "esito": "scritta",
+  "motivo": "CC Scale Wipe approssimato con scaleY su due elementi annidati con pivot opposti.",
+  "casi": ["default", "leggero", "rapido"],
+  "stime": ["scala Y 20", "dissolvenze agli estremi", "dimensione 170", "colori"]
+ },
+ {
+  "slug": "testo-fantasma-gigante-sfondo",
+  "esito": "scritta",
+  "motivo": "Ombra e opacità su un gruppo non scalato, testo interno scalato.",
+  "casi": ["default", "eco-marcata", "notte"],
+  "stime": ["durata 60", "morbidezza 60 px", "colori", "entrata del titolo", "dimensione 190"]
+ },
+ {
+  "slug": "titolo-trailer-cinematografico",
+  "esito": "scritta",
+  "motivo": "Approssimazione 2D: CC Glass e Blobbylize non modellati (gradiente a bande in multiply su sfondo nero), motion blur non modellato, Curves resa con velo soft light, CC Jaws con barre statiche.",
+  "casi": ["default", "dorato", "teaser-breve"],
+  "stime": ["tracking 60 px per lettera", "prospettiva 1400", "barre 12.5%", "forma di nebbia e flare", "picco del flare", "colori", "dimensione 120"]
+ }
+]

@@ -1,0 +1,128 @@
+[
+ {
+  "slug": "callout-punto-linea-etichette",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "callout-punto-linea-etichette",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/callout-punto-linea-etichette/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "callout-punto-linea-etichette--chiaro",
+    "ssimMinimo": 0.9999,
+    "foglio": "library/techniques/callout-punto-linea-etichette/previews/chiaro/foglio.jpg"
+   },
+   {
+    "caso": "callout-punto-linea-etichette--lento",
+    "ssimMinimo": 1,
+    "foglio": "library/techniques/callout-punto-linea-etichette/previews/lento/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "lettere-a-rullo-alternate",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "lettere-a-rullo-alternate",
+    "ssimMinimo": 0.9963,
+    "foglio": "library/techniques/lettere-a-rullo-alternate/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "lettere-a-rullo-alternate--frenata-expo",
+    "ssimMinimo": 0.9965,
+    "foglio": "library/techniques/lettere-a-rullo-alternate/previews/frenata-expo/foglio.jpg"
+   },
+   {
+    "caso": "lettere-a-rullo-alternate--parola-neon",
+    "ssimMinimo": 0.996,
+    "foglio": "library/techniques/lettere-a-rullo-alternate/previews/parola-neon/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "stretch-wipe-in-out",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "stretch-wipe-in-out",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 0.9975,
+    "foglio": "library/techniques/stretch-wipe-in-out/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "stretch-wipe-in-out--leggero",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 0.9969,
+    "foglio": "library/techniques/stretch-wipe-in-out/previews/leggero/foglio.jpg"
+   },
+   {
+    "caso": "stretch-wipe-in-out--rapido",
+    "sospetto": "ultimo fotogramma uniforme (vuoto?)",
+    "ssimMinimo": 0.9971,
+    "foglio": "library/techniques/stretch-wipe-in-out/previews/rapido/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "stretch-wipe-in-out",
+   "stretch-wipe-in-out--leggero",
+   "stretch-wipe-in-out--rapido"
+  ]
+ },
+ {
+  "slug": "testo-fantasma-gigante-sfondo",
+  "stato": "automatico-ok",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "testo-fantasma-gigante-sfondo",
+    "ssimMinimo": 0.9977,
+    "foglio": "library/techniques/testo-fantasma-gigante-sfondo/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "testo-fantasma-gigante-sfondo--eco-marcata",
+    "ssimMinimo": 0.9977,
+    "foglio": "library/techniques/testo-fantasma-gigante-sfondo/previews/eco-marcata/foglio.jpg"
+   },
+   {
+    "caso": "testo-fantasma-gigante-sfondo--notte",
+    "ssimMinimo": 0.9984,
+    "foglio": "library/techniques/testo-fantasma-gigante-sfondo/previews/notte/foglio.jpg"
+   }
+  ],
+  "guardare": []
+ },
+ {
+  "slug": "titolo-trailer-cinematografico",
+  "stato": "da-guardare",
+  "buildOk": true,
+  "esiti": [
+   {
+    "caso": "titolo-trailer-cinematografico",
+    "ssimMinimo": 0.9911,
+    "foglio": "library/techniques/titolo-trailer-cinematografico/previews/default/foglio.jpg"
+   },
+   {
+    "caso": "titolo-trailer-cinematografico--dorato",
+    "ssimMinimo": 0.9886,
+    "foglio": "library/techniques/titolo-trailer-cinematografico/previews/dorato/foglio.jpg"
+   },
+   {
+    "caso": "titolo-trailer-cinematografico--teaser-breve",
+    "ssimMinimo": 0.991,
+    "foglio": "library/techniques/titolo-trailer-cinematografico/previews/teaser-breve/foglio.jpg"
+   }
+  ],
+  "guardare": [
+   "titolo-trailer-cinematografico",
+   "titolo-trailer-cinematografico--dorato",
+   "titolo-trailer-cinematografico--teaser-breve"
+  ]
+ }
+]

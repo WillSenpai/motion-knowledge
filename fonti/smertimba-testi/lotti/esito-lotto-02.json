@@ -1,0 +1,85 @@
+[
+ {
+  "slug": "lettere-cadono-rimbalzano",
+  "esito": "scritta",
+  "motivo": "Rimbalzo a keyframe con ampiezza decrescente; anchor al centro della lettera; motion blur non modellato.",
+  "casi": [
+   "default",
+   "dal-basso",
+   "dal-centro"
+  ],
+  "stime": [
+   "durata 45",
+   "stagger 3",
+   "tempi dei keyframe",
+   "dimensione 150"
+  ]
+ },
+ {
+  "slug": "random-order-char-reveal",
+  "esito": "scritta",
+  "motivo": "Uscita tramite colore verso lo sfondo (tinta unita) per avere un secondo ordine casuale; semi fissi.",
+  "casi": [
+   "default",
+   "lento-a-cascata",
+   "solo-dissolvenza"
+  ],
+  "stime": [
+   "durata 90",
+   "stagger 2",
+   "salita 80",
+   "semi 1 e 7",
+   "fine entrata e inizio uscita"
+  ]
+ },
+ {
+  "slug": "random-flicker-reveal",
+  "esito": "scritta",
+  "motivo": "Random Seed animato non disponibile: ordine fisso e scatti a keyframe; due drop-shadow per i due Glow.",
+  "casi": [
+   "default",
+   "neon-caldo",
+   "senza-contorno"
+  ],
+  "stime": [
+   "tempi degli scatti",
+   "stagger 1",
+   "raggi glow 12 e 70",
+   "colori"
+  ]
+ },
+ {
+  "slug": "stretch-pop-larghezza",
+  "esito": "scritta",
+  "motivo": "Shutter angle approssimato con sfocatura direzionale orizzontale.",
+  "casi": [
+   "default",
+   "estremo",
+   "lento"
+  ],
+  "stime": [
+   "sfocatura 24",
+   "curve",
+   "dimensione 220"
+  ]
+ },
+ {
+  "slug": "lettere-quattro-direzioni-scie",
+  "esito": "scritta",
+  "motivo": "Inertial bounce a keyframe con superamento in px; scie a posizione fissa tarate sui default; motion blur non modellato.",
+  "casi": [
+   "default",
+   "senza-rimbalzo",
+   "senza-scie"
+  ],
+  "stime": [
+   "distanze 800 e 1200",
+   "stiramento 3",
+   "tracciati delle scie",
+   "colori",
+   "dimensione 220",
+   "superamento 40 px",
+   "tempi dei keyframe"
+  ]
+ }
+]

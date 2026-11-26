@@ -1,0 +1,7 @@
+[
+ {"slug": "cinematic-blur-random-reveal", "esito": "scritta", "motivo": "", "casi": ["sfocatura-forte", "tracking-ampio"], "stime": ["staggerFrames 4", "seme 7", "sfocatura 100 px (resa CSS)", "quotaRivelazione 0.5", "tracking 8 px per lettera", "easing power3.out", "fontSize 130", "durata 90 fotogrammi"]},
+ {"slug": "char-scale-up-ramp", "esito": "scritta", "motivo": "", "casi": ["dal-centro", "solo-scala"], "stime": ["staggerFrames 2", "easing power4.out", "fontSize 140"]},
+ {"slug": "char-fade-ramp-in-out", "esito": "scritta", "motivo": "", "casi": ["lettura-lunga", "scansione-rapida"], "stime": ["staggerFrames 2", "fineEntrata 0.19", "inizioUscita 0.81", "easing sine.inOut", "fontSize 130", "durata 90 fotogrammi"]},
+ {"slug": "char-flip-3d-reveal", "esito": "scritta", "motivo": "", "casi": ["asse-x", "da-destra"], "stime": ["staggerFrames 3", "prospettiva 1200 px", "easing power3.out", "fontSize 160"]},
+ {"slug": "immagine-dentro-testo-zoom", "esito": "scritta", "motivo": "", "casi": ["zoom-morbido", "parola-breve"], "stime": ["scalaFinale 45", "ancoraX 27", "ancoraY 50", "inizioPieno 0.86", "easing expo.in", "fontSize 240"]}
+]

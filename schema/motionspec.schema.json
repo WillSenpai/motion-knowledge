@@ -72,7 +72,7 @@
           "element": {"type": "string"},
           "property": {"enum": ["translate", "translateZ", "rotateX", "rotateY", "opacity", "scale", "scaleX", "scaleY", "rotate", "blur", "trim", "clip", "clipCircle", "color", "background", "shadow", "wiggle", "width", "height", "radius", "bgPos", "chars", "counter", "stdDeviation", "displaceScale", "baseFrequency", "seed", "shift", "mask", "maskInv", "maskPath", "d"]},
           "decimals": {"type": "integer"}, "prefix": {"type": "string"}, "suffix": {"type": "string"},
-          "seed": {"type": "number", "description": "seme del rumore per wiggle"},
+          "seed": {"description": "seme del rumore per wiggle e dell'ordine casuale dello stagger (numero o {param})"},
           "step": {"description": "repeater/text-split: incremento per copia, valore_i = valore + passo × i (numero o vettore, anche {param})"},
           "maskFeather": {"description": "maskPath: sfumatura del bordo in px (valore o {param})"},
           "maskInvert": {"description": "maskPath: visibile fuori dalla forma (valore o {param})"},

@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-26T18:28:25.817Z",
+  "generato": "2026-11-26T21:37:17.990Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -24,7 +24,7 @@
         "grafico"
       ],
       "note": "techniques/acqua-tramonto-riflesso.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -86,7 +86,7 @@
         "3d"
       ],
       "note": "techniques/allineamento-profondita-match.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -150,7 +150,7 @@
         "effetto"
       ],
       "note": "techniques/anchor-point-pivot-motion.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -278,7 +278,7 @@
         "transizione"
       ],
       "note": "techniques/apertura-cc-jaws.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -341,7 +341,7 @@
         "camera"
       ],
       "note": "techniques/apertura-dof-animata.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -405,7 +405,7 @@
         "transizione"
       ],
       "note": "techniques/background-color-flip.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -466,7 +466,7 @@
         "testo"
       ],
       "note": "techniques/banner-testo-scorrevole.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -527,7 +527,7 @@
         "grafico"
       ],
       "note": "techniques/bar-chart-repeater.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -587,7 +587,7 @@
         "effetto"
       ],
       "note": "techniques/bevel-rilievo.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -650,7 +650,7 @@
         "forma"
       ],
       "note": "techniques/bezier-modeled-shape.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -712,7 +712,7 @@
         "effetto"
       ],
       "note": "techniques/blink-one-frame-trim.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -769,7 +769,7 @@
         "transizione"
       ],
       "note": "techniques/blur-flash-transizione.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -832,7 +832,7 @@
         "effetto"
       ],
       "note": "techniques/blur-keyframe-messa-a-fuoco.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -897,7 +897,7 @@
         "ui"
       ],
       "note": "techniques/bordo-hover-gradiente-glow.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -962,7 +962,7 @@
         "effetto"
       ],
       "note": "techniques/bounce-expression-position-rotation.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1025,7 +1025,7 @@
         "ui"
       ],
       "note": "techniques/bounce-expression-ui.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1085,7 +1085,7 @@
         "forma"
       ],
       "note": "techniques/bounce-posizione-rotazione.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1146,7 +1146,7 @@
         "testo"
       ],
       "note": "techniques/bounce-posizione.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1258,6 +1258,78 @@
       }
     },
     {
+      "id": "motion-244",
+      "slug": "callout-punto-linea-etichette",
+      "name": "Callout: punto, linee guida ed etichette che si aprono",
+      "type": "technique",
+      "category": "ui",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "callout",
+        "punto",
+        "linee",
+        "guida",
+        "etichette",
+        "che",
+        "aprono",
+        "linea",
+        "etichetta",
+        "linea guida",
+        "didascalia",
+        "label",
+        "indicatore",
+        "barra",
+        "lower third"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "ui"
+      ],
+      "note": "techniques/callout-punto-linea-etichette.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves",
+          "masking"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/callout-punto-linea-etichette/previews/chiaro/confronto.json",
+          "library/techniques/callout-punto-linea-etichette/previews/default/confronto.json",
+          "library/techniques/callout-punto-linea-etichette/previews/lento/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/callout-punto-linea-etichette/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "callout-punto-linea-etichette",
+            "callout-punto-linea-etichette--chiaro",
+            "callout-punto-linea-etichette--lento"
+          ]
+        },
+        "hyperframes": "library/techniques/callout-punto-linea-etichette/hyperframes",
+        "test": [
+          "library/techniques/callout-punto-linea-etichette/tests/chiaro.params.json",
+          "library/techniques/callout-punto-linea-etichette/tests/lento.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/callout-punto-linea-etichette/previews/chiaro/foglio.jpg",
+          "library/techniques/callout-punto-linea-etichette/previews/default/foglio.jpg",
+          "library/techniques/callout-punto-linea-etichette/previews/lento/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-075",
       "slug": "cambio-colore-fill-keyframe",
       "name": "Cambio colore a scatto di fill",
@@ -1281,7 +1353,7 @@
         "forma"
       ],
       "note": "techniques/cambio-colore-fill-keyframe.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1341,7 +1413,7 @@
         "camera"
       ],
       "note": "techniques/camera-loop-ripartenza.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1402,7 +1474,7 @@
         "camera"
       ],
       "note": "techniques/camera-segue-elemento.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -1467,7 +1539,7 @@
         "camera"
       ],
       "note": "techniques/camera-shake-wiggle-poi.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1531,7 +1603,7 @@
         "3d"
       ],
       "note": "techniques/card-3d-entrata-sfasata.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1598,7 +1670,7 @@
         "ui-animation"
       ],
       "note": "techniques/card-flip-3d.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1666,7 +1738,7 @@
         "3d"
       ],
       "note": "techniques/carosello-cilindrico-polaroid.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1710,8 +1782,8 @@
       "name": "Cerchio che si espande come impatto",
       "type": "technique",
       "category": "forma",
-      "status_remotion": "implemented",
-      "status_hyperframes": "implemented",
+      "status_remotion": "prototyped",
+      "status_hyperframes": "prototyped",
       "reference_only": false,
       "version": "1.0.0",
       "keywords": [
@@ -1728,7 +1800,7 @@
         "forma"
       ],
       "note": "techniques/cerchio-espansione-impatto.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -1764,6 +1836,220 @@
           "library/techniques/cerchio-espansione-impatto/previews/decentrato/foglio.jpg",
           "library/techniques/cerchio-espansione-impatto/previews/default/foglio.jpg",
           "library/techniques/cerchio-espansione-impatto/previews/nero/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-231",
+      "slug": "char-fade-ramp-in-out",
+      "name": "Dissolvenza a rampa delle lettere, entrata e uscita",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "dissolvenza",
+        "rampa",
+        "delle",
+        "lettere",
+        "entrata",
+        "uscita",
+        "char",
+        "fade",
+        "ramp",
+        "out",
+        "accensione",
+        "spegnimento",
+        "sinistra destra",
+        "entrata e uscita",
+        "fade in fade out",
+        "in"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/char-fade-ramp-in-out.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/char-fade-ramp-in-out/previews/default/confronto.json",
+          "library/techniques/char-fade-ramp-in-out/previews/lettura-lunga/confronto.json",
+          "library/techniques/char-fade-ramp-in-out/previews/scansione-rapida/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/char-fade-ramp-in-out/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "char-fade-ramp-in-out",
+            "char-fade-ramp-in-out--lettura-lunga",
+            "char-fade-ramp-in-out--scansione-rapida"
+          ]
+        },
+        "hyperframes": "library/techniques/char-fade-ramp-in-out/hyperframes",
+        "test": [
+          "library/techniques/char-fade-ramp-in-out/tests/lettura-lunga.params.json",
+          "library/techniques/char-fade-ramp-in-out/tests/scansione-rapida.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/char-fade-ramp-in-out/previews/default/foglio.jpg",
+          "library/techniques/char-fade-ramp-in-out/previews/lettura-lunga/foglio.jpg",
+          "library/techniques/char-fade-ramp-in-out/previews/scansione-rapida/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-232",
+      "slug": "char-flip-3d-reveal",
+      "name": "Lettere che girano in 3D (flip per carattere)",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "lettere",
+        "che",
+        "girano",
+        "flip",
+        "per",
+        "carattere",
+        "char",
+        "reveal",
+        "rotazione 3d",
+        "carta",
+        "asse Y",
+        "asse X",
+        "per character 3D",
+        "card flip",
+        "prospettiva",
+        "3d"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/char-flip-3d-reveal.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/char-flip-3d-reveal/previews/asse-x/confronto.json",
+          "library/techniques/char-flip-3d-reveal/previews/da-destra/confronto.json",
+          "library/techniques/char-flip-3d-reveal/previews/default/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/char-flip-3d-reveal/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "char-flip-3d-reveal",
+            "char-flip-3d-reveal--asse-x",
+            "char-flip-3d-reveal--da-destra"
+          ]
+        },
+        "hyperframes": "library/techniques/char-flip-3d-reveal/hyperframes",
+        "test": [
+          "library/techniques/char-flip-3d-reveal/tests/asse-x.params.json",
+          "library/techniques/char-flip-3d-reveal/tests/da-destra.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/char-flip-3d-reveal/previews/asse-x/foglio.jpg",
+          "library/techniques/char-flip-3d-reveal/previews/da-destra/foglio.jpg",
+          "library/techniques/char-flip-3d-reveal/previews/default/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-230",
+      "slug": "char-scale-up-ramp",
+      "name": "Lettere che crescono da zero a rampa",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "lettere",
+        "che",
+        "crescono",
+        "zero",
+        "rampa",
+        "char",
+        "scale",
+        "ramp",
+        "scala",
+        "da zero",
+        "scale up",
+        "per carattere",
+        "scale in from point",
+        "up"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/char-scale-up-ramp.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/char-scale-up-ramp/previews/dal-centro/confronto.json",
+          "library/techniques/char-scale-up-ramp/previews/default/confronto.json",
+          "library/techniques/char-scale-up-ramp/previews/solo-scala/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/char-scale-up-ramp/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "char-scale-up-ramp",
+            "char-scale-up-ramp--dal-centro",
+            "char-scale-up-ramp--solo-scala"
+          ]
+        },
+        "hyperframes": "library/techniques/char-scale-up-ramp/hyperframes",
+        "test": [
+          "library/techniques/char-scale-up-ramp/tests/dal-centro.params.json",
+          "library/techniques/char-scale-up-ramp/tests/solo-scala.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/char-scale-up-ramp/previews/dal-centro/foglio.jpg",
+          "library/techniques/char-scale-up-ramp/previews/default/foglio.jpg",
+          "library/techniques/char-scale-up-ramp/previews/solo-scala/foglio.jpg"
         ]
       }
     },
@@ -1820,11 +2106,13 @@
           "entry": "runtimes/remotion/index.tsx",
           "composizioni": [
             "character-stagger",
+            "character-stagger--rampa-morbida",
             "character-stagger--uscita"
           ]
         },
         "hyperframes": "library/techniques/character-stagger/hyperframes",
         "test": [
+          "library/techniques/character-stagger/tests/rampa-morbida.params.json",
           "library/techniques/character-stagger/tests/uscita.params.json"
         ],
         "anteprime": [
@@ -1859,7 +2147,7 @@
         "grafico"
       ],
       "note": "techniques/chart-line-growth-mask.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1917,7 +2205,7 @@
         "ui"
       ],
       "note": "techniques/chat-bubble-tail.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1979,7 +2267,7 @@
         "ui"
       ],
       "note": "techniques/checkout-card-light-sweep.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2048,7 +2336,7 @@
         "effetto"
       ],
       "note": "techniques/chromatic-aberration.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2085,6 +2373,81 @@
       }
     },
     {
+      "id": "motion-229",
+      "slug": "cinematic-blur-random-reveal",
+      "name": "Titolo cinematografico: sfocatura e scala in ordine casuale",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "titolo",
+        "cinematografico",
+        "sfocatura",
+        "scala",
+        "ordine",
+        "casuale",
+        "cinematic",
+        "blur",
+        "random",
+        "reveal",
+        "messa a fuoco",
+        "lettere",
+        "ordine casuale",
+        "random order",
+        "evaporate",
+        "trailer"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/cinematic-blur-random-reveal.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "tracking-collapse-reveal"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/cinematic-blur-random-reveal/previews/default/confronto.json",
+          "library/techniques/cinematic-blur-random-reveal/previews/sfocatura-forte/confronto.json",
+          "library/techniques/cinematic-blur-random-reveal/previews/tracking-ampio/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/cinematic-blur-random-reveal/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "cinematic-blur-random-reveal",
+            "cinematic-blur-random-reveal--sfocatura-forte",
+            "cinematic-blur-random-reveal--tracking-ampio"
+          ]
+        },
+        "hyperframes": "library/techniques/cinematic-blur-random-reveal/hyperframes",
+        "test": [
+          "library/techniques/cinematic-blur-random-reveal/tests/sfocatura-forte.params.json",
+          "library/techniques/cinematic-blur-random-reveal/tests/tracking-ampio.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/cinematic-blur-random-reveal/previews/default/foglio.jpg",
+          "library/techniques/cinematic-blur-random-reveal/previews/sfocatura-forte/foglio.jpg",
+          "library/techniques/cinematic-blur-random-reveal/previews/tracking-ampio/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-185",
       "slug": "circle-follows-path",
       "name": "Cerchio lungo un tracciato",
@@ -2108,7 +2471,7 @@
         "forma"
       ],
       "note": "techniques/circle-follows-path.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2172,7 +2535,7 @@
         "transizione"
       ],
       "note": "techniques/circle-mask-expand-reveal.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -2235,7 +2598,7 @@
         "ui"
       ],
       "note": "techniques/circular-thumbnail-orbit.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2298,7 +2661,7 @@
         "ui"
       ],
       "note": "techniques/click-press-scale.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2360,7 +2723,7 @@
         "ui"
       ],
       "note": "techniques/click-response-expansion.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2422,7 +2785,7 @@
         "effetto"
       ],
       "note": "techniques/color-grade-caldo.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2488,7 +2851,7 @@
         "effetto"
       ],
       "note": "techniques/color-grade-ombre-blu.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2549,7 +2912,7 @@
         "ui"
       ],
       "note": "techniques/contenuto-track-matte-frame.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -2615,7 +2978,7 @@
         "effetto"
       ],
       "note": "techniques/counter-rotating-frame-push.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -2683,7 +3046,7 @@
         "transizione"
       ],
       "note": "techniques/cover-object-swap-transition.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2743,7 +3106,7 @@
         "effetto"
       ],
       "note": "techniques/crt-tv-look.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -2804,7 +3167,7 @@
         "effetto"
       ],
       "note": "techniques/curve-contrasto-ombre.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2867,7 +3230,7 @@
         "effetto"
       ],
       "note": "techniques/curved-motion-path.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2926,7 +3289,7 @@
         "effetto"
       ],
       "note": "techniques/desaturazione-selettiva-isolamento.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -2989,7 +3352,7 @@
         "effetto"
       ],
       "note": "techniques/directional-blur.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3049,7 +3412,7 @@
         "effetto"
       ],
       "note": "techniques/distorsione-calore.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3109,7 +3472,7 @@
         "effetto"
       ],
       "note": "techniques/drop-shadow-morbida.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3168,7 +3531,7 @@
         "effetto"
       ],
       "note": "techniques/echo-scia-copie.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3239,7 +3602,7 @@
         "effetto"
       ],
       "note": "techniques/edge-blur-mask.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -3299,7 +3662,7 @@
         "ui"
       ],
       "note": "techniques/envelope-icon.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3360,7 +3723,7 @@
         "effetto"
       ],
       "note": "techniques/espressioni-loop-tempo.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3423,7 +3786,7 @@
         "effetto"
       ],
       "note": "techniques/feathered-grid-mask.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -3485,7 +3848,7 @@
         "effetto"
       ],
       "note": "techniques/feathered-mask-vignette.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -3549,7 +3912,7 @@
         "ui"
       ],
       "note": "techniques/fill-color-change.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3604,7 +3967,7 @@
         "effetto"
       ],
       "note": "techniques/find-edges-flash.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3664,7 +4027,7 @@
         "effetto"
       ],
       "note": "techniques/flash-esposizione-keyframe.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3724,7 +4087,7 @@
         "effetto"
       ],
       "note": "techniques/flash-invert-colori.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3784,7 +4147,7 @@
         "ui"
       ],
       "note": "techniques/folder-icon.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3847,7 +4210,7 @@
         "3d"
       ],
       "note": "techniques/forma-duplicata-flip-3d.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3908,7 +4271,7 @@
         "effetto"
       ],
       "note": "techniques/forme-contorno-tre-tonalita.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3972,7 +4335,7 @@
         "effetto"
       ],
       "note": "techniques/frame-clip-track-matte.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -4033,7 +4396,7 @@
         "effetto"
       ],
       "note": "techniques/frame-layout-morph.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4102,7 +4465,7 @@
         "forma"
       ],
       "note": "techniques/freeform-mask-reveal.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "RELATED_TO": [
           "organic-expanding-mask-reveal",
@@ -4168,7 +4531,7 @@
         "effetto"
       ],
       "note": "techniques/glitch-displacement.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -4232,7 +4595,7 @@
         "effetto"
       ],
       "note": "techniques/glow-circle-flash.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4293,7 +4656,7 @@
         "effetto"
       ],
       "note": "techniques/glow-colorato.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4353,7 +4716,7 @@
         "effetto"
       ],
       "note": "techniques/glow-da-duplicato-sfocato.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4414,7 +4777,7 @@
         "effetto"
       ],
       "note": "techniques/glow-flash-esposizione.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4474,7 +4837,7 @@
         "forma"
       ],
       "note": "techniques/gradient-background.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4536,7 +4899,7 @@
         "forma"
       ],
       "note": "techniques/gradient-stroke-frame.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4597,7 +4960,7 @@
         "effetto"
       ],
       "note": "techniques/grana-rumore-monocromatico.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4657,7 +5020,7 @@
         "forma"
       ],
       "note": "techniques/grid-background.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4716,7 +5079,7 @@
         "grafico"
       ],
       "note": "techniques/griglia-sfondo.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -4775,7 +5138,7 @@
         "effetto"
       ],
       "note": "techniques/halftone-retino.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4838,7 +5201,7 @@
         "effetto"
       ],
       "note": "techniques/hold-keyframe-stepped-motion.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -4905,7 +5268,7 @@
         "forma"
       ],
       "note": "techniques/hypnotic-repeater-ellipses.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "RELATED_TO": [
           "freeform-mask-reveal"
@@ -4969,7 +5332,7 @@
         "ui"
       ],
       "note": "techniques/icons-from-shapes.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5012,6 +5375,78 @@
       }
     },
     {
+      "id": "motion-233",
+      "slug": "immagine-dentro-testo-zoom",
+      "name": "Video dentro il testo e zoom attraverso la lettera",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "prototyped",
+      "status_hyperframes": "prototyped",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "video",
+        "dentro",
+        "testo",
+        "zoom",
+        "attraverso",
+        "lettera",
+        "immagine",
+        "video dentro il testo",
+        "immagine nel testo",
+        "track matte",
+        "zoom attraverso",
+        "entrare nella lettera",
+        "maschera testo",
+        "video in text",
+        "zoom through"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/immagine-dentro-testo-zoom.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves",
+          "masking"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/immagine-dentro-testo-zoom/previews/default/confronto.json",
+          "library/techniques/immagine-dentro-testo-zoom/previews/parola-breve/confronto.json",
+          "library/techniques/immagine-dentro-testo-zoom/previews/zoom-morbido/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/immagine-dentro-testo-zoom/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "immagine-dentro-testo-zoom",
+            "immagine-dentro-testo-zoom--parola-breve",
+            "immagine-dentro-testo-zoom--zoom-morbido"
+          ]
+        },
+        "hyperframes": "library/techniques/immagine-dentro-testo-zoom/hyperframes",
+        "test": [
+          "library/techniques/immagine-dentro-testo-zoom/tests/parola-breve.params.json",
+          "library/techniques/immagine-dentro-testo-zoom/tests/zoom-morbido.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/immagine-dentro-testo-zoom/previews/default/foglio.jpg",
+          "library/techniques/immagine-dentro-testo-zoom/previews/parola-breve/foglio.jpg",
+          "library/techniques/immagine-dentro-testo-zoom/previews/zoom-morbido/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-102",
       "slug": "inner-glow-gradiente-logo",
       "name": "Gradiente di sfondo con inner glow",
@@ -5035,7 +5470,7 @@
         "grafico"
       ],
       "note": "techniques/inner-glow-gradiente-logo.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5096,7 +5531,7 @@
         "transizione"
       ],
       "note": "techniques/invert-flash-transition.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -5158,7 +5593,7 @@
         "effetto"
       ],
       "note": "techniques/jitter-turbulent-tremolio.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5221,7 +5656,7 @@
         "ui"
       ],
       "note": "techniques/label-opacity-fade.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5282,7 +5717,7 @@
         "effetto"
       ],
       "note": "techniques/lampeggio-esposizione-wiggle.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5343,7 +5778,7 @@
         "effetto"
       ],
       "note": "techniques/lampeggio-opacita-hold.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5403,7 +5838,7 @@
         "forma"
       ],
       "note": "techniques/lancio-esplosione-elementi.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5467,7 +5902,7 @@
         "effetto"
       ],
       "note": "techniques/led-pixel-griglia.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5510,6 +5945,213 @@
       }
     },
     {
+      "id": "motion-245",
+      "slug": "lettere-a-rullo-alternate",
+      "name": "Lettere che rotolano in verso alternato",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "lettere",
+        "che",
+        "rotolano",
+        "verso",
+        "alternato",
+        "rullo",
+        "alternate",
+        "slot machine",
+        "scorrono",
+        "colonna",
+        "rolling text",
+        "offset",
+        "a"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/lettere-a-rullo-alternate.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves",
+          "masking"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/lettere-a-rullo-alternate/previews/default/confronto.json",
+          "library/techniques/lettere-a-rullo-alternate/previews/frenata-expo/confronto.json",
+          "library/techniques/lettere-a-rullo-alternate/previews/parola-neon/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/lettere-a-rullo-alternate/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "lettere-a-rullo-alternate",
+            "lettere-a-rullo-alternate--frenata-expo",
+            "lettere-a-rullo-alternate--parola-neon"
+          ]
+        },
+        "hyperframes": "library/techniques/lettere-a-rullo-alternate/hyperframes",
+        "test": [
+          "library/techniques/lettere-a-rullo-alternate/tests/frenata-expo.params.json",
+          "library/techniques/lettere-a-rullo-alternate/tests/parola-neon.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/lettere-a-rullo-alternate/previews/default/foglio.jpg",
+          "library/techniques/lettere-a-rullo-alternate/previews/frenata-expo/foglio.jpg",
+          "library/techniques/lettere-a-rullo-alternate/previews/parola-neon/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-234",
+      "slug": "lettere-cadono-rimbalzano",
+      "name": "Lettere che cadono e rimbalzano",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "lettere",
+        "che",
+        "cadono",
+        "rimbalzano",
+        "rimbalzo",
+        "bounce",
+        "overshoot",
+        "smorzato",
+        "gravità",
+        "bouncy text",
+        "drop"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/lettere-cadono-rimbalzano.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/lettere-cadono-rimbalzano/previews/dal-basso/confronto.json",
+          "library/techniques/lettere-cadono-rimbalzano/previews/dal-centro/confronto.json",
+          "library/techniques/lettere-cadono-rimbalzano/previews/default/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/lettere-cadono-rimbalzano/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "lettere-cadono-rimbalzano",
+            "lettere-cadono-rimbalzano--dal-basso",
+            "lettere-cadono-rimbalzano--dal-centro"
+          ]
+        },
+        "hyperframes": "library/techniques/lettere-cadono-rimbalzano/hyperframes",
+        "test": [
+          "library/techniques/lettere-cadono-rimbalzano/tests/dal-basso.params.json",
+          "library/techniques/lettere-cadono-rimbalzano/tests/dal-centro.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/lettere-cadono-rimbalzano/previews/dal-basso/foglio.jpg",
+          "library/techniques/lettere-cadono-rimbalzano/previews/dal-centro/foglio.jpg",
+          "library/techniques/lettere-cadono-rimbalzano/previews/default/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-238",
+      "slug": "lettere-quattro-direzioni-scie",
+      "name": "Lettere da quattro direzioni con stiramento e scie",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "lettere",
+        "quattro",
+        "direzioni",
+        "con",
+        "stiramento",
+        "scie",
+        "quattro direzioni",
+        "lettere separate",
+        "stirate",
+        "speed lines",
+        "dinamico",
+        "rimbalzo inerziale",
+        "jump",
+        "dynamic text"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/lettere-quattro-direzioni-scie.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/lettere-quattro-direzioni-scie/previews/default/confronto.json",
+          "library/techniques/lettere-quattro-direzioni-scie/previews/senza-rimbalzo/confronto.json",
+          "library/techniques/lettere-quattro-direzioni-scie/previews/senza-scie/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/lettere-quattro-direzioni-scie/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "lettere-quattro-direzioni-scie",
+            "lettere-quattro-direzioni-scie--senza-rimbalzo",
+            "lettere-quattro-direzioni-scie--senza-scie"
+          ]
+        },
+        "hyperframes": "library/techniques/lettere-quattro-direzioni-scie/hyperframes",
+        "test": [
+          "library/techniques/lettere-quattro-direzioni-scie/tests/senza-rimbalzo.params.json",
+          "library/techniques/lettere-quattro-direzioni-scie/tests/senza-scie.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/lettere-quattro-direzioni-scie/previews/default/foglio.jpg",
+          "library/techniques/lettere-quattro-direzioni-scie/previews/senza-rimbalzo/foglio.jpg",
+          "library/techniques/lettere-quattro-direzioni-scie/previews/senza-scie/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-069",
       "slug": "light-leak-screen-overlay",
       "name": "Light leak / film burn in Screen",
@@ -5533,7 +6175,7 @@
         "effetto"
       ],
       "note": "techniques/light-leak-screen-overlay.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5596,7 +6238,7 @@
         "effetto"
       ],
       "note": "techniques/light-sweep-bordo.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5658,7 +6300,7 @@
         "effetto"
       ],
       "note": "techniques/light-sweep-passaggio.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5722,7 +6364,7 @@
         "effetto"
       ],
       "note": "techniques/light-sweep-text-cutout.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5792,7 +6434,7 @@
         "effetto"
       ],
       "note": "techniques/light-sweep-text.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5849,7 +6491,7 @@
         "testo"
       ],
       "note": "techniques/line-draw-text-reveal.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5888,6 +6530,78 @@
       }
     },
     {
+      "id": "motion-243",
+      "slug": "linea-tergicristallo-scambia-parole",
+      "name": "Linea che rivela una parola e la scambia con un'altra",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "linea",
+        "che",
+        "rivela",
+        "una",
+        "parola",
+        "scambia",
+        "con",
+        "altra",
+        "tergicristallo",
+        "parole",
+        "scambia parola",
+        "sostituisce",
+        "wipe",
+        "line reveal",
+        "prima dopo"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/linea-tergicristallo-scambia-parole.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves",
+          "masking"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/linea-tergicristallo-scambia-parole/previews/default/confronto.json",
+          "library/techniques/linea-tergicristallo-scambia-parole/previews/rapida/confronto.json",
+          "library/techniques/linea-tergicristallo-scambia-parole/previews/sottile/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/linea-tergicristallo-scambia-parole/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "linea-tergicristallo-scambia-parole",
+            "linea-tergicristallo-scambia-parole--rapida",
+            "linea-tergicristallo-scambia-parole--sottile"
+          ]
+        },
+        "hyperframes": "library/techniques/linea-tergicristallo-scambia-parole/hyperframes",
+        "test": [
+          "library/techniques/linea-tergicristallo-scambia-parole/tests/rapida.params.json",
+          "library/techniques/linea-tergicristallo-scambia-parole/tests/sottile.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/linea-tergicristallo-scambia-parole/previews/default/foglio.jpg",
+          "library/techniques/linea-tergicristallo-scambia-parole/previews/rapida/foglio.jpg",
+          "library/techniques/linea-tergicristallo-scambia-parole/previews/sottile/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-186",
       "slug": "linear-wipe-tape-reveal",
       "name": "Nastro rivelato con Linear Wipe",
@@ -5912,7 +6626,7 @@
         "effetto"
       ],
       "note": "techniques/linear-wipe-tape-reveal.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5972,7 +6686,7 @@
         "grafico"
       ],
       "note": "techniques/linee-sfondo-repeater.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6031,7 +6745,7 @@
         "effetto"
       ],
       "note": "techniques/linee-tv-scanline.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6092,7 +6806,7 @@
         "3d"
       ],
       "note": "techniques/livelli-ruotati-opposti.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6155,7 +6869,7 @@
         "effetto"
       ],
       "note": "techniques/low-frame-rate-stepped-motion.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6218,7 +6932,7 @@
         "effetto"
       ],
       "note": "techniques/luce-puntatore-spot.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -6282,7 +6996,7 @@
         "effetto"
       ],
       "note": "techniques/luce-segue-linea.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -6343,7 +7057,7 @@
         "ui"
       ],
       "note": "techniques/magnifier-icon.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6401,7 +7115,7 @@
         "forma"
       ],
       "note": "techniques/mask-path-animation.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -6550,7 +7264,7 @@
         "transizione"
       ],
       "note": "techniques/match-cut-text-swap.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6609,7 +7323,7 @@
         "ui"
       ],
       "note": "techniques/miniatura-sincronizzata-frame.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6668,7 +7382,7 @@
         "effetto"
       ],
       "note": "techniques/mosaico-pixelazione.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6804,7 +7518,7 @@
         "flusso-di-lavoro"
       ],
       "note": "techniques/null-controller-globale.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6865,7 +7579,7 @@
         "forma"
       ],
       "note": "techniques/null-controller-spinta.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -6929,7 +7643,7 @@
         "testo"
       ],
       "note": "techniques/number-counter-expression.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6993,7 +7707,7 @@
         "testo"
       ],
       "note": "techniques/odometer-number-roll.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -7053,7 +7767,7 @@
         "flusso-di-lavoro"
       ],
       "note": "techniques/oggetti-agganciati-keyframe-copiati.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7113,7 +7827,7 @@
         "forma"
       ],
       "note": "techniques/ombra-interna.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7173,7 +7887,7 @@
         "effetto"
       ],
       "note": "techniques/ombra-proiettata-duplicato.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -7234,7 +7948,7 @@
         "effetto"
       ],
       "note": "techniques/ombra-realistica-shadow-studio.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7273,6 +7987,73 @@
       }
     },
     {
+      "id": "motion-239",
+      "slug": "onda-lettere-loop",
+      "name": "Onda continua che attraversa le lettere",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "onda",
+        "continua",
+        "che",
+        "attraversa",
+        "lettere",
+        "loop",
+        "continuo",
+        "ondeggia",
+        "wave",
+        "infinito",
+        "bounce loop"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/onda-lettere-loop.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/onda-lettere-loop/previews/ampia/confronto.json",
+          "library/techniques/onda-lettere-loop/previews/default/confronto.json",
+          "library/techniques/onda-lettere-loop/previews/rimbalzo/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/onda-lettere-loop/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "onda-lettere-loop",
+            "onda-lettere-loop--ampia",
+            "onda-lettere-loop--rimbalzo"
+          ]
+        },
+        "hyperframes": "library/techniques/onda-lettere-loop/hyperframes",
+        "test": [
+          "library/techniques/onda-lettere-loop/tests/ampia.params.json",
+          "library/techniques/onda-lettere-loop/tests/rimbalzo.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/onda-lettere-loop/previews/ampia/foglio.jpg",
+          "library/techniques/onda-lettere-loop/previews/default/foglio.jpg",
+          "library/techniques/onda-lettere-loop/previews/rimbalzo/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-042",
       "slug": "opposite-direction-slide-swap",
       "name": "Scambio con scorrimenti opposti",
@@ -7299,7 +8080,7 @@
         "transizione"
       ],
       "note": "techniques/opposite-direction-slide-swap.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7365,7 +8146,7 @@
         "transizione"
       ],
       "note": "techniques/organic-expanding-mask-reveal.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -7433,7 +8214,7 @@
         "forma"
       ],
       "note": "techniques/outline-frame-shape.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7495,7 +8276,7 @@
         "testo"
       ],
       "note": "techniques/outline-stroke-text.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7556,7 +8337,7 @@
         "effetto"
       ],
       "note": "techniques/overlay-jitter-pellicola.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7619,7 +8400,7 @@
         "ui"
       ],
       "note": "techniques/parented-rotation-circle.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7658,6 +8439,83 @@
       }
     },
     {
+      "id": "motion-241",
+      "slug": "parole-impilate-che-si-aprono",
+      "name": "Parole impilate: la parola si apre e scopre la successiva",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.1",
+      "keywords": [
+        "parole",
+        "impilate",
+        "parola",
+        "apre",
+        "scopre",
+        "successiva",
+        "che",
+        "aprono",
+        "split stack",
+        "parole impilate",
+        "metà",
+        "si apre",
+        "parola successiva",
+        "tagliata a metà",
+        "tipografia",
+        "split typography",
+        "si"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/parole-impilate-che-si-aprono.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves",
+          "masking"
+        ],
+        "RELATED_TO": [
+          "tracking-collapse-reveal"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/parole-impilate-che-si-aprono/previews/default/confronto.json",
+          "library/techniques/parole-impilate-che-si-aprono/previews/dritto/confronto.json",
+          "library/techniques/parole-impilate-che-si-aprono/previews/parole/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/parole-impilate-che-si-aprono/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "parole-impilate-che-si-aprono",
+            "parole-impilate-che-si-aprono--dritto",
+            "parole-impilate-che-si-aprono--parole"
+          ]
+        },
+        "hyperframes": "library/techniques/parole-impilate-che-si-aprono/hyperframes",
+        "test": [
+          "library/techniques/parole-impilate-che-si-aprono/tests/dritto.params.json",
+          "library/techniques/parole-impilate-che-si-aprono/tests/parole.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/parole-impilate-che-si-aprono/previews/default/foglio.jpg",
+          "library/techniques/parole-impilate-che-si-aprono/previews/dritto/foglio.jpg",
+          "library/techniques/parole-impilate-che-si-aprono/previews/parole/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-168",
       "slug": "pen-arrow-shape",
       "name": "Freccia a penna con taper",
@@ -7682,7 +8540,7 @@
         "forma"
       ],
       "note": "techniques/pen-arrow-shape.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7747,7 +8605,7 @@
         "forma"
       ],
       "note": "techniques/pen-tip-draws-frame.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7810,7 +8668,7 @@
         "testo"
       ],
       "note": "techniques/per-letter-color-cycle.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7872,7 +8730,7 @@
         "3d"
       ],
       "note": "techniques/piano-sfondo-3d-atmosfera.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -7935,7 +8793,7 @@
         "3d"
       ],
       "note": "techniques/pin-testo-3d-preset.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7997,7 +8855,7 @@
         "ui"
       ],
       "note": "techniques/play-button-pop.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8058,7 +8916,7 @@
         "ui"
       ],
       "note": "techniques/pointer-cursor-move.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8121,7 +8979,7 @@
         "ui"
       ],
       "note": "techniques/pointer-cursor-shape.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8216,13 +9074,15 @@
           "composizioni": [
             "pop-overshoot-carattere",
             "pop-overshoot-carattere--aggancio",
-            "pop-overshoot-carattere--morbido"
+            "pop-overshoot-carattere--morbido",
+            "pop-overshoot-carattere--superamento-150"
           ]
         },
         "hyperframes": "library/techniques/pop-overshoot-carattere/hyperframes",
         "test": [
           "library/techniques/pop-overshoot-carattere/tests/aggancio.params.json",
-          "library/techniques/pop-overshoot-carattere/tests/morbido.params.json"
+          "library/techniques/pop-overshoot-carattere/tests/morbido.params.json",
+          "library/techniques/pop-overshoot-carattere/tests/superamento-150.params.json"
         ],
         "anteprime": [
           "library/techniques/pop-overshoot-carattere/previews/aggancio/foglio.jpg",
@@ -8254,7 +9114,7 @@
         "effetto"
       ],
       "note": "techniques/posterize-noise-sauce.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8314,7 +9174,7 @@
         "effetto"
       ],
       "note": "techniques/posterize-time-scatti.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8379,7 +9239,7 @@
         "testo"
       ],
       "note": "techniques/profondita-testo-2d-ombra-maschera.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -8443,7 +9303,7 @@
         "camera"
       ],
       "note": "techniques/rack-focus-profondita-di-campo.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8505,7 +9365,7 @@
         "effetto"
       ],
       "note": "techniques/radial-blur-animato.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8544,6 +9404,147 @@
       }
     },
     {
+      "id": "motion-236",
+      "slug": "random-flicker-reveal",
+      "name": "Lampi casuali delle lettere (flicker reveal)",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "lampi",
+        "casuali",
+        "delle",
+        "lettere",
+        "flicker",
+        "reveal",
+        "random",
+        "lampeggio",
+        "sfarfallio",
+        "neon",
+        "contorno",
+        "glow",
+        "bagliore",
+        "scatti",
+        "casuale"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/random-flicker-reveal.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/random-flicker-reveal/previews/default/confronto.json",
+          "library/techniques/random-flicker-reveal/previews/neon-caldo/confronto.json",
+          "library/techniques/random-flicker-reveal/previews/senza-contorno/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/random-flicker-reveal/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "random-flicker-reveal",
+            "random-flicker-reveal--neon-caldo",
+            "random-flicker-reveal--senza-contorno"
+          ]
+        },
+        "hyperframes": "library/techniques/random-flicker-reveal/hyperframes",
+        "test": [
+          "library/techniques/random-flicker-reveal/tests/neon-caldo.params.json",
+          "library/techniques/random-flicker-reveal/tests/senza-contorno.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/random-flicker-reveal/previews/default/foglio.jpg",
+          "library/techniques/random-flicker-reveal/previews/neon-caldo/foglio.jpg",
+          "library/techniques/random-flicker-reveal/previews/senza-contorno/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-235",
+      "slug": "random-order-char-reveal",
+      "name": "Lettere in ordine casuale (dissolvenza in e out)",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "lettere",
+        "ordine",
+        "casuale",
+        "dissolvenza",
+        "out",
+        "random",
+        "order",
+        "char",
+        "reveal",
+        "ordine casuale",
+        "compaiono a caso",
+        "randomize order",
+        "seed",
+        "fade in fade out"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/random-order-char-reveal.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/random-order-char-reveal/previews/default/confronto.json",
+          "library/techniques/random-order-char-reveal/previews/lento-a-cascata/confronto.json",
+          "library/techniques/random-order-char-reveal/previews/solo-dissolvenza/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/random-order-char-reveal/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "random-order-char-reveal",
+            "random-order-char-reveal--lento-a-cascata",
+            "random-order-char-reveal--solo-dissolvenza"
+          ]
+        },
+        "hyperframes": "library/techniques/random-order-char-reveal/hyperframes",
+        "test": [
+          "library/techniques/random-order-char-reveal/tests/lento-a-cascata.params.json",
+          "library/techniques/random-order-char-reveal/tests/solo-dissolvenza.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/random-order-char-reveal/previews/default/foglio.jpg",
+          "library/techniques/random-order-char-reveal/previews/lento-a-cascata/foglio.jpg",
+          "library/techniques/random-order-char-reveal/previews/solo-dissolvenza/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-208",
       "slug": "repeater-road-lines",
       "name": "Linee strada con Repeater",
@@ -8567,7 +9568,7 @@
         "effetto"
       ],
       "note": "techniques/repeater-road-lines.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8630,7 +9631,7 @@
         "effetto"
       ],
       "note": "techniques/ring-pulse-loop.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8691,7 +9692,7 @@
         "effetto"
       ],
       "note": "techniques/ritaglio-carta-contorno.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8755,7 +9756,7 @@
         "testo"
       ],
       "note": "techniques/rotated-3d-text-fade.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8817,7 +9818,7 @@
         "3d"
       ],
       "note": "techniques/rotazione-z-livello-3d.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8882,7 +9883,7 @@
         "effetto"
       ],
       "note": "techniques/rotoscope-text-behind-subject.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8944,7 +9945,7 @@
         "effetto"
       ],
       "note": "techniques/rough-edges-mano.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9007,7 +10008,7 @@
         "effetto"
       ],
       "note": "techniques/roughen-edge-mask.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9070,7 +10071,7 @@
         "ui"
       ],
       "note": "techniques/rounded-corner-image-mask.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -9133,7 +10134,7 @@
         "ui"
       ],
       "note": "techniques/rounded-rect-container.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9207,7 +10208,7 @@
         "forma"
       ],
       "note": "techniques/rounded-rect-expand.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9262,7 +10263,7 @@
         "forma"
       ],
       "note": "techniques/roundness-morph.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9325,7 +10326,7 @@
         "3d"
       ],
       "note": "techniques/scatter-3d-casuale.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9388,7 +10389,7 @@
         "3d"
       ],
       "note": "techniques/scorrimento-livelli-3d.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9452,7 +10453,7 @@
         "transizione"
       ],
       "note": "techniques/screen-blend-light-overlay-transition.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9513,7 +10514,7 @@
         "ui"
       ],
       "note": "techniques/scrolling-text-banner.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9575,7 +10576,7 @@
         "3d"
       ],
       "note": "techniques/separazione-z-con-scala.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9637,7 +10638,7 @@
         "forma"
       ],
       "note": "techniques/sfondo-duplicato-cresce-sfocato.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9698,7 +10699,7 @@
         "grafico"
       ],
       "note": "techniques/sfondo-gradiente-colori.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9758,7 +10759,7 @@
         "grafico"
       ],
       "note": "techniques/sfondo-gradiente-radiale.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9820,7 +10821,7 @@
         "effetto"
       ],
       "note": "techniques/sfondo-sfocato-scurito.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9880,7 +10881,7 @@
         "effetto"
       ],
       "note": "techniques/shake-preset-libreria.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9942,7 +10943,7 @@
         "camera"
       ],
       "note": "techniques/shake-transform-espressione.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10001,7 +11002,7 @@
         "camera"
       ],
       "note": "techniques/shake-verticale-preset.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10065,7 +11066,7 @@
         "effetto"
       ],
       "note": "techniques/shake-wiggle-posizione.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10134,7 +11135,7 @@
         "forma"
       ],
       "note": "techniques/shape-path-morph.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10289,7 +11290,7 @@
         "transizione"
       ],
       "note": "techniques/slide-directional-blur.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10396,7 +11397,7 @@
         "3d"
       ],
       "note": "techniques/solido-bianco-3d-testo.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10461,7 +11462,7 @@
         "transizione"
       ],
       "note": "techniques/split-shape-inverted-masks.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -10528,7 +11529,7 @@
         "testo"
       ],
       "note": "techniques/split-text-into-layers.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -10592,7 +11593,7 @@
         "3d"
       ],
       "note": "techniques/spot-colorati-contrasto.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10655,7 +11656,7 @@
         "3d"
       ],
       "note": "techniques/spotlight-drammatico.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -10716,7 +11717,7 @@
         "3d"
       ],
       "note": "techniques/spotlight-ombre-proiettate.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -10782,7 +11783,7 @@
         "effetto"
       ],
       "note": "techniques/squash-and-stretch-scale-y.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10844,7 +11845,7 @@
         "effetto"
       ],
       "note": "techniques/stack-finitura-vignette-grana.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10905,7 +11906,7 @@
         "grafico"
       ],
       "note": "techniques/staggered-bars-timeline.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10970,7 +11971,7 @@
         "transizione"
       ],
       "note": "techniques/staggered-opacity-crossfade-scenes.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11009,6 +12010,141 @@
       }
     },
     {
+      "id": "motion-237",
+      "slug": "stretch-pop-larghezza",
+      "name": "Pop stirato in larghezza",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "pop",
+        "stirato",
+        "larghezza",
+        "stretch",
+        "scala non uniforme",
+        "orizzontale",
+        "superamento",
+        "overshoot"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/stretch-pop-larghezza.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/stretch-pop-larghezza/previews/default/confronto.json",
+          "library/techniques/stretch-pop-larghezza/previews/estremo/confronto.json",
+          "library/techniques/stretch-pop-larghezza/previews/lento/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/stretch-pop-larghezza/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "stretch-pop-larghezza",
+            "stretch-pop-larghezza--estremo",
+            "stretch-pop-larghezza--lento"
+          ]
+        },
+        "hyperframes": "library/techniques/stretch-pop-larghezza/hyperframes",
+        "test": [
+          "library/techniques/stretch-pop-larghezza/tests/estremo.params.json",
+          "library/techniques/stretch-pop-larghezza/tests/lento.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/stretch-pop-larghezza/previews/default/foglio.jpg",
+          "library/techniques/stretch-pop-larghezza/previews/estremo/foglio.jpg",
+          "library/techniques/stretch-pop-larghezza/previews/lento/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-246",
+      "slug": "stretch-wipe-in-out",
+      "name": "Testo che entra ed esce stirato (Scale Wipe)",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "testo",
+        "che",
+        "entra",
+        "esce",
+        "stirato",
+        "scale",
+        "wipe",
+        "stretch",
+        "out",
+        "allungato",
+        "verticale",
+        "scale wipe",
+        "entra e esce",
+        "deformato",
+        "in"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/stretch-wipe-in-out.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/stretch-wipe-in-out/previews/default/confronto.json",
+          "library/techniques/stretch-wipe-in-out/previews/leggero/confronto.json",
+          "library/techniques/stretch-wipe-in-out/previews/rapido/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/stretch-wipe-in-out/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "stretch-wipe-in-out",
+            "stretch-wipe-in-out--leggero",
+            "stretch-wipe-in-out--rapido"
+          ]
+        },
+        "hyperframes": "library/techniques/stretch-wipe-in-out/hyperframes",
+        "test": [
+          "library/techniques/stretch-wipe-in-out/tests/leggero.params.json",
+          "library/techniques/stretch-wipe-in-out/tests/rapido.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/stretch-wipe-in-out/previews/default/foglio.jpg",
+          "library/techniques/stretch-wipe-in-out/previews/leggero/foglio.jpg",
+          "library/techniques/stretch-wipe-in-out/previews/rapido/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-192",
       "slug": "stroke-deep-glow-masked",
       "name": "Stroke Deep Glow Masked",
@@ -11033,7 +12169,7 @@
         "effetto"
       ],
       "note": "techniques/stroke-deep-glow-masked.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -11097,7 +12233,7 @@
         "forma"
       ],
       "note": "techniques/stroke-flash-duplicate.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11165,7 +12301,7 @@
         "forma"
       ],
       "note": "techniques/stylized-map-masks.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "RELATED_TO": [
           "freeform-mask-reveal"
@@ -11227,7 +12363,7 @@
         "camera"
       ],
       "note": "techniques/taglio-camera-su-picco.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11290,7 +12426,7 @@
         "effetto"
       ],
       "note": "techniques/tape-strip-motion-tile.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11428,7 +12564,7 @@
         "testo"
       ],
       "note": "techniques/testo-diviso-meta-maschera.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -11468,6 +12604,73 @@
       }
     },
     {
+      "id": "motion-247",
+      "slug": "testo-fantasma-gigante-sfondo",
+      "name": "Eco gigante del testo come sfondo",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "eco",
+        "gigante",
+        "del",
+        "testo",
+        "come",
+        "sfondo",
+        "fantasma",
+        "rilievo",
+        "ombra morbida",
+        "testo enorme",
+        "ghost"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/testo-fantasma-gigante-sfondo.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/testo-fantasma-gigante-sfondo/previews/default/confronto.json",
+          "library/techniques/testo-fantasma-gigante-sfondo/previews/eco-marcata/confronto.json",
+          "library/techniques/testo-fantasma-gigante-sfondo/previews/notte/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/testo-fantasma-gigante-sfondo/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "testo-fantasma-gigante-sfondo",
+            "testo-fantasma-gigante-sfondo--eco-marcata",
+            "testo-fantasma-gigante-sfondo--notte"
+          ]
+        },
+        "hyperframes": "library/techniques/testo-fantasma-gigante-sfondo/hyperframes",
+        "test": [
+          "library/techniques/testo-fantasma-gigante-sfondo/tests/eco-marcata.params.json",
+          "library/techniques/testo-fantasma-gigante-sfondo/tests/notte.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/testo-fantasma-gigante-sfondo/previews/default/foglio.jpg",
+          "library/techniques/testo-fantasma-gigante-sfondo/previews/eco-marcata/foglio.jpg",
+          "library/techniques/testo-fantasma-gigante-sfondo/previews/notte/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-139",
       "slug": "testo-particelle-wipe",
       "name": "Testo in particelle con wipe",
@@ -11502,6 +12705,73 @@
       },
       "file": {
         "preset": "../produzione/preset-motion/testo-particelle-wipe/"
+      }
+    },
+    {
+      "id": "motion-240",
+      "slug": "testo-riflesso-specchio",
+      "name": "Titolo con riflesso a specchio",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "titolo",
+        "con",
+        "riflesso",
+        "specchio",
+        "testo",
+        "mirror",
+        "pavimento",
+        "capovolto",
+        "sfumato",
+        "reflection"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/testo-riflesso-specchio.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves",
+          "masking"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/testo-riflesso-specchio/previews/basso/confronto.json",
+          "library/techniques/testo-riflesso-specchio/previews/default/confronto.json",
+          "library/techniques/testo-riflesso-specchio/previews/lungo/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/testo-riflesso-specchio/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "testo-riflesso-specchio",
+            "testo-riflesso-specchio--basso",
+            "testo-riflesso-specchio--lungo"
+          ]
+        },
+        "hyperframes": "library/techniques/testo-riflesso-specchio/hyperframes",
+        "test": [
+          "library/techniques/testo-riflesso-specchio/tests/basso.params.json",
+          "library/techniques/testo-riflesso-specchio/tests/lungo.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/testo-riflesso-specchio/previews/basso/foglio.jpg",
+          "library/techniques/testo-riflesso-specchio/previews/default/foglio.jpg",
+          "library/techniques/testo-riflesso-specchio/previews/lungo/foglio.jpg"
+        ]
       }
     },
     {
@@ -11569,7 +12839,7 @@
         "testo"
       ],
       "note": "techniques/text-base-cut-slit.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11630,7 +12900,7 @@
         "testo"
       ],
       "note": "techniques/text-blink.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11693,7 +12963,7 @@
         "testo"
       ],
       "note": "techniques/text-bounce-expression.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11757,7 +13027,7 @@
         "testo"
       ],
       "note": "techniques/text-drop-shadow-glow.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11825,7 +13095,7 @@
         "effetto"
       ],
       "note": "techniques/text-glow.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11846,12 +13116,14 @@
           "entry": "runtimes/remotion/index.tsx",
           "composizioni": [
             "text-glow",
-            "text-glow--blu"
+            "text-glow--blu",
+            "text-glow--neon-sottile"
           ]
         },
         "hyperframes": "library/techniques/text-glow/hyperframes",
         "test": [
-          "library/techniques/text-glow/tests/blu.params.json"
+          "library/techniques/text-glow/tests/blu.params.json",
+          "library/techniques/text-glow/tests/neon-sottile.params.json"
         ],
         "anteprime": [
           "library/techniques/text-glow/previews/blu/foglio.jpg",
@@ -11883,7 +13155,7 @@
         "testo"
       ],
       "note": "techniques/text-gradient-fill.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11950,7 +13222,7 @@
         "testo"
       ],
       "note": "techniques/text-slide-eased-peak.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12015,7 +13287,7 @@
         "testo"
       ],
       "note": "techniques/text-slide-mid-stop.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12078,7 +13350,7 @@
         "testo"
       ],
       "note": "techniques/text-swap-crossfade.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12135,7 +13407,7 @@
         "testo"
       ],
       "note": "techniques/text-tracking-expansion.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12195,7 +13467,7 @@
         "effetto"
       ],
       "note": "techniques/texture-overlay-blend.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12258,7 +13530,7 @@
         "effetto"
       ],
       "note": "techniques/texture-track-matte-wiggle.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -12319,7 +13591,7 @@
         "effetto"
       ],
       "note": "techniques/threshold-add-highlight.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12379,7 +13651,7 @@
         "ui"
       ],
       "note": "techniques/thumbnail-stagger-slide-in.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -12446,7 +13718,7 @@
         "effetto"
       ],
       "note": "techniques/time-based-rotation-expression.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12503,7 +13775,7 @@
         "ui"
       ],
       "note": "techniques/timer-ring-stroke.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12565,7 +13837,7 @@
         "effetto"
       ],
       "note": "techniques/tint-ricolorazione.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12604,6 +13876,150 @@
       }
     },
     {
+      "id": "motion-242",
+      "slug": "titolo-due-righe-linea-centrale",
+      "name": "Titolo su due righe che nascono dalla linea centrale",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "titolo",
+        "due",
+        "righe",
+        "che",
+        "nascono",
+        "dalla",
+        "linea",
+        "centrale",
+        "due righe",
+        "linea centrale",
+        "metà",
+        "salgono",
+        "scendono",
+        "matte",
+        "split",
+        "tracking"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/titolo-due-righe-linea-centrale.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves",
+          "masking"
+        ],
+        "RELATED_TO": [
+          "tracking-collapse-reveal"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/titolo-due-righe-linea-centrale/previews/default/confronto.json",
+          "library/techniques/titolo-due-righe-linea-centrale/previews/parole/confronto.json",
+          "library/techniques/titolo-due-righe-linea-centrale/previews/uscita/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/titolo-due-righe-linea-centrale/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "titolo-due-righe-linea-centrale",
+            "titolo-due-righe-linea-centrale--parole",
+            "titolo-due-righe-linea-centrale--uscita"
+          ]
+        },
+        "hyperframes": "library/techniques/titolo-due-righe-linea-centrale/hyperframes",
+        "test": [
+          "library/techniques/titolo-due-righe-linea-centrale/tests/parole.params.json",
+          "library/techniques/titolo-due-righe-linea-centrale/tests/uscita.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/titolo-due-righe-linea-centrale/previews/default/foglio.jpg",
+          "library/techniques/titolo-due-righe-linea-centrale/previews/parole/foglio.jpg",
+          "library/techniques/titolo-due-righe-linea-centrale/previews/uscita/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-248",
+      "slug": "titolo-trailer-cinematografico",
+      "name": "Titolo da trailer: tracking che si stringe, riflessi e volo in Z",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "prototyped",
+      "status_hyperframes": "prototyped",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "titolo",
+        "trailer",
+        "tracking",
+        "che",
+        "stringe",
+        "riflessi",
+        "volo",
+        "cinematografico",
+        "flare",
+        "barre nere",
+        "epico",
+        "film"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/titolo-trailer-cinematografico.md",
+      "updated": "2026-11-26",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/titolo-trailer-cinematografico/previews/default/confronto.json",
+          "library/techniques/titolo-trailer-cinematografico/previews/dorato/confronto.json",
+          "library/techniques/titolo-trailer-cinematografico/previews/teaser-breve/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/titolo-trailer-cinematografico/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "titolo-trailer-cinematografico",
+            "titolo-trailer-cinematografico--dorato",
+            "titolo-trailer-cinematografico--teaser-breve"
+          ]
+        },
+        "hyperframes": "library/techniques/titolo-trailer-cinematografico/hyperframes",
+        "test": [
+          "library/techniques/titolo-trailer-cinematografico/tests/dorato.params.json",
+          "library/techniques/titolo-trailer-cinematografico/tests/teaser-breve.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/titolo-trailer-cinematografico/previews/default/foglio.jpg",
+          "library/techniques/titolo-trailer-cinematografico/previews/dorato/foglio.jpg",
+          "library/techniques/titolo-trailer-cinematografico/previews/teaser-breve/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-050",
       "slug": "track-matte-shape-reveal",
       "name": "Rivelazione con track matte a forma",
@@ -12628,7 +14044,7 @@
         "transizione"
       ],
       "note": "techniques/track-matte-shape-reveal.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12860,7 +14276,7 @@
         "effetto"
       ],
       "note": "techniques/tritone-mappa-colori.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12921,7 +14337,7 @@
         "3d"
       ],
       "note": "techniques/tumble-banconota-cc-cylinder.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12980,7 +14396,7 @@
         "3d"
       ],
       "note": "techniques/tunnel-3d.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13041,7 +14457,7 @@
         "effetto"
       ],
       "note": "techniques/turbulent-forme-liquide.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13103,7 +14519,7 @@
         "testo"
       ],
       "note": "techniques/typewriter-blinking-cursor.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13164,7 +14580,7 @@
         "testo"
       ],
       "note": "techniques/typewriter-text.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13225,7 +14641,7 @@
         "transizione"
       ],
       "note": "techniques/venetian-blinds-wipe.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13287,7 +14703,7 @@
         "ui"
       ],
       "note": "techniques/vetro-distorsione-displacement.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13349,7 +14765,7 @@
         "ui"
       ],
       "note": "techniques/vetro-sfocato-backdrop.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13409,7 +14825,7 @@
         "effetto"
       ],
       "note": "techniques/vignette-bordi.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13470,7 +14886,7 @@
         "effetto"
       ],
       "note": "techniques/vignette-linee-tv.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13530,7 +14946,7 @@
         "effetto"
       ],
       "note": "techniques/wave-warp-sfondo.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -13592,7 +15008,7 @@
         "camera"
       ],
       "note": "techniques/wiggle-posizione-tremolio.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13658,7 +15074,7 @@
         "kinetic-typography"
       ],
       "note": "techniques/wiggly-letters.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13727,7 +15143,7 @@
         "transition"
       ],
       "note": "techniques/wipe-color-reveal.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -13789,7 +15205,7 @@
         "transizione"
       ],
       "note": "techniques/zoom-distort-shake-transition.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13854,7 +15270,7 @@
         "hook"
       ],
       "note": "techniques/zoom-out-hook-accent.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13917,7 +15333,7 @@
         "effetto"
       ],
       "note": "techniques/zoom-scala-controller.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-26",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -17343,6 +18759,46 @@
       "a": "library/techniques/caduta-gravita-impatto/previews/pesante/confronto.json"
     },
     {
+      "da": "callout-punto-linea-etichette",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "callout-punto-linea-etichette",
+      "tipo": "REQUIRES",
+      "a": "masking"
+    },
+    {
+      "da": "callout-punto-linea-etichette",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "callout-punto-linea-etichette",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "callout-punto-linea-etichette",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "callout-punto-linea-etichette",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/callout-punto-linea-etichette/previews/chiaro/confronto.json"
+    },
+    {
+      "da": "callout-punto-linea-etichette",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/callout-punto-linea-etichette/previews/default/confronto.json"
+    },
+    {
+      "da": "callout-punto-linea-etichette",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/callout-punto-linea-etichette/previews/lento/confronto.json"
+    },
+    {
       "da": "cambio-colore-fill-keyframe",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -17643,6 +19099,111 @@
       "a": "library/techniques/cerchio-espansione-impatto/previews/nero/confronto.json"
     },
     {
+      "da": "char-fade-ramp-in-out",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "char-fade-ramp-in-out",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "char-fade-ramp-in-out",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "char-fade-ramp-in-out",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "char-fade-ramp-in-out",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/char-fade-ramp-in-out/previews/default/confronto.json"
+    },
+    {
+      "da": "char-fade-ramp-in-out",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/char-fade-ramp-in-out/previews/lettura-lunga/confronto.json"
+    },
+    {
+      "da": "char-fade-ramp-in-out",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/char-fade-ramp-in-out/previews/scansione-rapida/confronto.json"
+    },
+    {
+      "da": "char-flip-3d-reveal",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "char-flip-3d-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "char-flip-3d-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "char-flip-3d-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "char-flip-3d-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/char-flip-3d-reveal/previews/asse-x/confronto.json"
+    },
+    {
+      "da": "char-flip-3d-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/char-flip-3d-reveal/previews/da-destra/confronto.json"
+    },
+    {
+      "da": "char-flip-3d-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/char-flip-3d-reveal/previews/default/confronto.json"
+    },
+    {
+      "da": "char-scale-up-ramp",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "char-scale-up-ramp",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "char-scale-up-ramp",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "char-scale-up-ramp",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "char-scale-up-ramp",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/char-scale-up-ramp/previews/dal-centro/confronto.json"
+    },
+    {
+      "da": "char-scale-up-ramp",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/char-scale-up-ramp/previews/default/confronto.json"
+    },
+    {
+      "da": "char-scale-up-ramp",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/char-scale-up-ramp/previews/solo-scala/confronto.json"
+    },
+    {
       "da": "character-stagger",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -17811,6 +19372,46 @@
       "da": "chromatic-aberration",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/chromatic-aberration/previews/intensa/confronto.json"
+    },
+    {
+      "da": "cinematic-blur-random-reveal",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "cinematic-blur-random-reveal",
+      "tipo": "RELATED_TO",
+      "a": "tracking-collapse-reveal"
+    },
+    {
+      "da": "cinematic-blur-random-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "cinematic-blur-random-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "cinematic-blur-random-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "cinematic-blur-random-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/cinematic-blur-random-reveal/previews/default/confronto.json"
+    },
+    {
+      "da": "cinematic-blur-random-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/cinematic-blur-random-reveal/previews/sfocatura-forte/confronto.json"
+    },
+    {
+      "da": "cinematic-blur-random-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/cinematic-blur-random-reveal/previews/tracking-ampio/confronto.json"
     },
     {
       "da": "circle-follows-path",
@@ -19533,6 +21134,46 @@
       "a": "library/techniques/icons-from-shapes/previews/spunta-azzurra/confronto.json"
     },
     {
+      "da": "immagine-dentro-testo-zoom",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "immagine-dentro-testo-zoom",
+      "tipo": "REQUIRES",
+      "a": "masking"
+    },
+    {
+      "da": "immagine-dentro-testo-zoom",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "immagine-dentro-testo-zoom",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "immagine-dentro-testo-zoom",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "immagine-dentro-testo-zoom",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/immagine-dentro-testo-zoom/previews/default/confronto.json"
+    },
+    {
+      "da": "immagine-dentro-testo-zoom",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/immagine-dentro-testo-zoom/previews/parola-breve/confronto.json"
+    },
+    {
+      "da": "immagine-dentro-testo-zoom",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/immagine-dentro-testo-zoom/previews/zoom-morbido/confronto.json"
+    },
+    {
       "da": "inner-glow-gradiente-logo",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -19828,6 +21469,116 @@
       "a": "library/techniques/led-pixel-griglia/previews/senza-split/confronto.json"
     },
     {
+      "da": "lettere-a-rullo-alternate",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "lettere-a-rullo-alternate",
+      "tipo": "REQUIRES",
+      "a": "masking"
+    },
+    {
+      "da": "lettere-a-rullo-alternate",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "lettere-a-rullo-alternate",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "lettere-a-rullo-alternate",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "lettere-a-rullo-alternate",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/lettere-a-rullo-alternate/previews/default/confronto.json"
+    },
+    {
+      "da": "lettere-a-rullo-alternate",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/lettere-a-rullo-alternate/previews/frenata-expo/confronto.json"
+    },
+    {
+      "da": "lettere-a-rullo-alternate",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/lettere-a-rullo-alternate/previews/parola-neon/confronto.json"
+    },
+    {
+      "da": "lettere-cadono-rimbalzano",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "lettere-cadono-rimbalzano",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "lettere-cadono-rimbalzano",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "lettere-cadono-rimbalzano",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "lettere-cadono-rimbalzano",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/lettere-cadono-rimbalzano/previews/dal-basso/confronto.json"
+    },
+    {
+      "da": "lettere-cadono-rimbalzano",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/lettere-cadono-rimbalzano/previews/dal-centro/confronto.json"
+    },
+    {
+      "da": "lettere-cadono-rimbalzano",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/lettere-cadono-rimbalzano/previews/default/confronto.json"
+    },
+    {
+      "da": "lettere-quattro-direzioni-scie",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "lettere-quattro-direzioni-scie",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "lettere-quattro-direzioni-scie",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "lettere-quattro-direzioni-scie",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "lettere-quattro-direzioni-scie",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/lettere-quattro-direzioni-scie/previews/default/confronto.json"
+    },
+    {
+      "da": "lettere-quattro-direzioni-scie",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/lettere-quattro-direzioni-scie/previews/senza-rimbalzo/confronto.json"
+    },
+    {
+      "da": "lettere-quattro-direzioni-scie",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/lettere-quattro-direzioni-scie/previews/senza-scie/confronto.json"
+    },
+    {
       "da": "light-leak-screen-overlay",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -20026,6 +21777,46 @@
       "da": "line-draw-text-reveal",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/line-draw-text-reveal/previews/esce/confronto.json"
+    },
+    {
+      "da": "linea-tergicristallo-scambia-parole",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "linea-tergicristallo-scambia-parole",
+      "tipo": "REQUIRES",
+      "a": "masking"
+    },
+    {
+      "da": "linea-tergicristallo-scambia-parole",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "linea-tergicristallo-scambia-parole",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "linea-tergicristallo-scambia-parole",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "linea-tergicristallo-scambia-parole",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/linea-tergicristallo-scambia-parole/previews/default/confronto.json"
+    },
+    {
+      "da": "linea-tergicristallo-scambia-parole",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/linea-tergicristallo-scambia-parole/previews/rapida/confronto.json"
+    },
+    {
+      "da": "linea-tergicristallo-scambia-parole",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/linea-tergicristallo-scambia-parole/previews/sottile/confronto.json"
     },
     {
       "da": "linear-wipe-tape-reveal",
@@ -20863,6 +22654,41 @@
       "a": "library/techniques/ombra-realistica-shadow-studio/previews/rosso/confronto.json"
     },
     {
+      "da": "onda-lettere-loop",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "onda-lettere-loop",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "onda-lettere-loop",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "onda-lettere-loop",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "onda-lettere-loop",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/onda-lettere-loop/previews/ampia/confronto.json"
+    },
+    {
+      "da": "onda-lettere-loop",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/onda-lettere-loop/previews/default/confronto.json"
+    },
+    {
+      "da": "onda-lettere-loop",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/onda-lettere-loop/previews/rimbalzo/confronto.json"
+    },
+    {
       "da": "opposite-direction-slide-swap",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -21086,6 +22912,51 @@
       "da": "parented-rotation-circle",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/parented-rotation-circle/previews/senza-offset/confronto.json"
+    },
+    {
+      "da": "parole-impilate-che-si-aprono",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "parole-impilate-che-si-aprono",
+      "tipo": "REQUIRES",
+      "a": "masking"
+    },
+    {
+      "da": "parole-impilate-che-si-aprono",
+      "tipo": "RELATED_TO",
+      "a": "tracking-collapse-reveal"
+    },
+    {
+      "da": "parole-impilate-che-si-aprono",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "parole-impilate-che-si-aprono",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "parole-impilate-che-si-aprono",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "parole-impilate-che-si-aprono",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/parole-impilate-che-si-aprono/previews/default/confronto.json"
+    },
+    {
+      "da": "parole-impilate-che-si-aprono",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/parole-impilate-che-si-aprono/previews/dritto/confronto.json"
+    },
+    {
+      "da": "parole-impilate-che-si-aprono",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/parole-impilate-che-si-aprono/previews/parole/confronto.json"
     },
     {
       "da": "pen-arrow-shape",
@@ -21601,6 +23472,76 @@
       "da": "radial-blur-animato",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/radial-blur-animato/previews/zoom-forte/confronto.json"
+    },
+    {
+      "da": "random-flicker-reveal",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "random-flicker-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "random-flicker-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "random-flicker-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "random-flicker-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/random-flicker-reveal/previews/default/confronto.json"
+    },
+    {
+      "da": "random-flicker-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/random-flicker-reveal/previews/neon-caldo/confronto.json"
+    },
+    {
+      "da": "random-flicker-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/random-flicker-reveal/previews/senza-contorno/confronto.json"
+    },
+    {
+      "da": "random-order-char-reveal",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "random-order-char-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "random-order-char-reveal",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "random-order-char-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "random-order-char-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/random-order-char-reveal/previews/default/confronto.json"
+    },
+    {
+      "da": "random-order-char-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/random-order-char-reveal/previews/lento-a-cascata/confronto.json"
+    },
+    {
+      "da": "random-order-char-reveal",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/random-order-char-reveal/previews/solo-dissolvenza/confronto.json"
     },
     {
       "da": "repeater-road-lines",
@@ -22983,6 +24924,76 @@
       "a": "library/techniques/staggered-opacity-crossfade-scenes/previews/testo-in-ritardo/confronto.json"
     },
     {
+      "da": "stretch-pop-larghezza",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "stretch-pop-larghezza",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "stretch-pop-larghezza",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "stretch-pop-larghezza",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "stretch-pop-larghezza",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/stretch-pop-larghezza/previews/default/confronto.json"
+    },
+    {
+      "da": "stretch-pop-larghezza",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/stretch-pop-larghezza/previews/estremo/confronto.json"
+    },
+    {
+      "da": "stretch-pop-larghezza",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/stretch-pop-larghezza/previews/lento/confronto.json"
+    },
+    {
+      "da": "stretch-wipe-in-out",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "stretch-wipe-in-out",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "stretch-wipe-in-out",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "stretch-wipe-in-out",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "stretch-wipe-in-out",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/stretch-wipe-in-out/previews/default/confronto.json"
+    },
+    {
+      "da": "stretch-wipe-in-out",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/stretch-wipe-in-out/previews/leggero/confronto.json"
+    },
+    {
+      "da": "stretch-wipe-in-out",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/stretch-wipe-in-out/previews/rapido/confronto.json"
+    },
+    {
       "da": "stroke-deep-glow-masked",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -23213,9 +25224,84 @@
       "a": "library/techniques/testo-diviso-meta-maschera/previews/taglio-alto/confronto.json"
     },
     {
+      "da": "testo-fantasma-gigante-sfondo",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "testo-fantasma-gigante-sfondo",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "testo-fantasma-gigante-sfondo",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "testo-fantasma-gigante-sfondo",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "testo-fantasma-gigante-sfondo",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-fantasma-gigante-sfondo/previews/default/confronto.json"
+    },
+    {
+      "da": "testo-fantasma-gigante-sfondo",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-fantasma-gigante-sfondo/previews/eco-marcata/confronto.json"
+    },
+    {
+      "da": "testo-fantasma-gigante-sfondo",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-fantasma-gigante-sfondo/previews/notte/confronto.json"
+    },
+    {
       "da": "testo-particelle-wipe",
       "tipo": "IMPLEMENTED_IN",
       "a": "hyperframes"
+    },
+    {
+      "da": "testo-riflesso-specchio",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "testo-riflesso-specchio",
+      "tipo": "REQUIRES",
+      "a": "masking"
+    },
+    {
+      "da": "testo-riflesso-specchio",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "testo-riflesso-specchio",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "testo-riflesso-specchio",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "testo-riflesso-specchio",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-riflesso-specchio/previews/basso/confronto.json"
+    },
+    {
+      "da": "testo-riflesso-specchio",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-riflesso-specchio/previews/default/confronto.json"
+    },
+    {
+      "da": "testo-riflesso-specchio",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-riflesso-specchio/previews/lungo/confronto.json"
     },
     {
       "da": "testo-scorrimento-sfocatura",
@@ -23806,6 +25892,86 @@
       "da": "tint-ricolorazione",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/tint-ricolorazione/previews/verde-parziale/confronto.json"
+    },
+    {
+      "da": "titolo-due-righe-linea-centrale",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "titolo-due-righe-linea-centrale",
+      "tipo": "REQUIRES",
+      "a": "masking"
+    },
+    {
+      "da": "titolo-due-righe-linea-centrale",
+      "tipo": "RELATED_TO",
+      "a": "tracking-collapse-reveal"
+    },
+    {
+      "da": "titolo-due-righe-linea-centrale",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "titolo-due-righe-linea-centrale",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "titolo-due-righe-linea-centrale",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "titolo-due-righe-linea-centrale",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/titolo-due-righe-linea-centrale/previews/default/confronto.json"
+    },
+    {
+      "da": "titolo-due-righe-linea-centrale",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/titolo-due-righe-linea-centrale/previews/parole/confronto.json"
+    },
+    {
+      "da": "titolo-due-righe-linea-centrale",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/titolo-due-righe-linea-centrale/previews/uscita/confronto.json"
+    },
+    {
+      "da": "titolo-trailer-cinematografico",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "titolo-trailer-cinematografico",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "titolo-trailer-cinematografico",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "titolo-trailer-cinematografico",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "titolo-trailer-cinematografico",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/titolo-trailer-cinematografico/previews/default/confronto.json"
+    },
+    {
+      "da": "titolo-trailer-cinematografico",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/titolo-trailer-cinematografico/previews/dorato/confronto.json"
+    },
+    {
+      "da": "titolo-trailer-cinematografico",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/titolo-trailer-cinematografico/previews/teaser-breve/confronto.json"
     },
     {
       "da": "track-matte-shape-reveal",
