@@ -57,6 +57,11 @@ export function validaSpec(spec, {slugNoti = null} = {}) {
     if (p.type === 'easing') for (const e of [p.default, ...(p.suggested || [])]) if (!easingValido(e)) err.push(`${id}: easing non valido "${e}"`);
     if (p.type === 'easing' && SCONSIGLIATI.includes(p.default)) avvisi.push(`${id}: easing ${p.default} sconsigliato da motion-doctrine`);
   }
+  // scena Three.js: niente elementi oltre al frame né tracce (l'animazione sta in scene, funzione del tempo)
+  if (spec.engine === 'three') {
+    if (!spec.scene) err.push('engine three: manca "scene" (modulo della scena accanto alla spec)');
+    if (spec.tracks.length || spec.elements.some((e) => e.type !== 'frame')) err.push('engine three: elements solo {frame}, tracks vuoto');
+  } else if (spec.scene) err.push('"scene" vale solo con engine three');
   const ids = new Set(spec.elements.map((e) => e.id));
   if (ids.size !== spec.elements.length) err.push('elements: id duplicati');
   for (const e of spec.elements) if (e.parent && !ids.has(e.parent)) err.push(`elemento ${e.id}: parent "${e.parent}" inesistente`);

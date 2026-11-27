@@ -35,7 +35,9 @@ for (const slug of fs.readdirSync(LIB)) {
   // Regola (qa.md): ogni fotogramma uguale nei due motori (SSIM ≥ 0,995 o PSNR ≥ 45 dB, scripts/confronto.mjs) →
   // implemented; con i fogli guardati (F.guardato) → validated; altrimenti prototyped.
   const base = !casi.length ? 'prototyped' : uguali ? (F.guardato ? 'validated' : 'implemented') : 'prototyped';
-  const stato = F.stato || {remotion: base, hyperframes: base};
+  // engine three (WebGL, dal 27/11/2026 solo HyperFrames): niente Remotion; il confronto è di determinismo (due passate)
+  const tre = spec.engine === 'three';
+  const stato = F.stato || {remotion: tre ? 'not_implemented' : base, hyperframes: base};
   const rel = (k) => F[k] || [];
   const durata = spec.duration?.param ? P[spec.duration.param].default : spec.duration;
   const kw = [...new Set([...(F.keywords || []), ...slug.split('-')])];
@@ -87,7 +89,7 @@ ${(F.video || []).map((v) => `- ${v.titolo} — ${v.url}${v.minuti ? ` (${v.minu
 ${F.passi_ae?.length ? `\nIn After Effects (dalla fonte):\n${F.passi_ae.map((p) => `- ${p}`).join('\n')}` : ''}
 
 ## 6. Elementi grafici coinvolti
-${spec.elements.map((e) => `- \`${e.id}\` (${e.type}${e.parent ? `, dentro \`${e.parent}\`` : ''})`).join('\n')}
+${tre ? `Scena Three.js ([${spec.scene}](../library/techniques/${slug}/${spec.scene})) costruita con il kit 3D: geometrie, materiali, luci e camera sono descritti nel modulo.` : spec.elements.map((e) => `- \`${e.id}\` (${e.type}${e.parent ? `, dentro \`${e.parent}\`` : ''})`).join('\n')}
 
 ## 7. Principio di animazione
 ${F.principio || spec.description}
@@ -96,7 +98,7 @@ ${F.principio || spec.description}
 Default: ${durata} fotogrammi a ${spec.canvas.fps} fps (0-${durata - 1})${spec.posterizeFps !== undefined ? '; movimento a scatti con `posterizeFps`' : ''}.
 
 ## 9. Keyframe e trasformazioni
-${spec.tracks.map((t) => `- \`${t.element}.${t.property}\`${t.stagger ? ' (stagger)' : ''}: ${t.keyframes.map((k) => `t=${val(k.t)} → ${val(k.value)}${k.easing ? ` (${val(k.easing)})` : ''}`).join('; ')}`).join('\n')}
+${tre ? 'Funzione del tempo `aggiorna(t)` nel modulo della scena (curve GSAP via `kit.fase`/`kit.chiavi`).' : spec.tracks.map((t) => `- \`${t.element}.${t.property}\`${t.stagger ? ' (stagger)' : ''}: ${t.keyframes.map((k) => `t=${val(k.t)} → ${val(k.value)}${k.easing ? ` (${val(k.easing)})` : ''}`).join('; ')}`).join('\n')}
 
 ## 10. Curve di easing
 ${Object.entries(P).filter(([, p]) => p.type === 'easing').map(([id, p]) => `- \`${id}\`: ${p.default}${p.suggested ? ` (alternative: ${p.suggested.filter((x) => x !== p.default).join(', ')})` : ''}`).join('\n') || '- Fissi nella spec (sezione 9).'} Vedi [[easing-curves]].
@@ -113,16 +115,16 @@ ${Object.entries(P).map(([id, p]) => `| \`${id}\` | ${p.type} | ${JSON.stringify
 ${(spec.constraints || []).map((c) => `- ${c}`).join('\n') || '- Nessuna nota.'}
 
 ## 14. Implementazione Remotion
-[MotionSpecComposition.tsx](../runtimes/remotion/MotionSpecComposition.tsx), composizioni \`${slug}\`${tests.map((t) => `, \`${slug}--${t.replace('.params.json', '')}\``).join('')}.
+${tre ? 'Non prevista: le tecniche 3D WebGL esistono solo in HyperFrames (scelta di William, 27/11/2026).' : `[MotionSpecComposition.tsx](../runtimes/remotion/MotionSpecComposition.tsx), composizioni \`${slug}\`${tests.map((t) => `, \`${slug}--${t.replace('.params.json', '')}\``).join('')}.`}
 
 ## 15. Implementazione HyperFrames
-[gsap-adapter.mjs](../runtimes/hyperframes/gsap-adapter.mjs)${campionatore ? ' (campionatore)' : ''}, progetto in \`library/techniques/${slug}/hyperframes/\`. Specifica: [motion-spec.json](../library/techniques/${slug}/motion-spec.json).
+${tre ? '[kit3d.mjs](../runtimes/hyperframes/three/kit3d.mjs) (Three.js r187, protocollo hf-seek)' : '[gsap-adapter.mjs](../runtimes/hyperframes/gsap-adapter.mjs)'}${campionatore ? ' (campionatore)' : ''}, progetto in \`library/techniques/${slug}/hyperframes/\`. Specifica: [motion-spec.json](../library/techniques/${slug}/motion-spec.json).
 
 ## 16. Relazioni
 ${[['REQUIRES', spec.requires || rel('requires')], ['RELATED_TO', rel('related')], ['COMPOSABLE_WITH', rel('composable_with')], ['ALTERNATIVE_TO', rel('alternative_to')], ['DERIVED_FROM', rel('derived_from')]]
     .filter(([, l]) => l.length).map(([t, l]) => `### ${t}\n${l.map((x) => `- [[${x}]]`).join('\n')}`).join('\n')}
 ### IMPLEMENTED_IN
-- Remotion, HyperFrames
+- ${tre ? 'HyperFrames' : 'Remotion, HyperFrames'}
 ### VALIDATED_BY
 - [libreria.test.mjs](../tests/libreria.test.mjs)
 ${casi.map((c) => `- [confronto ${c}](../library/techniques/${slug}/previews/${c}/confronto.json)`).join('\n')}
@@ -134,7 +136,7 @@ ${F.composizione || 'Nessuna ricetta ancora.'}
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, ${tests.length} casi di prova | vedi \`aggiorna.mjs\` |
-| Fotogrammi | ${casi.length} casi × 5 fotogrammi per motore | ${ssimMin === null ? 'non eseguito' : `SSIM minimo ${ssimMin.toFixed(4)}${nonUguali ? ` · ${nonUguali} fotogrammi diversi` : ' · tutti uguali (SSIM ≥ 0,995 o PSNR ≥ 45 dB)'}`} |
+| Fotogrammi | ${casi.length} casi × 5 fotogrammi ${tre ? 'disegnati due volte in ordine diverso (determinismo)' : 'per motore'} | ${ssimMin === null ? 'non eseguito' : `SSIM minimo ${ssimMin.toFixed(4)}${nonUguali ? ` · ${nonUguali} fotogrammi diversi` : ' · tutti uguali (SSIM ≥ 0,995 o PSNR ≥ 45 dB)'}`} |
 | Estetica | fogli guardati | ${F.guardato ? `sì (${F.guardato})` : 'no (solo controlli automatici)'} |
 | Video | render | non eseguito (serve approvazione) |
 

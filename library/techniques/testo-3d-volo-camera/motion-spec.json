@@ -1,0 +1,215 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-255",
+ "slug": "testo-3d-volo-camera",
+ "name": "Testo 3D vero con volo delle lettere e camera",
+ "category": "3d",
+ "version": "1.0.0",
+ "engine": "three",
+ "scene": "scena.mjs",
+ "description": "Testo 3D vero in WebGL (Three.js): ogni lettera è un solido estruso con smusso, con materiale fisico (cromo, metallo, oro, plastica, vetro), in uno studio a softbox con un pannello a barre dietro la camera: mentre la parola ruota piano le barre scorrono sulle facce (il riflesso del cromo); controluce forte che stacca smussi e bordi, ombra di contatto morbida o pavimento con faro e ombre vere. Le lettere arrivano in volo dalla profondità girando su X attorno al centro del loro spessore, sfalsate; la camera fa un avvicinamento, un'orbita o un dolly laterale senza mai fermarsi; ombra di contatto a terra e bagliore solo sui punti più luminosi.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "secondi dentro la scena (fotogrammi nei parametri)",
+  "dimensioni": "unità della scena, circa px alla distanza di riposo"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "MOTION",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 120,
+   "min": 30,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "materiale": {
+   "type": "enum",
+   "options": [
+    "cromo",
+    "metallo",
+    "oro",
+    "plastica",
+    "satinato",
+    "vetro",
+    "opaco"
+   ],
+   "default": "cromo",
+   "label": "Materiale della faccia"
+  },
+  "color": {
+   "type": "color",
+   "default": "#e9ecf2",
+   "label": "Colore della faccia"
+  },
+  "coloreFianco": {
+   "type": "color",
+   "default": "#c9ced8",
+   "label": "Colore del fianco"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "min": 40,
+   "max": 600,
+   "step": 1,
+   "label": "Dimensione delle lettere"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 80,
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "label": "Spessore (estrusione)"
+  },
+  "smusso": {
+   "type": "number",
+   "default": 10,
+   "min": 0,
+   "max": 30,
+   "step": 0.5,
+   "label": "Smusso"
+  },
+  "staggerFrames": {
+   "type": "integer",
+   "default": 3,
+   "min": 0,
+   "max": 12,
+   "label": "Ritardo tra lettere (fotogrammi)"
+  },
+  "durataArrivo": {
+   "type": "number",
+   "default": 1.1,
+   "min": 0.2,
+   "max": 4,
+   "step": 0.05,
+   "label": "Durata del volo di ogni lettera (s)"
+  },
+  "profondita": {
+   "type": "number",
+   "default": 1400,
+   "min": 0,
+   "max": 5000,
+   "step": 10,
+   "label": "Distanza di partenza in profondità"
+  },
+  "giro": {
+   "type": "number",
+   "default": 110,
+   "min": 0,
+   "max": 720,
+   "step": 1,
+   "label": "Giro su X durante il volo (gradi)"
+  },
+  "movimentoCamera": {
+   "type": "enum",
+   "options": [
+    "avvicinamento",
+    "orbita",
+    "dolly-laterale"
+   ],
+   "default": "avvicinamento",
+   "label": "Movimento di camera"
+  },
+  "fov": {
+   "type": "number",
+   "default": 26,
+   "min": 12,
+   "max": 90,
+   "step": 1,
+   "label": "Campo visivo (basso = teleobiettivo, alto = grandangolo)"
+  },
+  "ambiente": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 3,
+   "step": 0.05,
+   "label": "Intensità dell'ambiente riflesso"
+  },
+  "scorrimentoRiflessi": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 4,
+   "step": 0.1,
+   "label": "Rotazione lenta della parola (riflessi che scorrono)"
+  },
+  "bagliore": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "label": "Bagliore sui punti più luminosi"
+  },
+  "coloreControluce": {
+   "type": "color",
+   "default": "#fff4e6",
+   "label": "Controluce e striscia dietro"
+  },
+  "seme": {
+   "type": "integer",
+   "default": 7,
+   "min": 1,
+   "max": 9999,
+   "label": "Seme delle traiettorie"
+  },
+  "colorePavimento": {
+   "type": "color",
+   "default": "#2a2c33",
+   "label": "Colore del pavimento (sfuma nello sfondo)"
+  },
+  "alone": {
+   "type": "number",
+   "default": 0.09,
+   "min": 0,
+   "max": 0.4,
+   "step": 0.01,
+   "label": "Alone di luce dietro (0 = sfondo pieno)"
+  },
+  "pavimento": {
+   "type": "boolean",
+   "default": false,
+   "label": "Pavimento con faro e ombre vere (invece dell'ombra di contatto)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0c0d12",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame"
+  }
+ ],
+ "tracks": [],
+ "states": {
+  "initial": "Nessuna lettera visibile: la prima parte dalla profondità.",
+  "final": "Parola intera, dritta, inquadrata al 78% della larghezza; camera ancora in lento movimento."
+ },
+ "constraints": [
+  "Richiede WebGL: anteprime con --browser-gpu (anteprime.mjs lo passa già).",
+  "Ogni fotogramma dipende solo da t (aggiorna): il controllo di determinismo delle anteprime disegna i fotogrammi due volte in ordine diverso.",
+  "Font: Archivo Black (OFL), convertito con scripts/font-3d.mjs; altri font si convertono allo stesso modo.",
+  "Studio, luci e materiali dalla ricetta dell'esempio ufficiale HyperFrames «extruded-logo» (softbox + pannello a barre dietro la camera, controluce 5, chiave 1,4, cromo e9ecf2 ruvidità 0,16); volo e camera stimati; principi da Amin Ameri (anchor a metà spessore) e jayd3nfx (camera mai ferma)."
+ ],
+ "requires": [
+  "easing-curves"
+ ]
+}

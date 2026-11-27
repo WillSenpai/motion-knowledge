@@ -24,6 +24,34 @@ const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const sec = (frames, fps) => Math.floor((frames / fps) * 1e6) / 1e6;
 const jsonScript = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
+// Three.js (tecniche con engine "three"): build di three, addon usati dal kit (seguendo le loro importazioni relative),
+// kit3d.mjs, font convertiti. Il modulo della scena della tecnica va accanto a index.html come scena.mjs.
+const THREE_DIR = path.join(WORKSPACE, 'node_modules/three');
+const ADDON = ['environments/RoomEnvironment.js', 'loaders/FontLoader.js', 'geometries/TextGeometry.js', 'loaders/SVGLoader.js',
+  'postprocessing/EffectComposer.js', 'postprocessing/RenderPass.js', 'postprocessing/UnrealBloomPass.js', 'postprocessing/OutputPass.js'];
+export function copiaThree(lib) {
+  const dt = path.join(lib, 'three');
+  fs.mkdirSync(path.join(dt, 'addons'), {recursive: true});
+  for (const f of ['three.module.js', 'three.core.js']) fs.copyFileSync(path.join(THREE_DIR, 'build', f), path.join(dt, f));
+  const fatti = new Set(), coda = [...ADDON];
+  while (coda.length) {
+    const rel = coda.shift();
+    if (fatti.has(rel)) continue;
+    fatti.add(rel);
+    const src = fs.readFileSync(path.join(THREE_DIR, 'examples/jsm', rel), 'utf8');
+    fs.mkdirSync(path.dirname(path.join(dt, 'addons', rel)), {recursive: true});
+    fs.writeFileSync(path.join(dt, 'addons', rel), src);
+    for (const m of src.matchAll(/from\s+['"](\.{1,2}\/[^'"]+)['"]/g)) coda.push(path.posix.normalize(path.posix.join(path.posix.dirname(rel), m[1])));
+  }
+  const kit = fs.readFileSync(path.join(VAULT, 'runtimes/hyperframes/three/kit3d.mjs'), 'utf8').replaceAll("'../../shared/easing.mjs'", "'./easing.mjs'");
+  fs.writeFileSync(path.join(lib, 'kit3d.mjs'), kit);
+  fs.copyFileSync(path.join(VAULT, 'runtimes/shared/easing.mjs'), path.join(lib, 'easing.mjs'));
+  fs.mkdirSync(path.join(lib, 'fonts'), {recursive: true});
+  for (const f of fs.readdirSync(path.join(VAULT, 'runtimes/hyperframes/three/fonts')).filter((x) => x.endsWith('.typeface.json')))
+    fs.copyFileSync(path.join(VAULT, 'runtimes/hyperframes/three/fonts', f), path.join(lib, 'fonts', f));
+}
+export const IMPORTMAP_THREE = (base = './lib') => `<script type="importmap">{"imports":{"three":"${base}/three/three.module.js","three/addons/":"${base}/three/addons/"}}</script>`;
+
 function copiaLib(dest) {
   const lib = path.join(dest, 'lib');
   fs.mkdirSync(lib, {recursive: true});
@@ -56,7 +84,37 @@ ${script}
 `;
 }
 
-export function buildTecnica(spec, dest, params = {}) {
+// Tecnica Three.js: canvas a tutto schermo; scena.mjs (accanto alla spec) costruisce la scena e la aggiorna dal tempo.
+function buildTecnicaThree(spec, dest, params, dirSpec) {
+  const variabili = variabiliHyperframes(spec).map((v) => (v.id in params ? {...v, default: params[v.id]} : v));
+  const R = risolviSpec(spec, params);
+  const durataSec = sec(R.durata, R.fps);
+  const corpo = `  <div id="L0" class="clip" data-timeline-label="${attr(spec.name)}" data-start="0" data-duration="${durataSec}" data-track-index="1" style="position:absolute;left:0;top:0;width:${R.larghezza}px;height:${R.altezza}px"><canvas id="c3d" width="${R.larghezza}" height="${R.altezza}" style="display:block;width:100%;height:100%"></canvas></div>`;
+  const script = `${IMPORTMAP_THREE()}
+<script type="application/json" id="motion-spec">${jsonScript(spec)}</script>
+<script type="module">
+  import kit from './lib/kit3d.mjs';
+  import costruisci from './scena.mjs';
+  import {risolviParametri} from './lib/motionspec.mjs';
+  const spec = JSON.parse(document.getElementById('motion-spec').textContent);
+  const V = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || ${jsonScript(params)};
+  const {valori: P} = risolviParametri(spec, V);
+  const D = ${durataSec};
+  // timeline vuota lunga quanto la clip: HyperFrames la richiede; il disegno 3D segue hf-seek
+  window.__timelines = window.__timelines || {};
+  window.__timelines['main'] = gsap.timeline({paused: true}).set({}, {}, D);
+  kit.monta({chiave: ${JSON.stringify(spec.slug)}, durata: D, costruisci: () => costruisci({P, D, w: ${R.larghezza}, h: ${R.altezza}, canvas: document.getElementById('c3d'), kit, THREE: kit.THREE, lib: './lib'})});
+</script>`;
+  fs.mkdirSync(dest, {recursive: true});
+  fs.writeFileSync(path.join(dest, 'index.html'), pagina({titolo: spec.name, variabili, w: R.larghezza, h: R.altezza, fps: R.fps, durataSec, corpo, script}));
+  copiaLib(dest);
+  copiaThree(path.join(dest, 'lib'));
+  fs.copyFileSync(path.join(dirSpec, spec.scene), path.join(dest, 'scena.mjs'));
+  return dest;
+}
+
+export function buildTecnica(spec, dest, params = {}, dirSpec = null) {
+  if (spec.engine === 'three') return buildTecnicaThree(spec, dest, params, dirSpec);
   // le variabili del pannello partono dai parametri della variante
   const variabili = variabiliHyperframes(spec).map((v) => (v.id in params ? {...v, default: params[v.id]} : v));
   const R = risolviSpec(spec, params);
@@ -110,12 +168,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const specPerSlug = Object.fromEntries([...specs].map(([k, v]) => [k, v.spec]));
   for (const [slug, {spec, file}] of specs) {
     if (solo && solo !== slug) continue;
-    console.log('tecnica  ', path.relative(VAULT, buildTecnica(spec, path.join(path.dirname(file), 'hyperframes'))));
+    console.log('tecnica  ', path.relative(VAULT, buildTecnica(spec, path.join(path.dirname(file), 'hyperframes'), {}, path.dirname(file))));
     const tests = path.join(path.dirname(file), 'tests');
     if (fs.existsSync(tests)) for (const f of fs.readdirSync(tests).filter((x) => x.endsWith('.params.json'))) {
       const nome = f.replace('.params.json', '');
       const params = JSON.parse(fs.readFileSync(path.join(tests, f), 'utf8'));
-      console.log('variante ', path.relative(VAULT, buildTecnica(spec, path.join(VAULT, 'build/hyperframes', `${slug}--${nome}`), params)));
+      console.log('variante ', path.relative(VAULT, buildTecnica(spec, path.join(VAULT, 'build/hyperframes', `${slug}--${nome}`), params, path.dirname(file))));
     }
   }
   if (!solo) for (const [, {ricetta}] of ricette) console.log('ricetta  ', path.relative(VAULT, buildRicetta(ricetta, specPerSlug, path.join(VAULT, 'build/hyperframes', `recipe--${ricetta.slug}`))));

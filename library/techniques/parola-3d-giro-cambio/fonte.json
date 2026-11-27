@@ -1,0 +1,50 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "Amin Ameri: Smooth 3D Text Morph Animation in After Effects (No Plugins); studio dall'esempio ufficiale HyperFrames «extruded-logo»",
+ "licenza": "tecnica ricostruita; font Archivo Black (SIL OFL 1.1)",
+ "video": [
+  {
+   "id": "SXInx1rlxJI",
+   "titolo": "Smooth 3D Text Morph Animation in After Effects (Amin Ameri)",
+   "url": "https://www.youtube.com/watch?v=SXInx1rlxJI&t=160s",
+   "minuti": [
+    "2:40",
+    "11:30"
+   ]
+  }
+ ],
+ "principio": "La lettera cambia carattere nell'istante in cui, girando, si vede solo di taglio: il cambio è invisibile. Anticipazione, accelerazione, sovraccarico e spinta verso la camera rendono il giro vivo; con lettere solide il fianco e lo smusso si vedono mentre girano.",
+ "passi_ae": [
+  "Una lettera per livello, estrusa (Advanced 3D, Extrusion 120), anchor al centro della profondità",
+  "Rotazione X di un giro: curva 20/85 e 90/40, keyframe centrale continuo a velocità 35",
+  "Anticipazione −9° (40/60), sovraccarico +9° in 10 frame",
+  "Position Z +250 px durante il giro (20/80), poi Time Reverse Keyframes",
+  "Source Text keyframato nel fotogramma di taglio",
+  "Lettere sfalsate di 1 frame"
+ ],
+ "keywords": [
+  "morph 3d",
+  "parola che cambia",
+  "lettere che girano",
+  "cambio parola 3d",
+  "text morph",
+  "lettere solide",
+  "flip 3d",
+  "giro",
+  "di taglio",
+  "webgl",
+  "three.js",
+  "cromo"
+ ],
+ "related": [
+  "lettere-giro-cambio-parola",
+  "testo-3d-volo-camera",
+  "char-flip-3d-reveal",
+  "text-swap-crossfade"
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "difficolta": "alta",
+ "guardato": "27/11: guardata la sequenza PIATTO → IN 3D. (8 fotogrammi): cambio invisibile di taglio, fianco visibile durante il giro; due passate identiche"
+}

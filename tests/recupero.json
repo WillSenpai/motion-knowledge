@@ -309,5 +309,25 @@
  {
   "domanda": "raggi di luce volumetrici e luci colorate nella scena 3D",
   "atteso": "luce-volumetrica-luci-pratiche"
+ },
+ {
+  "domanda": "testo 3D vero in cromo con lettere solide e camera che gira attorno",
+  "atteso": "testo-3d-volo-camera"
+ },
+ {
+  "domanda": "icona trasformata in un oggetto solido 3D vero con materiale lucido",
+  "atteso": "icona-svg-solida-3d"
+ },
+ {
+  "domanda": "parola 3D con lettere solide che girano e diventano un'altra parola",
+  "atteso": "parola-3d-giro-cambio"
+ },
+ {
+  "domanda": "corridoio 3D vero con sole, raggi e ombre lunghe in WebGL",
+  "atteso": "corridoio-3d-volumetrico-webgl"
+ },
+ {
+  "domanda": "forma 3D creata da zero come un nodo o un blob iridescente",
+  "atteso": "forma-procedurale-3d"
  }
 ]

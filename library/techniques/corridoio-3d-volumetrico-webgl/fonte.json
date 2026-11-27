@@ -1,0 +1,54 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "SonduckFilm: Make Hyper Cinematic 3D Motion Graphics in After Effects",
+ "licenza": "tecnica ricostruita; nessun materiale del video incluso",
+ "video": [
+  {
+   "id": "EEs0YY4wE6M",
+   "titolo": "Make Hyper Cinematic 3D Motion Graphics in After Effects (SonduckFilm)",
+   "url": "https://www.youtube.com/watch?v=EEs0YY4wE6M&t=106s",
+   "minuti": [
+    "1:46",
+    "7:20"
+   ]
+  }
+ ],
+ "principio": "Una sola forma ripetuta a passo costante lungo Z costruisce un corridoio; una camera grandangolare che avanza, un sole basso con raggi volumetrici e ombre lunghe e poche luci pratiche colorate lo rendono cinematografico.",
+ "passi_ae": [
+  "Pavimento: solido 3D ruotato di 90° su X",
+  "Rettangoli 3D duplicati ogni 300 px in Z, altezze variate; fila specchiata",
+  "Camera 20 mm, dolly con Position e Point of Interest",
+  "Environment light con ombre",
+  "Cielo a gradiente radiale + CC Radial Fast Blur in Screen sul punto più luminoso",
+  "Point light rossa con fall-off Smooth + cerchio 3D imparentato, wiggle",
+  "Profondità di campo da 3D Channel Extract"
+ ],
+ "keywords": [
+  "corridoio 3d",
+  "tunnel",
+  "colonne",
+  "torri",
+  "scena 3d vera",
+  "luce volumetrica",
+  "raggi",
+  "god rays",
+  "sole",
+  "ombre lunghe",
+  "luci pratiche",
+  "dolly",
+  "grandangolo",
+  "webgl",
+  "three.js",
+  "cinematografico"
+ ],
+ "related": [
+  "corridoio-colonne-3d-volumetrico",
+  "luce-volumetrica-luci-pratiche",
+  "viaggio-camera-scene-impilate"
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "difficolta": "alta",
+ "guardato": "27/11: guardati default e notte blu: colonne in controluce, sole con raggi, luci pratiche, nebbia; due passate identiche"
+}

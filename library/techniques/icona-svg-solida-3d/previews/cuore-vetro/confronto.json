@@ -1,0 +1,46 @@
+{
+  "compId": "icona-svg-solida-3d--cuore-vetro",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    },
+    {
+      "frame": 16,
+      "secondi": 0.5333,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    },
+    {
+      "frame": 31,
+      "secondi": 1.0333,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    },
+    {
+      "frame": 52,
+      "secondi": 1.7333,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    },
+    {
+      "frame": 104,
+      "secondi": 3.4667,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T13:46:45.886Z",
+  "confronto": "determinismo-hyperframes",
+  "ssimMinimo": 1,
+  "psnrMinimo": 99,
+  "uguale": true
+}

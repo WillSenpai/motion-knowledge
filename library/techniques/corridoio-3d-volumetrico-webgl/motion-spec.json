@@ -1,0 +1,193 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-258",
+ "slug": "corridoio-3d-volumetrico-webgl",
+ "name": "Corridoio 3D vero con sole volumetrico e luci pratiche",
+ "category": "3d",
+ "version": "1.0.0",
+ "engine": "three",
+ "scene": "scena.mjs",
+ "description": "Scena cinematografica in 3D vero (WebGL), dal tutorial di SonduckFilm: due file di colonne solide ripetute ogni 300 unità in profondità con altezze casuali, pavimento, un sole basso in fondo che proietta ombre lunghe verso la camera, raggi volumetrici (piano additivo con raggi radiali rivolto alla camera, l'equivalente del CC Radial Fast Blur in Screen), nebbia esponenziale, luci pratiche colorate sul pavimento (punti luminosi con bagliore e point light con fall-off) e un dolly grandangolare in avanti con rollio leggero.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "secondi dentro la scena (fotogrammi nei parametri)",
+  "distanze": "unità della scena (circa px)"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 120,
+   "min": 30,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "colonne": {
+   "type": "integer",
+   "default": 26,
+   "min": 4,
+   "max": 80,
+   "label": "Colonne per lato"
+  },
+  "passo": {
+   "type": "number",
+   "default": 300,
+   "min": 100,
+   "max": 1200,
+   "step": 10,
+   "label": "Distanza tra le colonne in Z (SonduckFilm: 300)"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 760,
+   "min": 200,
+   "max": 3000,
+   "step": 10,
+   "label": "Larghezza del corridoio"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 1100,
+   "min": 200,
+   "max": 4000,
+   "step": 10,
+   "label": "Altezza media delle colonne"
+  },
+  "spessoreColonne": {
+   "type": "number",
+   "default": 140,
+   "min": 20,
+   "max": 600,
+   "step": 5,
+   "label": "Spessore delle colonne"
+  },
+  "avanzamento": {
+   "type": "number",
+   "default": 2600,
+   "min": 0,
+   "max": 12000,
+   "step": 50,
+   "label": "Avanzamento della camera"
+  },
+  "altezzaCamera": {
+   "type": "number",
+   "default": 170,
+   "min": 20,
+   "max": 1500,
+   "step": 5,
+   "label": "Altezza della camera"
+  },
+  "rollio": {
+   "type": "number",
+   "default": 2.5,
+   "min": 0,
+   "max": 15,
+   "step": 0.5,
+   "label": "Rollio (gradi)"
+  },
+  "fov": {
+   "type": "number",
+   "default": 62,
+   "min": 20,
+   "max": 110,
+   "step": 1,
+   "label": "Campo visivo (SonduckFilm: 20 mm, grandangolo)"
+  },
+  "nebbia": {
+   "type": "number",
+   "default": 0.12,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "label": "Densità della nebbia"
+  },
+  "raggi": {
+   "type": "number",
+   "default": 1.1,
+   "min": 0,
+   "max": 4,
+   "step": 0.05,
+   "label": "Intensità dei raggi volumetrici"
+  },
+  "intensitaSole": {
+   "type": "number",
+   "default": 3,
+   "min": 0,
+   "max": 10,
+   "step": 0.1,
+   "label": "Intensità del sole (ombre)"
+  },
+  "bagliore": {
+   "type": "number",
+   "default": 0.6,
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "label": "Bagliore"
+  },
+  "coloreSole": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore del sole"
+  },
+  "coloreNebbia": {
+   "type": "color",
+   "default": "#3a2633",
+   "label": "Colore della nebbia"
+  },
+  "colorePratiche": {
+   "type": "color",
+   "default": "#ff3b2f",
+   "label": "Colore delle luci pratiche"
+  },
+  "coloreColonne": {
+   "type": "color",
+   "default": "#3b3440",
+   "label": "Colore delle colonne"
+  },
+  "colorePavimento": {
+   "type": "color",
+   "default": "#241e26",
+   "label": "Colore del pavimento"
+  },
+  "seme": {
+   "type": "integer",
+   "default": 5,
+   "min": 1,
+   "max": 9999,
+   "label": "Seme (altezze e luci)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#2a1c26",
+   "label": "Cielo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame"
+  }
+ ],
+ "tracks": [],
+ "states": {
+  "initial": "Camera all'ingresso del corridoio, sole in fondo con i raggi.",
+  "final": "Camera avanzata di `avanzamento`, ancora in movimento."
+ },
+ "constraints": [
+  "Richiede WebGL (anteprime con --browser-gpu). Ombre del sole e bagliore: è la scena più pesante del kit, misurare il fotogramma prima di un render lungo.",
+  "I raggi sono un piano additivo rivolto alla camera, non luce volumetrica calcolata: funzionano con la camera che guarda verso il sole.",
+  "Valori dal tutorial di SonduckFilm (passo 300, 20 mm, luci pratiche rosse con fall-off, raggi in Screen); colori e densità stimati."
+ ],
+ "requires": [
+  "easing-curves"
+ ]
+}

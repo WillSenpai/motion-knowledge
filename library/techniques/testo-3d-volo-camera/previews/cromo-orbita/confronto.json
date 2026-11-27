@@ -1,0 +1,32 @@
+{
+  "compId": "testo-3d-volo-camera--cromo-orbita",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    },
+    {
+      "frame": 60,
+      "secondi": 2,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    },
+    {
+      "frame": 119,
+      "secondi": 3.9667,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T13:34:17.963Z",
+  "confronto": "determinismo-hyperframes",
+  "ssimMinimo": 1,
+  "psnrMinimo": 99,
+  "uguale": true
+}

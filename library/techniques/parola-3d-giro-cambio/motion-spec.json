@@ -1,0 +1,192 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-257",
+ "slug": "parola-3d-giro-cambio",
+ "name": "Parola 3D vera che gira e diventa un'altra",
+ "category": "3d",
+ "version": "1.0.0",
+ "engine": "three",
+ "scene": "scena.mjs",
+ "description": "Il morph «VIBES → GOOD» di Amin Ameri con lettere solide vere in WebGL: ogni lettera, estrusa con smusso e materiale fisico, fa un giro su X attorno al centro del suo spessore (anticipazione all'indietro, accelerazione, sovraccarico e assestamento); nell'istante in cui è di taglio la lettera vecchia si spegne e si accende quella nuova, così il cambio è invisibile. Durante il giro la lettera avanza verso la camera e torna; le lettere sono sfalsate; la parola oscilla piano e i riflessi dello studio scorrono sulle facce.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "secondi dentro la scena (fotogrammi nei parametri)",
+  "spinta": "unità verso la camera"
+ },
+ "parameters": {
+  "parola1": {
+   "type": "string",
+   "default": "VIBES",
+   "label": "Parola di partenza"
+  },
+  "parola2": {
+   "type": "string",
+   "default": "GOOD",
+   "label": "Parola d'arrivo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 75,
+   "min": 20,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "inizio": {
+   "type": "number",
+   "default": 0.3,
+   "min": 0,
+   "max": 10,
+   "step": 0.05,
+   "label": "Inizio del giro (s)"
+  },
+  "durataGiro": {
+   "type": "number",
+   "default": 1.1,
+   "min": 0.3,
+   "max": 5,
+   "step": 0.05,
+   "label": "Durata del giro di ogni lettera (s)"
+  },
+  "staggerFrames": {
+   "type": "integer",
+   "default": 2,
+   "min": 0,
+   "max": 12,
+   "label": "Ritardo tra lettere (fotogrammi)"
+  },
+  "anticipazione": {
+   "type": "number",
+   "default": 12,
+   "min": 0,
+   "max": 40,
+   "step": 0.5,
+   "label": "Anticipazione e sovraccarico (gradi)"
+  },
+  "spinta": {
+   "type": "number",
+   "default": 180,
+   "min": 0,
+   "max": 800,
+   "step": 5,
+   "label": "Spinta verso la camera durante il giro"
+  },
+  "materiale": {
+   "type": "enum",
+   "options": [
+    "cromo",
+    "metallo",
+    "oro",
+    "plastica",
+    "satinato",
+    "vetro",
+    "opaco"
+   ],
+   "default": "cromo",
+   "label": "Materiale"
+  },
+  "color": {
+   "type": "color",
+   "default": "#e9ecf2",
+   "label": "Colore della faccia"
+  },
+  "coloreFianco": {
+   "type": "color",
+   "default": "#c9ced8",
+   "label": "Colore del fianco"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 200,
+   "min": 40,
+   "max": 600,
+   "step": 1,
+   "label": "Dimensione delle lettere"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 80,
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "label": "Spessore (estrusione)"
+  },
+  "smusso": {
+   "type": "number",
+   "default": 10,
+   "min": 0,
+   "max": 30,
+   "step": 0.5,
+   "label": "Smusso"
+  },
+  "fov": {
+   "type": "number",
+   "default": 26,
+   "min": 12,
+   "max": 90,
+   "step": 1,
+   "label": "Campo visivo"
+  },
+  "ambiente": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 3,
+   "step": 0.05,
+   "label": "Intensità dell'ambiente riflesso"
+  },
+  "bagliore": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "label": "Bagliore sui punti caldi"
+  },
+  "coloreControluce": {
+   "type": "color",
+   "default": "#fff4e6",
+   "label": "Controluce"
+  },
+  "alone": {
+   "type": "number",
+   "default": 0.09,
+   "min": 0,
+   "max": 0.4,
+   "step": 0.01,
+   "label": "Alone di luce dietro (0 = sfondo pieno)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0c0d12",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame"
+  }
+ ],
+ "tracks": [],
+ "states": {
+  "initial": "Parola di partenza dritta e ferma (solo la deriva della camera).",
+  "final": "Parola d'arrivo dritta, alla distanza iniziale."
+ },
+ "constraints": [
+  "Richiede WebGL (anteprime con --browser-gpu).",
+  "Il cambio avviene a 90° esatti, quando la lettera non mostra la faccia: è il Source Text keyframato nel fotogramma di taglio del tutorial. Con lunghezze diverse le lettere in più compaiono o spariscono nello stesso istante.",
+  "Anticipazione, spinta e sfalsamento dal tutorial di Amin Ameri (9°, 250 px, 1 frame), qui un po' più ampi per il 9:16; studio dall'esempio ufficiale HyperFrames «extruded-logo»."
+ ],
+ "requires": [
+  "easing-curves"
+ ]
+}

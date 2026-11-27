@@ -1,9 +1,12 @@
 #!/usr/bin/env node
-// Anteprime e confronto tra motori, SOLO immagini fisse (nessun render video: vedi AGENTS.md).
+// Anteprime e controllo di determinismo, SOLO immagini fisse (nessun render video: vedi AGENTS.md).
+// Dal 27/11/2026 il motore è solo HyperFrames (William): i fotogrammi si disegnano due volte, la seconda in ordine inverso,
+// e il confronto misura che le due passate coincidano (ogni fotogramma deve dipendere solo dal tempo). MK_REMOTION=1 riattiva
+// il vecchio confronto con Remotion per le tecniche esistenti.
 //   node motion-knowledge/scripts/anteprime.mjs <compId> [--frames 0,4,8,15,30]
 // compId: <slug> | <slug>--<variante> | recipe--<slug>   (stessi id delle composizioni Remotion)
 // Prerequisito: node motion-knowledge/scripts/build-hyperframes.mjs (genera i progetti HyperFrames).
-// Uscita: previews/<compId>/ con remotion-fNNN.png, hyperframes-fNNN.png, foglio.jpg, confronto.json (SSIM per fotogramma).
+// Uscita: previews/<compId>/ con hyperframes-fNNN.png, bis-fNNN.png (seconda passata), foglio.jpg, confronto.json.
 import {fotogrammaUguale} from './confronto.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -53,32 +56,40 @@ const pad = (f) => String(f).padStart(3, '0');
 const sh = (cmd, args) => execFileSync(cmd, args, {cwd: WS, stdio: ['ignore', 'pipe', 'pipe'], shell: process.platform === 'win32', maxBuffer: 1 << 26}).toString();
 const q = (s) => (process.platform === 'win32' ? `"${s}"` : s);
 
-// Remotion: un still per fotogramma (bundle in cache dopo il primo)
-for (const f of frames) {
+const REMOTION = process.env.MK_REMOTION === '1';
+// Remotion (solo con MK_REMOTION=1): un still per fotogramma (bundle in cache dopo il primo)
+if (REMOTION) for (const f of frames) {
   // MK_REMOTION_ENTRY: una cartella creata da `npx remotion bundle` (evita la cache dei bundle, che può servire
   // composizioni vecchie quando la libreria è in un worktree o in un'altra copia)
   sh('npx', ['remotion', 'still', process.env.MK_REMOTION_ENTRY ? q(process.env.MK_REMOTION_ENTRY) : 'motion-knowledge/runtimes/remotion/index.tsx', id, q(path.join(dirOut, `remotion-f${pad(f)}.png`)), `--frame=${f}`, '--log=error']);
 }
-// HyperFrames: snapshot agli istanti esatti f/fps
-const tmp = path.join(dirOut, '.hf');
-fs.rmSync(tmp, {recursive: true, force: true});
+// HyperFrames: snapshot agli istanti esatti f/fps; senza Remotion una seconda passata in ordine inverso (determinismo)
 const tempi = frames.map((f) => +(f / fps).toFixed(6));
-sh('npx', ['hyperframes', 'snapshot', q(dirHf), `--at=${tempi.join(',')}`, '--no-end', '--keep', '--browser-gpu', `--output=${q(tmp)}`]);
-const prodotti = fs.readdirSync(tmp).filter((x) => /^at-.*\.png$/.test(x));
-for (const [i, f] of frames.entries()) {
-  const nome = `at-${String(tempi[i]).replace(/\.?0+$/, '') || '0'}s.png`;
-  const trovato = prodotti.find((p) => p === nome) || prodotti.find((p) => Math.abs(parseFloat(p.slice(3)) - tempi[i]) < 1e-3);
-  if (!trovato) throw new Error(`snapshot mancante per t=${tempi[i]} (trovati: ${prodotti.join(', ')})`);
-  fs.copyFileSync(path.join(tmp, trovato), path.join(dirOut, `hyperframes-f${pad(f)}.png`));
+function passata(ordine, prefisso) {
+  const tmp = path.join(dirOut, '.hf');
+  fs.rmSync(tmp, {recursive: true, force: true});
+  const t = ordine.map((i) => tempi[i]);
+  sh('npx', ['hyperframes', 'snapshot', q(dirHf), `--at=${t.join(',')}`, '--no-end', '--keep', '--browser-gpu', `--output=${q(tmp)}`]);
+  const prodotti = fs.readdirSync(tmp).filter((x) => /^at-.*\.png$/.test(x));
+  for (const [i, f] of frames.entries()) {
+    const nome = `at-${String(tempi[i]).replace(/\.?0+$/, '') || '0'}s.png`;
+    const trovato = prodotti.find((p) => p === nome) || prodotti.find((p) => Math.abs(parseFloat(p.slice(3)) - tempi[i]) < 1e-3);
+    if (!trovato) throw new Error(`snapshot mancante per t=${tempi[i]} (trovati: ${prodotti.join(', ')})`);
+    fs.copyFileSync(path.join(tmp, trovato), path.join(dirOut, `${prefisso}-f${pad(f)}.png`));
+  }
+  fs.rmSync(tmp, {recursive: true, force: true});
 }
-fs.rmSync(tmp, {recursive: true, force: true});
+const indici = frames.map((_, i) => i);
+passata(indici, 'hyperframes');
+if (!REMOTION) passata([...indici].reverse(), 'bis');
+const A = REMOTION ? 'remotion' : 'hyperframes', Bp = REMOTION ? 'hyperframes' : 'bis';
 
 // Confronto: SSIM per fotogramma (1 = identici) e foglio a due righe (sopra Remotion, sotto HyperFrames)
-const confronto = {compId: id, fps, frames: [], creato: new Date().toISOString()};
+const confronto = {compId: id, fps, frames: [], creato: new Date().toISOString(), confronto: REMOTION ? 'remotion-hyperframes' : 'determinismo-hyperframes'};
 {
   // ffmpeg scrive SSIM su stderr
   for (const f of frames) {
-    const a = path.join(dirOut, `remotion-f${pad(f)}.png`), b = path.join(dirOut, `hyperframes-f${pad(f)}.png`);
+    const a = path.join(dirOut, `${A}-f${pad(f)}.png`), b = path.join(dirOut, `${Bp}-f${pad(f)}.png`);
     // SSIM (struttura) e PSNR (errore medio): su fotogrammi quasi uniformi (un fondo nero, un colore pieno) lo SSIM
     // oscilla per differenze di un livello di colore; il PSNR no. Vedi `fotogrammaUguale` (references/qa.md).
     const s = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', a, '-i', b, '-lavfi', '[0:v]split[a1][a2];[1:v]split[b1][b2];[a1][b1]ssim;[a2][b2]psnr', '-f', 'null', '-'], {encoding: 'utf8'});
@@ -87,11 +98,11 @@ const confronto = {compId: id, fps, frames: [], creato: new Date().toISOString()
     x.uguale = fotogrammaUguale(x);
     confronto.frames.push(x);
   }
-  const ingressi = frames.flatMap((f) => ['-i', path.join(dirOut, `remotion-f${pad(f)}.png`)])
-    .concat(frames.flatMap((f) => ['-i', path.join(dirOut, `hyperframes-f${pad(f)}.png`)]));
-  const n = frames.length;
-  const scala = [...Array(2 * n).keys()].map((i) => `[${i}:v]scale=216:384[s${i}]`).join(';');
-  const filtro = `${scala};${[...Array(2 * n).keys()].map((i) => `[s${i}]`).join('')}xstack=inputs=${2 * n}:layout=${[...Array(2 * n).keys()].map((i) => `${(i % n) * 216}_${Math.floor(i / n) * 384}`).join('|')}[o]`;
+  const righe = REMOTION ? ['remotion', 'hyperframes'] : ['hyperframes'];
+  const ingressi = righe.flatMap((r) => frames.flatMap((f) => ['-i', path.join(dirOut, `${r}-f${pad(f)}.png`)]));
+  const n = frames.length, m = righe.length * n;
+  const scala = [...Array(m).keys()].map((i) => `[${i}:v]scale=216:384[s${i}]`).join(';');
+  const filtro = `${scala};${[...Array(m).keys()].map((i) => `[s${i}]`).join('')}xstack=inputs=${m}:layout=${[...Array(m).keys()].map((i) => `${(i % n) * 216}_${Math.floor(i / n) * 384}`).join('|')}[o]`;
   spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', ...ingressi, '-filter_complex', filtro, '-map', '[o]', '-frames:v', '1', '-update', '1', path.join(dirOut, 'foglio.jpg')], {encoding: 'utf8'});
   const min = Math.min(...confronto.frames.map((x) => x.ssim ?? 0));
   confronto.ssimMinimo = min;

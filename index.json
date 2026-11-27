@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-27T13:03:24.980Z",
+  "generato": "2026-11-27T14:01:44.572Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -3021,6 +3021,79 @@
       }
     },
     {
+      "id": "motion-258",
+      "slug": "corridoio-3d-volumetrico-webgl",
+      "name": "Corridoio 3D vero con sole volumetrico e luci pratiche",
+      "type": "technique",
+      "category": "3d",
+      "status_remotion": "not_implemented",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "corridoio 3d",
+        "tunnel",
+        "colonne",
+        "torri",
+        "scena 3d vera",
+        "luce volumetrica",
+        "raggi",
+        "god rays",
+        "sole",
+        "ombre lunghe",
+        "luci pratiche",
+        "dolly",
+        "grandangolo",
+        "webgl",
+        "three.js",
+        "cinematografico",
+        "corridoio",
+        "3d",
+        "volumetrico"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "3d"
+      ],
+      "note": "techniques/corridoio-3d-volumetrico-webgl.md",
+      "updated": "2026-11-27",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "corridoio-colonne-3d-volumetrico",
+          "luce-volumetrica-luci-pratiche",
+          "viaggio-camera-scene-impilate"
+        ],
+        "IMPLEMENTED_IN": [
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/corridoio-3d-volumetrico-webgl/previews/default/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/corridoio-3d-volumetrico-webgl/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "corridoio-3d-volumetrico-webgl",
+            "corridoio-3d-volumetrico-webgl--notte-blu"
+          ]
+        },
+        "hyperframes": "library/techniques/corridoio-3d-volumetrico-webgl/hyperframes",
+        "test": [
+          "library/techniques/corridoio-3d-volumetrico-webgl/tests/notte-blu.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/corridoio-3d-volumetrico-webgl/previews/default/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-253",
       "slug": "corridoio-colonne-3d-volumetrico",
       "name": "Corridoio di colonne 3D con luce volumetrica",
@@ -4397,6 +4470,89 @@
       }
     },
     {
+      "id": "motion-259",
+      "slug": "forma-procedurale-3d",
+      "name": "Forma 3D creata da zero (nodo, blob, vaso, cristallo)",
+      "type": "technique",
+      "category": "3d",
+      "status_remotion": "not_implemented",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "forma 3d",
+        "da zero",
+        "procedurale",
+        "generata",
+        "nodo",
+        "torus knot",
+        "blob",
+        "sfera deformata",
+        "vaso",
+        "tornio",
+        "lathe",
+        "cristallo",
+        "iridescente",
+        "cromo",
+        "vetro",
+        "oggetto 3d",
+        "webgl",
+        "three.js",
+        "forma",
+        "3d"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "3d"
+      ],
+      "note": "techniques/forma-procedurale-3d.md",
+      "updated": "2026-11-27",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "icona-svg-solida-3d",
+          "testo-3d-volo-camera"
+        ],
+        "IMPLEMENTED_IN": [
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/forma-procedurale-3d/previews/blob-iridescente/confronto.json",
+          "library/techniques/forma-procedurale-3d/previews/cristallo-vetro/confronto.json",
+          "library/techniques/forma-procedurale-3d/previews/default/confronto.json",
+          "library/techniques/forma-procedurale-3d/previews/vaso-oro/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/forma-procedurale-3d/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "forma-procedurale-3d",
+            "forma-procedurale-3d--blob-iridescente",
+            "forma-procedurale-3d--cristallo-vetro",
+            "forma-procedurale-3d--vaso-oro"
+          ]
+        },
+        "hyperframes": "library/techniques/forma-procedurale-3d/hyperframes",
+        "test": [
+          "library/techniques/forma-procedurale-3d/tests/blob-iridescente.params.json",
+          "library/techniques/forma-procedurale-3d/tests/cristallo-vetro.params.json",
+          "library/techniques/forma-procedurale-3d/tests/vaso-oro.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/forma-procedurale-3d/previews/blob-iridescente/foglio.jpg",
+          "library/techniques/forma-procedurale-3d/previews/cristallo-vetro/foglio.jpg",
+          "library/techniques/forma-procedurale-3d/previews/default/foglio.jpg",
+          "library/techniques/forma-procedurale-3d/previews/vaso-oro/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-252",
       "slug": "forma-svg-estrusa-3d",
       "name": "Icona SVG estrusa in 3D",
@@ -5529,6 +5685,84 @@
           "library/techniques/hypnotic-repeater-ellipses/previews/cerchi-opposti/foglio.jpg",
           "library/techniques/hypnotic-repeater-ellipses/previews/default/foglio.jpg",
           "library/techniques/hypnotic-repeater-ellipses/previews/molte-copie/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-256",
+      "slug": "icona-svg-solida-3d",
+      "name": "Icona SVG solida in 3D vero",
+      "type": "technique",
+      "category": "3d",
+      "status_remotion": "not_implemented",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "icona 3d",
+        "svg 3d",
+        "oggetto 3d vero",
+        "logo 3d",
+        "estrusione",
+        "solido",
+        "theSVG",
+        "webgl",
+        "three.js",
+        "razzo",
+        "icona che gira",
+        "fluttua",
+        "oro",
+        "vetro",
+        "icona",
+        "svg",
+        "solida",
+        "3d"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "3d"
+      ],
+      "note": "techniques/icona-svg-solida-3d.md",
+      "updated": "2026-11-27",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "forma-svg-estrusa-3d",
+          "testo-3d-volo-camera",
+          "card-flip-3d"
+        ],
+        "IMPLEMENTED_IN": [
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/icona-svg-solida-3d/previews/cuore-vetro/confronto.json",
+          "library/techniques/icona-svg-solida-3d/previews/default/confronto.json",
+          "library/techniques/icona-svg-solida-3d/previews/stella-oro/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/icona-svg-solida-3d/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "icona-svg-solida-3d",
+            "icona-svg-solida-3d--cuore-vetro",
+            "icona-svg-solida-3d--stella-oro"
+          ]
+        },
+        "hyperframes": "library/techniques/icona-svg-solida-3d/hyperframes",
+        "test": [
+          "library/techniques/icona-svg-solida-3d/tests/cuore-vetro.params.json",
+          "library/techniques/icona-svg-solida-3d/tests/stella-oro.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/icona-svg-solida-3d/previews/cuore-vetro/foglio.jpg",
+          "library/techniques/icona-svg-solida-3d/previews/default/foglio.jpg",
+          "library/techniques/icona-svg-solida-3d/previews/stella-oro/foglio.jpg"
         ]
       }
     },
@@ -7370,7 +7604,9 @@
         ],
         "VALIDATED_BY": [
           "tests/libreria.test.mjs",
-          "library/techniques/magnifier-icon/previews/default/confronto.json"
+          "library/techniques/magnifier-icon/previews/dall-alto/confronto.json",
+          "library/techniques/magnifier-icon/previews/default/confronto.json",
+          "library/techniques/magnifier-icon/previews/rosso-spessa/confronto.json"
         ]
       },
       "file": {
@@ -7389,7 +7625,9 @@
           "library/techniques/magnifier-icon/tests/rosso-spessa.params.json"
         ],
         "anteprime": [
-          "library/techniques/magnifier-icon/previews/default/foglio.jpg"
+          "library/techniques/magnifier-icon/previews/dall-alto/foglio.jpg",
+          "library/techniques/magnifier-icon/previews/default/foglio.jpg",
+          "library/techniques/magnifier-icon/previews/rosso-spessa/foglio.jpg"
         ]
       }
     },
@@ -8021,7 +8259,9 @@
         ],
         "VALIDATED_BY": [
           "tests/libreria.test.mjs",
-          "library/techniques/odometer-number-roll/previews/default/confronto.json"
+          "library/techniques/odometer-number-roll/previews/countdown-lungo/confronto.json",
+          "library/techniques/odometer-number-roll/previews/default/confronto.json",
+          "library/techniques/odometer-number-roll/previews/due-cifre/confronto.json"
         ]
       },
       "file": {
@@ -8040,7 +8280,9 @@
           "library/techniques/odometer-number-roll/tests/due-cifre.params.json"
         ],
         "anteprime": [
-          "library/techniques/odometer-number-roll/previews/default/foglio.jpg"
+          "library/techniques/odometer-number-roll/previews/countdown-lungo/foglio.jpg",
+          "library/techniques/odometer-number-roll/previews/default/foglio.jpg",
+          "library/techniques/odometer-number-roll/previews/due-cifre/foglio.jpg"
         ]
       }
     },
@@ -8741,6 +8983,80 @@
       }
     },
     {
+      "id": "motion-257",
+      "slug": "parola-3d-giro-cambio",
+      "name": "Parola 3D vera che gira e diventa un'altra",
+      "type": "technique",
+      "category": "3d",
+      "status_remotion": "not_implemented",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "morph 3d",
+        "parola che cambia",
+        "lettere che girano",
+        "cambio parola 3d",
+        "text morph",
+        "lettere solide",
+        "flip 3d",
+        "giro",
+        "di taglio",
+        "webgl",
+        "three.js",
+        "cromo",
+        "parola",
+        "3d",
+        "cambio"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "3d"
+      ],
+      "note": "techniques/parola-3d-giro-cambio.md",
+      "updated": "2026-11-27",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "lettere-giro-cambio-parola",
+          "testo-3d-volo-camera",
+          "char-flip-3d-reveal",
+          "text-swap-crossfade"
+        ],
+        "IMPLEMENTED_IN": [
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/parola-3d-giro-cambio/previews/default/confronto.json",
+          "library/techniques/parola-3d-giro-cambio/previews/piatto-3d/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/parola-3d-giro-cambio/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "parola-3d-giro-cambio",
+            "parola-3d-giro-cambio--oro-lento",
+            "parola-3d-giro-cambio--piatto-3d"
+          ]
+        },
+        "hyperframes": "library/techniques/parola-3d-giro-cambio/hyperframes",
+        "test": [
+          "library/techniques/parola-3d-giro-cambio/tests/oro-lento.params.json",
+          "library/techniques/parola-3d-giro-cambio/tests/piatto-3d.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/parola-3d-giro-cambio/previews/default/foglio.jpg",
+          "library/techniques/parola-3d-giro-cambio/previews/piatto-3d/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-241",
       "slug": "parole-impilate-che-si-aprono",
       "name": "Parole impilate: la parola si apre e scopre la successiva",
@@ -9169,6 +9485,7 @@
         "VALIDATED_BY": [
           "tests/libreria.test.mjs",
           "library/techniques/play-button-pop/previews/default/confronto.json",
+          "library/techniques/play-button-pop/previews/piccolo-lento/confronto.json",
           "library/techniques/play-button-pop/previews/resta-visibile/confronto.json"
         ]
       },
@@ -9189,6 +9506,7 @@
         ],
         "anteprime": [
           "library/techniques/play-button-pop/previews/default/foglio.jpg",
+          "library/techniques/play-button-pop/previews/piccolo-lento/foglio.jpg",
           "library/techniques/play-button-pop/previews/resta-visibile/foglio.jpg"
         ]
       }
@@ -9366,7 +9684,8 @@
           "tests/libreria.test.mjs",
           "library/techniques/pop-overshoot-carattere/previews/aggancio/confronto.json",
           "library/techniques/pop-overshoot-carattere/previews/default/confronto.json",
-          "library/techniques/pop-overshoot-carattere/previews/morbido/confronto.json"
+          "library/techniques/pop-overshoot-carattere/previews/morbido/confronto.json",
+          "library/techniques/pop-overshoot-carattere/previews/superamento-150/confronto.json"
         ]
       },
       "file": {
@@ -9389,7 +9708,8 @@
         "anteprime": [
           "library/techniques/pop-overshoot-carattere/previews/aggancio/foglio.jpg",
           "library/techniques/pop-overshoot-carattere/previews/default/foglio.jpg",
-          "library/techniques/pop-overshoot-carattere/previews/morbido/foglio.jpg"
+          "library/techniques/pop-overshoot-carattere/previews/morbido/foglio.jpg",
+          "library/techniques/pop-overshoot-carattere/previews/superamento-150/foglio.jpg"
         ]
       }
     },
@@ -12771,6 +13091,94 @@
       }
     },
     {
+      "id": "motion-255",
+      "slug": "testo-3d-volo-camera",
+      "name": "Testo 3D vero con volo delle lettere e camera",
+      "type": "technique",
+      "category": "3d",
+      "status_remotion": "not_implemented",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "testo 3d",
+        "3d vero",
+        "webgl",
+        "three.js",
+        "cromo",
+        "chrome",
+        "estruso",
+        "lettere solide",
+        "smusso",
+        "bevel",
+        "camera 3d",
+        "orbita",
+        "dolly",
+        "riflessi",
+        "softbox",
+        "materiale fisico",
+        "oro",
+        "vetro",
+        "titolo 3d",
+        "testo",
+        "3d",
+        "volo",
+        "camera"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "3d"
+      ],
+      "note": "techniques/testo-3d-volo-camera.md",
+      "updated": "2026-11-27",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "lettere-giro-cambio-parola",
+          "forma-svg-estrusa-3d",
+          "char-flip-3d-reveal",
+          "testo-3d-estruso-illuminazione"
+        ],
+        "IMPLEMENTED_IN": [
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/testo-3d-volo-camera/previews/cromo-orbita/confronto.json",
+          "library/techniques/testo-3d-volo-camera/previews/default/confronto.json",
+          "library/techniques/testo-3d-volo-camera/previews/plastica-pavimento/confronto.json",
+          "library/techniques/testo-3d-volo-camera/previews/vetro-dolly/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/testo-3d-volo-camera/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "testo-3d-volo-camera",
+            "testo-3d-volo-camera--cromo-orbita",
+            "testo-3d-volo-camera--plastica-pavimento",
+            "testo-3d-volo-camera--vetro-dolly"
+          ]
+        },
+        "hyperframes": "library/techniques/testo-3d-volo-camera/hyperframes",
+        "test": [
+          "library/techniques/testo-3d-volo-camera/tests/cromo-orbita.params.json",
+          "library/techniques/testo-3d-volo-camera/tests/plastica-pavimento.params.json",
+          "library/techniques/testo-3d-volo-camera/tests/vetro-dolly.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/testo-3d-volo-camera/previews/cromo-orbita/foglio.jpg",
+          "library/techniques/testo-3d-volo-camera/previews/default/foglio.jpg",
+          "library/techniques/testo-3d-volo-camera/previews/plastica-pavimento/foglio.jpg",
+          "library/techniques/testo-3d-volo-camera/previews/vetro-dolly/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-115",
       "slug": "testo-burst-pop",
       "name": "Burst pop su una parola",
@@ -13481,7 +13889,8 @@
         "VALIDATED_BY": [
           "tests/libreria.test.mjs",
           "library/techniques/text-glow/previews/blu/confronto.json",
-          "library/techniques/text-glow/previews/default/confronto.json"
+          "library/techniques/text-glow/previews/default/confronto.json",
+          "library/techniques/text-glow/previews/neon-sottile/confronto.json"
         ]
       },
       "file": {
@@ -13501,7 +13910,8 @@
         ],
         "anteprime": [
           "library/techniques/text-glow/previews/blu/foglio.jpg",
-          "library/techniques/text-glow/previews/default/foglio.jpg"
+          "library/techniques/text-glow/previews/default/foglio.jpg",
+          "library/techniques/text-glow/previews/neon-sottile/foglio.jpg"
         ]
       }
     },
@@ -20299,6 +20709,41 @@
       "a": "library/techniques/contorni-lettere-tratto-flare/previews/lento/confronto.json"
     },
     {
+      "da": "corridoio-3d-volumetrico-webgl",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "corridoio-3d-volumetrico-webgl",
+      "tipo": "RELATED_TO",
+      "a": "corridoio-colonne-3d-volumetrico"
+    },
+    {
+      "da": "corridoio-3d-volumetrico-webgl",
+      "tipo": "RELATED_TO",
+      "a": "luce-volumetrica-luci-pratiche"
+    },
+    {
+      "da": "corridoio-3d-volumetrico-webgl",
+      "tipo": "RELATED_TO",
+      "a": "viaggio-camera-scene-impilate"
+    },
+    {
+      "da": "corridoio-3d-volumetrico-webgl",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "corridoio-3d-volumetrico-webgl",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "corridoio-3d-volumetrico-webgl",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/corridoio-3d-volumetrico-webgl/previews/default/confronto.json"
+    },
+    {
       "da": "corridoio-colonne-3d-volumetrico",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -21114,6 +21559,51 @@
       "a": "library/techniques/forma-duplicata-flip-3d/previews/verticale-vicina/confronto.json"
     },
     {
+      "da": "forma-procedurale-3d",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "forma-procedurale-3d",
+      "tipo": "RELATED_TO",
+      "a": "icona-svg-solida-3d"
+    },
+    {
+      "da": "forma-procedurale-3d",
+      "tipo": "RELATED_TO",
+      "a": "testo-3d-volo-camera"
+    },
+    {
+      "da": "forma-procedurale-3d",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "forma-procedurale-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "forma-procedurale-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/forma-procedurale-3d/previews/blob-iridescente/confronto.json"
+    },
+    {
+      "da": "forma-procedurale-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/forma-procedurale-3d/previews/cristallo-vetro/confronto.json"
+    },
+    {
+      "da": "forma-procedurale-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/forma-procedurale-3d/previews/default/confronto.json"
+    },
+    {
+      "da": "forma-procedurale-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/forma-procedurale-3d/previews/vaso-oro/confronto.json"
+    },
+    {
       "da": "forma-svg-estrusa-3d",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -21797,6 +22287,51 @@
       "da": "hypnotic-repeater-ellipses",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/hypnotic-repeater-ellipses/previews/molte-copie/confronto.json"
+    },
+    {
+      "da": "icona-svg-solida-3d",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "icona-svg-solida-3d",
+      "tipo": "RELATED_TO",
+      "a": "forma-svg-estrusa-3d"
+    },
+    {
+      "da": "icona-svg-solida-3d",
+      "tipo": "RELATED_TO",
+      "a": "testo-3d-volo-camera"
+    },
+    {
+      "da": "icona-svg-solida-3d",
+      "tipo": "RELATED_TO",
+      "a": "card-flip-3d"
+    },
+    {
+      "da": "icona-svg-solida-3d",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "icona-svg-solida-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "icona-svg-solida-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/icona-svg-solida-3d/previews/cuore-vetro/confronto.json"
+    },
+    {
+      "da": "icona-svg-solida-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/icona-svg-solida-3d/previews/default/confronto.json"
+    },
+    {
+      "da": "icona-svg-solida-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/icona-svg-solida-3d/previews/stella-oro/confronto.json"
     },
     {
       "da": "icons-from-shapes",
@@ -22856,7 +23391,17 @@
     {
       "da": "magnifier-icon",
       "tipo": "VALIDATED_BY",
+      "a": "library/techniques/magnifier-icon/previews/dall-alto/confronto.json"
+    },
+    {
+      "da": "magnifier-icon",
+      "tipo": "VALIDATED_BY",
       "a": "library/techniques/magnifier-icon/previews/default/confronto.json"
+    },
+    {
+      "da": "magnifier-icon",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/magnifier-icon/previews/rosso-spessa/confronto.json"
     },
     {
       "da": "mask-path-animation",
@@ -23266,7 +23811,17 @@
     {
       "da": "odometer-number-roll",
       "tipo": "VALIDATED_BY",
+      "a": "library/techniques/odometer-number-roll/previews/countdown-lungo/confronto.json"
+    },
+    {
+      "da": "odometer-number-roll",
+      "tipo": "VALIDATED_BY",
       "a": "library/techniques/odometer-number-roll/previews/default/confronto.json"
+    },
+    {
+      "da": "odometer-number-roll",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/odometer-number-roll/previews/due-cifre/confronto.json"
     },
     {
       "da": "oggetti-agganciati-keyframe-copiati",
@@ -23674,6 +24229,51 @@
       "a": "library/techniques/parented-rotation-circle/previews/senza-offset/confronto.json"
     },
     {
+      "da": "parola-3d-giro-cambio",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "parola-3d-giro-cambio",
+      "tipo": "RELATED_TO",
+      "a": "lettere-giro-cambio-parola"
+    },
+    {
+      "da": "parola-3d-giro-cambio",
+      "tipo": "RELATED_TO",
+      "a": "testo-3d-volo-camera"
+    },
+    {
+      "da": "parola-3d-giro-cambio",
+      "tipo": "RELATED_TO",
+      "a": "char-flip-3d-reveal"
+    },
+    {
+      "da": "parola-3d-giro-cambio",
+      "tipo": "RELATED_TO",
+      "a": "text-swap-crossfade"
+    },
+    {
+      "da": "parola-3d-giro-cambio",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "parola-3d-giro-cambio",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "parola-3d-giro-cambio",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/parola-3d-giro-cambio/previews/default/confronto.json"
+    },
+    {
+      "da": "parola-3d-giro-cambio",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/parola-3d-giro-cambio/previews/piatto-3d/confronto.json"
+    },
+    {
       "da": "parole-impilate-che-si-aprono",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -23926,6 +24526,11 @@
     {
       "da": "play-button-pop",
       "tipo": "VALIDATED_BY",
+      "a": "library/techniques/play-button-pop/previews/piccolo-lento/confronto.json"
+    },
+    {
+      "da": "play-button-pop",
+      "tipo": "VALIDATED_BY",
       "a": "library/techniques/play-button-pop/previews/resta-visibile/confronto.json"
     },
     {
@@ -24052,6 +24657,11 @@
       "da": "pop-overshoot-carattere",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/pop-overshoot-carattere/previews/morbido/confronto.json"
+    },
+    {
+      "da": "pop-overshoot-carattere",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/pop-overshoot-carattere/previews/superamento-150/confronto.json"
     },
     {
       "da": "posterize-noise-sauce",
@@ -25934,6 +26544,61 @@
       "a": "library/techniques/tape-strip-motion-tile/previews/orizzontale-sinistra/confronto.json"
     },
     {
+      "da": "testo-3d-volo-camera",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "testo-3d-volo-camera",
+      "tipo": "RELATED_TO",
+      "a": "lettere-giro-cambio-parola"
+    },
+    {
+      "da": "testo-3d-volo-camera",
+      "tipo": "RELATED_TO",
+      "a": "forma-svg-estrusa-3d"
+    },
+    {
+      "da": "testo-3d-volo-camera",
+      "tipo": "RELATED_TO",
+      "a": "char-flip-3d-reveal"
+    },
+    {
+      "da": "testo-3d-volo-camera",
+      "tipo": "RELATED_TO",
+      "a": "testo-3d-estruso-illuminazione"
+    },
+    {
+      "da": "testo-3d-volo-camera",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "testo-3d-volo-camera",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "testo-3d-volo-camera",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-3d-volo-camera/previews/cromo-orbita/confronto.json"
+    },
+    {
+      "da": "testo-3d-volo-camera",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-3d-volo-camera/previews/default/confronto.json"
+    },
+    {
+      "da": "testo-3d-volo-camera",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-3d-volo-camera/previews/plastica-pavimento/confronto.json"
+    },
+    {
+      "da": "testo-3d-volo-camera",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-3d-volo-camera/previews/vetro-dolly/confronto.json"
+    },
+    {
       "da": "testo-burst-pop",
       "tipo": "IMPLEMENTED_IN",
       "a": "hyperframes"
@@ -26267,6 +26932,11 @@
       "da": "text-glow",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/text-glow/previews/default/confronto.json"
+    },
+    {
+      "da": "text-glow",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/text-glow/previews/neon-sottile/confronto.json"
     },
     {
       "da": "text-gradient-fill",

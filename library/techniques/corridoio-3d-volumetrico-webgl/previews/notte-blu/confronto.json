@@ -1,0 +1,18 @@
+{
+  "compId": "corridoio-3d-volumetrico-webgl--notte-blu",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 60,
+      "secondi": 2,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T13:49:51.197Z",
+  "confronto": "determinismo-hyperframes",
+  "ssimMinimo": 1,
+  "psnrMinimo": 99,
+  "uguale": true
+}

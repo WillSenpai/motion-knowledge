@@ -1,0 +1,25 @@
+{
+  "compId": "forma-procedurale-3d--cristallo-vetro",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 20,
+      "secondi": 0.6667,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    },
+    {
+      "frame": 90,
+      "secondi": 3,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T13:51:15.430Z",
+  "confronto": "determinismo-hyperframes",
+  "ssimMinimo": 1,
+  "psnrMinimo": 99,
+  "uguale": true
+}

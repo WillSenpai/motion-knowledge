@@ -1,0 +1,58 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "Amin Ameri (spin delle lettere estruse), SonduckFilm (oggetti 3D); icone di theSVG (MIT); studio dall'esempio ufficiale HyperFrames «extruded-logo»",
+ "licenza": "tecnica ricostruita; icone theSVG con licenza MIT",
+ "video": [
+  {
+   "id": "SXInx1rlxJI",
+   "titolo": "Smooth 3D Text Morph Animation in After Effects (Amin Ameri)",
+   "url": "https://www.youtube.com/watch?v=SXInx1rlxJI&t=30s",
+   "minuti": [
+    "0:30",
+    "3:30"
+   ]
+  },
+  {
+   "id": "EEs0YY4wE6M",
+   "titolo": "Make Hyper Cinematic 3D Motion Graphics in After Effects (SonduckFilm)",
+   "url": "https://www.youtube.com/watch?v=EEs0YY4wE6M&t=12s",
+   "minuti": [
+    "0:12",
+    "1:46"
+   ]
+  }
+ ],
+ "principio": "Un'icona piatta diventa un oggetto quando ha uno spessore reale con smusso e la luce lo descrive; entra girando con coda lunga, si ferma di tre quarti per mostrare il fianco e continua a fluttuare.",
+ "passi_ae": [
+  "Advanced 3D / Cinema 4D: forma estrusa con bevel, o oggetto importato (GLB)",
+  "Anchor point al centro della profondità",
+  "Rotazione Y con curva veloce-lenta e overshoot di scala",
+  "Fluttuazione con wiggle lento; ombra a terra"
+ ],
+ "keywords": [
+  "icona 3d",
+  "svg 3d",
+  "oggetto 3d vero",
+  "logo 3d",
+  "estrusione",
+  "solido",
+  "theSVG",
+  "webgl",
+  "three.js",
+  "razzo",
+  "icona che gira",
+  "fluttua",
+  "oro",
+  "vetro"
+ ],
+ "related": [
+  "forma-svg-estrusa-3d",
+  "testo-3d-volo-camera",
+  "card-flip-3d"
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "difficolta": "alta",
+ "guardato": "27/11: guardati razzo, cuore di vetro, stella d'oro: solidi estrusi con smusso, inquadratura entro il 72% della larghezza; due passate identiche"
+}

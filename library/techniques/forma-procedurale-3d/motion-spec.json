@@ -1,0 +1,180 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-259",
+ "slug": "forma-procedurale-3d",
+ "name": "Forma 3D creata da zero (nodo, blob, vaso, cristallo)",
+ "category": "3d",
+ "version": "1.0.0",
+ "engine": "three",
+ "scene": "scena.mjs",
+ "description": "Un oggetto 3D costruito interamente dal codice, senza SVG né modelli: nodo toroidale (p, q), blob che si deforma nel tempo con un rumore liscio, vaso torneato da un profilo (come al tornio) o cristallo sfaccettato. Materiale fisico (cromo, oro, vetro, iridescente...) nello studio a softbox: entra crescendo con rimbalzo e girando, poi ruota lenta e continua così i riflessi scorrono; ombra di contatto e camera in lenta deriva.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "secondi dentro la scena (fotogrammi nei parametri)",
+  "dimensioni": "unità della scena, circa px"
+ },
+ "parameters": {
+  "forma": {
+   "type": "enum",
+   "options": [
+    "nodo",
+    "blob",
+    "vaso",
+    "cristallo"
+   ],
+   "default": "nodo",
+   "label": "Forma"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 105,
+   "min": 30,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "materiale": {
+   "type": "enum",
+   "options": [
+    "cromo",
+    "metallo",
+    "oro",
+    "plastica",
+    "satinato",
+    "vetro",
+    "opaco",
+    "iridescente"
+   ],
+   "default": "cromo",
+   "label": "Materiale"
+  },
+  "color": {
+   "type": "color",
+   "default": "#e9ecf2",
+   "label": "Colore"
+  },
+  "dimensione": {
+   "type": "number",
+   "default": 640,
+   "min": 80,
+   "max": 1600,
+   "step": 1,
+   "label": "Dimensione"
+  },
+  "p": {
+   "type": "integer",
+   "default": 2,
+   "min": 1,
+   "max": 9,
+   "label": "Nodo: giri attorno all'asse (p)"
+  },
+  "q": {
+   "type": "integer",
+   "default": 3,
+   "min": 1,
+   "max": 9,
+   "label": "Nodo: giri attorno al tubo (q)"
+  },
+  "deformazione": {
+   "type": "number",
+   "default": 0.16,
+   "min": 0,
+   "max": 0.6,
+   "step": 0.01,
+   "label": "Blob: ampiezza della deformazione"
+  },
+  "velocita": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 5,
+   "step": 0.05,
+   "label": "Blob: velocità della deformazione"
+  },
+  "rotazione": {
+   "type": "number",
+   "default": 22,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "label": "Rotazione continua (gradi al secondo)"
+  },
+  "durataArrivo": {
+   "type": "number",
+   "default": 1.4,
+   "min": 0.2,
+   "max": 6,
+   "step": 0.05,
+   "label": "Durata dell'entrata (s)"
+  },
+  "fov": {
+   "type": "number",
+   "default": 26,
+   "min": 12,
+   "max": 90,
+   "step": 1,
+   "label": "Campo visivo"
+  },
+  "ambiente": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 3,
+   "step": 0.05,
+   "label": "Intensità dell'ambiente riflesso"
+  },
+  "bagliore": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "label": "Bagliore sui punti caldi"
+  },
+  "coloreControluce": {
+   "type": "color",
+   "default": "#fff4e6",
+   "label": "Controluce"
+  },
+  "alone": {
+   "type": "number",
+   "default": 0.09,
+   "min": 0,
+   "max": 0.4,
+   "step": 0.01,
+   "label": "Alone di luce dietro (0 = sfondo pieno)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0c0d12",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame"
+  }
+ ],
+ "tracks": [],
+ "states": {
+  "initial": "Forma al 20%, girata di -180° su Y.",
+  "final": "Forma intera in rotazione lenta e continua (il blob continua a deformarsi)."
+ },
+ "constraints": [
+  "Richiede WebGL (anteprime con --browser-gpu).",
+  "Il blob ricalcola le normali a ogni fotogramma (48 suddivisioni): pesante per scene lunghe, abbassare le suddivisioni se serve.",
+  "Forme e valori originali (creazione da zero); studio dall'esempio ufficiale HyperFrames «extruded-logo»."
+ ],
+ "requires": [
+  "easing-curves"
+ ]
+}

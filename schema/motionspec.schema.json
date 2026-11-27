@@ -1,101 +1,339 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "motionspec.schema.json",
-  "title": "MotionSpec 1.0",
-  "description": "Descrizione di un'animazione indipendente dal motore (Remotion, HyperFrames). Validata da scripts/valida.mjs, che applica questo schema (sottoinsieme: type, required, properties, additionalProperties, enum, const, minimum, maximum, pattern, items, minItems) e poi i controlli semantici.",
-  "type": "object",
-  "required": ["schemaVersion", "id", "slug", "name", "category", "version", "canvas", "duration", "parameters", "elements", "tracks"],
-  "additionalProperties": false,
-  "properties": {
-    "$schema": {"type": "string"},
-    "schemaVersion": {"const": "1.0"},
-    "id": {"type": "string", "pattern": "^motion-[0-9]{3,}$"},
-    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
-    "name": {"type": "string"},
-    "category": {"type": "string"},
-    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
-    "description": {"type": "string"},
-    "canvas": {
-      "type": "object",
-      "required": ["width", "height", "fps"],
-      "additionalProperties": false,
-      "properties": {
-        "width": {"type": "integer", "minimum": 16},
-        "height": {"type": "integer", "minimum": 16},
-        "fps": {"type": "integer", "minimum": 1, "maximum": 240},
-        "aspectRatio": {"type": "string", "pattern": "^[0-9]+:[0-9]+$"}
-      }
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "motionspec.schema.json",
+ "title": "MotionSpec 1.0",
+ "description": "Descrizione di un'animazione indipendente dal motore (Remotion, HyperFrames). Validata da scripts/valida.mjs, che applica questo schema (sottoinsieme: type, required, properties, additionalProperties, enum, const, minimum, maximum, pattern, items, minItems) e poi i controlli semantici.",
+ "type": "object",
+ "required": [
+  "schemaVersion",
+  "id",
+  "slug",
+  "name",
+  "category",
+  "version",
+  "canvas",
+  "duration",
+  "parameters",
+  "elements",
+  "tracks"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "schemaVersion": {
+   "const": "1.0"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^motion-[0-9]{3,}$"
+  },
+  "slug": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "name": {
+   "type": "string"
+  },
+  "category": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+  },
+  "description": {
+   "type": "string"
+  },
+  "canvas": {
+   "type": "object",
+   "required": [
+    "width",
+    "height",
+    "fps"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "width": {
+     "type": "integer",
+     "minimum": 16
     },
-    "duration": {"description": "Fotogrammi interi o riferimento {param} a un parametro integer"},
-    "units": {"type": "object"},
-    "parameters": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "object",
-        "required": ["type", "default"],
-        "properties": {
-          "type": {"enum": ["string", "integer", "number", "boolean", "enum", "color", "easing"]},
-          "label": {"type": "string"},
-          "unit": {"type": "string"},
-          "options": {"type": "array", "minItems": 1},
-          "suggested": {"type": "array"},
-          "min": {"type": "number"},
-          "max": {"type": "number"},
-          "step": {"type": "number"}
-        }
-      }
+    "height": {
+     "type": "integer",
+     "minimum": 16
     },
-    "elements": {
+    "fps": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 240
+    },
+    "aspectRatio": {
+     "type": "string",
+     "pattern": "^[0-9]+:[0-9]+$"
+    }
+   }
+  },
+  "duration": {
+   "description": "Fotogrammi interi o riferimento {param} a un parametro integer"
+  },
+  "units": {
+   "type": "object"
+  },
+  "parameters": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "type",
+     "default"
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "string",
+       "integer",
+       "number",
+       "boolean",
+       "enum",
+       "color",
+       "easing"
+      ]
+     },
+     "label": {
+      "type": "string"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "options": {
       "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "required": ["id", "type"],
-        "properties": {
-          "id": {"type": "string"},
-          "type": {"enum": ["frame", "mask", "text", "text-split", "shape", "svg", "path", "svg-text", "group", "grain", "filter", "image", "repeater"]},
-          "parent": {"type": "string"},
-          "count": {"description": "repeater: numero di copie (intero o {param})"},
-          "split": {"description": "chars | words, oppure {param} di un enum con queste opzioni"},
-          "style": {"type": "object"},
-          "attrs": {"type": "object", "description": "Attributi SVG (d, viewBox, stroke, strokeWidth, fill, strokeLinecap…), valori o {param, map}"}
-        }
-      }
-    },
-    "tracks": {
+      "minItems": 1
+     },
+     "suggested": {
+      "type": "array"
+     },
+     "min": {
+      "type": "number"
+     },
+     "max": {
+      "type": "number"
+     },
+     "step": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "elements": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "type"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "frame",
+       "mask",
+       "text",
+       "text-split",
+       "shape",
+       "svg",
+       "path",
+       "svg-text",
+       "group",
+       "grain",
+       "filter",
+       "image",
+       "repeater"
+      ]
+     },
+     "parent": {
+      "type": "string"
+     },
+     "count": {
+      "description": "repeater: numero di copie (intero o {param})"
+     },
+     "split": {
+      "description": "chars | words, oppure {param} di un enum con queste opzioni"
+     },
+     "style": {
+      "type": "object"
+     },
+     "attrs": {
+      "type": "object",
+      "description": "Attributi SVG (d, viewBox, stroke, strokeWidth, fill, strokeLinecap…), valori o {param, map}"
+     }
+    }
+   }
+  },
+  "tracks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "element",
+     "property",
+     "keyframes"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "element": {
+      "type": "string"
+     },
+     "property": {
+      "enum": [
+       "translate",
+       "translateZ",
+       "rotateX",
+       "rotateY",
+       "opacity",
+       "scale",
+       "scaleX",
+       "scaleY",
+       "rotate",
+       "blur",
+       "trim",
+       "clip",
+       "clipCircle",
+       "color",
+       "background",
+       "shadow",
+       "wiggle",
+       "width",
+       "height",
+       "radius",
+       "bgPos",
+       "chars",
+       "counter",
+       "stdDeviation",
+       "displaceScale",
+       "baseFrequency",
+       "seed",
+       "shift",
+       "mask",
+       "maskInv",
+       "maskPath",
+       "d",
+       "startOffset",
+       "dash"
+      ]
+     },
+     "decimals": {
+      "type": "integer"
+     },
+     "prefix": {
+      "type": "string"
+     },
+     "suffix": {
+      "type": "string"
+     },
+     "seed": {
+      "description": "seme del rumore per wiggle e dell'ordine casuale dello stagger (numero o {param})"
+     },
+     "step": {
+      "description": "repeater/text-split: incremento per copia, valore_i = valore + passo × i (numero o vettore, anche {param})"
+     },
+     "maskFeather": {
+      "description": "maskPath: sfumatura del bordo in px (valore o {param})"
+     },
+     "maskInvert": {
+      "description": "maskPath: visibile fuori dalla forma (valore o {param})"
+     },
+     "maskViewBox": {
       "type": "array",
       "items": {
-        "type": "object",
-        "required": ["element", "property", "keyframes"],
-        "additionalProperties": false,
-        "properties": {
-          "element": {"type": "string"},
-          "property": {"enum": ["translate", "translateZ", "rotateX", "rotateY", "opacity", "scale", "scaleX", "scaleY", "rotate", "blur", "trim", "clip", "clipCircle", "color", "background", "shadow", "wiggle", "width", "height", "radius", "bgPos", "chars", "counter", "stdDeviation", "displaceScale", "baseFrequency", "seed", "shift", "mask", "maskInv", "maskPath", "d", "startOffset", "dash"]},
-          "decimals": {"type": "integer"}, "prefix": {"type": "string"}, "suffix": {"type": "string"},
-          "seed": {"description": "seme del rumore per wiggle e dell'ordine casuale dello stagger (numero o {param})"},
-          "step": {"description": "repeater/text-split: incremento per copia, valore_i = valore + passo × i (numero o vettore, anche {param})"},
-          "maskFeather": {"description": "maskPath: sfumatura del bordo in px (valore o {param})"},
-          "maskInvert": {"description": "maskPath: visibile fuori dalla forma (valore o {param})"},
-          "maskViewBox": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "maskPath: [larghezza, altezza] dello spazio del tracciato; default la composizione"},
-          "shadowColor": {"description": "colore dell'ombra o del bagliore (valore o {param})"},
-          "unit": {"enum": ["%", "px", "deg", ""]},
-          "enabledBy": {"type": "string"},
-          "stagger": {},
-          "stepOrigin": {"description": "step: 'start' (default, valore + passo × i) o 'center' (valore + passo × (i - (n-1)/2), tracking centrato)"},
-          "staggerOrder": {"description": "ordine di partenza dei figli dello stagger: normal, random (con seed), reverse, center, edges (valore o {param})"},
-          "keyframes": {
-            "type": "array",
-            "minItems": 2,
-            "items": {"type": "object", "required": ["t", "value"], "properties": {"t": {}, "value": {}, "easing": {}, "step": {"description": "incremento per figlio di questo keyframe (si somma allo step della traccia)"}}}
-          }
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "maskPath: [larghezza, altezza] dello spazio del tracciato; default la composizione"
+     },
+     "shadowColor": {
+      "description": "colore dell'ombra o del bagliore (valore o {param})"
+     },
+     "unit": {
+      "enum": [
+       "%",
+       "px",
+       "deg",
+       ""
+      ]
+     },
+     "enabledBy": {
+      "type": "string"
+     },
+     "stagger": {},
+     "stepOrigin": {
+      "description": "step: 'start' (default, valore + passo × i) o 'center' (valore + passo × (i - (n-1)/2), tracking centrato)"
+     },
+     "staggerOrder": {
+      "description": "ordine di partenza dei figli dello stagger: normal, random (con seed), reverse, center, edges (valore o {param})"
+     },
+     "keyframes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "required": [
+        "t",
+        "value"
+       ],
+       "properties": {
+        "t": {},
+        "value": {},
+        "easing": {},
+        "step": {
+         "description": "incremento per figlio di questo keyframe (si somma allo step della traccia)"
         }
+       }
       }
-    },
-    "playback": {"type": "object"},
-    "states": {"type": "object"},
-    "constraints": {"type": "array", "items": {"type": "string"}},
-    "requires": {"type": "array", "items": {"type": "string"}},
-    "validation": {"type": "object"},
-    "posterizeFps": {"description": "Posterize Time: fps del movimento (numero o {param}); 0 = continuo. Richiede il campionatore in HyperFrames"}
+     }
+    }
+   }
+  },
+  "playback": {
+   "type": "object"
+  },
+  "states": {
+   "type": "object"
+  },
+  "constraints": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "requires": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "validation": {
+   "type": "object"
+  },
+  "posterizeFps": {
+   "description": "Posterize Time: fps del movimento (numero o {param}); 0 = continuo. Richiede il campionatore in HyperFrames"
+  },
+  "engine": {
+   "enum": [
+    "dom",
+    "three"
+   ],
+   "description": "dom (default): elementi e tracce tradotti dall'adapter; three: scena Three.js in `scene` (kit3d.mjs), elementi e tracce vuoti salvo il frame"
+  },
+  "scene": {
+   "type": "string",
+   "pattern": "^[\\w.-]+\\.mjs$",
+   "description": "Modulo della scena 3D accanto alla spec (solo engine three)"
   }
+ }
 }

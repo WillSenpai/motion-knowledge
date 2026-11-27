@@ -1,0 +1,75 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "Amin Ameri (testo estruso, anchor a metà spessore), NaughtyyJuan (cromo, ambiente, smussi), jayd3nfx (camera mai ferma); studio, luci e materiali dall'esempio ufficiale HyperFrames «extruded-logo»",
+ "licenza": "tecnica ricostruita; nessun materiale dei video incluso; font Archivo Black (SIL OFL 1.1)",
+ "video": [
+  {
+   "id": "SXInx1rlxJI",
+   "titolo": "Smooth 3D Text Morph Animation in After Effects (Amin Ameri)",
+   "url": "https://www.youtube.com/watch?v=SXInx1rlxJI&t=30s",
+   "minuti": [
+    "0:30",
+    "3:30"
+   ]
+  },
+  {
+   "id": "eTThmGkSWXU",
+   "titolo": "3D Text Tutorial In After Effects (NaughtyyJuan)",
+   "url": "https://www.youtube.com/watch?v=eTThmGkSWXU&t=60s",
+   "minuti": [
+    "1:00",
+    "9:00"
+   ]
+  },
+  {
+   "id": "fdGzWXM_UPY",
+   "titolo": "Professional 3D CAMERA Movement, larping method (jayd3nfx)",
+   "url": "https://www.youtube.com/watch?v=fdGzWXM_UPY&t=510s",
+   "minuti": [
+    "8:30",
+    "13:30"
+   ]
+  }
+ ],
+ "principio": "Un testo 3D sembra vero quando ha spessore e smusso reali e quando la luce lo descrive: il cromo si legge per ciò che riflette (softbox e un pannello a barre dietro la camera, che scorre sulle facce mentre la parola ruota), una controluce forte stacca smussi e bordi, un'ombra morbida lo appoggia. Le lettere girano attorno al centro del loro spessore e la camera non si ferma mai.",
+ "passi_ae": [
+  "Advanced 3D / Cinema 4D: Extrusion Depth, bevel; con Element 3D: bevel e Bevel Back Side",
+  "Anchor point a metà profondità (vista Top) per ogni lettera",
+  "Materiale cromo: ambiente (environment) non troppo scuro, poche luci, perché il cromo riflette l'ambiente",
+  "Ambient Occlusion, multisampling per bordi puliti (solo in export)",
+  "Camera grandangolare e movimento continuo (curva lineare in aggiunta)",
+  "Lettere sfalsate di 1-3 frame, giro su X con overshoot"
+ ],
+ "keywords": [
+  "testo 3d",
+  "3d vero",
+  "webgl",
+  "three.js",
+  "cromo",
+  "chrome",
+  "estruso",
+  "lettere solide",
+  "smusso",
+  "bevel",
+  "camera 3d",
+  "orbita",
+  "dolly",
+  "riflessi",
+  "softbox",
+  "materiale fisico",
+  "oro",
+  "vetro",
+  "titolo 3d"
+ ],
+ "related": [
+  "lettere-giro-cambio-parola",
+  "forma-svg-estrusa-3d",
+  "char-flip-3d-reveal",
+  "testo-3d-estruso-illuminazione"
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "difficolta": "alta",
+ "guardato": "27/11: fotogrammi a piena risoluzione guardati (cromo, cromo in orbita, vetro, plastica con pavimento): lettere solide con smusso, riflessi a barre, ombra di contatto; due passate identiche. Il pavimento resta da rifinire"
+}

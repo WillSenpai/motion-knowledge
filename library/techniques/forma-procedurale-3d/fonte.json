@@ -1,0 +1,35 @@
+{
+ "tipo": "original",
+ "riferimento": "Creazione da zero (richiesta di William, 27/11/2026); studio, luci e materiali dalla ricetta dell'esempio ufficiale HyperFrames «extruded-logo» e da references/types/3d.md",
+ "licenza": "originale",
+ "principio": "Un oggetto 3D credibile non ha bisogno di un modello: una geometria generata (nodo, superficie di rotazione, sfera deformata, poliedro) con un materiale fisico e uno studio che lo riflette basta. Il movimento continuo (rotazione lenta, deformazione) fa scorrere i riflessi e lo tiene vivo.",
+ "keywords": [
+  "forma 3d",
+  "da zero",
+  "procedurale",
+  "generata",
+  "nodo",
+  "torus knot",
+  "blob",
+  "sfera deformata",
+  "vaso",
+  "tornio",
+  "lathe",
+  "cristallo",
+  "iridescente",
+  "cromo",
+  "vetro",
+  "oggetto 3d",
+  "webgl",
+  "three.js"
+ ],
+ "related": [
+  "icona-svg-solida-3d",
+  "testo-3d-volo-camera"
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "difficolta": "alta",
+ "guardato": "27/11: guardati nodo cromato, blob iridescente, vaso d'oro, cristallo di vetro (il più debole); due passate identiche"
+}

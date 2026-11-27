@@ -1,0 +1,215 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-256",
+ "slug": "icona-svg-solida-3d",
+ "name": "Icona SVG solida in 3D vero",
+ "category": "3d",
+ "version": "1.0.0",
+ "engine": "three",
+ "scene": "scena.mjs",
+ "description": "Un'icona SVG (theSVG, MIT) diventa un oggetto 3D vero in WebGL: la sua silhouette, ricavata con svg-solido.mjs (rasterizzazione e ritracciamento, così tratti e maschere diventano pieni), è estrusa con smusso e materiale fisico (cromo, oro, plastica, vetro...) nello studio a softbox con controluce. Entra girando su Y con un'inclinazione su X e una scala con rimbalzo, si assesta di tre quarti mostrando il fianco, poi fluttua e oscilla piano sopra un'ombra di contatto che si stringe quando sale; la camera si avvicina lentamente.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "secondi dentro la scena (fotogrammi nei parametri)",
+  "dimensioni": "unità della scena, circa px"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 105,
+   "min": 30,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "svg": {
+   "type": "string",
+   "default": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><path fill=\"#000\" fill-rule=\"evenodd\" d=\"M 464.5 197 L 559.5 197 L 563 199.5 L 682 345.5 L 697 387.5 L 697 501.5 L 803 637.5 L 809 645.5 L 810 650.5 L 780.5 694 L 775.5 695 L 669.5 665 L 662.5 672 L 550.5 746 L 547.5 747 L 476.5 747 L 360.5 671 L 355.5 666 L 351.5 665 L 249.5 695 L 245.5 695 L 243 693.5 L 214 650.5 L 214 647.5 L 327 501.5 L 327 387.5 L 342 345.5 L 462.5 198 L 464.5 197 Z M 497 300 Q 456 307 431 329 Q 395 357 386 412 Q 384 440 390 461 Q 398 488 415 508 Q 443 543 498 552 Q 526 554 547 548 Q 574 540 594 523 Q 629 495 638 441 Q 640 412 634 392 Q 626 364 609 345 Q 589 321 559 308 L 528 300 L 497 300 Z M 326 603 L 324 604 L 320 609 L 322 611 L 327 609 L 326 603 Z M 699 603 L 697 605 L 698 610 L 701 611 L 704 610 L 701 605 L 699 603 Z \"/><path fill=\"#000\" fill-rule=\"evenodd\" d=\"M 464.5 753 Q 471.3 752.3 472 757.5 L 510.5 805 L 513.5 805 L 520 798.5 L 556.5 753 L 562.5 755 L 603 788.5 L 601 793.5 L 542.5 865 L 481.5 865 L 475 858.5 L 423 793.5 L 421 788.5 L 464.5 753 Z \"/></svg>",
+   "label": "SVG pieno (node motion-knowledge/scripts/svg-solido.mjs <icona>)"
+  },
+  "materiale": {
+   "type": "enum",
+   "options": [
+    "cromo",
+    "metallo",
+    "oro",
+    "plastica",
+    "satinato",
+    "vetro",
+    "opaco"
+   ],
+   "default": "plastica",
+   "label": "Materiale"
+  },
+  "color": {
+   "type": "color",
+   "default": "#e8743b",
+   "label": "Colore della faccia"
+  },
+  "coloreFianco": {
+   "type": "color",
+   "default": "#b4501f",
+   "label": "Colore del fianco"
+  },
+  "dimensione": {
+   "type": "number",
+   "default": 620,
+   "min": 80,
+   "max": 1400,
+   "step": 1,
+   "label": "Dimensione (lato più lungo)"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 110,
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "label": "Spessore (estrusione)"
+  },
+  "smusso": {
+   "type": "number",
+   "default": 14,
+   "min": 0,
+   "max": 60,
+   "step": 0.5,
+   "label": "Smusso"
+  },
+  "giroY": {
+   "type": "number",
+   "default": -250,
+   "min": -900,
+   "max": 900,
+   "step": 1,
+   "label": "Rotazione Y di partenza (gradi)"
+  },
+  "giroX": {
+   "type": "number",
+   "default": 35,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "label": "Inclinazione X di partenza (gradi)"
+  },
+  "restoY": {
+   "type": "number",
+   "default": 24,
+   "min": -90,
+   "max": 90,
+   "step": 1,
+   "label": "Angolo Y a riposo (mostra il fianco)"
+  },
+  "oscillazione": {
+   "type": "number",
+   "default": 12,
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "label": "Oscillazione Y dopo l'arrivo (gradi)"
+  },
+  "fluttuazione": {
+   "type": "number",
+   "default": 28,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "label": "Fluttuazione verticale"
+  },
+  "durataArrivo": {
+   "type": "number",
+   "default": 1.6,
+   "min": 0.3,
+   "max": 6,
+   "step": 0.05,
+   "label": "Durata del giro d'entrata (s)"
+  },
+  "easingArrivo": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "back.out(1.4)"
+   ],
+   "label": "Curva del giro"
+  },
+  "inquadratura": {
+   "type": "number",
+   "default": 0.62,
+   "min": 0.2,
+   "max": 1,
+   "step": 0.01,
+   "label": "Altezza occupata nel fotogramma (frazione)"
+  },
+  "fov": {
+   "type": "number",
+   "default": 26,
+   "min": 12,
+   "max": 90,
+   "step": 1,
+   "label": "Campo visivo"
+  },
+  "ambiente": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 3,
+   "step": 0.05,
+   "label": "Intensità dell'ambiente riflesso"
+  },
+  "bagliore": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "label": "Bagliore sui punti caldi"
+  },
+  "coloreControluce": {
+   "type": "color",
+   "default": "#fff4e6",
+   "label": "Controluce"
+  },
+  "alone": {
+   "type": "number",
+   "default": 0.09,
+   "min": 0,
+   "max": 0.4,
+   "step": 0.01,
+   "label": "Alone di luce dietro (0 = sfondo pieno)"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0c0d12",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame"
+  }
+ ],
+ "tracks": [],
+ "states": {
+  "initial": "Icona piccola (40%), girata di -250° su Y e inclinata di 35° su X.",
+  "final": "Icona a grandezza piena, di tre quarti, sollevata e in lenta oscillazione; camera ancora in avvicinamento."
+ },
+ "constraints": [
+  "Richiede WebGL (anteprime con --browser-gpu).",
+  "L'SVG deve essere pieno (fill): le icone di theSVG sono tratti e maschere, quindi passano da scripts/svg-solido.mjs. Loghi di marchi solo per identificazione (produzione/risorse/svg/thesvg/LEGGIMI.md).",
+  "Un solo materiale per faccia e fianco (colori diversi); icone a più colori: kit.svg3d con coloriSvg su un SVG pieno a più colori.",
+  "Studio e luci dalla ricetta dell'esempio ufficiale HyperFrames «extruded-logo»; spin con coda lunga da Amin Ameri; valori stimati."
+ ],
+ "requires": [
+  "easing-curves"
+ ]
+}
