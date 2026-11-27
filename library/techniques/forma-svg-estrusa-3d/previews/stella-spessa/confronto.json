@@ -1,0 +1,59 @@
+{
+  "compId": "forma-svg-estrusa-3d--stella-spessa",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999971,
+      "psnr": 70.89,
+      "uguale": true
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.99983,
+      "psnr": 62.09,
+      "uguale": true
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.999788,
+      "psnr": 61.89,
+      "uguale": true
+    },
+    {
+      "frame": 48,
+      "secondi": 1.6,
+      "ssim": 0.999784,
+      "psnr": 61.94,
+      "uguale": true
+    },
+    {
+      "frame": 54,
+      "secondi": 1.8,
+      "ssim": 0.999783,
+      "psnr": 61.97,
+      "uguale": true
+    },
+    {
+      "frame": 60,
+      "secondi": 2,
+      "ssim": 0.999785,
+      "psnr": 61.98,
+      "uguale": true
+    },
+    {
+      "frame": 119,
+      "secondi": 3.9667,
+      "ssim": 0.999817,
+      "psnr": 61.84,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T12:45:24.637Z",
+  "ssimMinimo": 0.999783,
+  "psnrMinimo": 61.84,
+  "uguale": true
+}

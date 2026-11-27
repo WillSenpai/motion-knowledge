@@ -1,0 +1,364 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-254",
+ "slug": "lettere-giro-cambio-parola",
+ "name": "Lettere che girano in 3D e cambiano parola",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Ogni lettera fa un giro su X: prima si inclina all'indietro (anticipazione di 9°), poi accelera e nell'istante in cui è di taglio (90°) cambia carattere; la lettera nuova completa il giro, va oltre di 9° (sovraccarico) e si assesta. Durante il giro la parola avanza in Z verso la camera e torna. Le lettere partono sfalsate di un paio di fotogrammi. Ricostruzione del morph «VIBES → GOOD» di Amin Ameri (Source Text cambiato quando la lettera si vede solo di taglio), con uno spessore finto dato da ombre impilate.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "spinta": "px verso la camera"
+ },
+ "parameters": {
+  "parola1": {
+   "type": "string",
+   "default": "VIBES",
+   "label": "Parola di partenza"
+  },
+  "parola2": {
+   "type": "string",
+   "default": "GOOD",
+   "label": "Parola d'arrivo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 54,
+   "min": 16,
+   "max": 300,
+   "label": "Durata (fotogrammi)"
+  },
+  "staggerFrames": {
+   "type": "integer",
+   "default": 2,
+   "min": 0,
+   "max": 8,
+   "label": "Ritardo tra lettere (fotogrammi)"
+  },
+  "anticipazione": {
+   "type": "number",
+   "default": 9,
+   "min": 0,
+   "max": 40,
+   "step": 0.5,
+   "unit": "deg",
+   "label": "Anticipazione e sovraccarico (gradi)"
+  },
+  "spinta": {
+   "type": "number",
+   "default": 250,
+   "min": 0,
+   "max": 800,
+   "step": 5,
+   "unit": "px",
+   "label": "Spinta in Z durante il giro"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 900,
+   "min": 300,
+   "max": 3000,
+   "step": 10,
+   "unit": "px",
+   "label": "Prospettiva (bassa = grandangolo)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 190,
+   "min": 40,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore delle lettere"
+  },
+  "coloreSpessore": {
+   "type": "color",
+   "default": "#9c4a22",
+   "label": "Colore dello spessore"
+  },
+  "background": {
+   "type": "color",
+   "default": "#101318",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "insieme",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "vecchiaG",
+   "type": "group",
+   "parent": "insieme"
+  },
+  {
+   "id": "vecchia",
+   "type": "text-split",
+   "parent": "vecchiaG",
+   "split": "chars",
+   "text": {
+    "param": "parola1"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    },
+    "textShadow": {
+     "template": "0 1px 0 {coloreSpessore}, 0 2px 0 {coloreSpessore}, 0 3px 0 {coloreSpessore}, 0 4px 0 {coloreSpessore}, 0 5px 0 {coloreSpessore}, 0 6px 0 {coloreSpessore}, 0 14px 24px rgba(0,0,0,0.45)"
+    }
+   }
+  },
+  {
+   "id": "nuovaG",
+   "type": "group",
+   "parent": "insieme"
+  },
+  {
+   "id": "nuova",
+   "type": "text-split",
+   "parent": "nuovaG",
+   "split": "chars",
+   "text": {
+    "param": "parola2"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "color": {
+     "param": "color"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    },
+    "textShadow": {
+     "template": "0 1px 0 {coloreSpessore}, 0 2px 0 {coloreSpessore}, 0 3px 0 {coloreSpessore}, 0 4px 0 {coloreSpessore}, 0 5px 0 {coloreSpessore}, 0 6px 0 {coloreSpessore}, 0 14px 24px rgba(0,0,0,0.45)"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "vecchia",
+   "property": "rotateX",
+   "unit": "deg",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.2,
+     "value": {
+      "param": "anticipazione",
+      "scale": -1
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 0.5,
+     "value": 90,
+     "easing": "power3.in"
+    },
+    {
+     "t": 1,
+     "value": 90
+    }
+   ]
+  },
+  {
+   "element": "vecchia",
+   "property": "opacity",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 1
+    },
+    {
+     "t": 0.5,
+     "value": 1
+    },
+    {
+     "t": 0.5,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "nuova",
+   "property": "rotateX",
+   "unit": "deg",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": -90
+    },
+    {
+     "t": 0.5,
+     "value": -90
+    },
+    {
+     "t": 0.82,
+     "value": {
+      "param": "anticipazione"
+     },
+     "easing": "power3.out"
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "power2.inOut"
+    }
+   ]
+  },
+  {
+   "element": "nuova",
+   "property": "opacity",
+   "stagger": {
+    "param": "staggerFrames"
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "insieme",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": {
+      "param": "spinta"
+     },
+     "easing": "power2.out"
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "power2.inOut"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Parola di partenza dritta.",
+  "final": "Parola d'arrivo dritta, tornata alla distanza iniziale."
+ },
+ "constraints": [
+  "Il cambio avviene a 90° esatti, quando la lettera non ha superficie visibile: per questo non si vede (nel tutorial: Source Text keyframato nel fotogramma in cui la lettera si vede solo di taglio).",
+  "Lo spessore è finto (text-shadow impilati verso il basso): vedi forma-svg-estrusa-3d per uno spessore vero. Le due parole sono centrate ognuna per conto suo: con lunghezze diverse le lettere non coincidono, come nel tutorial (VIBES → GOOD).",
+  "Anticipazione 9°, spinta 250 px e stagger di 1 fotogramma dal tutorial (Amin Ameri); durata, stagger 2 e curve stimate."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "vecchia",
+    "child": 0,
+    "property": "opacity",
+    "equals": 1
+   },
+   {
+    "frame": "end",
+    "element": "nuova",
+    "child": "last",
+    "property": "rotateX",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "nuova",
+    "child": "last",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

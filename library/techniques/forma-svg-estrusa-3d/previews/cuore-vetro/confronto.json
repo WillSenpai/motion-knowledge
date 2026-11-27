@@ -1,0 +1,59 @@
+{
+  "compId": "forma-svg-estrusa-3d--cuore-vetro",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999979,
+      "psnr": 73.69,
+      "uguale": true
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999622,
+      "psnr": 59.34,
+      "uguale": true
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.999543,
+      "psnr": 58.51,
+      "uguale": true
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.99955,
+      "psnr": 58.7,
+      "uguale": true
+    },
+    {
+      "frame": 40,
+      "secondi": 1.3333,
+      "ssim": 0.999549,
+      "psnr": 58.72,
+      "uguale": true
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.99955,
+      "psnr": 58.7,
+      "uguale": true
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.999573,
+      "psnr": 58.95,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T12:44:34.335Z",
+  "ssimMinimo": 0.999543,
+  "psnrMinimo": 58.51,
+  "uguale": true
+}

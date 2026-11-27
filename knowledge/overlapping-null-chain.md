@@ -44,6 +44,12 @@ Valori citati: rotazione_controller = -270 · frame_entrata = 20-25 · frame_usc
 - **Ritmo complessivo**: per allungare o accorciare tutto insieme si selezionano i keyframe di tutti i null e si trascina l'ultimo tenendo Alt (scala proporzionale nel tempo), poi si ridistribuiscono i livelli (38:20–38:40).
 - Ricostruzione nel motore: [[viaggio-camera-scene-impilate]] (gruppi annidati, uno per movimento).
 
+## Variante di jayd3nfx («LARP»: livelli, attributi, parenting)
+- **Si imparenta il mondo, non la camera**: la camera resta fuori dal null; tutti i livelli (tranne lo sfondo pieno) sono figli di un null 3D che si muove in verso opposto. Imparentare la camera al null, in quel metodo, «non funziona» (9:00–9:30).
+- **Un null nuovo a metà del grafico precedente**: il null successivo diventa genitore del precedente e i suoi keyframe partono nel mezzo della curva in corso; Position, Scale e Rotation insieme su ogni null; curve con le maniglie strette al massimo su tutti i keyframe insieme (10:30–12:30).
+- **Mai un fotogramma fermo**: se in un punto la scena è rigida, sopra la curva esistente si aggiunge un movimento lineare continuo (8:30).
+- **Se la camera attraversa una parola**, la parola svanisce in opacità in pochi frame invece di tagliare il campo (13:00).
+
 ## Fonti
 - [This Editing Method Makes Any Reel Look Premium](https://www.youtube.com/watch?v=3E9IqnLcy9Q&t=247s) (4:07–4:49)
 - [The Editing Style Every Editor Should Learn | After Effects](https://www.youtube.com/watch?v=3dCImrHBHD0&t=382s) (6:22–7:06)
@@ -60,6 +66,7 @@ Valori citati: rotazione_controller = -270 · frame_entrata = 20-25 · frame_usc
 - … altre 10 in `fonti/bart-vfx/catalogo.json`
 - [Overlapping Keyframes: Biggest Trick to Smooth Animation (MahdiEdits)](https://www.youtube.com/watch?v=jp-XjJGxXHg&t=35s) (0:35-2:30)
 - [Understand 3D Camera in After Effects (Vijay Gupta)](https://www.youtube.com/watch?v=r8ogd5AvBko&t=1830s) (30:30–40:30)
+- [Professional 3D CAMERA Movement, larping method (jayd3nfx)](https://www.youtube.com/watch?v=fdGzWXM_UPY&t=510s) (8:30–13:30)
 
 ## Collegamenti
 - [[bart-vfx]]

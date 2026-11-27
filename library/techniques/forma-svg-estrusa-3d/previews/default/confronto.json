@@ -1,0 +1,59 @@
+{
+  "compId": "forma-svg-estrusa-3d",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999978,
+      "psnr": 73.1,
+      "uguale": true
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.999818,
+      "psnr": 60.85,
+      "uguale": true
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.999756,
+      "psnr": 60.33,
+      "uguale": true
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.999756,
+      "psnr": 60.35,
+      "uguale": true
+    },
+    {
+      "frame": 40,
+      "secondi": 1.3333,
+      "ssim": 0.999755,
+      "psnr": 60.35,
+      "uguale": true
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.999757,
+      "psnr": 60.35,
+      "uguale": true
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.999794,
+      "psnr": 60.6,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T12:43:43.233Z",
+  "ssimMinimo": 0.999755,
+  "psnrMinimo": 60.33,
+  "uguale": true
+}

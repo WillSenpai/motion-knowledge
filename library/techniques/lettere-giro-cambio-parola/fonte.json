@@ -1,0 +1,50 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "Amin Ameri: Smooth 3D Text Morph Animation in After Effects (No Plugins)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "video": [
+  {
+   "id": "SXInx1rlxJI",
+   "titolo": "Smooth 3D Text Morph Animation in After Effects (Amin Ameri)",
+   "url": "https://www.youtube.com/watch?v=SXInx1rlxJI&t=160s",
+   "minuti": [
+    "2:40",
+    "11:30"
+   ]
+  }
+ ],
+ "principio": "La lettera cambia carattere nell'istante in cui, girando, si vede solo di taglio: il cambio è invisibile. Anticipazione all'indietro, giro accelerato, sovraccarico e spinta verso la camera rendono il giro vivo.",
+ "passi_ae": [
+  "Una lettera per livello, estrusa (Advanced 3D, Extrusion 120), anchor al centro della profondità",
+  "Rotazione X: un giro intero (1x); curva 20/85 e 90/40, keyframe centrale continuo con velocità 35: alla massima velocità si vede solo il bordo",
+  "Anticipazione: −9° prima del giro (curva 40/60); sovraccarico +9° dopo, 10 frame (40/60)",
+  "Position Z separata: +250 px durante il giro (20/80), poi ritorno con Time Reverse Keyframes; ritorno di 30 px",
+  "Source Text keyframato nel fotogramma di taglio (VIBES → GOOD)",
+  "Spaziatura X che si apre quando arriva la parola nuova",
+  "Lettere sfalsate di 1 frame"
+ ],
+ "keywords": [
+  "morph",
+  "cambio parola",
+  "lettere girano",
+  "flip 3d",
+  "giro",
+  "source text",
+  "di taglio",
+  "anticipazione",
+  "sovraccarico",
+  "parola che diventa un'altra",
+  "text morph"
+ ],
+ "related": [
+  "char-flip-3d-reveal",
+  "card-flip-3d",
+  "text-swap-crossfade",
+  "forma-svg-estrusa-3d"
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "difficolta": "media",
+ "guardato": "27/11: fogli guardati: VIBES gira lettera per lettera e diventa GOOD, la parola avanza in Z e torna; motori identici"
+}

@@ -1,0 +1,45 @@
+{
+  "compId": "corridoio-colonne-3d-volumetrico",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.994879,
+      "psnr": 51.39,
+      "uguale": true
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.994716,
+      "psnr": 51.4,
+      "uguale": true
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.994605,
+      "psnr": 51.1,
+      "uguale": true
+    },
+    {
+      "frame": 75,
+      "secondi": 2.5,
+      "ssim": 0.994708,
+      "psnr": 51.33,
+      "uguale": true
+    },
+    {
+      "frame": 149,
+      "secondi": 4.9667,
+      "ssim": 0.994737,
+      "psnr": 51.43,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T12:56:57.879Z",
+  "ssimMinimo": 0.994605,
+  "psnrMinimo": 51.1,
+  "uguale": true
+}

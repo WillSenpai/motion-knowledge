@@ -1,0 +1,66 @@
+{
+  "compId": "lettere-giro-cambio-parola--motion-3d",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.998731,
+      "psnr": 41.17,
+      "uguale": true
+    },
+    {
+      "frame": 8,
+      "secondi": 0.2667,
+      "ssim": 0.998999,
+      "psnr": 43.65,
+      "uguale": true
+    },
+    {
+      "frame": 16,
+      "secondi": 0.5333,
+      "ssim": 0.998725,
+      "psnr": 42.83,
+      "uguale": true
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.998927,
+      "psnr": 43.47,
+      "uguale": true
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.999002,
+      "psnr": 44.41,
+      "uguale": true
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.999198,
+      "psnr": 45.64,
+      "uguale": true
+    },
+    {
+      "frame": 43,
+      "secondi": 1.4333,
+      "ssim": 0.999464,
+      "psnr": 47.5,
+      "uguale": true
+    },
+    {
+      "frame": 53,
+      "secondi": 1.7667,
+      "ssim": 0.99915,
+      "psnr": 43.39,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T13:01:08.600Z",
+  "ssimMinimo": 0.998725,
+  "psnrMinimo": 41.17,
+  "uguale": true
+}

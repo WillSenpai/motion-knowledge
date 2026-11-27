@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-27T10:46:08.175Z",
+  "generato": "2026-11-27T13:03:24.980Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -2097,6 +2097,7 @@
         "VALIDATED_BY": [
           "tests/libreria.test.mjs",
           "library/techniques/character-stagger/previews/default/confronto.json",
+          "library/techniques/character-stagger/previews/rampa-morbida/confronto.json",
           "library/techniques/character-stagger/previews/uscita/confronto.json"
         ]
       },
@@ -2117,6 +2118,7 @@
         ],
         "anteprime": [
           "library/techniques/character-stagger/previews/default/foglio.jpg",
+          "library/techniques/character-stagger/previews/rampa-morbida/foglio.jpg",
           "library/techniques/character-stagger/previews/uscita/foglio.jpg"
         ]
       }
@@ -2348,7 +2350,8 @@
         "VALIDATED_BY": [
           "tests/libreria.test.mjs",
           "library/techniques/chromatic-aberration/previews/default/confronto.json",
-          "library/techniques/chromatic-aberration/previews/intensa/confronto.json"
+          "library/techniques/chromatic-aberration/previews/intensa/confronto.json",
+          "library/techniques/chromatic-aberration/previews/piena/confronto.json"
         ]
       },
       "file": {
@@ -2368,7 +2371,8 @@
         ],
         "anteprime": [
           "library/techniques/chromatic-aberration/previews/default/foglio.jpg",
-          "library/techniques/chromatic-aberration/previews/intensa/foglio.jpg"
+          "library/techniques/chromatic-aberration/previews/intensa/foglio.jpg",
+          "library/techniques/chromatic-aberration/previews/piena/foglio.jpg"
         ]
       }
     },
@@ -3013,6 +3017,83 @@
           "library/techniques/contorni-lettere-tratto-flare/previews/blu/foglio.jpg",
           "library/techniques/contorni-lettere-tratto-flare/previews/default/foglio.jpg",
           "library/techniques/contorni-lettere-tratto-flare/previews/lento/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-253",
+      "slug": "corridoio-colonne-3d-volumetrico",
+      "name": "Corridoio di colonne 3D con luce volumetrica",
+      "type": "technique",
+      "category": "3d",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "corridoio",
+        "tunnel",
+        "colonne",
+        "torri",
+        "scena 3d",
+        "cinematografico",
+        "luce volumetrica",
+        "raggi di luce",
+        "god rays",
+        "dolly",
+        "grandangolo",
+        "luci pratiche",
+        "cinemascape",
+        "3d",
+        "volumetrico"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "3d"
+      ],
+      "note": "techniques/corridoio-colonne-3d-volumetrico.md",
+      "updated": "2026-11-27",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "viaggio-camera-scene-impilate",
+          "forma-svg-estrusa-3d",
+          "parallasse-profondita-z-dei-livelli",
+          "finitura-scena-camera-3d"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/corridoio-colonne-3d-volumetrico/previews/default/confronto.json",
+          "library/techniques/corridoio-colonne-3d-volumetrico/previews/notte-blu/confronto.json",
+          "library/techniques/corridoio-colonne-3d-volumetrico/previews/stretto-veloce/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/corridoio-colonne-3d-volumetrico/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "corridoio-colonne-3d-volumetrico",
+            "corridoio-colonne-3d-volumetrico--notte-blu",
+            "corridoio-colonne-3d-volumetrico--stretto-veloce"
+          ]
+        },
+        "hyperframes": "library/techniques/corridoio-colonne-3d-volumetrico/hyperframes",
+        "test": [
+          "library/techniques/corridoio-colonne-3d-volumetrico/tests/notte-blu.params.json",
+          "library/techniques/corridoio-colonne-3d-volumetrico/tests/stretto-veloce.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/corridoio-colonne-3d-volumetrico/previews/default/foglio.jpg",
+          "library/techniques/corridoio-colonne-3d-volumetrico/previews/notte-blu/foglio.jpg",
+          "library/techniques/corridoio-colonne-3d-volumetrico/previews/stretto-veloce/foglio.jpg"
         ]
       }
     },
@@ -3680,7 +3761,8 @@
         "VALIDATED_BY": [
           "tests/libreria.test.mjs",
           "library/techniques/edge-blur-mask/previews/default/confronto.json",
-          "library/techniques/edge-blur-mask/previews/forte/confronto.json"
+          "library/techniques/edge-blur-mask/previews/forte/confronto.json",
+          "library/techniques/edge-blur-mask/previews/lieve/confronto.json"
         ]
       },
       "file": {
@@ -3700,7 +3782,8 @@
         ],
         "anteprime": [
           "library/techniques/edge-blur-mask/previews/default/foglio.jpg",
-          "library/techniques/edge-blur-mask/previews/forte/foglio.jpg"
+          "library/techniques/edge-blur-mask/previews/forte/foglio.jpg",
+          "library/techniques/edge-blur-mask/previews/lieve/foglio.jpg"
         ]
       }
     },
@@ -4310,6 +4393,84 @@
           "library/techniques/forma-duplicata-flip-3d/previews/default/foglio.jpg",
           "library/techniques/forma-duplicata-flip-3d/previews/orizzontale/foglio.jpg",
           "library/techniques/forma-duplicata-flip-3d/previews/verticale-vicina/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-252",
+      "slug": "forma-svg-estrusa-3d",
+      "name": "Icona SVG estrusa in 3D",
+      "type": "technique",
+      "category": "3d",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "estrusione",
+        "oggetto 3d",
+        "icona 3d",
+        "forma 3d",
+        "spessore",
+        "svg 3d",
+        "extrude",
+        "3d shape",
+        "theSVG",
+        "rotazione 3d",
+        "fluttua",
+        "logo 3d",
+        "forma",
+        "svg",
+        "estrusa",
+        "3d"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "3d"
+      ],
+      "note": "techniques/forma-svg-estrusa-3d.md",
+      "updated": "2026-11-27",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "lettere-giro-cambio-parola",
+          "corridoio-colonne-3d-volumetrico",
+          "card-flip-3d",
+          "separazione-z-con-scala"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/forma-svg-estrusa-3d/previews/cuore-vetro/confronto.json",
+          "library/techniques/forma-svg-estrusa-3d/previews/default/confronto.json",
+          "library/techniques/forma-svg-estrusa-3d/previews/stella-spessa/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/forma-svg-estrusa-3d/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "forma-svg-estrusa-3d",
+            "forma-svg-estrusa-3d--cuore-vetro",
+            "forma-svg-estrusa-3d--stella-spessa"
+          ]
+        },
+        "hyperframes": "library/techniques/forma-svg-estrusa-3d/hyperframes",
+        "test": [
+          "library/techniques/forma-svg-estrusa-3d/tests/cuore-vetro.params.json",
+          "library/techniques/forma-svg-estrusa-3d/tests/stella-spessa.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/forma-svg-estrusa-3d/previews/cuore-vetro/foglio.jpg",
+          "library/techniques/forma-svg-estrusa-3d/previews/default/foglio.jpg",
+          "library/techniques/forma-svg-estrusa-3d/previews/stella-spessa/foglio.jpg"
         ]
       }
     },
@@ -6143,6 +6304,82 @@
           "library/techniques/lettere-cadono-rimbalzano/previews/dal-basso/foglio.jpg",
           "library/techniques/lettere-cadono-rimbalzano/previews/dal-centro/foglio.jpg",
           "library/techniques/lettere-cadono-rimbalzano/previews/default/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-254",
+      "slug": "lettere-giro-cambio-parola",
+      "name": "Lettere che girano in 3D e cambiano parola",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "morph",
+        "cambio parola",
+        "lettere girano",
+        "flip 3d",
+        "giro",
+        "source text",
+        "di taglio",
+        "anticipazione",
+        "sovraccarico",
+        "parola che diventa un'altra",
+        "text morph",
+        "lettere",
+        "cambio",
+        "parola"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/lettere-giro-cambio-parola.md",
+      "updated": "2026-11-27",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "char-flip-3d-reveal",
+          "card-flip-3d",
+          "text-swap-crossfade",
+          "forma-svg-estrusa-3d"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/lettere-giro-cambio-parola/previews/default/confronto.json",
+          "library/techniques/lettere-giro-cambio-parola/previews/lento-ampio/confronto.json",
+          "library/techniques/lettere-giro-cambio-parola/previews/motion-3d/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/lettere-giro-cambio-parola/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "lettere-giro-cambio-parola",
+            "lettere-giro-cambio-parola--lento-ampio",
+            "lettere-giro-cambio-parola--motion-3d"
+          ]
+        },
+        "hyperframes": "library/techniques/lettere-giro-cambio-parola/hyperframes",
+        "test": [
+          "library/techniques/lettere-giro-cambio-parola/tests/lento-ampio.params.json",
+          "library/techniques/lettere-giro-cambio-parola/tests/motion-3d.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/lettere-giro-cambio-parola/previews/default/foglio.jpg",
+          "library/techniques/lettere-giro-cambio-parola/previews/lento-ampio/foglio.jpg",
+          "library/techniques/lettere-giro-cambio-parola/previews/motion-3d/foglio.jpg"
         ]
       }
     },
@@ -16875,6 +17112,38 @@
       "file": {}
     },
     {
+      "id": "knowledge-luce-volumetrica-luci-pratiche",
+      "slug": "luce-volumetrica-luci-pratiche",
+      "name": "Luce volumetrica e luci pratiche in una scena 3D",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "luce volumetrica",
+        "raggi",
+        "god rays",
+        "cc radial fast blur",
+        "sole",
+        "cielo a gradiente radiale",
+        "luci pratiche",
+        "point light",
+        "fall off",
+        "accepts lights",
+        "wiggle luce",
+        "environment light",
+        "ombre",
+        "profondità di campo da mappa"
+      ],
+      "tags": [],
+      "note": "knowledge/luce-volumetrica-luci-pratiche.md",
+      "updated": "2026-11-27",
+      "relazioni": {},
+      "file": {}
+    },
+    {
       "id": "knowledge-masking",
       "slug": "masking",
       "name": "Maschere e matte",
@@ -17802,6 +18071,38 @@
           "render-quality-settings"
         ]
       },
+      "file": {}
+    },
+    {
+      "id": "knowledge-testo-3d-estruso-illuminazione",
+      "slug": "testo-3d-estruso-illuminazione",
+      "name": "Testo e forme 3D estrusi: profondità, materiali, luce",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "estrusione",
+        "extrusion depth",
+        "bevel",
+        "testo 3d",
+        "cromato",
+        "chrome",
+        "riflessi",
+        "environment",
+        "ambient occlusion",
+        "multisampling",
+        "anchor point profondità",
+        "grandangolo",
+        "riflesso sulla faccia",
+        "stella a quattro punte"
+      ],
+      "tags": [],
+      "note": "knowledge/testo-3d-estruso-illuminazione.md",
+      "updated": "2026-11-27",
+      "relazioni": {},
       "file": {}
     },
     {
@@ -19490,6 +19791,11 @@
     {
       "da": "character-stagger",
       "tipo": "VALIDATED_BY",
+      "a": "library/techniques/character-stagger/previews/rampa-morbida/confronto.json"
+    },
+    {
+      "da": "character-stagger",
+      "tipo": "VALIDATED_BY",
       "a": "library/techniques/character-stagger/previews/uscita/confronto.json"
     },
     {
@@ -19621,6 +19927,11 @@
       "da": "chromatic-aberration",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/chromatic-aberration/previews/intensa/confronto.json"
+    },
+    {
+      "da": "chromatic-aberration",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/chromatic-aberration/previews/piena/confronto.json"
     },
     {
       "da": "cinematic-blur-random-reveal",
@@ -19986,6 +20297,61 @@
       "da": "contorni-lettere-tratto-flare",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/contorni-lettere-tratto-flare/previews/lento/confronto.json"
+    },
+    {
+      "da": "corridoio-colonne-3d-volumetrico",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "corridoio-colonne-3d-volumetrico",
+      "tipo": "RELATED_TO",
+      "a": "viaggio-camera-scene-impilate"
+    },
+    {
+      "da": "corridoio-colonne-3d-volumetrico",
+      "tipo": "RELATED_TO",
+      "a": "forma-svg-estrusa-3d"
+    },
+    {
+      "da": "corridoio-colonne-3d-volumetrico",
+      "tipo": "RELATED_TO",
+      "a": "parallasse-profondita-z-dei-livelli"
+    },
+    {
+      "da": "corridoio-colonne-3d-volumetrico",
+      "tipo": "RELATED_TO",
+      "a": "finitura-scena-camera-3d"
+    },
+    {
+      "da": "corridoio-colonne-3d-volumetrico",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "corridoio-colonne-3d-volumetrico",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "corridoio-colonne-3d-volumetrico",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "corridoio-colonne-3d-volumetrico",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/corridoio-colonne-3d-volumetrico/previews/default/confronto.json"
+    },
+    {
+      "da": "corridoio-colonne-3d-volumetrico",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/corridoio-colonne-3d-volumetrico/previews/notte-blu/confronto.json"
+    },
+    {
+      "da": "corridoio-colonne-3d-volumetrico",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/corridoio-colonne-3d-volumetrico/previews/stretto-veloce/confronto.json"
     },
     {
       "da": "counter-rotating-frame-push",
@@ -20388,6 +20754,11 @@
       "a": "library/techniques/edge-blur-mask/previews/forte/confronto.json"
     },
     {
+      "da": "edge-blur-mask",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/edge-blur-mask/previews/lieve/confronto.json"
+    },
+    {
       "da": "envelope-icon",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -20741,6 +21112,61 @@
       "da": "forma-duplicata-flip-3d",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/forma-duplicata-flip-3d/previews/verticale-vicina/confronto.json"
+    },
+    {
+      "da": "forma-svg-estrusa-3d",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "forma-svg-estrusa-3d",
+      "tipo": "RELATED_TO",
+      "a": "lettere-giro-cambio-parola"
+    },
+    {
+      "da": "forma-svg-estrusa-3d",
+      "tipo": "RELATED_TO",
+      "a": "corridoio-colonne-3d-volumetrico"
+    },
+    {
+      "da": "forma-svg-estrusa-3d",
+      "tipo": "RELATED_TO",
+      "a": "card-flip-3d"
+    },
+    {
+      "da": "forma-svg-estrusa-3d",
+      "tipo": "RELATED_TO",
+      "a": "separazione-z-con-scala"
+    },
+    {
+      "da": "forma-svg-estrusa-3d",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "forma-svg-estrusa-3d",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "forma-svg-estrusa-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "forma-svg-estrusa-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/forma-svg-estrusa-3d/previews/cuore-vetro/confronto.json"
+    },
+    {
+      "da": "forma-svg-estrusa-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/forma-svg-estrusa-3d/previews/default/confronto.json"
+    },
+    {
+      "da": "forma-svg-estrusa-3d",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/forma-svg-estrusa-3d/previews/stella-spessa/confronto.json"
     },
     {
       "da": "forme-contorno-tre-tonalita",
@@ -21821,6 +22247,61 @@
       "da": "lettere-cadono-rimbalzano",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/lettere-cadono-rimbalzano/previews/default/confronto.json"
+    },
+    {
+      "da": "lettere-giro-cambio-parola",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "lettere-giro-cambio-parola",
+      "tipo": "RELATED_TO",
+      "a": "char-flip-3d-reveal"
+    },
+    {
+      "da": "lettere-giro-cambio-parola",
+      "tipo": "RELATED_TO",
+      "a": "card-flip-3d"
+    },
+    {
+      "da": "lettere-giro-cambio-parola",
+      "tipo": "RELATED_TO",
+      "a": "text-swap-crossfade"
+    },
+    {
+      "da": "lettere-giro-cambio-parola",
+      "tipo": "RELATED_TO",
+      "a": "forma-svg-estrusa-3d"
+    },
+    {
+      "da": "lettere-giro-cambio-parola",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "lettere-giro-cambio-parola",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "lettere-giro-cambio-parola",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "lettere-giro-cambio-parola",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/lettere-giro-cambio-parola/previews/default/confronto.json"
+    },
+    {
+      "da": "lettere-giro-cambio-parola",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/lettere-giro-cambio-parola/previews/lento-ampio/confronto.json"
+    },
+    {
+      "da": "lettere-giro-cambio-parola",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/lettere-giro-cambio-parola/previews/motion-3d/confronto.json"
     },
     {
       "da": "lettere-quattro-direzioni-scie",

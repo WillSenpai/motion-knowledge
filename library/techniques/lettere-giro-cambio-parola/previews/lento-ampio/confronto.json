@@ -1,0 +1,66 @@
+{
+  "compId": "lettere-giro-cambio-parola--lento-ampio",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999051,
+      "psnr": 41.11,
+      "uguale": true
+    },
+    {
+      "frame": 13,
+      "secondi": 0.4333,
+      "ssim": 0.998892,
+      "psnr": 43.4,
+      "uguale": true
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.999545,
+      "psnr": 49.5,
+      "uguale": true
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.999391,
+      "psnr": 47.7,
+      "uguale": true
+    },
+    {
+      "frame": 63,
+      "secondi": 2.1,
+      "ssim": 0.999086,
+      "psnr": 44.34,
+      "uguale": true
+    },
+    {
+      "frame": 73,
+      "secondi": 2.4333,
+      "ssim": 0.998865,
+      "psnr": 42.05,
+      "uguale": true
+    },
+    {
+      "frame": 77,
+      "secondi": 2.5667,
+      "ssim": 0.998706,
+      "psnr": 40.84,
+      "uguale": true
+    },
+    {
+      "frame": 89,
+      "secondi": 2.9667,
+      "ssim": 0.998687,
+      "psnr": 40.15,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T13:02:05.422Z",
+  "ssimMinimo": 0.998687,
+  "psnrMinimo": 40.15,
+  "uguale": true
+}

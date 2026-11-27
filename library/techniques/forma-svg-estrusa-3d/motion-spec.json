@@ -1,0 +1,468 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-252",
+ "slug": "forma-svg-estrusa-3d",
+ "name": "Icona SVG estrusa in 3D",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Un'icona SVG diventa un oggetto 3D con spessore: 32 copie della sua silhouette (mask-image, colore del fianco) impilate lungo Z formano il fianco, davanti c'è la faccia illuminata (stile «depth» o «glass» di theSVG). L'oggetto entra ruotando su Y e X (arrivo con coda lunga, come lo spin delle lettere estruse di Amin Ameri), poi si assesta e fluttua; un'ombra morbida a terra lo segue. Sostituisce l'estrusione di After Effects (Advanced 3D / Cinema 4D) con piani impilati, che il motore web disegna in prospettiva reale.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "spessore": "px lungo Z (distanza tra prima e ultima copia)",
+  "dimensione": "px"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 90,
+   "min": 20,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "silhouette": {
+   "type": "string",
+   "default": "url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' overflow='visible'%3E%3Cdefs%3E%3Cmask id='rocket-fill-k' maskUnits='userSpaceOnUse' x='0' y='0' width='24' height='24'%3E%3Crect width='24' height='24' fill='%23fff'/%3E%3Cpath d='M13.8 9.5C13.8 10.494 12.994 11.3 12 11.3C11.006 11.3 10.2 10.494 10.2 9.5C10.2 8.506 11.006 7.7 12 7.7C12.994 7.7 13.8 8.506 13.8 9.5Z' fill='%23000' stroke='%23000' stroke-width='3.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/mask%3E%3Cmask id='rocket-fill-o' maskUnits='userSpaceOnUse' x='-2' y='-2' width='28' height='28'%3E%3Crect x='-2' y='-2' width='28' height='28' fill='%23fff'/%3E%3Cpath d='M12.995 3.716L16.161 7.586L16.5 8.535L16.5 14.697L15.832 15.945L12.832 17.945L11.168 17.945L8.168 15.945L7.5 14.697L7.5 8.535L7.839 7.586L11.005 3.716L12.995 3.716Z' fill='%23000'/%3E%3C/mask%3E%3C/defs%3E%3Cpath d='M12.995 3.716L16.161 7.586L16.5 8.535L16.5 14.697L15.832 15.945L12.832 17.945L11.168 17.945L8.168 15.945L7.5 14.697L7.5 8.535L7.839 7.586L11.005 3.716L12.995 3.716Z' fill='%23000' stroke='%23000' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter' mask='url(%23rocket-fill-k)'/%3E%3Cpath d='M7.5 12L4.387 16.003L4.606 16.327L7.5 15.5' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M16.5 12L19.613 16.003L19.394 16.327L16.5 15.5' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M10 19.5L11.517 21.396L12.483 21.396L14 19.5' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/svg%3E\")",
+   "label": "Silhouette (url data:image/svg+xml, stile fill di theSVG)"
+  },
+  "faccia": {
+   "type": "string",
+   "default": "url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' overflow='visible'%3E%3Cdefs%3E%3ClinearGradient id='rocket-depth-dlg-f' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='24' y2='24'%3E%3Cstop offset='0.3' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23999'/%3E%3C/linearGradient%3E%3Cmask id='rocket-depth-dl-f' maskUnits='userSpaceOnUse' x='-2' y='-2' width='28' height='28'%3E%3Crect x='-2' y='-2' width='28' height='28' fill='url(%23rocket-depth-dlg-f)'/%3E%3C/mask%3E%3C/defs%3E%3Cg opacity='0.45'%3E%3Cg transform='translate(1.27 1.27)'%3E%3Cpath d='M12.995 4.096L15.981 7.746L16.32 8.695L16.32 14.557L15.652 15.805L12.832 17.685L11.168 17.685L8.348 15.805L7.68 14.557L7.68 8.695L8.019 7.746L11.005 4.096L12.995 4.096Z' fill='%23e8743b' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M13.728 9.6C13.728 10.554 12.954 11.328 12 11.328C11.046 11.328 10.272 10.554 10.272 9.6C10.272 8.646 11.046 7.872 12 7.872C12.954 7.872 13.728 8.646 13.728 9.6Z' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M7.68 12L4.691 15.843L4.902 16.154L7.68 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M16.32 12L19.309 15.843L19.098 16.154L16.32 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M10.08 19.2L11.536 21.02L12.464 21.02L13.92 19.2' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/g%3E%3Cg transform='translate(1.13 1.13)'%3E%3Cpath d='M12.995 4.096L15.981 7.746L16.32 8.695L16.32 14.557L15.652 15.805L12.832 17.685L11.168 17.685L8.348 15.805L7.68 14.557L7.68 8.695L8.019 7.746L11.005 4.096L12.995 4.096Z' fill='%23e8743b' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M13.728 9.6C13.728 10.554 12.954 11.328 12 11.328C11.046 11.328 10.272 10.554 10.272 9.6C10.272 8.646 11.046 7.872 12 7.872C12.954 7.872 13.728 8.646 13.728 9.6Z' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M7.68 12L4.691 15.843L4.902 16.154L7.68 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M16.32 12L19.309 15.843L19.098 16.154L16.32 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M10.08 19.2L11.536 21.02L12.464 21.02L13.92 19.2' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/g%3E%3Cg transform='translate(0.99 0.99)'%3E%3Cpath d='M12.995 4.096L15.981 7.746L16.32 8.695L16.32 14.557L15.652 15.805L12.832 17.685L11.168 17.685L8.348 15.805L7.68 14.557L7.68 8.695L8.019 7.746L11.005 4.096L12.995 4.096Z' fill='%23e8743b' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M13.728 9.6C13.728 10.554 12.954 11.328 12 11.328C11.046 11.328 10.272 10.554 10.272 9.6C10.272 8.646 11.046 7.872 12 7.872C12.954 7.872 13.728 8.646 13.728 9.6Z' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M7.68 12L4.691 15.843L4.902 16.154L7.68 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M16.32 12L19.309 15.843L19.098 16.154L16.32 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M10.08 19.2L11.536 21.02L12.464 21.02L13.92 19.2' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/g%3E%3Cg transform='translate(0.85 0.85)'%3E%3Cpath d='M12.995 4.096L15.981 7.746L16.32 8.695L16.32 14.557L15.652 15.805L12.832 17.685L11.168 17.685L8.348 15.805L7.68 14.557L7.68 8.695L8.019 7.746L11.005 4.096L12.995 4.096Z' fill='%23e8743b' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M13.728 9.6C13.728 10.554 12.954 11.328 12 11.328C11.046 11.328 10.272 10.554 10.272 9.6C10.272 8.646 11.046 7.872 12 7.872C12.954 7.872 13.728 8.646 13.728 9.6Z' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M7.68 12L4.691 15.843L4.902 16.154L7.68 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M16.32 12L19.309 15.843L19.098 16.154L16.32 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M10.08 19.2L11.536 21.02L12.464 21.02L13.92 19.2' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/g%3E%3Cg transform='translate(0.71 0.71)'%3E%3Cpath d='M12.995 4.096L15.981 7.746L16.32 8.695L16.32 14.557L15.652 15.805L12.832 17.685L11.168 17.685L8.348 15.805L7.68 14.557L7.68 8.695L8.019 7.746L11.005 4.096L12.995 4.096Z' fill='%23e8743b' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M13.728 9.6C13.728 10.554 12.954 11.328 12 11.328C11.046 11.328 10.272 10.554 10.272 9.6C10.272 8.646 11.046 7.872 12 7.872C12.954 7.872 13.728 8.646 13.728 9.6Z' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M7.68 12L4.691 15.843L4.902 16.154L7.68 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M16.32 12L19.309 15.843L19.098 16.154L16.32 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M10.08 19.2L11.536 21.02L12.464 21.02L13.92 19.2' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/g%3E%3Cg transform='translate(0.57 0.57)'%3E%3Cpath d='M12.995 4.096L15.981 7.746L16.32 8.695L16.32 14.557L15.652 15.805L12.832 17.685L11.168 17.685L8.348 15.805L7.68 14.557L7.68 8.695L8.019 7.746L11.005 4.096L12.995 4.096Z' fill='%23e8743b' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M13.728 9.6C13.728 10.554 12.954 11.328 12 11.328C11.046 11.328 10.272 10.554 10.272 9.6C10.272 8.646 11.046 7.872 12 7.872C12.954 7.872 13.728 8.646 13.728 9.6Z' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M7.68 12L4.691 15.843L4.902 16.154L7.68 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M16.32 12L19.309 15.843L19.098 16.154L16.32 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M10.08 19.2L11.536 21.02L12.464 21.02L13.92 19.2' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/g%3E%3Cg transform='translate(0.42 0.42)'%3E%3Cpath d='M12.995 4.096L15.981 7.746L16.32 8.695L16.32 14.557L15.652 15.805L12.832 17.685L11.168 17.685L8.348 15.805L7.68 14.557L7.68 8.695L8.019 7.746L11.005 4.096L12.995 4.096Z' fill='%23e8743b' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M13.728 9.6C13.728 10.554 12.954 11.328 12 11.328C11.046 11.328 10.272 10.554 10.272 9.6C10.272 8.646 11.046 7.872 12 7.872C12.954 7.872 13.728 8.646 13.728 9.6Z' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M7.68 12L4.691 15.843L4.902 16.154L7.68 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M16.32 12L19.309 15.843L19.098 16.154L16.32 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M10.08 19.2L11.536 21.02L12.464 21.02L13.92 19.2' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/g%3E%3Cg transform='translate(0.28 0.28)'%3E%3Cpath d='M12.995 4.096L15.981 7.746L16.32 8.695L16.32 14.557L15.652 15.805L12.832 17.685L11.168 17.685L8.348 15.805L7.68 14.557L7.68 8.695L8.019 7.746L11.005 4.096L12.995 4.096Z' fill='%23e8743b' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M13.728 9.6C13.728 10.554 12.954 11.328 12 11.328C11.046 11.328 10.272 10.554 10.272 9.6C10.272 8.646 11.046 7.872 12 7.872C12.954 7.872 13.728 8.646 13.728 9.6Z' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M7.68 12L4.691 15.843L4.902 16.154L7.68 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M16.32 12L19.309 15.843L19.098 16.154L16.32 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M10.08 19.2L11.536 21.02L12.464 21.02L13.92 19.2' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/g%3E%3Cg transform='translate(0.14 0.14)'%3E%3Cpath d='M12.995 4.096L15.981 7.746L16.32 8.695L16.32 14.557L15.652 15.805L12.832 17.685L11.168 17.685L8.348 15.805L7.68 14.557L7.68 8.695L8.019 7.746L11.005 4.096L12.995 4.096Z' fill='%23e8743b' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M13.728 9.6C13.728 10.554 12.954 11.328 12 11.328C11.046 11.328 10.272 10.554 10.272 9.6C10.272 8.646 11.046 7.872 12 7.872C12.954 7.872 13.728 8.646 13.728 9.6Z' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M7.68 12L4.691 15.843L4.902 16.154L7.68 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M16.32 12L19.309 15.843L19.098 16.154L16.32 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M10.08 19.2L11.536 21.02L12.464 21.02L13.92 19.2' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/g%3E%3C/g%3E%3Cg mask='url(%23rocket-depth-dl-f)'%3E%3Cdefs%3E%3Cmask id='rocket-depth-f-k-f' maskUnits='userSpaceOnUse' x='0' y='0' width='24' height='24'%3E%3Crect width='24' height='24' fill='%23fff'/%3E%3Cpath d='M13.728 9.6C13.728 10.554 12.954 11.328 12 11.328C11.046 11.328 10.272 10.554 10.272 9.6C10.272 8.646 11.046 7.872 12 7.872C12.954 7.872 13.728 8.646 13.728 9.6Z' fill='%23000' stroke='%23000' stroke-width='3.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/mask%3E%3Cmask id='rocket-depth-f-o-f' maskUnits='userSpaceOnUse' x='-2' y='-2' width='28' height='28'%3E%3Crect x='-2' y='-2' width='28' height='28' fill='%23fff'/%3E%3Cpath d='M12.995 4.096L15.981 7.746L16.32 8.695L16.32 14.557L15.652 15.805L12.832 17.685L11.168 17.685L8.348 15.805L7.68 14.557L7.68 8.695L8.019 7.746L11.005 4.096L12.995 4.096Z' fill='%23000'/%3E%3C/mask%3E%3C/defs%3E%3Cpath d='M12.995 4.096L15.981 7.746L16.32 8.695L16.32 14.557L15.652 15.805L12.832 17.685L11.168 17.685L8.348 15.805L7.68 14.557L7.68 8.695L8.019 7.746L11.005 4.096L12.995 4.096Z' fill='%23e8743b' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter' mask='url(%23rocket-depth-f-k-f)'/%3E%3Cpath d='M7.68 12L4.691 15.843L4.902 16.154L7.68 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M16.32 12L19.309 15.843L19.098 16.154L16.32 15.36' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3Cpath d='M10.08 19.2L11.536 21.02L12.464 21.02L13.92 19.2' fill='none' stroke='%23e8743b' stroke-width='1.75' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/g%3E%3C/svg%3E\")",
+   "label": "Faccia anteriore (url data:image/svg+xml colorata)"
+  },
+  "dimensione": {
+   "type": "number",
+   "default": 560,
+   "min": 80,
+   "max": 1000,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 70,
+   "min": 0,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Spessore (estrusione)"
+  },
+  "coloreFianco": {
+   "type": "color",
+   "default": "#7a2f10",
+   "label": "Colore del fianco"
+  },
+  "giroY": {
+   "type": "number",
+   "default": -150,
+   "min": -720,
+   "max": 720,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione Y di partenza"
+  },
+  "giroX": {
+   "type": "number",
+   "default": 28,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "unit": "deg",
+   "label": "Rotazione X di partenza"
+  },
+  "restoY": {
+   "type": "number",
+   "default": 22,
+   "min": -90,
+   "max": 90,
+   "step": 1,
+   "unit": "deg",
+   "label": "Angolo Y a riposo (mostra il fianco)"
+  },
+  "oscillazione": {
+   "type": "number",
+   "default": 26,
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "unit": "deg",
+   "label": "Oscillazione Y durante la fluttuazione"
+  },
+  "fluttuazione": {
+   "type": "number",
+   "default": 28,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "unit": "px",
+   "label": "Fluttuazione verticale"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1300,
+   "min": 400,
+   "max": 4000,
+   "step": 10,
+   "unit": "px",
+   "label": "Prospettiva (focale)"
+  },
+  "easingArrivo": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out",
+    "back.out(1.4)"
+   ],
+   "label": "Arrivo"
+  },
+  "coloreOmbra": {
+   "type": "color",
+   "default": "#000000",
+   "label": "Colore dell'ombra a terra"
+  },
+  "background": {
+   "type": "color",
+   "default": "#101318",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "ombra",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "width": {
+     "param": "dimensione",
+     "unit": "px"
+    },
+    "height": 90,
+    "borderRadius": "50%",
+    "background": {
+     "template": "radial-gradient(ellipse, {coloreOmbra} 0%, transparent 70%)"
+    },
+    "opacity": 0.55,
+    "zIndex": -1
+   }
+  },
+  {
+   "id": "oggetto",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "fianco",
+   "type": "repeater",
+   "parent": "oggetto",
+   "count": 32,
+   "style": {
+    "width": {
+     "param": "dimensione",
+     "unit": "px"
+    },
+    "height": {
+     "param": "dimensione",
+     "unit": "px"
+    },
+    "WebkitMaskImage": {
+     "param": "silhouette"
+    },
+    "maskImage": {
+     "param": "silhouette"
+    },
+    "WebkitMaskSize": "100% 100%",
+    "maskSize": "100% 100%",
+    "WebkitMaskRepeat": "no-repeat",
+    "maskRepeat": "no-repeat",
+    "backgroundColor": {
+     "param": "coloreFianco"
+    }
+   }
+  },
+  {
+   "id": "fronte",
+   "type": "shape",
+   "parent": "oggetto",
+   "style": {
+    "position": "absolute",
+    "width": {
+     "param": "dimensione",
+     "unit": "px"
+    },
+    "height": {
+     "param": "dimensione",
+     "unit": "px"
+    },
+    "backgroundImage": {
+     "param": "faccia"
+    },
+    "backgroundSize": "100% 100%",
+    "backgroundRepeat": "no-repeat"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "fianco",
+   "property": "translateZ",
+   "unit": "px",
+   "stepOrigin": "center",
+   "step": {
+    "param": "spessore",
+    "scale": 0.03225806451612903
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "fronte",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "spessore",
+      "scale": 0.5
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "spessore",
+      "scale": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "element": "oggetto",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "giroY"
+     }
+    },
+    {
+     "t": 0.45,
+     "value": {
+      "param": "restoY"
+     },
+     "easing": {
+      "param": "easingArrivo"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "oscillazione",
+      "scale": -0.6
+     },
+     "easing": "sine.inOut"
+    }
+   ]
+  },
+  {
+   "element": "oggetto",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "giroX"
+     }
+    },
+    {
+     "t": 0.45,
+     "value": -6,
+     "easing": {
+      "param": "easingArrivo"
+     }
+    },
+    {
+     "t": 1,
+     "value": 5,
+     "easing": "sine.inOut"
+    }
+   ]
+  },
+  {
+   "element": "oggetto",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.35
+    },
+    {
+     "t": 0.4,
+     "value": 1,
+     "easing": {
+      "param": "easingArrivo"
+     }
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "element": "oggetto",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.45,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "fluttuazione",
+       "scale": -1
+      }
+     ],
+     "easing": "sine.inOut"
+    }
+   ]
+  },
+  {
+   "element": "ombra",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      420
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      420
+     ]
+    }
+   ]
+  },
+  {
+   "element": "ombra",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.3
+    },
+    {
+     "t": 0.4,
+     "value": 1,
+     "easing": {
+      "param": "easingArrivo"
+     }
+    },
+    {
+     "t": 0.45,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 0.88,
+     "easing": "sine.inOut"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Oggetto piccolo, girato di taglio (Y −150°, X 28°): si vede il fianco.",
+  "final": "Oggetto a grandezza piena, di tre quarti (fianco visibile), sollevato di `fluttuazione` px; l'ombra a terra si stringe."
+ },
+ "constraints": [
+  "L'estrusione è fatta di 32 piani con la stessa silhouette: di profilo (Y = ±90°) lo spessore è a gradini sottili, a tre quarti sembra pieno. Più copie = fianco più liscio ma più peso.",
+  "Silhouette e faccia vengono da theSVG (icone UI, MIT): generale con `node motion-knowledge/scripts/svg-per-spec.mjs <icona> <stile> <colore>`. Loghi di marchi solo per identificazione (produzione/risorse/svg/thesvg/LEGGIMI.md).",
+  "Nessuna luce reale: il fianco ha un colore unico più scuro, la luce sta già disegnata nella faccia (stili depth/glass). Il riflesso che scorre si aggiunge sopra con light-sweep-text-cutout o simili.",
+  "Valori stimati; principio dallo spin delle lettere estruse (Amin Ameri: un giro su X, curva veloce-lenta-veloce) e dagli oggetti 3D di SonduckFilm."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "oggetto",
+    "property": "rotateY",
+    "equals": -150,
+    "when": {
+     "giroY": -150
+    }
+   },
+   {
+    "frame": "end",
+    "element": "oggetto",
+    "property": "scale",
+    "equals": 1
+   },
+   {
+    "frame": 0,
+    "element": "fronte",
+    "property": "translateZ",
+    "equals": 35,
+    "when": {
+     "spessore": 70
+    }
+   }
+  ]
+ }
+}

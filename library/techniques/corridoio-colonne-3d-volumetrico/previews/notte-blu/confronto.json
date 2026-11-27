@@ -1,0 +1,45 @@
+{
+  "compId": "corridoio-colonne-3d-volumetrico--notte-blu",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99488,
+      "psnr": 51.25,
+      "uguale": true
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.994735,
+      "psnr": 51.27,
+      "uguale": true
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.994639,
+      "psnr": 51,
+      "uguale": true
+    },
+    {
+      "frame": 75,
+      "secondi": 2.5,
+      "ssim": 0.994709,
+      "psnr": 51.26,
+      "uguale": true
+    },
+    {
+      "frame": 149,
+      "secondi": 4.9667,
+      "ssim": 0.99472,
+      "psnr": 51.31,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T12:57:42.153Z",
+  "ssimMinimo": 0.994639,
+  "psnrMinimo": 51,
+  "uguale": true
+}

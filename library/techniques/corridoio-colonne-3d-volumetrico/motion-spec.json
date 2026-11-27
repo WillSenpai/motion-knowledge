@@ -1,0 +1,834 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-253",
+ "slug": "corridoio-colonne-3d-volumetrico",
+ "name": "Corridoio di colonne 3D con luce volumetrica",
+ "category": "3d",
+ "version": "1.0.0",
+ "description": "Scena cinematografica alla SonduckFilm: due file di colonne 3D (faccia frontale e fianco interno, ripetute a passo costante lungo Z come le torri duplicate ogni 300 px), un pavimento in prospettiva, un sole sull'orizzonte con raggi volumetrici (raggi radiali in Screen che ruotano piano), luci pratiche arancio lungo il corridoio e una camera grandangolare che avanza (dolly) con un leggero rollio. La nebbia verso l'orizzonte stacca i piani.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "distanze": "px nello spazio 3D CSS"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 150,
+   "min": 30,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 850,
+   "min": 300,
+   "max": 3000,
+   "step": 10,
+   "unit": "px",
+   "label": "Prospettiva (bassa = grandangolo, scena più grande)"
+  },
+  "passo": {
+   "type": "number",
+   "default": 340,
+   "min": 120,
+   "max": 1200,
+   "step": 5,
+   "unit": "px",
+   "label": "Distanza tra le colonne lungo Z"
+  },
+  "inizio": {
+   "type": "number",
+   "default": 1250,
+   "min": 0,
+   "max": 3000,
+   "step": 5,
+   "unit": "px",
+   "label": "Distanza della prima colonna"
+  },
+  "inizioLato": {
+   "type": "number",
+   "default": 1350,
+   "min": 0,
+   "max": 3000,
+   "step": 5,
+   "unit": "px",
+   "label": "Distanza del primo fianco (inizio + metà profondità)"
+  },
+  "semiLarghezza": {
+   "type": "number",
+   "default": 360,
+   "min": 100,
+   "max": 1500,
+   "step": 5,
+   "unit": "px",
+   "label": "Metà larghezza del corridoio (asse delle colonne)"
+  },
+  "xLato": {
+   "type": "number",
+   "default": 260,
+   "min": 50,
+   "max": 1500,
+   "step": 5,
+   "unit": "px",
+   "label": "X del fianco interno (semiLarghezza - metà colonna)"
+  },
+  "larghezza": {
+   "type": "number",
+   "default": 200,
+   "min": 40,
+   "max": 800,
+   "step": 5,
+   "unit": "px",
+   "label": "Larghezza delle colonne"
+  },
+  "profondita": {
+   "type": "number",
+   "default": 200,
+   "min": 40,
+   "max": 800,
+   "step": 5,
+   "unit": "px",
+   "label": "Profondità delle colonne"
+  },
+  "altezza": {
+   "type": "number",
+   "default": 1300,
+   "min": 200,
+   "max": 4000,
+   "step": 10,
+   "unit": "px",
+   "label": "Altezza delle colonne"
+  },
+  "quotaColonne": {
+   "type": "number",
+   "default": -110,
+   "min": -2000,
+   "max": 2000,
+   "step": 5,
+   "unit": "px",
+   "label": "Y del centro delle colonne (pavimento - altezza/2)"
+  },
+  "pavimento": {
+   "type": "number",
+   "default": 540,
+   "min": 0,
+   "max": 1500,
+   "step": 5,
+   "unit": "px",
+   "label": "Quota del pavimento"
+  },
+  "avanzamento": {
+   "type": "number",
+   "default": 1100,
+   "min": 0,
+   "max": 4000,
+   "step": 10,
+   "unit": "px",
+   "label": "Quanto avanza la camera"
+  },
+  "rollio": {
+   "type": "number",
+   "default": 3,
+   "min": -20,
+   "max": 20,
+   "step": 0.5,
+   "unit": "deg",
+   "label": "Rollio della camera"
+  },
+  "coloreSole": {
+   "type": "color",
+   "default": "#ffd2a0",
+   "label": "Colore del sole"
+  },
+  "coloreCielo": {
+   "type": "color",
+   "default": "#3a1d2a",
+   "label": "Colore del cielo"
+  },
+  "coloreAlone": {
+   "type": "color",
+   "default": "#e8743b",
+   "label": "Alone attorno al sole"
+  },
+  "coloreLuci": {
+   "type": "color",
+   "default": "#ff5a2e",
+   "label": "Colore delle luci pratiche"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power2.inOut",
+   "suggested": [
+    "power2.inOut",
+    "sine.inOut",
+    "power1.inOut"
+   ],
+   "label": "Dolly"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0a0810",
+   "label": "Fondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    },
+    "perspectiveOrigin": "50% 40%",
+    "background": {
+     "template": "radial-gradient(circle at 50% 40%, {coloreSole} 0%, {coloreAlone} 10%, {coloreCielo} 38%, {background} 72%)"
+    }
+   }
+  },
+  {
+   "id": "raggi",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 0,
+    "width": 1080,
+    "height": 1920,
+    "mixBlendMode": "screen",
+    "transformOrigin": "50% 40%",
+    "background": "repeating-conic-gradient(from 0deg at 50% 40%, rgba(255,214,170,0.20) 0deg 3deg, transparent 3deg 9deg, rgba(255,190,140,0.10) 9deg 11deg, transparent 11deg 17deg)",
+    "WebkitMaskImage": "radial-gradient(circle at 50% 40%, #000 0%, rgba(0,0,0,0.6) 25%, transparent 62%)",
+    "maskImage": "radial-gradient(circle at 50% 40%, #000 0%, rgba(0,0,0,0.6) 25%, transparent 62%)"
+   }
+  },
+  {
+   "id": "camera",
+   "type": "group",
+   "parent": "frame",
+   "style": {
+    "perspectiveOrigin": "50% 40%"
+   }
+  },
+  {
+   "id": "mondo",
+   "type": "group",
+   "parent": "camera"
+  },
+  {
+   "id": "pavimento",
+   "type": "shape",
+   "parent": "mondo",
+   "style": {
+    "position": "absolute",
+    "width": 7000,
+    "height": 8200,
+    "background": "repeating-linear-gradient(0deg, rgba(255,200,150,0.10) 0 3px, transparent 3px 170px), linear-gradient(0deg, #2a1a22 0%, #0c0910 100%)"
+   }
+  },
+  {
+   "id": "fronteSx",
+   "type": "repeater",
+   "parent": "mondo",
+   "count": 9,
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "background": {
+     "template": "linear-gradient(180deg, #4a3040 0%, #1b1219 55%, #0d0a10 100%)"
+    },
+    "backfaceVisibility": "hidden"
+   }
+  },
+  {
+   "id": "latoSx",
+   "type": "repeater",
+   "parent": "mondo",
+   "count": 9,
+   "style": {
+    "width": {
+     "param": "profondita",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "background": {
+     "template": "linear-gradient(90deg, #5a2c22 0%, #2a1a20 40%, #120d14 100%)"
+    },
+    "backfaceVisibility": "hidden"
+   }
+  },
+  {
+   "id": "fronteDx",
+   "type": "repeater",
+   "parent": "mondo",
+   "count": 9,
+   "style": {
+    "width": {
+     "param": "larghezza",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "background": {
+     "template": "linear-gradient(180deg, #4a3040 0%, #1b1219 55%, #0d0a10 100%)"
+    },
+    "backfaceVisibility": "hidden"
+   }
+  },
+  {
+   "id": "latoDx",
+   "type": "repeater",
+   "parent": "mondo",
+   "count": 9,
+   "style": {
+    "width": {
+     "param": "profondita",
+     "unit": "px"
+    },
+    "height": {
+     "param": "altezza",
+     "unit": "px"
+    },
+    "background": {
+     "template": "linear-gradient(270deg, #5a2c22 0%, #2a1a20 40%, #120d14 100%)"
+    },
+    "backfaceVisibility": "hidden"
+   }
+  },
+  {
+   "id": "luci",
+   "type": "repeater",
+   "parent": "mondo",
+   "count": 5,
+   "style": {
+    "width": 220,
+    "height": 220,
+    "borderRadius": "50%",
+    "background": {
+     "template": "radial-gradient(circle, #fff 0%, {coloreLuci} 7%, rgba(255,90,46,0.35) 18%, transparent 60%)"
+    }
+   }
+  },
+  {
+   "id": "nebbia",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 0,
+    "width": 1080,
+    "height": 1920,
+    "pointerEvents": "none",
+    "background": {
+     "template": "radial-gradient(ellipse 60% 22% at 50% 41%, {coloreSole} 0%, rgba(255,200,160,0.25) 40%, transparent 75%)"
+    },
+    "mixBlendMode": "screen"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "mondo",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "avanzamento"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "camera",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "rollio",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "rollio"
+     },
+     "easing": "sine.inOut"
+    }
+   ]
+  },
+  {
+   "element": "pavimento",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "pavimento"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "pavimento"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "pavimento",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": -3400
+    },
+    {
+     "t": 1,
+     "value": -3400
+    }
+   ]
+  },
+  {
+   "element": "pavimento",
+   "property": "rotateX",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 90
+    },
+    {
+     "t": 1,
+     "value": 90
+    }
+   ]
+  },
+  {
+   "element": "fronteSx",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "semiLarghezza",
+       "scale": -1
+      },
+      {
+       "param": "quotaColonne"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "semiLarghezza",
+       "scale": -1
+      },
+      {
+       "param": "quotaColonne"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "fronteSx",
+   "property": "translateZ",
+   "unit": "px",
+   "step": {
+    "param": "passo",
+    "scale": -1
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inizio",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inizio",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "latoSx",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "xLato",
+       "scale": -1
+      },
+      {
+       "param": "quotaColonne"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "xLato",
+       "scale": -1
+      },
+      {
+       "param": "quotaColonne"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "latoSx",
+   "property": "translateZ",
+   "unit": "px",
+   "step": {
+    "param": "passo",
+    "scale": -1
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inizioLato",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inizioLato",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "latoSx",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 90
+    },
+    {
+     "t": 1,
+     "value": 90
+    }
+   ]
+  },
+  {
+   "element": "fronteDx",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "semiLarghezza",
+       "scale": 1
+      },
+      {
+       "param": "quotaColonne"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "semiLarghezza",
+       "scale": 1
+      },
+      {
+       "param": "quotaColonne"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "fronteDx",
+   "property": "translateZ",
+   "unit": "px",
+   "step": {
+    "param": "passo",
+    "scale": -1
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inizio",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inizio",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "latoDx",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "xLato",
+       "scale": 1
+      },
+      {
+       "param": "quotaColonne"
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "xLato",
+       "scale": 1
+      },
+      {
+       "param": "quotaColonne"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "latoDx",
+   "property": "translateZ",
+   "unit": "px",
+   "step": {
+    "param": "passo",
+    "scale": -1
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "inizioLato",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "inizioLato",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "latoDx",
+   "property": "rotateY",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": -90
+    },
+    {
+     "t": 1,
+     "value": -90
+    }
+   ]
+  },
+  {
+   "element": "luci",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      {
+       "param": "pavimento",
+       "scale": 0.92
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "pavimento",
+       "scale": 0.92
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "luci",
+   "property": "translateZ",
+   "unit": "px",
+   "step": {
+    "param": "passo",
+    "scale": -2
+   },
+   "keyframes": [
+    {
+     "t": 0,
+     "value": -1450
+    },
+    {
+     "t": 1,
+     "value": -1450
+    }
+   ]
+  },
+  {
+   "element": "luci",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.55
+    },
+    {
+     "t": 0.5,
+     "value": 1,
+     "easing": "sine.inOut"
+    },
+    {
+     "t": 1,
+     "value": 0.7,
+     "easing": "sine.inOut"
+    }
+   ]
+  },
+  {
+   "element": "raggi",
+   "property": "rotate",
+   "unit": "deg",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": -4
+    },
+    {
+     "t": 1,
+     "value": 6,
+     "easing": "sine.inOut"
+    }
+   ]
+  },
+  {
+   "element": "raggi",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.6
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": "sine.inOut"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Camera all'imbocco del corridoio; sole all'orizzonte con i raggi.",
+  "final": "Camera avanzata di `avanzamento` px tra le colonne, rollio opposto."
+ },
+ "constraints": [
+  "Colonne come facce piane (frontale e fianco interno) ripetute con lo step in Z: stessa altezza per tutte (nel tutorial le torri hanno altezze casuali; un ripetitore lineare non le varia). Per variare, due ripetitori sfalsati con altezze diverse.",
+  "Prospettiva bassa (850) = grandangolo: la scena sembra più grande (nel tutorial camera da 20 mm). La camera è il mondo che si muove in verso opposto.",
+  "Luce volumetrica: raggi radiali (repeating-conic-gradient) mascherati e in Screen, al posto di CC Radial Fast Blur su un cielo a gradiente radiale. Luci pratiche: punti luminosi con alone, senza illuminazione reale delle superfici. Ombre e profondità di campo non modellate.",
+  "Parametri geometrici dipendenti (inizioLato = inizio + profondità/2, xLato = semiLarghezza − larghezza/2, quotaColonne = pavimento − altezza/2): vanno aggiornati insieme.",
+  "Valori stimati dal tutorial (passo 300 → 340, camera 20 mm → prospettiva 850). La prima colonna resta davanti alla camera anche a fine dolly (inizio − avanzamento > 0): un piano che passa alle spalle dell'osservatore viene tagliato in modo diverso dai due motori."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "mondo",
+    "property": "translateZ",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "mondo",
+    "property": "translateZ",
+    "equals": 1100,
+    "when": {
+     "avanzamento": 1100
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "Amin Ameri (lettere estruse) e SonduckFilm (oggetti 3D); icone di theSVG (MIT)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "video": [
+  {
+   "id": "SXInx1rlxJI",
+   "titolo": "Smooth 3D Text Morph Animation in After Effects (Amin Ameri)",
+   "url": "https://www.youtube.com/watch?v=SXInx1rlxJI&t=30s",
+   "minuti": [
+    "0:30",
+    "3:30"
+   ]
+  },
+  {
+   "id": "EEs0YY4wE6M",
+   "titolo": "Make Hyper Cinematic 3D Motion Graphics in After Effects (SonduckFilm)",
+   "url": "https://www.youtube.com/watch?v=EEs0YY4wE6M&t=12s",
+   "minuti": [
+    "0:12",
+    "1:46"
+   ]
+  }
+ ],
+ "principio": "Un'icona piatta diventa un oggetto con spessore impilando molte copie della sua silhouette lungo Z (il fianco) e mettendo davanti la faccia illuminata; l'oggetto entra girando su due assi con coda lunga e poi fluttua senza fermarsi.",
+ "passi_ae": [
+  "Advanced 3D: Extrusion Depth 120, bevel angolare (testo) / oggetti estrusi o importati in GLB",
+  "Anchor point al centro della profondità (vista Top) per una rotazione equilibrata",
+  "Camera grandangolare per enfatizzare la profondità",
+  "Rotazione con curva veloce-lenta-veloce, poi assestamento"
+ ],
+ "keywords": [
+  "estrusione",
+  "oggetto 3d",
+  "icona 3d",
+  "forma 3d",
+  "spessore",
+  "svg 3d",
+  "extrude",
+  "3d shape",
+  "theSVG",
+  "rotazione 3d",
+  "fluttua",
+  "logo 3d"
+ ],
+ "related": [
+  "lettere-giro-cambio-parola",
+  "corridoio-colonne-3d-volumetrico",
+  "card-flip-3d",
+  "separazione-z-con-scala"
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "difficolta": "media",
+ "guardato": "27/11: fogli guardati (razzo, cuore vetro, stella spessa): entrata girando su Y e X, fianco estruso visibile di tre quarti, ombra a terra; motori identici"
+}

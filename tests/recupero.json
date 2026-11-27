@@ -289,5 +289,25 @@
  {
   "domanda": "come rifinire una scena 3D con particelle grana e comparse senza opacità",
   "atteso": "finitura-scena-camera-3d"
+ },
+ {
+  "domanda": "icona o forma piatta trasformata in oggetto 3D con spessore che ruota",
+  "atteso": "forma-svg-estrusa-3d"
+ },
+ {
+  "domanda": "corridoio di colonne con luce volumetrica e camera che avanza",
+  "atteso": "corridoio-colonne-3d-volumetrico"
+ },
+ {
+  "domanda": "le lettere girano in 3D e diventano un'altra parola",
+  "atteso": "lettere-giro-cambio-parola"
+ },
+ {
+  "domanda": "testo 3D estruso cromato con riflessi e luci",
+  "atteso": "testo-3d-estruso-illuminazione"
+ },
+ {
+  "domanda": "raggi di luce volumetrici e luci colorate nella scena 3D",
+  "atteso": "luce-volumetrica-luci-pratiche"
  }
 ]
