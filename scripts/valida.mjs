@@ -60,6 +60,7 @@ export function validaSpec(spec, {slugNoti = null} = {}) {
   const ids = new Set(spec.elements.map((e) => e.id));
   if (ids.size !== spec.elements.length) err.push('elements: id duplicati');
   for (const e of spec.elements) if (e.parent && !ids.has(e.parent)) err.push(`elemento ${e.id}: parent "${e.parent}" inesistente`);
+  for (const e of spec.elements) if (e.type === 'svg-text' && spec.elements.find((x) => x.id === e.parent)?.type !== 'svg') err.push(`svg-text ${e.id}: deve stare dentro un elemento svg`);
   for (const e of spec.elements) if (e.type === 'repeater') {
     if (e.count === undefined) err.push(`repeater ${e.id}: manca count`);
     if (spec.elements.some((x) => x.parent === e.id)) err.push(`repeater ${e.id}: non può avere elementi figli (la copia è descritta da style)`);
@@ -85,6 +86,9 @@ export function validaSpec(spec, {slugNoti = null} = {}) {
     if (tr.property === 'shadow' && !tr.shadowColor) err.push(`tracks[${i}]: shadow richiede shadowColor`);
     if (tipoEl === 'path' && !['trim', 'opacity', 'd'].includes(tr.property)) err.push(`tracks[${i}]: su un path sono ammessi solo trim e opacity (sposta il movimento sull'elemento svg)`);
     if (tr.property === 'trim' && tipoEl !== 'path') err.push(`tracks[${i}]: trim si applica solo a elementi path`);
+    if (tipoEl === 'svg-text' && !['opacity', 'startOffset', 'dash'].includes(tr.property)) err.push(`tracks[${i}]: su un svg-text sono ammessi solo opacity, startOffset e dash (i movimenti vanno sull'elemento svg)`);
+    if (['startOffset', 'dash'].includes(tr.property) && tipoEl !== 'svg-text') err.push(`tracks[${i}]: ${tr.property} si applica solo a un elemento svg-text`);
+    if (tr.property === 'startOffset' && !spec.elements.find((e) => e.id === tr.element)?.attrs?.percorso) err.push(`tracks[${i}]: startOffset richiede attrs.percorso (il tracciato del testo)`);
     if (tr.property === 'trim') {
       // il tratteggio riparte a ogni sotto-tracciato: con più "M" i pezzi si disegnerebbero insieme, non in sequenza
       const d = spec.elements.find((e) => e.id === tr.element)?.attrs?.d;

@@ -163,7 +163,7 @@ export function rumore(seme, x) {
 }
 
 /** Proprietà che GSAP non sa interpolare come tween: in HyperFrames richiedono il campionatore (hf-seek). */
-export const PROPRIETA_CAMPIONATE = ['wiggle', 'd', 'chars', 'counter', 'stdDeviation', 'displaceScale', 'baseFrequency', 'seed', 'shift', 'mask', 'maskInv', 'maskPath']; // mask: GSAP interpola male le stringhe radial-gradient (provato con edge-blur-mask: il livello spariva a metà)
+export const PROPRIETA_CAMPIONATE = ['startOffset', 'dash', 'wiggle', 'd', 'chars', 'counter', 'stdDeviation', 'displaceScale', 'baseFrequency', 'seed', 'shift', 'mask', 'maskInv', 'maskPath']; // mask: GSAP interpola male le stringhe radial-gradient (provato con edge-blur-mask: il livello spariva a metà)
 export function richiedeCampionatore(spec, posterize = spec.posterizeFps ? 1 : 0) {
   if (posterize) return true;
   if (spec.tracks.some((t) => PROPRIETA_CAMPIONATE.includes(t.property))) return true;
@@ -270,6 +270,9 @@ export function statoInCss(s) {
   if (s.mask) css.WebkitMaskImage = css.maskImage = maskInCss(s.mask.valore, false);
   if (s.maskInv) css.WebkitMaskImage = css.maskImage = maskInCss(s.maskInv.valore, true);
   if (s.maskPath) Object.assign(css, maskPathInCss(s.maskPath.valore, s.maskPath.maskOpts));
+  // svg-text: `dash` = lunghezza visibile del contorno in px (Stroke con End animato sui contorni delle lettere);
+  // `startOffset` (testo lungo un tracciato) è un attributo di <textPath>, lo applicano gli adapter.
+  if (s.dash) { css.strokeDasharray = `${Math.max(0, s.dash.valore)} 100000`; css.strokeDashoffset = 0; }
   if (s.color) css.color = s.color.valore;
   if (s.background) css.backgroundColor = s.background.valore;
   return css;
@@ -390,6 +393,7 @@ export function stileBase(el) {
     grain: {position: 'absolute', inset: 0, pointerEvents: 'none'},
     image: {display: 'block', flexShrink: 0, backgroundSize: 'cover', backgroundPosition: 'center'},
     svg: {display: 'block', overflow: 'visible', flexShrink: 0},
+    'svg-text': {}, // testo SVG dentro un elemento svg: posizione e stile dagli attributi (x, y, fontSize, fill, stroke…)
     path: {},
   }[el.type] || {};
   // Ordine dei livelli come in After Effects: ogni elemento è posizionato e ha z-index pari alla sua posizione nell'elenco, così un figlio

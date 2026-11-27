@@ -1,7 +1,7 @@
 ---
 type: fonte
 slug: smertimba-testi
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Fonte: smertimba-testi
 
@@ -37,7 +37,7 @@ Le voci già in libreria sono collegate con [[link]]; le altre sono in `catalogo
 - [[lettere-quattro-direzioni-scie]] (nuova, 1 video): Ogni lettera è un livello: la prima entra da sinistra, l'ultima da destra, quelle centrali dall'alto e dal basso arrivando stirate in verticale (anchor sul bordo opposto) e tornando al 100% in 20 frame con un rimbalzo inerziale; tratti bianchi (44 px) che si disegnano e si cancellano in 15 frame fanno da scie di velocità.
 - [[onda-lettere-loop]] (nuova, 1 video): Animatore di posizione Y -50/-100 con range Shape Smooth che scorre da -100% a +100% in 2 s, un secondo uguale sfasato di 1 s, loopOut su entrambi: un'onda (o un rimbalzo) attraversa la parola all'infinito.
 - [[number-counter-expression]] (variante, 1 video): Uno Slider Control in secondi (60 → 0 su tutta la comp) letto da un'espressione su Source Text, formattata in minuti e secondi a due cifre.
-- `testo-lungo-percorso` (nuova, 1 video): Una maschera curva tracciata con la penna diventa il percorso del testo (Path Options), Perpendicular to Path attivo; First Margin animato in 5 s da fuori schermo all'altro lato fa scorrere le lettere lungo la curva; funziona anche su un'ellisse.
+- [[testo-lungo-percorso]] (nuova, 1 video): Una maschera curva tracciata con la penna diventa il percorso del testo (Path Options), Perpendicular to Path attivo; First Margin animato in 5 s da fuori schermo all'altro lato fa scorrere le lettere lungo la curva; funziona anche su un'ellisse.
 - [[trim-path-draw]] (variante, 1 video): Maschere aperte ricalcate al centro del tratto di ogni lettera di un font corsivo; l'effetto Stroke (Reveal Original Image, All Masks, Stroke Sequentially, brush 30) con End 0 → 100% in 2 s scopre il testo come scritto a mano.
 - `contorno-luminoso-bagliori` (nuova, 1 video): Create Masks from Text: l'effetto Stroke (brush 4, hardness 100, tutte le maschere insieme) disegna i contorni di tutte le lettere con End 0 → 100% in 2 s; un lens flare in Screen per ogni contorno segue la punta del tratto, entra ed esce in 10 frame.
 - [[text-glow]] (variante, 1 video): Sette Drop Shadow con distanza 0, opacità 100 e softness 10, 50, 100, 200, 400, 1000, 2000 (l'ultima al 50%) su un font sottile danno un neon morbido; il colore viene da un solo Color Control.
@@ -98,7 +98,7 @@ Le voci già in libreria sono collegate con [[link]]; le altre sono in `catalogo
 - [Dynamic Text Animation Tutorial in After Effects | Motion Graphics Tutorial](https://www.youtube.com/watch?v=hs5ikCOqCG0): [[lettere-quattro-direzioni-scie]]
 - [Make Text Bounce Infinitely With This Trick in After Effects](https://www.youtube.com/watch?v=NDJgK1bJq04): [[onda-lettere-loop]]
 - [Countdown Timer Tutorial in After Effects](https://www.youtube.com/watch?v=99FUeOo4fiQ): [[number-counter-expression]]
-- [Text Along Path Tutorial in After Effects | Text On Path](https://www.youtube.com/watch?v=_CEpgznn-XU): `testo-lungo-percorso`
+- [Text Along Path Tutorial in After Effects | Text On Path](https://www.youtube.com/watch?v=_CEpgznn-XU): [[testo-lungo-percorso]]
 - [Handwriting Text Effect Animation Tutorial in After Effects | Write On Effect](https://www.youtube.com/watch?v=Z-adNJoI-Xw): [[trim-path-draw]]
 - [Light Stroke Text Tutorial in After Effects | Text Reveal | Text Animation](https://www.youtube.com/watch?v=hfCAdQQJrqw): `contorno-luminoso-bagliori`
 - [Easy Neon Glow Tutorial in After Effects | No Plugins](https://www.youtube.com/watch?v=gsihkt5sO2w): [[text-glow]]

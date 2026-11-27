@@ -21,7 +21,9 @@ const DISPONIBILI = new Set(['translate', 'opacity', 'scale', 'rotate', 'blur', 
   'mask-shape', 'chromatic-aberration', 'morph', 'image', 'expression-bounce', 'cursor', 'shake', 'zoom', 'light-leak', 'typewriter', 'counter',
   // 23/11: repeater, clip; 26/11 (Smertimba): ordine dello stagger (staggerOrder), step centrato e per keyframe (tracking), scaleX/scaleY,
   // testo che ritaglia un'immagine (backgroundClip: text, come text-gradient-fill)
-  'repeater', 'clip', 'stagger-order', 'step-center', 'scale-xy', 'text-clip']);
+  'repeater', 'clip', 'stagger-order', 'step-center', 'scale-xy', 'text-clip',
+  // 27/11: svg-text con textPath (startOffset) e tratteggio dei contorni delle lettere (dash)
+  'text-path', 'text-outline-path']);
 const catalogo = JSON.parse(fs.readFileSync(path.join(DIR, 'catalogo.json'), 'utf8'));
 const esistenti = new Set(fs.readdirSync(path.join(VAULT, 'library/techniques')));
 const idUsati = new Set(fs.readdirSync(path.join(VAULT, 'library/techniques')).map((s) => {

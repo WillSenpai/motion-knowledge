@@ -15,7 +15,7 @@ const STATI = ['not_implemented', 'discovered', 'analyzed', 'prototyped', 'imple
 const TIPI = {requires: 'REQUIRES', related: 'RELATED_TO', composable_with: 'COMPOSABLE_WITH', alternative_to: 'ALTERNATIVE_TO', derived_from: 'DERIVED_FROM', replaced_by: 'REPLACED_BY', techniques: 'COMPOSED_OF'};
 
 const voci = [], avvisi = [];
-for (const [cartella, tipo] of [['techniques', 'technique'], ['knowledge', 'knowledge'], ['recipes', 'recipe']]) {
+for (const [cartella, tipo] of [['techniques', 'technique'], ['knowledge', 'knowledge'], ['knowledge/copy-voice', 'knowledge'], ['recipes', 'recipe']]) {
   const dir = path.join(VAULT, cartella);
   if (!fs.existsSync(dir)) continue;
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.md'))) {

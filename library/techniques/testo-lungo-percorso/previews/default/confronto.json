@@ -1,0 +1,45 @@
+{
+  "compId": "testo-lungo-percorso",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999959,
+      "psnr": 65.46,
+      "uguale": true
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.999972,
+      "psnr": 66.37,
+      "uguale": true
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.999983,
+      "psnr": 66.83,
+      "uguale": true
+    },
+    {
+      "frame": 75,
+      "secondi": 2.5,
+      "ssim": 0.999977,
+      "psnr": 66.31,
+      "uguale": true
+    },
+    {
+      "frame": 149,
+      "secondi": 4.9667,
+      "ssim": 0.999959,
+      "psnr": 65.46,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T09:11:21.725Z",
+  "ssimMinimo": 0.999959,
+  "psnrMinimo": 65.46,
+  "uguale": true
+}

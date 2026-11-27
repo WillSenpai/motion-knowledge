@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-27T09:02:32.703Z",
+  "generato": "2026-11-27T09:47:59.381Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -2948,6 +2948,71 @@
           "library/techniques/contenuto-track-matte-frame/previews/cerchio/foglio.jpg",
           "library/techniques/contenuto-track-matte-frame/previews/dal-basso-con-bordo/foglio.jpg",
           "library/techniques/contenuto-track-matte-frame/previews/default/foglio.jpg"
+        ]
+      }
+    },
+    {
+      "id": "motion-250",
+      "slug": "contorni-lettere-tratto-flare",
+      "name": "Contorni delle lettere disegnati a tratto, con flare",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "disegnano",
+        "flare",
+        "contorno",
+        "outline",
+        "tratto",
+        "disegna le lettere",
+        "stroke",
+        "lens flare",
+        "light stroke",
+        "create masks from text",
+        "contorni",
+        "lettere"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/contorni-lettere-tratto-flare.md",
+      "updated": "2026-11-27",
+      "relazioni": {
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/contorni-lettere-tratto-flare/previews/blu/confronto.json",
+          "library/techniques/contorni-lettere-tratto-flare/previews/default/confronto.json",
+          "library/techniques/contorni-lettere-tratto-flare/previews/lento/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/contorni-lettere-tratto-flare/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "contorni-lettere-tratto-flare",
+            "contorni-lettere-tratto-flare--blu",
+            "contorni-lettere-tratto-flare--lento"
+          ]
+        },
+        "hyperframes": "library/techniques/contorni-lettere-tratto-flare/hyperframes",
+        "test": [
+          "library/techniques/contorni-lettere-tratto-flare/tests/blu.params.json",
+          "library/techniques/contorni-lettere-tratto-flare/tests/lento.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/contorni-lettere-tratto-flare/previews/blu/foglio.jpg",
+          "library/techniques/contorni-lettere-tratto-flare/previews/default/foglio.jpg",
+          "library/techniques/contorni-lettere-tratto-flare/previews/lento/foglio.jpg"
         ]
       }
     },
@@ -12671,6 +12736,74 @@
       }
     },
     {
+      "id": "motion-249",
+      "slug": "testo-lungo-percorso",
+      "name": "Testo che viaggia lungo un percorso",
+      "type": "technique",
+      "category": "testo",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "testo",
+        "che",
+        "viaggia",
+        "lungo",
+        "percorso",
+        "tracciato",
+        "curva",
+        "text on path",
+        "path options",
+        "first margin",
+        "cerchio",
+        "onda",
+        "testo che gira",
+        "segue la linea",
+        "textPath"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "testo"
+      ],
+      "note": "techniques/testo-lungo-percorso.md",
+      "updated": "2026-11-27",
+      "relazioni": {
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/testo-lungo-percorso/previews/cerchio/confronto.json",
+          "library/techniques/testo-lungo-percorso/previews/default/confronto.json",
+          "library/techniques/testo-lungo-percorso/previews/senza-guida/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/testo-lungo-percorso/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "testo-lungo-percorso",
+            "testo-lungo-percorso--cerchio",
+            "testo-lungo-percorso--senza-guida"
+          ]
+        },
+        "hyperframes": "library/techniques/testo-lungo-percorso/hyperframes",
+        "test": [
+          "library/techniques/testo-lungo-percorso/tests/cerchio.params.json",
+          "library/techniques/testo-lungo-percorso/tests/senza-guida.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/testo-lungo-percorso/previews/cerchio/foglio.jpg",
+          "library/techniques/testo-lungo-percorso/previews/default/foglio.jpg",
+          "library/techniques/testo-lungo-percorso/previews/senza-guida/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-139",
       "slug": "testo-particelle-wipe",
       "name": "Testo in particelle con wipe",
@@ -19709,6 +19842,36 @@
       "a": "library/techniques/contenuto-track-matte-frame/previews/default/confronto.json"
     },
     {
+      "da": "contorni-lettere-tratto-flare",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "contorni-lettere-tratto-flare",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "contorni-lettere-tratto-flare",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "contorni-lettere-tratto-flare",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/contorni-lettere-tratto-flare/previews/blu/confronto.json"
+    },
+    {
+      "da": "contorni-lettere-tratto-flare",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/contorni-lettere-tratto-flare/previews/default/confronto.json"
+    },
+    {
+      "da": "contorni-lettere-tratto-flare",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/contorni-lettere-tratto-flare/previews/lento/confronto.json"
+    },
+    {
       "da": "counter-rotating-frame-push",
       "tipo": "REQUIRES",
       "a": "easing-curves"
@@ -25257,6 +25420,36 @@
       "da": "testo-fantasma-gigante-sfondo",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/testo-fantasma-gigante-sfondo/previews/notte/confronto.json"
+    },
+    {
+      "da": "testo-lungo-percorso",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "testo-lungo-percorso",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "testo-lungo-percorso",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "testo-lungo-percorso",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-lungo-percorso/previews/cerchio/confronto.json"
+    },
+    {
+      "da": "testo-lungo-percorso",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-lungo-percorso/previews/default/confronto.json"
+    },
+    {
+      "da": "testo-lungo-percorso",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-lungo-percorso/previews/senza-guida/confronto.json"
     },
     {
       "da": "testo-particelle-wipe",

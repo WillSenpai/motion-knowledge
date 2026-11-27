@@ -1,0 +1,339 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-250",
+ "slug": "contorni-lettere-tratto-flare",
+ "name": "Contorni delle lettere disegnati a tratto, con flare",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "I contorni di tutte le lettere si disegnano insieme come un tratto sottile (Create Masks from Text + Stroke «On Transparent» con End 0 → 100%, non sequenziale), con un alone; due flare (lens flare in Screen) attraversano la parola mentre si disegna, compaiono in 10 fotogrammi e si spengono negli ultimi 10.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "tratto": "px di contorno disegnato per ogni contorno di lettera",
+  "fontSize": "px"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "LIGHT",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 60,
+   "min": 20,
+   "max": 600,
+   "label": "Durata (fotogrammi)"
+  },
+  "lunghezzaTratto": {
+   "type": "number",
+   "default": 1600,
+   "min": 200,
+   "max": 6000,
+   "step": 10,
+   "unit": "px",
+   "label": "Contorno disegnato a fine animazione (px, ≥ contorno più lungo)"
+  },
+  "spessore": {
+   "type": "number",
+   "default": 4,
+   "min": 1,
+   "max": 20,
+   "step": 0.5,
+   "unit": "px",
+   "label": "Spessore del tratto"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "power1.inOut",
+   "suggested": [
+    "linear",
+    "power1.inOut",
+    "power2.inOut"
+   ],
+   "label": "Curva del disegno"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 230,
+   "min": 40,
+   "max": 500,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#fff4e0",
+   "label": "Colore del tratto"
+  },
+  "coloreFlare": {
+   "type": "color",
+   "default": "#ffb27a",
+   "label": "Colore dei flare"
+  },
+  "background": {
+   "type": "color",
+   "default": "#07080c",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "tela",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920
+   },
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 0,
+    "filter": {
+     "template": "drop-shadow(0 0 6px {coloreFlare}) drop-shadow(0 0 18px {coloreFlare})"
+    }
+   }
+  },
+  {
+   "id": "contorni",
+   "type": "svg-text",
+   "parent": "tela",
+   "text": {
+    "param": "text"
+   },
+   "attrs": {
+    "x": 540,
+    "y": 960,
+    "textAnchor": "middle",
+    "dominantBaseline": "middle",
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize"
+    },
+    "fill": "none",
+    "stroke": {
+     "param": "color"
+    },
+    "strokeWidth": {
+     "param": "spessore"
+    },
+    "strokeLinejoin": "round",
+    "strokeLinecap": "round"
+   }
+  },
+  {
+   "id": "flare1",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 810,
+    "width": 300,
+    "height": 300,
+    "borderRadius": "50%",
+    "mixBlendMode": "screen",
+    "background": {
+     "template": "radial-gradient(circle, #ffffff 0%, {coloreFlare} 18%, transparent 62%)"
+    }
+   }
+  },
+  {
+   "id": "flare2",
+   "type": "shape",
+   "parent": "frame",
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 880,
+    "width": 220,
+    "height": 220,
+    "borderRadius": "50%",
+    "mixBlendMode": "screen",
+    "background": {
+     "template": "radial-gradient(circle, #ffffff 0%, {coloreFlare} 18%, transparent 62%)"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "contorni",
+   "property": "dash",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "lunghezzaTratto"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "flare1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      90,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      690,
+      -60
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "flare1",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.17,
+     "value": 1,
+     "easing": "power1.out"
+    },
+    {
+     "t": 0.83,
+     "value": 1
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "power1.in"
+    }
+   ]
+  },
+  {
+   "element": "flare2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      760,
+      40
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      160,
+      -10
+     ],
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  },
+  {
+   "element": "flare2",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.17,
+     "value": 0.85,
+     "easing": "power1.out"
+    },
+    {
+     "t": 0.83,
+     "value": 0.85
+    },
+    {
+     "t": 1,
+     "value": 0,
+     "easing": "power1.in"
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Nessun tratto visibile, bagliori spenti.",
+  "final": "Contorni di tutte le lettere completi; bagliori spenti."
+ },
+ "constraints": [
+  "Il tratto è un tratteggio (stroke-dasharray) sul testo SVG: ogni contorno di ogni lettera si disegna dal suo punto d'inizio, tutti insieme (Stroke Sequentially spento). Il motore non conosce la lunghezza dei contorni: lunghezzaTratto deve superare il contorno più lungo, e i contorni corti finiscono prima dei lunghi (in After Effects End è in % di ogni maschera).",
+  "I lens flare di After Effects seguono la punta di ogni maschera: qui sono approssimati da due bagliori radiali in Screen che attraversano la parola in versi opposti, con entrata e uscita di 10 fotogrammi come nel tutorial.",
+  "Brush 4 px, durata 2 s e flare 10 fotogrammi dal tutorial; colori, bagliore del tratto e percorsi dei flare stimati."
+ ],
+ "requires": [],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "contorni",
+    "property": "dash",
+    "equals": 0
+   },
+   {
+    "frame": "end",
+    "element": "contorni",
+    "property": "dash",
+    "equals": 1600,
+    "when": {
+     "lunghezzaTratto": 1600
+    }
+   },
+   {
+    "frame": "end",
+    "element": "flare1",
+    "property": "opacity",
+    "equals": 0
+   }
+  ]
+ }
+}

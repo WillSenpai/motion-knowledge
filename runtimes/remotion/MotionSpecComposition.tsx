@@ -31,6 +31,19 @@ export const AlberoSpec: React.FC<{R: Risolta; f: number}> = ({R, f}) => {
         </svg>
       );
     }
+    if (el.type === 'svg-text') {
+      // testo SVG; con attrs.percorso il testo scorre lungo quel tracciato (<textPath>, startOffset in %)
+      const {percorso, ...attr} = el.attributi || {};
+      const stT = statoElemento(R, el.id, f) as Record<string, any>;
+      return (
+        <g key={el.id}>
+          {percorso ? <defs><path id={`${el.id}-percorso`} d={percorso} /></defs> : null}
+          <text {...attr} style={{...stile, ...statoInCss(stT)} as React.CSSProperties}>
+            {percorso ? <textPath href={`#${el.id}-percorso`} startOffset={`${stT.startOffset ? stT.startOffset.valore : 0}%`}>{el.testo}</textPath> : el.testo}
+          </text>
+        </g>
+      );
+    }
     if (el.type === 'path') {
       // pathLength=1: le proprietà trim lavorano in frazioni della lunghezza del tracciato
       const stP = statoElemento(R, el.id, f) as Record<string, any>;

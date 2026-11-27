@@ -53,7 +53,7 @@
         "required": ["id", "type"],
         "properties": {
           "id": {"type": "string"},
-          "type": {"enum": ["frame", "mask", "text", "text-split", "shape", "svg", "path", "group", "grain", "filter", "image", "repeater"]},
+          "type": {"enum": ["frame", "mask", "text", "text-split", "shape", "svg", "path", "svg-text", "group", "grain", "filter", "image", "repeater"]},
           "parent": {"type": "string"},
           "count": {"description": "repeater: numero di copie (intero o {param})"},
           "split": {"description": "chars | words, oppure {param} di un enum con queste opzioni"},
@@ -70,7 +70,7 @@
         "additionalProperties": false,
         "properties": {
           "element": {"type": "string"},
-          "property": {"enum": ["translate", "translateZ", "rotateX", "rotateY", "opacity", "scale", "scaleX", "scaleY", "rotate", "blur", "trim", "clip", "clipCircle", "color", "background", "shadow", "wiggle", "width", "height", "radius", "bgPos", "chars", "counter", "stdDeviation", "displaceScale", "baseFrequency", "seed", "shift", "mask", "maskInv", "maskPath", "d"]},
+          "property": {"enum": ["translate", "translateZ", "rotateX", "rotateY", "opacity", "scale", "scaleX", "scaleY", "rotate", "blur", "trim", "clip", "clipCircle", "color", "background", "shadow", "wiggle", "width", "height", "radius", "bgPos", "chars", "counter", "stdDeviation", "displaceScale", "baseFrequency", "seed", "shift", "mask", "maskInv", "maskPath", "d", "startOffset", "dash"]},
           "decimals": {"type": "integer"}, "prefix": {"type": "string"}, "suffix": {"type": "string"},
           "seed": {"description": "seme del rumore per wiggle e dell'ordine casuale dello stagger (numero o {param})"},
           "step": {"description": "repeater/text-split: incremento per copia, valore_i = valore + passo × i (numero o vettore, anche {param})"},

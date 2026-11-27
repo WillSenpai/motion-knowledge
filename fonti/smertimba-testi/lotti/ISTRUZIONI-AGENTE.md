@@ -57,3 +57,8 @@ Esempio completo e validato: `motion-knowledge/library/techniques/tracking-colla
 - **Testo che ritaglia un'immagine o un video**: stile del testo con `backgroundImage` (parametro immagine con gradiente di ripiego, come `text-gradient-fill`), `WebkitBackgroundClip: "text"`, `backgroundClip: "text"`, `color: "transparent"`.
 - **Rimbalzo da espressione (overshoot/inertial bounce)**: `spring(...)` o `back.out(...)` come easing, oppure keyframe espliciti con ampiezza decrescente; dichiara l'approssimazione.
 - Più animatori di After Effects sulla stessa proprietà si sommano: nel motore scrivi una sola traccia con i keyframe risultanti (es. pop con superamento: 0 → 1.5 → 1), non due tracce sulla stessa proprietà.
+
+## Testo SVG: percorso e contorni (27/11)
+Elemento `svg-text` (figlio di un `svg`): testo SVG con attributi `x`, `y`, `textAnchor`, `fontFamily`, `fontSize`, `fill`, `stroke`, `strokeWidth`. Tracce ammesse: `opacity`, `startOffset`, `dash`.
+- **Testo lungo un tracciato** (Path Options, First Margin): `attrs.percorso` = tracciato SVG, traccia `startOffset` in `%`. Esempio: `testo-lungo-percorso`.
+- **Contorni che si disegnano** (Create Masks from Text + Stroke): `fill: none`, `stroke`, traccia `dash` = px di contorno visibili (0 → oltre il contorno più lungo). Esempio: `contorno-luminoso-bagliori`.

@@ -1,0 +1,51 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "smertimba-testi: 1 video (voce di catalogo «testo-lungo-percorso»)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale dei video incluso",
+ "catalogo": {
+  "fonte": "smertimba-testi",
+  "voce": "testo-lungo-percorso",
+  "esito": "nuova",
+  "rif": null,
+  "frequenza": 1
+ },
+ "video": [
+  {
+   "id": "_CEpgznn-XU",
+   "titolo": "Text Along Path Tutorial in After Effects | Text On Path (smertimba-testi)",
+   "url": "https://www.youtube.com/watch?v=_CEpgznn-XU&t=0s",
+   "minuti": [
+    "0:00",
+    "2:05"
+   ]
+  }
+ ],
+ "principio": "Una maschera curva tracciata con la penna diventa il percorso del testo (Path Options), Perpendicular to Path attivo; First Margin animato in 5 s da fuori schermo all'altro lato fa scorrere le lettere lungo la curva; funziona anche su un'ellisse.",
+ "passi_ae": [
+  "Pen tool sul testo: maschera curva",
+  "Text > Path Options > Path: Mask 1",
+  "Perpendicular to Path on, Force Alignment off",
+  "First Margin: da fuori a sinistra → fuori a destra in 5 s",
+  "Motion blur"
+ ],
+ "keywords": [
+  "testo",
+  "che",
+  "viaggia",
+  "lungo",
+  "percorso",
+  "tracciato",
+  "curva",
+  "text on path",
+  "path options",
+  "first margin",
+  "cerchio",
+  "onda",
+  "testo che gira",
+  "segue la linea",
+  "textPath"
+ ],
+ "related": [],
+ "difficolta": "intermediate",
+ "guardato": "27/11: fogli default e cerchio guardati; il testo scorre lungo l'onda e attorno al cerchio con le lettere orientate sulla curva; motori identici"
+}

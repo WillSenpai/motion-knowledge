@@ -35,6 +35,23 @@ export function costruisciDom(R, contenitore) {
         nodi[e.id] = {filtro: true, prim, tipo: e.attributi.tipo, attributi: e.attributi};
         continue;
       }
+      if (e.type === 'svg-text') {
+        // testo SVG; con attrs.percorso il testo scorre lungo quel tracciato (<textPath>, startOffset in %)
+        const {percorso, ...attr} = e.attributi || {};
+        const g = document.createElementNS(SVG_NS, 'g');
+        const t = document.createElementNS(SVG_NS, 'text');
+        t.setAttribute('data-elemento', e.id);
+        for (const [k, v] of Object.entries(attr)) t.setAttribute(kebab(k), String(v));
+        if (percorso) {
+          const defs = document.createElementNS(SVG_NS, 'defs'), p = document.createElementNS(SVG_NS, 'path');
+          p.setAttribute('id', `${e.id}-percorso`); p.setAttribute('d', percorso); defs.appendChild(p); g.appendChild(defs);
+          const tp = document.createElementNS(SVG_NS, 'textPath');
+          tp.setAttribute('href', `#${e.id}-percorso`); tp.textContent = e.testo ?? ''; t.appendChild(tp); t._percorso = tp;
+        } else t.textContent = e.testo ?? '';
+        g.appendChild(t); host.appendChild(g);
+        nodi[e.id] = t;
+        continue;
+      }
       const svg = e.type === 'svg' || e.type === 'path';
       const el = svg ? document.createElementNS(SVG_NS, e.type) : document.createElement('div');
       el.setAttribute('data-elemento', e.id);
@@ -154,6 +171,7 @@ export function campionatore(segmenti, nodi) {
         Object.assign(n.style, statoInCss(st));
         if (st.chars || st.counter) n.textContent = testoCampionato(e, st, (st.chars || st.counter).formato);
         if (st.d) n.setAttribute('d', st.d.valore); // morph: valore già interpolato dal motore condiviso
+        if (st.startOffset && n._percorso) n._percorso.setAttribute('startOffset', `${st.startOffset.valore}%`); // testo lungo un tracciato
       }
     }
   };

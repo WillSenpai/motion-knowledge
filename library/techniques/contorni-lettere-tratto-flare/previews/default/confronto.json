@@ -1,0 +1,59 @@
+{
+  "compId": "contorni-lettere-tratto-flare",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999855,
+      "psnr": 53.42,
+      "uguale": true
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999371,
+      "psnr": 46.46,
+      "uguale": true
+    },
+    {
+      "frame": 10,
+      "secondi": 0.3333,
+      "ssim": 0.999329,
+      "psnr": 45.74,
+      "uguale": true
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.998459,
+      "psnr": 40.93,
+      "uguale": true
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.997409,
+      "psnr": 37.48,
+      "uguale": true
+    },
+    {
+      "frame": 49,
+      "secondi": 1.6333,
+      "ssim": 0.997263,
+      "psnr": 37.61,
+      "uguale": true
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 0.99705,
+      "psnr": 36.38,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T09:46:24.816Z",
+  "ssimMinimo": 0.99705,
+  "psnrMinimo": 36.38,
+  "uguale": true
+}

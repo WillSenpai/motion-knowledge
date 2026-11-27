@@ -1,0 +1,248 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-249",
+ "slug": "testo-lungo-percorso",
+ "name": "Testo che viaggia lungo un percorso",
+ "category": "testo",
+ "version": "1.0.0",
+ "description": "Il testo segue un tracciato curvo (Path Options di After Effects con Perpendicular to Path: ogni lettera si orienta lungo la curva) e lo percorre da fuori quadro a sinistra a fuori quadro a destra animando la posizione sul tracciato (First Margin → startOffset di <textPath>). Il tracciato può restare invisibile o comparire come linea guida.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "avanzamento": "% della lunghezza del tracciato (startOffset)",
+  "fontSize": "px"
+ },
+ "parameters": {
+  "text": {
+   "type": "string",
+   "default": "IL TESTO SEGUE LA CURVA",
+   "label": "Testo"
+  },
+  "durationInFrames": {
+   "type": "integer",
+   "default": 150,
+   "min": 20,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "percorso": {
+   "type": "string",
+   "default": "M -1500 1080 C -900 760, -400 1260, 100 1000 S 700 760, 1000 960 S 1500 1140, 2100 900",
+   "label": "Tracciato SVG (spazio 1080x1920)"
+  },
+  "partenza": {
+   "type": "number",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 0.5,
+   "unit": "%",
+   "label": "Posizione iniziale sul tracciato (%)"
+  },
+  "arrivo": {
+   "type": "number",
+   "default": 100,
+   "min": 0,
+   "max": 200,
+   "step": 0.5,
+   "unit": "%",
+   "label": "Posizione finale sul tracciato (%)"
+  },
+  "easing": {
+   "type": "easing",
+   "default": "linear",
+   "suggested": [
+    "linear",
+    "power2.inOut",
+    "power3.out"
+   ],
+   "label": "Curva del movimento"
+  },
+  "guida": {
+   "type": "number",
+   "default": 0.25,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "label": "Opacità della linea guida (0 = invisibile)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 92,
+   "min": 12,
+   "max": 400,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione (px)"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "coloreGuida": {
+   "type": "color",
+   "default": "#e8743b",
+   "label": "Colore della linea guida"
+  },
+  "background": {
+   "type": "color",
+   "default": "#101318",
+   "label": "Sfondo"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "param": "background"
+    }
+   }
+  },
+  {
+   "id": "tela",
+   "type": "svg",
+   "parent": "frame",
+   "attrs": {
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920
+   },
+   "style": {
+    "position": "absolute",
+    "left": 0,
+    "top": 0
+   }
+  },
+  {
+   "id": "guida",
+   "type": "path",
+   "parent": "tela",
+   "attrs": {
+    "d": {
+     "param": "percorso"
+    },
+    "fill": "none",
+    "stroke": {
+     "param": "coloreGuida"
+    },
+    "strokeWidth": 4,
+    "strokeLinecap": "round"
+   }
+  },
+  {
+   "id": "scritta",
+   "type": "svg-text",
+   "parent": "tela",
+   "text": {
+    "param": "text"
+   },
+   "attrs": {
+    "percorso": {
+     "param": "percorso"
+    },
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "fontSize": {
+     "param": "fontSize"
+    },
+    "fill": {
+     "param": "color"
+    },
+    "dominantBaseline": "middle"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "guida",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "guida"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "guida"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scritta",
+   "property": "startOffset",
+   "unit": "%",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "partenza"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "arrivo"
+     },
+     "easing": {
+      "param": "easing"
+     }
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Testo all'inizio del tracciato, fuori quadro a sinistra (il tracciato parte a x -1500).",
+  "final": "Testo in fondo al tracciato (startOffset 100%): le lettere oltre la fine del tracciato non si disegnano, quindi è uscito a destra."
+ },
+ "constraints": [
+  "First Margin di After Effects → startOffset in % della lunghezza del tracciato (in AE è in pixel). Perpendicular to Path è il comportamento predefinito di <textPath>; Force Alignment non è modellato.",
+  "Le lettere fuori dal tracciato non si disegnano: per far entrare il testo da fuori quadro il tracciato inizia e finisce fuori quadro.",
+  "Durata 5 s dal tutorial; tracciato, corpo e linea guida stimati. Easing lineare: il tutorial non applica easy ease al margine.",
+  "Motion blur non modellato."
+ ],
+ "requires": [],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "scritta",
+    "property": "startOffset",
+    "equals": 0,
+    "when": {
+     "partenza": 0
+    }
+   },
+   {
+    "frame": "end",
+    "element": "scritta",
+    "property": "startOffset",
+    "equals": 100,
+    "when": {
+     "arrivo": 100
+    }
+   }
+  ]
+ }
+}

@@ -273,5 +273,13 @@
  {
   "domanda": "titolo da trailer di film con riflessi, tracking che si stringe e flare",
   "atteso": "titolo-trailer-cinematografico"
+ },
+ {
+  "domanda": "testo che scorre lungo una linea curva o attorno a un cerchio",
+  "atteso": "testo-lungo-percorso"
+ },
+ {
+  "domanda": "i contorni delle lettere si disegnano come tratti di luce con bagliori",
+  "atteso": "contorni-lettere-tratto-flare"
  }
 ]
