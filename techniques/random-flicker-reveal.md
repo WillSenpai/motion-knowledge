@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["lampi","casuali","delle","lettere","flicker","reveal","random","lampeggio","sfarfallio","neon","contorno","glow","bagliore","scatti","casuale"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Lampi casuali delle lettere (flicker reveal)
 
@@ -139,4 +139,4 @@ Anteprime: [default](../library/techniques/random-flicker-reveal/previews/defaul
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

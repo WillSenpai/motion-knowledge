@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["spot","colorati","livelli","che","ignorano","luci","contrasto"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Spot colorati e testo che ignora le luci
 
@@ -144,4 +144,4 @@ Anteprime: [blu-rosso](../library/techniques/spot-colorati-contrasto/previews/bl
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

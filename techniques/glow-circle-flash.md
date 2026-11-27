@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["cerchio","con","glow","che","esplode","circle","flash"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Cerchio con glow che esplode
 
@@ -138,4 +138,4 @@ Anteprime: [ambra](../library/techniques/glow-circle-flash/previews/ambra/foglio
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

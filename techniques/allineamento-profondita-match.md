@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["allineamento","copiando","posizione","scala","profondita","match"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Allineamento 3D copiando posizione e scala
 
@@ -136,7 +136,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9999 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9998 |
 | Estetica | fogli guardati | no (solo controlli automatici) |
 | Video | render | non eseguito (serve approvazione) |
 
@@ -148,4 +148,4 @@ Anteprime: [default](../library/techniques/allineamento-profondita-match/preview
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

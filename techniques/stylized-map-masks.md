@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["mappa","stilizzata","maschere","forma libera","penna","continenti","mask path","duplicato","specchiato","stylized","map","masks"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Mappa stilizzata con maschere a forma libera
 
@@ -119,4 +119,4 @@ Anteprime: [default](../library/techniques/stylized-map-masks/previews/default/f
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

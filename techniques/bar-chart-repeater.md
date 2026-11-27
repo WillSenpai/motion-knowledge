@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["grafico","barre","bar","chart","repeater"]
 tags: [motion-design, after-effects-inspired, grafico]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Grafico a barre (Repeater)
 
@@ -137,4 +137,4 @@ Anteprime: [default](../library/techniques/bar-chart-repeater/previews/default/f
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

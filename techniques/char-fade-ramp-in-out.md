@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["dissolvenza","rampa","delle","lettere","entrata","uscita","char","fade","ramp","out","accensione","spegnimento","sinistra destra","entrata e uscita","fade in fade out","in"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Dissolvenza a rampa delle lettere, entrata e uscita
 
@@ -130,4 +130,4 @@ Anteprime: [default](../library/techniques/char-fade-ramp-in-out/previews/defaul
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

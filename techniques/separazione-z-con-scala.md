@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["separazione","profondità","con","scala","compensata","z"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Separazione in profondità con scala compensata
 
@@ -145,7 +145,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9966 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9962 |
 | Estetica | fogli guardati | no (solo controlli automatici) |
 | Video | render | non eseguito (serve approvazione) |
 
@@ -157,4 +157,4 @@ Anteprime: [default](../library/techniques/separazione-z-con-scala/previews/defa
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

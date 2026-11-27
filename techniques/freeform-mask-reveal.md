@@ -22,7 +22,7 @@ replaced_by: []
 keywords: ["maschera","forma libera","mask path","penna","bezier","feather","sfumatura","rivelazione","freeform mask","organica","freeform","mask","reveal"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Maschera a forma libera che si espande
 
@@ -130,4 +130,4 @@ Anteprime: [default](../library/techniques/freeform-mask-reveal/previews/default
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

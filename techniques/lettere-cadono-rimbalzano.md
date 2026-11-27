@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["lettere","che","cadono","rimbalzano","rimbalzo","bounce","overshoot","smorzato","gravità","bouncy text","drop"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Lettere che cadono e rimbalzano
 
@@ -139,4 +139,4 @@ Anteprime: [dal-basso](../library/techniques/lettere-cadono-rimbalzano/previews/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

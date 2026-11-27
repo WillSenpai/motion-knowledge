@@ -25,7 +25,7 @@ replaced_by: []
 keywords: ["tracking","spaziatura","lettere","sovrapposte","centro","compresso","aprono","salgono","snappy","scattante","rivelazione","testo","titolo","letter spacing","collapse","reveal","ordine casuale","randomize order","range selector"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Rivelazione dal tracking compresso
 
@@ -150,4 +150,4 @@ Anteprime: [dal-centro](../library/techniques/tracking-collapse-reveal/previews/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

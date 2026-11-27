@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["testo","che","entra","con","keyframe","curva","picco","text","slide","eased","peak"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Testo che entra con curva a picco
 
@@ -132,7 +132,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9978 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9976 |
 | Estetica | fogli guardati | no (solo controlli automatici) |
 | Video | render | non eseguito (serve approvazione) |
 
@@ -144,4 +144,4 @@ Anteprime: [da-sinistra](../library/techniques/text-slide-eased-peak/previews/da
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

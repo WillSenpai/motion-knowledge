@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["maschera","sfumata","feathered","mask","vignette"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Maschera sfumata
 
@@ -135,4 +135,4 @@ Anteprime: [default](../library/techniques/feathered-mask-vignette/previews/defa
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

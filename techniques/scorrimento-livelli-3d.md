@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["scorrimento","livelli","con","gradiente","anchor","point","3d"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Scorrimento di livelli con gradiente o anchor point
 
@@ -142,4 +142,4 @@ Anteprime: [blu-scuro](../library/techniques/scorrimento-livelli-3d/previews/blu
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

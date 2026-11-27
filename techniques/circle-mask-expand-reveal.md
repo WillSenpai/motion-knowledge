@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["rivelazione","con","maschera","circolare","circle","mask","expand","reveal"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Rivelazione con maschera circolare
 
@@ -142,4 +142,4 @@ Anteprime: [centro-basso](../library/techniques/circle-mask-expand-reveal/previe
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

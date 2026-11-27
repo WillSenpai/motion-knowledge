@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["testo","ruotato","con","dissolvenza","rotated","text","fade","3d"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Rotated 3D Text Fade
 
@@ -122,4 +122,4 @@ Anteprime: [default](../library/techniques/rotated-3d-text-fade/previews/default
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

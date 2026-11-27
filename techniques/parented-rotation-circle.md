@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["rotazione","collegata","con","parent","parented","rotation","circle"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Parented Rotation Circle
 
@@ -128,4 +128,4 @@ Anteprime: [default](../library/techniques/parented-rotation-circle/previews/def
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

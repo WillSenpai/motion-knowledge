@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["vetro","con","rifrazione","bordi","distorsione","displacement"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Vetro con rifrazione ai bordi
 
@@ -160,4 +160,4 @@ Anteprime: [default](../library/techniques/vetro-distorsione-displacement/previe
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

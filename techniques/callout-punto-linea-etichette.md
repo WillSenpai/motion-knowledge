@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["callout","punto","linee","guida","etichette","che","aprono","linea","etichetta","linea guida","didascalia","label","indicatore","barra","lower third"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Callout: punto, linee guida ed etichette che si aprono
 
@@ -149,4 +149,4 @@ Anteprime: [chiaro](../library/techniques/callout-punto-linea-etichette/previews
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

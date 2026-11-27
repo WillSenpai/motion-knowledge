@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["dissolvenza","incrociata","sfalsata","tra","scene","staggered","opacity","crossfade","scenes"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Dissolvenza incrociata sfalsata tra scene
 
@@ -165,4 +165,4 @@ Anteprime: [default](../library/techniques/staggered-opacity-crossfade-scenes/pr
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

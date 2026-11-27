@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["rimbalzo","posizione","rotazione","bounce"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Rimbalzo su posizione e rotazione
 
@@ -138,7 +138,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9989 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9976 |
 | Estetica | fogli guardati | no (solo controlli automatici) |
 | Video | render | non eseguito (serve approvazione) |
 
@@ -150,4 +150,4 @@ Anteprime: [default](../library/techniques/bounce-posizione-rotazione/previews/d
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["transizione","luminosa","con","blend","screen","light","overlay","transition"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Transizione luminosa con blend Screen
 
@@ -154,4 +154,4 @@ Anteprime: [burn-lungo-add](../library/techniques/screen-blend-light-overlay-tra
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["pop","stirato","larghezza","stretch","scala non uniforme","orizzontale","superamento","overshoot"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Pop stirato in larghezza
 
@@ -127,4 +127,4 @@ Anteprime: [default](../library/techniques/stretch-pop-larghezza/previews/defaul
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["rilievo","bevel","emboss","plastica"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Rilievo bevel, emboss e plastica
 
@@ -142,4 +142,4 @@ Anteprime: [con-testo](../library/techniques/bevel-rilievo/previews/con-testo/fo
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["rack","focus","con","profondità","campo","profondita","di"]
 tags: [motion-design, after-effects-inspired, camera]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Rack focus con profondità di campo
 
@@ -147,4 +147,4 @@ Anteprime: [default](../library/techniques/rack-focus-profondita-di-campo/previe
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

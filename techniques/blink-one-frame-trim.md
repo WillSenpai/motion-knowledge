@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["lampeggio","con","trim","frame","blink","one"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Lampeggio con trim a un frame
 
@@ -120,7 +120,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 1 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 2 casi × 5 fotogrammi per motore | SSIM minimo 1.0000 |
+| Fotogrammi | 2 casi × 5 fotogrammi per motore | SSIM minimo 0.9998 |
 | Estetica | fogli guardati | sì (Foglio del caso principale guardato (23/11): motori coerenti) |
 | Video | render | non eseguito (serve approvazione) |
 
@@ -132,4 +132,4 @@ Anteprime: [colori](../library/techniques/blink-one-frame-trim/previews/colori/f
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

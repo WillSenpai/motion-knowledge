@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["alone","aureola","bagliore","forme","glow","logo","luce","luminoso","neon","splendore","testo","text"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Text Glow
 
@@ -99,7 +99,7 @@ Runtime della libreria.
 - Deep Glow è un plugin a pagamento: l'aspetto è un'approssimazione con strumenti web.
 
 ## 14. Implementazione Remotion
-[MotionSpecComposition.tsx](../runtimes/remotion/MotionSpecComposition.tsx), composizioni `text-glow`, `text-glow--blu`.
+[MotionSpecComposition.tsx](../runtimes/remotion/MotionSpecComposition.tsx), composizioni `text-glow`, `text-glow--blu`, `text-glow--neon-sottile`.
 
 ## 15. Implementazione HyperFrames
 [gsap-adapter.mjs](../runtimes/hyperframes/gsap-adapter.mjs), progetto in `library/techniques/text-glow/hyperframes/`. Specifica: [motion-spec.json](../library/techniques/text-glow/motion-spec.json).
@@ -120,7 +120,7 @@ Nessuna ricetta ancora.
 ## 18. Test e validazione
 | Livello | Controllo | Esito |
 |---|---|---|
-| Specifica | schema, semantica, checks dichiarati, 1 casi di prova | vedi `aggiorna.mjs` |
+| Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
 | Fotogrammi | 2 casi × 5 fotogrammi per motore | SSIM minimo 0.9974 |
 | Estetica | fogli guardati | sì (foglio blu: alone che cresce; colore dei pixel dell'alone uguale nei due motori (33,45,59 contro 34,44,59)) |
 | Video | render | non eseguito (serve approvazione) |
@@ -133,4 +133,4 @@ Anteprime: [blu](../library/techniques/text-glow/previews/blu/foglio.jpg) · [de
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

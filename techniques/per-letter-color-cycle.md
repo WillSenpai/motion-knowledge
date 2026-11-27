@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["colore","diverso","per","lettera","letter","color","cycle"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Colore diverso per lettera
 
@@ -147,4 +147,4 @@ Anteprime: [altra-parola](../library/techniques/per-letter-color-cycle/previews/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

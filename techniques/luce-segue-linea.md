@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["luce","che","segue","una","linea","sul","testo"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Luce che segue una linea sul testo
 
@@ -140,4 +140,4 @@ Anteprime: [alone-largo](../library/techniques/luce-segue-linea/previews/alone-l
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

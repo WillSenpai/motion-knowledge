@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["zoom","out","sul","testo","come","accento","apertura","hook","accent"]
 tags: [motion-design, after-effects-inspired, hook]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Zoom out sul testo come accento di apertura
 
@@ -122,4 +122,4 @@ Anteprime: [default](../library/techniques/zoom-out-hook-accent/previews/default
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["forme","duplicate","con","flip","forma","duplicata","3d"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Forme duplicate con flip 3D
 
@@ -130,4 +130,4 @@ Anteprime: [default](../library/techniques/forma-duplicata-flip-3d/previews/defa
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

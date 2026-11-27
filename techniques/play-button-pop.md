@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["pulsante","play","che","pulsa","button","pop"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Pulsante play che pulsa
 
@@ -134,4 +134,4 @@ Anteprime: [default](../library/techniques/play-button-pop/previews/default/fogl
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

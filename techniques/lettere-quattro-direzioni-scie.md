@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["lettere","quattro","direzioni","con","stiramento","scie","quattro direzioni","lettere separate","stirate","speed lines","dinamico","rimbalzo inerziale","jump","dynamic text"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Lettere da quattro direzioni con stiramento e scie
 
@@ -156,4 +156,4 @@ Anteprime: [default](../library/techniques/lettere-quattro-direzioni-scie/previe
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

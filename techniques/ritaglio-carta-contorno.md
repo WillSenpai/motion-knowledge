@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["ritaglio","carta","con","contorno","bianco"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Ritaglio di carta con contorno bianco
 
@@ -142,4 +142,4 @@ Anteprime: [contorno-sottile](../library/techniques/ritaglio-carta-contorno/prev
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

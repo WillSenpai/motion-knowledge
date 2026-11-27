@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["linea","che","rivela","una","parola","scambia","con","altra","tergicristallo","parole","scambia parola","sostituisce","wipe","line reveal","prima dopo"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Linea che rivela una parola e la scambia con un'altra
 
@@ -145,4 +145,4 @@ Anteprime: [default](../library/techniques/linea-tergicristallo-scambia-parole/p
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

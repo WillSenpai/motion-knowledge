@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-26T21:37:17.990Z",
+  "generato": "2026-11-27T08:23:57.464Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -24,7 +24,7 @@
         "grafico"
       ],
       "note": "techniques/acqua-tramonto-riflesso.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -86,7 +86,7 @@
         "3d"
       ],
       "note": "techniques/allineamento-profondita-match.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -150,7 +150,7 @@
         "effetto"
       ],
       "note": "techniques/anchor-point-pivot-motion.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -278,7 +278,7 @@
         "transizione"
       ],
       "note": "techniques/apertura-cc-jaws.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -341,7 +341,7 @@
         "camera"
       ],
       "note": "techniques/apertura-dof-animata.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -405,7 +405,7 @@
         "transizione"
       ],
       "note": "techniques/background-color-flip.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -466,7 +466,7 @@
         "testo"
       ],
       "note": "techniques/banner-testo-scorrevole.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -527,7 +527,7 @@
         "grafico"
       ],
       "note": "techniques/bar-chart-repeater.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -587,7 +587,7 @@
         "effetto"
       ],
       "note": "techniques/bevel-rilievo.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -650,7 +650,7 @@
         "forma"
       ],
       "note": "techniques/bezier-modeled-shape.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -712,7 +712,7 @@
         "effetto"
       ],
       "note": "techniques/blink-one-frame-trim.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -769,7 +769,7 @@
         "transizione"
       ],
       "note": "techniques/blur-flash-transizione.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -832,7 +832,7 @@
         "effetto"
       ],
       "note": "techniques/blur-keyframe-messa-a-fuoco.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -897,7 +897,7 @@
         "ui"
       ],
       "note": "techniques/bordo-hover-gradiente-glow.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -962,7 +962,7 @@
         "effetto"
       ],
       "note": "techniques/bounce-expression-position-rotation.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1025,7 +1025,7 @@
         "ui"
       ],
       "note": "techniques/bounce-expression-ui.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1085,7 +1085,7 @@
         "forma"
       ],
       "note": "techniques/bounce-posizione-rotazione.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1146,7 +1146,7 @@
         "testo"
       ],
       "note": "techniques/bounce-posizione.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1290,7 +1290,7 @@
         "ui"
       ],
       "note": "techniques/callout-punto-linea-etichette.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -1353,7 +1353,7 @@
         "forma"
       ],
       "note": "techniques/cambio-colore-fill-keyframe.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1413,7 +1413,7 @@
         "camera"
       ],
       "note": "techniques/camera-loop-ripartenza.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1474,7 +1474,7 @@
         "camera"
       ],
       "note": "techniques/camera-segue-elemento.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -1539,7 +1539,7 @@
         "camera"
       ],
       "note": "techniques/camera-shake-wiggle-poi.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1603,7 +1603,7 @@
         "3d"
       ],
       "note": "techniques/card-3d-entrata-sfasata.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1670,7 +1670,7 @@
         "ui-animation"
       ],
       "note": "techniques/card-flip-3d.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1738,7 +1738,7 @@
         "3d"
       ],
       "note": "techniques/carosello-cilindrico-polaroid.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1782,8 +1782,8 @@
       "name": "Cerchio che si espande come impatto",
       "type": "technique",
       "category": "forma",
-      "status_remotion": "prototyped",
-      "status_hyperframes": "prototyped",
+      "status_remotion": "implemented",
+      "status_hyperframes": "implemented",
       "reference_only": false,
       "version": "1.0.0",
       "keywords": [
@@ -1800,7 +1800,7 @@
         "forma"
       ],
       "note": "techniques/cerchio-espansione-impatto.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -1873,7 +1873,7 @@
         "testo"
       ],
       "note": "techniques/char-fade-ramp-in-out.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -1945,7 +1945,7 @@
         "testo"
       ],
       "note": "techniques/char-flip-3d-reveal.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2015,7 +2015,7 @@
         "testo"
       ],
       "note": "techniques/char-scale-up-ramp.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2147,7 +2147,7 @@
         "grafico"
       ],
       "note": "techniques/chart-line-growth-mask.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2205,7 +2205,7 @@
         "ui"
       ],
       "note": "techniques/chat-bubble-tail.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2267,7 +2267,7 @@
         "ui"
       ],
       "note": "techniques/checkout-card-light-sweep.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2336,7 +2336,7 @@
         "effetto"
       ],
       "note": "techniques/chromatic-aberration.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2406,7 +2406,7 @@
         "testo"
       ],
       "note": "techniques/cinematic-blur-random-reveal.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2471,7 +2471,7 @@
         "forma"
       ],
       "note": "techniques/circle-follows-path.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2535,7 +2535,7 @@
         "transizione"
       ],
       "note": "techniques/circle-mask-expand-reveal.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -2598,7 +2598,7 @@
         "ui"
       ],
       "note": "techniques/circular-thumbnail-orbit.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2661,7 +2661,7 @@
         "ui"
       ],
       "note": "techniques/click-press-scale.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2723,7 +2723,7 @@
         "ui"
       ],
       "note": "techniques/click-response-expansion.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2785,7 +2785,7 @@
         "effetto"
       ],
       "note": "techniques/color-grade-caldo.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2851,7 +2851,7 @@
         "effetto"
       ],
       "note": "techniques/color-grade-ombre-blu.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -2912,7 +2912,7 @@
         "ui"
       ],
       "note": "techniques/contenuto-track-matte-frame.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -2978,7 +2978,7 @@
         "effetto"
       ],
       "note": "techniques/counter-rotating-frame-push.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -3046,7 +3046,7 @@
         "transizione"
       ],
       "note": "techniques/cover-object-swap-transition.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3106,7 +3106,7 @@
         "effetto"
       ],
       "note": "techniques/crt-tv-look.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -3167,7 +3167,7 @@
         "effetto"
       ],
       "note": "techniques/curve-contrasto-ombre.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3230,7 +3230,7 @@
         "effetto"
       ],
       "note": "techniques/curved-motion-path.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3289,7 +3289,7 @@
         "effetto"
       ],
       "note": "techniques/desaturazione-selettiva-isolamento.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -3352,7 +3352,7 @@
         "effetto"
       ],
       "note": "techniques/directional-blur.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3412,7 +3412,7 @@
         "effetto"
       ],
       "note": "techniques/distorsione-calore.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3472,7 +3472,7 @@
         "effetto"
       ],
       "note": "techniques/drop-shadow-morbida.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3531,7 +3531,7 @@
         "effetto"
       ],
       "note": "techniques/echo-scia-copie.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3602,7 +3602,7 @@
         "effetto"
       ],
       "note": "techniques/edge-blur-mask.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -3662,7 +3662,7 @@
         "ui"
       ],
       "note": "techniques/envelope-icon.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3723,7 +3723,7 @@
         "effetto"
       ],
       "note": "techniques/espressioni-loop-tempo.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3786,7 +3786,7 @@
         "effetto"
       ],
       "note": "techniques/feathered-grid-mask.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -3848,7 +3848,7 @@
         "effetto"
       ],
       "note": "techniques/feathered-mask-vignette.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -3912,7 +3912,7 @@
         "ui"
       ],
       "note": "techniques/fill-color-change.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -3967,7 +3967,7 @@
         "effetto"
       ],
       "note": "techniques/find-edges-flash.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4027,7 +4027,7 @@
         "effetto"
       ],
       "note": "techniques/flash-esposizione-keyframe.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4087,7 +4087,7 @@
         "effetto"
       ],
       "note": "techniques/flash-invert-colori.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4147,7 +4147,7 @@
         "ui"
       ],
       "note": "techniques/folder-icon.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4210,7 +4210,7 @@
         "3d"
       ],
       "note": "techniques/forma-duplicata-flip-3d.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4271,7 +4271,7 @@
         "effetto"
       ],
       "note": "techniques/forme-contorno-tre-tonalita.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4335,7 +4335,7 @@
         "effetto"
       ],
       "note": "techniques/frame-clip-track-matte.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -4396,7 +4396,7 @@
         "effetto"
       ],
       "note": "techniques/frame-layout-morph.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4465,7 +4465,7 @@
         "forma"
       ],
       "note": "techniques/freeform-mask-reveal.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "RELATED_TO": [
           "organic-expanding-mask-reveal",
@@ -4531,7 +4531,7 @@
         "effetto"
       ],
       "note": "techniques/glitch-displacement.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -4595,7 +4595,7 @@
         "effetto"
       ],
       "note": "techniques/glow-circle-flash.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4656,7 +4656,7 @@
         "effetto"
       ],
       "note": "techniques/glow-colorato.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4716,7 +4716,7 @@
         "effetto"
       ],
       "note": "techniques/glow-da-duplicato-sfocato.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4777,7 +4777,7 @@
         "effetto"
       ],
       "note": "techniques/glow-flash-esposizione.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4837,7 +4837,7 @@
         "forma"
       ],
       "note": "techniques/gradient-background.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4899,7 +4899,7 @@
         "forma"
       ],
       "note": "techniques/gradient-stroke-frame.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -4960,7 +4960,7 @@
         "effetto"
       ],
       "note": "techniques/grana-rumore-monocromatico.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5020,7 +5020,7 @@
         "forma"
       ],
       "note": "techniques/grid-background.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5079,7 +5079,7 @@
         "grafico"
       ],
       "note": "techniques/griglia-sfondo.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -5138,7 +5138,7 @@
         "effetto"
       ],
       "note": "techniques/halftone-retino.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5201,7 +5201,7 @@
         "effetto"
       ],
       "note": "techniques/hold-keyframe-stepped-motion.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -5268,7 +5268,7 @@
         "forma"
       ],
       "note": "techniques/hypnotic-repeater-ellipses.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "RELATED_TO": [
           "freeform-mask-reveal"
@@ -5332,7 +5332,7 @@
         "ui"
       ],
       "note": "techniques/icons-from-shapes.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5407,7 +5407,7 @@
         "testo"
       ],
       "note": "techniques/immagine-dentro-testo-zoom.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -5470,7 +5470,7 @@
         "grafico"
       ],
       "note": "techniques/inner-glow-gradiente-logo.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5531,7 +5531,7 @@
         "transizione"
       ],
       "note": "techniques/invert-flash-transition.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -5593,7 +5593,7 @@
         "effetto"
       ],
       "note": "techniques/jitter-turbulent-tremolio.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5656,7 +5656,7 @@
         "ui"
       ],
       "note": "techniques/label-opacity-fade.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5717,7 +5717,7 @@
         "effetto"
       ],
       "note": "techniques/lampeggio-esposizione-wiggle.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5778,7 +5778,7 @@
         "effetto"
       ],
       "note": "techniques/lampeggio-opacita-hold.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5838,7 +5838,7 @@
         "forma"
       ],
       "note": "techniques/lancio-esplosione-elementi.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5902,7 +5902,7 @@
         "effetto"
       ],
       "note": "techniques/led-pixel-griglia.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -5975,7 +5975,7 @@
         "testo"
       ],
       "note": "techniques/lettere-a-rullo-alternate.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -6043,7 +6043,7 @@
         "testo"
       ],
       "note": "techniques/lettere-cadono-rimbalzano.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6113,7 +6113,7 @@
         "testo"
       ],
       "note": "techniques/lettere-quattro-direzioni-scie.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6175,7 +6175,7 @@
         "effetto"
       ],
       "note": "techniques/light-leak-screen-overlay.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6238,7 +6238,7 @@
         "effetto"
       ],
       "note": "techniques/light-sweep-bordo.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6300,7 +6300,7 @@
         "effetto"
       ],
       "note": "techniques/light-sweep-passaggio.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6364,7 +6364,7 @@
         "effetto"
       ],
       "note": "techniques/light-sweep-text-cutout.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6434,7 +6434,7 @@
         "effetto"
       ],
       "note": "techniques/light-sweep-text.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6491,7 +6491,7 @@
         "testo"
       ],
       "note": "techniques/line-draw-text-reveal.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6562,7 +6562,7 @@
         "testo"
       ],
       "note": "techniques/linea-tergicristallo-scambia-parole.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -6626,7 +6626,7 @@
         "effetto"
       ],
       "note": "techniques/linear-wipe-tape-reveal.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6686,7 +6686,7 @@
         "grafico"
       ],
       "note": "techniques/linee-sfondo-repeater.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6745,7 +6745,7 @@
         "effetto"
       ],
       "note": "techniques/linee-tv-scanline.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6806,7 +6806,7 @@
         "3d"
       ],
       "note": "techniques/livelli-ruotati-opposti.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6869,7 +6869,7 @@
         "effetto"
       ],
       "note": "techniques/low-frame-rate-stepped-motion.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -6932,7 +6932,7 @@
         "effetto"
       ],
       "note": "techniques/luce-puntatore-spot.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -6996,7 +6996,7 @@
         "effetto"
       ],
       "note": "techniques/luce-segue-linea.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -7057,7 +7057,7 @@
         "ui"
       ],
       "note": "techniques/magnifier-icon.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7115,7 +7115,7 @@
         "forma"
       ],
       "note": "techniques/mask-path-animation.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -7243,8 +7243,8 @@
       "name": "Match cut e cambio testo nascosto dal movimento",
       "type": "technique",
       "category": "transizione",
-      "status_remotion": "prototyped",
-      "status_hyperframes": "prototyped",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
       "reference_only": false,
       "version": "1.0.1",
       "keywords": [
@@ -7264,7 +7264,7 @@
         "transizione"
       ],
       "note": "techniques/match-cut-text-swap.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7323,7 +7323,7 @@
         "ui"
       ],
       "note": "techniques/miniatura-sincronizzata-frame.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7382,7 +7382,7 @@
         "effetto"
       ],
       "note": "techniques/mosaico-pixelazione.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7518,7 +7518,7 @@
         "flusso-di-lavoro"
       ],
       "note": "techniques/null-controller-globale.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7579,7 +7579,7 @@
         "forma"
       ],
       "note": "techniques/null-controller-spinta.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -7643,7 +7643,7 @@
         "testo"
       ],
       "note": "techniques/number-counter-expression.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7707,7 +7707,7 @@
         "testo"
       ],
       "note": "techniques/odometer-number-roll.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -7767,7 +7767,7 @@
         "flusso-di-lavoro"
       ],
       "note": "techniques/oggetti-agganciati-keyframe-copiati.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7827,7 +7827,7 @@
         "forma"
       ],
       "note": "techniques/ombra-interna.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -7887,7 +7887,7 @@
         "effetto"
       ],
       "note": "techniques/ombra-proiettata-duplicato.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -7948,7 +7948,7 @@
         "effetto"
       ],
       "note": "techniques/ombra-realistica-shadow-studio.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8015,7 +8015,7 @@
         "testo"
       ],
       "note": "techniques/onda-lettere-loop.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8080,7 +8080,7 @@
         "transizione"
       ],
       "note": "techniques/opposite-direction-slide-swap.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8146,7 +8146,7 @@
         "transizione"
       ],
       "note": "techniques/organic-expanding-mask-reveal.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -8214,7 +8214,7 @@
         "forma"
       ],
       "note": "techniques/outline-frame-shape.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8276,7 +8276,7 @@
         "testo"
       ],
       "note": "techniques/outline-stroke-text.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8337,7 +8337,7 @@
         "effetto"
       ],
       "note": "techniques/overlay-jitter-pellicola.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8400,7 +8400,7 @@
         "ui"
       ],
       "note": "techniques/parented-rotation-circle.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8473,7 +8473,7 @@
         "testo"
       ],
       "note": "techniques/parole-impilate-che-si-aprono.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -8540,7 +8540,7 @@
         "forma"
       ],
       "note": "techniques/pen-arrow-shape.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8605,7 +8605,7 @@
         "forma"
       ],
       "note": "techniques/pen-tip-draws-frame.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8668,7 +8668,7 @@
         "testo"
       ],
       "note": "techniques/per-letter-color-cycle.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8730,7 +8730,7 @@
         "3d"
       ],
       "note": "techniques/piano-sfondo-3d-atmosfera.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -8793,7 +8793,7 @@
         "3d"
       ],
       "note": "techniques/pin-testo-3d-preset.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8855,7 +8855,7 @@
         "ui"
       ],
       "note": "techniques/play-button-pop.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8916,7 +8916,7 @@
         "ui"
       ],
       "note": "techniques/pointer-cursor-move.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -8979,7 +8979,7 @@
         "ui"
       ],
       "note": "techniques/pointer-cursor-shape.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9114,7 +9114,7 @@
         "effetto"
       ],
       "note": "techniques/posterize-noise-sauce.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9174,7 +9174,7 @@
         "effetto"
       ],
       "note": "techniques/posterize-time-scatti.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9239,7 +9239,7 @@
         "testo"
       ],
       "note": "techniques/profondita-testo-2d-ombra-maschera.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -9303,7 +9303,7 @@
         "camera"
       ],
       "note": "techniques/rack-focus-profondita-di-campo.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9365,7 +9365,7 @@
         "effetto"
       ],
       "note": "techniques/radial-blur-animato.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9436,7 +9436,7 @@
         "testo"
       ],
       "note": "techniques/random-flicker-reveal.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9506,7 +9506,7 @@
         "testo"
       ],
       "note": "techniques/random-order-char-reveal.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9568,7 +9568,7 @@
         "effetto"
       ],
       "note": "techniques/repeater-road-lines.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9631,7 +9631,7 @@
         "effetto"
       ],
       "note": "techniques/ring-pulse-loop.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9692,7 +9692,7 @@
         "effetto"
       ],
       "note": "techniques/ritaglio-carta-contorno.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9756,7 +9756,7 @@
         "testo"
       ],
       "note": "techniques/rotated-3d-text-fade.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9818,7 +9818,7 @@
         "3d"
       ],
       "note": "techniques/rotazione-z-livello-3d.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9883,7 +9883,7 @@
         "effetto"
       ],
       "note": "techniques/rotoscope-text-behind-subject.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -9945,7 +9945,7 @@
         "effetto"
       ],
       "note": "techniques/rough-edges-mano.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10008,7 +10008,7 @@
         "effetto"
       ],
       "note": "techniques/roughen-edge-mask.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10071,7 +10071,7 @@
         "ui"
       ],
       "note": "techniques/rounded-corner-image-mask.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -10134,7 +10134,7 @@
         "ui"
       ],
       "note": "techniques/rounded-rect-container.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10208,7 +10208,7 @@
         "forma"
       ],
       "note": "techniques/rounded-rect-expand.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10263,7 +10263,7 @@
         "forma"
       ],
       "note": "techniques/roundness-morph.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10326,7 +10326,7 @@
         "3d"
       ],
       "note": "techniques/scatter-3d-casuale.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10389,7 +10389,7 @@
         "3d"
       ],
       "note": "techniques/scorrimento-livelli-3d.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10453,7 +10453,7 @@
         "transizione"
       ],
       "note": "techniques/screen-blend-light-overlay-transition.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10514,7 +10514,7 @@
         "ui"
       ],
       "note": "techniques/scrolling-text-banner.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10576,7 +10576,7 @@
         "3d"
       ],
       "note": "techniques/separazione-z-con-scala.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10638,7 +10638,7 @@
         "forma"
       ],
       "note": "techniques/sfondo-duplicato-cresce-sfocato.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10699,7 +10699,7 @@
         "grafico"
       ],
       "note": "techniques/sfondo-gradiente-colori.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10759,7 +10759,7 @@
         "grafico"
       ],
       "note": "techniques/sfondo-gradiente-radiale.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10821,7 +10821,7 @@
         "effetto"
       ],
       "note": "techniques/sfondo-sfocato-scurito.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10881,7 +10881,7 @@
         "effetto"
       ],
       "note": "techniques/shake-preset-libreria.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -10943,7 +10943,7 @@
         "camera"
       ],
       "note": "techniques/shake-transform-espressione.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11002,7 +11002,7 @@
         "camera"
       ],
       "note": "techniques/shake-verticale-preset.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11066,7 +11066,7 @@
         "effetto"
       ],
       "note": "techniques/shake-wiggle-posizione.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11135,7 +11135,7 @@
         "forma"
       ],
       "note": "techniques/shape-path-morph.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11290,7 +11290,7 @@
         "transizione"
       ],
       "note": "techniques/slide-directional-blur.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11397,7 +11397,7 @@
         "3d"
       ],
       "note": "techniques/solido-bianco-3d-testo.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11462,7 +11462,7 @@
         "transizione"
       ],
       "note": "techniques/split-shape-inverted-masks.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -11529,7 +11529,7 @@
         "testo"
       ],
       "note": "techniques/split-text-into-layers.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -11593,7 +11593,7 @@
         "3d"
       ],
       "note": "techniques/spot-colorati-contrasto.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11656,7 +11656,7 @@
         "3d"
       ],
       "note": "techniques/spotlight-drammatico.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -11717,7 +11717,7 @@
         "3d"
       ],
       "note": "techniques/spotlight-ombre-proiettate.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -11783,7 +11783,7 @@
         "effetto"
       ],
       "note": "techniques/squash-and-stretch-scale-y.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11845,7 +11845,7 @@
         "effetto"
       ],
       "note": "techniques/stack-finitura-vignette-grana.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11906,7 +11906,7 @@
         "grafico"
       ],
       "note": "techniques/staggered-bars-timeline.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -11971,7 +11971,7 @@
         "transizione"
       ],
       "note": "techniques/staggered-opacity-crossfade-scenes.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12035,7 +12035,7 @@
         "testo"
       ],
       "note": "techniques/stretch-pop-larghezza.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12106,7 +12106,7 @@
         "testo"
       ],
       "note": "techniques/stretch-wipe-in-out.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12169,7 +12169,7 @@
         "effetto"
       ],
       "note": "techniques/stroke-deep-glow-masked.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -12233,7 +12233,7 @@
         "forma"
       ],
       "note": "techniques/stroke-flash-duplicate.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12301,7 +12301,7 @@
         "forma"
       ],
       "note": "techniques/stylized-map-masks.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "RELATED_TO": [
           "freeform-mask-reveal"
@@ -12363,7 +12363,7 @@
         "camera"
       ],
       "note": "techniques/taglio-camera-su-picco.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12426,7 +12426,7 @@
         "effetto"
       ],
       "note": "techniques/tape-strip-motion-tile.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12564,7 +12564,7 @@
         "testo"
       ],
       "note": "techniques/testo-diviso-meta-maschera.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -12632,7 +12632,7 @@
         "testo"
       ],
       "note": "techniques/testo-fantasma-gigante-sfondo.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12735,7 +12735,7 @@
         "testo"
       ],
       "note": "techniques/testo-riflesso-specchio.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -12839,7 +12839,7 @@
         "testo"
       ],
       "note": "techniques/text-base-cut-slit.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12900,7 +12900,7 @@
         "testo"
       ],
       "note": "techniques/text-blink.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -12963,7 +12963,7 @@
         "testo"
       ],
       "note": "techniques/text-bounce-expression.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13027,7 +13027,7 @@
         "testo"
       ],
       "note": "techniques/text-drop-shadow-glow.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13095,7 +13095,7 @@
         "effetto"
       ],
       "note": "techniques/text-glow.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13155,7 +13155,7 @@
         "testo"
       ],
       "note": "techniques/text-gradient-fill.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13222,7 +13222,7 @@
         "testo"
       ],
       "note": "techniques/text-slide-eased-peak.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13287,7 +13287,7 @@
         "testo"
       ],
       "note": "techniques/text-slide-mid-stop.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13350,7 +13350,7 @@
         "testo"
       ],
       "note": "techniques/text-swap-crossfade.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13407,7 +13407,7 @@
         "testo"
       ],
       "note": "techniques/text-tracking-expansion.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13467,7 +13467,7 @@
         "effetto"
       ],
       "note": "techniques/texture-overlay-blend.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13530,7 +13530,7 @@
         "effetto"
       ],
       "note": "techniques/texture-track-matte-wiggle.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -13591,7 +13591,7 @@
         "effetto"
       ],
       "note": "techniques/threshold-add-highlight.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13651,7 +13651,7 @@
         "ui"
       ],
       "note": "techniques/thumbnail-stagger-slide-in.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -13718,7 +13718,7 @@
         "effetto"
       ],
       "note": "techniques/time-based-rotation-expression.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13775,7 +13775,7 @@
         "ui"
       ],
       "note": "techniques/timer-ring-stroke.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13837,7 +13837,7 @@
         "effetto"
       ],
       "note": "techniques/tint-ricolorazione.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -13909,7 +13909,7 @@
         "testo"
       ],
       "note": "techniques/titolo-due-righe-linea-centrale.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -13981,7 +13981,7 @@
         "testo"
       ],
       "note": "techniques/titolo-trailer-cinematografico.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14044,7 +14044,7 @@
         "transizione"
       ],
       "note": "techniques/track-matte-shape-reveal.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14119,7 +14119,7 @@
         "testo"
       ],
       "note": "techniques/tracking-collapse-reveal.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14276,7 +14276,7 @@
         "effetto"
       ],
       "note": "techniques/tritone-mappa-colori.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14337,7 +14337,7 @@
         "3d"
       ],
       "note": "techniques/tumble-banconota-cc-cylinder.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14396,7 +14396,7 @@
         "3d"
       ],
       "note": "techniques/tunnel-3d.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14457,7 +14457,7 @@
         "effetto"
       ],
       "note": "techniques/turbulent-forme-liquide.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14519,7 +14519,7 @@
         "testo"
       ],
       "note": "techniques/typewriter-blinking-cursor.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14580,7 +14580,7 @@
         "testo"
       ],
       "note": "techniques/typewriter-text.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14641,7 +14641,7 @@
         "transizione"
       ],
       "note": "techniques/venetian-blinds-wipe.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14703,7 +14703,7 @@
         "ui"
       ],
       "note": "techniques/vetro-distorsione-displacement.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14765,7 +14765,7 @@
         "ui"
       ],
       "note": "techniques/vetro-sfocato-backdrop.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14825,7 +14825,7 @@
         "effetto"
       ],
       "note": "techniques/vignette-bordi.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14886,7 +14886,7 @@
         "effetto"
       ],
       "note": "techniques/vignette-linee-tv.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -14946,7 +14946,7 @@
         "effetto"
       ],
       "note": "techniques/wave-warp-sfondo.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -15008,7 +15008,7 @@
         "camera"
       ],
       "note": "techniques/wiggle-posizione-tremolio.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -15074,7 +15074,7 @@
         "kinetic-typography"
       ],
       "note": "techniques/wiggly-letters.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -15143,7 +15143,7 @@
         "transition"
       ],
       "note": "techniques/wipe-color-reveal.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves",
@@ -15205,7 +15205,7 @@
         "transizione"
       ],
       "note": "techniques/zoom-distort-shake-transition.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -15270,7 +15270,7 @@
         "hook"
       ],
       "note": "techniques/zoom-out-hook-accent.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"
@@ -15333,7 +15333,7 @@
         "effetto"
       ],
       "note": "techniques/zoom-scala-controller.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {
         "REQUIRES": [
           "easing-curves"

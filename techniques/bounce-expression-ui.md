@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["elementi","con","rimbalzo","espressione","bounce","expression","ui"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Elementi UI con rimbalzo da espressione
 
@@ -160,4 +160,4 @@ Anteprime: [back-lento](../library/techniques/bounce-expression-ui/previews/back
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

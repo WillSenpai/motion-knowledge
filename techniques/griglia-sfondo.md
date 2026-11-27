@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["griglia","sfondo","accensione"]
 tags: [motion-design, after-effects-inspired, grafico]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Griglia di sfondo e accensione
 
@@ -150,4 +150,4 @@ Anteprime: [default](../library/techniques/griglia-sfondo/previews/default/fogli
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

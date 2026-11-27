@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["flash","con","invert","tint","transition"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Invert Flash Transition
 
@@ -156,4 +156,4 @@ Anteprime: [blur-forte-senza-zoom](../library/techniques/invert-flash-transition
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

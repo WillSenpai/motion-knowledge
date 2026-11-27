@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["color","grade","caldo","con","ombre","fredde"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Color grade caldo con ombre fredde
 
@@ -148,4 +148,4 @@ Anteprime: [default](../library/techniques/color-grade-caldo/previews/default/fo
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

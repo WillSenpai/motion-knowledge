@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["flash","glow","con","esposizione","keyframata"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Glow Flash Esposizione
 
@@ -141,4 +141,4 @@ Anteprime: [default](../library/techniques/glow-flash-esposizione/previews/defau
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

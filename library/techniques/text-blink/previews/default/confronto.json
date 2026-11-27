@@ -23,11 +23,26 @@
       "ssim": 0.998126
     },
     {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 0.997884
+    },
+    {
+      "frame": 27,
+      "secondi": 0.9,
+      "ssim": 0.998657
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 0.998202
+    },
+    {
       "frame": 35,
       "secondi": 1.1667,
       "ssim": 0.998202
     }
   ],
-  "creato": "2026-11-22T20:58:30.446Z",
-  "ssimMinimo": 0.998126
+  "creato": "2026-11-27T07:51:08.079Z",
+  "ssimMinimo": 0.997884
 }

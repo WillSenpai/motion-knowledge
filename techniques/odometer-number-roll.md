@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["cifre","che","scorrono","come","contachilometri","odometer","number","roll"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Cifre che scorrono come contachilometri
 
@@ -133,4 +133,4 @@ Anteprime: [default](../library/techniques/odometer-number-roll/previews/default
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

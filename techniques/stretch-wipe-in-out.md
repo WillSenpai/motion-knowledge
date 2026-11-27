@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["testo","che","entra","esce","stirato","scale","wipe","stretch","out","allungato","verticale","scale wipe","entra e esce","deformato","in"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Testo che entra ed esce stirato (Scale Wipe)
 
@@ -129,4 +129,4 @@ Anteprime: [default](../library/techniques/stretch-wipe-in-out/previews/default/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

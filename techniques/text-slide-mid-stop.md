@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["testo","con","sosta","metà","percorso","text","slide","mid","stop"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Testo con sosta a metà percorso
 
@@ -128,4 +128,4 @@ Anteprime: [default](../library/techniques/text-slide-mid-stop/previews/default/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

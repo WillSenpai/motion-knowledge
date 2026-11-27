@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["texture","blend","mode","overlay"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Texture in blend mode
 
@@ -148,4 +148,4 @@ Anteprime: [add-solo](../library/techniques/texture-overlay-blend/previews/add-s
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

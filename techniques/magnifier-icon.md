@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["lente","ingrandimento","magnifier","icon"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Lente d'ingrandimento
 
@@ -132,4 +132,4 @@ Anteprime: [default](../library/techniques/magnifier-icon/previews/default/fogli
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

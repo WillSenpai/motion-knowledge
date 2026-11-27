@@ -8,9 +8,19 @@
       "ssim": 1
     },
     {
+      "frame": 3,
+      "secondi": 0.1,
+      "ssim": 0.999838
+    },
+    {
       "frame": 5,
       "secondi": 0.1667,
       "ssim": 0.999931
+    },
+    {
+      "frame": 7,
+      "secondi": 0.2333,
+      "ssim": 0.999995
     },
     {
       "frame": 9,
@@ -23,11 +33,16 @@
       "ssim": 0.999999
     },
     {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999999
+    },
+    {
       "frame": 31,
       "secondi": 1.0333,
       "ssim": 0.999999
     }
   ],
-  "creato": "2026-11-22T16:41:08.311Z",
-  "ssimMinimo": 0.999931
+  "creato": "2026-11-27T07:54:33.024Z",
+  "ssimMinimo": 0.999838
 }

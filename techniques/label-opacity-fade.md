@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["etichetta","che","appare","svanisce","label","opacity","fade"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Etichetta che appare o svanisce
 
@@ -130,4 +130,4 @@ Anteprime: [default](../library/techniques/label-opacity-fade/previews/default/f
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

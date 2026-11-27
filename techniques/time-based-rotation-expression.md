@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["rotazione","continua","con","espressione","sul","tempo","time","based","rotation","expression"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Rotazione continua con espressione sul tempo
 
@@ -126,4 +126,4 @@ Anteprime: [default](../library/techniques/time-based-rotation-expression/previe
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

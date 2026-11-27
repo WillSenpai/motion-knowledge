@@ -22,7 +22,7 @@ replaced_by: []
 keywords: ["titolo","due","righe","che","nascono","dalla","linea","centrale","due righe","linea centrale","metà","salgono","scendono","matte","split","tracking"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Titolo su due righe che nascono dalla linea centrale
 
@@ -148,4 +148,4 @@ Anteprime: [default](../library/techniques/titolo-due-righe-linea-centrale/previ
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

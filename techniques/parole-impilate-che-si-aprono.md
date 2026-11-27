@@ -22,7 +22,7 @@ replaced_by: []
 keywords: ["parole","impilate","parola","apre","scopre","successiva","che","aprono","split stack","parole impilate","metà","si apre","parola successiva","tagliata a metà","tipografia","split typography","si"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Parole impilate: la parola si apre e scopre la successiva
 
@@ -172,4 +172,4 @@ Anteprime: [default](../library/techniques/parole-impilate-che-si-aprono/preview
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.1 | 2026-11-26 | Prima versione |
+| 1.0.1 | 2026-11-27 | Prima versione |

@@ -8,8 +8,8 @@ version: 1.0.1
 source_type: tutorial-reconstruction
 source_reference: "bart-vfx: 3 video (voce di catalogo «match-cut-text-swap»)"
 source_license: tecnica ricostruita da tutorial; nessun materiale dei video incluso
-status_remotion: prototyped
-status_hyperframes: prototyped
+status_remotion: validated
+status_hyperframes: validated
 requires:
   - easing-curves
 related: []
@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["match","cut","cambio","testo","nascosto","dal","movimento","text","swap"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Match cut e cambio testo nascosto dal movimento
 
@@ -128,7 +128,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9495 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9984 |
 | Estetica | fogli guardati | sì (Fogli guardati dopo la correzione v1.0.1 (23/11): i due motori coincidono anche sul fotogramma del taglio / testo finale pulito) |
 | Video | render | non eseguito (serve approvazione) |
 
@@ -140,4 +140,4 @@ Anteprime: [default](../library/techniques/match-cut-text-swap/previews/default/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.1 | 2026-11-23 | 1.0.1: taglio su due fotogrammi distinti (22-23): i due motori ora coincidono sul fotogramma del taglio |
+| 1.0.1 | 2026-11-27 | 1.0.1: taglio su due fotogrammi distinti (22-23): i due motori ora coincidono sul fotogramma del taglio |

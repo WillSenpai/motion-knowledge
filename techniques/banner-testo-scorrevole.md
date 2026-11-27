@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["banner","testo","scorrevole","motion","tile"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Banner di testo scorrevole (Motion Tile)
 
@@ -138,4 +138,4 @@ Anteprime: [default](../library/techniques/banner-testo-scorrevole/previews/defa
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

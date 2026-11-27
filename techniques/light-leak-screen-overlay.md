@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["light","leak","film","burn","screen","overlay"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Light leak / film burn in Screen
 
@@ -149,4 +149,4 @@ Anteprime: [default](../library/techniques/light-leak-screen-overlay/previews/de
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

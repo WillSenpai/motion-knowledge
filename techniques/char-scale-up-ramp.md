@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["lettere","che","crescono","zero","rampa","char","scale","ramp","scala","da zero","scale up","per carattere","scale in from point","up"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Lettere che crescono da zero a rampa
 
@@ -136,4 +136,4 @@ Anteprime: [dal-centro](../library/techniques/char-scale-up-ramp/previews/dal-ce
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

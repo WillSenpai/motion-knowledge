@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["titolo","con","riflesso","specchio","testo","mirror","pavimento","capovolto","sfumato","reflection"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Titolo con riflesso a specchio
 
@@ -135,4 +135,4 @@ Anteprime: [basso](../library/techniques/testo-riflesso-specchio/previews/basso/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

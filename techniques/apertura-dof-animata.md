@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["apertura","della","profondità","campo","animata","dof"]
 tags: [motion-design, after-effects-inspired, camera]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Apertura della profondità di campo animata
 
@@ -143,4 +143,4 @@ Anteprime: [default](../library/techniques/apertura-dof-animata/previews/default
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

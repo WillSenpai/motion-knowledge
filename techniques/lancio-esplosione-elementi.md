@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["elementi","lanciati","esplosione","lancio"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Elementi lanciati ed esplosione
 
@@ -182,4 +182,4 @@ Anteprime: [default](../library/techniques/lancio-esplosione-elementi/previews/d
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

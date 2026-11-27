@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["gradiente","sul","testo","text","gradient","fill"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Gradiente sul testo
 
@@ -136,4 +136,4 @@ Anteprime: [caldo](../library/techniques/text-gradient-fill/previews/caldo/fogli
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

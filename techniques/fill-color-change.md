@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["cambio","colore","del","riempimento","fill","color","change"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Cambio colore del riempimento
 
@@ -144,4 +144,4 @@ Anteprime: [default](../library/techniques/fill-color-change/previews/default/fo
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

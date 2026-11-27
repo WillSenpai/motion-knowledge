@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["pin","testo","con","preset","animazione","3d"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Pin e testo 3D con preset di animazione
 
@@ -141,4 +141,4 @@ Anteprime: [default](../library/techniques/pin-testo-3d-preset/previews/default/
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

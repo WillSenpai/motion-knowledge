@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["lettere","ordine","casuale","dissolvenza","out","random","order","char","reveal","ordine casuale","compaiono a caso","randomize order","seed","fade in fade out"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Lettere in ordine casuale (dissolvenza in e out)
 
@@ -136,4 +136,4 @@ Anteprime: [default](../library/techniques/random-order-char-reveal/previews/def
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["cilindro","polaroid","che","orbita","carosello","cilindrico"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Cilindro di polaroid che orbita
 
@@ -162,4 +162,4 @@ Anteprime: [default](../library/techniques/carosello-cilindrico-polaroid/preview
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

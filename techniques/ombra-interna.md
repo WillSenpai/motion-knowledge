@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["ombra","interna","vignetta","forma"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Ombra interna e vignetta di forma
 
@@ -145,4 +145,4 @@ Anteprime: [default](../library/techniques/ombra-interna/previews/default/foglio
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

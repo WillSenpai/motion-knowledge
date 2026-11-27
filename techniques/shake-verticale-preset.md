@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["shake","verticale","preset"]
 tags: [motion-design, after-effects-inspired, camera]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Shake verticale (preset)
 
@@ -152,4 +152,4 @@ Anteprime: [default](../library/techniques/shake-verticale-preset/previews/defau
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

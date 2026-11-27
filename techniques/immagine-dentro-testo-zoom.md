@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["video","dentro","testo","zoom","attraverso","lettera","immagine","video dentro il testo","immagine nel testo","track matte","zoom attraverso","entrare nella lettera","maschera testo","video in text","zoom through"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Video dentro il testo e zoom attraverso la lettera
 
@@ -140,4 +140,4 @@ Anteprime: [default](../library/techniques/immagine-dentro-testo-zoom/previews/d
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

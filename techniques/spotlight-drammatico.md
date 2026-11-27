@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["spot","light","che","isola","soggetto","spotlight","drammatico"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Spot light che isola il soggetto
 
@@ -157,4 +157,4 @@ Anteprime: [cono-stretto](../library/techniques/spotlight-drammatico/previews/co
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

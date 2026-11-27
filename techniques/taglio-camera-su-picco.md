@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["taglio","camera","sul","picco","velocità","su"]
 tags: [motion-design, after-effects-inspired, camera]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Taglio di camera sul picco di velocità
 
@@ -156,4 +156,4 @@ Anteprime: [default](../library/techniques/taglio-camera-su-picco/previews/defau
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

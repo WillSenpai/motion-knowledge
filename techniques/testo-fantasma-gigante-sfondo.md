@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["eco","gigante","del","testo","come","sfondo","fantasma","rilievo","ombra morbida","testo enorme","ghost"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Eco gigante del testo come sfondo
 
@@ -131,4 +131,4 @@ Anteprime: [default](../library/techniques/testo-fantasma-gigante-sfondo/preview
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

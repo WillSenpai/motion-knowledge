@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["lettere","che","girano","flip","per","carattere","char","reveal","rotazione 3d","carta","asse Y","asse X","per character 3D","card flip","prospettiva","3d"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Lettere che girano in 3D (flip per carattere)
 
@@ -134,4 +134,4 @@ Anteprime: [asse-x](../library/techniques/char-flip-3d-reveal/previews/asse-x/fo
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

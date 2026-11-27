@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["onda","continua","che","attraversa","lettere","loop","continuo","ondeggia","wave","infinito","bounce loop"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # Onda continua che attraversa le lettere
 
@@ -127,4 +127,4 @@ Anteprime: [ampia](../library/techniques/onda-lettere-loop/previews/ampia/foglio
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-26 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

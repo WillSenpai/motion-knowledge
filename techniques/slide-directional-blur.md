@@ -22,7 +22,7 @@ replaced_by: []
 keywords: ["con","direzionale","direzione","eased","easing","entrance","entrata","ingresso","motion blur","movimento","picco","scorre","scorrimento","sfocatura","slide","testo","directional","blur"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Slide Directional Blur
 
@@ -142,4 +142,4 @@ Anteprime: [basso](../library/techniques/slide-directional-blur/previews/basso/f
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

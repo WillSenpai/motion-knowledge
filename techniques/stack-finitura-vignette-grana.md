@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["stack","finitura","vignetta","grana","posterize","vignette"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Stack di finitura: vignetta, grana, posterize
 
@@ -156,4 +156,4 @@ Anteprime: [default](../library/techniques/stack-finitura-vignette-grana/preview
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

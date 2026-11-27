@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["profondità","testo","con","ombre","maschere","profondita","ombra","maschera","2d"]
 tags: [motion-design, after-effects-inspired, testo]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Profondità su testo 2D con ombre e maschere
 
@@ -154,4 +154,4 @@ Anteprime: [default](../library/techniques/profondita-testo-2d-ombra-maschera/pr
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["icone","costruite","con","forme","semplici","icons","from","shapes"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Icons From Shapes
 
@@ -142,4 +142,4 @@ Anteprime: [default](../library/techniques/icons-from-shapes/previews/default/fo
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

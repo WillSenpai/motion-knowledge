@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["contenitori","rettangolo","arrotondato","rounded","rect","container"]
 tags: [motion-design, after-effects-inspired, ui]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Contenitore in rettangolo arrotondato
 
@@ -137,7 +137,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9946 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9945 |
 | Estetica | fogli guardati | sì (Foglio del caso default guardato (21/11): effetto visibile e uguale nei due motori; SSIM sotto 0,995 per differenze di antialiasing/sfumatura) |
 | Video | render | non eseguito (serve approvazione) |
 
@@ -149,4 +149,4 @@ Anteprime: [default](../library/techniques/rounded-rect-container/previews/defau
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["lampeggio","con","wiggle","sull","esposizione"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Lampeggio Esposizione Wiggle
 
@@ -143,4 +143,4 @@ Anteprime: [default](../library/techniques/lampeggio-esposizione-wiggle/previews
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["bordo","con","gradiente","gradient","stroke","frame"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Bordo con gradiente
 
@@ -138,4 +138,4 @@ Anteprime: [default](../library/techniques/gradient-stroke-frame/previews/defaul
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

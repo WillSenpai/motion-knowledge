@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["apertura","sipario","jaws","cc"]
 tags: [motion-design, after-effects-inspired, transizione]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Apertura a sipario (CC Jaws)
 
@@ -126,4 +126,4 @@ Anteprime: [default](../library/techniques/apertura-cc-jaws/previews/default/fog
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

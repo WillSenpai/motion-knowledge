@@ -21,7 +21,7 @@ replaced_by: []
 keywords: ["cerchio","che","espande","come","impatto","espansione"]
 tags: [motion-design, after-effects-inspired, forma]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Cerchio che si espande come impatto
 
@@ -135,7 +135,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9990 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9941 |
 | Estetica | fogli guardati | no (solo controlli automatici) |
 | Video | render | non eseguito (serve approvazione) |
 
@@ -147,4 +147,4 @@ Anteprime: [decentrato](../library/techniques/cerchio-espansione-impatto/preview
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

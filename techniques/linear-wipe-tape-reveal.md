@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["nastro","rivelato","con","linear","wipe","tape","reveal"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Nastro rivelato con Linear Wipe
 
@@ -127,4 +127,4 @@ Anteprime: [da-destra](../library/techniques/linear-wipe-tape-reveal/previews/da
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

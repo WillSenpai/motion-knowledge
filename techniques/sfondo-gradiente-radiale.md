@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["sfondo","con","gradiente","radiale"]
 tags: [motion-design, after-effects-inspired, grafico]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Sfondo con gradiente radiale
 
@@ -140,4 +140,4 @@ Anteprime: [blu](../library/techniques/sfondo-gradiente-radiale/previews/blu/fog
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

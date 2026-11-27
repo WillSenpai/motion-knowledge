@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["tritone","mappatura","tre","colori","mappa"]
 tags: [motion-design, after-effects-inspired, effetto]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Tritone: mappatura a tre colori
 
@@ -152,4 +152,4 @@ Anteprime: [default](../library/techniques/tritone-mappa-colori/previews/default
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |

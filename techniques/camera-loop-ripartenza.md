@@ -20,7 +20,7 @@ replaced_by: []
 keywords: ["movimento","camera","loop","ripartenza"]
 tags: [motion-design, after-effects-inspired, camera]
 generated_by: genera-note
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Movimento di camera in loop
 
@@ -135,4 +135,4 @@ Anteprime: [default](../library/techniques/camera-loop-ripartenza/previews/defau
 ## 20. Versione e cronologia
 | Versione | Data | Modifica |
 |---|---|---|
-| 1.0.0 | 2026-11-23 | Prima versione |
+| 1.0.0 | 2026-11-27 | Prima versione |
