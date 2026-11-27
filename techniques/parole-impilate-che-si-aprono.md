@@ -160,7 +160,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9960 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9960 · tutti uguali (SSIM ≥ 0,995 o PSNR ≥ 45 dB) |
 | Estetica | fogli guardati | sì (26/11: fogli guardati; corretto (le metà della prima parola seguono l'apertura della seconda, apertura2 72): tre parole in split-stack, composizione compatta) |
 | Video | render | non eseguito (serve approvazione) |
 

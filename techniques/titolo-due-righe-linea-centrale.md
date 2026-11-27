@@ -136,7 +136,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9956 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9956 · tutti uguali (SSIM ≥ 0,995 o PSNR ≥ 45 dB) |
 | Estetica | fogli guardati | sì (26/11: foglio default guardato; MOTION sale e DESIGN scende dalla linea centrale, con skew) |
 | Video | render | non eseguito (serve approvazione) |
 

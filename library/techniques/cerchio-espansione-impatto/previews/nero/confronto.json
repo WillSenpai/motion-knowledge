@@ -12,8 +12,8 @@
     {
       "frame": 4,
       "secondi": 0.1333,
-      "ssim": 0.999823,
-      "psnr": 53.09,
+      "ssim": 0.999918,
+      "psnr": 56.83,
       "uguale": true
     },
     {
@@ -52,7 +52,7 @@
       "uguale": true
     }
   ],
-  "creato": "2026-11-27T08:59:42.741Z",
+  "creato": "2026-11-27T11:27:24.203Z",
   "ssimMinimo": 0.994088,
   "psnrMinimo": 47.2,
   "uguale": true

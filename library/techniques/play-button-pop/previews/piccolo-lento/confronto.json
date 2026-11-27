@@ -1,0 +1,67 @@
+{
+  "compId": "play-button-pop--piccolo-lento",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    },
+    {
+      "frame": 24,
+      "secondi": 0.8,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    },
+    {
+      "frame": 30,
+      "secondi": 1,
+      "ssim": 1,
+      "psnr": 108.29,
+      "uguale": true
+    },
+    {
+      "frame": 44,
+      "secondi": 1.4667,
+      "ssim": 1,
+      "psnr": 99.08,
+      "uguale": true
+    },
+    {
+      "frame": 47,
+      "secondi": 1.5667,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    },
+    {
+      "frame": 59,
+      "secondi": 1.9667,
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T13:33:05.004Z",
+  "confronto": "determinismo-hyperframes",
+  "ssimMinimo": 1,
+  "psnrMinimo": 99,
+  "uguale": true
+}

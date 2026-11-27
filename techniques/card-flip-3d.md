@@ -124,7 +124,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9987 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9987 · tutti uguali (SSIM ≥ 0,995 o PSNR ≥ 45 dB) |
 | Estetica | fogli guardati | sì (foglio default: rotazione in prospettiva e ombra coerenti nei due motori) |
 | Video | render | non eseguito (serve approvazione) |
 

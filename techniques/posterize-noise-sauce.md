@@ -132,7 +132,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9278 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9278 · 15 fotogrammi diversi |
 | Estetica | fogli guardati | sì (Fogli e mappa delle differenze guardati (23/11): resa uguale a occhio; SSIM basso (0,93 / 0,78) per le soglie del posterize con grana e per la scena quasi nera, dove differenze minime pesano molto) |
 | Video | render | non eseguito (serve approvazione) |
 

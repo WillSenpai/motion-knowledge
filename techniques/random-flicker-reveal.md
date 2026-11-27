@@ -127,7 +127,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9960 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9960 · tutti uguali (SSIM ≥ 0,995 o PSNR ≥ 45 dB) |
 | Estetica | fogli guardati | sì (26/11: fogli guardati prima e dopo la correzione dell'adapter (fromTo): ora scatti netti uguali nei due motori, lettere piene e contorni mescolati con bagliore) |
 | Video | render | non eseguito (serve approvazione) |
 

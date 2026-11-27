@@ -115,7 +115,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9986 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9986 · tutti uguali (SSIM ≥ 0,995 o PSNR ≥ 45 dB) |
 | Estetica | fogli guardati | sì (26/11: foglio default guardato; il pop è rapidissimo (6 fotogrammi): nei fotogrammi campionati si vede soprattutto il motion blur, non la fase stretta) |
 | Video | render | non eseguito (serve approvazione) |
 

@@ -118,7 +118,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 3 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 4 casi × 5 fotogrammi per motore | SSIM minimo 0.9970 |
+| Fotogrammi | 4 casi × 5 fotogrammi per motore | SSIM minimo 0.9970 · tutti uguali (SSIM ≥ 0,995 o PSNR ≥ 45 dB) |
 | Estetica | fogli guardati | sì (Fogli dei casi guardati (23/11): maschera a forma libera identica nei due motori; il tracciato si trasforma, la sfumatura e l'inversione funzionano) |
 | Video | render | non eseguito (serve approvazione) |
 

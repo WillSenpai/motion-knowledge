@@ -5,44 +5,62 @@
     {
       "frame": 0,
       "secondi": 0,
-      "ssim": 1
+      "ssim": 1,
+      "psnr": 99,
+      "uguale": true
     },
     {
       "frame": 3,
       "secondi": 0.1,
-      "ssim": 0.999924
+      "ssim": 0.999904,
+      "psnr": 55.1,
+      "uguale": true
     },
     {
       "frame": 4,
       "secondi": 0.1333,
-      "ssim": 0.999863
+      "ssim": 0.999861,
+      "psnr": 53.24,
+      "uguale": true
     },
     {
       "frame": 7,
       "secondi": 0.2333,
-      "ssim": 0.99986
+      "ssim": 0.999838,
+      "psnr": 52.55,
+      "uguale": true
     },
     {
       "frame": 10,
       "secondi": 0.3333,
-      "ssim": 0.999692
+      "ssim": 0.999702,
+      "psnr": 50.3,
+      "uguale": true
     },
     {
       "frame": 14,
       "secondi": 0.4667,
-      "ssim": 0.999833
+      "ssim": 0.999815,
+      "psnr": 51.3,
+      "uguale": true
     },
     {
       "frame": 24,
       "secondi": 0.8,
-      "ssim": 0.999823
+      "ssim": 0.999874,
+      "psnr": 53.43,
+      "uguale": true
     },
     {
       "frame": 47,
       "secondi": 1.5667,
-      "ssim": 0.999824
+      "ssim": 0.999824,
+      "psnr": 52.55,
+      "uguale": true
     }
   ],
-  "creato": "2026-11-26T21:28:27.685Z",
-  "ssimMinimo": 0.999692
+  "creato": "2026-11-27T11:21:30.529Z",
+  "ssimMinimo": 0.999702,
+  "psnrMinimo": 50.3,
+  "uguale": true
 }

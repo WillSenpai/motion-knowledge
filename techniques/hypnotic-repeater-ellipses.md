@@ -112,7 +112,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9995 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9995 · tutti uguali (SSIM ≥ 0,995 o PSNR ≥ 45 dB) |
 | Estetica | fogli guardati | sì (Fogli dei tre casi guardati (23/11): spirale di anelli identica nei due motori (SSIM ≥ 0,9995)) |
 | Video | render | non eseguito (serve approvazione) |
 

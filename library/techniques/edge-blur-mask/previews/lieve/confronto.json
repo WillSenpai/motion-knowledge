@@ -1,0 +1,45 @@
+{
+  "compId": "edge-blur-mask--lieve",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999998,
+      "psnr": 72.83,
+      "uguale": true
+    },
+    {
+      "frame": 5,
+      "secondi": 0.1667,
+      "ssim": 0.999998,
+      "psnr": 72.83,
+      "uguale": true
+    },
+    {
+      "frame": 11,
+      "secondi": 0.3667,
+      "ssim": 0.999998,
+      "psnr": 72.83,
+      "uguale": true
+    },
+    {
+      "frame": 18,
+      "secondi": 0.6,
+      "ssim": 0.999948,
+      "psnr": 65.27,
+      "uguale": true
+    },
+    {
+      "frame": 35,
+      "secondi": 1.1667,
+      "ssim": 0.999487,
+      "psnr": 57.49,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T12:07:12.373Z",
+  "ssimMinimo": 0.999487,
+  "psnrMinimo": 57.49,
+  "uguale": true
+}

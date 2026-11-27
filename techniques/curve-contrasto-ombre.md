@@ -140,7 +140,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.5911 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.5911 · 15 fotogrammi diversi |
 | Estetica | fogli guardati | sì (Foglio guardato (22/11): resa uguale a occhio; al fotogramma 4 SSIM 0,59 (PSNR 31 dB) per la grana casuale che i due motori generano diversamente) |
 | Video | render | non eseguito (serve approvazione) |
 

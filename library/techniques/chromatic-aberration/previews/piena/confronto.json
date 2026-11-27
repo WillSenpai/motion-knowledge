@@ -1,0 +1,45 @@
+{
+  "compId": "chromatic-aberration--piena",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.999672,
+      "psnr": 44.84,
+      "uguale": true
+    },
+    {
+      "frame": 4,
+      "secondi": 0.1333,
+      "ssim": 0.99956,
+      "psnr": 44.55,
+      "uguale": true
+    },
+    {
+      "frame": 9,
+      "secondi": 0.3,
+      "ssim": 0.999506,
+      "psnr": 44.57,
+      "uguale": true
+    },
+    {
+      "frame": 15,
+      "secondi": 0.5,
+      "ssim": 0.99951,
+      "psnr": 44.59,
+      "uguale": true
+    },
+    {
+      "frame": 29,
+      "secondi": 0.9667,
+      "ssim": 0.999571,
+      "psnr": 44.59,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T11:38:28.728Z",
+  "ssimMinimo": 0.999506,
+  "psnrMinimo": 44.55,
+  "uguale": true
+}

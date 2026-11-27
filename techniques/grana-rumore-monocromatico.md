@@ -132,7 +132,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9909 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9909 · 15 fotogrammi diversi |
 | Estetica | fogli guardati | sì (Fogli e ritagli a piena risoluzione guardati (23/11): grana visibile e identica nei due motori dopo la correzione del seme (floor su frame frazionari); il dithering del gradiente lascia SSIM 0,990-0,993) |
 | Video | render | non eseguito (serve approvazione) |
 

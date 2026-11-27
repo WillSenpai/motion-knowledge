@@ -138,7 +138,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9936 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9936 · 7 fotogrammi diversi |
 | Estetica | fogli guardati | sì (Foglio del caso default guardato (21/11): effetto visibile e uguale nei due motori; SSIM sotto 0,995 per differenze di antialiasing/sfumatura) |
 | Video | render | non eseguito (serve approvazione) |
 

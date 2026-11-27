@@ -6,31 +6,9 @@
   "hideUnresolved": false,
   "showOrphans": true,
   "collapse-color-groups": true,
-  "colorGroups": [
-    {
-      "query": "path:techniques",
-      "color": {
-        "a": 1,
-        "rgb": 14251863
-      }
-    },
-    {
-      "query": "path:knowledge",
-      "color": {
-        "a": 1,
-        "rgb": 6591981
-      }
-    },
-    {
-      "query": "path:recipes",
-      "color": {
-        "a": 1,
-        "rgb": 15912770
-      }
-    }
-  ],
+  "colorGroups": [],
   "collapse-display": true,
-  "showArrow": false,
+  "showArrow": true,
   "textFadeMultiplier": 0,
   "nodeSizeMultiplier": 1,
   "lineSizeMultiplier": 1,
@@ -39,6 +17,6 @@
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
-  "scale": 0.5087618855792498,
+  "scale": 0.058772765971533254,
   "close": true
 }

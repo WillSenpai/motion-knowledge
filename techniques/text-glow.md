@@ -121,7 +121,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 2 casi × 5 fotogrammi per motore | SSIM minimo 0.9974 |
+| Fotogrammi | 2 casi × 5 fotogrammi per motore | SSIM minimo 0.9974 · tutti uguali (SSIM ≥ 0,995 o PSNR ≥ 45 dB) |
 | Estetica | fogli guardati | sì (foglio blu: alone che cresce; colore dei pixel dell'alone uguale nei due motori (33,45,59 contro 34,44,59)) |
 | Video | render | non eseguito (serve approvazione) |
 
