@@ -6,7 +6,7 @@ category: knowledge
 type: knowledge
 keywords: [influenza, influence, percentuale, keyframe velocity, maniglie, handle, 75%, 90%, 100%, velocità zero, easy ease, curva ripida]
 fonte: teoria-motion
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Influenza dell'easing: valori di riferimento
 
@@ -23,6 +23,8 @@ L'influenza è la lunghezza delle maniglie di un keyframe: più è alta, più l'
 - Jake Bartlett: con gli strumenti di velocità, partire e finire con velocità 0 per uscire e arrivare da fermi; solo il valore di influenza cambia il carattere (Duik Angela, 2:14–3:22 del video sugli strumenti).
 - Jake Bartlett: ritocco rapido su molti keyframe: selezionarli e tirare una sola maniglia aggiorna tutti coerentemente (19:56–20:41).
 
+- Vijay Gupta, camera tra scene: Keyframe Velocity 75% in entrata e 75% in uscita sui passaggi (curva simmetrica); il primo movimento con influenza 0% sul keyframe di partenza, quindi picco di velocità a sinistra (parte deciso e frena a lungo); l'uscita finale con la curva speculare (video sulla camera 3D, 32:30–35:00 e 39:40–40:05).
+
 ## Errori comuni
 - Spingere l'influenza al 100% su tutto: i movimenti diventano frenetici e senza respiro (deduzione).
 - Curva con «gradino» o piega nel grafico: il movimento non è liscio; le curve devono essere continue (Jake Bartlett, 6:32–6:55 del video sulle curve).
@@ -36,6 +38,7 @@ L'influenza è la lunghezza delle maniglie di un keyframe: più è alta, più l'
 - [Smooth 3D Camera Animation (Vane Motion)](https://www.youtube.com/watch?v=WPyYEuz_iOs&t=371s) (6:11), [stesso](https://www.youtube.com/watch?v=WPyYEuz_iOs&t=1240s) (20:40) e [curva ripida al 90%](https://www.youtube.com/watch?v=WPyYEuz_iOs&t=3271s) (54:31)
 - [How to design and animate a template (Vane Motion)](https://www.youtube.com/watch?v=d5bRm4tuvos&t=3856s) (64:16–65:06)
 - [5 Animations You Need to Learn (Vane Motion)](https://www.youtube.com/watch?v=OV5U-0SGrcE&t=435s) (7:15–9:23)
+- [Understand 3D Camera in After Effects (Vijay Gupta)](https://www.youtube.com/watch?v=r8ogd5AvBko&t=1950s) (32:30–40:05)
 
 ## Collegamenti
 - [[easing-curves]]

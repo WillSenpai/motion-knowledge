@@ -281,5 +281,13 @@
  {
   "domanda": "i contorni delle lettere si disegnano come tratti di luce con bagliori",
   "atteso": "contorni-lettere-tratto-flare"
+ },
+ {
+  "domanda": "la camera viaggia da una scena all'altra a profondità diverse con un null per ogni movimento",
+  "atteso": "viaggio-camera-scene-impilate"
+ },
+ {
+  "domanda": "come rifinire una scena 3D con particelle grana e comparse senza opacità",
+  "atteso": "finitura-scena-camera-3d"
  }
 ]

@@ -17,14 +17,14 @@ composable_with: []
 alternative_to: []
 derived_from: []
 replaced_by: []
-keywords: ["separazione","profondità","con","scala","compensata","z"]
+keywords: ["separazione","profondità","con","scala","compensata","script depth","scala compensata","zoom camera","distribuire in Z","z"]
 tags: [motion-design, after-effects-inspired, 3d]
 generated_by: genera-note
 updated: 2026-11-27
 ---
 # Separazione in profondità con scala compensata
 
-## Ricerca · separazione profondità con scala compensata z
+## Ricerca · separazione profondità con scala compensata script depth scala compensata zoom camera distribuire in Z z
 
 > Nota generata da `scripts/genera-note.mjs` (spec + fonte.json). Per scriverla a mano, togli `generated_by` dal frontmatter.
 
@@ -32,7 +32,7 @@ updated: 2026-11-27
 `motion-026`, categoria 3d. Tre piani 3D (sfondo, scheda, testo) si separano lungo Z con la scala compensata: lo sfondo va indietro e si ingrandisce, il testo avanza e si riduce, così ognuno mantiene la stessa dimensione a schermo. La profondità si vede appena la scena ruota di pochi gradi (parallasse), come muovendo la camera.
 
 ## 2. Obiettivo visivo
-Un livello (testo, sfondo, soggetto) viene spinto indietro su Z e ingrandito per mantenere la stessa dimensione a schermo, oppure avanzato verso la camera: la distanza tra i piani crea il senso di profondità anche senza movimento di camera.
+Un livello (testo, sfondo, soggetto) viene spinto indietro su Z e ingrandito per mantenere la stessa dimensione a schermo, oppure avanzato verso la camera: la distanza tra i piani crea il senso di profondità anche senza movimento di camera. Compensazione esatta in After Effects (Vijay Gupta, script Depth): un livello spinto indietro di z px si scala del fattore (zoom + z) / zoom, dove zoom è la distanza della camera (50 mm su comp 1920x1080 = 2666,7 px): così resta della stessa dimensione a schermo. Lo script Depth (gratuito) lo fa per tutti i livelli selezionati: focale, distanza del primo livello, spaziatura (es. 1000 px), crea una camera a due nodi con un null e ridimensiona ogni livello (es. scala ~200%); il livello più in alto nella timeline è il più vicino alla camera.
 
 ## 3. Contesto di utilizzo
 Vedi la fonte: usare sul cue della voce, con una ragione narrativa (AGENTS.md, motion-doctrine).
@@ -48,6 +48,7 @@ Vedi la fonte: usare sul cue della voce, con una ragione narrativa (AGENTS.md, m
 - I Spilled My 3D Editing Secrets (bart-vfx) — https://www.youtube.com/watch?v=Nf586dnwrl8&t=21s (0:21–1:27)
 - Turn Anything Into Eye-Catching Asset (bart-vfx) — https://www.youtube.com/watch?v=OpCXGcGm9Ww&t=204s (3:24–3:24)
 - Master That Editing Style in 10 minutes | After Effects (bart-vfx) — https://www.youtube.com/watch?v=aa2G0AK_NEI&t=389s (6:29–7:18)
+- Understand 3D Camera in After Effects (Finally!) (Vijay Gupta) — https://www.youtube.com/watch?v=r8ogd5AvBko&t=2754s (45:54–50:13)
 
 In After Effects (dalla fonte):
 - Testo tipo type tool, colore dalla palette, attivare 3D
@@ -69,7 +70,7 @@ In After Effects (dalla fonte):
 - `testo` (text, dentro `scena`)
 
 ## 7. Principio di animazione
-Un livello (testo, sfondo, soggetto) viene spinto indietro su Z e ingrandito per mantenere la stessa dimensione a schermo, oppure avanzato verso la camera: la distanza tra i piani crea il senso di profondità anche senza movimento di camera.
+Un livello (testo, sfondo, soggetto) viene spinto indietro su Z e ingrandito per mantenere la stessa dimensione a schermo, oppure avanzato verso la camera: la distanza tra i piani crea il senso di profondità anche senza movimento di camera. Compensazione esatta in After Effects (Vijay Gupta, script Depth): un livello spinto indietro di z px si scala del fattore (zoom + z) / zoom, dove zoom è la distanza della camera (50 mm su comp 1920x1080 = 2666,7 px): così resta della stessa dimensione a schermo. Lo script Depth (gratuito) lo fa per tutti i livelli selezionati: focale, distanza del primo livello, spaziatura (es. 1000 px), crea una camera a due nodi con un null e ridimensiona ogni livello (es. scala ~200%); il livello più in alto nella timeline è il più vicino alla camera.
 
 ## 8. Scomposizione temporale
 Default: 48 fotogrammi a 30 fps (0-47).
@@ -145,7 +146,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9962 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9962 · tutti uguali (SSIM ≥ 0,995 o PSNR ≥ 45 dB) |
 | Estetica | fogli guardati | no (solo controlli automatici) |
 | Video | render | non eseguito (serve approvazione) |
 

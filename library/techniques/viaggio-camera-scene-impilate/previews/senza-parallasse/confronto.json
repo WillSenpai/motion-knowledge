@@ -1,0 +1,66 @@
+{
+  "compId": "viaggio-camera-scene-impilate--senza-parallasse",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.9957,
+      "psnr": 45.01,
+      "uguale": true
+    },
+    {
+      "frame": 36,
+      "secondi": 1.2,
+      "ssim": 0.995628,
+      "psnr": 46.64,
+      "uguale": true
+    },
+    {
+      "frame": 72,
+      "secondi": 2.4,
+      "ssim": 0.995186,
+      "psnr": 44.39,
+      "uguale": true
+    },
+    {
+      "frame": 120,
+      "secondi": 4,
+      "ssim": 0.995517,
+      "psnr": 45.58,
+      "uguale": true
+    },
+    {
+      "frame": 172,
+      "secondi": 5.7333,
+      "ssim": 0.994711,
+      "psnr": 47.29,
+      "uguale": true
+    },
+    {
+      "frame": 191,
+      "secondi": 6.3667,
+      "ssim": 0.994711,
+      "psnr": 47.29,
+      "uguale": true
+    },
+    {
+      "frame": 210,
+      "secondi": 7,
+      "ssim": 0.995374,
+      "psnr": 47.98,
+      "uguale": true
+    },
+    {
+      "frame": 239,
+      "secondi": 7.9667,
+      "ssim": 0.995758,
+      "psnr": 50.98,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T10:38:16.651Z",
+  "ssimMinimo": 0.994711,
+  "psnrMinimo": 44.39,
+  "uguale": true
+}

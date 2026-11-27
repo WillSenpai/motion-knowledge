@@ -6,7 +6,7 @@ category: knowledge
 type: knowledge
 keywords: [parallasse, parallax, profondità, asse Z, distanza dalla camera, livelli 3D, primo piano, sfondo]
 fonte: teoria-motion
-updated: 2026-11-23
+updated: 2026-11-27
 ---
 # Parallasse: livelli a profondità diverse
 
@@ -20,6 +20,8 @@ La parallasse nasce quando una camera si muove e i livelli stanno a profondità 
 - Stesso valore Z per livelli che devono apparire sullo stesso piano (cielo e sfondo), con la scala adattata alla distanza.
 - Camera da 50 mm a un nodo in quell'esempio.
 
+- Vijay Gupta, promo in tre scene: le scene stanno a Z 3000, 1500 e 0 (la seconda a metà della prima, l'ultima dove la camera si ferma), spostate di lato in X; dentro ogni scena i tre livelli (personaggi, testo, sfondo) sono a 250 px uno dall'altro (0, +250, +500), quindi ogni movimento della camera produce parallasse anche senza animare i livelli. Lo sfondo comune resta 2D e fermo (25:00–29:50). Ricostruzione: [[viaggio-camera-scene-impilate]].
+
 ## Errori comuni
 - Tutti i livelli alla stessa Z: la camera fa solo uno zoom piatto.
 - Elementi di piani diversi senza ritocco di colore: si vedono i bordi (nell'esempio sistemati con il gradiente dello sfondo, 16:43–17:25).
@@ -27,6 +29,7 @@ La parallasse nasce quando una camera si muove e i livelli stanno a profondità 
 
 ## Fonti
 - [How to become a Motion Graphics Designer (Vane Motion)](https://www.youtube.com/watch?v=U2O0imATh5c&t=151s) (2:31–6:49 e 16:43–17:25)
+- [Understand 3D Camera in After Effects (Vijay Gupta)](https://www.youtube.com/watch?v=r8ogd5AvBko&t=1470s) (24:30–29:50)
 
 ## Collegamenti
 - [[separazione-z-con-scala]]

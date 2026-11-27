@@ -7,8 +7,8 @@ type: knowledge
 keywords: ["catena","null","con","keyframe","sovrapposti","overlapping","chain"]
 fonte: bart-vfx
 frequenza: 21
-generated_by: genera-conoscenza
-updated: 2026-11-26
+curata_a_mano: true
+updated: 2026-11-27
 ---
 # Catena di null con keyframe sovrapposti
 
@@ -37,6 +37,13 @@ Valori citati: rotazione_controller = -270 · frame_entrata = 20-25 · frame_usc
 
 - Mettere in fila i movimenti sulla stessa proprietà dello stesso elemento: in B resta una sosta che rende il movimento rigido.
 
+## Variante di Vijay Gupta: un null nuovo per ogni movimento
+- **Una sola proprietà Position per null, con due keyframe.** Per il movimento successivo non si aggiungono keyframe allo stesso null: si crea un null nuovo, 3D, e si imparenta il null precedente al nuovo. La catena cresce verso l'esterno: Camera → Null 24 → Null 25 → Null 26 → Null 27, il null più recente è il genitore di tutti (31:30–33:40; catena visibile a 40:05).
+- **Il movimento successivo parte prima che il precedente finisca**: si spostano un po' indietro i suoi keyframe, così la camera non si ferma tra una scena e l'altra (35:10–35:30, 38:40–39:00).
+- **Curve per ruolo**: primo movimento con picco a sinistra (parte deciso e arriva lungo, influenza in partenza 0%); passaggi tra scene con Keyframe Velocity 75% in entrata e in uscita (curva simmetrica); uscita finale in Y con curva a campana (32:30–33:00, 34:50–35:00, 37:30, 39:40–40:05).
+- **Ritmo complessivo**: per allungare o accorciare tutto insieme si selezionano i keyframe di tutti i null e si trascina l'ultimo tenendo Alt (scala proporzionale nel tempo), poi si ridistribuiscono i livelli (38:20–38:40).
+- Ricostruzione nel motore: [[viaggio-camera-scene-impilate]] (gruppi annidati, uno per movimento).
+
 ## Fonti
 - [This Editing Method Makes Any Reel Look Premium](https://www.youtube.com/watch?v=3E9IqnLcy9Q&t=247s) (4:07–4:49)
 - [The Editing Style Every Editor Should Learn | After Effects](https://www.youtube.com/watch?v=3dCImrHBHD0&t=382s) (6:22–7:06)
@@ -52,6 +59,7 @@ Valori citati: rotazione_controller = -270 · frame_entrata = 20-25 · frame_usc
 - [How to actually make Trending UI Animations in After Effects!](https://www.youtube.com/watch?v=YXOSnWXWo_I&t=474s) (7:54–11:21)
 - … altre 10 in `fonti/bart-vfx/catalogo.json`
 - [Overlapping Keyframes: Biggest Trick to Smooth Animation (MahdiEdits)](https://www.youtube.com/watch?v=jp-XjJGxXHg&t=35s) (0:35-2:30)
+- [Understand 3D Camera in After Effects (Vijay Gupta)](https://www.youtube.com/watch?v=r8ogd5AvBko&t=1830s) (30:30–40:30)
 
 ## Collegamenti
 - [[bart-vfx]]

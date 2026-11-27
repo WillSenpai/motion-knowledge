@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-27T09:47:59.381Z",
+  "generato": "2026-11-27T10:46:08.175Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -10633,6 +10633,10 @@
         "con",
         "scala",
         "compensata",
+        "script depth",
+        "scala compensata",
+        "zoom camera",
+        "distribuire in Z",
         "z"
       ],
       "tags": [
@@ -14937,6 +14941,86 @@
       }
     },
     {
+      "id": "motion-251",
+      "slug": "viaggio-camera-scene-impilate",
+      "name": "Viaggio di camera tra scene impilate in profondità",
+      "type": "technique",
+      "category": "camera",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
+      "reference_only": false,
+      "version": "1.0.0",
+      "keywords": [
+        "viaggio di camera",
+        "scene impilate",
+        "profondità",
+        "camera 3d",
+        "null per movimento",
+        "catena di null",
+        "parallasse",
+        "promo",
+        "trailer",
+        "un nodo",
+        "keyframe velocity 75",
+        "camera senza keyframe",
+        "viaggio",
+        "camera",
+        "scene",
+        "impilate"
+      ],
+      "tags": [
+        "motion-design",
+        "after-effects-inspired",
+        "camera"
+      ],
+      "note": "techniques/viaggio-camera-scene-impilate.md",
+      "updated": "2026-11-27",
+      "relazioni": {
+        "REQUIRES": [
+          "easing-curves"
+        ],
+        "RELATED_TO": [
+          "overlapping-null-chain",
+          "null-camera-rig",
+          "parallasse-profondita-z-dei-livelli",
+          "separazione-z-con-scala",
+          "movimento-camera-fluido-senza-arresto",
+          "finitura-scena-camera-3d"
+        ],
+        "IMPLEMENTED_IN": [
+          "remotion",
+          "hyperframes"
+        ],
+        "VALIDATED_BY": [
+          "tests/libreria.test.mjs",
+          "library/techniques/viaggio-camera-scene-impilate/previews/default/confronto.json",
+          "library/techniques/viaggio-camera-scene-impilate/previews/rapido/confronto.json",
+          "library/techniques/viaggio-camera-scene-impilate/previews/senza-parallasse/confronto.json"
+        ]
+      },
+      "file": {
+        "spec": "library/techniques/viaggio-camera-scene-impilate/motion-spec.json",
+        "remotion": {
+          "entry": "runtimes/remotion/index.tsx",
+          "composizioni": [
+            "viaggio-camera-scene-impilate",
+            "viaggio-camera-scene-impilate--rapido",
+            "viaggio-camera-scene-impilate--senza-parallasse"
+          ]
+        },
+        "hyperframes": "library/techniques/viaggio-camera-scene-impilate/hyperframes",
+        "test": [
+          "library/techniques/viaggio-camera-scene-impilate/tests/rapido.params.json",
+          "library/techniques/viaggio-camera-scene-impilate/tests/senza-parallasse.params.json"
+        ],
+        "anteprime": [
+          "library/techniques/viaggio-camera-scene-impilate/previews/default/foglio.jpg",
+          "library/techniques/viaggio-camera-scene-impilate/previews/rapido/foglio.jpg",
+          "library/techniques/viaggio-camera-scene-impilate/previews/senza-parallasse/foglio.jpg"
+        ]
+      }
+    },
+    {
       "id": "motion-022",
       "slug": "vignette-bordi",
       "name": "Vignetta sui bordi",
@@ -16516,6 +16600,38 @@
       "file": {}
     },
     {
+      "id": "knowledge-finitura-scena-camera-3d",
+      "slug": "finitura-scena-camera-3d",
+      "name": "Finitura di una scena con camera 3D: comparse, luce, particelle, grana",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "finitura",
+        "gradient wipe",
+        "comparsa senza opacità",
+        "particelle",
+        "lighten",
+        "screen",
+        "add",
+        "grana dopo il glow",
+        "banding",
+        "profondità di campo leggera",
+        "motion blur",
+        "calore",
+        "turbulent displace",
+        "parent con shift"
+      ],
+      "tags": [],
+      "note": "knowledge/finitura-scena-camera-3d.md",
+      "updated": "2026-11-27",
+      "relazioni": {},
+      "file": {}
+    },
+    {
       "id": "knowledge-focale-e-prospettiva",
       "slug": "focale-e-prospettiva",
       "name": "Focale della camera e prospettiva",
@@ -16613,7 +16729,7 @@
       ],
       "tags": [],
       "note": "knowledge/influenza-easing-valori-di-riferimento.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-27",
       "relazioni": {},
       "file": {}
     },
@@ -16957,7 +17073,7 @@
       ],
       "tags": [],
       "note": "knowledge/null-camera-rig.md",
-      "updated": "2026-11-20",
+      "updated": "2026-11-27",
       "relazioni": {},
       "file": {}
     },
@@ -17084,7 +17200,7 @@
       ],
       "tags": [],
       "note": "knowledge/overlapping-null-chain.md",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "relazioni": {},
       "file": {}
     },
@@ -17139,7 +17255,7 @@
       ],
       "tags": [],
       "note": "knowledge/parallasse-profondita-z-dei-livelli.md",
-      "updated": "2026-11-23",
+      "updated": "2026-11-27",
       "relazioni": {},
       "file": {}
     },
@@ -26630,6 +26746,71 @@
       "da": "vetro-sfocato-backdrop",
       "tipo": "VALIDATED_BY",
       "a": "library/techniques/vetro-sfocato-backdrop/previews/trasparente/confronto.json"
+    },
+    {
+      "da": "viaggio-camera-scene-impilate",
+      "tipo": "REQUIRES",
+      "a": "easing-curves"
+    },
+    {
+      "da": "viaggio-camera-scene-impilate",
+      "tipo": "RELATED_TO",
+      "a": "overlapping-null-chain"
+    },
+    {
+      "da": "viaggio-camera-scene-impilate",
+      "tipo": "RELATED_TO",
+      "a": "null-camera-rig"
+    },
+    {
+      "da": "viaggio-camera-scene-impilate",
+      "tipo": "RELATED_TO",
+      "a": "parallasse-profondita-z-dei-livelli"
+    },
+    {
+      "da": "viaggio-camera-scene-impilate",
+      "tipo": "RELATED_TO",
+      "a": "separazione-z-con-scala"
+    },
+    {
+      "da": "viaggio-camera-scene-impilate",
+      "tipo": "RELATED_TO",
+      "a": "movimento-camera-fluido-senza-arresto"
+    },
+    {
+      "da": "viaggio-camera-scene-impilate",
+      "tipo": "RELATED_TO",
+      "a": "finitura-scena-camera-3d"
+    },
+    {
+      "da": "viaggio-camera-scene-impilate",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "remotion"
+    },
+    {
+      "da": "viaggio-camera-scene-impilate",
+      "tipo": "IMPLEMENTED_IN",
+      "a": "hyperframes"
+    },
+    {
+      "da": "viaggio-camera-scene-impilate",
+      "tipo": "VALIDATED_BY",
+      "a": "tests/libreria.test.mjs"
+    },
+    {
+      "da": "viaggio-camera-scene-impilate",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/viaggio-camera-scene-impilate/previews/default/confronto.json"
+    },
+    {
+      "da": "viaggio-camera-scene-impilate",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/viaggio-camera-scene-impilate/previews/rapido/confronto.json"
+    },
+    {
+      "da": "viaggio-camera-scene-impilate",
+      "tipo": "VALIDATED_BY",
+      "a": "library/techniques/viaggio-camera-scene-impilate/previews/senza-parallasse/confronto.json"
     },
     {
       "da": "vignette-bordi",

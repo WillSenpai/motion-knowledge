@@ -1,0 +1,55 @@
+{
+ "tipo": "tutorial-reconstruction",
+ "riferimento": "Vijay Gupta: Understand 3D Camera in After Effects (Finally!)",
+ "licenza": "tecnica ricostruita da tutorial; nessun materiale del video incluso",
+ "video": [
+  {
+   "id": "r8ogd5AvBko",
+   "titolo": "Understand 3D Camera in After Effects (Finally!) (Vijay Gupta)",
+   "url": "https://www.youtube.com/watch?v=r8ogd5AvBko&t=1470s",
+   "minuti": [
+    "24:30",
+    "45:54"
+   ]
+  }
+ ],
+ "principio": "Le scene di un video stanno a profondità diverse (3000, 1500, 0) e la camera viaggia dall'una all'altra; la camera non ha keyframe: ogni movimento vive su un null nuovo, genitore del precedente, con due soli keyframe e un movimento anticipato rispetto alla fine del precedente.",
+ "passi_ae": [
+  "Livelli delle scene in 3D (sfondo comune e logo finale restano 2D)",
+  "Scene a Z 3000, 1500 e 0, spostate in X; livelli di una scena a +250 px uno dall'altro",
+  "Camera a un nodo, 50 mm, profondità di campo spenta mentre si anima",
+  "Null 3D, camera figlia del null; keyframe solo sul null",
+  "Primo movimento: allontanamento, influenza 0% in partenza (picco a sinistra)",
+  "Per ogni movimento nuovo: null nuovo 3D, il null precedente diventa suo figlio",
+  "Passaggi tra scene: Keyframe Velocity 75/75, keyframe anticipati",
+  "Uscita: null nuovo che scende in Y; il logo 2D compare",
+  "Alt+trascina per ritemporizzare tutto; motion blur e profondità di campo alla fine"
+ ],
+ "keywords": [
+  "viaggio di camera",
+  "scene impilate",
+  "profondità",
+  "camera 3d",
+  "null per movimento",
+  "catena di null",
+  "parallasse",
+  "promo",
+  "trailer",
+  "un nodo",
+  "keyframe velocity 75",
+  "camera senza keyframe"
+ ],
+ "related": [
+  "overlapping-null-chain",
+  "null-camera-rig",
+  "parallasse-profondita-z-dei-livelli",
+  "separazione-z-con-scala",
+  "movimento-camera-fluido-senza-arresto",
+  "finitura-scena-camera-3d"
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "difficolta": "media",
+ "guardato": "27/11: fogli guardati (tre casi): allontanamento dalla scena 1, viaggio con parallasse alla 2 e alla 3, uscita in alto e logo 2D; corretti scena 3 davanti alla camera (nascosta finché la camera non lascia la scena 1), titoli troppo larghi e discontinuità di expo"
+}

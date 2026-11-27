@@ -11,7 +11,10 @@ const out = {
   power3: (t) => 1 - (1 - t) ** 4,
   power4: (t) => 1 - (1 - t) ** 5,
   sine: (t) => Math.sin((t * Math.PI) / 2),
-  expo: (t) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t)),
+  // normalizzata: 1 - 2^-10t vale 0,999 a t = 1 e poi salta a 1 (come in GSAP); divisa per (1 - 2^-10) è continua
+  // e tocca esattamente 0 e 1. Senza, a un keyframe con expo.in HyperFrames si spostava già dello 0,05% al seek esatto
+  // (trovato con viaggio-camera-scene-impilate--rapido, 27/11/2026).
+  expo: (t) => (t >= 1 ? 1 : (1 - 2 ** (-10 * t)) / (1 - 2 ** -10)),
   circ: (t) => Math.sqrt(1 - (t - 1) ** 2),
   bounce: (t) => {
     const n = 7.5625, d = 2.75;

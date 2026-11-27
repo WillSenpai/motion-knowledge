@@ -1,0 +1,1075 @@
+{
+ "$schema": "../../../schema/motionspec.schema.json",
+ "schemaVersion": "1.0",
+ "id": "motion-251",
+ "slug": "viaggio-camera-scene-impilate",
+ "name": "Viaggio di camera tra scene impilate in profondità",
+ "category": "camera",
+ "version": "1.0.0",
+ "description": "Tre scene stanno a profondità diverse (la prima più lontana, la seconda a metà, l'ultima a Z 0) e spostate di lato; ogni scena ha tre livelli distanziati in Z, quindi ogni movimento produce parallasse. La camera non ha keyframe: ogni movimento vive su un proprio null (qui un gruppo annidato) con due soli keyframe, e il null nuovo fa da genitore al precedente. Il primo movimento è un allontanamento con picco a sinistra; i passaggi tra scene sono simmetrici (influenza 75/75) e partono prima che il precedente finisca; l'uscita scende in Y e lascia il posto al logo 2D sopra lo sfondo fermo.",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspectRatio": "9:16"
+ },
+ "duration": {
+  "param": "durationInFrames"
+ },
+ "units": {
+  "time": "fotogrammi interi",
+  "posizioni": "px nello spazio 3D CSS (prospettiva sul quadro)"
+ },
+ "parameters": {
+  "durationInFrames": {
+   "type": "integer",
+   "default": 240,
+   "min": 90,
+   "max": 900,
+   "label": "Durata (fotogrammi)"
+  },
+  "testo1": {
+   "type": "string",
+   "default": "TRE SCENE",
+   "label": "Testo scena 1"
+  },
+  "testo2": {
+   "type": "string",
+   "default": "UNA CAMERA",
+   "label": "Testo scena 2"
+  },
+  "testo3": {
+   "type": "string",
+   "default": "ARRIVO",
+   "label": "Testo scena 3"
+  },
+  "logo": {
+   "type": "string",
+   "default": "FINE",
+   "label": "Logo finale (2D)"
+  },
+  "prospettiva": {
+   "type": "number",
+   "default": 1500,
+   "min": 600,
+   "max": 4000,
+   "step": 10,
+   "unit": "px",
+   "label": "Prospettiva (equivale alla focale)"
+  },
+  "profondita": {
+   "type": "number",
+   "default": 1800,
+   "min": 400,
+   "max": 5000,
+   "step": 10,
+   "unit": "px",
+   "label": "Profondità della prima scena (la seconda sta a metà)"
+  },
+  "scarto": {
+   "type": "number",
+   "default": 900,
+   "min": 0,
+   "max": 2000,
+   "step": 10,
+   "unit": "px",
+   "label": "Spostamento laterale delle scene"
+  },
+  "distanzaLivelli": {
+   "type": "number",
+   "default": 160,
+   "min": 0,
+   "max": 600,
+   "step": 5,
+   "unit": "px",
+   "label": "Distanza in Z tra i livelli di una scena"
+  },
+  "allontanamento": {
+   "type": "number",
+   "default": 380,
+   "min": 0,
+   "max": 1500,
+   "step": 10,
+   "unit": "px",
+   "label": "Primo movimento: quanto la camera si allontana"
+  },
+  "uscita": {
+   "type": "number",
+   "default": 1700,
+   "min": 0,
+   "max": 4000,
+   "step": 10,
+   "unit": "px",
+   "label": "Uscita verso il basso (Y)"
+  },
+  "easingPrimo": {
+   "type": "easing",
+   "default": "expo.out",
+   "suggested": [
+    "expo.out",
+    "power4.out"
+   ],
+   "label": "Primo movimento (picco a sinistra)"
+  },
+  "easingPassaggio": {
+   "type": "easing",
+   "default": "power3.inOut",
+   "suggested": [
+    "power3.inOut",
+    "power2.inOut",
+    "expo.inOut"
+   ],
+   "label": "Passaggi tra scene (75/75)"
+  },
+  "fontFamily": {
+   "type": "string",
+   "default": "Arial Black",
+   "label": "Font"
+  },
+  "fontSize": {
+   "type": "number",
+   "default": 110,
+   "min": 30,
+   "max": 300,
+   "step": 1,
+   "unit": "px",
+   "label": "Dimensione dei titoli"
+  },
+  "color": {
+   "type": "color",
+   "default": "#f4efe6",
+   "label": "Colore del testo"
+  },
+  "coloreScena1": {
+   "type": "color",
+   "default": "#c2410c",
+   "label": "Colore scena 1"
+  },
+  "coloreScena2": {
+   "type": "color",
+   "default": "#7c3aed",
+   "label": "Colore scena 2"
+  },
+  "coloreScena3": {
+   "type": "color",
+   "default": "#0e7490",
+   "label": "Colore scena 3"
+  },
+  "background": {
+   "type": "color",
+   "default": "#0d0f14",
+   "label": "Sfondo (2D, fermo)"
+  }
+ },
+ "elements": [
+  {
+   "id": "frame",
+   "type": "frame",
+   "style": {
+    "background": {
+     "template": "radial-gradient(circle at 50% 40%, #1d2230 0%, {background} 70%)"
+    },
+    "perspective": {
+     "param": "prospettiva",
+     "unit": "px"
+    }
+   }
+  },
+  {
+   "id": "n4",
+   "type": "group",
+   "parent": "frame"
+  },
+  {
+   "id": "n3",
+   "type": "group",
+   "parent": "n4"
+  },
+  {
+   "id": "n2",
+   "type": "group",
+   "parent": "n3"
+  },
+  {
+   "id": "n1",
+   "type": "group",
+   "parent": "n2"
+  },
+  {
+   "id": "base",
+   "type": "group",
+   "parent": "n1"
+  },
+  {
+   "id": "scena1",
+   "type": "group",
+   "parent": "base"
+  },
+  {
+   "id": "scena1fondo",
+   "type": "shape",
+   "parent": "scena1",
+   "style": {
+    "position": "absolute",
+    "width": 720,
+    "height": 1000,
+    "borderRadius": 36,
+    "background": {
+     "template": "linear-gradient(160deg, {coloreScena1} 0%, {background} 100%)"
+    },
+    "opacity": 0.92
+   }
+  },
+  {
+   "id": "scena1titolo",
+   "type": "text",
+   "parent": "scena1",
+   "text": {
+    "param": "testo1"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "color": {
+     "param": "color"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "position": "absolute",
+    "textShadow": "0 12px 40px rgba(0,0,0,0.45)"
+   }
+  },
+  {
+   "id": "scena1primo",
+   "type": "shape",
+   "parent": "scena1",
+   "style": {
+    "position": "absolute",
+    "width": 320,
+    "height": 18,
+    "borderRadius": 9,
+    "background": {
+     "param": "coloreScena1"
+    }
+   }
+  },
+  {
+   "id": "scena2",
+   "type": "group",
+   "parent": "base"
+  },
+  {
+   "id": "scena2fondo",
+   "type": "shape",
+   "parent": "scena2",
+   "style": {
+    "position": "absolute",
+    "width": 720,
+    "height": 1000,
+    "borderRadius": 36,
+    "background": {
+     "template": "linear-gradient(160deg, {coloreScena2} 0%, {background} 100%)"
+    },
+    "opacity": 0.92
+   }
+  },
+  {
+   "id": "scena2titolo",
+   "type": "text",
+   "parent": "scena2",
+   "text": {
+    "param": "testo2"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "color": {
+     "param": "color"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "position": "absolute",
+    "textShadow": "0 12px 40px rgba(0,0,0,0.45)"
+   }
+  },
+  {
+   "id": "scena2primo",
+   "type": "shape",
+   "parent": "scena2",
+   "style": {
+    "position": "absolute",
+    "width": 320,
+    "height": 18,
+    "borderRadius": 9,
+    "background": {
+     "param": "coloreScena2"
+    }
+   }
+  },
+  {
+   "id": "scena3",
+   "type": "group",
+   "parent": "base"
+  },
+  {
+   "id": "scena3fondo",
+   "type": "shape",
+   "parent": "scena3",
+   "style": {
+    "position": "absolute",
+    "width": 720,
+    "height": 1000,
+    "borderRadius": 36,
+    "background": {
+     "template": "linear-gradient(160deg, {coloreScena3} 0%, {background} 100%)"
+    },
+    "opacity": 0.92
+   }
+  },
+  {
+   "id": "scena3titolo",
+   "type": "text",
+   "parent": "scena3",
+   "text": {
+    "param": "testo3"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "color": {
+     "param": "color"
+    },
+    "fontSize": {
+     "param": "fontSize",
+     "unit": "px"
+    },
+    "position": "absolute",
+    "textShadow": "0 12px 40px rgba(0,0,0,0.45)"
+   }
+  },
+  {
+   "id": "scena3primo",
+   "type": "shape",
+   "parent": "scena3",
+   "style": {
+    "position": "absolute",
+    "width": 320,
+    "height": 18,
+    "borderRadius": 9,
+    "background": {
+     "param": "coloreScena3"
+    }
+   }
+  },
+  {
+   "id": "logo",
+   "type": "text",
+   "parent": "frame",
+   "text": {
+    "param": "logo"
+   },
+   "style": {
+    "fontFamily": {
+     "param": "fontFamily"
+    },
+    "color": {
+     "param": "color"
+    },
+    "fontSize": 150,
+    "position": "absolute",
+    "letterSpacing": "0.08em"
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "element": "base",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "scarto"
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "scarto"
+      },
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "base",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita"
+     }
+    }
+   ]
+  },
+  {
+   "element": "n1",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "allontanamento"
+     }
+    },
+    {
+     "t": 0.22,
+     "value": 0,
+     "easing": {
+      "param": "easingPrimo"
+     }
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "n2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.18,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.46,
+     "value": [
+      {
+       "param": "scarto",
+       "scale": -2
+      },
+      0
+     ],
+     "easing": {
+      "param": "easingPassaggio"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "scarto",
+       "scale": -2
+      },
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "n2",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.18,
+     "value": 0
+    },
+    {
+     "t": 0.46,
+     "value": {
+      "param": "profondita",
+      "scale": -0.5
+     },
+     "easing": {
+      "param": "easingPassaggio"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "element": "n3",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.42,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.72,
+     "value": [
+      {
+       "param": "scarto"
+      },
+      0
+     ],
+     "easing": {
+      "param": "easingPassaggio"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "scarto"
+      },
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "n3",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.42,
+     "value": 0
+    },
+    {
+     "t": 0.72,
+     "value": {
+      "param": "profondita",
+      "scale": -0.5
+     },
+     "easing": {
+      "param": "easingPassaggio"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "element": "n4",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.8,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.95,
+     "value": [
+      0,
+      {
+       "param": "uscita",
+       "scale": -1
+      }
+     ],
+     "easing": {
+      "param": "easingPassaggio"
+     }
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      {
+       "param": "uscita",
+       "scale": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "element": "logo",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.88,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": "power2.out"
+    }
+   ]
+  },
+  {
+   "element": "logo",
+   "property": "scale",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0.9
+    },
+    {
+     "t": 0.88,
+     "value": 0.9
+    },
+    {
+     "t": 1,
+     "value": 1,
+     "easing": "expo.out"
+    }
+   ]
+  },
+  {
+   "element": "scena1",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "scarto",
+       "scale": -1
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "scarto",
+       "scale": -1
+      },
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "scena1",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena1fondo",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanzaLivelli",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "distanzaLivelli",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena1primo",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      200
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "element": "scena1primo",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanzaLivelli"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "distanzaLivelli"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena2",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      {
+       "param": "scarto"
+      },
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      {
+       "param": "scarto"
+      },
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "scena2",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "profondita",
+      "scale": -0.5
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "profondita",
+      "scale": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena2fondo",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanzaLivelli",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "distanzaLivelli",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena2primo",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      200
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "element": "scena2primo",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanzaLivelli"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "distanzaLivelli"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena3",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "element": "scena3",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 1,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "element": "scena3fondo",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanzaLivelli",
+      "scale": -1
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "distanzaLivelli",
+      "scale": -1
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena3primo",
+   "property": "translate",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": [
+      0,
+      200
+     ]
+    },
+    {
+     "t": 1,
+     "value": [
+      0,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "element": "scena3primo",
+   "property": "translateZ",
+   "unit": "px",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": {
+      "param": "distanzaLivelli"
+     }
+    },
+    {
+     "t": 1,
+     "value": {
+      "param": "distanzaLivelli"
+     }
+    }
+   ]
+  },
+  {
+   "element": "scena3",
+   "property": "opacity",
+   "keyframes": [
+    {
+     "t": 0,
+     "value": 0
+    },
+    {
+     "t": 0.46,
+     "value": 0
+    },
+    {
+     "t": 0.5,
+     "value": 1,
+     "easing": "power1.out"
+    },
+    {
+     "t": 1,
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "states": {
+  "initial": "Camera vicina alla scena 1 (lontana e a sinistra): si vede il primo titolo grande.",
+  "final": "Scene uscite in alto; logo 2D al centro sopra lo sfondo fermo."
+ },
+ "constraints": [
+  "Camera di After Effects → prospettiva CSS sul quadro; muovere la camera = muovere il mondo in verso opposto. Ogni null della catena è un gruppo annidato con un solo movimento: n4 contiene n3 che contiene n2 che contiene n1, come nel tutorial dove il null nuovo fa da genitore al precedente (Camera → Null 24 → Null 25 → …).",
+  "La scena 3 (Z 0) resta invisibile finché la camera non lascia la scena 1: in After Effects in quel tratto è dietro la camera e non viene disegnata, mentre la prospettiva CSS la disegnerebbe enorme davanti all'osservatore quando ci passa accanto.",
+  "Valori del tutorial (comp 1920x1080, camera a un nodo da 50 mm): scene a Z 3000, 1500 e 0, livelli di una scena a 250 px uno dall'altro, primo movimento con picco a sinistra, passaggi con influenza 75/75 anticipati rispetto alla fine del precedente, uscita in Y. Qui le distanze sono ridotte per la prospettiva CSS (1500) e il formato 9:16: valori stimati.",
+  "Influenza 75/75 ≈ power3.inOut (curva simmetrica, stimata); picco a sinistra ≈ expo.out.",
+  "Sfondo e logo restano 2D (fuori dalla catena): non si muovono con la camera, come nel tutorial.",
+  "Non modellati: profondità di campo, motion blur, particelle di fuoco e finitura (glow, curve, grana): vedi la nota finitura-scena-camera-3d."
+ ],
+ "requires": [
+  "easing-curves"
+ ],
+ "validation": {
+  "checks": [
+   {
+    "frame": 0,
+    "element": "n1",
+    "property": "translateZ",
+    "equals": 380,
+    "when": {
+     "allontanamento": 380
+    }
+   },
+   {
+    "frame": "end",
+    "element": "n3",
+    "property": "translate",
+    "equals": [
+     900,
+     0
+    ],
+    "when": {
+     "scarto": 900
+    }
+   },
+   {
+    "frame": "end",
+    "element": "logo",
+    "property": "opacity",
+    "equals": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+  "compId": "viaggio-camera-scene-impilate--rapido",
+  "fps": 30,
+  "frames": [
+    {
+      "frame": 0,
+      "secondi": 0,
+      "ssim": 0.99536,
+      "psnr": 45.39,
+      "uguale": true
+    },
+    {
+      "frame": 22,
+      "secondi": 0.7333,
+      "ssim": 0.995705,
+      "psnr": 47.93,
+      "uguale": true
+    },
+    {
+      "frame": 45,
+      "secondi": 1.5,
+      "ssim": 0.995711,
+      "psnr": 48.86,
+      "uguale": true
+    },
+    {
+      "frame": 75,
+      "secondi": 2.5,
+      "ssim": 0.995457,
+      "psnr": 45.27,
+      "uguale": true
+    },
+    {
+      "frame": 107,
+      "secondi": 3.5667,
+      "ssim": 0.994871,
+      "psnr": 45.77,
+      "uguale": true
+    },
+    {
+      "frame": 119,
+      "secondi": 3.9667,
+      "ssim": 0.994871,
+      "psnr": 45.77,
+      "uguale": true
+    },
+    {
+      "frame": 131,
+      "secondi": 4.3667,
+      "ssim": 0.995392,
+      "psnr": 47.92,
+      "uguale": true
+    },
+    {
+      "frame": 149,
+      "secondi": 4.9667,
+      "ssim": 0.995693,
+      "psnr": 50.77,
+      "uguale": true
+    }
+  ],
+  "creato": "2026-11-27T10:39:10.956Z",
+  "ssimMinimo": 0.994871,
+  "psnrMinimo": 45.27,
+  "uguale": true
+}
