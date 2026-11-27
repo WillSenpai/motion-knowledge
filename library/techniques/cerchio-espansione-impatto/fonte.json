@@ -60,10 +60,5 @@
   "espansione"
  ],
  "related": [],
- "difficolta": "intermediate",
- "stato": {
-  "remotion": "implemented",
-  "hyperframes": "implemented"
- },
- "nota_stato": "27/11/2026: dopo il passaggio dell'adapter HyperFrames a fromTo il caso «nero» misura SSIM 0,9941 sul fotogramma 23, quasi tutto nero (colore medio 14/12/5 contro 15/12/5): differenza di un livello, instabilità dello SSIM su immagini uniformi. Stato lasciato a implemented."
+ "difficolta": "intermediate"
 }

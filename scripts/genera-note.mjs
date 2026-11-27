@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {fotogrammaUguale} from './confronto.mjs';
 
 const VAULT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LIB = path.join(VAULT, 'library/techniques');
@@ -27,11 +28,13 @@ for (const slug of fs.readdirSync(LIB)) {
   // anteprime e confronto
   const prev = path.join(LIB, slug, 'previews');
   const casi = fs.existsSync(prev) ? fs.readdirSync(prev).filter((c) => fs.existsSync(path.join(prev, c, 'confronto.json'))) : [];
-  const ssim = casi.flatMap((c) => JSON.parse(fs.readFileSync(path.join(prev, c, 'confronto.json'), 'utf8')).frames.map((x) => x.ssim));
-  const ssimMin = ssim.length ? Math.min(...ssim) : null;
+  const fotogrammi = casi.flatMap((c) => JSON.parse(fs.readFileSync(path.join(prev, c, 'confronto.json'), 'utf8')).frames);
+  const ssimMin = fotogrammi.length ? Math.min(...fotogrammi.map((x) => x.ssim)) : null;
+  const uguali = fotogrammi.every((x) => fotogrammaUguale(x)), nonUguali = fotogrammi.filter((x) => !fotogrammaUguale(x)).length;
   const tests = fs.existsSync(path.join(LIB, slug, 'tests')) ? fs.readdirSync(path.join(LIB, slug, 'tests')).filter((f) => f.endsWith('.params.json')) : [];
-  // Regola (qa.md): SSIM ≥ 0,995 → implemented; con i fogli guardati (F.guardato) → validated; sotto soglia → prototyped.
-  const base = !casi.length ? 'prototyped' : ssimMin >= 0.995 ? (F.guardato ? 'validated' : 'implemented') : 'prototyped';
+  // Regola (qa.md): ogni fotogramma uguale nei due motori (SSIM ≥ 0,995 o PSNR ≥ 45 dB, scripts/confronto.mjs) →
+  // implemented; con i fogli guardati (F.guardato) → validated; altrimenti prototyped.
+  const base = !casi.length ? 'prototyped' : uguali ? (F.guardato ? 'validated' : 'implemented') : 'prototyped';
   const stato = F.stato || {remotion: base, hyperframes: base};
   const rel = (k) => F[k] || [];
   const durata = spec.duration?.param ? P[spec.duration.param].default : spec.duration;
@@ -131,7 +134,7 @@ ${F.composizione || 'Nessuna ricetta ancora.'}
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, ${tests.length} casi di prova | vedi \`aggiorna.mjs\` |
-| Fotogrammi | ${casi.length} casi × 5 fotogrammi per motore | ${ssimMin === null ? 'non eseguito' : `SSIM minimo ${ssimMin.toFixed(4)}`} |
+| Fotogrammi | ${casi.length} casi × 5 fotogrammi per motore | ${ssimMin === null ? 'non eseguito' : `SSIM minimo ${ssimMin.toFixed(4)}${nonUguali ? ` · ${nonUguali} fotogrammi diversi` : ' · tutti uguali (SSIM ≥ 0,995 o PSNR ≥ 45 dB)'}`} |
 | Estetica | fogli guardati | ${F.guardato ? `sì (${F.guardato})` : 'no (solo controlli automatici)'} |
 | Video | render | non eseguito (serve approvazione) |
 

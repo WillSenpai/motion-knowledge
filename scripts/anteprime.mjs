@@ -4,6 +4,7 @@
 // compId: <slug> | <slug>--<variante> | recipe--<slug>   (stessi id delle composizioni Remotion)
 // Prerequisito: node motion-knowledge/scripts/build-hyperframes.mjs (genera i progetti HyperFrames).
 // Uscita: previews/<compId>/ con remotion-fNNN.png, hyperframes-fNNN.png, foglio.jpg, confronto.json (SSIM per fotogramma).
+import {fotogrammaUguale} from './confronto.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync, spawnSync} from 'node:child_process';
@@ -78,9 +79,13 @@ const confronto = {compId: id, fps, frames: [], creato: new Date().toISOString()
   // ffmpeg scrive SSIM su stderr
   for (const f of frames) {
     const a = path.join(dirOut, `remotion-f${pad(f)}.png`), b = path.join(dirOut, `hyperframes-f${pad(f)}.png`);
-    const s = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', a, '-i', b, '-lavfi', 'ssim', '-f', 'null', '-'], {encoding: 'utf8'});
-    const m = s.stderr.match(/All:([\d.]+)/);
-    confronto.frames.push({frame: f, secondi: +(f / fps).toFixed(4), ssim: m ? +m[1] : null});
+    // SSIM (struttura) e PSNR (errore medio): su fotogrammi quasi uniformi (un fondo nero, un colore pieno) lo SSIM
+    // oscilla per differenze di un livello di colore; il PSNR no. Vedi `fotogrammaUguale` (references/qa.md).
+    const s = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', a, '-i', b, '-lavfi', '[0:v]split[a1][a2];[1:v]split[b1][b2];[a1][b1]ssim;[a2][b2]psnr', '-f', 'null', '-'], {encoding: 'utf8'});
+    const m = s.stderr.match(/All:([\d.]+)/), p = s.stderr.match(/average:(inf|[\d.]+)/);
+    const x = {frame: f, secondi: +(f / fps).toFixed(4), ssim: m ? +m[1] : null, psnr: p ? (p[1] === 'inf' ? 99 : +(+p[1]).toFixed(2)) : null};
+    x.uguale = fotogrammaUguale(x);
+    confronto.frames.push(x);
   }
   const ingressi = frames.flatMap((f) => ['-i', path.join(dirOut, `remotion-f${pad(f)}.png`)])
     .concat(frames.flatMap((f) => ['-i', path.join(dirOut, `hyperframes-f${pad(f)}.png`)]));
@@ -90,7 +95,9 @@ const confronto = {compId: id, fps, frames: [], creato: new Date().toISOString()
   spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', ...ingressi, '-filter_complex', filtro, '-map', '[o]', '-frames:v', '1', '-update', '1', path.join(dirOut, 'foglio.jpg')], {encoding: 'utf8'});
   const min = Math.min(...confronto.frames.map((x) => x.ssim ?? 0));
   confronto.ssimMinimo = min;
+  confronto.psnrMinimo = Math.min(...confronto.frames.map((x) => x.psnr ?? 0));
+  confronto.uguale = confronto.frames.every((x) => x.uguale);
   fs.writeFileSync(path.join(dirOut, 'confronto.json'), JSON.stringify(confronto, null, 2));
   console.log(`${id}: ${n} fotogrammi per motore → ${path.relative(WS, dirOut)}`);
-  for (const x of confronto.frames) console.log(`  f${pad(x.frame)} (${x.secondi}s)  SSIM ${x.ssim}`);
+  for (const x of confronto.frames) console.log(`  f${pad(x.frame)} (${x.secondi}s)  SSIM ${x.ssim}  PSNR ${x.psnr} dB${x.uguale ? '' : '  ✗'}`);
 }

@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {casoUguale} from '../confronto.mjs';
 
 const VAULT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const WS = path.resolve(VAULT, '..');
@@ -50,10 +51,10 @@ for (const v of lotto) {
     const problemi = [];
     if (ultimo.hi - ultimo.lo < 12) problemi.push('ultimo fotogramma uniforme (vuoto?)');
     if (medie.size === 1) problemi.push('nessun cambiamento tra i fotogrammi (fermo?)');
-    esiti.push({caso: c, ...(problemi.length ? {sospetto: problemi.join('; ')} : {}), ssimMinimo: +min.toFixed(4), foglio: path.relative(VAULT, path.join(dir, 'previews', nome, 'foglio.jpg')).split(path.sep).join('/')});
+    esiti.push({caso: c, ...(problemi.length ? {sospetto: problemi.join('; ')} : {}), ssimMinimo: +min.toFixed(4), uguale: casoUguale(j), foglio: path.relative(VAULT, path.join(dir, 'previews', nome, 'foglio.jpg')).split(path.sep).join('/')});
   }
   const g = run(node, [q(path.join(VAULT, 'scripts/genera-note.mjs')), v.slug]);
-  const guardare = esiti.filter((e) => e.errore || e.sospetto || e.ssimMinimo < SOGLIA);
+  const guardare = esiti.filter((e) => e.errore || e.sospetto || !e.uguale); // SOGLIA resta per i messaggi; la regola è casoUguale (SSIM o PSNR)
   risultati.push({slug: v.slug, stato: guardare.length ? 'da-guardare' : 'automatico-ok', buildOk: b.status === 0, esiti, guardare: guardare.map((e) => e.caso)});
   console.log(`${v.slug}: ${esiti.map((e) => e.errore ? 'ERRORE' : e.sospetto ? `${e.ssimMinimo}!${e.sospetto}` : e.ssimMinimo).join(' · ')}`);
 }

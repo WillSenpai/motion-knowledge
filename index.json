@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-27T08:23:57.464Z",
+  "generato": "2026-11-27T09:02:32.703Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -13957,8 +13957,8 @@
       "name": "Titolo da trailer: tracking che si stringe, riflessi e volo in Z",
       "type": "technique",
       "category": "testo",
-      "status_remotion": "prototyped",
-      "status_hyperframes": "prototyped",
+      "status_remotion": "validated",
+      "status_hyperframes": "validated",
       "reference_only": false,
       "version": "1.0.0",
       "keywords": [

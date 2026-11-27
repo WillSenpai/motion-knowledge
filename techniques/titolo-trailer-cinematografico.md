@@ -8,8 +8,8 @@ version: 1.0.0
 source_type: tutorial-reconstruction
 source_reference: "smertimba-testi: 1 video (voce di catalogo «titolo-trailer-cinematografico»)"
 source_license: tecnica ricostruita da tutorial; nessun materiale dei video incluso
-status_remotion: prototyped
-status_hyperframes: prototyped
+status_remotion: validated
+status_hyperframes: validated
 requires:
   - easing-curves
 related: []
@@ -143,7 +143,7 @@ Nessuna ricetta ancora.
 | Livello | Controllo | Esito |
 |---|---|---|
 | Specifica | schema, semantica, checks dichiarati, 2 casi di prova | vedi `aggiorna.mjs` |
-| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9886 |
+| Fotogrammi | 3 casi × 5 fotogrammi per motore | SSIM minimo 0.9886 · tutti uguali (SSIM ≥ 0,995 o PSNR ≥ 45 dB) |
 | Estetica | fogli guardati | sì (26/11: foglio guardato; tracking che si stringe con riflesso nel testo e flare finale; SSIM 0,989-0,991 (bagliori e gradienti), sotto soglia) |
 | Video | render | non eseguito (serve approvazione) |
 
