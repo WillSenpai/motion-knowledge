@@ -5,6 +5,8 @@
 export default async function costruisci({P, D, w, h, canvas, kit, THREE, lib}) {
   const studio = kit.creaStudio(canvas, {w, h, sfondo: P.background, alone: P.alone, fov: P.fov, ambiente: P.ambiente, contro: P.coloreControluce,
     bloom: P.bagliore > 0 ? {forza: P.bagliore, raggio: 0.4} : null});
+  // HDRI per i riflessi del cromo (corso 3DXMentor): lo studio a softbox resta come sfondo e luci
+  if (P.hdri > 0) await kit.ambienteHdri(studio, `${lib}/hdri/neon_photostudio_2k.hdr`, {intensita: P.hdri, rotazione: P.rotazioneHdri});
   const {scene} = studio;
   const font = await kit.caricaFont(`${lib}/fonts/archivo-black.typeface.json`);
   const mats = [kit.materiale(P.materiale, P.color), kit.materiale(P.materiale, P.coloreFianco)];

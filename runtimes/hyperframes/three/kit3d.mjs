@@ -18,6 +18,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 import {easing} from '../../shared/easing.mjs';
 
 export {THREE};
@@ -291,6 +292,20 @@ export function svg3d(svgTesto, {dimensione = 500, spessore = 80, smusso = 8, fa
 // chiave: nome unico nella pagina; inizio: secondi della clip nella timeline (0 nelle tecniche, >0 in un montaggio);
 // durata: oltre la fine della clip si disegna l'ultimo fotogramma. Le sedute si mettono in coda: frames fuori ordine ok.
 // finestra [a, b] in secondi globali: fuori dal suo clip la scena non ridisegna (in un montaggio con più scene 3D)
+// Ambiente da HDRI (foto a 360°, corso 3DXMentor lezioni 59-63): è ciò che cromo e metalli riflettono. Sostituisce
+// l'ambiente a softbox solo come riflesso/luce (scene.environment): lo sfondo resta quello dello studio.
+// rotazione = gradi attorno all'asse verticale (da dove arrivano i riflessi), intensita come la forza del Background.
+export async function ambienteHdri(studio, url, {intensita = 1, rotazione = 0} = {}) {
+  const tex = await new HDRLoader().loadAsync(url);
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  const pmrem = new THREE.PMREMGenerator(studio.renderer);
+  studio.scene.environment = pmrem.fromEquirectangular(tex).texture;
+  studio.scene.environmentIntensity = intensita;
+  studio.scene.environmentRotation.y = THREE.MathUtils.degToRad(rotazione);
+  tex.dispose();
+  return studio.scene.environment;
+}
+
 export function monta({chiave, costruisci, inizio = 0, durata = Infinity, finestra = null}) {
   window.__hf = window.__hf || {};
   window.__hf.buildReady = window.__hf.buildReady || {};
@@ -322,5 +337,5 @@ export function monta({chiave, costruisci, inizio = 0, durata = Infinity, finest
   return pronto;
 }
 
-export const kit = {THREE, limita, mix, fase, chiavi, casuale, respiro, creaStudio, guarda, luciStudio, ombraTerra, ombraContatto, pavimento, ambienteSoftbox, materiale, caricaFont, testo3d, svg3d, monta};
+export const kit = {THREE, limita, mix, fase, chiavi, casuale, respiro, creaStudio, guarda, luciStudio, ombraTerra, ombraContatto, pavimento, ambienteSoftbox, ambienteHdri, materiale, caricaFont, testo3d, svg3d, monta};
 export default kit;

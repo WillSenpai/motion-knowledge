@@ -27,7 +27,7 @@ const jsonScript = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 // Three.js (tecniche con engine "three"): build di three, addon usati dal kit (seguendo le loro importazioni relative),
 // kit3d.mjs, font convertiti. Il modulo della scena della tecnica va accanto a index.html come scena.mjs.
 const THREE_DIR = path.join(WORKSPACE, 'node_modules/three');
-const ADDON = ['environments/RoomEnvironment.js', 'loaders/FontLoader.js', 'geometries/TextGeometry.js', 'loaders/SVGLoader.js',
+const ADDON = ['environments/RoomEnvironment.js', 'loaders/HDRLoader.js', 'loaders/FontLoader.js', 'geometries/TextGeometry.js', 'loaders/SVGLoader.js',
   'postprocessing/EffectComposer.js', 'postprocessing/RenderPass.js', 'postprocessing/UnrealBloomPass.js', 'postprocessing/OutputPass.js'];
 export function copiaThree(lib) {
   const dt = path.join(lib, 'three');
@@ -46,6 +46,9 @@ export function copiaThree(lib) {
   const kit = fs.readFileSync(path.join(VAULT, 'runtimes/hyperframes/three/kit3d.mjs'), 'utf8').replaceAll("'../../shared/easing.mjs'", "'./easing.mjs'");
   fs.writeFileSync(path.join(lib, 'kit3d.mjs'), kit);
   fs.copyFileSync(path.join(VAULT, 'runtimes/shared/easing.mjs'), path.join(lib, 'easing.mjs'));
+  // HDRI (CC0, Poly Haven) per i riflessi dei metalli: lib/hdri/
+  const HDRI = path.join(WORKSPACE, 'produzione/risorse/hdri');
+  if (fs.existsSync(HDRI)) { fs.mkdirSync(path.join(lib, 'hdri'), {recursive: true}); for (const f of fs.readdirSync(HDRI).filter((x) => x.endsWith('.hdr'))) fs.copyFileSync(path.join(HDRI, f), path.join(lib, 'hdri', f)); }
   fs.mkdirSync(path.join(lib, 'fonts'), {recursive: true});
   for (const f of fs.readdirSync(path.join(VAULT, 'runtimes/hyperframes/three/fonts')).filter((x) => x.endsWith('.typeface.json')))
     fs.copyFileSync(path.join(VAULT, 'runtimes/hyperframes/three/fonts', f), path.join(lib, 'fonts', f));

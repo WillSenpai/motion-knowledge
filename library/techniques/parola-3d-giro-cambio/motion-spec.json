@@ -164,6 +164,22 @@
    "step": 0.01,
    "label": "Alone di luce dietro (0 = sfondo pieno)"
   },
+  "hdri": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 3,
+   "step": 0.05,
+   "label": "HDRI per i riflessi (0 = studio a softbox; 1 = HDRI Neon Photostudio)"
+  },
+  "rotazioneHdri": {
+   "type": "number",
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "label": "Rotazione dell'HDRI (gradi)"
+  },
   "background": {
    "type": "color",
    "default": "#0c0d12",
