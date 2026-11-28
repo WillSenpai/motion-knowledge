@@ -1,0 +1,59 @@
+[0:00.0] लास्ट वीडियो में आपको शेप कीज के बारे में डिटेल से गाइट किया था और आपको ये भी बताया था के कैसे आप शेप कीज का यूज करके फेशल एनिमेशन बना सकते हो।
+[0:30.0] को Rigging के Next Tool, यानि के Constants के बारे में Details से Guide करूँगा.
+[0:35.2] सबसे पहले तो Blender को Open करने के बाद A दबा के Select All किया और Delete दबा के सब कुछ डिलीट कर दिया.
+[0:42.6] देखो, सबसे पहले तो यह समझो कि Constants का मतलब क्या होता है.
+[0:47.3] Constants का मकसद कहलो या मतलब कहलो Constants यानि किसी भी 3D Model या किसी भी 3D Object के ऊपर Boundations Create करना.
+[0:57.2] चलो आप यह चीज प्रैक्टिकली समझते हैं.
+[0:59.8] Add में जाके Mesh में जाके मैंने एक Cube Add किया.
+[1:03.6] After this, Add में जाके Mesh में जाके मैंने एक Monkey Add कर लिया.
+[1:09.0] S दबा के इसे इतना बड़ा किया और Move वाले गिजमों से इसे यहां Side पर Move कर दिया.
+[1:15.0] After this, NumPad 1 दबा के Front Orthographic View में आया
+[1:19.3] और अब अगर माउस को यहां इस सेंबल पर लाके Hover करूँ तो देखो यह Menu Constants वाली Menu है.
+[1:26.1] यहां क्लिक करके मैंने Constants वाली Menu को Open किया
+[1:30.2] और यहां क्लिक किया तो मेरे सामने सारे के सारे Constants आ गए.
+[1:35.0] यहां पर पहला Section है हमारे पास Motion Tracking, दूसरा Section है हमारे पास Transform,
+[1:40.7] तीसरा Section है Tracking और लास्ट वन है हमारे पास Relationship.
+[1:44.6] देखो, Blender में धेर सारे Constants अवेलेबल हैं.
+[1:48.0] इसलिए आगे चलके इस कोर्स में सही वक्त आने पर मैं एक एक Constants के बारे में आपको डिटेल से गाइड करता जाऊंगा.
+[1:56.0] अभी के लिए सिर्फ आप Constants के मकसद को समझने की कोशिश करो.
+[2:00.2] यहां पर यह जो Motion Tracking वाला सेक्षन आपको दिखाई दे रहा है, इस सेक्षन को हम Animation बनाते हुए समझेंगे.
+[2:07.0] नेक्स्ट है हमारे पास Transform वाला सेक्षन.
+[2:09.6] अगर मैं यहां से Monkey को स्लेक्ट करके, Add Constants में जाके, Copy Location वाला Constants अड़ करूं,
+[2:16.4] और यहां से Eye Dropper Tool लेके Cube को स्लेक्ट करूं, तो देखो मेरा Monkey क्यूब के उपर आके बैट गया.
+[2:24.2] अब अगर 3D Viewport में रूटेट करके, मैं Cube को स्लेक्ट करके, G दबा के Move करूं, तो देखो Monkey भी साथ Move हो रहा है.
+[2:32.9] Anyways, right click करके मैंने action cancel किया और अब अगर मैं monkey को select करके move वाले गिजमों से monkey को move करने की कोशिश करूँ तो देखो मैं monkey को move नहीं कर पा रहा ऐसा इसलिए क्योंके मैंने monkey पर constant add करके एक boundary create कर दी
+[2:51.7] कि मंकी भाई आपने बस क्यूब की लुकेशन को ही फालो करना है खुद से आगे पीछे नहीं जाना और जहां जहां यह क्यूब जाए वहां वहां आपने जाना है
+[3:01.2] इन शॉट यह कि आपने अपने पापा जानी की उंगली पकड़ के चलना है जहां जहां पापा जाएं
+[3:01.2] In short ये कि आपने अपने पापा जानी की उंगली पकड़ के चलना है जहाँ जहाँ पापा जाएंगे वहाँ वहाँ आपने जाना है
+[3:08.7] अब आप में से बहुत से लोग ये सोच रहे होंगे कि ये काम तो हम पेरिंटिंग करके भी कर सकती है
+[3:14.5] तो कॉंस्टेंट्स में और प
+[3:14.5] तो Constants में और Parenting में डिफरेंस किया हुआ, तो चलो Practically हम डिफरेंस को भी समझते हैं।
+[3:20.9] NumPad 1 दबा के मैं Front Orthographic View में आया और यहां से Add में जाके Mesh में जाके मैंने एक Cube Add कर लिया।
+[3:29.5] Move वाले गिसमों से इसे यहां Move किया, After This, Add में जाके Mesh में जाके मैंने एक Monkey Add किया और मूव वाले गिसमों से इसे भी यहां Move कर दिया।
+[3:40.7] अब Monkey को Select करके Shift दबा के Cube को Select किया और Ctrl P दबा के Object Keep Transform पर क्लिक करके Cube को Parent और Monkey को इसका Child बना दिया।
+[3:52.1] अब अगर मैं Cube को Select करके Move वाले गिसमों से Move करूँ तो देखो मेरा Monkey Cube के साथ Move तो हो रहा है बट Exact Cube की Location को Copy नहीं कर रहा है।
+[4:02.8] लेकिन अगर मैं यहां से Monkey को Select करके Move वाले गिसमों से इसे Move करूँ तो देखो मैं Monkey को भी Move कर सकता हूँ।
+[4:10.7] जबके Constance के Case में अगर मैं Monkey को Select करके Move वाले गिसमों से Move करना चाहूँ तो देखो मैं Monkey को Move नहीं कर सकता क्यूंके मैंने Monkey पर Boundation Create की हूई है।
+[4:22.7] Anyways, यहां से मैंने Parent वाले Cube और Monkey को Select किया और Delete दबा के इन दोनों को Delete कर दिया।
+[4:29.7] देखो, अब अगर मैं यहां से Monkey को Select करके यहां से Influence की Value को Zero करूं तो देखो मेरा Monkey Boundation से आजाद हो गया और वापस अपनी जगा पर चला गया।
+[4:41.7] अब अगर मैं इस Monkey को Move वाले गिजमों से Move करूं तो मैं Monkey को अलग और Cube को अलग Move कर सकता हूँ।
+[4:48.7] लेकिन अगर मैं Monkey को Select करके Influence की Value को One कर दूं तो देखो मैंने Again Monkey पर Boundation Create कर ली।
+[4:56.7] अब मैं पहले की तरह Monkey को Move वाले गिजमों से Move नहीं कर सकता।
+[5:01.7] लेकिन अगर मैं Cube को Select करके Cube को Move करूं तो Cube की Location को Monkey भी Copy करेगा।
+[5:08.7] In Short में आपको ये बताने की कोशिश कर रहा हूं कि Influence की Value से आप ये डिसाइड कर सकते हो कि कब आपका Monkey Cube की Location को Follow करेगा और कब आपका Monkey Cube की Location को Follow नहीं करेगा।
+[5:21.7] जबके Parenting के Case में क्या होता है कि अगर आपने Parenting कर दी फिर आपका Child Model Parent को हमेशा Follow करेगा ही करेगा।
+[5:29.7] लेकिन Constance के Case में इस Influence की Value पर Key Frame अट करके आप ये भी डिसाइड कर सकते हो कि कब आपने Boundation Create करनी है और कब आपने नहीं करनी।
+[5:40.7] Anyways, यहाँ से Monkey को Select करके अगर मैं आपको Constants मेन्यू में जाके दिखाऊं तो यहाँ पर Copy Rotation, Copy Scale और Copy Transform ये तीनों Constants सेम वर्क करते हैं।
+[5:53.7] और इस Section के बागी के Constants हम Animation बनाते वगत साथ साथ समझेंगे।
+[5:59.7] Next Section है हमारे पास Tracking वाला इस Section में ये जो Track 2 वाला Constants आपको दिखाई दे रहा है ये बहुत काम का है।
+[6:06.7] और अगले Relationship वाले Section में Follow Path वाला Constants बहुत काम का है।
+[6:11.7] वैसे तो ये तमाम Constants Animation सिखाते वक्त मैं आपको डिटेल से समझाऊंगा ही।
+[6:17.7] लेकिन नेक्स्ट वीडियो में मैं आपको Track 2 और Follow Path वाले Constants को डिटेल से समझाके आपको ये गाइड करूंगा कि Constants के जरीए रिगिंग करने का असल मतलब क्या होता है।
+[6:29.7] मेरी आज की वीडियो में मैंने आपको Constants के बारे में बताया, Definition में आपको ये बताया कि बस इतनी सी बात याद रखो किसी भी 3D Model या किसी भी 3D Object पर Boundations Create करने के लिए हम Constants का यूज करते हैं।
+[6:45.7] और Copy Location वाले Constants का यूज करके practically आपको ये भी बताया कि कैसे Monkey पर Copy Location वाले Constants ने Boundation Create की थी।
+[6:55.7] साथी साथ मैंने आपको ये भी बताया कि Blender में Constants के चार सेक्शन हैं और इस वीडियो में मैंने आपको Transform वाले सेक्शन के एक Constants की practical example भी दी।
+[7:07.7] वैसे तो Blender में धेर सारे Constants अवेलेबल हैं जिनको हम Animation में अपनी जरूरत के मताबिक यूज कर सकते हैं।
+[7:14.7] और इन तमाम Constants के बारे में सही वक्त आने पर मैं आपको साथ साथ गाइड भी करता जाऊंगा।
+[7:20.7] लेकिन नेक्स्ट वीडियो में मैं आपको Tracking और Relationship वाले सेक्शन के Track To और Follow Path वाले Constants की practical example दूँगा।
+[7:30.7] जिससे आपको Constants की Value का पता चलेगा।
+[7:44.7] झाल

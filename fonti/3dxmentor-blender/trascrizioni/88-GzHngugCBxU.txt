@@ -1,0 +1,159 @@
+[0:00.0] हेलो एवरिवान मेरा नामत सवरिजाज
+[0:10.4] और वेलकम टू 88 वीडियो आप 3D एनिमेशन कोर्स बाइ 3DX Mentor
+[0:15.8] लास्ट वीडियो में मैंने आपको
+[0:17.8] ड्राइवर्स और कस्टम प्रॉपर्टीज का यूज करके
+[0:20.5] वैल की रिगिंग करके
+[0:22.1] एक simple सी well animation बनाना सिखाया था
+[0:24.9] आज की इस वीडियो में मैं आपको shape keys के बारे में बताऊंगा
+[0:29.0] साथ ही साथ मैं आपको ये भी बताऊंगा
+[0:31.7] कि shape keys के जरीए rigging करके हम क्या-क्या जादू कर सकती हैं
+[0:36.2] सबसे पहले तो blender को open करने के बाद
+[0:38.6] A दबा के select tall किया और delete दबा के सब कुछ डिलीट कर दिया
+[0:42.8] और अब add में जाके mesh में जाके एक cube add कर लिया
+[0:46.7] देखो अगर मैं इस cube को triangle में convert करना चाहूँ
+[0:51.1] तो मैं simply इस cube को select करके tap दबा के इसके edit mode में जाऊंगा
+[0:55.9] after this मैंने 3D viewport में side पर click किया
+[0:59.8] ताके सब कुछ de-select हो जाए और numpad 7 दबा के top orthographic view में आ गया
+[1:05.7] और control R दबा के mouse को यहां ला के जैसे ही मुझे यहां loop cut दिखाई दिखाई दिया
+[1:11.7] तो left click करके मैंने action confirm कर दिया
+[1:14.4] अब इस loop cut को cube के बिलकुल center में add करने के लिए right click कर के मैंने action cancel किया
+[1:21.1] तो यह loop cut cube के बिलकुल center में add हो गया
+[1:24.1] अब 3D viewport में side पर click किया ताके सब कुछ de-select हो जाए और keyboard से two button दबा के edge select mode में आ गया
+[1:33.1] यहां से इस उपर वाली एक edge को select किया और numpad 1 दबा के front orthographic view में आ के move वाले गिजमों से इस edge को उपर move किया
+[1:43.1] अब अगर आपको 3D viewport में rotate करके दिखाऊंग तो यह कुछ ऐसी shape बन गयी
+[1:48.1] After this 3D viewport में side पर click किया ताके सब कुछ de-select हो जाए और 3 दबा के face select mode में आ गया
+[1:56.1] और 3D viewport में इतना rotate करके shift दबा के नीचे वाले दोनो faces को select कर लिया
+[2:02.1] अब यहां से snapping को on किया और snapping वाली menu में जाके edge snapping को select कर लिया
+[2:09.1] और अब move वाले गिजमों से इन faces को उपर move किया और mouse को इस edge पर लाके left click छोड़ दिया
+[2:16.1] अब यहां से snapping को off किया और tap दबा के object mode में आ गया
+[2:21.1] अब अगर आपको 3D viewport में rotate करके दिखाऊं तो मेरा cube triangle में convert हो गया
+[2:27.1] लेकिन मैं तो यह चाहरा था कि मेरा यह cube animation में triangle में convert होता हुआ दिखाई दे
+[2:34.1] तो क्या अब मैं इस triangle की ऐसी animation बना सकता हूँ
+[2:45.1] answer is no क्यूंकि मैंने इसमें कोई shape की तो add की ही नहीं
+[2:50.1] इसकी transformation animation बनाने के लिए मैंने इसे shape keys के साथ रिक तो किया ही नहीं
+[2:56.1] बस ऐसी ही कुछ animations बनाने के लिए हमें shape keys की जरूरत पड़ती है
+[3:01.1] चलो अब यह सीखते हैं कि यह काम आखिर होगा कैसे
+[3:05.1] इसके लिए मैंने a दबा के select all किया और delete दबा के सब कुछ डिलीड कर दिया
+[3:10.1] add में जाके mesh में जाके मैंने a cube add किया
+[3:14.1] और अब यहां से object data properties में जाके
+[3:17.1] यहां shape keys वाली menu में प्लस icon पर क्लिक करके एक shape key add कर ली
+[3:22.1] तो देखो यहां पर मेरे पास एक basis के नाम से shape key add हो गई
+[3:27.1] basis की shape key में आपके mesh key या आपके 3D model की original shape store होती है
+[3:33.1] यानि के अगर मैं यहां से basis वाली shape key को select रखते हुए
+[3:38.1] टैब दबा के cube के edit mode में जाऊं और 3D दबा के face select mode में आके
+[3:43.1] इस उपर वाले face को select करके इस face को थोड़ा सा नीचे move करके
+[3:47.1] टैब दबा के वापस object mode में आऊं तो देखो अब इस cube को मैंने edit तो कर लिया
+[3:53.1] बट basis key पर रहते हुए मैंने जो changes cube में किये हैं blender उन changes को original shape consider करेगा
+[4:01.1] अब यहां से मैंने plus icon पर click किया तो मेरे पास एक और key add हो गई
+[4:07.1] अब इस key को select रखते हुए मैंने इस cube को select किया और tap दबा के इसके edit mode में आ गया
+[4:14.1] numpad 7 दबा के top orthographic view में आया और 3D viewport में side पर click किया ताके सब कुछ deselect हो जाये
+[4:23.1] अब keyboard से two button दबा के add select mode में आया और Ctrl + R दबा के mouse को यहां लाके एक बार left click और एक बार right click करके
+[4:33.1] इस cube के center में एक loop cut add कर लिया
+[4:36.1] After this, 3D viewport में side पर click किया ताके सब कुछ deselect हो जाये और इस उपर वाले edge को select करके
+[4:44.1] numpad 1 दबा के front orthographic view में आ गया
+[4:48.1] अब move वाले गिसमों से मैंने is edge को उपर move किया
+[4:53.1] After this, 3D viewport में side पर click किया ताके सब कुछ deselect हो जाये और keyboard से three button दबा के face select mode में आ गया
+[5:02.1] अब 3D viewport में इतना rotate करके shift वाला button दबा के मैंने नीचे वाले दोनो faces को select किया
+[5:09.1] After this, यहां से snapping को on किया, snapping वाली menu में जाके देखा के edge snapping ही on है न तो यहां पर आप देख सकते हो के edge snapping ही on है
+[5:20.1] After this, move वाले गिसमों से इन faces को उपर लाके, mouse को यहां इस edge पर लाके left click को छोड़ दिया
+[5:28.1] अब अगर आपको 3D viewport में rotate करके दिखाऊं तो यहां पर आप देख सकते हो के मेरा triangle ready है
+[5:35.1] अब अगर मैं tap दबा के object mode में आऊं तो देखो यह triangle तो वापस cube में convert हो गया
+[5:41.1] अरे भाई, अभी तो मैंने इसे triangle में convert किया था, अब यह क्या हो गया
+[5:46.1] देखो, अगर मैं tap दबा के edit mode में जाऊं तो यह तो triangle बन गया
+[5:51.1] लेकिन अगर मैं tap दबा के object mode में आऊं तो यह फिर से cube बन गया
+[5:56.1] देखो, अगर मैं यहां से basis वाली shape key को select करके tap दबा के edit mode में जाऊं
+[6:02.1] तो यह अभी भी cube ही है क्योंके basis वाली key में इसकी original shape store है
+[6:08.1] लेकिन अगर मैं object mode में आ के इस key 1 को select करके edit mode में जाऊं तो इस key में इसकी shape triangle है
+[6:16.1] Anyways, tap दबा के मैं object mode में आया और अब अगर मैं यहां से key 1 को select करके इसकी value को increase करूं
+[6:25.1] तो देखो, मेरा cube triangle में convert होने लगा
+[6:29.1] बेसीकली इस value को increase करने से हम original shape से key 1 वाली shape की तरफ बढ़ते जा रही है
+[6:36.1] और इसी value पर keyframe लगा के हम ऐसी animation भी बना सकते हैं जिसमें हमारा cube triangle में convert होता हुआ दिखाई देगा
+[6:45.1] बस ऐसी ही कुछ animations बनाने के लिए हमें shape keys का use करना पड़ता है
+[6:50.1] anyways, यहां से इस value को मैंने 1 कर दिया
+[6:53.1] और यहां से plus icon पर click करके मैंने एक और key add कर ली
+[6:58.1] अब इस key 2 को select करके tap दबा के मैं edit mode में आया
+[7:02.1] तो देखो अब मुझे फिर से इसकी original shape दिखाई दे रही है
+[7:07.1] anyways, यहां से मैंने snapping को off किया
+[7:10.1] और 3 दबा के face select mode में आके इस उपर वाले face को select करके
+[7:15.1] इस दबा के मैंने इसे इतना उपर move किया
+[7:18.1] और tap दबा के object mode में आ गया
+[7:21.1] अब अगर यहां से मैं key 1 की value को zero करके
+[7:25.1] key 2 की value को increase करूं
+[7:27.1] तो देखो मैं इस cube को animation में ऐसे animate होता हुआ भी दिखा सकता हूं
+[7:32.1] anyways यहां से अगर मैं max की value को 3 कर दूं
+[7:37.1] तो अब यह main value maximum 3 तक जाएगी
+[7:41.1] और यहां से अगर मैं key 1 को select करके
+[7:44.1] इसकी value को भी increase करूं
+[7:46.1] तो आप different shape 3 को एक साथ animate भी कर सकते हो
+[7:50.1] चलो आप यही animation वाला काम done करते हैं
+[7:53.1] यानिके cube को triangle में convert करने वाली animation ready करते हैं
+[7:58.1] इसके लिए यहां से मैंने key 1 को select किया
+[8:01.1] और इसकी value को zero कर दिया
+[8:03.1] और यहां से key 2 को select किया
+[8:05.1] और इसकी value को भी zero कर दिया
+[8:08.1] यहां से इस key पर double click करके
+[8:11.1] इसका नाम रखा transform to triangle
+[8:13.1] और यहां से timeline को उपर move कर लिया
+[8:19.1] और यहां पर value के सामने
+[8:21.1] जो आपको dot दिखाई दे रहे
+[8:23.1] इस पर click किया
+[8:24.1] तो यहां पर एक key frame add हो गया
+[8:26.1] अब यहां क्लिक करके
+[8:28.1] 60 type करके enter दबाया
+[8:30.1] तो मेरा playhead frame number 60 पर आ गया
+[8:33.1] अब यहां से value को one किया
+[8:35.1] और इस dot पर click किया
+[8:37.1] तो यहां भी एक key frame लग गया
+[8:39.1] और यहां पर आप देख सकते हो
+[8:41.1] कि हमारा cube भी triangle में convert हो गया
+[8:44.1] अब अगर playhead को start में लाके
+[8:47.1] space bar दबाके
+[8:49.1] आपको animation प्ले करके दिखाऊं
+[8:51.1] तो देखो हमारा cube
+[8:53.1] triangle में convert हो रहा है
+[8:55.1] और यह हमने simple सी
+[8:57.1] transformation की animation भी बना ली
+[8:59.1] मेरी आज की वीडियो में मैंने आपको
+[9:01.1] shape keys के बारे में बताया
+[9:03.1] basis वाली shape की क्या है
+[9:05.1] और उसका क्या मकसद है
+[9:06.1] यह भी बताया
+[9:08.1] shape keys का यूज करके
+[9:09.1] आप कैसे cube को try angle में convert करने वाली
+[9:12.1] animation बना सकते हो
+[9:14.1] इस बारे में भी आपको detail से guide कर दिया
+[9:17.1] अभी आपका सारा focus
+[9:19.1] shape keys के concept पर होना चाहिए
+[9:21.1] timeline और key frames बगेरा क्या है
+[9:24.1] वो मैं आगे चलके आपको
+[9:26.1] तसली से समझाओंगा
+[9:27.1] अभी के लिए आप timeline और key frames
+[9:30.1] पर उतना ही काम करो
+[9:31.1] जितना के मैंने इस वीडियो में करवाया
+[9:33.1] यह तो हुआ shape keys का simple सा introduction
+[9:36.1] जो के बहुत ही खास था
+[9:38.1] concept को समझने के लिए
+[9:40.1] लेकिन अब मेरी बात जरा गोर से सुनो
+[9:42.1] देखो जब हम बोलते हैं
+[9:44.1] तो हम basically अपने face की
+[9:46.1] shape को ही change कर रहे होते हैं
+[9:48.1] different words को बोलने के लिए
+[9:50.1] हम हमारे lips को
+[9:52.1] different shapes में convert कर रहे होते हैं
+[9:54.1] जैसे कि अगर आप O बोलो
+[9:56.1] तो O बोलने के लिए
+[9:58.1] आपने lips को gold shape में convert किया
+[10:00.1] इसलिए next वीडियो में
+[10:02.1] में आपको monkey के face पर
+[10:04.1] shape keys add करके आपको
+[10:06.1] यह सिखाऊंगा कि कैसे
+[10:08.1] shape keys के जरिये ही facial animations
+[10:10.1] को बनाया जाता है
+[10:12.1] next वीडियो में shape keys के concept को
+[10:14.1] finish करके हम यह जानेंगे
+[10:16.1] कि shape keys का use
+[10:18.1] animation में कहा कहा किया
+[10:20.1] कर दो
+[10:22.1] कर दो
+[10:24.1] कर दो
+[10:28.1] कर दो

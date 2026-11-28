@@ -1,0 +1,52 @@
+[0:00.0] मेरा नाम है तसवरिजाज and welcome to 58 वीडियो आप 3D Animation Course by 3DX Mentor
+[0:15.6] लास्ट वीडियो में मैंने आपको Blender के 3-Point Light Setup में Extra Lights एड़ करना सिखाया था
+[0:22.2] जिससे आपको ये सीखने को मिला था कि कैसे आप डिफरेंट पोजिशन पर भी लाइट को एड़ करके 3D मॉडल की लुक को इंप्रूब कर सकते हो
+[0:30.5] आज की इस वीडियो में मैं आपको Blender की 3-Point Light Setup को सेट करने का प्रोफेशनल मेथड बताऊंगा
+[0:37.4] सबसे पहले तो Blender को ओपन करने के बाद A दबा के स्लेक टॉल किया और डिलीट दबा के सब कुछ डिलीट कर दिया
+[0:44.8] नम पैड 1 दबा के फ्रंट और्थोग्राफिक व्यू में आया
+[0:48.2] आप्टर दीज कीबोर्ट से प्रेस किया Ctrl S
+[0:51.6] और यहां से desktop पर क्लिक करके, यहां right क्लिक करके, new folder पर क्लिक करके, new folder create कर लिया.
+[1:00.2] folder का नाम रखा class 58 और double क्लिक करके इस folder को open कर लिया.
+[1:05.5] अब यहां से blend file का नाम रखा class 58 और यहां क्लिक करके इस file को save कर दिया.
+[1:11.7] एड में जाके, mesh में जाके, एक monkey एड किया, और यहां से modifiers में जाके, add modifier में जाके, generate में जाके, sub deviant surface modifier एड कर दिया.
+[1:23.6] और यहां से इसके levels को to कर दिया.
+[1:26.4] अब monkey पर right क्लिक करके, shade smooth by angle पर क्लिक कर दिया.
+[1:30.4] और 3D viewport में इतना rotate करके, यहां से render mode में आ गया.
+[1:35.8] यहां से monkey को select करके, add में जाके, light में जाके, 3 point light पर क्लिक किया, तो मेरे 3D viewport में एक camera और 3 lights add हो गई.
+[1:46.7] यहां outliner panel से camera को select किया, और delete दबा के इसे delete कर दिया.
+[1:52.0] देखो यह जो 3 point light setup है, इसको professionally use करने का method यह है, कि आप इन तीनों lights को अपने 3D model के मताबिक इनकी सही position पर set करो, और अपने model के मताबिक इनका size भी set करो.
+[2:07.3] लास्ट वीडियो में हमने ना तो इन lights की position को set किया था और ना ही इन lights के size को, इसलिए वो method इतना professional method नहीं था, जिसकी वज़ा से हमें extra lights add करनी पड़ी थी.
+[2:20.2] लेकिन यही काम, अगर हम 3. light setup के साथ professionally करें, तो हमें extra lights लगाने की जरूरत पेश नहीं आएगी.
+[2:28.2] Mainly इस class में मैं आपको यही सिखाना चा रहा हूं, कि अगर lights को सही position और सही angle पर set किया जाए, तो हमें extra lights add करने की जरूरत पेश नहीं आती.
+[2:38.5] और practically आपको यह काम करके समझाता हूं.
+[2:42.0] NumPet 7 दबाके में top orthographic view में आया, और यहां outliner panel से back light को select किया.
+[2:49.5] देखो back light अपने नाम से ही अपना काम बता रही है, कि यह back light है, यानि किसे हम अपने 3D model की back side पर set करेंगे.
+[2:57.7] इसलिए back light को select करने के बाद, move आले गिसमों से, मैं इसे यहां monkey की back side पर ले आया.
+[3:06.2] नेक्स यह जो हमारी key light है, यह हमेशा आपके 3D model की left side पर रहेगी.
+[3:12.1] इसलिए इस key light को मैंने monkey की left side पर set कर दिया.
+[3:16.2] और last में जो आपकी fill light है, यह हमेशा आपके 3D model की right side पर रहेगी.
+[3:27.7] इसलिए मैंने यहां आउट liner panel से back light को select किया, और light properties में जाके, इसके size को monkey के मताबिक 2.2 कर दिया.
+[3:38.9] इसी तरह अब मैंने key light को select किया, और light properties में जाके, इसके size को भी 2.2 कर दिया.
+[3:45.6] और finally, यहां से fill light को select करके, light properties में जाके, fill light के size को भी 2.2 कर दिया.
+[3:53.6] After this, numpad 1 दबा के front orthographic view में आया, और इस back light को select करके,
+[4:00.0] move वाले गिसमों से, इसे नीचे लाके, monkey की back side पर रख दिया.
+[4:05.2] क्योंके यह बैक light है.
+[4:06.5] अब यहां से key light को select किया, और move वाले गिसमों से, इसे monkey के इतना पास ले आया.
+[4:13.8] और आफ fill light को select किया, और move वाले गिसमों से, इसे यहां नीचे ले आया.
+[4:19.6] ऐसा इसलिए, क्योंके एक बात आप हमेशा याद रखना, कि आपकी जो fill light है, यह key light के हमेशा diagonally opposite रहेगी.
+[4:27.7] यह बात आप कही ना कही पर note कर लो और इसको हमेशा याद रखना, कि की light और fill light, diagonally एक दूसरे की opposite direction में ही place करनी है, क्योंके जहां जिन एरियाज में की light की रोशनी नहीं जाती, fill light का का काम उन एरियाज को रोशन करना ही होता है.
+[4:45.1] तो finally, अब हमारा 3. light setup professionally set हो चुक है. बस अब lights की power को ही set करना है. इसलिए यहां से मैंने back light को set किया और इसकी power को 350 watts कर दिया. और अब यहां से key light को set किया और इसकी power को 262.5 watts कर दिया. और finally, यहां से fill light को set किया और इसकी power को 175 watts कर दिया.
+[5:11.5] यह लाइट की पावर मैंने उसी फार्मूला के मताबिक सेट की है जो मैंने आपको क्लास 56 में बताया था
+[5:17.9] तो यहाँ पर अब आप देख सकते हो कि हमारा मंकी बेतरीन दिखाई दे रहा है
+[5:22.4] अब यहाँ आउट लाइनर पैनल से मैंने इन तीनो लाइट को हाइड किया
+[5:41.5] बैक लाइट आपके मॉडल को बैक साइड से रोशन करती है और फ्रंट साइड पर उसकी एक आउट लाइन क्रियेट करती है जिससे हमें हमारे 3D मॉडल की बेहतरीन लुक मिलती है
+[5:52.0] अब अगर मैं यहां से की लाइट को आउन करूँ तो देखो हमारा मंकी फ्रंट साइ
+[5:52.0] अब अगर मैं यहाँ से की लाइट को आन करूं तो देखो हमारा मंकी फ्रंट साइट से भी दिखाई देने लग गया
+[5:58.4] लेकिन ये एरियाज अभी भी डार्क हैं क्योंकि इन एरियाज में की लाइट की रोशनी नहीं पड़ रही
+[6:03.8] लेकिन अगर मैं यहाँ से फिल लाइ
+[6:03.8] लेकिन अगर मैं यहां से fill light को on करूँ तो देखो fill light की रोशनी उन एरियास को ही cover करती है जहां पर key light की रोशनी नहीं जा पाती
+[6:13.0] और इस तरह से हमारा three point light setup professionally set किया जाता है
+[6:17.5] मेरी आज की वीडियो में मैंने आपको three point light setup को professionally set करना सिखाया
+[6:23.1] साथ इसाथ मैंने आपको back light, key light और fill light का purpose भी बताया
+[6:28.1] नेक्स वीडियो में मैं आपको lighting के एक और method के बारे में बताऊंगा जिसे HDRi बोला जाता है
+[6:34.6] और HDRi को समझने के बाद हम camera और camera properties को समझना शुरू करेंगे

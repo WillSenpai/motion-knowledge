@@ -1,0 +1,102 @@
+[0:00.0] लास्ट वीडियो में आपको रेंडर इंजन्स के बारे में डिटेल से गाइड किया था और डिस्प्लेस्मेंट मैप की कहानी फिनिश करने के बाद
+[0:23.1] मैंने आपको ये भी बताया था कि अच्छी लाइटिंग और टेक्चुरिंग करके आप EV रेंडर इंजन से भी अच्छे रिजल्ट्स निकाल सकते हो।
+[0:31.0] आज की इस वीडियो मैं आपको मैपिंग नोट के बारे में बताऊंगा और साथ ही साथ हम नोड रैंगलर एड़
+[0:31.0] आज की इस वीडियो में आपको मैपिंग नोट के बारे में बताऊंगा और साथ ही साथ हम नोड रैंगलर एड़ोन को भी समझेंगे
+[0:38.1] सबसे पहले तो क्लास 70 वाली ब्लैंड फाइल ओपन कर ली और यहां से एड में जाके इंपुट में जाके टेक्चर कौाडिनेट न
+[0:38.1] सबसे पहले तो Class 70 वाली Blend File open कर ली और यहां से Add में जाके Input में जाके Texture Coordinate Note को Add कर लिया
+[0:46.7] अब Add में जाके Vector में जाके Mapping Note को Add किया और Shader Editor में Zoom और Move करके इनके पास आ गया
+[0:55.1] देखो Mapping Note के जरिये हम Texture के Scale को, Texture की Rotation को और Texture की Location को आसानी से Control कर सकते हैं
+[1:03.7] इसलिए यहां से मैंने UV वाली Socket को Mapping Note की Vector वाली Socket के साथ Attach कर दिया
+[1:09.8] और अब Mapping Note की Vector वाली Socket को Base Color Map की Vector वाली Socket के साथ Attach कर दिया
+[1:16.4] अब दुबारा से Mapping Note की Vector वाली Socket को Roughness Map की Vector वाली Socket के साथ Attach किया
+[1:22.8] और अब दुबारा से Mapping Note की Vector वाली Socket को Normal Map की Vector वाली Socket के साथ भी Attach कर दिया
+[1:29.8] और अब लास्ट में Mapping Note की Vector वाली Socket को Displacement Map की Vector वाली Socket के साथ भी Attach कर दिया
+[1:37.5] अब अगर मैं Zoom In करके Mapping Note के पास आउं और Location X की Value को Change करूं तो देखो कैसे हमारे Cube पर Wooden Texture X-Axis पर Move हो रहा है
+[1:48.3] Controlled Movement करने के लिए आप Shift वाला बटन दबा के रखो और Mouse से Value को Change करो तो आपको Controlled Movement देखने को मिलेगी
+[1:57.3] इसी तरह Mapping Node में Y-Axis की Value को Change करके आप Texture की Location को Y-Axis पर भी Change कर सकते हो
+[2:05.4] इसके इलावा इस Mapping Node में Rotation की Value को Change करके आप Texture को Rotate भी कर सकते हो
+[2:12.4] और Scale की Value को Change करके आप Texture को छोटा बड़ा भी कर सकते हो
+[2:17.3] बस Scale की Value Change करते वाग इतना करना कि X, Y और Z-Axis पर तीनों पर Value सेम सेट करना
+[2:24.8] ताकि आपका Texture स्टेच ना हो
+[2:27.1] अब Scale की Value को एक साथ Change करने के लिए मैंने यहाँ क्लिक दबा के रखा और माउस को नीचे नीचे मूब किया
+[2:34.2] और यहाँ लाके क्लिक को छोड़ दिया
+[2:36.4] अब Keyboard से यहाँ Value डाली 2 और Enter दबा दिया
+[2:40.3] तो देखो हमारे Cube पर Texture Size चोटा हो गया
+[2:43.7] और मुझे UV Editor विंडो में जाने की जरूरत भी पेश नहीं आई
+[2:47.8] अब अगर Shader Editor में आ के मैं Home बटन दबा दूँ तो देखो यह सारे Nodes हमने Manually खुद एड़ किये
+[2:55.1] और इनके सही से Connections कैसे करते हैं यह भी हमने सीख लिया
+[2:59.4] लेकिन अगर मैं आप से ये कहूँ
+[3:01.4] कि ये काम आप एक लिक में भी कर सकते हो
+[3:04.2] और ये काम मैं आप से पहले भी करवा चुका हूँ
+[3:06.9] तो आपको कैसा लगेगा
+[3:08.4] अगर मैं आपको स्टॉबरी वाली क्लास में ले के जाऊँ
+[3:11.3] तो आपको याद होगा
+[3:12.8] मैंने आप से एक
+[3:12.8] मैंने आपसे एक Add-on Turn-on करवाया था जिसका नाम था Node Wrangler Add-on
+[3:17.8] और उस Add-on के जरीए हमने स्टाबरी की टेक्चरिंग भी एक लिक में कर ली थी
+[3:22.9] उस Add-on ने बेसिकली किया यही था जो हमने अब सीखा
+[3:27.1] यानि के तमाम टेक्चर मैपस को BSDF के साथ अटेच करना
+[3:31.7] इसलिए सबसे पहले तो Make Sure
+[3:33.6] के आपके Blender में Node Wrangler Add-on Turn-on है या नहीं
+[3:38.2] इसके लिए यहां से Edit में जाके Preferences में जाके Add-on में जाके
+[3:43.2] यहां मैंने सर्च किया Node
+[3:45.0] तो देखो मेरे Blender में Node Wrangler Add-on On है
+[3:49.0] यहां से इस Window को Close किया
+[3:51.3] और अब Shader Editor में आके A दबाके Select Tall किया
+[3:55.1] और Delete दबाके इन तमाब Nodes को Delete कर दिया
+[3:58.0] अब यहां से इस Cross पर क्लिक करके Material को भी Delete कर दिया
+[4:02.6] और यहां से Cube को Select करके New पर क्लिक करके Material Add किया
+[4:06.9] और BSDF को Select करके Ctrl Shift T दबा दिया
+[4:11.1] तो मेरे सामने ये Window Open हो गई
+[4:13.9] अब यहां से Downloads में जाके Drive Download वाले फोल्डर में जाके
+[4:18.3] मैंने इन चारों मैप्स को Select किया
+[4:20.9] और यहां से Principal Texture Setup पर क्लिक कर दिया
+[4:23.9] Shader Editor में आ के Home Button दबाया
+[4:26.6] तो देखो सारे के सारे Nodes कितने Professional Way में एड हो गए
+[4:30.6] और इनके Connections भी हो गए
+[4:32.5] लेकिन अब आप यह सोचोगे
+[4:34.5] कि जब यह काम एक क्लिक में हो सकता है
+[4:36.9] तो पिछली तीन से चार वीडियो में आपसे Nagen Dance क्यों करवाता रहा
+[4:41.5] देखो बेशक आप इस Add-on के जरीए सारे का सारा काम एक क्लिक में कर सकते हो
+[4:46.4] लेकिन Add-on से कभी कभी गलती भी हो सकती है
+[4:49.4] इसलिए अगर आपको पता होगा कि टेक्चर मैप्स को सही से Add करने का
+[4:53.8] और connect करने का सही तरीका क्या है तो ही आप इन फ्यूचर टेक्चिरिंग में सर्वाइब कर पाओगे
+[4:59.6] Node Wrangler add-on से गलती ये होती है कि सम टाइम ये add-on texture maps को पैचानने में गलती कर देता है
+[5:06.3] और गलत connections भी कर देता है
+[5:08.4] गलत connections ऐसे कि यहां से roughness वाले map को base color में attach कर देना
+[5:23.8] ऐसे में अगर आपको manually texture map set करने आते हैं तो आप इस problem में नहीं फसोगे
+[5:31.0] suppose node wrangler add-on से mistake हुई और अभी मेरा cube कुछ ऐसा दिखाई दे रहा है
+[5:36.7] तो मैं zoom in करके पहले वाले texture के पास आया
+[5:39.6] यहां पर mouse को hover किया तो मुझे यहां लिखा दिखाई दिखाई दिया base color
+[5:44.3] और मुझे पता चल गया कि यह तो base color वाला map है और यह गलती से roughness वाली socket में connect हुआ वै
+[5:50.9] इसलिए यहां से मैं इसे base color वाली socket में attach कर दूँगा
+[5:55.2] अब यहां से इस note के पास जाके mouse को यहां लाके hover किया
+[5:59.7] तो मुझे पता चल गया कि यह तो roughness वाला map है
+[6:03.1] इसलिए यहां से मैंने इसे roughness वाली socket के साथ attach कर दिया
+[6:07.5] इसी तरह अगर normal map या displacement map में भी गलती हो जाए
+[6:11.8] तो आप उस गलती को तब ही सही कर पाऊगे
+[6:14.6] जब आपको यह पता होगा कि normal map को
+[6:17.7] BSDF के साथ connect करने का सही तरीका क्या है
+[6:21.4] और displacement map को materials output node के साथ connect करने का सही तरीका क्या है
+[6:26.8] Anyways, यहां से मैंने shader editor में आके home button दबा दिया
+[6:31.8] तो देखो यह nodes कितने अच्छे से add हुए हैं
+[6:35.7] और इन तमाम nodes को कितने अच्छे से black box में set किया गया है
+[6:39.7] जबके हमारे nodes जो हमने manually add किये थे
+[6:43.5] वो ऐसा लग रहा था कि डंगरों की तरह add किये गए है
+[6:47.0] इसलिए next वीडियो में आपको यही बताऊंगा
+[6:49.6] कि nodes को manually professional way में कैसे add किया जाता है
+[6:53.5] और black box में lock कैसे किया जाता है
+[6:56.3] ताके हम अपने काम को professional way में present कर सकें
+[7:00.2] देखने वाले को यह पता लगना चाहिए
+[7:02.5] कि काम किसी professional बंदे ने किया है
+[7:05.0] ना कि किसी नागिन ने
+[7:06.5] मेरी आज की वीडियो में आपको
+[7:08.7] mapping node के बारे में बताया
+[7:10.5] node wrangler add-on के बारे में बताया
+[7:12.8] और यह भी बताया कि manual काम सीखने का फाइदा किया है
+[7:16.3] node wrangler add-on से mistake हो भी जाए
+[7:18.7] तो उस mistake को आप तब ही सही कर सकते हो
+[7:21.6] जब आपको यह पता हो
+[7:23.1] कि texture maps को manually set कैसे करती है
+[7:25.9] next video में हम
+[7:27.3] इन तमाम nodes को professional way में set करना सीखेंगे

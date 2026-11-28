@@ -329,5 +329,148 @@
  {
   "domanda": "forma 3D creata da zero come un nodo o un blob iridescente",
   "atteso": "forma-procedurale-3d"
+ },
+ {
+  "domanda": "forme memphis che si incastrano in una griglia di piastrelle",
+  "atteso": "bg-memphis",
+  "nota": "motion design challenge B01 (28/11/2026)"
+ },
+ {
+  "domanda": "illusione ottica op-art con anelli e tunnel a spirale",
+  "atteso": "bg-optical-illusion",
+  "nota": "motion design challenge B02 (28/11/2026)"
+ },
+ {
+  "domanda": "quinte di carta ritagliata che si aprono a sipario",
+  "atteso": "bg-paper-cutout",
+  "nota": "motion design challenge B03 (28/11/2026)"
+ },
+ {
+  "domanda": "retino pop art con esplosione a stella da fumetto",
+  "atteso": "bg-pop-art-halftone",
+  "nota": "motion design challenge B04 (28/11/2026)"
+ },
+ {
+  "domanda": "griglia svizzera con blocchi che si ricompongono",
+  "atteso": "bg-swiss-grid",
+  "nota": "motion design challenge B05 (28/11/2026)"
+ },
+ {
+  "domanda": "blob organici liquidi che si fondono e si separano",
+  "atteso": "bg-organic-shapes",
+  "nota": "motion design challenge B06 (28/11/2026)"
+ },
+ {
+  "domanda": "blocchi neo brutalisti che piombano con scossa",
+  "atteso": "bg-neo-brutalism",
+  "nota": "motion design challenge B07 (28/11/2026)"
+ },
+ {
+  "domanda": "onde di gradiente a strati con tramonto che diventa notte",
+  "atteso": "bg-gradient-waves",
+  "nota": "motion design challenge B08 (28/11/2026)"
+ },
+ {
+  "domanda": "tessere bauhaus che ruotano e formano archi di truchet",
+  "atteso": "bg-neo-bauhaus",
+  "nota": "motion design challenge B09 (28/11/2026)"
+ },
+ {
+  "domanda": "manifesto risograph con glitch fuori registro",
+  "atteso": "bg-glitch-poster",
+  "nota": "motion design challenge B10 (28/11/2026)"
+ },
+ {
+  "domanda": "migliaia di linee generative che diventano un mandala",
+  "atteso": "bg-generative-line-art",
+  "nota": "motion design challenge B11 (28/11/2026)"
+ },
+ {
+  "domanda": "griglia retro futurista synthwave con sole a bande",
+  "atteso": "bg-retro-futurism",
+  "nota": "motion design challenge B12 (28/11/2026)"
+ },
+ {
+  "domanda": "metallo liquido cromato iridescente che si divide in gocce",
+  "atteso": "bg-liquid-chrome",
+  "nota": "motion design challenge A01 (28/11/2026)"
+ },
+ {
+  "domanda": "lamine di gradiente traslucide che si fondono in una sola onda",
+  "atteso": "bg-fluid-gradient",
+  "nota": "motion design challenge A02 (28/11/2026)"
+ },
+ {
+  "domanda": "prisma di vetro che apre la luce in uno spettro",
+  "atteso": "bg-glass-refraction",
+  "nota": "motion design challenge A03 (28/11/2026)"
+ },
+ {
+  "domanda": "volo dentro un tunnel frattale raymarching",
+  "atteso": "bg-fractal-tunnel",
+  "nota": "motion design challenge A04 (28/11/2026)"
+ },
+ {
+  "domanda": "monolite di voxel che si frammenta con glitch digitale",
+  "atteso": "bg-digital-glitch",
+  "nota": "motion design challenge A05 (28/11/2026)"
+ },
+ {
+  "domanda": "nastri di seta che si intrecciano e diventano un nodo",
+  "atteso": "bg-kinetic-silk",
+  "nota": "motion design challenge A06 (28/11/2026)"
+ },
+ {
+  "domanda": "migliaia di particelle esplodono e formano un icosaedro",
+  "atteso": "bg-particle-explosion",
+  "nota": "motion design challenge A07 (28/11/2026)"
+ },
+ {
+  "domanda": "curve di livello topografiche che si sollevano in onde",
+  "atteso": "bg-topographic-wave",
+  "nota": "motion design challenge A08 (28/11/2026)"
+ },
+ {
+  "domanda": "forme gonfiabili che rimbalzano e si schiacciano",
+  "atteso": "bg-inflatable-geometry",
+  "nota": "motion design challenge A09 (28/11/2026)"
+ },
+ {
+  "domanda": "fasci di luce volumetrica che si incrociano su una griglia",
+  "atteso": "bg-volumetric-light",
+  "nota": "motion design challenge A10 (28/11/2026)"
+ },
+ {
+  "domanda": "sfondi animati della challenge in 2D e 3D",
+  "atteso": "motion-design-challenge",
+  "nota": "indice della challenge (28/11/2026)"
+ },
+ {
+  "domanda": "setup di luci a tre punti in Blender con chiave riempimento e controluce",
+  "atteso": "blender-luci-tre-punti"
+ },
+ {
+  "domanda": "illuminare in Blender con un HDRI e nascondere lo sfondo",
+  "atteso": "blender-hdri-e-luci"
+ },
+ {
+  "domanda": "collegare le mappe PBR normal map e displacement in Blender",
+  "atteso": "blender-materiali-pbr"
+ },
+ {
+  "domanda": "texture procedurali in Blender noise voronoi checker",
+  "atteso": "blender-texture-procedurali"
+ },
+ {
+  "domanda": "interpolazione dei keyframe in Blender constant linear bezier bounce",
+  "atteso": "blender-interpolazione-keyframe"
+ },
+ {
+  "domanda": "shape keys e driver per le espressioni in Blender",
+  "atteso": "blender-shape-keys-driver"
+ },
+ {
+  "domanda": "camera che gira attorno al soggetto su un cerchio in Blender",
+  "atteso": "blender-constraint-camera"
  }
 ]

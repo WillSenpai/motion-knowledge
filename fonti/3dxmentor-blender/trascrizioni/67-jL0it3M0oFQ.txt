@@ -1,0 +1,92 @@
+[0:00.0] लास्ट वीडियो में मैंने आपको ये बताया था कि
+[0:19.2] मेटैलिक और रफनेस की वैल्यू को सेट करने की दो आपशन्स आपके पास होती हैं
+[0:24.4] एक ये कि आप अंदाजे से इन वैल्यू को सेट कर लो
+[0:27.7] और दूसरी ये कि इनकी सॉकिट्स का यूज करके आप आटोमेटिक सेटिंग कर लो
+[0:33.0] आज की इस वीडियो में मैं आपको यही बताऊंगा
+[0:35.7] कि प्रिंसिपल्ट BSDF की मिटैलिक और रफनेस वाली सॉकिट में आपने क्या और कैसे कुनेक्ट करना है
+[0:42.4] साथ ही साथ मैं आ
+[0:42.4] साथ ही साथ मैं आपको टेक्स्चर मैप्स के बारे में भी बताऊंगा
+[0:46.6] सबसे पहले तो ब्लेंडर को ओपन करने के बाद ए दबा के स्लेक टॉल किया
+[0:51.7] और डिलीट दबा के सब कुछ डिलीट कर दिया
+[0:54.3] एड में जाके मेश में जाके एक क्यूब एड किया
+[0:57.9] और यहां से Shading पर क्लिक करके मैं Shading Workspace में आ गया
+[1:02.3] यहां से Cube को Select करके New पर क्लिक करके Material एड़ किया
+[1:06.6] और Shader Editor में अपनी मर्जी का Zoom सेट कर लिया
+[1:10.4] देखो जिस तरह से हम Base Color वाली सौकिट में Image टेक्चर लगाते हैं
+[1:16.4] उसी तरह अगर हम Metallic और Roughness वाली सौकिट में भी
+[1:19.9] images को लगा दें तो हमें manually Roughness और Metallic की वैल्यू को सेट करने की जरूरत पेश नहीं आएगी
+[1:26.9] और यही images जिनको हम Base Color, Roughness और Metallic वाली सौकिट में Connect करते हैं
+[1:34.3] इनको Texture Maps बोला जाता है
+[1:36.2] अब सवाल ये है कि इन texture maps को download कहां से करना है और सही तरह से connect कैसे करना है
+[1:42.6] इसके लिए मैंने google chrome open किया और यहां search किया 3d texture.me और इस website को open कर लिया
+[1:50.6] थोड़ा सा scroll down करूं तो यहां से मैं अपनी मर्जी की category में जा सकता हूं
+[1:56.6] जैसे यहां से मैं metal की category में आ गया अब यहां से इस वाले metal texture पर क्लिक किया और scroll down करके
+[2:05.3] यहां से download all maps पर क्लिक कर दिया तो यहां पर आप देख सकते हो के मेरे सामने सारे के सारे texture maps आ गए
+[2:14.2] यहां अगर आप इनके end में देखो तो आपको लिखा दिखाई देगा ambient occlusion यानि के यह ambient occlusion का texture map है
+[2:22.4] यह base color का texture map है यह height का texture map है यह metallic का texture map है यह normal का texture map है और यह roughness का texture map है
+[2:33.2] इस point of time पर मैं आपको एक काम की बात बता दूँ कि इस बात से कोई फरक नहीं पड़ता कि डाउनलोड करने के लिए हमारे पास 5 texture हों, 10 textures हों या इस से भी ज्यादा हों
+[2:45.9] हमारे काम के तो बस 5 maps ही होते हैं जिनको हमनें डाउनलोड करके इस्तमाल करना होता है
+[2:51.9] आओ आओ आप मैं आपको सबसे पहले उन 5 maps के बारे में बताता हूं
+[2:55.7] पहला है base color map जो के BSDF की base color वाली socket के साथ attach होता है
+[3:01.3] और इसे किसी किसी website पर albido map भी बोला जाता है और किसी किसी website पर इसे diffuse map भी बोला जाता है
+[3:08.2] यानि के base color, albido और diffuse map एक ही है बस नाम अलग अलग है
+[3:14.1] ये तीनो maps BSDF की base color वाली socket में attach किये जाती है
+[3:19.1] बस website से डाउनलोड करते वक्त किसी किसी website पर इसे base color के नाम से provide किया जाता है
+[3:25.2] किसी किसी website पर albido और किसी किसी website पर इसे diffuse map बोला जाता है
+[3:30.5] नाम डिफरेंट है बट काम और connection एक ही है
+[3:34.1] दूसरा है roughness map जिसे किसी किसी website पर gloss map भी बोला जाता है
+[3:39.0] तीसरा है metallic map, fourth है normal map और पांचवा है displacement map जिसे height map भी बोला जाता है
+[3:46.5] तो mainly यहां पर हमारे काम के सिर्फ 5 maps है
+[3:50.2] इसलिए मैंने keyboard से control button दबा के रखा और इन पांचों maps को select कर लिया
+[3:55.9] इन maps को select करने के बाद right click करके download पर click करके इन maps को download कर लिया
+[4:06.2] तो यहां पर आप देख सकते हो के हमारे textures download हो चुके हैं
+[4:14.4] अब यहां से download folder में जाके इस winrar वाली zip file पर right click किया
+[4:19.2] और extract to drive download पर click कर दिया
+[4:22.1] तो मेरे सामने यह folder आ गया
+[4:25.7] और इस folder में मेरें मेरे पास वो पांचों texture maps भी आ गए जो मैंने download किये
+[4:31.4] अब blender में आके
+[4:33.1] इस window को थोड़ा सा बड़ा किया
+[4:36.0] और यहां से back आके
+[4:37.7] यहां से downloads में जाके
+[4:39.7] drive download वाले folder में जाके
+[4:42.1] अगर मैं mouse को यहां hover करूँ
+[4:44.3] यानि यहां लाके mouse को रोग के रखूँँ
+[4:46.9] तो देखो यह map बेस कलर का map है
+[4:49.8] इसलिए यहां से मैंने इस पर click करके
+[4:52.8] इसे shader editor में drag and drop किया
+[4:55.4] और अब shader editor में इसकी position set करके
+[4:58.8] इसे base color वाली socket के साथ attach कर दिया
+[5:01.8] अब इस bottom window को
+[5:04.2] UV editor window में convert किया
+[5:06.5] और cube को select करके
+[5:08.3] tab दबा के edit mode में आ गया
+[5:10.6] A दबा के select tall किया
+[5:12.8] और UV editor window में आके
+[5:14.8] scroll down करके zoom out करके
+[5:17.2] A दबा के select tall किया
+[5:19.1] और S दबा के इसे बड़ा किया
+[5:21.1] ताके हमारा texture
+[5:22.4] Q पर थोड़ा सा छोटा दिखाई दे
+[5:24.5] अब यहां से 3D view port में आके
+[5:26.9] tab दबा के object mode में आ गया
+[5:29.4] अब यहां से metallic map को select करके
+[5:32.2] drag and drop करके
+[5:33.9] इसे BSDF की metallic वाली socket के साथ connect कर लिया
+[5:37.6] और finally इस note की position सेट कर ली
+[5:41.3] अब यहां से roughness वाले map को shader editor में drag and drop किया
+[5:46.6] और इसकी position सेट करके
+[5:48.9] इसे BSDF की roughness वाली socket के साथ attach कर दिया
+[5:53.2] तो देखो metallic और roughness की value को सेट किये बिना ही
+[5:56.9] हमने metal का बेतरीन सा cube बना लिया
+[5:59.7] अब रह गया है normal map और height map जिसे displacement map भी बोला जाता है
+[6:05.5] normal map तो यहां इस socket में connect होगा
+[6:08.5] और height map यहां displacement वाली socket में connect होगा
+[6:12.5] लेकिन यह दोनों maps direct connect नहीं किये जाते
+[6:16.2] इसलिए इनको कैसे connect करना है और इनका फाइदा क्या है
+[6:20.0] वो हम next वीडियो में देखेंगे
+[6:22.1] मेरी आज की वीडियो में मैंने आपको automatic setting के बारे में बताया
+[6:26.1] और आपको यह भी बताया के texture maps क्या होते हैं
+[6:30.1] इनको download कहां से करना है और इनको BSDF के साथ connect कैसे करना है
+[6:35.1] नेक्स वीडियो में मैं आपको normal map के बारे में बताऊंगा
+[6:39.1] कि इसका क्या काम है क्या फाइदा है और कैसे connect करना है
+[6:43.6] साथ इसाथ मैं आपको displacement map को connect करने का सही तरीका भी बताऊंगा

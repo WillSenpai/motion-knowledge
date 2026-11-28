@@ -1,0 +1,74 @@
+[0:00.0] हेलो एवरिवन मेरा नाम है तसवर इजाज एंड वेलकम तो 69 वीडियो आफ 3D एनिमेशन कोर्स बाइ 3D X Mentor
+[0:15.8] लास्ट वीडियो में मैंने आपको BSDF के साथ नॉर्मल मैप को कनेक्ट करने का सही तरीका बताया था और नॉर्मल मैप का फाइदा भी बताया था
+[0:25.5] आज की इस वीडियो में हम वुडन टेक्चर को डाउनलोड करके नॉर्मल मैप को और भी डिटेल से समझेंगे
+[0:31.8] साथ ही साथ मैं आपको डिस्प्लेस्मेंट मैप को कनेक्ट करने का सही तरीका भी बताऊंगा
+[0:37.7] सबसे पहले तो ब्लेंडर को ओपन करने के बाद ए दबा
+[0:37.7] सबसे पहले तो ब्लेंडर को ओपन करने के बाद ए दबा के स्लेक्ट टॉल किया और डिलीट दबा के सब कुछ डिलीट कर दिया
+[0:45.1] एड में जाके मैश में जाके एक क्यूब एड किया और यहां से शेडिंग पर क्लिक करके शेडिंग वर्क स्पेस में आ गया
+[0:52.9] यहां से cube को select करके new पर click करके material add किया और shader editor में अपनी मर्जी का zoom set कर लिया
+[1:01.2] अब यहां से google chrome को open करके 3d texture.me website पर आके scroll down करके wood वाली category में आ गया
+[1:12.0] और यहां scroll down करके इस wood वाले material पर click करके scroll down करके download all maps पर click कर दिया
+[1:20.8] अब यहां से इन तमाम maps को select किया और right click करके download पर click करके इनको download कर लिया
+[1:29.3] अब यहां से downloads के folder में जाके इस drive download वाली zip file पर right click किया और extract to drive download पर click कर दिया
+[1:42.3] तो मेरे सामने यह folder आ गया और इस folder के अंदर वो सारे के सारे textures भी आ गये जो मैंने download किये
+[1:50.8] अब blender में आके इस window को थोड़ा सा बड़ा किया और यहां इस arrow पर click करके back आके
+[1:59.3] यहां से downloads में जाके drive download वाले folder को open कर लिया
+[2:04.1] यहां पर यह पहली image तो सिर्फ इसलिए है ताके हम material को identify कर सकें
+[2:10.0] दूसरा map ambient वाला map है और यह तीसरा map base color वाला map है
+[2:16.1] इसलिए यहां से मैंने base color वाले map को shader editor में drag and drop किया
+[2:21.1] और इसकी position सेट करके इसे BSDF की base color वाली socket के साथ attach कर दिया
+[2:27.5] अब यहां से इस bottom window को UV editor window में convert किया
+[2:32.5] और यहां से cube को select करके tap दबा के इसके edit mode में आ गया
+[2:37.5] अब यहां UV editor window में आ के A दबा के select all किया और S दबा के इसे scale कर लिया
+[2:44.5] ताके हमारे cube पर texture थोड़ा सा छोटा दिखाई दे अब 3D viewport में आ के tap दबा के object mode में आ गया
+[2:52.7] next यह हमारे पास है height वाला map इसे हम आगे देखेंगे
+[2:57.3] यह हमारे पास है normal map इसलिए इसे shader editor में ड्रैग और ड्रॉप किया और यहां से इसे normal वाली socket के साथ connect कर दिया
+[3:06.3] add में जाके vector में जाके normal map पर click किया और इसे यहां इस noodle पर लाके जैसे ही noodle highlight हुआ तो left click करके action confirm कर दिया
+[3:18.3] अब यहां से roughness वाले map को shader editor में ड्रैग और ड्रॉप किया और इसकी position सेट करके इसे roughness वाली socket के साथ connect कर दिया
+[3:28.0] अब हमारा cube हमें और भी अच्छा दिखाई दे इसलिए यहां से camera icon पर click करके render properties में जाके
+[3:35.6] यहां से color management में जाके scroll down करके look को very high contrast कर दिया
+[3:41.7] तो यहां पर आप देख सकते हो के हमारा cube बेहतरीन दिखाई देर है लेकिन इन texture maps में metallic map तो था ही नहीं
+[3:50.3] ऐसा इसलिए क्यों के जो हमने texture download की हैं वो wood material की हैं और wood में कोई भी metal की property नहीं होती
+[3:58.2] इसलिए ऐसी situation में या तो आप metallic की value को manually set कर लो या फिर आप इसे 0 पर ही रहने दो
+[4:05.6] अब अगर मैं shader editor में zoom और move करके normal map के पास आऊं तो यहाँ पर आप देख सकते हो के एक value है strength की
+[4:15.1] अगर मैं इस value को increase करूं तो देखो cube पर क्या असर पड़ रहा है
+[4:19.9] इस value को increase करने से wooden texture में जो depth थी वो increase हो गई
+[4:25.5] anyways, यहाँ से मैंने इसे one कर दिया और अब अगर यहाँ से मैं normal map को mute और unmute कर करके दिखाऊं तो आप देख सकते हो के normal map हमारे cube पर क्या जादू कर रहा है
+[4:38.3] देखो किसी भी लकडी की surface 100% plane नहीं होती
+[4:42.7] लेकिन हमारा जो cube है वो तो plane ही है न ऐसे में जब हम wooden की कोई चीज blender में बनाते हैं
+[4:50.1] या लकडी की कोई चीज blender में बनाते हैं तो हमारे पास दो options होती है
+[4:54.7] या तो हम modeling करते वक्ट model की surface पर details अड़ करें या फिर normal map का use करें
+[5:01.5] modeling करके details add करने में घाटा ये है
+[5:04.7] कि आपका 3D model एक तो heavy हो जाएगा
+[5:07.5] दूसरी बात ये कि आप वैसरी details अचीव भी नहीं कर पाऊगे
+[5:11.8] इसलिए normal map का कोई मुकाबला नहीं है
+[5:14.5] ये बहुत का map है किसी भी 3D model में details को अचीव करने के लिए
+[5:20.0] अब क्योंके हमने normal map के बारे में इतनी सारी बात कर ही लिए है
+[5:24.2] तो यही सही वक्त है normal map के benefits को समझने का
+[5:28.1] इसलिए इस point of time पर मैं आपको normal map के कुछ फाइदे भी बता देता हूँ
+[5:33.2] नार्मल मैप realism को enhance करता है
+[5:36.0] नार्मल मैप का इस्तमाल करके छोटी छोटी छोटी surface details
+[5:39.9] जैसे के fabric के folds, metal पे scratches या skin के pores बगयरा को बिना 3D modeling की ये show करवाया जा सकता है
+[5:48.9] इसके use से हमारा 3D model ज्यादा heavy भी नहीं होता और हम ज्यादा से ज्यादा realism को achieve कर पाती है
+[5:56.0] इसके इसके इलावा normal map के use से light interaction इंप्रूव होती है
+[6:00.3] जब light 3D model की surface पर पढ़ती है तो normal map उस light को ऐसे redirect करता है जैसे surface अनीवनो जिसके नतीजे में हमारा 3D model realistic दिखाई देता है
+[6:12.3] इन शॉर्ट normal map का use करने से आप detail texture create कर सकते हो
+[6:17.0] normal map की कहानी finish करने के बाद अब बारी है ये सीखने की के displacement map को connect करने का सही तरीका क्या है
+[6:25.5] इसलिए यहां से मैंने shader editor में अपनी मर्जी का zoom set किया
+[6:30.3] और यहां से मैंने height map को shader editor में drag and drop कर दिया
+[6:34.9] और इसकी position set कर ली
+[6:37.0] अब यहां से height map को displacement वाली socket के साथ connect कर दिया
+[6:41.9] लेकिन मैं आपको पहले ही बता चुका हूँ के normal map की तरह displacement map भी direct connect नहीं किया जाता
+[6:49.8] इसलिए यहां से add में जाके vector में जाके मैंने displacement node select किया
+[6:55.1] और इसे यहां इस noodle पर लाके जैसे ही noodle highlight हुआ
+[6:59.8] तो left क्लिक करके action confirm कर दिया
+[7:02.5] तो हमारा displacement map भी सही तरीके से connect हो गया
+[7:06.5] लेकिन अभी अगर आपको displacement map को select करके
+[7:10.2] M the bar के mute और unmute करके दिखाऊं तो देखो इसके होने ना होने से कोई फरक नहीं पड़ रहा
+[7:17.2] ऐसा इसलिए क्योंकि ये displacement map खांदान का वो दामाद है जिसकी कुछ demands भी होती है और कुछ नुकसान भी होती है
+[7:25.7] ये अपना effect तब ही show करेगा जब हम इसकी demands पूरी करेंगे
+[7:30.2] इसलिए इसकी क्या demands है और इसके क्या नुकसान है वो हम next वीडियो में देखेंगे
+[7:35.7] मेरी आज की वीडियो में ने आपको नॉर्मल मैप के बारे में detail से guide किया
+[7:40.5] नॉर्मल मैप के benefits भी बताए और displacement map को connect करने का सही तरीका भी बताया
+[7:46.9] नेक्स्ट वीडियो में में आपको displacement map के बारे में detail से guide करूंगा
+[7:51.8] ताके हमारा दमाद खुश हो जाए और हमें अपनी कारकर्दगी भी दिखाए

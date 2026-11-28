@@ -1,0 +1,31 @@
+19|6xzYIbrT49w|materiali|All Basic Concepts of 3D Texturing in Blender
+21|NJU2G7tuaPk|materiali|What is Image Texture Node in Blender 4.1
+52|y0exgbmXphM|luci|What is Render Rendering and Lighting in blender
+54|AULn0qIMz24|luci|Everything You Need to Know about Blender Point Light
+55|rTZ4w31uEkk|luci|How to use Sun light, Spot light & Area light in Blender
+56|itxwuwJSatg|luci|What is 3 Point Lighting Setup
+57|XEmNNU65Jn8|luci|How to improve lighting in blender
+58|oNQvVm2r2gA|luci|How to Set 3 Point Light Setup Professionally in Blender
+59|FYf1-9r776Y|luci|What is HDRI? Mastering HDRI in Blender
+60|x9JuDM-tcQE|luci|Which one is best blender Lighting setup
+63|pVLcLVV31sc|luci|How to Use HDRI and Blender Lights Mixture in Blender
+66|1mbrPpzSL6U|materiali|What Are Shaders & Value of Shaders in Blender
+67|jL0it3M0oFQ|materiali|What are texture maps in 3D
+68|xX-HnIldNqw|materiali|How to connect Normal Map with Principled BSDF
+69|ISeCbgZW7IE|materiali|Learn All about Normal Map in blender
+70|eyxNlILLnwU|materiali|Blender render engines and Displacement map
+71|uXSKNaaHTUo|materiali|Learn About Blender Mapping Node and Node Wrangler Addon
+72|qf8fx3jIjoI|materiali|How to set texture maps professionally in blender
+73|u-tZxxxHqzo|materiali|What are PBR Textures
+75|g_tGv_iLTwQ|materiali|What are Procedural Textures in Blender
+76|8Aj73dWMyjE|materiali|What is Environment, Gradient & Checker Texture
+78|vGpNJBAl6zU|materiali|What is Noise, Sky, Wave, & White Noise Texture
+85|L4Cl7rSOAg0|animazione|Rigging with Drivers in blender
+87|rXvCdvo3vjw|animazione|How to make well Animation with Driver & custom properties
+88|GzHngugCBxU|animazione|What are shape keys? Rigging with shape keys in blender
+89|aM8sYtmTYr4|animazione|How to make Facial Animations with shape Keys in Blender
+90|jNywfYJNMT4|animazione|What are constraints in Blender
+91|t8hGwPiAOj0|animazione|What is Track to & Follow Path Constraints in Blender
+104|RfcZ3iStkW0|animazione|How to use Keyframe Interpolation in Blender
+108|m-kD6U8HqMg|animazione|How to animate camera on circular path in blender
+109|dGnxZPFbkHU|animazione|How to make animation with multiple Camera Setup
