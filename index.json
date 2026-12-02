@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-30T14:54:18.494Z",
+  "generato": "2026-12-02T21:15:56.854Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -16344,6 +16344,49 @@
       "file": {}
     },
     {
+      "id": "knowledge-aree-sicure-e-adattamento-formati",
+      "slug": "aree-sicure-e-adattamento-formati",
+      "name": "Aree sicure per formato e adattamento 16:9 → 9:16",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "area sicura",
+        "aree sicure",
+        "margini di sicurezza",
+        "title safe",
+        "safe area",
+        "9:16",
+        "16:9",
+        "1:1",
+        "4:5",
+        "reel",
+        "tiktok",
+        "interfaccia piattaforma",
+        "verticale",
+        "orizzontale",
+        "ritaglio",
+        "riadattare",
+        "punto focale",
+        "regola dei terzi"
+      ],
+      "tags": [],
+      "note": "knowledge/aree-sicure-e-adattamento-formati.md",
+      "updated": "2026-12-02",
+      "relazioni": {
+        "RELATED_TO": [
+          "clean-composition-layout",
+          "text-placement-balance",
+          "parallasse-profondita-z-dei-livelli",
+          "sequenza-e-gerarchia-nel-tempo"
+        ]
+      },
+      "file": {}
+    },
+    {
       "id": "knowledge-audio-catena-ordine-elaborazione",
       "slug": "audio-catena-ordine-elaborazione",
       "name": "Ordine della catena audio: clip, traccia, master",
@@ -18694,6 +18737,83 @@
       "file": {}
     },
     {
+      "id": "knowledge-colore-interpolazione-percettiva-oklch",
+      "slug": "colore-interpolazione-percettiva-oklch",
+      "name": "Colore in movimento: palette sobria e interpolazione percettiva (OKLCH)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "colore",
+        "palette",
+        "oklch",
+        "oklab",
+        "interpolazione",
+        "transizione di colore",
+        "gradiente",
+        "sfumatura",
+        "banding",
+        "neutri",
+        "accento",
+        "grigio fangoso"
+      ],
+      "tags": [],
+      "note": "knowledge/colore-interpolazione-percettiva-oklch.md",
+      "updated": "2026-12-02",
+      "relazioni": {
+        "RELATED_TO": [
+          "sfondo-mesh-grana-profondita",
+          "clean-composition-layout",
+          "colore-render-etichette-bt709"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-colore-render-etichette-bt709",
+      "slug": "colore-render-etichette-bt709",
+      "name": "Colore nei render: matrice ed etichette BT.709 negli MP4",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "colori diversi",
+        "colori del video",
+        "telefono",
+        "browser",
+        "lettore",
+        "bt709",
+        "rec709",
+        "bt601",
+        "matrice colore",
+        "etichetta colore",
+        "colori spostati",
+        "colori slavati",
+        "ffmpeg",
+        "ffprobe",
+        "mp4",
+        "gestione del colore",
+        "color management",
+        "sequenza di immagini"
+      ],
+      "tags": [],
+      "note": "knowledge/colore-render-etichette-bt709.md",
+      "updated": "2026-12-02",
+      "relazioni": {
+        "RELATED_TO": [
+          "render-quality-settings",
+          "colore-interpolazione-percettiva-oklch"
+        ]
+      },
+      "file": {}
+    },
+    {
       "id": "knowledge-cut-sync-at-motion-peak",
       "slug": "cut-sync-at-motion-peak",
       "name": "Taglio sincronizzato sul picco del movimento",
@@ -19036,6 +19156,45 @@
       "note": "knowledge/layer-duplication-variation.md",
       "updated": "2026-11-20",
       "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-linguaggio-del-movimento-per-progetto",
+      "slug": "linguaggio-del-movimento-per-progetto",
+      "name": "Linguaggio del movimento: la scheda da fissare all'inizio di ogni progetto",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "direzione artistica",
+        "linguaggio del movimento",
+        "motion language",
+        "personalità del movimento",
+        "tono",
+        "energia",
+        "coerenza",
+        "famiglia di easing",
+        "unità di tempo",
+        "budget di movimento",
+        "cosa non animare",
+        "giocoso",
+        "premium",
+        "bambini"
+      ],
+      "tags": [],
+      "note": "knowledge/linguaggio-del-movimento-per-progetto.md",
+      "updated": "2026-12-02",
+      "relazioni": {
+        "RELATED_TO": [
+          "coerenza-easing-tra-elementi-sincronizzati",
+          "esagerazione-in-base-al-tipo-di-lavoro",
+          "sequenza-e-gerarchia-nel-tempo",
+          "keyframe-duration-pacing"
+        ]
+      },
       "file": {}
     },
     {
@@ -29980,6 +30139,26 @@
       "a": "library/techniques/zoom-scala-controller/previews/zoom-out/confronto.json"
     },
     {
+      "da": "aree-sicure-e-adattamento-formati",
+      "tipo": "RELATED_TO",
+      "a": "clean-composition-layout"
+    },
+    {
+      "da": "aree-sicure-e-adattamento-formati",
+      "tipo": "RELATED_TO",
+      "a": "text-placement-balance"
+    },
+    {
+      "da": "aree-sicure-e-adattamento-formati",
+      "tipo": "RELATED_TO",
+      "a": "parallasse-profondita-z-dei-livelli"
+    },
+    {
+      "da": "aree-sicure-e-adattamento-formati",
+      "tipo": "RELATED_TO",
+      "a": "sequenza-e-gerarchia-nel-tempo"
+    },
+    {
       "da": "audio-catena-ordine-elaborazione",
       "tipo": "RELATED_TO",
       "a": "audio-loudness-master-misura"
@@ -30543,6 +30722,51 @@
       "da": "caption-parola-per-parola-evidenziatore",
       "tipo": "RELATED_TO",
       "a": "split-text-into-layers"
+    },
+    {
+      "da": "colore-interpolazione-percettiva-oklch",
+      "tipo": "RELATED_TO",
+      "a": "sfondo-mesh-grana-profondita"
+    },
+    {
+      "da": "colore-interpolazione-percettiva-oklch",
+      "tipo": "RELATED_TO",
+      "a": "clean-composition-layout"
+    },
+    {
+      "da": "colore-interpolazione-percettiva-oklch",
+      "tipo": "RELATED_TO",
+      "a": "colore-render-etichette-bt709"
+    },
+    {
+      "da": "colore-render-etichette-bt709",
+      "tipo": "RELATED_TO",
+      "a": "render-quality-settings"
+    },
+    {
+      "da": "colore-render-etichette-bt709",
+      "tipo": "RELATED_TO",
+      "a": "colore-interpolazione-percettiva-oklch"
+    },
+    {
+      "da": "linguaggio-del-movimento-per-progetto",
+      "tipo": "RELATED_TO",
+      "a": "coerenza-easing-tra-elementi-sincronizzati"
+    },
+    {
+      "da": "linguaggio-del-movimento-per-progetto",
+      "tipo": "RELATED_TO",
+      "a": "esagerazione-in-base-al-tipo-di-lavoro"
+    },
+    {
+      "da": "linguaggio-del-movimento-per-progetto",
+      "tipo": "RELATED_TO",
+      "a": "sequenza-e-gerarchia-nel-tempo"
+    },
+    {
+      "da": "linguaggio-del-movimento-per-progetto",
+      "tipo": "RELATED_TO",
+      "a": "keyframe-duration-pacing"
     },
     {
       "da": "lottie-deterministic-seek",
