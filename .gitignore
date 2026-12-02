@@ -18,3 +18,7 @@ fonti-*.out
 .env
 .env.*
 !.env.example
+
+# Worktree delle sessioni isolate e log di lavorazione delle fonti
+.claude/worktrees/
+fonti/*/*.log

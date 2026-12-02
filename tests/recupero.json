@@ -1,476 +1,576 @@
 [
- {
-  "domanda": "Trova un'animazione di testo che utilizza una maschera e un easing in uscita",
-  "atteso": "masked-text-reveal"
- },
- {
-  "domanda": "lettere in sequenza",
-  "atteso": "character-stagger"
- },
- {
-  "domanda": "particelle logo 3D",
-  "atteso": "smaterializzazione-logo-3d"
- },
- {
-  "domanda": "titolo con stagger e uscita",
-  "atteso": "titolo-maschera-stagger-uscita"
- },
- {
-  "domanda": "transizione con sfocatura di movimento",
-  "atteso": [
-   "testo-scorrimento-sfocatura",
-   "slide-directional-blur"
-  ],
-  "nota": "entrambe corrette: il preset HyperFrames e la sua versione in MotionSpec"
- },
- {
-  "domanda": "casella dietro al testo",
-  "atteso": "testo-casella-adattiva"
- },
- {
-  "domanda": "linea che si disegna sotto una parola",
-  "atteso": [
-   "trim-path-draw",
-   "parola-sottolineata",
-   "line-draw-text-reveal"
-  ],
-  "nota": "corrette: la ricetta è una linea disegnata sotto una parola; line-draw-text-reveal (Bart_VFX, 23/11) è affine: la linea disegnata rivela il testo. trim-path-draw e la ricetta restano nei primi tre risultati"
- },
- {
-  "domanda": "forma che compare con effetto molla",
-  "atteso": "shape-pop"
- },
- {
-  "domanda": "parola sottolineata per dare enfasi",
-  "atteso": "parola-sottolineata"
- },
- {
-  "domanda": "parola che sale da sotto un bordo invisibile",
-  "atteso": "masked-text-reveal",
-  "parafrasi": true
- },
- {
-  "domanda": "scritta che compare una lettera alla volta",
-  "atteso": "character-stagger",
-  "parafrasi": true
- },
- {
-  "domanda": "raggi che esplodono attorno a una parola per darle enfasi",
-  "atteso": "testo-burst-pop",
-  "parafrasi": true
- },
- {
-  "domanda": "bagliore luminoso attorno al testo",
-  "atteso": "text-glow"
- },
- {
-  "domanda": "banda di luce che attraversa le lettere",
-  "atteso": "light-sweep-text"
- },
- {
-  "domanda": "testo che scorre con sfocatura nella direzione del movimento",
-  "atteso": [
-   "slide-directional-blur",
-   "testo-scorrimento-sfocatura"
-  ]
- },
- {
-  "domanda": "rettangolo arrotondato che si allarga",
-  "atteso": "rounded-rect-expand"
- },
- {
-  "domanda": "scaricare emoji animate Telegram in JSON Lottie",
-  "atteso": "telegram-emoji-lottie-pipeline"
- },
- {
-  "domanda": "seek Lottie deterministico con autoplay loop disattivati",
-  "atteso": "lottie-deterministic-seek"
- },
- {
-  "domanda": "riprendere download Telegram WinError 5 FloodWait gzip",
-  "atteso": "telegram-download-resilience"
- },
- {
-  "domanda": "maschera a forma libera disegnata con la penna che rivela un livello",
-  "atteso": "freeform-mask-reveal"
- },
- {
-  "domanda": "quanti fotogrammi di anticipazione prima di un movimento",
-  "atteso": "anticipazione-prima-del-movimento"
- },
- {
-  "domanda": "quanta influenza dare all'easing dei keyframe",
-  "atteso": "influenza-easing-valori-di-riferimento"
- },
- {
-  "domanda": "come rendere fluida la camera senza che si fermi di colpo",
-  "atteso": "movimento-camera-fluido-senza-arresto"
- },
- {
-  "domanda": "quanti LUFS per YouTube podcast e TV, target di loudness per piattaforma",
-  "atteso": "audio-loudness-target-piattaforme"
- },
- {
-  "domanda": "in che ordine applicare gain effetti traccia e master nella catena audio",
-  "atteso": "audio-catena-ordine-elaborazione"
- },
- {
-  "domanda": "come livellare voci e clip con volumi diversi prima della compressione",
-  "atteso": "audio-livellare-dialogo-per-clip"
- },
- {
-  "domanda": "quanto ridurre il rumore di fondo della voce senza artefatti",
-  "atteso": "audio-denoise-conservativo"
- },
- {
-  "domanda": "come equalizzare la voce: passa-alto, frequenze fastidiose e aria",
-  "atteso": "audio-eq-voce-correttivo"
- },
- {
-  "domanda": "come comprimere la voce: ratio attacco rilascio makeup ed expander",
-  "atteso": "audio-compressione-expander-voce"
- },
- {
-  "domanda": "come togliere le esse aspre della voce con il de-esser",
-  "atteso": "audio-de-esser-sibilanti"
- },
- {
-  "domanda": "come impostare il limiter sul master per true peak e loudness",
-  "atteso": "audio-limiter-true-peak-master"
- },
- {
-  "domanda": "a che livello mettere la musica sotto la voce e come farle spazio con l'EQ",
-  "atteso": "audio-musica-sotto-voce-eq-ducking"
- },
- {
-  "domanda": "come accorciare o allungare un brano tagliando sulle battute",
-  "atteso": "audio-montaggio-musica-battute"
- },
- {
-  "domanda": "come sincronizzare audio separato e correggere la deriva nel tempo",
-  "atteso": "audio-sincronia-deriva-latenza"
- },
- {
-  "domanda": "come togliere click di bocca, respiri e riverbero dalla voce",
-  "atteso": "audio-click-respiri-riverbero"
- },
- {
-  "domanda": "come ascoltare e confrontare un mix audio in modo affidabile",
-  "atteso": "audio-monitoraggio-ascolto-ab"
- },
- {
-  "domanda": "oggetto che cade con la gravità e sbatte a terra con impatto",
-  "atteso": "caduta-gravita-impatto"
- },
- {
-  "domanda": "movimento da A a B a C senza pausa con keyframe sovrapposti",
-  "atteso": "movimento-sovrapposto-abc"
- },
- {
-  "domanda": "pop di scala con overshoot, stesso timing ma carattere diverso",
-  "atteso": "pop-overshoot-carattere"
- },
- {
-  "domanda": "anticipazione dell'anticipazione su una rotazione",
-  "atteso": "anticipazione-doppia-rotazione"
- },
- {
-  "domanda": "sfondo mesh con grana e bokeh in profondità",
-  "atteso": "sfondo-mesh-grana-profondita"
- },
- {
-  "domanda": "camera che zooma e scorre lungo le celle con una molla",
-  "atteso": "camera-percorso-molla-celle"
- },
- {
-  "domanda": "caption parola per parola con evidenziatore",
-  "atteso": "caption-parola-per-parola-evidenziatore"
- },
- {
-  "domanda": "come scegliere la musica di sottofondo adatta al video",
-  "atteso": "audio-scelta-musica-emozione"
- },
- {
-  "domanda": "lettere sovrapposte al centro che si aprono con il tracking e salgono",
-  "atteso": "tracking-collapse-reveal"
- },
- {
-  "domanda": "titolo cinematografico con lettere sfocate che si mettono a fuoco a caso",
-  "atteso": "cinematic-blur-random-reveal"
- },
- {
-  "domanda": "lettere che crescono da zero una dopo l'altra",
-  "atteso": "char-scale-up-ramp"
- },
- {
-  "domanda": "testo che si accende da sinistra a destra e poi si spegne",
-  "atteso": "char-fade-ramp-in-out"
- },
- {
-  "domanda": "lettere che girano in 3D come carte",
-  "atteso": "char-flip-3d-reveal"
- },
- {
-  "domanda": "video dentro le lettere e zoom attraverso una lettera",
-  "atteso": "immagine-dentro-testo-zoom"
- },
- {
-  "domanda": "lettere che cadono dall'alto e rimbalzano",
-  "atteso": "lettere-cadono-rimbalzano"
- },
- {
-  "domanda": "lettere che compaiono in ordine casuale e poi svaniscono",
-  "atteso": "random-order-char-reveal"
- },
- {
-  "domanda": "testo neon che sfarfalla a scatti prima di accendersi",
-  "atteso": "random-flicker-reveal"
- },
- {
-  "domanda": "testo che si spalanca in larghezza con un pop",
-  "atteso": "stretch-pop-larghezza"
- },
- {
-  "domanda": "lettere che arrivano da direzioni diverse con scie di velocità",
-  "atteso": "lettere-quattro-direzioni-scie"
- },
- {
-  "domanda": "onda continua che fa ondeggiare le lettere in loop",
-  "atteso": "onda-lettere-loop"
- },
- {
-  "domanda": "titolo con il riflesso a specchio sotto",
-  "atteso": "testo-riflesso-specchio"
- },
- {
-  "domanda": "parola tagliata a metà che si apre e rivela la parola successiva",
-  "atteso": "parole-impilate-che-si-aprono"
- },
- {
-  "domanda": "titolo su due righe che nascono dalla linea centrale",
-  "atteso": "titolo-due-righe-linea-centrale"
- },
- {
-  "domanda": "una linea attraversa il testo e lo sostituisce con un'altra parola",
-  "atteso": "linea-tergicristallo-scambia-parole"
- },
- {
-  "domanda": "didascalia con punto e linea che indica un oggetto ed etichette che si aprono",
-  "atteso": "callout-punto-linea-etichette"
- },
- {
-  "domanda": "lettere che scorrono a rullo in verso alternato e si fermano sulla parola",
-  "atteso": "lettere-a-rullo-alternate"
- },
- {
-  "domanda": "testo che entra e esce stirato in verticale",
-  "atteso": "stretch-wipe-in-out"
- },
- {
-  "domanda": "copia gigante del testo appena visibile come sfondo",
-  "atteso": "testo-fantasma-gigante-sfondo"
- },
- {
-  "domanda": "titolo da trailer di film con riflessi, tracking che si stringe e flare",
-  "atteso": "titolo-trailer-cinematografico"
- },
- {
-  "domanda": "testo che scorre lungo una linea curva o attorno a un cerchio",
-  "atteso": "testo-lungo-percorso"
- },
- {
-  "domanda": "i contorni delle lettere si disegnano come tratti di luce con bagliori",
-  "atteso": "contorni-lettere-tratto-flare"
- },
- {
-  "domanda": "la camera viaggia da una scena all'altra a profondità diverse con un null per ogni movimento",
-  "atteso": "viaggio-camera-scene-impilate"
- },
- {
-  "domanda": "come rifinire una scena 3D con particelle grana e comparse senza opacità",
-  "atteso": "finitura-scena-camera-3d"
- },
- {
-  "domanda": "icona o forma piatta trasformata in oggetto 3D con spessore che ruota",
-  "atteso": "forma-svg-estrusa-3d"
- },
- {
-  "domanda": "corridoio di colonne con luce volumetrica e camera che avanza",
-  "atteso": "corridoio-colonne-3d-volumetrico"
- },
- {
-  "domanda": "le lettere girano in 3D e diventano un'altra parola",
-  "atteso": "lettere-giro-cambio-parola"
- },
- {
-  "domanda": "testo 3D estruso cromato con riflessi e luci",
-  "atteso": "testo-3d-estruso-illuminazione"
- },
- {
-  "domanda": "raggi di luce volumetrici e luci colorate nella scena 3D",
-  "atteso": "luce-volumetrica-luci-pratiche"
- },
- {
-  "domanda": "testo 3D vero in cromo con lettere solide e camera che gira attorno",
-  "atteso": "testo-3d-volo-camera"
- },
- {
-  "domanda": "icona trasformata in un oggetto solido 3D vero con materiale lucido",
-  "atteso": "icona-svg-solida-3d"
- },
- {
-  "domanda": "parola 3D con lettere solide che girano e diventano un'altra parola",
-  "atteso": "parola-3d-giro-cambio"
- },
- {
-  "domanda": "corridoio 3D vero con sole, raggi e ombre lunghe in WebGL",
-  "atteso": "corridoio-3d-volumetrico-webgl"
- },
- {
-  "domanda": "forma 3D creata da zero come un nodo o un blob iridescente",
-  "atteso": "forma-procedurale-3d"
- },
- {
-  "domanda": "forme memphis che si incastrano in una griglia di piastrelle",
-  "atteso": "bg-memphis",
-  "nota": "motion design challenge B01 (28/11/2026)"
- },
- {
-  "domanda": "illusione ottica op-art con anelli e tunnel a spirale",
-  "atteso": "bg-optical-illusion",
-  "nota": "motion design challenge B02 (28/11/2026)"
- },
- {
-  "domanda": "quinte di carta ritagliata che si aprono a sipario",
-  "atteso": "bg-paper-cutout",
-  "nota": "motion design challenge B03 (28/11/2026)"
- },
- {
-  "domanda": "retino pop art con esplosione a stella da fumetto",
-  "atteso": "bg-pop-art-halftone",
-  "nota": "motion design challenge B04 (28/11/2026)"
- },
- {
-  "domanda": "griglia svizzera con blocchi che si ricompongono",
-  "atteso": "bg-swiss-grid",
-  "nota": "motion design challenge B05 (28/11/2026)"
- },
- {
-  "domanda": "blob organici liquidi che si fondono e si separano",
-  "atteso": "bg-organic-shapes",
-  "nota": "motion design challenge B06 (28/11/2026)"
- },
- {
-  "domanda": "blocchi neo brutalisti che piombano con scossa",
-  "atteso": "bg-neo-brutalism",
-  "nota": "motion design challenge B07 (28/11/2026)"
- },
- {
-  "domanda": "onde di gradiente a strati con tramonto che diventa notte",
-  "atteso": "bg-gradient-waves",
-  "nota": "motion design challenge B08 (28/11/2026)"
- },
- {
-  "domanda": "tessere bauhaus che ruotano e formano archi di truchet",
-  "atteso": "bg-neo-bauhaus",
-  "nota": "motion design challenge B09 (28/11/2026)"
- },
- {
-  "domanda": "manifesto risograph con glitch fuori registro",
-  "atteso": "bg-glitch-poster",
-  "nota": "motion design challenge B10 (28/11/2026)"
- },
- {
-  "domanda": "migliaia di linee generative che diventano un mandala",
-  "atteso": "bg-generative-line-art",
-  "nota": "motion design challenge B11 (28/11/2026)"
- },
- {
-  "domanda": "griglia retro futurista synthwave con sole a bande",
-  "atteso": "bg-retro-futurism",
-  "nota": "motion design challenge B12 (28/11/2026)"
- },
- {
-  "domanda": "metallo liquido cromato iridescente che si divide in gocce",
-  "atteso": "bg-liquid-chrome",
-  "nota": "motion design challenge A01 (28/11/2026)"
- },
- {
-  "domanda": "lamine di gradiente traslucide che si fondono in una sola onda",
-  "atteso": "bg-fluid-gradient",
-  "nota": "motion design challenge A02 (28/11/2026)"
- },
- {
-  "domanda": "prisma di vetro che apre la luce in uno spettro",
-  "atteso": "bg-glass-refraction",
-  "nota": "motion design challenge A03 (28/11/2026)"
- },
- {
-  "domanda": "volo dentro un tunnel frattale raymarching",
-  "atteso": "bg-fractal-tunnel",
-  "nota": "motion design challenge A04 (28/11/2026)"
- },
- {
-  "domanda": "monolite di voxel che si frammenta con glitch digitale",
-  "atteso": "bg-digital-glitch",
-  "nota": "motion design challenge A05 (28/11/2026)"
- },
- {
-  "domanda": "nastri di seta che si intrecciano e diventano un nodo",
-  "atteso": "bg-kinetic-silk",
-  "nota": "motion design challenge A06 (28/11/2026)"
- },
- {
-  "domanda": "migliaia di particelle esplodono e formano un icosaedro",
-  "atteso": "bg-particle-explosion",
-  "nota": "motion design challenge A07 (28/11/2026)"
- },
- {
-  "domanda": "curve di livello topografiche che si sollevano in onde",
-  "atteso": "bg-topographic-wave",
-  "nota": "motion design challenge A08 (28/11/2026)"
- },
- {
-  "domanda": "forme gonfiabili che rimbalzano e si schiacciano",
-  "atteso": "bg-inflatable-geometry",
-  "nota": "motion design challenge A09 (28/11/2026)"
- },
- {
-  "domanda": "fasci di luce volumetrica che si incrociano su una griglia",
-  "atteso": "bg-volumetric-light",
-  "nota": "motion design challenge A10 (28/11/2026)"
- },
- {
-  "domanda": "sfondi animati della challenge in 2D e 3D",
-  "atteso": "motion-design-challenge",
-  "nota": "indice della challenge (28/11/2026)"
- },
- {
-  "domanda": "setup di luci a tre punti in Blender con chiave riempimento e controluce",
-  "atteso": "blender-luci-tre-punti"
- },
- {
-  "domanda": "illuminare in Blender con un HDRI e nascondere lo sfondo",
-  "atteso": "blender-hdri-e-luci"
- },
- {
-  "domanda": "collegare le mappe PBR normal map e displacement in Blender",
-  "atteso": "blender-materiali-pbr"
- },
- {
-  "domanda": "texture procedurali in Blender noise voronoi checker",
-  "atteso": "blender-texture-procedurali"
- },
- {
-  "domanda": "interpolazione dei keyframe in Blender constant linear bezier bounce",
-  "atteso": "blender-interpolazione-keyframe"
- },
- {
-  "domanda": "shape keys e driver per le espressioni in Blender",
-  "atteso": "blender-shape-keys-driver"
- },
- {
-  "domanda": "camera che gira attorno al soggetto su un cerchio in Blender",
-  "atteso": "blender-constraint-camera"
- }
+  {
+    "domanda": "Trova un'animazione di testo che utilizza una maschera e un easing in uscita",
+    "atteso": "masked-text-reveal"
+  },
+  {
+    "domanda": "lettere in sequenza",
+    "atteso": "character-stagger"
+  },
+  {
+    "domanda": "particelle logo 3D",
+    "atteso": "smaterializzazione-logo-3d"
+  },
+  {
+    "domanda": "titolo con stagger e uscita",
+    "atteso": "titolo-maschera-stagger-uscita"
+  },
+  {
+    "domanda": "transizione con sfocatura di movimento",
+    "atteso": [
+      "testo-scorrimento-sfocatura",
+      "slide-directional-blur"
+    ],
+    "nota": "entrambe corrette: il preset HyperFrames e la sua versione in MotionSpec"
+  },
+  {
+    "domanda": "casella dietro al testo",
+    "atteso": "testo-casella-adattiva"
+  },
+  {
+    "domanda": "linea che si disegna sotto una parola",
+    "atteso": [
+      "trim-path-draw",
+      "parola-sottolineata",
+      "line-draw-text-reveal"
+    ],
+    "nota": "corrette: la ricetta è una linea disegnata sotto una parola; line-draw-text-reveal (Bart_VFX, 23/11) è affine: la linea disegnata rivela il testo. trim-path-draw e la ricetta restano nei primi tre risultati"
+  },
+  {
+    "domanda": "forma che compare con effetto molla",
+    "atteso": "shape-pop"
+  },
+  {
+    "domanda": "parola sottolineata per dare enfasi",
+    "atteso": "parola-sottolineata"
+  },
+  {
+    "domanda": "parola che sale da sotto un bordo invisibile",
+    "atteso": "masked-text-reveal",
+    "parafrasi": true
+  },
+  {
+    "domanda": "scritta che compare una lettera alla volta",
+    "atteso": "character-stagger",
+    "parafrasi": true
+  },
+  {
+    "domanda": "raggi che esplodono attorno a una parola per darle enfasi",
+    "atteso": "testo-burst-pop",
+    "parafrasi": true
+  },
+  {
+    "domanda": "bagliore luminoso attorno al testo",
+    "atteso": "text-glow"
+  },
+  {
+    "domanda": "banda di luce che attraversa le lettere",
+    "atteso": "light-sweep-text"
+  },
+  {
+    "domanda": "testo che scorre con sfocatura nella direzione del movimento",
+    "atteso": [
+      "slide-directional-blur",
+      "testo-scorrimento-sfocatura"
+    ]
+  },
+  {
+    "domanda": "rettangolo arrotondato che si allarga",
+    "atteso": "rounded-rect-expand"
+  },
+  {
+    "domanda": "scaricare emoji animate Telegram in JSON Lottie",
+    "atteso": "telegram-emoji-lottie-pipeline"
+  },
+  {
+    "domanda": "seek Lottie deterministico con autoplay loop disattivati",
+    "atteso": "lottie-deterministic-seek"
+  },
+  {
+    "domanda": "riprendere download Telegram WinError 5 FloodWait gzip",
+    "atteso": "telegram-download-resilience"
+  },
+  {
+    "domanda": "maschera a forma libera disegnata con la penna che rivela un livello",
+    "atteso": "freeform-mask-reveal"
+  },
+  {
+    "domanda": "quanti fotogrammi di anticipazione prima di un movimento",
+    "atteso": "anticipazione-prima-del-movimento"
+  },
+  {
+    "domanda": "quanta influenza dare all'easing dei keyframe",
+    "atteso": "influenza-easing-valori-di-riferimento"
+  },
+  {
+    "domanda": "come rendere fluida la camera senza che si fermi di colpo",
+    "atteso": "movimento-camera-fluido-senza-arresto"
+  },
+  {
+    "domanda": "quanti LUFS per YouTube podcast e TV, target di loudness per piattaforma",
+    "atteso": "audio-loudness-target-piattaforme"
+  },
+  {
+    "domanda": "in che ordine applicare gain effetti traccia e master nella catena audio",
+    "atteso": "audio-catena-ordine-elaborazione"
+  },
+  {
+    "domanda": "come livellare voci e clip con volumi diversi prima della compressione",
+    "atteso": "audio-livellare-dialogo-per-clip"
+  },
+  {
+    "domanda": "quanto ridurre il rumore di fondo della voce senza artefatti",
+    "atteso": "audio-denoise-conservativo"
+  },
+  {
+    "domanda": "come equalizzare la voce: passa-alto, frequenze fastidiose e aria",
+    "atteso": "audio-eq-voce-correttivo"
+  },
+  {
+    "domanda": "come comprimere la voce: ratio attacco rilascio makeup ed expander",
+    "atteso": "audio-compressione-expander-voce"
+  },
+  {
+    "domanda": "come togliere le esse aspre della voce con il de-esser",
+    "atteso": "audio-de-esser-sibilanti"
+  },
+  {
+    "domanda": "come impostare il limiter sul master per true peak e loudness",
+    "atteso": "audio-limiter-true-peak-master"
+  },
+  {
+    "domanda": "a che livello mettere la musica sotto la voce e come farle spazio con l'EQ",
+    "atteso": "audio-musica-sotto-voce-eq-ducking"
+  },
+  {
+    "domanda": "come accorciare o allungare un brano tagliando sulle battute",
+    "atteso": "audio-montaggio-musica-battute"
+  },
+  {
+    "domanda": "come sincronizzare audio separato e correggere la deriva nel tempo",
+    "atteso": "audio-sincronia-deriva-latenza"
+  },
+  {
+    "domanda": "come togliere click di bocca, respiri e riverbero dalla voce",
+    "atteso": "audio-click-respiri-riverbero"
+  },
+  {
+    "domanda": "come ascoltare e confrontare un mix audio in modo affidabile",
+    "atteso": "audio-monitoraggio-ascolto-ab"
+  },
+  {
+    "domanda": "oggetto che cade con la gravità e sbatte a terra con impatto",
+    "atteso": "caduta-gravita-impatto"
+  },
+  {
+    "domanda": "movimento da A a B a C senza pausa con keyframe sovrapposti",
+    "atteso": "movimento-sovrapposto-abc"
+  },
+  {
+    "domanda": "pop di scala con overshoot, stesso timing ma carattere diverso",
+    "atteso": "pop-overshoot-carattere"
+  },
+  {
+    "domanda": "anticipazione dell'anticipazione su una rotazione",
+    "atteso": "anticipazione-doppia-rotazione"
+  },
+  {
+    "domanda": "sfondo mesh con grana e bokeh in profondità",
+    "atteso": "sfondo-mesh-grana-profondita"
+  },
+  {
+    "domanda": "camera che zooma e scorre lungo le celle con una molla",
+    "atteso": "camera-percorso-molla-celle"
+  },
+  {
+    "domanda": "caption parola per parola con evidenziatore",
+    "atteso": "caption-parola-per-parola-evidenziatore"
+  },
+  {
+    "domanda": "come scegliere la musica di sottofondo adatta al video",
+    "atteso": "audio-scelta-musica-emozione"
+  },
+  {
+    "domanda": "lettere sovrapposte al centro che si aprono con il tracking e salgono",
+    "atteso": "tracking-collapse-reveal"
+  },
+  {
+    "domanda": "titolo cinematografico con lettere sfocate che si mettono a fuoco a caso",
+    "atteso": "cinematic-blur-random-reveal"
+  },
+  {
+    "domanda": "lettere che crescono da zero una dopo l'altra",
+    "atteso": "char-scale-up-ramp"
+  },
+  {
+    "domanda": "testo che si accende da sinistra a destra e poi si spegne",
+    "atteso": "char-fade-ramp-in-out"
+  },
+  {
+    "domanda": "lettere che girano in 3D come carte",
+    "atteso": "char-flip-3d-reveal"
+  },
+  {
+    "domanda": "video dentro le lettere e zoom attraverso una lettera",
+    "atteso": "immagine-dentro-testo-zoom"
+  },
+  {
+    "domanda": "lettere che cadono dall'alto e rimbalzano",
+    "atteso": "lettere-cadono-rimbalzano"
+  },
+  {
+    "domanda": "lettere che compaiono in ordine casuale e poi svaniscono",
+    "atteso": "random-order-char-reveal"
+  },
+  {
+    "domanda": "testo neon che sfarfalla a scatti prima di accendersi",
+    "atteso": "random-flicker-reveal"
+  },
+  {
+    "domanda": "testo che si spalanca in larghezza con un pop",
+    "atteso": "stretch-pop-larghezza"
+  },
+  {
+    "domanda": "lettere che arrivano da direzioni diverse con scie di velocità",
+    "atteso": "lettere-quattro-direzioni-scie"
+  },
+  {
+    "domanda": "onda continua che fa ondeggiare le lettere in loop",
+    "atteso": "onda-lettere-loop"
+  },
+  {
+    "domanda": "titolo con il riflesso a specchio sotto",
+    "atteso": "testo-riflesso-specchio"
+  },
+  {
+    "domanda": "parola tagliata a metà che si apre e rivela la parola successiva",
+    "atteso": "parole-impilate-che-si-aprono"
+  },
+  {
+    "domanda": "titolo su due righe che nascono dalla linea centrale",
+    "atteso": "titolo-due-righe-linea-centrale"
+  },
+  {
+    "domanda": "una linea attraversa il testo e lo sostituisce con un'altra parola",
+    "atteso": "linea-tergicristallo-scambia-parole"
+  },
+  {
+    "domanda": "didascalia con punto e linea che indica un oggetto ed etichette che si aprono",
+    "atteso": "callout-punto-linea-etichette"
+  },
+  {
+    "domanda": "lettere che scorrono a rullo in verso alternato e si fermano sulla parola",
+    "atteso": "lettere-a-rullo-alternate"
+  },
+  {
+    "domanda": "testo che entra e esce stirato in verticale",
+    "atteso": "stretch-wipe-in-out"
+  },
+  {
+    "domanda": "copia gigante del testo appena visibile come sfondo",
+    "atteso": "testo-fantasma-gigante-sfondo"
+  },
+  {
+    "domanda": "titolo da trailer di film con riflessi, tracking che si stringe e flare",
+    "atteso": "titolo-trailer-cinematografico"
+  },
+  {
+    "domanda": "testo che scorre lungo una linea curva o attorno a un cerchio",
+    "atteso": "testo-lungo-percorso"
+  },
+  {
+    "domanda": "i contorni delle lettere si disegnano come tratti di luce con bagliori",
+    "atteso": "contorni-lettere-tratto-flare"
+  },
+  {
+    "domanda": "la camera viaggia da una scena all'altra a profondità diverse con un null per ogni movimento",
+    "atteso": "viaggio-camera-scene-impilate"
+  },
+  {
+    "domanda": "come rifinire una scena 3D con particelle grana e comparse senza opacità",
+    "atteso": "finitura-scena-camera-3d"
+  },
+  {
+    "domanda": "icona o forma piatta trasformata in oggetto 3D con spessore che ruota",
+    "atteso": "forma-svg-estrusa-3d"
+  },
+  {
+    "domanda": "corridoio di colonne con luce volumetrica e camera che avanza",
+    "atteso": "corridoio-colonne-3d-volumetrico"
+  },
+  {
+    "domanda": "le lettere girano in 3D e diventano un'altra parola",
+    "atteso": "lettere-giro-cambio-parola"
+  },
+  {
+    "domanda": "testo 3D estruso cromato con riflessi e luci",
+    "atteso": "testo-3d-estruso-illuminazione"
+  },
+  {
+    "domanda": "raggi di luce volumetrici e luci colorate nella scena 3D",
+    "atteso": "luce-volumetrica-luci-pratiche"
+  },
+  {
+    "domanda": "testo 3D vero in cromo con lettere solide e camera che gira attorno",
+    "atteso": "testo-3d-volo-camera"
+  },
+  {
+    "domanda": "icona trasformata in un oggetto solido 3D vero con materiale lucido",
+    "atteso": "icona-svg-solida-3d"
+  },
+  {
+    "domanda": "parola 3D con lettere solide che girano e diventano un'altra parola",
+    "atteso": "parola-3d-giro-cambio"
+  },
+  {
+    "domanda": "corridoio 3D vero con sole, raggi e ombre lunghe in WebGL",
+    "atteso": "corridoio-3d-volumetrico-webgl"
+  },
+  {
+    "domanda": "forma 3D creata da zero come un nodo o un blob iridescente",
+    "atteso": "forma-procedurale-3d"
+  },
+  {
+    "domanda": "forme memphis che si incastrano in una griglia di piastrelle",
+    "atteso": "bg-memphis",
+    "nota": "motion design challenge B01 (28/11/2026)"
+  },
+  {
+    "domanda": "illusione ottica op-art con anelli e tunnel a spirale",
+    "atteso": "bg-optical-illusion",
+    "nota": "motion design challenge B02 (28/11/2026)"
+  },
+  {
+    "domanda": "quinte di carta ritagliata che si aprono a sipario",
+    "atteso": "bg-paper-cutout",
+    "nota": "motion design challenge B03 (28/11/2026)"
+  },
+  {
+    "domanda": "retino pop art con esplosione a stella da fumetto",
+    "atteso": "bg-pop-art-halftone",
+    "nota": "motion design challenge B04 (28/11/2026)"
+  },
+  {
+    "domanda": "griglia svizzera con blocchi che si ricompongono",
+    "atteso": "bg-swiss-grid",
+    "nota": "motion design challenge B05 (28/11/2026)"
+  },
+  {
+    "domanda": "blob organici liquidi che si fondono e si separano",
+    "atteso": "bg-organic-shapes",
+    "nota": "motion design challenge B06 (28/11/2026)"
+  },
+  {
+    "domanda": "blocchi neo brutalisti che piombano con scossa",
+    "atteso": "bg-neo-brutalism",
+    "nota": "motion design challenge B07 (28/11/2026)"
+  },
+  {
+    "domanda": "onde di gradiente a strati con tramonto che diventa notte",
+    "atteso": "bg-gradient-waves",
+    "nota": "motion design challenge B08 (28/11/2026)"
+  },
+  {
+    "domanda": "tessere bauhaus che ruotano e formano archi di truchet",
+    "atteso": "bg-neo-bauhaus",
+    "nota": "motion design challenge B09 (28/11/2026)"
+  },
+  {
+    "domanda": "manifesto risograph con glitch fuori registro",
+    "atteso": "bg-glitch-poster",
+    "nota": "motion design challenge B10 (28/11/2026)"
+  },
+  {
+    "domanda": "migliaia di linee generative che diventano un mandala",
+    "atteso": "bg-generative-line-art",
+    "nota": "motion design challenge B11 (28/11/2026)"
+  },
+  {
+    "domanda": "griglia retro futurista synthwave con sole a bande",
+    "atteso": "bg-retro-futurism",
+    "nota": "motion design challenge B12 (28/11/2026)"
+  },
+  {
+    "domanda": "metallo liquido cromato iridescente che si divide in gocce",
+    "atteso": "bg-liquid-chrome",
+    "nota": "motion design challenge A01 (28/11/2026)"
+  },
+  {
+    "domanda": "lamine di gradiente traslucide che si fondono in una sola onda",
+    "atteso": "bg-fluid-gradient",
+    "nota": "motion design challenge A02 (28/11/2026)"
+  },
+  {
+    "domanda": "prisma di vetro che apre la luce in uno spettro",
+    "atteso": "bg-glass-refraction",
+    "nota": "motion design challenge A03 (28/11/2026)"
+  },
+  {
+    "domanda": "volo dentro un tunnel frattale raymarching",
+    "atteso": "bg-fractal-tunnel",
+    "nota": "motion design challenge A04 (28/11/2026)"
+  },
+  {
+    "domanda": "monolite di voxel che si frammenta con glitch digitale",
+    "atteso": "bg-digital-glitch",
+    "nota": "motion design challenge A05 (28/11/2026)"
+  },
+  {
+    "domanda": "nastri di seta che si intrecciano e diventano un nodo",
+    "atteso": "bg-kinetic-silk",
+    "nota": "motion design challenge A06 (28/11/2026)"
+  },
+  {
+    "domanda": "migliaia di particelle esplodono e formano un icosaedro",
+    "atteso": "bg-particle-explosion",
+    "nota": "motion design challenge A07 (28/11/2026)"
+  },
+  {
+    "domanda": "curve di livello topografiche che si sollevano in onde",
+    "atteso": "bg-topographic-wave",
+    "nota": "motion design challenge A08 (28/11/2026)"
+  },
+  {
+    "domanda": "forme gonfiabili che rimbalzano e si schiacciano",
+    "atteso": "bg-inflatable-geometry",
+    "nota": "motion design challenge A09 (28/11/2026)"
+  },
+  {
+    "domanda": "fasci di luce volumetrica che si incrociano su una griglia",
+    "atteso": "bg-volumetric-light",
+    "nota": "motion design challenge A10 (28/11/2026)"
+  },
+  {
+    "domanda": "sfondi animati della challenge in 2D e 3D",
+    "atteso": "motion-design-challenge",
+    "nota": "indice della challenge (28/11/2026)"
+  },
+  {
+    "domanda": "setup di luci a tre punti in Blender con chiave riempimento e controluce",
+    "atteso": "blender-luci-tre-punti"
+  },
+  {
+    "domanda": "illuminare in Blender con un HDRI e nascondere lo sfondo",
+    "atteso": "blender-hdri-e-luci"
+  },
+  {
+    "domanda": "collegare le mappe PBR normal map e displacement in Blender",
+    "atteso": "blender-materiali-pbr"
+  },
+  {
+    "domanda": "texture procedurali in Blender noise voronoi checker",
+    "atteso": "blender-texture-procedurali"
+  },
+  {
+    "domanda": "interpolazione dei keyframe in Blender constant linear bezier bounce",
+    "atteso": "blender-interpolazione-keyframe"
+  },
+  {
+    "domanda": "shape keys e driver per le espressioni in Blender",
+    "atteso": "blender-shape-keys-driver"
+  },
+  {
+    "domanda": "camera che gira attorno al soggetto su un cerchio in Blender",
+    "atteso": "blender-constraint-camera"
+  },
+  {
+    "domanda": "griglia svizzera brutalista con blocchi che sbattono",
+    "atteso": "bg-brutal-swiss",
+    "nota": "motion design challenge C01"
+  },
+  {
+    "domanda": "cromo y2k con cd iridescente e interfaccia millennium",
+    "atteso": "bg-y2k-futurism",
+    "nota": "motion design challenge C02"
+  },
+  {
+    "domanda": "vaporwave brutalista con finestre di errore e busto",
+    "atteso": "bg-vapor-brutal",
+    "nota": "motion design challenge C03"
+  },
+  {
+    "domanda": "rivista impaginata con capolettera e pagina che si volta",
+    "atteso": "bg-paper-editorial",
+    "nota": "motion design challenge C04"
+  },
+  {
+    "domanda": "lenti op art psichedeliche che deformano anelli",
+    "atteso": "bg-op-psychedelic",
+    "nota": "motion design challenge C05"
+  },
+  {
+    "domanda": "progetto tecnico blueprint che si accende al neon cyberpunk",
+    "atteso": "bg-blueprint-cyber",
+    "nota": "motion design challenge C06"
+  },
+  {
+    "domanda": "forme memphis di plastilina in blender",
+    "atteso": "bg-memphis-clay",
+    "nota": "motion design challenge C07"
+  },
+  {
+    "domanda": "collage surrealista con porta nel cielo",
+    "atteso": "bg-collage-surreal",
+    "nota": "motion design challenge C08"
+  },
+  {
+    "domanda": "carta topografica generativa con tinte ipsometriche",
+    "atteso": "bg-generative-topo",
+    "nota": "motion design challenge C09"
+  },
+  {
+    "domanda": "fumetto pop con scritta 3d boom",
+    "atteso": "bg-comic-3dtype",
+    "nota": "motion design challenge C10"
+  },
+  {
+    "domanda": "monoliti brutalisti che levitano in un paesaggio surreale",
+    "atteso": "bg-brutalist-surreal",
+    "nota": "motion design challenge C11"
+  },
+  {
+    "domanda": "marmorizzazione a inchiostro ebru che si piuma",
+    "atteso": "bg-ink-marbling",
+    "nota": "motion design challenge C12"
+  },
+  {
+    "domanda": "tipografia risograph che si stira e cambia parola",
+    "atteso": "bg-riso-type",
+    "nota": "motion design challenge C13"
+  },
+  {
+    "domanda": "piazza isometrica memphis con padiglione a gradoni",
+    "atteso": "bg-iso-memphis",
+    "nota": "motion design challenge C14"
+  },
+  {
+    "domanda": "still life di lusso con sfera d oro su marmo e impaginazione editoriale",
+    "atteso": "bg-luxury-abstract",
+    "nota": "motion design challenge C15"
+  },
+  {
+    "domanda": "pagina web grezza che si guasta e cola",
+    "atteso": "bg-glitch-brutal",
+    "nota": "motion design challenge C16"
+  },
+  {
+    "domanda": "grattacielo art deco con neon che si accende",
+    "atteso": "bg-deco-neon",
+    "nota": "motion design challenge C17"
+  },
+  {
+    "domanda": "girandola di carta origami con triangoli che si ribaltano",
+    "atteso": "bg-origami-kinetic",
+    "nota": "motion design challenge C18"
+  },
+  {
+    "domanda": "onda di stampa giapponese in vettoriale piatto",
+    "atteso": "bg-ukiyoe-flat",
+    "nota": "motion design challenge C19"
+  },
+  {
+    "domanda": "vetrata a rosone con celle di voronoi",
+    "atteso": "bg-stained-voronoi",
+    "nota": "motion design challenge C20"
+  }
 ]

@@ -1,5 +1,5 @@
 {
-  "generato": "2026-11-27T14:01:44.572Z",
+  "generato": "2026-11-30T14:54:18.494Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -13147,6 +13147,7 @@
         ],
         "VALIDATED_BY": [
           "tests/libreria.test.mjs",
+          "library/techniques/testo-3d-volo-camera/previews/cromo-hdri/confronto.json",
           "library/techniques/testo-3d-volo-camera/previews/cromo-orbita/confronto.json",
           "library/techniques/testo-3d-volo-camera/previews/default/confronto.json",
           "library/techniques/testo-3d-volo-camera/previews/plastica-pavimento/confronto.json",
@@ -13159,6 +13160,7 @@
           "entry": "runtimes/remotion/index.tsx",
           "composizioni": [
             "testo-3d-volo-camera",
+            "testo-3d-volo-camera--cromo-hdri",
             "testo-3d-volo-camera--cromo-orbita",
             "testo-3d-volo-camera--plastica-pavimento",
             "testo-3d-volo-camera--vetro-dolly"
@@ -13166,11 +13168,13 @@
         },
         "hyperframes": "library/techniques/testo-3d-volo-camera/hyperframes",
         "test": [
+          "library/techniques/testo-3d-volo-camera/tests/cromo-hdri.params.json",
           "library/techniques/testo-3d-volo-camera/tests/cromo-orbita.params.json",
           "library/techniques/testo-3d-volo-camera/tests/plastica-pavimento.params.json",
           "library/techniques/testo-3d-volo-camera/tests/vetro-dolly.params.json"
         ],
         "anteprime": [
+          "library/techniques/testo-3d-volo-camera/previews/cromo-hdri/foglio.jpg",
           "library/techniques/testo-3d-volo-camera/previews/cromo-orbita/foglio.jpg",
           "library/techniques/testo-3d-volo-camera/previews/default/foglio.jpg",
           "library/techniques/testo-3d-volo-camera/previews/plastica-pavimento/foglio.jpg",
@@ -16964,6 +16968,1609 @@
       "file": {}
     },
     {
+      "id": "knowledge-bg-blueprint-cyber",
+      "slug": "bg-blueprint-cyber",
+      "name": "Neo-Kyoto Works (background C06)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "blueprint",
+        "cyberpunk",
+        "disegno tecnico",
+        "motion design challenge",
+        "neo-kyoto works",
+        "neon",
+        "quote",
+        "sfondo animato",
+        "tavola tecnica"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-blueprint-cyber.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "line-draw-text-reveal",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-brutal-swiss",
+      "slug": "bg-brutal-swiss",
+      "name": "Grid Brutal (background C01)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "blocchi",
+        "grid brutal",
+        "griglia svizzera",
+        "helvetica",
+        "motion design challenge",
+        "neo brutalism",
+        "ombre piene",
+        "sfondo animato",
+        "swiss design"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-brutal-swiss.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "grid-background",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-brutalist-surreal",
+      "slug": "bg-brutalist-surreal",
+      "name": "Monoliti in Levitazione (background C11)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "architettura",
+        "background",
+        "brutalismo",
+        "cemento",
+        "levitazione",
+        "monoliti",
+        "monoliti in levitazione",
+        "motion design challenge",
+        "sfondo animato",
+        "surrealismo"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-brutalist-surreal.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-collage-surreal",
+      "slug": "bg-collage-surreal",
+      "name": "La Porta del Giorno (background C08)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "carta strappata",
+        "collage",
+        "la porta del giorno",
+        "massimalista",
+        "motion design challenge",
+        "porta",
+        "ritagli",
+        "sfondo animato",
+        "surrealismo"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-collage-surreal.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "ritaglio-carta-contorno",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-comic-3dtype",
+      "slug": "bg-comic-3dtype",
+      "name": "BOOM! (background C10)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "boom!",
+        "comic",
+        "contorno inverted hull",
+        "fumetto",
+        "motion design challenge",
+        "pop art",
+        "sfondo animato",
+        "tipografia 3d",
+        "toon"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-comic-3dtype.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "halftone-retino",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-deco-neon",
+      "slug": "bg-deco-neon",
+      "name": "Metropoli (background C17)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "art deco",
+        "background",
+        "grattacielo",
+        "linee d oro",
+        "metropoli",
+        "motion design challenge",
+        "neon",
+        "raggiera",
+        "sci-fi",
+        "sfondo animato"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-deco-neon.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "glow-colorato",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-digital-glitch",
+      "slug": "bg-digital-glitch",
+      "name": "Digital Glitch Dimension (background A05)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "digital glitch dimension",
+        "frammentazione",
+        "glitch",
+        "motion design challenge",
+        "pixel sort",
+        "scanline",
+        "separazione rgb",
+        "sfondo animato",
+        "voxel"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-digital-glitch.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "glitch-displacement",
+          "chromatic-aberration",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-fluid-gradient",
+      "slug": "bg-fluid-gradient",
+      "name": "Fluid Gradient Mesh (background A02)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "fluid gradient mesh",
+        "fusione",
+        "gradient mesh",
+        "lamine",
+        "motion design challenge",
+        "nastri di luce",
+        "sfondo animato",
+        "traslucido",
+        "vertex shader"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-fluid-gradient.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "animazione-secondaria-a-strati",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-fractal-tunnel",
+      "slug": "bg-fractal-tunnel",
+      "name": "Fractal Tunnel (background A04)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "caleidoscopio",
+        "fly-through",
+        "fractal tunnel",
+        "frattale",
+        "menger",
+        "motion design challenge",
+        "raymarching",
+        "sfondo animato",
+        "tunnel"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-fractal-tunnel.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "tunnel-3d",
+          "corridoio-3d-volumetrico-webgl",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-generative-line-art",
+      "slug": "bg-generative-line-art",
+      "name": "Generative Line Art (background B11)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "caleidoscopio",
+        "campo di flusso",
+        "flow field",
+        "generative line art",
+        "line art",
+        "linee generative",
+        "mandala",
+        "motion design challenge",
+        "sfondo animato"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-generative-line-art.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-generative-topo",
+      "slug": "bg-generative-topo",
+      "name": "Val Generativa (background C09)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "curve di livello",
+        "generative art",
+        "mappa",
+        "marching squares",
+        "motion design challenge",
+        "sfondo animato",
+        "tinte ipsometriche",
+        "topografico",
+        "val generativa"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-generative-topo.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-glass-refraction",
+      "slug": "bg-glass-refraction",
+      "name": "Glass Refraction Universe (background A03)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "arcobaleno",
+        "background",
+        "caustiche",
+        "dispersione",
+        "glass refraction universe",
+        "motion design challenge",
+        "prisma",
+        "rifrazione",
+        "sfondo animato",
+        "spettro",
+        "vetro"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-glass-refraction.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "vetro-distorsione-displacement",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-glitch-brutal",
+      "slug": "bg-glitch-brutal",
+      "name": "RAW//DATA (background C16)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "datamosh",
+        "digital brutalism",
+        "glitch art",
+        "html",
+        "motion design challenge",
+        "negativo",
+        "pagina web grezza",
+        "raw//data",
+        "sfondo animato"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-glitch-brutal.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "glitch-displacement",
+          "flash-invert-colori",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-glitch-poster",
+      "slug": "bg-glitch-poster",
+      "name": "Glitch Poster (background B10)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "fuori registro",
+        "glitch di stampa",
+        "glitch poster",
+        "manifesto",
+        "motion design challenge",
+        "poster",
+        "risograph",
+        "sfondo animato",
+        "slit-scan"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-glitch-poster.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "glitch-displacement",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-gradient-waves",
+      "slug": "bg-gradient-waves",
+      "name": "Gradient Waves (background B08)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "gradient waves",
+        "gradiente",
+        "maschera circolare",
+        "motion design challenge",
+        "onde",
+        "sfondo animato",
+        "strati",
+        "tramonto"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-gradient-waves.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-inflatable-geometry",
+      "slug": "bg-inflatable-geometry",
+      "name": "Inflatable 3D Geometry (background A09)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "gonfiabile",
+        "inflatable",
+        "inflatable 3d geometry",
+        "motion design challenge",
+        "pastello",
+        "plastica lucida",
+        "rimbalzo",
+        "sfondo animato",
+        "squash and stretch"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-inflatable-geometry.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "squash-and-stretch-principio",
+          "bounce-posizione-rotazione",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-ink-marbling",
+      "slug": "bg-ink-marbling",
+      "name": "Ebru (background C12)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "ebru",
+        "inchiostro",
+        "ink marbling",
+        "liquido",
+        "marmorizzazione",
+        "motion design challenge",
+        "pettine",
+        "sfondo animato"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-ink-marbling.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-iso-memphis",
+      "slug": "bg-iso-memphis",
+      "name": "Piazza Iso (background C14)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "isometric world",
+        "isometrico",
+        "memphis",
+        "motion design challenge",
+        "padiglione",
+        "pattern",
+        "piazza iso",
+        "proiezione isometrica",
+        "sfondo animato"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-iso-memphis.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-kinetic-silk",
+      "slug": "bg-kinetic-silk",
+      "name": "Kinetic Silk Ribbons (background A06)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "anisotropo",
+        "background",
+        "kinetic silk ribbons",
+        "motion design challenge",
+        "nastri",
+        "nodo torico",
+        "raso",
+        "ribbon",
+        "seta",
+        "sfondo animato",
+        "treccia"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-kinetic-silk.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "animazione-secondaria-a-strati",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-liquid-chrome",
+      "slug": "bg-liquid-chrome",
+      "name": "Liquid Chrome / Iridescent World (background A01)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "chrome",
+        "cromo",
+        "film sottile",
+        "gocce",
+        "iridescente",
+        "liquid chrome / iridescent world",
+        "metaball",
+        "metallo liquido",
+        "motion design challenge",
+        "sfondo animato"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-liquid-chrome.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "forma-procedurale-3d",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-luxury-abstract",
+      "slug": "bg-luxury-abstract",
+      "name": "Materia (background C15)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "astratto 3d",
+        "background",
+        "editoriale",
+        "luxury",
+        "marmo",
+        "materia",
+        "motion design challenge",
+        "oro",
+        "sfondo animato",
+        "still life"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-luxury-abstract.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "light-sweep-passaggio",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-memphis-clay",
+      "slug": "bg-memphis-clay",
+      "name": "Plastilina Milano (background C07)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "argilla",
+        "background",
+        "blender",
+        "clay",
+        "impronte",
+        "memphis",
+        "motion design challenge",
+        "plastilina",
+        "plastilina milano",
+        "sfondo animato"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-memphis-clay.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "squash-and-stretch-principio",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-memphis",
+      "slug": "bg-memphis",
+      "name": "Memphis Geometry (background B01)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "memphis",
+        "memphis geometry",
+        "motion design challenge",
+        "ombra piena",
+        "pattern",
+        "piastrelle",
+        "sfondo animato",
+        "squiggle",
+        "zigzag"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-memphis.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "trim-path-draw",
+          "shape-pop",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-neo-bauhaus",
+      "slug": "bg-neo-bauhaus",
+      "name": "Neo Bauhaus (background B09)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "bauhaus",
+        "forme primarie",
+        "motion design challenge",
+        "neo bauhaus",
+        "quarti di cerchio",
+        "sfondo animato",
+        "tessere",
+        "truchet"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-neo-bauhaus.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "trim-path-draw",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-neo-brutalism",
+      "slug": "bg-neo-brutalism",
+      "name": "Neo Brutalism (background B07)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "bordi spessi",
+        "brutalism",
+        "motion design challenge",
+        "neo brutalism",
+        "neo brutalismo",
+        "ombra piena",
+        "scossa",
+        "sfondo animato",
+        "slam"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-neo-brutalism.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "directional-blur",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-op-psychedelic",
+      "slug": "bg-op-psychedelic",
+      "name": "Liquid Retina (background C05)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "anelli concentrici",
+        "background",
+        "lenti",
+        "liquid retina",
+        "moiré",
+        "motion design challenge",
+        "op art",
+        "psichedelico",
+        "retina",
+        "sfondo animato"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-op-psychedelic.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "hypnotic-repeater-ellipses",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-optical-illusion",
+      "slug": "bg-optical-illusion",
+      "name": "Optical Illusion (background B02)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "anelli concentrici",
+        "background",
+        "bianco e nero",
+        "illusione ottica",
+        "moire",
+        "motion design challenge",
+        "op art",
+        "optical illusion",
+        "sfondo animato",
+        "spirale"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-optical-illusion.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-organic-shapes",
+      "slug": "bg-organic-shapes",
+      "name": "Organic Fluid Shapes (background B06)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "blob",
+        "gooey",
+        "gradiente",
+        "liquido",
+        "morph",
+        "motion design challenge",
+        "organic fluid shapes",
+        "organico",
+        "sfondo animato"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-organic-shapes.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-origami-kinetic",
+      "slug": "bg-origami-kinetic",
+      "name": "Girandola (background C18)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "carta piegata",
+        "cerniere",
+        "girandola",
+        "kinetic geometry",
+        "motion design challenge",
+        "origami",
+        "sfondo animato",
+        "tassellazione"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-origami-kinetic.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "card-flip-3d",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-paper-cutout",
+      "slug": "bg-paper-cutout",
+      "name": "Paper Cutout (background B03)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "carta",
+        "motion design challenge",
+        "paper cut",
+        "paper cutout",
+        "parallax",
+        "pop-up",
+        "ritaglio",
+        "sfondo animato",
+        "sipario",
+        "texture carta"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-paper-cutout.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "feathered-mask-vignette",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-paper-editorial",
+      "slug": "bg-paper-editorial",
+      "name": "Cut & Print (background C04)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "capolettera",
+        "cut & print",
+        "editorial",
+        "impaginazione",
+        "motion design challenge",
+        "pagina che si volta",
+        "rivista",
+        "sfogliare",
+        "sfondo animato"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-paper-editorial.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "ritaglio-carta-contorno",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-particle-explosion",
+      "slug": "bg-particle-explosion",
+      "name": "Particle Explosion (background A07)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "attrazione",
+        "background",
+        "esplosione",
+        "icosaedro",
+        "motion design challenge",
+        "particelle",
+        "particle explosion",
+        "polvere luminosa",
+        "scie",
+        "sfondo animato"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-particle-explosion.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "echo-scia-copie",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-pop-art-halftone",
+      "slug": "bg-pop-art-halftone",
+      "name": "Pop Art Halftone (background B04)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "ben-day",
+        "fumetto",
+        "halftone",
+        "motion design challenge",
+        "pop art",
+        "pop art halftone",
+        "retino",
+        "sfondo animato",
+        "stella"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-pop-art-halftone.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-retro-futurism",
+      "slug": "bg-retro-futurism",
+      "name": "Retro Futurism (background B12)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "griglia prospettica",
+        "motion design challenge",
+        "neon",
+        "retro futurism",
+        "retro futurismo",
+        "sfondo animato",
+        "sole a bande",
+        "synthwave",
+        "vhs"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-retro-futurism.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "crt-tv-look",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-riso-type",
+      "slug": "bg-riso-type",
+      "name": "Ritmo / Forma (background C13)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "cambia parola",
+        "fuori registro",
+        "inchiostri in multiply",
+        "lettere che si stirano",
+        "motion design challenge",
+        "risograph",
+        "ritmo / forma",
+        "sfondo animato",
+        "tipografia risograph",
+        "tipografia sperimentale"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-riso-type.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "halftone-retino",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-stained-voronoi",
+      "slug": "bg-stained-voronoi",
+      "name": "Rosone (background C20)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "motion design challenge",
+        "piombatura",
+        "rosone",
+        "sfondo animato",
+        "stained glass",
+        "vetrata",
+        "vetro colorato",
+        "voronoi"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-stained-voronoi.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-swiss-grid",
+      "slug": "bg-swiss-grid",
+      "name": "Swiss Experimental Grid (background B05)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "blocchi",
+        "griglia svizzera",
+        "impaginazione",
+        "modulare",
+        "motion design challenge",
+        "sfondo animato",
+        "swiss",
+        "swiss experimental grid",
+        "tipografia"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-swiss-grid.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-topographic-wave",
+      "slug": "bg-topographic-wave",
+      "name": "Topographic Wavefield (background A08)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "curve di livello",
+        "isolinee",
+        "mappa",
+        "motion design challenge",
+        "onde",
+        "rilievo",
+        "sfondo animato",
+        "topografico",
+        "topographic wavefield"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-topographic-wave.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-ukiyoe-flat",
+      "slug": "bg-ukiyoe-flat",
+      "name": "Onda XIX (background C19)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "flat vector",
+        "indaco",
+        "motion design challenge",
+        "onda",
+        "onda xix",
+        "schiuma",
+        "sfondo animato",
+        "stampa giapponese",
+        "ukiyo-e"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-ukiyoe-flat.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-vapor-brutal",
+      "slug": "bg-vapor-brutal",
+      "name": "Error 404 Paradise (background C03)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "error 404 paradise",
+        "errore 404",
+        "finestre di sistema",
+        "griglia rosa",
+        "motion design challenge",
+        "neo brutalism",
+        "palme",
+        "sfondo animato",
+        "vaporwave"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-vapor-brutal.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "crt-tv-look",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-volumetric-light",
+      "slug": "bg-volumetric-light",
+      "name": "Volumetric Light Dimension (background A10)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "fasci",
+        "glare",
+        "god rays",
+        "griglia",
+        "luce volumetrica",
+        "motion design challenge",
+        "nebbia",
+        "sfondo animato",
+        "spot",
+        "volumetric light dimension"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-volumetric-light.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "corridoio-3d-volumetrico-webgl",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-bg-y2k-futurism",
+      "slug": "bg-y2k-futurism",
+      "name": "Chrome Millennium (background C02)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "background",
+        "bolle",
+        "cd iridescente",
+        "chrome millennium",
+        "cromo",
+        "futurismo digitale",
+        "millennium",
+        "motion design challenge",
+        "sfondo animato",
+        "y2k"
+      ],
+      "tags": [],
+      "note": "knowledge/bg-y2k-futurism.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "forma-procedurale-3d",
+          "motion-design-challenge"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-blender-constraint-camera",
+      "slug": "blender-constraint-camera",
+      "name": "Blender: vincoli Track To e Follow Path, camera su cerchio, più camere",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "blender",
+        "constraint",
+        "vincoli",
+        "track to",
+        "follow path",
+        "camera",
+        "orbita",
+        "camera su cerchio",
+        "bezier circle",
+        "marker",
+        "cambio camera",
+        "multi camera"
+      ],
+      "tags": [],
+      "note": "knowledge/blender-constraint-camera.md",
+      "updated": "2026-11-28",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-blender-hdri-e-luci",
+      "slug": "blender-hdri-e-luci",
+      "name": "Blender: illuminazione da HDRI e miscela HDRI + luci",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "blender",
+        "hdri",
+        "hdr",
+        "environment",
+        "world",
+        "poly haven",
+        "illuminazione realistica",
+        "riflessi",
+        "cromo",
+        "sfondo trasparente",
+        "film transparent",
+        "mapping",
+        "is camera ray"
+      ],
+      "tags": [],
+      "note": "knowledge/blender-hdri-e-luci.md",
+      "updated": "2026-11-28",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-blender-interpolazione-keyframe",
+      "slug": "blender-interpolazione-keyframe",
+      "name": "Blender: interpolazione dei keyframe (constant, linear, bezier, back, bounce)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "blender",
+        "keyframe",
+        "interpolazione",
+        "interpolation",
+        "constant",
+        "linear",
+        "bezier",
+        "easing",
+        "ease in",
+        "ease out",
+        "back",
+        "bounce",
+        "elastic",
+        "dope sheet",
+        "graph editor"
+      ],
+      "tags": [],
+      "note": "knowledge/blender-interpolazione-keyframe.md",
+      "updated": "2026-11-28",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-blender-luci-tre-punti",
+      "slug": "blender-luci-tre-punti",
+      "name": "Blender: tipi di luce e setup a 3 punti (formula 75 e 50)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "blender",
+        "luci",
+        "lighting",
+        "three point lighting",
+        "3 punti",
+        "key light",
+        "fill light",
+        "back light",
+        "rim light",
+        "controluce",
+        "chiave",
+        "riempimento",
+        "area light",
+        "spot light",
+        "sun light",
+        "point light",
+        "formula 75 50"
+      ],
+      "tags": [],
+      "note": "knowledge/blender-luci-tre-punti.md",
+      "updated": "2026-11-28",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-blender-materiali-pbr",
+      "slug": "blender-materiali-pbr",
+      "name": "Blender: materiali PBR da mappe (colore, ruvidità, metallo, normal, displacement)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "blender",
+        "pbr",
+        "texture maps",
+        "mappe",
+        "albedo",
+        "diffuse",
+        "roughness",
+        "metallic",
+        "normal map",
+        "displacement",
+        "height map",
+        "non-color",
+        "principled bsdf",
+        "shader",
+        "node wrangler",
+        "texture image"
+      ],
+      "tags": [],
+      "note": "knowledge/blender-materiali-pbr.md",
+      "updated": "2026-11-28",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-blender-shape-keys-driver",
+      "slug": "blender-shape-keys-driver",
+      "name": "Blender: shape keys, proprietà personalizzate e driver",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "blender",
+        "shape keys",
+        "chiavi di forma",
+        "morph",
+        "espressioni facciali",
+        "occhiolino",
+        "driver",
+        "custom property",
+        "proprietà personalizzata",
+        "scripted expression",
+        "rig",
+        "controllo"
+      ],
+      "tags": [],
+      "note": "knowledge/blender-shape-keys-driver.md",
+      "updated": "2026-11-28",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-blender-texture-procedurali",
+      "slug": "blender-texture-procedurali",
+      "name": "Blender: texture procedurali (noise, wave, checker, gradient, magic, voronoi)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "blender",
+        "procedurale",
+        "procedural texture",
+        "noise",
+        "wave",
+        "checker",
+        "gradient",
+        "magic",
+        "voronoi",
+        "white noise",
+        "color ramp",
+        "bump",
+        "texture coordinate"
+      ],
+      "tags": [],
+      "note": "knowledge/blender-texture-procedurali.md",
+      "updated": "2026-11-28",
+      "relazioni": {},
+      "file": {}
+    },
+    {
       "id": "knowledge-camera-percorso-molla-celle",
       "slug": "camera-percorso-molla-celle",
       "name": "Camera che zooma e scorre lungo una serie di elementi",
@@ -17680,6 +19287,80 @@
       "note": "knowledge/motion-blur-global-settings.md",
       "updated": "2026-11-20",
       "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-motion-design-challenge",
+      "slug": "motion-design-challenge",
+      "name": "Motion Design Challenge: 42 background 2D e 3D",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "motion design challenge",
+        "background animati",
+        "sfondi animati",
+        "22 background",
+        "stili combinati",
+        "portfolio",
+        "3d backgrounds",
+        "2d backgrounds",
+        "blender",
+        "hyperframes",
+        "showcase"
+      ],
+      "tags": [],
+      "note": "knowledge/motion-design-challenge.md",
+      "updated": "2026-11-30",
+      "relazioni": {
+        "RELATED_TO": [
+          "bg-memphis",
+          "bg-optical-illusion",
+          "bg-paper-cutout",
+          "bg-pop-art-halftone",
+          "bg-swiss-grid",
+          "bg-organic-shapes",
+          "bg-neo-brutalism",
+          "bg-gradient-waves",
+          "bg-neo-bauhaus",
+          "bg-glitch-poster",
+          "bg-generative-line-art",
+          "bg-retro-futurism",
+          "bg-liquid-chrome",
+          "bg-fluid-gradient",
+          "bg-glass-refraction",
+          "bg-fractal-tunnel",
+          "bg-digital-glitch",
+          "bg-kinetic-silk",
+          "bg-particle-explosion",
+          "bg-topographic-wave",
+          "bg-inflatable-geometry",
+          "bg-volumetric-light",
+          "bg-brutal-swiss",
+          "bg-y2k-futurism",
+          "bg-vapor-brutal",
+          "bg-paper-editorial",
+          "bg-op-psychedelic",
+          "bg-blueprint-cyber",
+          "bg-memphis-clay",
+          "bg-collage-surreal",
+          "bg-generative-topo",
+          "bg-comic-3dtype",
+          "bg-brutalist-surreal",
+          "bg-ink-marbling",
+          "bg-riso-type",
+          "bg-iso-memphis",
+          "bg-luxury-abstract",
+          "bg-glitch-brutal",
+          "bg-deco-neon",
+          "bg-origami-kinetic",
+          "bg-ukiyoe-flat",
+          "bg-stained-voronoi"
+        ]
+      },
       "file": {}
     },
     {
@@ -26581,6 +28262,11 @@
     {
       "da": "testo-3d-volo-camera",
       "tipo": "VALIDATED_BY",
+      "a": "library/techniques/testo-3d-volo-camera/previews/cromo-hdri/confronto.json"
+    },
+    {
+      "da": "testo-3d-volo-camera",
+      "tipo": "VALIDATED_BY",
       "a": "library/techniques/testo-3d-volo-camera/previews/cromo-orbita/confronto.json"
     },
     {
@@ -28469,6 +30155,386 @@
       "a": "audio-densita-sfx-silenzio"
     },
     {
+      "da": "bg-blueprint-cyber",
+      "tipo": "RELATED_TO",
+      "a": "line-draw-text-reveal"
+    },
+    {
+      "da": "bg-blueprint-cyber",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-brutal-swiss",
+      "tipo": "RELATED_TO",
+      "a": "grid-background"
+    },
+    {
+      "da": "bg-brutal-swiss",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-brutalist-surreal",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-collage-surreal",
+      "tipo": "RELATED_TO",
+      "a": "ritaglio-carta-contorno"
+    },
+    {
+      "da": "bg-collage-surreal",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-comic-3dtype",
+      "tipo": "RELATED_TO",
+      "a": "halftone-retino"
+    },
+    {
+      "da": "bg-comic-3dtype",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-deco-neon",
+      "tipo": "RELATED_TO",
+      "a": "glow-colorato"
+    },
+    {
+      "da": "bg-deco-neon",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-digital-glitch",
+      "tipo": "RELATED_TO",
+      "a": "glitch-displacement"
+    },
+    {
+      "da": "bg-digital-glitch",
+      "tipo": "RELATED_TO",
+      "a": "chromatic-aberration"
+    },
+    {
+      "da": "bg-digital-glitch",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-fluid-gradient",
+      "tipo": "RELATED_TO",
+      "a": "animazione-secondaria-a-strati"
+    },
+    {
+      "da": "bg-fluid-gradient",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-fractal-tunnel",
+      "tipo": "RELATED_TO",
+      "a": "tunnel-3d"
+    },
+    {
+      "da": "bg-fractal-tunnel",
+      "tipo": "RELATED_TO",
+      "a": "corridoio-3d-volumetrico-webgl"
+    },
+    {
+      "da": "bg-fractal-tunnel",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-generative-line-art",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-generative-topo",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-glass-refraction",
+      "tipo": "RELATED_TO",
+      "a": "vetro-distorsione-displacement"
+    },
+    {
+      "da": "bg-glass-refraction",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-glitch-brutal",
+      "tipo": "RELATED_TO",
+      "a": "glitch-displacement"
+    },
+    {
+      "da": "bg-glitch-brutal",
+      "tipo": "RELATED_TO",
+      "a": "flash-invert-colori"
+    },
+    {
+      "da": "bg-glitch-brutal",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-glitch-poster",
+      "tipo": "RELATED_TO",
+      "a": "glitch-displacement"
+    },
+    {
+      "da": "bg-glitch-poster",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-gradient-waves",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-inflatable-geometry",
+      "tipo": "RELATED_TO",
+      "a": "squash-and-stretch-principio"
+    },
+    {
+      "da": "bg-inflatable-geometry",
+      "tipo": "RELATED_TO",
+      "a": "bounce-posizione-rotazione"
+    },
+    {
+      "da": "bg-inflatable-geometry",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-ink-marbling",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-iso-memphis",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-kinetic-silk",
+      "tipo": "RELATED_TO",
+      "a": "animazione-secondaria-a-strati"
+    },
+    {
+      "da": "bg-kinetic-silk",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-liquid-chrome",
+      "tipo": "RELATED_TO",
+      "a": "forma-procedurale-3d"
+    },
+    {
+      "da": "bg-liquid-chrome",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-luxury-abstract",
+      "tipo": "RELATED_TO",
+      "a": "light-sweep-passaggio"
+    },
+    {
+      "da": "bg-luxury-abstract",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-memphis-clay",
+      "tipo": "RELATED_TO",
+      "a": "squash-and-stretch-principio"
+    },
+    {
+      "da": "bg-memphis-clay",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-memphis",
+      "tipo": "RELATED_TO",
+      "a": "trim-path-draw"
+    },
+    {
+      "da": "bg-memphis",
+      "tipo": "RELATED_TO",
+      "a": "shape-pop"
+    },
+    {
+      "da": "bg-memphis",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-neo-bauhaus",
+      "tipo": "RELATED_TO",
+      "a": "trim-path-draw"
+    },
+    {
+      "da": "bg-neo-bauhaus",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-neo-brutalism",
+      "tipo": "RELATED_TO",
+      "a": "directional-blur"
+    },
+    {
+      "da": "bg-neo-brutalism",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-op-psychedelic",
+      "tipo": "RELATED_TO",
+      "a": "hypnotic-repeater-ellipses"
+    },
+    {
+      "da": "bg-op-psychedelic",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-optical-illusion",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-organic-shapes",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-origami-kinetic",
+      "tipo": "RELATED_TO",
+      "a": "card-flip-3d"
+    },
+    {
+      "da": "bg-origami-kinetic",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-paper-cutout",
+      "tipo": "RELATED_TO",
+      "a": "feathered-mask-vignette"
+    },
+    {
+      "da": "bg-paper-cutout",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-paper-editorial",
+      "tipo": "RELATED_TO",
+      "a": "ritaglio-carta-contorno"
+    },
+    {
+      "da": "bg-paper-editorial",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-particle-explosion",
+      "tipo": "RELATED_TO",
+      "a": "echo-scia-copie"
+    },
+    {
+      "da": "bg-particle-explosion",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-pop-art-halftone",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-retro-futurism",
+      "tipo": "RELATED_TO",
+      "a": "crt-tv-look"
+    },
+    {
+      "da": "bg-retro-futurism",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-riso-type",
+      "tipo": "RELATED_TO",
+      "a": "halftone-retino"
+    },
+    {
+      "da": "bg-riso-type",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-stained-voronoi",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-swiss-grid",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-topographic-wave",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-ukiyoe-flat",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-vapor-brutal",
+      "tipo": "RELATED_TO",
+      "a": "crt-tv-look"
+    },
+    {
+      "da": "bg-vapor-brutal",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-volumetric-light",
+      "tipo": "RELATED_TO",
+      "a": "corridoio-3d-volumetrico-webgl"
+    },
+    {
+      "da": "bg-volumetric-light",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
+      "da": "bg-y2k-futurism",
+      "tipo": "RELATED_TO",
+      "a": "forma-procedurale-3d"
+    },
+    {
+      "da": "bg-y2k-futurism",
+      "tipo": "RELATED_TO",
+      "a": "motion-design-challenge"
+    },
+    {
       "da": "camera-percorso-molla-celle",
       "tipo": "RELATED_TO",
       "a": "null-camera-rig"
@@ -28487,6 +30553,216 @@
       "da": "lottie-deterministic-seek",
       "tipo": "RELATED_TO",
       "a": "render-quality-settings"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-memphis"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-optical-illusion"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-paper-cutout"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-pop-art-halftone"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-swiss-grid"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-organic-shapes"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-neo-brutalism"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-gradient-waves"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-neo-bauhaus"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-glitch-poster"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-generative-line-art"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-retro-futurism"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-liquid-chrome"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-fluid-gradient"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-glass-refraction"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-fractal-tunnel"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-digital-glitch"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-kinetic-silk"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-particle-explosion"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-topographic-wave"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-inflatable-geometry"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-volumetric-light"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-brutal-swiss"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-y2k-futurism"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-vapor-brutal"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-paper-editorial"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-op-psychedelic"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-blueprint-cyber"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-memphis-clay"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-collage-surreal"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-generative-topo"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-comic-3dtype"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-brutalist-surreal"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-ink-marbling"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-riso-type"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-iso-memphis"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-luxury-abstract"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-glitch-brutal"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-deco-neon"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-origami-kinetic"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-ukiyoe-flat"
+    },
+    {
+      "da": "motion-design-challenge",
+      "tipo": "RELATED_TO",
+      "a": "bg-stained-voronoi"
     },
     {
       "da": "sfondo-mesh-grana-profondita",
