@@ -572,5 +572,25 @@
     "domanda": "vetrata a rosone con celle di voronoi",
     "atteso": "bg-stained-voronoi",
     "nota": "motion design challenge C20"
+  },
+  {
+    "domanda": "transizione di colore che a metà diventa grigia o fangosa",
+    "atteso": "colore-interpolazione-percettiva-oklch",
+    "nota": "teoria iart-ai/motion-design-skills (02/12/2026)"
+  },
+  {
+    "domanda": "i colori del video sono diversi su telefono e browser",
+    "atteso": "colore-render-etichette-bt709",
+    "nota": "teoria iart-ai/motion-design-skills (02/12/2026)"
+  },
+  {
+    "domanda": "quanto margine lasciare nei reel verticali per l interfaccia",
+    "atteso": "aree-sicure-e-adattamento-formati",
+    "nota": "teoria iart-ai/motion-design-skills (02/12/2026)"
+  },
+  {
+    "domanda": "scegliere easing e tempi coerenti per il tono di tutto il video",
+    "atteso": "linguaggio-del-movimento-per-progetto",
+    "nota": "teoria iart-ai/motion-design-skills (02/12/2026)"
   }
 ]
