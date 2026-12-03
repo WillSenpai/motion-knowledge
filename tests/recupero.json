@@ -592,5 +592,20 @@
     "domanda": "scegliere easing e tempi coerenti per il tono di tutto il video",
     "atteso": "linguaggio-del-movimento-per-progetto",
     "nota": "teoria iart-ai/motion-design-skills (02/12/2026)"
+  },
+  {
+    "domanda": "in che ordine si fanno le correzioni colore con i nodi",
+    "atteso": "color-grading-ordine-dei-nodi",
+    "nota": "tutorial di color grading (03/12/2026)"
+  },
+  {
+    "domanda": "la LUT di pellicola buca i neri e satura troppo",
+    "atteso": "lut-tipi-ingresso-e-intensita",
+    "nota": "tutorial di color grading (03/12/2026)"
+  },
+  {
+    "domanda": "rendere uguali di colore inquadrature diverse della stessa scena",
+    "atteso": "abbinamento-inquadrature-quattro-scopi",
+    "nota": "tutorial di color grading (03/12/2026)"
   }
 ]
