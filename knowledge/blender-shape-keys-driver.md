@@ -20,6 +20,14 @@ Le **shape keys** sono forme alternative della stessa mesh: «Basis» conserva l
 - Lezione 87: la rotazione X della ruota guida la quota Z del secchio con l'espressione `0.04 * rotazione` (Copy as New Driver → Paste Driver → Scripted Expression); poi una proprietà personalizzata «well animation» su un controllo guida la ruota.
 - Prossima applicazione: l'occhiolino del logo di Claude rifatto con una shape key invece del «tappo» aggiunto.
 
+## Approfondimento CGDive (07/12/2026)
+Dal corso «Rigging isn't scary», livello 3:
+- Le shape key sono offset lineari e più chiavi si sommano. I Range Min e Max permettono di andare oltre l'1 o nel verso opposto (-1).
+- Il driver può leggere un osso, non solo una proprietà: variabile Transform Channel (rotazione o posizione locale). La sua curva, modificabile nel Drivers editor, sostituisce i moltiplicatori dell'espressione.
+- Con il valore al minimo, una chiave opposta (`-var`) resta a 0 grazie al clamp: smile e frown funzionano sullo stesso osso.
+
+I dettagli sono in [[blender-rigging-volto-shape-key]], le automazioni meccaniche in [[blender-rigging-meccanico-action]].
+
 ## In Python (kit Blender)
 Funzioni in `strumenti/blender/kit_blender.py`; ricetta provata con render: `strumenti/blender/ricette/animazione.py` (anteprime e .blend in `strumenti/blender/ricette/anteprime/`).
 ```python

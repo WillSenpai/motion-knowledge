@@ -607,5 +607,35 @@
     "domanda": "rendere uguali di colore inquadrature diverse della stessa scena",
     "atteso": "abbinamento-inquadrature-quattro-scopi",
     "nota": "tutorial di color grading (03/12/2026)"
+  },
+  {
+    "domanda": "gamba 3D con cinematica inversa e ginocchio che punta in avanti",
+    "atteso": "blender-rigging-armatura-ik",
+    "nota": "corso CGDive rigging (07/12/2026)"
+  },
+  {
+    "domanda": "passare da IK a FK con un cursore nel rig",
+    "atteso": "blender-rigging-torsioni-ikfk-piede",
+    "nota": "corso CGDive rigging (07/12/2026)"
+  },
+  {
+    "domanda": "la mesh si stacca tra manica e mano quando piego il polso",
+    "atteso": "blender-rigging-pesi",
+    "nota": "corso CGDive rigging (07/12/2026)"
+  },
+  {
+    "domanda": "un controllo che muove più pezzi meccanici con un'animazione già pronta",
+    "atteso": "blender-rigging-meccanico-action",
+    "nota": "corso CGDive rigging (07/12/2026)"
+  },
+  {
+    "domanda": "espressioni del viso e labiale con shape key guidate da ossa",
+    "atteso": "blender-rigging-volto-shape-key",
+    "nota": "corso CGDive rigging (07/12/2026)"
+  },
+  {
+    "domanda": "palla 3D che rimbalza schiacciandosi e allungandosi",
+    "atteso": "blender-rig-palla-squash-stretch",
+    "nota": "corso CGDive rigging (07/12/2026)"
   }
 ]
