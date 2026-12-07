@@ -4,13 +4,13 @@ slug: blender-rigging-torsioni-ikfk-piede
 name: "Blender rigging: torsioni, switch IK/FK, Foot Roll, isolamento degli arti e dita"
 category: knowledge
 type: knowledge
-keywords: [blender, rigging, twist bones, torsione, candy wrapper, IK FK switch, copy transforms, driver, custom property, foot roll, piede, perni, limit rotation, isolamento arti, follow, dita, transformation constraint, rigify, colonna]
+keywords: [blender, rigging, rig 3D, passare da IK a FK, switch IK FK, cursore IK FK, proprietà fk_ik, twist bones, torsione, candy wrapper, IK FK switch, copy transforms, driver, custom property, foot roll, piede, perni, limit rotation, isolamento arti, follow, dita, transformation constraint, rigify, colonna]
 fonte: cgdive-rigging
 updated: 2026-12-07
 ---
 # Blender rigging: torsioni, switch IK/FK, Foot Roll, isolamento degli arti e dita
 
-## Ricerca · polso che si attorciglia come una caramella, passare da IK a FK con un cursore, piede che rolla su tallone e punta con un solo controllo, braccia che non seguono il busto, dita che si chiudono scalando un controllo
+## Ricerca · passare da IK a FK con un cursore nel rig 3D di Blender, polso che si attorciglia come una caramella, piede che rolla su tallone e punta con un solo controllo, braccia che non seguono il busto, dita che si chiudono scalando un controllo
 
 ## Regola
 Gli automatismi di un rig si costruiscono con pochi schemi ripetuti:
