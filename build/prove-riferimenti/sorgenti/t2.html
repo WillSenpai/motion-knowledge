@@ -1,0 +1,26 @@
+<div id="scena"><div class="mondo" id="mondo">
+  <div class="piano" id="interno" style="left:-29px;top:-670px;width:1372px;height:2440px;background-image:url(a/scrivania-v.jpg);transform:translateZ(-1200px)"></div>
+  <div class="piano" id="vetro" style="left:473px;top:497px;width:366px;height:190px;background-image:url(a/vetro.png);background-size:100% 100%;transform:translateZ(-2px)"></div>
+  <div class="piano" style="left:0;top:-618px;width:1080px;height:2985px;background-image:url(a/palazzo-buco-alto.png);background-size:100% 100%"></div>
+  <div class="piano" id="mosso" style="left:0;top:-618px;width:1080px;height:2985px;background-image:url(a/palazzo-buco-alto-mosso.png);background-size:100% 100%;transform:translateZ(1px);opacity:0"></div>
+</div></div>
+<div class="calda"></div><div class="grade"></div>
+<script>
+function costruisci(tl){
+  // T2 · finestra-portale: il vetro scontornato scorre giù dietro al muro (saracinesca) mentre la camera spinge
+  // verso la lunetta e la attraversa; dietro c'è già la scena successiva, più lontana (parallasse nel buco).
+  // Il mosso è una copia sfocata del muro in dissolvenza nel tratto più veloce (niente filtri animati).
+  const m = document.getElementById('mondo');
+  // centro visivo della lunetta nel mondo: x 657, y 160 + 430 = 590 → a fine corsa al centro dello schermo
+  tl.set(m, {x: 0, y: 380, z: 0}, 0);
+  tl.to(m, {z: 70, duration: 0.7, ease: 'sine.in'}, 0);
+  tl.to('#vetro', {y: 205, duration: 0.75, ease: 'power2.in'}, 0.45);
+  tl.to(m, {x: 540 - 657, y: 960 - 590, duration: 1.5, ease: 'power2.inOut'}, 0.35);
+  tl.to(m, {z: 935, duration: 1.75, ease: 'expo.inOut'}, 0.7);
+  tl.to('#mosso', {opacity: 1, duration: 0.35, ease: 'sine.in'}, 1.15);
+  tl.to('#mosso', {opacity: 0, duration: 0.3, ease: 'sine.out'}, 1.75);
+  tl.to(m, {z: 965, duration: 1.5, ease: 'sine.out'}, 2.45);
+  tl.to({}, {duration: 0.01}, 3.99);
+  return tl;
+}
+</script>

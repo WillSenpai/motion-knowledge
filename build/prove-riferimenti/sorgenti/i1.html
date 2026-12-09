@@ -1,0 +1,14 @@
+<style>
+#nome{position:absolute;left:0;right:0;top:330px;text-align:center;font:400 74px Georgia,"Times New Roman",serif;letter-spacing:.42em;color:#f2d79a;text-shadow:0 0 30px rgba(240,180,80,.45)}
+#sot{position:absolute;left:0;right:0;top:430px;text-align:center;font:italic 400 34px Georgia,serif;letter-spacing:.12em;color:rgba(230,235,245,.7)}
+</style>
+<div class="grade"></div>
+<div id="nome">ITALIA</div><div id="sot">60 milioni di persone</div>
+<script>
+function costruisci(tl){
+  tl.from('#nome', {opacity: 0, y: 24, letterSpacing: '0.7em', duration: 1.0, ease: 'power3.out'}, 2.7);
+  tl.from('#sot', {opacity: 0, y: 14, duration: 0.8, ease: 'power3.out'}, 3.1);
+  tl.to({}, {duration: 0.01}, 4.49);
+  return tl;
+}
+</script>

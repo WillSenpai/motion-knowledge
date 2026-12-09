@@ -1,0 +1,18 @@
+<div id="scena"><div class="mondo" id="mondo">
+  <div class="piano" style="left:-700px;top:-4200px;width:2480px;height:6200px;background-image:url(a/cielo.jpg);transform:translateZ(-800px)"></div>
+  <div class="piano" style="left:0;top:40px;width:1080px;height:2207px;background-image:url(a/palazzo.png);background-size:100% 100%;transform:translateZ(0)"></div>
+  <div class="piano" style="left:120px;top:-3200px;width:300px;height:6200px;background-image:url(a/colonna-sfocata.png);background-size:100% 100%;transform:translateZ(420px)"></div>
+</div></div>
+<div class="calda"></div><div class="grade"></div>
+<script>
+function costruisci(tl){
+  // T1 · parallasse «discesa dal cielo»: tre piani a Z diverse, la camera (il mondo, in verso opposto) scende
+  // dal cielo all'edificio; picco di velocità all'inizio e frenata lunga (speed graph con il picco a sinistra).
+  const m = document.getElementById('mondo');
+  tl.set(m, {x: 0, y: 1750, z: -40}, 0);
+  tl.to(m, {y: 0, duration: 3.4, ease: 'expo.out'}, 0.15);
+  tl.to(m, {z: 110, duration: 3.85, ease: 'sine.inOut'}, 0.15);
+  tl.to({}, {duration: 0.01}, 3.99);
+  return tl;
+}
+</script>

@@ -1,0 +1,39 @@
+<style>
+#muro{position:absolute;inset:-60px;background:radial-gradient(ellipse 120% 70% at 50% 30%,#1f3a30 0%,#10211b 55%,#08120e 100%)}
+#muro:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 2px,transparent 2px 6px)}
+#pan{position:absolute;left:0;top:0;width:2200px;height:1920px}
+.v{position:absolute;top:0;width:700px;height:1920px}
+.cono{position:absolute;left:50px;top:-100px;width:600px;height:1500px;background:radial-gradient(ellipse 50% 60% at 50% 70%,rgba(255,236,200,.22),transparent 70%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:0}
+.pozza{position:absolute;left:150px;top:1270px;width:400px;height:90px;border-radius:50%;background:radial-gradient(rgba(255,230,190,.35),transparent 70%);opacity:0}
+.zoc{position:absolute;left:170px;top:1300px;width:360px;height:620px;background:linear-gradient(90deg,#16221d,#24352e 40%,#1a2a23);box-shadow:inset 0 3px 0 rgba(255,255,255,.08)}
+.og{position:absolute;left:350px;bottom:612px;transform:translateX(-50%);filter:drop-shadow(0 20px 18px rgba(0,0,0,.7)) brightness(.18)}
+.cart{position:absolute;left:170px;top:1360px;width:360px;text-align:center;font:400 24px Georgia,serif;color:#d9cfb8;letter-spacing:.06em;opacity:0}
+.cart b{display:block;font:400 40px Georgia,serif;letter-spacing:.02em;color:#f2e8d0;margin:6px 0}
+.cart em{font-size:22px;color:#a99f88}
+#tit{position:absolute;left:0;right:0;top:240px;text-align:center;font:400 30px Georgia,serif;letter-spacing:.5em;color:#cdbf9d}
+</style>
+<div id="muro"></div>
+<div id="tit">SALA III · OGGETTI DEL QUOTIDIANO</div>
+<div id="pan">
+  <div class="v" id="v1" style="left:190px"><div class="cono"></div><div class="pozza"></div><div class="zoc"></div><img class="og" src="a/valvola-ritaglio.png" style="height:560px"><div class="cart">N. 01<b>Valvola termoionica</b><em>vetro e ottone, 1920 ca.</em></div></div>
+  <div class="v" id="v2" style="left:900px"><div class="cono"></div><div class="pozza"></div><div class="zoc"></div><img class="og" src="a/orologio-ritaglio.png" style="height:420px"><div class="cart">N. 02<b>Orologio da tasca</b><em>sotto campana di vetro</em></div></div>
+  <div class="v" id="v3" style="left:1610px"><div class="cono"></div><div class="pozza"></div><div class="zoc"></div><img class="og" src="a/lucchetto-ritaglio.png" style="height:380px"><div class="cart">N. 03<b>Lucchetto e chiavi</b><em>ottone, XX secolo</em></div></div>
+</div>
+<div class="grade"></div>
+<script>
+function costruisci(tl){
+  // I6 · teca di museo (ispirazione Zane Hoyer, museo): parete verde scuro, oggetti reali scontornati su zoccoli;
+  // la camera scorre lateralmente (carrello lento) e ogni faro si accende quando l'oggetto arriva al centro:
+  // cono di luce, pozza sul piedistallo, l'oggetto passa da silhouette a illuminato, cartellino serif.
+  tl.from('#tit', {opacity: 0, duration: 0.8, ease: 'sine.out'}, 0.1);
+  tl.fromTo('#pan', {x: 0}, {x: -1320, duration: 4.4, ease: 'sine.inOut'}, 0);
+  [['#v1', 0.3], ['#v2', 1.9], ['#v3', 3.3]].forEach(([v, t]) => {
+    tl.to(`${v} .cono`, {opacity: 1, duration: 0.12, ease: 'power4.out'}, t);
+    tl.to(`${v} .pozza`, {opacity: 1, duration: 0.12}, t);
+    tl.to(`${v} .og`, {filter: 'drop-shadow(0 20px 18px rgba(0,0,0,.7)) brightness(1)', duration: 0.5, ease: 'sine.out'}, t);
+    tl.to(`${v} .cart`, {opacity: 1, duration: 0.5, ease: 'sine.out'}, t + 0.25);
+  });
+  tl.to({}, {duration: 0.01}, 4.49);
+  return tl;
+}
+</script>

@@ -1,0 +1,30 @@
+<style>
+#fondo{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#2a2d33 0%,#0f1013 75%)}
+.t{position:absolute;left:290px;top:660px;width:500px;height:500px;border-radius:120px}
+#base{background:#eceef1}
+#rilievo{background:linear-gradient(160deg,#ffffff 0%,#e6e8ec 45%,#bfc3ca 100%);box-shadow:inset 0 6px 4px rgba(255,255,255,1),inset 0 -14px 24px rgba(0,0,0,.18),inset 10px 0 18px rgba(255,255,255,.6),inset -10px 0 18px rgba(0,0,0,.08);opacity:0}
+#ombra{position:absolute;left:330px;top:1130px;width:420px;height:70px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(26px);opacity:0}
+#lampo{position:absolute;left:290px;top:660px;width:500px;height:500px;border-radius:120px;overflow:hidden}
+#lampo i{position:absolute;top:-100px;left:-300px;width:160px;height:800px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:rotate(25deg)}
+#ic{position:absolute;left:390px;top:740px;width:300px;height:300px}
+#tutto{position:absolute;inset:0;transform-origin:540px 910px}
+#etichette{position:absolute;left:0;right:0;top:1300px;text-align:center;font:600 44px "Segoe UI",Arial;color:#c9ccd2;letter-spacing:.08em}
+</style>
+<div id="fondo"></div>
+<div id="tutto"><div id="ombra"></div><div class="t" id="base"></div><div class="t" id="rilievo"></div><div id="lampo"><i></i></div><img id="ic" src="a/light-bulb.png"></div>
+<div id="etichette"><span id="e1">PIATTO</span><span id="e2" style="position:absolute;left:0;right:0;opacity:0">IN RILIEVO</span></div>
+<script>
+function costruisci(tl){
+  // M5 · tasto in rilievo: la forma piatta entra, poi «accende» il bevel (luce in alto, ombra in basso, ombra
+  // portata) in dissolvenza, un riflesso la attraversa e il tasto viene premuto con un piccolo rimbalzo.
+  tl.from('#tutto', {scale: 0.6, opacity: 0, duration: 0.6, ease: 'back.out(1.8)'}, 0);
+  tl.to('#rilievo', {opacity: 1, duration: 0.6, ease: 'sine.inOut'}, 1.0);
+  tl.to('#ombra', {opacity: 1, duration: 0.6, ease: 'sine.inOut'}, 1.0);
+  tl.to('#e1', {opacity: 0, duration: 0.3}, 1.0); tl.to('#e2', {opacity: 1, duration: 0.3}, 1.2);
+  tl.fromTo('#lampo i', {x: 0}, {x: 1100, duration: 0.8, ease: 'power2.inOut'}, 1.7);
+  tl.to('#tutto', {scale: 0.93, duration: 0.12, ease: 'power2.in'}, 2.7);
+  tl.to('#tutto', {scale: 1, duration: 0.6, ease: 'elastic.out(1.2,0.4)'}, 2.82);
+  tl.to({}, {duration: 0.01}, 3.99);
+  return tl;
+}
+</script>

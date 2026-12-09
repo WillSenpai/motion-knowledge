@@ -1,0 +1,24 @@
+<div id="scena"><div class="mondo" id="mondo">
+  <div class="piano" style="left:-560px;top:-990px;width:2200px;height:3900px;background-image:url(a/scrivania-v.jpg);transform:translateZ(-600px);filter:blur(7px) brightness(.55)"></div>
+  <div class="piano" style="left:40px;top:183px;width:1000px;height:1553px;background-image:url(a/giornale.jpg);background-size:100% 100%;box-shadow:0 40px 90px rgba(0,0,0,.6)"></div>
+  <div class="piano" style="left:300px;top:610px;width:397px;height:437px;background:#d8cfbd"></div>
+  <div class="piano" id="stampa" style="left:311px;top:620px;width:375px;height:417px;background-image:url(a/ritratto.jpg);background-position:50% 18%;filter:grayscale(1) contrast(1.35) brightness(1.08) sepia(.35);mix-blend-mode:multiply;transform:translateZ(.5px)"></div>
+  <div class="piano" style="left:311px;top:620px;width:375px;height:417px;background-image:radial-gradient(rgba(60,45,30,.35) 30%,transparent 32%);background-size:4px 4px;mix-blend-mode:multiply;transform:translateZ(.6px)"></div>
+  <div class="piano" style="left:311px;top:1052px;width:375px;height:40px;font:700 22px/40px Georgia,serif;letter-spacing:.2em;text-align:center;color:#2a2118;transform:translateZ(.6px)">WANTED</div>
+  <div class="piano" id="foto" style="left:311px;top:620px;width:375px;height:417px;background-image:url(a/ritratto.jpg);background-position:50% 18%;filter:sepia(.25) contrast(1.05);transform:translateZ(1px)"></div>
+</div></div>
+<div class="calda"></div><div class="grade"></div>
+<script>
+function costruisci(tl){
+  // T3 · match cut con zoom indietro: il primo piano (foto pulita) si allontana e diventa la stessa immagine stampata
+  // nel riquadro del giornale (multiply sulla carta, retino, viraggio); intorno si scopre la scrivania sfocata.
+  const m = document.getElementById('mondo');
+  tl.set(m, {x: 540 - 498, y: 960 - 828, z: 783}, 0);
+  tl.to(m, {z: 800, duration: 0.45, ease: 'sine.inOut'}, 0);
+  tl.to(m, {z: -170, x: 0, y: 0, duration: 2.0, ease: 'power3.inOut'}, 0.4);
+  tl.to('#foto', {opacity: 0, duration: 0.8, ease: 'sine.inOut'}, 0.75);
+  tl.to(m, {z: -200, duration: 1.1, ease: 'sine.out'}, 2.4);
+  tl.to({}, {duration: 0.01}, 3.49);
+  return tl;
+}
+</script>

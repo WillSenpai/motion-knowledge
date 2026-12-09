@@ -1,5 +1,12 @@
 # Generati: si ricreano con scripts/aggiorna.mjs --hf e scripts/anteprime.mjs
-build/
+build/*
+!build/prove-riferimenti/
+build/prove-riferimenti/*
+!build/prove-riferimenti/sorgenti/
+!build/prove-riferimenti/strumenti/
+!build/prove-riferimenti/assets/
+build/prove-riferimenti/assets/*
+!build/prove-riferimenti/assets/SOURCES.jsonl
 graphify-out/
 library/techniques/*/hyperframes/
 **/.hyperframes/

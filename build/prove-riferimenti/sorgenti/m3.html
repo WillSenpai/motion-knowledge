@@ -1,0 +1,29 @@
+<style>
+@import url(a/_sfere.css);
+#titolo{position:absolute;left:0;right:0;top:520px;text-align:center;font:300 130px/1 "Segoe UI Light","Segoe UI",Arial;color:#fff;letter-spacing:2px}
+#titolo span{display:inline-block}
+#sotto{position:absolute;left:0;right:0;top:690px;text-align:center;font:italic 400 44px "Segoe UI",Arial;color:rgba(255,255,255,.8)}
+</style>
+<div class="sf-fondo" id="fA"></div><div class="sf-fondo" id="fB"></div>
+<div class="sfera" id="s1" style="left:-520px;top:1150px"><div class="fa"></div><div class="fb"></div><div class="bv"></div></div>
+<div class="sfera" id="s2" style="left:430px;top:1320px"><div class="fa"></div><div class="fb"></div><div class="bv"></div></div>
+<div id="titolo"><span>L</span><span>e</span><span>z</span><span>i</span><span>o</span><span>n</span><span>i</span></div>
+<div id="sotto">Montaggio 3D · livello avanzato</div>
+<script>
+function costruisci(tl){
+  // M3 · sfere a gradiente con bevel che entrano dai lati (55 fotogrammi, parte veloce e frena) e cambio di colore
+  // di tutta la scena (fondo e sfere, da arancio a viola in 20 fotogrammi) come accento del momento chiave.
+  const f = (n) => n / 30;
+  tl.from('#s1', {x: -900, y: 300, duration: f(55), ease: 'power3.out'}, 0);
+  tl.from('#s2', {x: 900, y: 300, duration: f(55), ease: 'power3.out'}, f(6));
+  tl.from('#titolo span', {y: 80, opacity: 0, rotation: () => 0, duration: 0.7, ease: 'elastic.out(1,0.5)', stagger: 0.05}, 0.55);
+  tl.from('#sotto', {y: 30, opacity: 0, duration: 0.6, ease: 'power3.out'}, 1.1);
+  const T = 2.3, D = f(20);
+  tl.to('#fB', {opacity: 1, duration: D, ease: 'sine.inOut'}, T);
+  tl.to('.sfera .fb', {opacity: 1, duration: D, ease: 'sine.inOut'}, T);
+  tl.to('#s1', {x: 40, y: -30, duration: 2.2, ease: 'sine.inOut'}, f(55));
+  tl.to('#s2', {x: -30, y: -20, duration: 2.0, ease: 'sine.inOut'}, f(61));
+  tl.to({}, {duration: 0.01}, 3.99);
+  return tl;
+}
+</script>

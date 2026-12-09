@@ -1,0 +1,47 @@
+<style>
+@import url(a/_sfere.css);
+#titolo{position:absolute;left:0;right:0;top:470px;text-align:center;font:300 110px/1 "Segoe UI Light","Segoe UI",Arial;color:#fff}
+#carta{position:absolute;left:130px;top:640px;width:820px;height:560px;border-radius:56px;background:rgba(255,255,255,.07);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 0 0 2px rgba(255,255,255,.12),0 30px 60px rgba(0,0,0,.25)}
+#c1{position:absolute;left:70px;top:58px;font:italic 400 30px "Segoe UI",Arial;color:rgba(255,255,255,.75)}
+#c2{position:absolute;left:70px;top:94px;font:italic 600 46px "Segoe UI",Arial;color:#fff}
+svg{position:absolute;left:60px;top:160px;overflow:visible}
+.ax{position:absolute;top:470px;font:600 30px "Segoe UI",Arial;color:#fff}
+#punto{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 0 24px rgba(255,255,255,.8)}
+#comp{position:absolute;font:600 36px "Segoe UI",Arial;color:#fff;transform-origin:50% 100%}
+</style>
+<div class="sf-fondo" id="fA"></div><div class="sf-fondo" id="fB"></div>
+<div class="sfera" style="left:-520px;top:1150px"><div class="fa"></div><div class="fb"></div><div class="bv"></div></div>
+<div class="sfera" style="left:430px;top:1320px"><div class="fa"></div><div class="fb"></div><div class="bv"></div></div>
+<div id="titolo">Lezioni</div>
+<div id="carta"><div id="c1">Montaggio 3D</div><div id="c2">Avanzato</div>
+  <svg width="700" height="300" viewBox="0 0 700 300"><defs>
+    <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <clipPath id="rivela"><rect id="rr" x="-10" y="-40" width="720" height="380"/></clipPath></defs>
+    <path clip-path="url(#rivela)" d="M10,230 C90,20 160,20 230,160 C280,260 360,260 430,140 C480,50 560,40 690,10" fill="none" stroke="url(#gl)" stroke-width="8" stroke-linecap="round"/>
+  </svg>
+  <div id="punto" style="left:490px;top:300px"></div>
+  <div id="comp" style="left:446px;top:186px">Compra</div>
+  <div class="ax" id="a1" style="left:60px">3 mln</div><div class="ax" id="a2" style="left:330px">5 mln</div><div class="ax" id="a3" style="left:660px">10 mln</div>
+</div>
+<script>
+function costruisci(tl){
+  // M2 · grafico a linea che si disegna (clip rivelato in X, lineare come la lunghezza del poligono), etichette
+  // dell'asse che compaiono quando la linea le raggiunge, punto bianco che pulsa sul picco (0 → grande in 8 fotogrammi
+  // → misura in 7) con etichetta elastica, e cambio di colore della scena nello stesso istante (accento).
+  const f = (n) => n / 30, T0 = 0.5, D = 2.4, W = 700;
+  const quando = (x) => T0 + D * (x / W);
+  tl.from('#titolo', {y: 40, opacity: 0, duration: 0.6, ease: 'power3.out'}, 0);
+  tl.from('#carta', {scale: 0.85, opacity: 0, duration: 0.7, ease: 'back.out(1.6)'}, 0.1);
+  tl.from('#c1,#c2', {x: -30, opacity: 0, duration: 0.5, ease: 'power3.out', stagger: 0.08}, 0.35);
+  tl.fromTo('#rr', {scaleX: 0}, {scaleX: 1, svgOrigin: '-10 0', duration: D, ease: 'none'}, T0);
+  [['#a1', 70], ['#a2', 360], ['#a3', 690]].forEach(([s, x]) => tl.from(s, {y: 20, opacity: 0, duration: 0.35, ease: 'back.out(3)'}, quando(x)));
+  const tp = quando(490);
+  tl.fromTo('#punto', {scale: 0}, {scale: 1.9, duration: f(8), ease: 'power2.out'}, tp);
+  tl.to('#punto', {scale: 1, duration: f(7), ease: 'sine.inOut'}, tp + f(8));
+  tl.from('#comp', {scale: 0, opacity: 0, duration: 0.7, ease: 'elastic.out(1.1,0.45)'}, tp + f(4));
+  tl.to('#fB', {opacity: 1, duration: f(20), ease: 'sine.inOut'}, tp);
+  tl.to('.sfera .fb', {opacity: 1, duration: f(20), ease: 'sine.inOut'}, tp);
+  tl.to({}, {duration: 0.01}, 3.99);
+  return tl;
+}
+</script>

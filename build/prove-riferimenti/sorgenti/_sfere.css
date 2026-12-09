@@ -1,0 +1,8 @@
+.sf-fondo{position:absolute;inset:0}
+#fA{background:linear-gradient(135deg,#1a0d05 0%,#3d1d08 45%,#b8560f 100%)}
+#fB{background:linear-gradient(135deg,#0f0618 0%,#2a0f4a 45%,#7b2fd1 100%);opacity:0}
+.sfera{position:absolute;width:1150px;height:1150px;border-radius:50%}
+.sfera .fa,.sfera .fb{position:absolute;inset:0;border-radius:50%}
+.sfera .fa{background:radial-gradient(circle at 32% 22%,#ffd08a 0%,#f39a2c 28%,#c4560c 62%,#4a1a03 100%)}
+.sfera .fb{background:radial-gradient(circle at 32% 22%,#e5c2ff 0%,#a764f2 28%,#6c27c4 62%,#220842 100%);opacity:0}
+.sfera .bv{position:absolute;inset:0;border-radius:50%;box-shadow:inset 10px 12px 18px rgba(255,255,255,.38),inset -30px -40px 90px rgba(0,0,0,.42)}

@@ -1,0 +1,18 @@
+<div id="scena"><div class="mondo" id="mondo">
+  <div class="piano" style="left:0;top:0;width:1080px;height:1920px;background-image:url(a/scrivania-v.jpg)"></div>
+  <div class="piano" style="left:1080px;top:0;width:1080px;height:1920px;background-image:url(a/biblioteca-v.jpg)"></div>
+  <div class="piano" style="left:870px;top:250px;width:420px;height:1420px;background-image:url(a/colonna-sfocata.png);background-size:100% 100%;transform:translateZ(450px)"></div>
+</div></div>
+<div class="calda"></div><div class="grade"></div>
+<script>
+function costruisci(tl){
+  // T4 · giunzione nascosta: due scene affiancate, la camera scorre di lato; la colonna in primo piano (Z 450,
+  // sfocata e scurita) va quasi al doppio della velocità e copre la linea di giunzione proprio quando passa al centro.
+  const m = document.getElementById('mondo');
+  tl.set(m, {x: 0, y: 0, z: 0}, 0);
+  tl.to(m, {z: 50, duration: 3.5, ease: 'none'}, 0);
+  tl.to(m, {x: -1080, duration: 1.7, ease: 'power3.inOut'}, 0.7);
+  tl.to({}, {duration: 0.01}, 3.49);
+  return tl;
+}
+</script>
