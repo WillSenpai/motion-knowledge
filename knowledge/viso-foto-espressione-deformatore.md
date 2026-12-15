@@ -4,7 +4,7 @@ slug: viso-foto-espressione-deformatore
 name: "Espressione del viso su una sola foto: ammiccamento e sorriso che si spegne con un deformatore localizzato"
 category: knowledge
 type: knowledge
-keywords: [gesti del corpo, spalle, respiro, accasciarsi, sobbalzo, puppet pin corpo, espressione facciale, animare il viso, foto, ritratto, ammiccare, blink, palpebra, sopracciglia, angoli della bocca, sorriso, smorfia, liquify, puppet, mesh warp, deformatore, griglia, persona reale, personaggio fotografico, canvas, hyperframes]
+keywords: [pollice in giù, pollice in su, girare la mano, ribaltare la mano, gesti del corpo, spalle, respiro, accasciarsi, sobbalzo, puppet pin corpo, espressione facciale, animare il viso, foto, ritratto, ammiccare, blink, palpebra, sopracciglia, angoli della bocca, sorriso, smorfia, liquify, puppet, mesh warp, deformatore, griglia, persona reale, personaggio fotografico, canvas, hyperframes]
 fonte: tutorial-web
 updated: 2026-12-09
 ---
@@ -44,6 +44,15 @@ updated: 2026-12-09
    - il pollice pompa con una carica di +3° all'indietro, poi −16°, poi si assesta a −9°.
 8. **Buco dietro un livello che si muove:** se il braccio ruota, sotto deve esserci tessuto. Il riempimento si fa in una sola passata larga (media normalizzata dei pixel della giacca, raggio circa 45 px, più una grana di 2 livelli) con un bordo sfumato; più passate di raggio diverso lasciano strisce.
 
+9. **Pollice in su → pollice in giù con la stessa mano** (09/12/2026, v8):
+   - la mano è un livello separato, ritagliato con un poligono disegnato sul contorno (non con una soglia di colore: in questa foto le ombre della pelle tendono al blu e la soglia le buca);
+   - il livello della mano sta dentro il livello del braccio, quindi segue le sue rotazioni;
+   - il giro reale è una rotazione attorno all'asse dell'avambraccio (pronazione); in 2D si rende con `scaleY` da 1 a −1, con il perno al centro del pugno (in HyperFrames `transform-origin` sul livello della mano). Una mano a pugno ribaltata in verticale si legge come pollice in giù;
+   - tempi: carica a 1,08 in 0,08 s, giro fino a −1,12 in 0,2 s (`power2.inOut`), rimbalzo a −0,95 e assestamento a −1;
+   - scia: sfocatura solo verticale (filtro SVG `feGaussianBlur` con `stdDeviation "0 9"` animato con `attr`) nel punto più veloce, cioè quando `scaleY` passa per zero. È l'equivalente del motion blur o dello smear frame di After Effects;
+   - dopo il giro il braccio ribadisce il gesto con due spinte verso il basso;
+   - dal livello del braccio va tolta la mano allargata di circa 7 px, altrimenti dopo il giro resta il contorno del pollice originale. Va tolto anche il pezzo di giacca che nella foto stava dietro il pollice.
+
 ## Errori comuni
 - Spostamenti di 5-9 px: su un volto di 140 px il cambio quasi non si vede (prima prova). Servono 10-14 px sugli angoli della bocca.
 - Bolle troppo larghe (raggio oltre 20 px): spostano anche naso e zigomi e il viso si gonfia.
@@ -51,6 +60,10 @@ updated: 2026-12-09
 - Teste di ricambio da altre foto: vedi la regola 1.
 
 ## Fonti
+- Creative Cow, finto giro 3D di un ritaglio 2D con molto motion blur: https://creativecow.net/?p=59715
+- Toon Boom Harmony, ribaltare le parti di un personaggio a ritagli: https://docs.toonboom.com/help/harmony/Content/HAR/Stage/017_Cut-out_Animation/055_H1_Flipping_Parts.html
+- Character Animator, sostituire le mani con «Auto Swap»: https://community.adobe.com/t5/character-animator-discussions/how-to-flip-hands/m-p/13678126
+- Battleaxe, Schmeeer (smear frame in After Effects): https://help.battleaxe.co/freebies/schmeeer
 - Daniel Gies, «Facial expressions with Liquify» (After Effects), riassunto da PremiumBeat: https://www.premiumbeat.com/blog/after-effects-video-tutorial-facial-expressions-with-liquify-tool
 - AEJuice, «How to make a picture wink in After Effects»: https://aejuice.com/blog/how-to-make-a-picture-wink-in-after-effects/
 - TutKit, «Comic face Liquify in Photoshop»: https://www.tutkit.com/en/text-tutorials/28325-comic-face-liquify-in-photoshop-deliberately-changing-facial-expressions
