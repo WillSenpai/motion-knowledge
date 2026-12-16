@@ -1,5 +1,5 @@
 {
-  "generato": "2026-12-09T17:58:20.372Z",
+  "generato": "2026-12-16T08:13:03.215Z",
   "schema": "motion-knowledge-index/1",
   "voci": [
     {
@@ -19175,6 +19175,103 @@
       "file": {}
     },
     {
+      "id": "knowledge-documentary-passaggi-speciali",
+      "slug": "documentary-passaggi-speciali",
+      "name": "Passaggi speciali documentary: foglio strappato, cartoncino, fondo rosso",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "passaggio",
+        "transizione",
+        "foglio",
+        "strappato",
+        "cartoncino",
+        "fondo",
+        "rosso",
+        "numero",
+        "gigante",
+        "svolta",
+        "documentary",
+        "effectcraft",
+        "paper",
+        "transition",
+        "torn"
+      ],
+      "tags": [],
+      "note": "knowledge/documentary-passaggi-speciali.md",
+      "updated": "2026-12-15",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-documentary-set-fisico-stampa-che-cade",
+      "slug": "documentary-set-fisico-stampa-che-cade",
+      "name": "Set fisico con luce di finestra e stampa che cade sul piano",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "set",
+        "fisico",
+        "piano",
+        "legno",
+        "sughero",
+        "tappetino",
+        "luce",
+        "finestra",
+        "stampa",
+        "cade",
+        "posa",
+        "documentary",
+        "effectcraft",
+        "drop",
+        "print",
+        "desk"
+      ],
+      "tags": [],
+      "note": "knowledge/documentary-set-fisico-stampa-che-cade.md",
+      "updated": "2026-12-15",
+      "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-documentary-spinta-dentro-stampa-viva",
+      "slug": "documentary-spinta-dentro-stampa-viva",
+      "name": "Spinta dentro la stampa viva (clip nella cornice fino al tutto schermo)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "spinta",
+        "stampa",
+        "viva",
+        "clip",
+        "cornice",
+        "tutto",
+        "schermo",
+        "push",
+        "documentary",
+        "effectcraft",
+        "gemini",
+        "veo"
+      ],
+      "tags": [],
+      "note": "knowledge/documentary-spinta-dentro-stampa-viva.md",
+      "updated": "2026-12-15",
+      "relazioni": {},
+      "file": {}
+    },
+    {
       "id": "knowledge-drag-chain-follow-through",
       "slug": "drag-chain-follow-through",
       "name": "Trascinamento a catena e inseguimento ritardato",
@@ -19256,6 +19353,94 @@
       "note": "knowledge/easy-ease-graph-editor-speed-curve.md",
       "updated": "2026-11-20",
       "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-effectcraft-camera-3d",
+      "slug": "effectcraft-camera-3d",
+      "name": "Camera 3D e Layer 3D in EffectCraft 0.26 (verticale 1080×1920 e 16:9)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "effectcraft",
+        "camera 3d",
+        "zoom",
+        "verticale",
+        "1080x1920",
+        "rack focus",
+        "aperture",
+        "blur level",
+        "keyframeease",
+        "null",
+        "cornice 3d",
+        "blend mode"
+      ],
+      "tags": [],
+      "note": "knowledge/effectcraft-camera-3d.md",
+      "updated": "2026-12-10",
+      "relazioni": {
+        "RELATED_TO": [
+          "effectcraft-motion-studio",
+          "null-camera-rig",
+          "finitura-scena-camera-3d",
+          "parallasse-profondita-z-dei-livelli",
+          "separazione-z-con-scala",
+          "verifica-profondita-vista-custom"
+        ]
+      },
+      "file": {}
+    },
+    {
+      "id": "knowledge-effectcraft-motion-studio",
+      "slug": "effectcraft-motion-studio",
+      "name": "Motion Studio in EffectCraft: movimenti camera 3D pronti (9:16) e animazioni di testo per lettera e parola",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "effectcraft",
+        "camera 3d",
+        "dolly",
+        "truck",
+        "pedestal",
+        "orbit",
+        "crane",
+        "pan",
+        "tilt",
+        "whip pan",
+        "crash zoom",
+        "dolly zoom",
+        "rack focus",
+        "fly-through",
+        "floating",
+        "animazione testo",
+        "lettera",
+        "parola",
+        "riga",
+        "animator",
+        "pop up blur",
+        "parole glow",
+        "typewriter",
+        "scramble",
+        "preset",
+        "9:16"
+      ],
+      "tags": [],
+      "note": "knowledge/effectcraft-motion-studio.md",
+      "updated": "2026-12-14",
+      "relazioni": {
+        "RELATED_TO": [
+          "effectcraft-camera-3d",
+          "null-camera-rig"
+        ]
+      },
       "file": {}
     },
     {
@@ -20619,6 +20804,48 @@
       "file": {}
     },
     {
+      "id": "knowledge-stile-documentary-collage-editorial",
+      "slug": "stile-documentary-collage-editorial",
+      "name": "Stile Documentary (Crimson Collage, Archival Paper e Hybrid)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "documentary",
+        "documentario",
+        "collage",
+        "editorial",
+        "archival",
+        "paper",
+        "carta",
+        "serif",
+        "halftone",
+        "crimson",
+        "ritaglio",
+        "desaturazione",
+        "caption",
+        "stile"
+      ],
+      "tags": [],
+      "note": "knowledge/stile-documentary-collage-editorial.md",
+      "updated": "2026-12-09",
+      "relazioni": {
+        "RELATED_TO": [
+          "halftone-retino",
+          "ritaglio-carta-contorno",
+          "rotoscope-text-behind-subject",
+          "grana-rumore-monocromatico",
+          "desaturazione-selettiva-isolamento",
+          "odometer-number-roll",
+          "linear-wipe-tape-reveal"
+        ]
+      },
+      "file": {}
+    },
+    {
       "id": "knowledge-stroke-line-primitives",
       "slug": "stroke-line-primitives",
       "name": "Stroke e linee di base",
@@ -20951,6 +21178,10 @@
       "reference_only": false,
       "version": null,
       "keywords": [
+        "pollice in giù",
+        "pollice in su",
+        "girare la mano",
+        "ribaltare la mano",
         "gesti del corpo",
         "spalle",
         "respiro",
@@ -20982,6 +21213,44 @@
       "note": "knowledge/viso-foto-espressione-deformatore.md",
       "updated": "2026-12-09",
       "relazioni": {},
+      "file": {}
+    },
+    {
+      "id": "knowledge-vox-infographic-standard",
+      "slug": "vox-infographic-standard",
+      "name": "Standard Infografiche Vox (EffectCraft 3D + HyperFrames)",
+      "type": "knowledge",
+      "category": "knowledge",
+      "status_remotion": null,
+      "status_hyperframes": null,
+      "reference_only": false,
+      "version": null,
+      "keywords": [
+        "infografica",
+        "vox",
+        "grafico",
+        "barre",
+        "griglia",
+        "asse y",
+        "callout",
+        "trim path",
+        "phase timeline",
+        "cutout network",
+        "effectcraft",
+        "camera 3d"
+      ],
+      "tags": [],
+      "note": "knowledge/vox-infographic-standard.md",
+      "updated": "2026-12-10",
+      "relazioni": {
+        "RELATED_TO": [
+          "bar-chart-repeater",
+          "chart-line-growth-mask",
+          "callout-punto-linea-etichette",
+          "effectcraft-camera-3d",
+          "odometer-number-roll"
+        ]
+      },
       "file": {}
     },
     {
@@ -31256,6 +31525,46 @@
       "a": "colore-interpolazione-percettiva-oklch"
     },
     {
+      "da": "effectcraft-camera-3d",
+      "tipo": "RELATED_TO",
+      "a": "effectcraft-motion-studio"
+    },
+    {
+      "da": "effectcraft-camera-3d",
+      "tipo": "RELATED_TO",
+      "a": "null-camera-rig"
+    },
+    {
+      "da": "effectcraft-camera-3d",
+      "tipo": "RELATED_TO",
+      "a": "finitura-scena-camera-3d"
+    },
+    {
+      "da": "effectcraft-camera-3d",
+      "tipo": "RELATED_TO",
+      "a": "parallasse-profondita-z-dei-livelli"
+    },
+    {
+      "da": "effectcraft-camera-3d",
+      "tipo": "RELATED_TO",
+      "a": "separazione-z-con-scala"
+    },
+    {
+      "da": "effectcraft-camera-3d",
+      "tipo": "RELATED_TO",
+      "a": "verifica-profondita-vista-custom"
+    },
+    {
+      "da": "effectcraft-motion-studio",
+      "tipo": "RELATED_TO",
+      "a": "effectcraft-camera-3d"
+    },
+    {
+      "da": "effectcraft-motion-studio",
+      "tipo": "RELATED_TO",
+      "a": "null-camera-rig"
+    },
+    {
       "da": "linguaggio-del-movimento-per-progetto",
       "tipo": "RELATED_TO",
       "a": "coerenza-easing-tra-elementi-sincronizzati"
@@ -31516,6 +31825,41 @@
       "a": "null-camera-rig"
     },
     {
+      "da": "stile-documentary-collage-editorial",
+      "tipo": "RELATED_TO",
+      "a": "halftone-retino"
+    },
+    {
+      "da": "stile-documentary-collage-editorial",
+      "tipo": "RELATED_TO",
+      "a": "ritaglio-carta-contorno"
+    },
+    {
+      "da": "stile-documentary-collage-editorial",
+      "tipo": "RELATED_TO",
+      "a": "rotoscope-text-behind-subject"
+    },
+    {
+      "da": "stile-documentary-collage-editorial",
+      "tipo": "RELATED_TO",
+      "a": "grana-rumore-monocromatico"
+    },
+    {
+      "da": "stile-documentary-collage-editorial",
+      "tipo": "RELATED_TO",
+      "a": "desaturazione-selettiva-isolamento"
+    },
+    {
+      "da": "stile-documentary-collage-editorial",
+      "tipo": "RELATED_TO",
+      "a": "odometer-number-roll"
+    },
+    {
+      "da": "stile-documentary-collage-editorial",
+      "tipo": "RELATED_TO",
+      "a": "linear-wipe-tape-reveal"
+    },
+    {
       "da": "telegram-download-resilience",
       "tipo": "RELATED_TO",
       "a": "telegram-emoji-lottie-pipeline"
@@ -31539,6 +31883,31 @@
       "da": "telegram-emoji-lottie-pipeline",
       "tipo": "RELATED_TO",
       "a": "render-quality-settings"
+    },
+    {
+      "da": "vox-infographic-standard",
+      "tipo": "RELATED_TO",
+      "a": "bar-chart-repeater"
+    },
+    {
+      "da": "vox-infographic-standard",
+      "tipo": "RELATED_TO",
+      "a": "chart-line-growth-mask"
+    },
+    {
+      "da": "vox-infographic-standard",
+      "tipo": "RELATED_TO",
+      "a": "callout-punto-linea-etichette"
+    },
+    {
+      "da": "vox-infographic-standard",
+      "tipo": "RELATED_TO",
+      "a": "effectcraft-camera-3d"
+    },
+    {
+      "da": "vox-infographic-standard",
+      "tipo": "RELATED_TO",
+      "a": "odometer-number-roll"
     },
     {
       "da": "parola-sottolineata",
